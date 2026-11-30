@@ -6,7 +6,7 @@
 UV      ?= uv
 PY      := $(UV) run python
 PYTEST  := $(UV) run pytest
-FIXTURE := tests/fixture/parquet
+FIXTURE_PARQUET := tests/fixture/parquet
 CI_OUT  ?= .ci-out
 
 
@@ -132,13 +132,13 @@ fixture:
 
 ## make ci: the whole pipeline and test suite on the fixture (no 1.6 GB download)
 ci:
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.words
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.unnamed
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.matn
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.pipeline
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.verdicts extract
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.critics score
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PYTEST) -q
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.words
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.unnamed
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.matn
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.pipeline
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.verdicts extract
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.critics score
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PYTEST) -q
 
 ## The English layer (DECISIONS D102). translations/<kind>.parquet is the contract; any producer writes it
 ## through `import`, which checks every item against the current Arabic source.
@@ -181,8 +181,8 @@ site-check:
 
 ## make site-fixture: use the Parquet outputs from make ci
 site-fixture:
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(abspath $(CI_OUT)) $(PY) -c 'from itibar.narrators import build; build()'
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(abspath $(CI_OUT)) $(PY) -m itibar.site --dest $(CI_OUT)/site
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(abspath $(CI_OUT)) $(PY) -c 'from itibar.narrators import build; build()'
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(abspath $(CI_OUT)) $(PY) -m itibar.site --dest $(CI_OUT)/site
 	$(PY) -m itibar.site --check --dest $(CI_OUT)/site
 
 render-gold:
