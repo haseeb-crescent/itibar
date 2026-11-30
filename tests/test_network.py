@@ -241,3 +241,25 @@ def test_every_registered_variant_is_valid():
         assert s["passage"] in T.PASSAGE_RULES and s["dating"] in T.DATINGS and s["trust"] in ("node", "attested")
     assert N.settings("strict") == {**N.settings(None), "passage": "same_link", "trust": "attested",
                                     "drop_incompatible": True}
+
+
+def test_a_companion_is_never_new_in_his_own_unit(world):
+    """Regression: with every earlier chain of the companion broken, his next chain is not a new companion in K."""
+    broken = chain(1, 20, 13, 30000, 10, 1)
+    later = chain(3, 22, 16, 11, 1)
+    rows = N.joins({"unit": "K", "group_id": 7, "companion": 1}, 7, recs(world, [broken, later]), world)
+    assert [r["cls"] for r in rows] == ["n"] and not rows[0]["new_companion"]
+    rows = N.joins({"unit": "G", "group_id": 7, "companion": -1}, 7, recs(world, [broken, later]), world)
+    assert [r["cls"] for r in rows] == ["d"]                           # in G no route had reached him
+
+
+def test_a_common_link_made_by_copying_hands_over_to_the_next_man_down(world):
+    """r10's second branch exists only because 20's book is copied by 22 and 23 through 24 and 17. With the
+    copies cut, 10 has one branch left and 11 takes over: a `successor`."""
+    via20 = [chain(1, 20, 12, 10, 1), chain(3, 22, 24, 20, 12, 10, 1), chain(4, 23, 17, 20, 12, 10, 1)]
+    chs = early() + via20
+    full = N.common_links(7, chs, world.oral)
+    rows = [r for r in N.exception_rows(7, chs, world) if r["rule"] == "same_link"]
+    oral = N.common_links(7, [r.oral for r in recs(world, chs)], world.oral)
+    assert all(r["reason"] in N.EXCEPTIONS for r in rows)
+    assert {r["node"] for r in rows} == set(oral) - set(full)

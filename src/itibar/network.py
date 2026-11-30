@@ -17,6 +17,7 @@ counted from him). Files, all keyed by (unit, group_id, companion):
   gains.parquet     the rise in kappa from each join class alone, and its loss when left out (P6)
   routes.parquet    distinct oral routes of units with a common link: through, dive or independent (P10)
   tabarani.parquet  the chains that break al-Tabarani's claims, classed against the books dated by 360 (P9)
+  exceptions.parquet  oral-only common links that are not common links of the full bundle, with the reason (D116)
   solitude.parquet  teacher-student links on oral routes, and whether the student is the teacher's only one (P11)
 
 It then adds the per-report columns to out/records.parquet (RECORD_COLUMNS)."""
@@ -324,8 +325,9 @@ def place(j: str, e: Earlier) -> str:
     return "c" if j in e.above else "s"
 
 
-def classify(r: Rec, e: Earlier) -> dict:
-    """The join class of one later chain, with its join node, new narrators and detours."""
+def classify(r: Rec, e: Earlier, unit: str = "G") -> dict:
+    """The join class of one later chain, with its join node, new narrators and detours. In K the companion is
+    the unit, so he is never new (§2.3); if no earlier chain of his reaches a book, nothing has branched yet (n)."""
     seg = r.segment
     nodes = [v for _, v in seg]
     if not r.info.connected:
@@ -336,10 +338,12 @@ def classify(r: Rec, e: Earlier) -> dict:
     detour = last is not None and any(
         nodes[i] not in e.on or (i > 0 and (nodes[i - 1], nodes[i]) not in e.edges) for i in range(1, last + 1))
     out = {"join": nodes[last] if last is not None else None, "new": new, "detour": bool(detour)}
-    if nodes[0] not in e.attested:
+    if unit == "G" and nodes[0] not in e.attested:
         cls = dep = "e" if shared else "d"
     elif r.passage is not None:
         cls = dep = "a"
+    elif last is None:
+        cls = dep = "n"
     else:
         cls = place(nodes[last], e)
         i = 0                                # the last node of the shared prefix, from the Prophet down
@@ -463,11 +467,44 @@ def link_rows(base: dict, gid: int, recs: list[Rec], chains: list[Chain], W: Wor
         for rule in T.cfg()["passage_variants"]:
             alt = [T.oral_chain(r.ch, W.tl.passage(r.ch, links, rule, r.year)) for r in dated]
             add(rule, common_links(gid, alt, W.corpus if rule == "none" else W.oral))
+        add("full", common_links(gid, [r.ch for r in dated], W.oral))     # nothing cut, the catalogue's roles
         mc, canon = merged_corpus(W.oral)
         add("merged", common_links(gid, [merge_ids(c, canon) for c in oral], mc))
         add("no_unnamed", common_links(gid, [r.oral for r in dated if not r.info.unnamed_companion], W.oral))
         add("no_quoting", common_links(gid, [r.oral for r in dated if r.ch.book_id not in W.tl.quoting], W.oral))
     return rows
+
+
+EXCEPTIONS = ("successor", "cut_off", "made_by_cut")
+
+
+def exception_rows(gid: int, chains: list[Chain], W: World) -> list[dict]:
+    """Every oral-only common link (G) that is not a common link of the full dated bundle, with the reason (D116).
+    Both graphs use the catalogue's compiler roles.
+
+      successor    a full common link above him is no longer even a partial one once book copying is left out, so
+                   he is now the uppermost
+      cut_off      the full common link above him still branches, but reached him only through a book passage
+      made_by_cut  he is not a partial common link of the full bundle: the cut made his student the recorder of a
+                   link his own book does not have. Only an ambiguous passage (not `same_link`) can do this."""
+    out = []
+    for rule in ("report", "same_link"):
+        dated = [r for r in prepare(gid, chains, W.corpus, W.tl, rule) if r.year is not None]
+        if not any(r.passage for r in dated):
+            continue                                     # nothing was cut: the two graphs are one
+        o = graph(gid, [r.oral for r in dated], W.oral)
+        bo = branching(o.B, o.on, o.sub)
+        f = graph(gid, [r.ch for r in dated], W.oral)
+        bf = branching(f.B, f.on, f.sub)
+        pred = reverse(f.sub)
+        for x in bo.common_links:
+            if x in bf.common_links:
+                continue
+            up = reach(pred, x) - {x}
+            lost = any(a in up and a not in bo.pcl[2] for a in bf.common_links)
+            reason = "made_by_cut" if x not in bf.pcl[2] else "successor" if lost else "cut_off"
+            out.append({"group_id": gid, "rule": rule, "node": x, "reason": reason})
+    return out
 
 
 def joins(base: dict, gid: int, recs: list[Rec], W: World) -> list[dict]:
@@ -485,7 +522,7 @@ def joins(base: dict, gid: int, recs: list[Rec], W: World) -> list[dict]:
         else:
             e = earlier_bundle(gid, [r for r in dated if r.year < y], W.corpus, W.oral)
         for r in now:
-            c = classify(r, e) if e is not None else {"cls": "u", "cls_departure": "u", "join": None, "new": [],
+            c = classify(r, e, base["unit"]) if e is not None else {"cls": "u", "cls_departure": "u", "join": None, "new": [],
                                                       "detour": False}
             g = graded(c["new"], r.ch, W.corpus)
             named = [(rid, lv) for rid, v, lv, _ in g if kind_of(v) == "narrator"]
@@ -730,6 +767,8 @@ def analyse_group(gid: int, chains: list[Chain], W: World, robust: bool = True) 
         out["gains"] += gain_rows(base, gid, sub, {x["sanad_id"]: x["cls"] for x in j}, W, source)
         out["draws"] += draw_rows(base, gid, sub, W, source)
         out["routes"] += route_rows(base, gid, sub, W)
+    if robust:
+        out["exceptions"] += exception_rows(gid, chains, W)
     out["solitude"] += solitude(gid, recs, W)
     out["tabarani"] += tabarani_rows(gid, recs, W)
     return out
@@ -822,11 +861,13 @@ def _batches(items, size: int):
         yield cur
 
 
-TABLES = ("chains", "units", "links", "steps", "joins", "gains", "draws", "routes", "solitude", "tabarani")
+TABLES = ("chains", "units", "links", "steps", "joins", "gains", "draws", "routes", "solitude", "tabarani",
+          "exceptions")
 SORT = {"chains": ["sanad_id"], "joins": KEY + ["sanad_id"], "routes": KEY + ["sanad_id"],
         "links": KEY + ["variant", "node"], "steps": KEY + ["cutoff", "threshold"],
         "gains": KEY + ["cls", "threshold", "kappa"], "draws": KEY + ["cutoff"], "units": KEY,
-        "solitude": ["group_id", "teacher", "student"], "tabarani": ["claim_id", "sanad_id"]}
+        "solitude": ["group_id", "teacher", "student"], "tabarani": ["claim_id", "sanad_id"],
+        "exceptions": ["rule", "group_id", "node"]}
 
 
 def run(group_ids: list[int] | None = None, workers: int | None = None, variant: str | None = None,
