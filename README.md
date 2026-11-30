@@ -98,7 +98,7 @@ shāhid overlap floor is [reports/shahid_inspection.md](reports/shahid_inspectio
 Browse [itibar on GitHub Pages](https://haseeb-crescent.github.io/itibar/). It is written for a reader who knows
 no hadith terminology and wants to know, within a minute, how a report reached the books — with every number
 and receipt one click further down for anyone checking the work ([docs/prompts/site-ux.md](docs/prompts/site-ux.md),
-DECISIONS D97–D105).
+DECISIONS D97–D106).
 
 * **Search** in English or Arabic: a few words of the hadith, a narrator's name, a book, or a book and number
   ("Bukhari 1"). Results carry the English title, the Arabic opening, the major collections, the independent
@@ -122,8 +122,11 @@ DECISIONS D97–D105).
   term on a page shows its definition on hover or tap.
 * **English.** Titles, texts, names, places and book titles in English come from `translations/` (D102), always
   beside the Arabic and labelled as machine translation; human translations from HadeethEnc.com take precedence
-  where they match a report (D101). This PR fills the fixture's items; the rest of the corpus is filled into the
-  same files later (`make translate-pending`, `make translate-import`, or the optional `make translate`).
+  where they match a report (D101). Every report and narrator on the
+  site is translated (D106): each row records the model that made it; the items the translators were unsure of are
+  listed in `translations/unsure.jsonl`, and two second-pass samples in `translations/checks.parquet`. If the
+  source changes, `make translate-pending` lists what is missing or stale and `make translate-import` adds it
+  (`make translate` is an optional API path).
 
 | Report 319 at a glance | The tree, trustworthy narrators only, independent lines drawn | Why this grade (a corroborated chain) |
 |---|---|---|

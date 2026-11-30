@@ -3,7 +3,8 @@
 Every choice the data forced that the bucket-1 definitions (and the PR 2 corrections,
 `docs/prompts/pr-2.md`, D30–D34, bucket 2, `docs/prompts/bucket-2.md`, D35–D55, and the PR 5
 corrections, `docs/prompts/pr-5.md`, D56–D68, PR 6, `docs/prompts/pr-6.md`, D69–D79, the site, `docs/prompts/site.md`,
-D80–D82, PR 7, `docs/prompts/pr-7.md`, D83–D96, and the reading layer, `docs/prompts/site-ux.md`, D97–D105) did not settle, with
+D80–D82, PR 7, `docs/prompts/pr-7.md`, D83–D96, the reading layer, `docs/prompts/site-ux.md`,
+D97–D105, and its English for the whole corpus, `docs/prompts/translate.md`, D106) did not settle, with
 the alternatives.
 Numbers are from the full corpus (`reports/audit.md` has the evidence). Each entry names the config
 key that controls it, where there is one.
@@ -1035,8 +1036,8 @@ Arabic and the source records: 195 correct, 5 minor (two village vowellings, a c
 nisba, an opening cut short), none wrong; the five were corrected (producer `session:2026-11-23:itibar-site-ux-check`)
 and the verdicts are in `translations/checks.parquet`. The translators also listed the items they were unsure
 of — mostly corrupt or rare spellings in the source names — and kept "en" as written where the source and the
-narrator's fuller record disagree. A later session fills the rest of the corpus
-into the same files. The alternative — translating at build time — would make the site depend on a model
+narrator's fuller record disagree. A later session filled the rest of the corpus
+into the same files (D106). The alternative — translating at build time — would make the site depend on a model
 and a key, and would change the English between builds.
 
 **D103. Search over English and Arabic, ordered by spread.** One box (`src/itibar/site/search.py`,
@@ -1081,10 +1082,62 @@ description is kept on the home, search, browse and glossary pages only. Measure
 search 18,658,523, browse 24,206,367). The English for the rest of the corpus, filled later, adds
 titles, texts and names in place of Arabic-only pages; comparing the translated fixture's pages with untranslated
 pages of the same size puts the growth at about 7 MB for reports, 6 MB for narrators and some 5–10 MB of search
-index, about 20 MB in all; `make
+index, about 20 MB in all (measured once filled: 30.5 MB, and 986,280,743 bytes in all, D106); `make
 site-check` fails the build before it can exceed the cap, and the remaining levers are listed here in order of
 size: the per-report full graph (60 MB), record JSON (77 MB), Downloads (84 MB). When PR 7's verdicts land,
 each report's critics' panel shows at most six remarks (about 10 MB in all). The page budgets are unchanged
 except that a report's initial load is now its HTML and its story file (the full graph loads when opened).
 The alternative — publishing fewer narrator pages, or moving Downloads to a release — changes what the site
 offers; the cuts above change only how it is written.
+
+## The English layer for the whole corpus (`docs/prompts/translate.md`; D106)
+
+**D106. Every item translated; each row names the model that made it.** The brief's routing was changed at the
+start of the session: names, places and critics went to Haiku subagents (`claude-haiku-5-5`, sets of up to 300),
+openings and texts to Sonnet subagents (`claude-sonnet-5-5`, sets of at most 95 items, texts also capped by
+length), and the main model (`claude-opus-5-5`) read a sample of every set against the Arabic before importing
+it, and all 475 places and 71 critics in full. Books and topics were already complete. 475 places, 71 critics,
+32,638 narrators, 20,394 openings and 19,935 texts were imported as `session:2026-11-30:itibar-translate`
+(Sonnet then cut 282 over-long titles back to their first clauses); after the corrections below, 73,005 of those
+73,513 rows still carry that producer. `make translate-import` takes the model from its caller, so the session
+checked each set's model against its subagent's transcript before importing.
+
+Sets were given the repository's prompt word for word, fixture examples, and (for names) the spelling the
+fixture already gives each word of the set, with variants and counts, plus a hand-written list for the frequent
+words the fixture lacks; readings that could not be settled were left out of that list. Two checks on every name
+compared its consonants with the Arabic and its words' spellings with the fixture and across sets: they found
+nisbas copied from the context, wrong letters (`حويطب` with a plain t), words read from the fuller record
+instead of the source, and spellings that varied between sets. Two Haiku sets that shortened many names to a
+bare nisba ("al-Baṣrī"; 258 and 44 of 300) were redone with that rule in the subagents' brief. A word-count scan
+of the 12,554 new texts of twelve or more words found one clause left out; a scan for square brackets removed
+what had been added. The corrections, and the spellings "Qurʾān" and "Muḥammad" made uniform in the new openings
+and texts, are a separate producer, `session:2026-11-30:itibar-translate-check` (510 rows with the second
+pass's, two of them fixture rows; model `claude-opus-5-5`). Items the translators or the review could not settle
+(4,931: mostly openings and texts that are fragments, corrupt words, and unvowelled names) are translated as
+written and listed with the reason in `translations/unsure.jsonl`, which nothing reads.
+
+The second pass (`make translate-sample`, 200 items at random from the 88,102; 79 narrators, 62 openings, 52
+texts, 4 places, 2 books, 1 topic) went to a model that produced none of the items, `claude-fable-5-2`, which
+saw the Arabic, the source record and the prompts but not the producers: 187 correct, 12 minor, 1 wrong
+(`الشاهد`, "the witness", given as "the witnessed", the wording of the better-known version). Each finding was
+confirmed against the Arabic and fixed, and so was the rest of its class across the corpus: six more names with
+the same misread words (Muḥammad b. Sūqa among them), and 94 transliterations or explanations added in round
+brackets, which the fixture never does (glosses that a text itself discusses, a transmitter's doubt, a variant
+reading or a wordplay, stay). Two fixture rows changed (a short name and a nisba); the others, and HadeethEnc's
+translations, are untouched. The verdicts are in `translations/checks.parquet` beside the first pass's. The
+fixture's own error rate (5 minor in 200) and this one (12 minor and 1 wrong) are not directly comparable: this
+sample is drawn from the whole corpus, and 114 of its 200 items are openings and texts, where the first had 14.
+
+The full site, built as the deploy workflow builds it, is **986,280,743** bytes in 180,536 files, 13.7 MB under
+the 1,000,000,000-byte cap (D105; reports 567,935,975, narrators 289,917,326, downloads 71,389,796, browse
+33,757,733, search 22,701,718). The same build from `main` without this change is 955,769,722 bytes, so the fill
+adds 30.5 MB, where D105 estimated 20: reports 9.7, browse 9.5, narrators 7.2, search 4.0. The deploy does not
+build `out/verdicts.parquet`; with PR 7's file the same build is 997,638,173 bytes, 2.4 MB under the cap, so
+D105's levers are needed before the critics' remarks are deployed.
+
+The Makefile set `FIXTURE := tests/fixture/parquet`, so `$(if $(FIXTURE),--fixture,)` was always true: `make
+translate-pending`, `translate-import`, `translate-status` and `make translate` always passed `--fixture`, and
+`make translate-status` would have reported the corpus as nearly complete with 73,513 items missing. The path is
+now `FIXTURE_PARQUET`; `FIXTURE=1` limits the translate targets to the fixture, as documented. The alternatives
+were the main model for openings and texts, as the brief first had it, and names without the reference
+spellings, which leaves every set to settle the vowels of the same words on its own.
