@@ -74,7 +74,7 @@ def catalogue(con=None, dating: str | None = None) -> pd.DataFrame:
             basis, note = "undated", "no year for the book, its author or its compiler"
         if dating == "recension" and bid in c["recensions"] and year is not None:
             rc = c["recensions"][bid]
-            year = int(rc["year"]) if "year" in rc else max(year, death[int(rc["rawi"])])
+            year = int(rc["year"]) if "year" in rc else max(year, death.get(int(rc["rawi"]), year))
             basis, note = "recension", rc["note"]
         # who, among the narrators, is the compiler (for recognising a later chain through him)
         if e is not None and "compiler_rawi" in e:

@@ -3,7 +3,8 @@
 Every choice the data forced that the bucket-1 definitions (and the PR 2 corrections,
 `docs/prompts/pr-2.md`, D30–D34, bucket 2, `docs/prompts/bucket-2.md`, D35–D55, and the PR 5
 corrections, `docs/prompts/pr-5.md`, D56–D68, PR 6, `docs/prompts/pr-6.md`, D69–D79, the site, `docs/prompts/site.md`,
-D80–D82, PR 7, `docs/prompts/pr-7.md`, D83–D96, and the reading layer, `docs/prompts/site-ux.md`, D97–D105) did not settle, with
+D80–D82, PR 7, `docs/prompts/pr-7.md`, D83–D96, the reading layer, `docs/prompts/site-ux.md`, D97–D105, and the
+network findings, `docs/prompts/network.md`, D106 onwards) did not settle, with
 the alternatives.
 Numbers are from the full corpus (`reports/audit.md` has the evidence). Each entry names the config
 key that controls it, where there is one.
@@ -1088,3 +1089,97 @@ each report's critics' panel shows at most six remarks (about 10 MB in all). The
 except that a report's initial load is now its HTML and its story file (the full graph loads when opened).
 The alternative — publishing fewer narrator pages, or moving Downloads to a release — changes what the site
 offers; the cuts above change only how it is written.
+
+## Time and the network (`docs/prompts/network.md`; network version 1)
+
+The order of commits is part of the method: the predictions (`reports/network_predictions.md`), then D106–D115 and
+the code, then the results. D116 onwards were written after the corpus run.
+
+**D106. Its own version; structure and derive unchanged.** The network has `network.version: 1`
+(`config/structure.yaml`). `structure.version` stays 5 and `derive.version` stays 5. Two refactors were needed, moving
+existing code into shared functions (`structure.branching`, `bundle.book_roles`). Each was checked on the full corpus:
+all 225 record columns, 77 chain columns, 1,585,390 bundle nodes and 1,982,764 edges were unchanged. `make network`
+adds its per-report columns to `out/records.parquet` after `make bundles`, and leaves every other column as it was
+read. *Alternative:* compute them in the pipeline; that would slow every `make bundles` and put time into the
+structure's outputs.
+
+**D107. Book dates: the recorded year, corrected where it is shown to be wrong** (`config/books.yaml`,
+`out/books.parquet`). The source gives a year for all 425 books, so the brief's fallbacks would never apply, yet some
+of its years are wrong. Two mechanical checks found most of them (narrators at pos 0 or 1 of the book's own chains who
+died after its year, and the compiler's `rawis` year), and a full read of the catalogue found the rest. Nineteen books
+are corrected, all but two from a quoted classical or modern source (`lists/source/network_quotes.jsonl`): the year
+(al-Tirmidhī 256, which is al-Bukhārī's year, to 279, and seven more), the author (*Ithārat al-Fawāʾid* is al-ʿAlāʾī's,
+d. 761, not Ibn ʿAbd al-Barr's), the compiler where the recorded person is the master whose narrations were collected
+(Musnad Abī Ḥanīfa in Abū Nuʿaym's collection 150 → 430 and in al-Ḥaṣkafī's 150 → 650; the *Jaʿdiyyāt* 230 → 317;
+Musnad al-Shāfiʿī 204 → 360; the *Mudawwana* 179 → 240; *al-Waraʿ* 241 → 275; Musnad al-Rabīʿ 103 → 570; Tafsīr
+Mujāhid, on its compiler's `rawis` year, 103 → 352), and one year (Akhbār Makka, 250) from the printed edition. Musnad
+Zayd is undated: for its collector, Abū Khālid al-Wāsiṭī, the *Taqrīb* gives only «مات بعد سنة عشرين ومائة». Where
+sources disagree, the latest year is used, because the date is an upper bound. *Alternatives:* `dating: source` (the
+recorded years; a whole-run variant) and `recension` (each recension dated by the transmitter its title names).
+
+**D108. Additions get their own date.** A book's later transmitter adds chains of his own (ʿAbd Allāh b. Aḥmad in
+*Faḍāʾil al-Ṣaḥāba*, 353 chains; al-Marwazī and Ibn Ṣāʿid in Ibn al-Mubārak's *Zuhd*, 195). If the narrator at pos 0 is
+neither the compiler nor the book's transmitter and died more than 5 years after the book's year, the chain is dated by
+his death (2,299 chains). Where the recorder himself is missing from the chain, the date can still be too early.
+*Alternative:* the book's year for every chain, which dates additions up to about two centuries too early.
+
+**D109. Where a chain hands on a book** (`network.passage`). The default is the brief's rule as written: from the
+uppermost identified compiler of an earlier corpus book that has the report, the chain is transmitting his book
+(153,037 chains). In 117,924 of those his book also has it from the same teacher. In the other 35,113 it does not: the
+compiler could be teaching something his book does not hold, so his role is ambiguous. The brief puts ambiguous roles
+in a variant, and D110 shows why it matters. The committed predictions name `report` as the default and `same_link`
+(only the unambiguous cases) as a variant; the scored default stays as committed, and `same_link` is run in full
+beside it. *Alternatives:* `compiler` (every passage through a compiler of an earlier book, whether or not it has the
+report) and `none`. Both are in the common-link robustness table.
+
+**D110. Three variants added after the gold bundles were read, before any corpus run.** Reading the five gold reports
+by eye showed three ways for something nobody transmitted to enter the graph as a route or a branch. Each one adds
+apparent growth, or moves a common link up, so each favours S, and the thresholds are what decide between S and C:
+  1. **Splices at a threshold.** Report 319's κ at `thiqa_up` rises from 1 to 2 between 405 and 458. The second "line"
+     is Abū Saʿīd → ʿAṭāʾ → Zayd b. Aslam → Mālik → the *Muwaṭṭaʾ*, which no chain records. Everything above Mālik on
+     it is known only from ʿAbd al-Majīd b. Abī Rawwād (level 5), whose route Abū Ḥātim called «باطل ليس له أصل». The
+     threshold removes ʿAbd al-Majīd but keeps the links he added above Mālik, and the union graph joins them to
+     Mālik's edge into his own book. The default book rule has the same effect, because it cuts his chain at Mālik.
+  2. **Compilers' exemptions.** In report 392, κ at `thiqa_up` is 2 and `open` κ is 0. One line crosses Abū Ḥanīfa
+     (level 6), who is exempt only in his own book, after a link that book does not record. The other ends in a book of
+     al-Khaṭīb's, over a link that only al-Dhahabī's chains have.
+  3. **Dropped names.** In report 1855 the common link moves from Hammām b. Yaḥyā to Zayd b. Aslam in 458. One chain of
+     al-Bayhaqī's *Madkhal* causes it: ʿAffān (d. 220) hears directly from Zayd (d. 136). Without it Hammām is still a
+     common link at every cutoff from 303 on.
+
+`attested` (a threshold keeps or drops whole chains, which is PR 5's rule for witnesses, D56), `compatible` (chains
+with a link that fails the continuity rule are left out) and `strict` (both, with `same_link`) were added in response.
+`reports/network_predictions.md` is unchanged, its definitions are still the ones scored, and every test prints the
+variants' scores beside its own. *Alternative:* replace the defaults; the predictions were already committed.
+
+**D111. Reading the random-order benchmark** (predictions §2.8). Draws are made over *distinct oral routes*: two
+recorded chains with the same narrators down to the same book are one route, at its first date. Otherwise a much
+copied report would fill its draws with copies. In P3 a draw counts only if it has a common link, just as reports
+count only if their early books give one. The unconditional share is stored too (`moved_draws_any_*`). Seeds are fixed
+per report, unit and cutoff, so each draw can be reproduced on its own. *Alternative:* draw single chains rather than
+whole books; that would break up a compiler's material, though he recorded it at one time.
+
+**D112. Law** (`network.law_chapters`). A report is law if more than half its topic leaves lie under worship,
+transactions, judgments, or society and family, the chapters a fiqh manual covers. A report filed under several chapters
+is classed by where most of its leaves are. `law_chapters_narrow` (transactions and judgments) is a variant, and every
+level-1 chapter is reported on its own. *Alternative:* law if any leaf is under a law chapter, which would make most
+reports law.
+
+**D113. Residence** (`network.regions`). `rawis.iqama` is free text, often a list. A narrator's region is that of the
+first listed place that `network.regions` assigns to a region; anyone else has no region. Coverage is printed, and no
+missing residence is filled in. *Alternative:* count him in each region he is listed under, which counts travellers
+several times.
+
+**D114. Join classes.** The brief's class (d), a chain that shares nothing but the Prophet, always ends at a new
+companion, so it is a subset of its class (e). `d` keeps "shares nothing", `e` is a new companion attached to a narrator
+already in the bundle, and the brief's (e) is the two together. Three cases are not among the brief's five, and each
+has its own class, counted for no account: `u` (no unbroken route to a companion), `n` (the earlier chains have no
+common link, so nothing lies above or below one) and `s` (the chain joins a strand that bypasses the common links). A
+new companion takes precedence over book transmission, because a book cannot hand on a companion it does not name. A
+chain that rejoins the bundle after a detour is placed by its last shared node, as in the brief, and by where it left
+in `cls_departure`. *Alternative:* fold n, s and u into (b)–(e), which would count undefined cases for an account.
+
+**D115. The chains that break al-Ṭabarānī's claims** (P9) come from PR 7's table, which lists at most 12 per claim.
+The report prints how many more `n_breaking` counts. PR 7 decided which books were later than al-Ṭabarānī using the
+source's years. A listed chain that D107 or D108 dates to 360 or earlier is counted (`not_later`), not classed.
+*Alternative:* re-run PR 7's test with the corrected dates, which would change PR 7's published counts.

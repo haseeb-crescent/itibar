@@ -381,6 +381,21 @@ network:
   #   none       no book transmission: every chain is oral throughout
   passage: report
   passage_variants: [same_link, compiler, none]
+  # What a threshold drops. node (the committed definition, README's kappa): narrators below it, from the union
+  # graph. attested: every chain with one, so no route is spliced from a chain the threshold rejects.
+  trust: node
+  # true: leave out chains with a link the continuity rule calls incompatible (often a dropped or misresolved name).
+  drop_incompatible: false
+  # Whole-run variants, written to out/network/variants/<name> (`python -m itibar.network --variant all`).
+  # same_link, source_dates and recension are in reports/network_predictions.md. attested, compatible and strict
+  # were added after the predictions and the gold bundles, and before any corpus run (D110).
+  variants:
+    same_link: {passage: same_link}
+    attested: {trust: attested}
+    compatible: {drop_incompatible: true}
+    strict: {passage: same_link, trust: attested, drop_incompatible: true}
+    source_dates: {dating: source}
+    recension: {dating: recension}
   # Law: the level-1 chapters of the source's topic tree counted as law (fiqh), and the narrow reading (D112).
   law_chapters: ["العبادات", "المعاملات", "الأقضية والأحكام", "المجتمع والأسرة"]
   law_chapters_narrow: ["المعاملات", "الأقضية والأحكام"]
