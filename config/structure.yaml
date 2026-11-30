@@ -354,3 +354,49 @@ mudallisin:
   # (b) the source's own has_tadlis flag agrees with the match (two independent sources)
   flag_min_score: 0.6
   flag_min_margin: 0.1
+
+network:
+  # Time and the network (docs/prompts/network.md; src/itibar/timeline.py, network.py, network_stats.py). Its own
+  # version: nothing under `structure` or `derive` changes, and neither version is bumped (D106).
+  version: 1
+  # Cutoff years AH: the books whose compiler died by then. `all` is every dated book.
+  cutoffs: [200, 261, 303, 360, 405, 458]
+  # cited (default): config/books.yaml, then books.author_death_year, then the compiler's rawis record.
+  # source: the source's recorded years only. recension: as cited, with a book whose title names its transmitter
+  # dated by that transmitter's death.
+  dating: cited
+  # A narrator is identified as a book's compiler when his rawis death year is within this many years of the
+  # book's year (or by name in config/books.yaml).
+  compiler_year_tolerance: 3
+  # An addition: the narrator at pos 0 is neither the compiler nor the book's transmitter and died more than this
+  # many years after the book's year, so the chain was added to the book by him or by someone after him
+  # ('Abd Allah b. Ahmad in his father's books, al-Marwazi and Ibn Sa'id in Ibn al-Mubarak's Zuhd). It is
+  # first written by his death year (D108).
+  addition_min_gap: 5
+  # A chain through the compiler of an earlier corpus book, for a report that book contains, transmits the book
+  # from him on (D109).
+  #   report     (default) his book contains the report
+  #   same_link  his book contains it from the same teacher as this chain (strict: the role is unambiguous)
+  #   compiler   every passage through a compiler of an earlier corpus book, whether or not it has the report
+  #   none       no book transmission: every chain is oral throughout
+  passage: report
+  passage_variants: [same_link, compiler, none]
+  # Law: the level-1 chapters of the source's topic tree counted as law (fiqh), and the narrow reading (D112).
+  law_chapters: ["العبادات", "المعاملات", "الأقضية والأحكام", "المجتمع والأسرة"]
+  law_chapters_narrow: ["المعاملات", "الأقضية والأحكام"]
+  # Regions of residence (rawis.iqama), by its first listed place (D113).
+  regions:
+    iraq: ["الكوفة", "البصرة", "بغداد", "واسط", "الأنبار", "المدائن", "الموصل", "العراق", "سامراء", "سر من رأى"]
+    hijaz: ["المدينة", "مكة", "الحجاز", "الطائف"]
+    sham: ["الشام", "دمشق", "حمص", "فلسطين", "الرملة", "حلب", "بيت المقدس", "عسقلان", "الأردن", "بيروت"]
+    egypt: ["مصر", "الإسكندرية", "الفسطاط"]
+    yemen: ["اليمن", "صنعاء", "اليمامة"]
+    east: ["أصبهان", "نيسابور", "مرو", "جرجان", "الري", "هراة", "بخارى", "قزوين", "خراسان", "بلخ", "همذان", "سمرقند"]
+  # The random-order benchmark (rarefaction, D111): adding chains can only raise kappa and only move a common link
+  # up, so growth alone says nothing. Each report's early chains are compared with random draws of as many of its
+  # own chains, whole books at a time.
+  rarefaction:
+    draws: 20
+    min_chains: 10          # dated connected chains in the report
+    cutoffs: [261, 360]
+    seed: 20261130

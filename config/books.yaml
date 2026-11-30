@@ -1,0 +1,83 @@
+# Book dates (src/itibar/timeline.py; DECISIONS D106-D108). A book's year is the death year of the person who
+# compiled it: the latest moment a chain it records can have come into being. Never a date of origin.
+#
+# Precedence: a cited entry below, else `books.author_death_year`, else the compiler's `rawis` record.
+# The source gives a year for all 425 books, so the cited entries are the only departures from it. Each was
+# found mechanically (the book's own chains, or its compiler's `rawis` record, contradict the recorded year)
+# or in a full read of the catalogue, and rests on a quote in lists/source/network_quotes.jsonl (`quotes`).
+# `dating: source` in config/structure.yaml (network) reruns everything on the source's years.
+
+cited:
+  # --- year: the recorded year is not the compiler's death year ---
+  - {books: [3], kind: year, year: 279, quotes: [date_tirmidhi],
+     note: "the source gives al-Bukhari's year, 256; rawis and the source's own Shama'il entry have 279"}
+  - {books: [18, 248], kind: year, year: 227, quotes: [date_said_b_mansur], note: "recorded 220; rawis 227"}
+  - {books: [206], kind: year, year: 189, quotes: [date_shaybani],
+     note: "the source gives Abu Yusuf's year, 182; rawis 189"}
+  - {books: [295], kind: year, year: 427, quotes: [date_sahmi], note: "recorded 345; rawis 427 (others say 428)"}
+  - {books: [106], kind: year, year: 367, quotes: [date_dhuhli], note: "recorded 393; rawis 367"}
+  - {books: [256], kind: year, year: 200, quotes: [date_ibn_sallam], note: "recorded 240"}
+  - {books: [208], kind: year, year: 188, quotes: [date_fazari],
+     note: "recorded 196; the reports are 185, 186 and 188 (rawis 185): the latest is the upper bound"}
+
+  # --- author: the book is someone else's ---
+  - {books: [167], kind: author, year: 761, compiler: "صلاح الدين العلائي", compiler_rawi: null,
+     quotes: [author_alai], note: "recorded under Ibn 'Abd al-Barr (463); its chains start at men who died after 715"}
+
+  # --- compiler: the recorded person is the master whose narrations the book gathers; another man compiled it ---
+  - {books: [50], kind: compiler, year: 430, compiler: "أبو نعيم الأصبهاني", compiler_rawi: 9927,
+     quotes: [compiler_abu_hanifa], note: "«رواية أبي نعيم»; Abu Nu'aym is at pos 0 in 798 of 811 chains; recorded 150"}
+  - {books: [47], kind: compiler, year: 650, compiler: "موسى بن زكريا الحصكفي", compiler_rawi: null,
+     quotes: [compiler_abu_hanifa, date_haskafi],
+     note: "«رواية الحصكفي», an abridgement of al-Harithi's Musnad (d. 340, not in the corpus); recorded 150"}
+  - {books: [244], kind: compiler, year: 352, compiler: "عبد الرحمن بن الحسن الأسدي الهمذاني", compiler_rawi: 20518,
+     quotes: [], basis: rawis, note: "Tafsir Mujahid: he is at pos 0 in all 73 chains (rawis 352); recorded 103"}
+  - {books: [32], kind: compiler, year: 317, compiler: "أبو القاسم البغوي", compiler_rawi: 23051,
+     quotes: [compiler_jaadiyyat], note: "the Ja'diyyat, al-Baghawi's collection of Ibn al-Ja'd's hadith (rawis 317); recorded 230"}
+  - {books: [33], kind: compiler, year: 360, compiler: "أبو عمرو بن مطر النيسابوري", compiler_rawi: 28886,
+     quotes: [compiler_shafii, compiler_shafii_dates],
+     note: "Musnad al-Shafi'i, picked out of al-Asamm's hearing (rawis 360; or by al-Asamm, d. 346: the later is the upper bound); recorded 204"}
+  - {books: [203], kind: compiler, year: 240, compiler: "سحنون بن سعيد التنوخي", compiler_rawi: 17615,
+     quotes: [compiler_mudawwana, date_sahnun], note: "the Mudawwana, arranged by Sahnun (rawis 240); recorded 179"}
+  - {books: [412], kind: compiler, year: 275, compiler: "أبو بكر المروذي", compiler_rawi: null,
+     quotes: [date_marrudhi], note: "al-Wara', «رواية المروزي»: his questions to Ahmad; recorded 241"}
+  - {books: [56], kind: compiler, year: 570, compiler: "أبو يعقوب الوارجلاني", compiler_rawi: null,
+     quotes: [compiler_rabi, date_warjilani],
+     note: "Musnad al-Rabi' survives in al-Warijlani's arrangement; the recorded 103 is not al-Rabi''s year"}
+  - {books: [273], kind: year, year: 250, quotes: [], basis: edition,
+     citation: "ed. Rushdi al-Salih Malhas, Mecca (Dar al-Thaqafa), 3rd printing 1398 AH, title as listed in the bibliography of Ibn al-Jawzi's al-Muntazam (https://shamela.ws/book/12406/50)",
+     note: "Akhbar Makka: 223 sits beside the death of al-Azraqi's grandfather (rawis r485, 217); both years fall between the 200 and 261 cutoffs, so no curve depends on the choice"}
+
+  # --- undated: no death year is known for the compiler; left out of the time analyses, never guessed ---
+  - {books: [55], kind: undated, year: null, compiler: "أبو خالد الواسطي", compiler_rawi: null,
+     quotes: [undated_abu_khalid],
+     note: "Musnad Zayd is Abu Khalid al-Wasiti's collection; only «مات بعد سنة عشرين ومائة» is known of his death; recorded 122 is Zayd's"}
+
+# The narrator who is each book's compiler, used to recognise a later chain passing through him. Found as: the
+# book's dominant pos-0 narrator (share >= bundle.compiler_min_share), else the author's, whose `rawis` death year
+# is within network.compiler_year_tolerance of the book's year. Below, the books where that test fails or
+# misleads although the person is certain; everything else that fails is left unidentified (never a passage).
+compilers:
+  - {books: [104], rawi: 43087, note: "Hadith Abi l-Fadl al-Zuhri: pos 0 in 624 chains; the source shares its author with book 46"}
+  - {books: [187, 188], rawi: 33080, note: "al-Lalaka'i: rawis 408, d. 418"}
+  - {books: [308], rawi: 9844, note: "Ibn Abi Khaythama: rawis 298, d. 279"}
+  - {books: [173], rawi: 30939, note: "Ibn Waddah: rawis 280, d. 287"}
+  - {books: [290], rawi: 45108, note: "al-Kindi: rawis 358, d. 350"}
+  - {books: [293], rawi: 51024, note: "al-Khawlani: rawis 370, recorded 365"}
+
+# The transmitter a book's own title names («رواية …»), for the `recension` dating variant only: the text as it
+# reached us was fixed no later than his death (`rawis.death_year`).
+recensions:
+  - {books: [8], rawi: 33887, note: "the Muwatta', Yahya al-Laythi"}
+  - {books: [25], rawi: 27627, note: "the Muwatta', Muhammad b. al-Hasan al-Shaybani"}
+  - {books: [26], year: 242, note: "the Muwatta', Abu Mus'ab al-Zuhri (d. 242)"}
+  - {books: [28], rawi: 12565, note: "al-Sunan al-Ma'thura, al-Muzani"}
+
+# Books that gather earlier, mostly lost books and quote them (zawa'id, biographical dictionaries, mashyakhat):
+# their compiler's year bounds the copying, not the writing. Listed so the report can show how much of the late
+# record they are; the `no_quoting_books` variant drops them.
+quoting:
+  - {books: [40, 41, 42, 58, 59], kind: zawaid, note: "zawa'id of earlier, partly lost musnads"}
+  - {books: [303, 305, 306, 310, 311, 314, 316], kind: biographical, note: "Ibn 'Asakir, al-Rafi'i, al-Dhahabi, Ibn al-Najjar, Ibn al-Athir, al-Mizzi"}
+  - {books: [78, 80, 81, 82, 83, 84], kind: mashyakha, note: "later teachers' registers"}
+  - {books: [57], kind: rearrangement, note: "Musnad al-Shafi'i rearranged by Sanjar"}
