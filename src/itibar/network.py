@@ -289,6 +289,55 @@ def draw(routes: list[Route], m: int, rng: np.random.Generator) -> list[Route]:
     return out
 
 
+def horizon_of(routes: list[Route], corpus: Corpus) -> int | None:
+    """The generation (tabaka) the early routes typically end in: the median, over routes, of their last
+    narrator outside a book role."""
+    ends = []
+    for r in routes:
+        roles = bundle_mod.book_roles(r.chain, corpus.books).positions
+        p = next((i for i in range(len(r.chain.rawis)) if i not in roles), None)
+        t = int(corpus.narrators.tabaka[r.chain.rawis[p]]) if p is not None else 0
+        if t > 0:
+            ends.append(t)
+    return int(np.median(ends)) if ends else None
+
+
+def horizon_kappas(gid: int, routes: list[Route], corpus: Corpus, horizon: int, source: str | None,
+                   trust: str) -> dict[str, int]:
+    """κ of the routes down to one generation (D117): each route is cut, from the Prophet down, before its first
+    narrator later than `horizon` (unknown generations are passed over), and ends there, as in `open`. A threshold
+    drops narrators, or under `attested` any route whose kept part has one that fails. Early and drawn routes are
+    then judged over the same generations, so later chains cannot fail just for being longer."""
+    nar = corpus.narrators
+    B = bundle_mod.build(gid, [r.chain for r in routes], corpus)
+    info = {c.sanad_id: c for c in B.chains}
+    cut = []
+    for r in routes:
+        n, p = len(r.chain.rawis), len(r.chain.rawis) - 1
+        while p - 1 >= 0 and int(nar.tabaka[r.chain.rawis[p - 1]]) <= horizon:
+            p -= 1
+        roles = bundle_mod.book_roles(r.chain, corpus.books).positions
+        cut.append([info[r.sanad_id].nodes[q] for q in range(n - 1, p - 1, -1) if q not in roles])
+    src = source or PROPHET
+    out = {}
+    for t, o in corpus.scale.thresholds.items():
+        succ: dict[str, set[str]] = defaultdict(set)
+        for nodes in cut:
+            path = nodes[1:] if source is not None and nodes and nodes[0] == source else nodes
+            ok = [v == source or ordinal_of(B, corpus, v) >= o for v in nodes]
+            if trust == "attested" and not all(ok):
+                continue
+            if not path or (source is not None and nodes[0] == source and not ok[0]):
+                continue
+            chain_ = [src, *path, SINK]
+            good = {v for v, k in zip(nodes, ok) if k} | {src, SINK}
+            for u, v in zip(chain_, chain_[1:]):
+                if u in good and v in good:
+                    succ[u].add(v)
+        out[t] = vertex_connectivity(succ, src, SINK, {src, SINK}).value
+    return out
+
+
 # ---------------------------------------------------------------- join classes (predictions §2.5)
 
 @dataclass
@@ -610,15 +659,24 @@ def draw_rows(base: dict, gid: int, recs: list[Rec], W: World, source: str | Non
             continue
         E = measure(early)
         rng = np.random.default_rng([int(cfg["seed"]), gid, base["companion"] + 1, int(t)])
-        D = [measure(draw(routes, m, rng)) for _ in range(int(cfg["draws"]))]
+        picks = [draw(routes, m, rng) for _ in range(int(cfg["draws"]))]
+        D = [measure(p) for p in picks]
+        H = horizon_of(early, W.oral)
+        hk = (lambda rs: horizon_kappas(gid, rs, W.oral, H, source, W.trust)) if H is not None else None
+        he = hk(early) if hk else None
+        hd = [hk(p) for p in picks] if hk else None
         row = {**base, "cutoff": int(t), "n_early": m, "n_routes": len(routes),
                "n_books_early": len({r.book_id for r in early}), "n_books": len({r.book_id for r in routes}),
-               "comp_early": E["comp"], "comp_draws": float(np.mean([d["comp"] for d in D]))}
+               "comp_early": E["comp"], "comp_draws": float(np.mean([d["comp"] for d in D])), "horizon": H,
+               "length_early": float(np.mean([len(r.chain.rawis) for r in early])),
+               "length_draws": float(np.mean([np.mean([len(r.chain.rawis) for r in p]) for p in picks]))}
         for name in th:
             row[f"k_early_{name}"] = E["k"][name][0]
             row[f"o_early_{name}"] = E["k"][name][1]
             row[f"k_draws_{name}"] = float(np.mean([d["k"][name][0] for d in D]))
             row[f"o_draws_{name}"] = float(np.mean([d["k"][name][1] for d in D]))
+            row[f"h_early_{name}"] = he[name] if he else None
+            row[f"h_draws_{name}"] = float(np.mean([x[name] for x in hd])) if hd else None
             row[f"moved_early_{name}"] = (E["cl"][name] != whole["cl"][name]) if E["cl"][name] else None
             valid = [d["cl"][name] != whole["cl"][name] for d in D if d["cl"][name]]
             row[f"moved_draws_{name}"] = float(np.mean(valid)) if valid else None

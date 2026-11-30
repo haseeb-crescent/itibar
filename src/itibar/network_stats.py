@@ -192,7 +192,7 @@ def report_meta(con) -> pd.DataFrame:
 def narrator_table(con, corpus) -> pd.DataFrame:
     r = con.sql("SELECT id AS rawi_id, nickname, rank_no, tabaka, death_year, iqama, is_stub FROM rawis").df()
     nar = corpus.narrators
-    r["companion"] = [bool(nar.is_companion[i]) for i in r["rawi_id"]]
+    r["is_companion"] = [bool(nar.is_companion[i]) for i in r["rawi_id"]]
     r["region"] = [region_of(x) for x in r["iqama"]]
     return r.set_index("rawi_id")
 
@@ -224,7 +224,7 @@ def link_pairs(run: Run, unit: str, variant: str = "base", min_chains: int = 0) 
         keep = u.loc[u["n_dated"] >= min_chains, N.KEY]
         d = d.merge(keep, on=N.KEY)
     d["rawi_id"] = d["node"].str[1:].astype(int)
-    d = d.join(run.rawi[["death_year", "tabaka", "companion", "region"]], on="rawi_id")
+    d = d.join(run.rawi[["death_year", "tabaka", "is_companion", "region"]], on="rawi_id")
     return d.join(run.meta, on="group_id")
 
 
@@ -249,7 +249,7 @@ def _standardised(t: np.ndarray, k: int) -> np.ndarray:
 
 def p2(run: Run, unit: str = "G", variant: str = "base", min_chains: int = 0, law: str = "law") -> tuple[Est, dict]:
     d = link_pairs(run, unit, variant, min_chains)
-    d = d[~d["companion"].fillna(False).astype(bool) & d[law].notna()]
+    d = d[~d["is_companion"].fillna(False).astype(bool) & d[law].notna()]
     known = d[d["region"].notna() & (d["tabaka"] >= 2)]
     L, iraq = known[law].astype(bool), known["region"] == "iraq"
     cols = {}
@@ -276,12 +276,14 @@ def p3(run: Run, unit: str, threshold: str, cutoff: int, min_n: int = 0) -> Est:
     return boot(s.to_numpy(), lambda t: (t[:, 0] - t[:, 1]) / t[:, 2])
 
 
-def p4(run: Run, unit: str, threshold: str, cutoff: int, opened: bool = False, min_n: int = 0) -> Est:
+def p4(run: Run, unit: str, threshold: str, cutoff: int, opened: bool = False, min_n: int = 0,
+       kind: str | None = None) -> Est:
+    """`kind`: k (κ, scored), o (open) or h (the same-horizon benchmark, added after the first results, D117)."""
     d = run.unit("draws", unit)
     if not len(d):
         return NAN
-    k = "o" if opened else "k"
-    d = d[(d["cutoff"] == cutoff) & (d["n_routes"] >= min_n)]
+    k = kind or ("o" if opened else "k")
+    d = d[(d["cutoff"] == cutoff) & (d["n_routes"] >= min_n) & d[f"{k}_early_{threshold}"].notna()]
     return ratio(d[f"{k}_early_{threshold}"], d[f"{k}_draws_{threshold}"], d)
 
 
@@ -514,12 +516,12 @@ def filter_table(run: Run) -> pd.DataFrame:
     out["students"] = out["students"].fillna(0)
     out["solitude"] = st["only"] / st["links"]
     out["log_reports"] = np.log(out["reports"])
-    out = out.join(run.rawi[["rank_no", "tabaka", "companion", "nickname"]])
+    out = out.join(run.rawi[["rank_no", "tabaka", "is_companion", "nickname"]])
     p = paths.OUT_DIR / "narrators.parquet"
     if p.exists():
         n = pd.read_parquet(p, columns=["rawi_id", "groups_on_path", "groups_cut_all"]).set_index("rawi_id")
         out["cut_rate"] = n["groups_cut_all"] / n["groups_on_path"].where(n["groups_on_path"] > 0)
-    out = out[~out["companion"].fillna(True).astype(bool) & out["rank_no"].between(2, 12) & (out["reports"] >= 5)]
+    out = out[~out["is_companion"].fillna(True).astype(bool) & out["rank_no"].between(2, 12) & (out["reports"] >= 5)]
     return out
 
 
@@ -535,7 +537,10 @@ def p11(run: Run) -> dict[str, Est]:
     if "cut_rate" in f:
         out["cut_rate"] = rho(f, "rank_no", "cut_rate")
         out["cut_rate_partial"] = rho(f, "rank_no", "cut_rate", "log_reports")
-    out["tadlis"] = rho(tadlis_table(), "tier", "muanan_share")
+    td = tadlis_table()
+    out["tadlis"] = rho(td, "tier", "muanan_share")
+    if len(td):                              # added after the results (D118): generation explains much of «عن»
+        out["tadlis_partial"] = rho(td.join(run.rawi["tabaka"]), "tier", "muanan_share", "tabaka")
     return out
 
 
@@ -627,6 +632,8 @@ def evaluate(run: Run) -> tuple[list[dict], list[dict]]:
                     ns.append(e.n)
                     if test == "P4":
                         stat(test, "open κ, early ÷ draws", p4(run, u, t, c, opened=True), u, t, c)
+                        stat(test, "same-horizon κ, early ÷ draws (added after the results)",
+                             p4(run, u, t, c, kind="h"), u, t, c)
             every = _all(up.values())
             none_ = _all(neg(x) for x in up.values())
             at = lambda th: [up[th, c] for c in cuts]                       # noqa: E731
@@ -717,7 +724,9 @@ def evaluate(run: Run) -> tuple[list[dict], list[dict]]:
     # P11: the filter
     e11 = p11(run)
     for k, e in e11.items():
-        stat("P11", f"ρ(level, {k})" if k != "tadlis" else "ρ(tadlīs tier, share of «عن»)", e, "narrators")
+        label = {"tadlis": "ρ(tadlīs tier, share of «عن»)",
+                 "tadlis_partial": "ρ(tadlīs tier, share of «عن»), given generation (added after the results)"}
+        stat("P11", label.get(k, f"ρ(level, {k})"), e, "narrators")
     a, b, c = e11["students_partial"], e11["solitude_partial"], e11["tadlis"]
     claims = {"C": both(a.lower(RHO), b.higher(RHO), c.higher(RHO)),
               "S": both(a.same(RHO), b.same(RHO), c.same(RHO))}

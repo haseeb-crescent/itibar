@@ -263,3 +263,17 @@ def test_a_common_link_made_by_copying_hands_over_to_the_next_man_down(world):
     oral = N.common_links(7, [r.oral for r in recs(world, chs)], world.oral)
     assert all(r["reason"] in N.EXCEPTIONS for r in rows)
     assert {r["node"] for r in rows} == set(oral) - set(full)
+
+
+def test_same_horizon_kappa_ignores_what_comes_after_the_horizon(world):
+    """A later chain is not judged on generations the early chains never reach (D117): a weak narrator below the
+    horizon (17, tabaka 9, level 4) costs the drawn route nothing; one above it (12, tabaka 4, level 8) does."""
+    short = chain(1, 20, 15, 11, 10, 1)
+    long_ok = chain(4, 23, 17, 16, 13, 2)                              # 17 is below the horizon 5; 16 (tabaka 8) too
+    weak_above = chain(4, 23, 17, 16, 12, 3)
+    rs = N.distinct_routes(recs(world, [short, long_ok, weak_above]), world.tl)
+    H = N.horizon_of([r for r in rs if r.year == 150], world.oral)
+    assert H == 5
+    k = N.horizon_kappas(7, rs, world.oral, H, None, "node")
+    assert (k["all"], k["thiqa_up"]) == (3, 2)
+    assert N.kappas(7, [r.chain for r in rs], world.oral)["thiqa_up"][0] == 1       # on whole chains only `short` is left
