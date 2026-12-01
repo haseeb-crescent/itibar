@@ -246,3 +246,124 @@ def test_pr7_every_claim_span_is_in_its_hadith_text(con):
     bad = [(h, s) for h, s, a, b in zip(v["hadith_id"], v["span"], v["span_start"], v["span_end"])
            if s not in (nass.get(h) or "") or (nass.get(h) or "")[int(a):int(b)] != s]
     assert not bad, bad[:5]
+
+
+# ---------------------------------------------------------------- the network over time (docs/prompts/network.md)
+
+@pytest.fixture(scope="session")
+def network():
+    """out/network's default tables (the variants are not needed for the gates)."""
+    import pandas as pd
+
+    from itibar import network as N
+    d = N.out_dir()
+    if not (d / "units.parquet").exists():
+        pytest.skip(f"no {d} (run `make network`)")
+    return {t: pd.read_parquet(d / f"{t}.parquet") for t in N.TABLES}
+
+
+def test_network_every_chain_has_a_first_written_year_or_a_reason(network, chains_table):
+    c = network["chains"]
+    assert set(c["sanad_id"]) == set(chains_table["sanad_id"]) and c["sanad_id"].is_unique
+    dated = c["first_written"].notna()
+    assert c.loc[~dated, "undated_reason"].notna().all() and c.loc[dated, "undated_reason"].isna().all()
+    assert set(c["written_basis"]) <= {"book", "addition", "undated"}
+
+
+def test_network_every_book_is_dated_or_has_a_reason(con):
+    import pandas as pd
+
+    from itibar import paths, timeline as T
+    b = pd.read_parquet(paths.OUT_DIR / "books.parquet")
+    assert set(b["book_id"]) == {r[0] for r in con.execute("SELECT id FROM books").fetchall()}
+    assert (b["year"].notna() ^ b["undated_reason"].notna()).all()
+    cited = T.cited()["cited"]
+    corrected = b[b["correction"].notna()]
+    assert set(corrected["book_id"]) == set(cited)
+    have = {json.loads(x)["key"] for x in
+            (paths.ROOT / "lists/source/network_quotes.jsonl").read_text(encoding="utf-8").splitlines()}
+    for bid, e in cited.items():
+        assert set(e["quotes"]) <= have, (bid, e["quotes"])
+        assert e["quotes"] or e.get("basis") in ("rawis", "edition"), f"book {bid} is corrected with no source"
+
+
+def test_network_join_classes_partition_the_later_chains(network):
+    from itibar import network as N
+    c, j, u = network["chains"], network["joins"], network["units"]
+    g = u[u["unit"] == "G"].set_index("group_id")["earliest"]
+    later = c[c["first_written"].notna() & (c["first_written"] > c["group_id"].map(g))]
+    jg = j[j["unit"] == "G"]
+    assert set(jg["sanad_id"]) == set(later["sanad_id"]) and jg["sanad_id"].is_unique
+    assert set(j["cls"]) | set(j["cls_departure"]) <= set(N.CLASSES)
+    assert not j.duplicated(["unit", "group_id", "companion", "sanad_id"]).any()
+    assert not j.loc[j["unit"] == "K", "cls"].isin(["d", "e"]).any()      # a new companion exists only in a group
+
+
+def test_network_oral_common_links_are_full_ones_or_explained(network):
+    """The brief's gate (oral-only common links are a subset of all common links) cannot hold as written: without
+    book copying the next man down can become the uppermost. Each exception has one of three named reasons, and
+    unambiguous passages (same_link) never make a branch the full bundle lacks (D116)."""
+    from itibar import network as N
+    d, x = network["links"], network["exceptions"]
+    d = d[d["unit"] == "G"]
+    pairs = {v: set(zip(g["group_id"], g["node"])) for v, g in d.groupby("variant")}
+    for rule, variant in (("report", "base"), ("same_link", "same_link")):
+        e = x[x["rule"] == rule] if len(x) else x
+        listed = set(zip(e["group_id"], e["node"])) if len(x) else set()
+        assert pairs.get(variant, set()) - pairs.get("full", set()) == listed
+    if len(x):
+        assert set(x["reason"]) <= set(N.EXCEPTIONS)
+        assert not ((x["rule"] == "same_link") & (x["reason"] == "made_by_cut")).any()
+
+
+def test_network_kappa_over_time_reconciles_with_the_records(network, records):
+    import pandas as pd
+
+    from itibar import network as N
+    r = records[records["status"] == "ok"].set_index("group_id")
+    missing = [c for c in N.record_columns() if c not in r.columns]
+    assert not missing, f"records lack {missing} (run `make network` after `make bundles`)"
+    g = network["units"]
+    g = g[g["unit"] == "G"].set_index("group_id")
+    nothing_undated = (g["n_dated"] == g["n_chains"]).reindex(r.index)
+    for t in N.load_thresholds():
+        cols = [f"kappa_{t}_by_{c}" for c in N.cutoffs()] + [f"kappa_{t}_dated"]
+        k = r[cols].astype("Int64").astype(float)
+        assert (k.diff(axis=1).iloc[:, 1:] >= 0).all().all(), f"κ falls as books are added at {t}"
+        same = r[f"kappa_{t}"].astype(float) == k[f"kappa_{t}_dated"]
+        assert same[nothing_undated].all(), f"κ_{t} over all dated books differs from the record"
+    a = r[[f"kappa_{t}_dated" for t in N.load_thresholds()]].astype(float)
+    assert (a.diff(axis=1).iloc[:, 1:] <= 0).all().all()                    # thresholds are nested
+    assert (r["earliest_attestation"].notna() == (r["n_dated_chains"] > 0)).all()
+    counts = r[[f"n_join_{c}" for c in N.CLASSES]].sum().sum()
+    assert counts == (network["joins"]["unit"] == "G").sum()
+    assert pd.isna(records.loc[records["status"] != "ok", "earliest_attestation"]).all()
+
+
+def test_network_draws_are_like_for_like(network):
+    d = network["draws"]
+    if not len(d):
+        pytest.skip("no report is large enough for the benchmark")
+    assert ((d["n_early"] > 0) & (d["n_early"] < d["n_routes"])).all()
+    for t in ("all", "thiqa_up"):
+        # κ of the early routes cannot exceed κ of every route, nor the number of routes drawn
+        assert (d[f"k_early_{t}"] <= d["n_early"]).all() and (d[f"k_draws_{t}"] <= d["n_early"] + 1e-9).all()
+
+
+def test_network_every_prediction_is_scored(con, network):
+    """Every test of the committed predictions gets a mechanical score for each account (on the fixture, many
+    are `too few`)."""
+    import pandas as pd
+
+    from itibar import load, network_report as R, network_stats as S, paths
+    corpus = load.corpus(con)
+    books = pd.read_parquet(paths.OUT_DIR / "books.parquet").set_index("book_id")
+    run = S.Run("default", network, S.report_meta(con), S.narrator_table(con, corpus), books,
+                list(corpus.scale.thresholds))
+    stats, scores = S.evaluate(run)
+    assert {s["test"] for s in scores} == set(R.predictions()) == {f"P{i}" for i in range(1, 14)}
+    assert {s["score"] for s in scores} <= {"met", "not met", "unclear", "mixed", "too few", "none"}
+    assert all({s["account"] for s in scores if s["test"] == t} == {"S", "R", "C"} for t in R.predictions())
+    for s in stats:                                                          # an interval contains its point
+        if s["lo"] == s["lo"] and s["hi"] == s["hi"] and "median" not in s["stat"]:
+            assert s["lo"] - 1e-9 <= s["point"] <= s["hi"] + 1e-9 or s["n"] < 30, s

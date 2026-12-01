@@ -873,3 +873,113 @@ entries:
   notes: >
     The check finds what al-Dhahabi found: Muhammad b. 'Ubayd al-Makki is not a narrator of Muslim. It also lists
     Thawr b. Yazid (r2058), a narrator of al-Bukhari only, whom al-Dhahabi does not mention.
+
+# ---------------------------------------------------------------- the network over time (docs/prompts/network.md)
+# `expect: network` is computed by itibar.network_gold. Years are first-written years (config/books.yaml):
+#   earliest            the report's earliest attestation
+#   companions_first    companion -> the first year an unbroken chain ends at him (exactly these companions)
+#   kappa_by, attested_kappa_by     kappa in the books dated by a year, with the threshold dropping narrators,
+#                                   or whole chains
+#   links_by, links_by_compatible   oral-only common links in the books dated by a year; compatible leaves out
+#                                   chains with a link the continuity rule marks incompatible
+#   students_first      students of `of` who hear from `above` through him -> the first year
+#   through             every unbroken chain from these companions has this [student, teacher] link
+#   routes              each selected route's date and join class, pinned in network_routes.csv (committed book
+#                       rule, and `same_link`)
+
+- id: network-innama-outside-umar
+  group_id: 319
+  title: "إنما الأعمال بالنيات — the routes not through 'Umar"
+  class: network
+  source:
+    - {work: "A'lam al-Hadith 1/110-111 (Shamela 16946/14, /15)", author: "al-Khattabi", confidence: high,
+       url: "https://shamela.ws/book/16946/14",
+       claim: "هذا الخبر لم يصح مسندا عن النبي - صلى الله عليه وسلم - إلا من رواية عمر بن الخطاب"}
+    - {work: "al-'Ilal 2/264, no. 362 (Shamela 1350/890)", author: "Ibn Abi Hatim, from his father", confidence: high,
+       url: "https://shamela.ws/book/1350/890", claim: "on the route Nuh b. Habib - 'Abd al-Majid - Malik - Zayd b.
+       Aslam: «هذا حديثٌ باطلٌ ليس له أصلٌ»"}
+    - {work: "al-Irshad, quoted in al-Munawi, al-Yawaqit wa-l-Durar 1/332 (Shamela 5979/220)", author: "al-Khalili",
+       confidence: medium, url: "https://shamela.ws/book/5979/220", claim: "blames 'Abd al-Majid"}
+  scope: {threshold: all}
+  expect:
+    network:
+      earliest: 179
+      companions_first: {5913: 179, 3260: 430, 4883: 570, 720: 571}   # 'Umar, Abu Sa'id, Ibn 'Abbas, Anas
+      through: {link: [7950, 5184], companions: [3260], chains: 8}      # Nuh b. Habib from 'Abd al-Majid
+      kappa_by: {405: {thiqa_up: 1}, 458: {thiqa_up: 2}}
+      attested_kappa_by: {458: {thiqa_up: 1}}
+      routes: {not_companion: 5913}
+  notes: >
+    Read by hand before any corpus test. The critics disagree about who made the mistake: al-Khalili blames 'Abd
+    al-Majid, and al-Khattabi reports that some blame Nuh b. Habib. The corpus cannot settle it, because all 8
+    unbroken chains have Nuh hearing from 'Abd al-Majid. None is recorded before 430. The second line at thiqa_up by 458 is a splice: no chain records it (DECISIONS
+    D110). The default book rule calls later copies of the Abu Sa'id route book transmission; same_link does not.
+
+- id: network-talab-al-ilm
+  group_id: 392
+  title: "طلب العلم فريضة على كل مسلم — many weak routes"
+  class: network
+  source:
+    - {work: "Shu'ab al-Iman 3/194 (Shamela 10660/1351)", author: "al-Bayhaqi", confidence: high,
+       url: "https://shamela.ws/book/10660/1351",
+       claim: "هذا حديث متنه مشهور، وإسناده ضعيف. وقد روي من أوجه كلها ضعيف"}
+  scope: {threshold: all}
+  expect:
+    network:
+      earliest: 275
+      companions_first: {720: 275, 5079: 307, 3260: 340, 1336: 360, 4883: 360, 396: 379, 2069: 381, 4967: 402, 660: 430, 5722: 463, 4396: 650}
+      kappa_by: {261: {all: 0}, 303: {all: 1}, 360: {all: 4}, 405: {all: 6}, 458: {all: 9, thiqa_up: 0}}
+      routes: all
+
+- id: network-man-kadhaba-by-261
+  group_id: 1
+  title: "من كذب علي متعمدا — kappa in the books dated by 261"
+  class: network
+  source:
+    - {work: "Nazm al-Mutanathir, entry 2 (Shamela 7016, printed p. 28)", author: "al-Kattani", confidence: high,
+       url: "https://shamela.ws/book/7016/27", claim: "listed as mutawatir"}
+  scope: {threshold: all}
+  expect:
+    network:
+      kappa_by: {261: {all: 17, thiqa_up: 10}}
+      attested_kappa_by: {261: {all: 17, thiqa_up: 8}}
+
+- id: network-juynboll-ayyub-dive
+  group_id: 44
+  title: "زكاة الفطر — Juynboll's dive, Nafi' -> Ayyub -> Hammad b. Zayd"
+  class: network
+  source:
+    - {work: "\"Nafi', the Mawla of Ibn 'Umar, and his Position in Muslim Hadith Literature\", Der Islam 70 (1993), 228-231",
+       author: "G. H. A. Juynboll", confidence: medium, claim: "the strand via Ayyub is a dive by Hammad b. Zayd
+       (read through Motzki, not in the original)"}
+    - {work: "\"Whither Hadith Studies?\", in Analysing Muslim Traditions (Brill, 2010), 75-80",
+       author: "H. Motzki", confidence: high, claim: "Ayyub's other pupils in earlier books: Ma'mar ('Abd al-Razzaq),
+       Ibn 'Uyayna (al-Humaydi), Ibn 'Ulayya (Ahmad)"}
+  scope: {threshold: all}
+  expect:
+    network:
+      earliest: 179
+      students_first: {of: 746, above: 7863, years: {7633: 211, 3443: 219, 1003: 241, 2491: 256}}
+      routes: {through: [746, 7863]}      # Ayyub from Nafi'
+  notes: >
+    The dates agree with Motzki's counter-examples, which he says make the dive improbable. They say when each route was first written, not who first told it.
+
+- id: network-cook-la-taktubu
+  group_id: 1855
+  title: "لا تكتبوا عني — Cook's example, Hammam b. Yahya or Zayd b. Aslam"
+  class: network
+  source:
+    - {work: "\"The Opponents of the Writing of Tradition in Early Islam\", Arabica 44 (1997), sections 14-17",
+       author: "M. Cook", confidence: high, claim: "upper chain Abu Sa'id - 'Ata' - Zayd b. Aslam; below him nearly
+       always Hammam b. Yahya, the common link for those who follow Schacht's method; Schoeler, treating this
+       tradition as one of three variants of one, finds Zayd"}
+  scope: {threshold: all}
+  expect:
+    network:
+      earliest: 241
+      links_by: {303: [r8097], 360: [r8097], 405: [r8097], 458: [r3122]}
+      links_by_compatible: {405: [r8097], 458: [r8097]}
+      routes: all
+  notes: >
+    One chain, in al-Bayhaqi's Madkhal, moves the common link from Hammam to Zayd: 'Affan (d. 220) hears directly
+    from Zayd (d. 136), so a name was dropped. Without chains like it, Hammam is still the link by 458.

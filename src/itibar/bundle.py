@@ -118,6 +118,32 @@ class Bundle:
         e.occurrences.append(occ)
 
 
+@dataclass(frozen=True)
+class BookRoles:
+    """Who holds a book role in one chain: its book's transmitter at pos 0, or its compiler (at pos 0, or at pos 1
+    after the transmitter)."""
+    transmitter_at_pos0: bool
+    compiler_at_pos0: bool
+    compiler_pos: int | None
+
+    @property
+    def positions(self) -> set[int]:
+        out = {0} if (self.compiler_at_pos0 or self.transmitter_at_pos0) else set()
+        if self.compiler_pos == 1:
+            out.add(1)
+        return out
+
+
+def book_roles(ch: Chain, books) -> BookRoles:
+    r = ch.rawis
+    crawi = books.compiler_rawi.get(ch.book_id)
+    trawi = books.transmitter_rawi.get(ch.book_id)
+    transmitter = trawi is not None and r[0] == trawi
+    compiler = (not transmitter) and crawi == r[0]
+    pos = 0 if compiler else (1 if transmitter and len(r) > 1 and r[1] == crawi else None)
+    return BookRoles(transmitter, compiler, pos)
+
+
 def build(group_id: int, chains: list[Chain], corpus: Corpus) -> Bundle:
     from itibar import unnamed
     nar, books = corpus.narrators, corpus.books
@@ -161,14 +187,10 @@ def build(group_id: int, chains: list[Chain], corpus: Corpus) -> Bundle:
                     has_stub = True
             nodes.append(nid)
         # book roles in this chain
-        crawi = books.compiler_rawi.get(ch.book_id)
-        trawi = books.transmitter_rawi.get(ch.book_id)
-        transmitter_at_pos0 = trawi is not None and r[0] == trawi
-        compiler_at_pos0 = (not transmitter_at_pos0) and crawi == r[0]
-        compiler_pos = 0 if compiler_at_pos0 else (1 if transmitter_at_pos0 and n > 1 and r[1] == crawi else None)
-        role_pos = {0} if (compiler_at_pos0 or transmitter_at_pos0) else set()
-        if compiler_pos == 1:
-            role_pos.add(1)
+        roles = book_roles(ch, books)
+        transmitter_at_pos0, compiler_at_pos0, compiler_pos = (roles.transmitter_at_pos0, roles.compiler_at_pos0,
+                                                               roles.compiler_pos)
+        role_pos = roles.positions
         if compiler_at_pos0:
             B.compiler_rawi_nodes.add(nodes[0])
         if transmitter_at_pos0:

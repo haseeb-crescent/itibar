@@ -1,0 +1,30 @@
+panel,label,series,value,n
+by period,≤200,dives,0.5,28
+by period,201–261,dives,0.4117647058823529,272
+by period,262–303,dives,0.5,238
+by period,304–360,dives,0.5925324675324676,616
+by period,361–405,dives,0.6161137440758294,211
+by period,406–458,dives,0.652014652014652,273
+by period,>458,dives,0.6391509433962265,424
+by period,≤200,through a common link,0.21828695337911094,2767
+by period,201–261,through a common link,0.1398921743732222,60468
+by period,262–303,through a common link,0.20367386400257814,37236
+by period,304–360,through a common link,0.2619980703029148,83951
+by period,361–405,through a common link,0.3344865338296475,22835
+by period,406–458,through a common link,0.3042651801542043,46821
+by period,>458,through a common link,0.44247843935970466,62846
+by book,"Musnad (al-Bazzār), vols 10–13",named,0.004311672312904219,3247
+by book,Musnad (al-Bazzār),named,0.0055248618784530384,4163
+by book,al-Muʿjam al-Kabīr (al-Ṭabarānī),named,0.009516720718804828,18809
+by book,al-Muʿjam al-Ṣaghīr (al-Ṭabarānī),named,0.01107011070110701,1084
+by book,al-Muʿjam al-Awsaṭ (al-Ṭabarānī),named,0.015158924205378973,8180
+by book,Akhlāq al-Nabī (Abū al-Shaykh),other,0.01532033426183844,718
+by book,al-Zuhd (Hannād b. al-Sarī),other,0.015584415584415584,385
+by book,Tārīkh Jurjān (al-Sahmī),other,0.017578125,512
+by book,al-Adab al-Mufrad (al-Bukhārī),other,0.018396846254927726,761
+by book,Amālī (Ibn Manda),other,0.019650655021834062,458
+by book,Musnad al-Shihāb (al-Quḍāʿī),other,0.020066889632107024,1196
+by book,ʿAmal al-Yawm wa-l-Layla (Ibn al-Sunnī),other,0.021164021164021163,567
+by book,Amthāl al-Ḥadīth (Abū al-Shaykh),other,0.031746031746031744,315
+by book,Musnad Abī Ḥanīfa (al-Ḥaṣkafī),other,0.03398058252427184,412
+by book,Musnad al-Rabīʿ (al-Warijlānī's arrangement),other,0.06345733041575492,457

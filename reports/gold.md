@@ -60,6 +60,11 @@ the column after it names the first hypothesis attaining it.
 | tirmidhi-wafi-al-bab-siblings | 9736 | critic-wafi | yes | 4 (4) | 1 | 0 | 0 | 0 | 1 | unmerged | 1 | سمرة بن جندب الفزاري, الحسن البصري, إسماعيل بن مسلم المكي |
 | hakim-shart-shaykhayn-holds | 13468 | critic-shart | yes | 3 (3) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | أبو هريرة الدوسي, سليمان بن مهران الأعمش, محمد بن ميمون المروزي |
 | hakim-shart-corrected-by-dhahabi | 437 | critic-shart | yes | 243 (243) | 15 | 14 | 10 | 6 | 12 | nocompat | 18 |  |
+| network-innama-outside-umar | 319 | network | yes | 356 (356) | 4 | 4 | 2 | 2 | 4 | unmerged | 4 |  |
+| network-talab-al-ilm | 392 | network | yes | 144 (144) | 11 | 7 | 2 | 2 | 10 | nocompat | 11 |  |
+| network-man-kadhaba-by-261 | 1 | network | yes | 1690 (1690) | 63 | 55 | 34 | 22 | 60 | nocompat | 66 |  |
+| network-juynboll-ayyub-dive | 44 | network | yes | 741 (741) | 15 | 13 | 10 | 7 | 12 | nocompat | 18 |  |
+| network-cook-la-taktubu | 1855 | network | yes | 52 (52) | 2 | 2 | 1 | 1 | 2 | unmerged | 2 |  |
 
 ## Bucket-2 mechanisms (scoped values)
 
@@ -120,6 +125,11 @@ both rulesets for the group's v2 chain; for chain-level entries, the selected ch
 | tirmidhi-wafi-al-bab-siblings | gharib_mutlaq | gharib_mutlaq | [1, 3, 5, 8, 9] | False | fatal → 3 | fatal → 3 |  |
 | hakim-shart-shaykhayn-holds | gharib_mutlaq | gharib_mutlaq | [1, 5, 7, 11, 12] | False | daif → 2 | daif → 2 |  |
 | hakim-shart-corrected-by-dhahabi | mutawatir_count | mashhur | [] | False | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
+| network-innama-outside-umar | mashhur | gharib_nisbi | [4, 5] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
+| network-talab-al-ilm | mutawatir_count | mashhur | [] | False | hasan_li_ghayrihi → 1 | hasan_li_ghayrihi → 1 |  |
+| network-man-kadhaba-by-261 | mutawatir_count | mutawatir_count | [] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
+| network-juynboll-ayyub-dive | mutawatir_count | mashhur | [] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
+| network-cook-la-taktubu | aziz | gharib_nisbi | [2, 4, 5] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
 
 ## Whole-group records
 
@@ -175,3 +185,8 @@ both rulesets for the group's v2 chain; for chain-level entries, the selected ch
 - **tirmidhi-wafi-al-bab-siblings** (group 9736, whole group): n_chains=4, kappa_all=1, kappa_above_matruk=0, kappa_saduq_up=0, kappa_thiqa_up=0, kappa_nocompat_all=1, kappa_lower_all=1, kappa_lower_source_all=unmerged, companions=1, sahaba_qty=2
 - **hakim-shart-shaykhayn-holds** (group 13468, whole group): n_chains=3, kappa_all=1, kappa_above_matruk=1, kappa_saduq_up=1, kappa_thiqa_up=1, kappa_nocompat_all=1, kappa_lower_all=1, kappa_lower_source_all=unmerged, companions=1, sahaba_qty=1
 - **hakim-shart-corrected-by-dhahabi** (group 437, whole group): n_chains=243, kappa_all=15, kappa_above_matruk=14, kappa_saduq_up=10, kappa_thiqa_up=6, kappa_nocompat_all=12, kappa_lower_all=12, kappa_lower_source_all=nocompat, companions=18, sahaba_qty=19
+- **network-innama-outside-umar** (group 319, whole group): n_chains=356, kappa_all=4, kappa_above_matruk=4, kappa_saduq_up=2, kappa_thiqa_up=2, kappa_nocompat_all=4, kappa_lower_all=4, kappa_lower_source_all=unmerged, companions=4, sahaba_qty=5
+- **network-talab-al-ilm** (group 392, whole group): n_chains=144, kappa_all=11, kappa_above_matruk=7, kappa_saduq_up=2, kappa_thiqa_up=2, kappa_nocompat_all=10, kappa_lower_all=10, kappa_lower_source_all=nocompat, companions=11, sahaba_qty=13
+- **network-man-kadhaba-by-261** (group 1, whole group): n_chains=1690, kappa_all=63, kappa_above_matruk=55, kappa_saduq_up=34, kappa_thiqa_up=22, kappa_nocompat_all=60, kappa_lower_all=60, kappa_lower_source_all=nocompat, companions=66, sahaba_qty=68
+- **network-juynboll-ayyub-dive** (group 44, whole group): n_chains=741, kappa_all=15, kappa_above_matruk=13, kappa_saduq_up=10, kappa_thiqa_up=7, kappa_nocompat_all=12, kappa_lower_all=12, kappa_lower_source_all=nocompat, companions=18, sahaba_qty=23
+- **network-cook-la-taktubu** (group 1855, whole group): n_chains=52, kappa_all=2, kappa_above_matruk=2, kappa_saduq_up=1, kappa_thiqa_up=1, kappa_nocompat_all=2, kappa_lower_all=2, kappa_lower_source_all=unmerged, companions=2, sahaba_qty=2
