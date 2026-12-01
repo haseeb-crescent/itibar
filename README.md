@@ -37,8 +37,9 @@ The gold set holds 22 structural cases like this from the classical literature: 
 classical works trace through specific narrators, and *mutawatir* reports carried by ten or more
 companions; 22 more test the corroborated grade, the number class, the classical lists, the rules
 on tadlīs, the unnamed companion and narrators whose standing depends on the link; 8 more are the critics' own claims
-quoted from the texts (al-Ṭabarānī's tafarrud, al-Tirmidhī's ḥasan gharīb, ḥasan ṣaḥīḥ and «وفي الباب», al-Ḥākim's
-«على شرط» and al-Dhahabī's correction of it). The test suite asserts every one, the narrow cases down to the exact narrators.
+quoted from the texts quoted from the texts (al-Ṭabarānī's tafarrud, al-Tirmidhī's ḥasan gharīb, ḥasan ṣaḥīḥ and «وفي الباب», al-Ḥākim's
+«على شرط» and al-Dhahabī's correction of it); 5 more check the network over time, two of them against a dispute in
+Western scholarship. The test suite asserts every one, the narrow cases down to the exact narrators.
 
 ### What it finds
 
@@ -56,7 +57,10 @@ hearing), and decomposes the remaining disagreement with the recorded grades by 
 chain by chain, with the group taking its best chain ([reports/source_grade.md](reports/source_grade.md)) — and tests the
 machinery against the classical critics' own claims in the texts: al-Ṭabarānī's «no one narrated it from X but Y», al-Bazzār's
 «we know it only by this route», al-Tirmidhī's ḥasan, gharīb and «وفي الباب» lists, al-Ḥākim's «on the condition of the two
-Shaykhs» ([reports/verdicts.md](reports/verdicts.md)). **Next:** aligning each report's text variants against its chains. The
+Shaykhs» ([reports/verdicts.md](reports/verdicts.md)). The network PR dates every chain by the book that first wrote it
+down, separates oral transmission from the copying of books, and tests what three accounts of hadith transmission
+predict about the network ([reports/network.md](reports/network.md)). The predictions were committed first
+([reports/network_predictions.md](reports/network_predictions.md)). **Next:** aligning each report's text variants against its chains. The
 end products are an open dataset, a paper, and a queryable site.
 
 ## Technical summary
@@ -82,7 +86,7 @@ The build briefs are [docs/prompts/bucket-1.md](docs/prompts/bucket-1.md), its c
 [docs/prompts/pr-2.md](docs/prompts/pr-2.md), [docs/prompts/bucket-2.md](docs/prompts/bucket-2.md), its
 corrections in [docs/prompts/pr-5.md](docs/prompts/pr-5.md), [docs/prompts/pr-6.md](docs/prompts/pr-6.md) (the
 unnamed companion, conditional narrators, the residue) and [docs/prompts/pr-7.md](docs/prompts/pr-7.md) (the recorded
-grade decoded, the critics' own verdicts); records carry `structure_version` (now 5) and
+grade decoded, the critics' own verdicts); the network brief is [docs/prompts/network.md](docs/prompts/network.md); records carry `structure_version` (now 5) and
 `derive_version` (now 5), both in `config/structure.yaml`. Every choice the data or the sources forced that the briefs did not settle
 is in [DECISIONS.md](DECISIONS.md); the source audit is [reports/audit.md](reports/audit.md);
 gold-set results are [reports/gold.md](reports/gold.md); the disagreement with the recorded grades, tagged by
@@ -98,7 +102,7 @@ shāhid overlap floor is [reports/shahid_inspection.md](reports/shahid_inspectio
 Browse [itibar on GitHub Pages](https://haseeb-crescent.github.io/itibar/). It is written for a reader who knows
 no hadith terminology and wants to know, within a minute, how a report reached the books — with every number
 and receipt one click further down for anyone checking the work ([docs/prompts/site-ux.md](docs/prompts/site-ux.md),
-DECISIONS D97–D106).
+DECISIONS D97–D105, D122).
 
 * **Search** in English or Arabic: a few words of the hadith, a narrator's name, a book, or a book and number
   ("Bukhari 1"). Results carry the English title, the Arabic opening, the major collections, the independent
@@ -123,7 +127,7 @@ DECISIONS D97–D106).
 * **English.** Titles, texts, names, places and book titles in English come from `translations/` (D102), always
   beside the Arabic and labelled as machine translation; human translations from HadeethEnc.com take precedence
   where they match a report (D101). Every report and narrator on the
-  site is translated (D106): each row records the model that made it; the items the translators were unsure of are
+  site is translated (D122): each row records the model that made it; the items the translators were unsure of are
   listed in `translations/unsure.jsonl`, and two second-pass samples in `translations/checks.parquet`. If the
   source changes, `make translate-pending` lists what is missing or stale and `make translate-import` adds it
   (`make translate` is an optional API path).
@@ -166,6 +170,9 @@ make pools     # reports/pools/mahdi.*, reports/pools/dajjal.* (the two topic-su
 make source-template  # out/source_template.parquet, reports/source_grade.md, reports/source_templates.csv (PR 7)
 make verdicts  # out/verdicts.parquet, out/critics/, reports/verdicts.md, reports/verdicts_survey.csv, fig7 (PR 7)
 make residue   # reports/residue.md, figures/fig6_residue.* (PR 6, three layers since PR 7)
+make network   # out/books.parquet, out/network/, the network columns of out/records.parquet (~7 min; needs the above)
+make network-variants  # out/network/variants/: every variant in config/structure.yaml (~40 min)
+make network-report    # the predictions scored; reports/network.md, figures/fig8–fig13
 make gold      # reports/gold.md + gold tests
 make test      # unit tests, gold set, corpus gates
 make figures   # figures/fig1_kappa.*, figures/fig2_width_by_tabaka.* (+ CSV of every plotted number)
@@ -175,7 +182,7 @@ uv run itibar pool --topic 28661          # pooled bundle: --groups g1 g2 …, -
 ```
 
 `make ci` runs the whole pipeline and test suite on the committed fixture
-(`tests/fixture/parquet`, 361 groups with the topic nodes above them and the full corpus's matn idf, 7.3 MB; regenerate with
+(`tests/fixture/parquet`, 364 groups with the topic nodes above them and the full corpus's matn idf, 7.5 MB; regenerate with
 `make fixture`) — what GitHub Actions runs, with no download. `make lists-fetch` re-downloads the
 al-Kattānī text from Shamela's public read-only MCP server (`https://mcp.shamela.ws`); its output,
 `lists/source/kattani_7016.jsonl`, is committed so `make lists` needs no network; likewise `make
@@ -949,6 +956,105 @@ al-Dhahabī's correction, not in the corpus text; one example (*Talkhīṣ*, no.
 against v1 and v2 under both rulesets and both code maps. **al-Bayhaqī's attributions** «رواه البخاري / مسلم في الصحيح عن X»
 (a family the survey found): a chain of that Ṣaḥīḥ in the same group through X.
 
+## Time and the network
+
+Definitions added for [docs/prompts/network.md](docs/prompts/network.md) (`network.version` 1; `structure` and
+`derive` are unchanged, D106). The results are in [reports/network.md](reports/network.md), and the predictions,
+committed before any test was run, in [reports/network_predictions.md](reports/network_predictions.md). Three accounts
+are tested the same way: routes added later (**S**), real transmission progressively recorded (**R**), and the
+classical critics' own, that invention happened and their ratings caught it (**C**). The classical passages below were
+fetched from Shamela and cut from the page text (`lists/source/network_quotes.jsonl`). A separate pass checks them.
+
+### 1. First written dates — `config/books.yaml`, `src/itibar/timeline.py`, `out/books.parquet`
+
+    year(book)         a cited entry in config/books.yaml, else books.author_death_year, else the compiler's
+                       rawis.death_year, else undated (with the reason, and left out of every analysis over time)
+    first_written(ch)  year(book), or for an addition (pos 0 is neither the compiler nor the book's transmitter, and
+                       died more than addition_min_gap = 5 years after year(book)) that man's death year
+    earliest(report)   the first first_written of its chains
+
+A compiler's death year is the **latest** moment a route in his book can have come into being, never a date of origin.
+The source gives a year for every book, but 19 are corrected: al-Tirmidhī's *Jāmiʿ* is given al-Bukhārī's year,
+256, instead of 279; Musnad Abī Ḥanīfa in Abū Nuʿaym's collection (d. 430) is given Abū Ḥanīfa's, 150; Musnad Zayd is
+undated (D107). Of the musnads named after Abū Ḥanīfa, al-Kattānī says «كلها تنسب إليه لكونها من حديثه وإن لم تكن من تأليفه»
+(*al-Risāla al-Mustaṭrafa*, ص ١٦, [7636/17](https://shamela.ws/book/7636/17)), and of Musnad al-Shāfiʿī
+«وليس هو من تصنيفه أيضا» (ص ١٧, [7636/18](https://shamela.ws/book/7636/18)).
+
+### 2. Oral transmission and the copying of books — `network.passage`
+
+    passage(ch)    the uppermost narrator on the chain who compiled an earlier-dated corpus book holding this report
+                   (report: the default; same_link: that book also has it from the same teacher;
+                    compiler: any such compiler, whether or not his book has the report; none)
+    oral chain     the part above him, ending in his book
+    role           ambiguous where his book has the report only from other teachers: same_link leaves those out
+
+al-Bayhaqī (d. 458) on why late chains were still heard (*Manāqib al-Shāfiʿī* ٢/ ٣٢١,
+[22797/912](https://shamela.ws/book/22797/912)):
+
+> الأحاديث التي قد صحَّت أو وقعت (١) بين الصحة والسقم - وقد دُوِّنت وكتبت في الجوامع التي جمعها أئمة أهل اعلم بالحديث، ولا يجوز أن يذهب شيء منها على جميعهم، وإن جاز أن تذهب على بعضهم؛ لضمان صاحب الشريعة حِفْظَها، فمن جاء اليوم بحديث لا يوجد عند جميعهم، لم يقبل منه، ومن جاء بحديث هو معروف عندهم، فالذي يرويه اليوم لا ينفرد بروايته، والحجة قائمة بحديثه برواية غيره
+
+and on the purpose (the same page): «والقصد من روايته والسماع منه أن يصير الحديث مُسَلْسَلاً بحدّثنا أو بأخبرنا. وتبقى هذه الكرامة التي اختصت (٢) بها هذه الأمة إلى يوم القيامة». Ibn al-Ṣalāḥ, who quotes him
+(*Muqaddima* ص ١٢١, [22870/118](https://shamela.ws/book/22870/118)), says the same of his own time (the fourteenth point of the 23rd type,
+on whose transmission is accepted, ص ١٢٠, [22870/117](https://shamela.ws/book/22870/117)):
+
+> أَعْرَضَ النَّاسُ فِي هَذِهِ الْأَعْصَارِ الْمُتَأَخِّرَةِ عَنِ اعْتِبَارِ مَجْمُوعِ مَا بَيَّنَّا مِنَ الشُّرُوطِ فِي رُوَاةِ الْحَدِيثِ وَمَشَايِخِهِ، فَلَمْ يَتَقَيَّدُوا بِهَا فِي رِوَايَاتِهِمْ، لِتَعَذُّرِ الْوَفَاءِ بِذَلِكَ عَلَى نَحْوِ مَا تَقَدَّمَ، وَكَانَ عَلَيْهِ مَنْ تَقَدَّمَ.
+وَوَجْهُ ذَلِكَ مَا قَدَّمْنَا فِي أَوَّلِ كِتَابِنَا هَذَا مِنْ كَوْنِ الْمَقْصُودِ آلَ آخِرًا إِلَى الْمُحَافَظَةِ عَلَى خِصِّيصَةِ هَذِهِ الْأُمَّةِ فِي الْأَسَانِيدِ، وَالْمُحَاذَرَةِ مِنَ انْقِطَاعِ سِلْسِلَتِهَا
+
+In criticising narrators, al-Dhahabī puts the line between early and late at 300 AH: «فالحد الفاصل بين المتقدم والمتأخر هو رأس سنة ثلثمائة» (*Mīzān al-Iʿtidāl*
+١/ ٤, [1692/4](https://shamela.ws/book/1692/4)). Aḥmad on odd routes: «لا تكتبوا هذه الأحاديث الغرائب، فإنها مناكير، وعامتها عن الضعفاء» (al-Bayhaqī,
+*al-Madkhal* ١/ ٣٣٤, [39268/424](https://shamela.ws/book/39268/424)). Ibn Rajab says, of many in his day who count
+themselves among the hadith scholars, that they chase books like these (*Sharḥ ʿIlal al-Tirmidhī* ٢/ ٦٢٤, [9552/566](https://shamela.ws/book/9552/566)): «لا يعتني بالأصول الصحاح كالكتب الستة ونحوها، ويعتني بالأجزاء الغريبة، وبمثل مسند البزار، ومعاجم الطبراني، وأفراد الدارقطني، وهي مجمع الغرائب والمناكير».
+
+C's prediction that routes first recorded in them are dives more often (P10) is our inference from this, not his claim.
+
+On the Western side, Schoeler distinguishes private notes for teaching (*hypomnēmata*) from books proper
+(*syngrammata*; *The Genesis of Literature in Islam*, 2009, 21). Borrowing W. Jaeger's formula, he describes the hadith
+collections of the 9th century as "literature of the school, for the school", published "in theory, at any rate"
+through lectures, and says one cannot yet speak of actual books (81). On his account the boundary is later and more gradual than the rule here,
+which treats every compilation as a book from its compiler on.
+
+### 3. Units, common links and κ over time
+
+Every measure is computed for the meaning group (**G**) and for the **companion report** (**K**): the group's chains
+that end at one named companion, with κ counted from him. Oral-only common links are the README's common links on
+oral chains (2.7% of them are not common links of the full bundle; each has a named reason, D116).
+`kappa_<θ>_by_<year>` in `out/records.parquet` is κ over the books dated by that year, on the full bundle. Over all
+dated books it equals the stored κ wherever no chain is undated (gated). **Adding chains never lowers κ, and can
+leave a common link where it is or move it up, but never down.** Growth is therefore guaranteed and is evidence for
+no account, so each report's early routes are compared with random draws of as many of its own routes, whole books at
+a time (predictions §2.8). `open` κ ends a line at whoever recorded it, so the number of compilers does not cap it.
+
+### 4. Where a later chain joins — `network.joins`
+
+For a chain first written after its report's earliest attestation, against the chains first written before it, where
+J is the last node it shares with them (D114, first match wins):
+
+| class | the later chain … |
+|---|---|
+| u | has no unbroken route to a companion |
+| e, d | ends at a companion new to the report, sharing some narrator (e) or nothing but the Prophet (d) |
+| a | hands on an earlier book |
+| n | joins before anything had branched (the earlier chains have no common link) |
+| b, c, s | joins at or below a common link (b), above one (c), or on a strand beside them all (s) |
+
+The brief's class (d) is part of its class (e). Here e and d together are its (e), and n, s and u are the cases its
+five classes leave undefined. No account is credited with those.
+
+### 5. What a reading of the bundles showed (D110, D116–D118)
+
+- **A threshold can make a route nobody transmitted.** Dropping a narrator at a threshold keeps the links only he
+  reported, and the union graph can join them to a compiler's edge into his own book. In «إنما الأعمال بالنيات» the
+  route the critics rejected comes back this way, as a second line of trustworthy narrators in the books dated by 458.
+  The `attested` variant applies a threshold to whole chains.
+- **A dropped name can move a common link.** One impossible link (a student hearing from a man who died before he was
+  old enough to) is enough. The `compatible` variant leaves out chains with such a link.
+- **Longer chains fail thresholds more often.** In P4 this made the early books' trusted core look larger than it was,
+  so a same-horizon version is printed beside the scored one.
+- **Some scores carry no information.** Nearly every dive is a single strand by definition (D118).
+
+The variants are in `config/structure.yaml: network.variants`. `strict` combines `same_link`, `attested` and
+`compatible`.
+
 ## Outputs
 
 | file | content |
@@ -965,6 +1071,10 @@ against v1 and v2 under both rulesets and both code maps. **al-Bayhaqī's attrib
 | `out/source_template.parquet` | one row per chain: the recorded sentence parsed (family, slots), the template code, the residual class where it differs from the record (PR 7 §1) |
 | `out/verdicts.parquet` | one row per critic's claim: book, hadith, quoted span and offsets, claim type, formula family, slots, names resolved (PR 7 §4) |
 | `out/critics/` | the claims scored: `tafarrud`, `gharib`, `words`, `shart`, `attribution`, `wafi`, `pairs` (the «وفي الباب» Dice calibration set) (PR 7 §5) |
+| `out/books.parquet` | one row per book: its compiler, the year and how it was dated (cited, recorded, `rawis`, undated), the narrator identified as the compiler, genre, reports and chains (`config/books.yaml`, D107) |
+| `out/network/` | the network over time, per meaning group and companion report: `chains` (first written, passages), `joins` (join classes), `units` (κ by cutoff), `links` and `steps` (oral-only common links, by variant and by cutoff), `exceptions`, `draws` (the random-order benchmark), `gains`, `routes` (dives), `solitude`, `tabarani`; `stats` and `scores`; `variants/<name>/` the same for each variant |
+| `out/records.parquet` (after `make network`) | adds `earliest_attestation`, `earliest_book_id`, `n_dated_chains`, κ at each threshold by each cutoff and over all dated books, and `n_join_<class>` (40 columns, `network_version`) |
+| `config/books.yaml`, `lists/source/network_quotes.jsonl` | the book dates and compilers corrected from sources; every quotation with its page text and URL |
 | `out/matn_tokens.parquet`, `out/matn_vocab.parquet` | normalized matn tokens and idf for the shāhid overlap |
 | `out/stages/<stage>/` | records and chains of each cumulative PR 5 and PR 6 stage (`make stages`) |
 | `lists/conditional.yaml`, `lists/conditional_candidates.csv`, `lists/conditional_confirmed.csv` | conditional narrator rulings in force; every proposal with its match evidence; the rows used (`auto` / `needs_review` / `human`) (PR 6 §2) |
@@ -979,12 +1089,15 @@ against v1 and v2 under both rulesets and both code maps. **al-Bayhaqī's attrib
 | `reports/residue.md` | the disagreement with the recorded grades in three layers (aggregation, chain, substance), tagged by mechanical cause, with a seeded sample of receipts (PR 6 §3, PR 7 §3) |
 | `reports/source_grade.md`, `reports/source_templates.csv` | the recorded grade decoded: template families, what the template reads, its reproduction and every residual class, the hadith and group rules (PR 7 §1–2) |
 | `reports/verdicts.md`, `reports/verdicts_survey.csv` | the critics' claims: the survey, samples, resolution, and the machinery scored against each claim type (PR 7 §4–5) |
+| `reports/network_predictions.md` | what each account predicts, with margins and scoring rules, committed before any test was run and not edited |
+| `reports/network.md` | the network results: every test with its predictions, result, robustness and limits; every score under every variant; a closing table and a plain-language conclusion |
+| `tests/gold/network_routes.csv` | the first-written year and join class of every route pinned by the network gold cases |
 | `lists/source/critics_definitions.jsonl` | the classical definitions the claims are scored against, from Shamela with page and URL, checked byte for byte |
-| `figures/` | fig1 (κ by threshold), fig2 (width by Taqrib layer 1–12), fig3 (list bins), fig4 (common-link death years), fig5 (chapter census), fig6 (the residue by layer, primary tag and direction), fig7 (the critics: tafarrud holds/fails per critic by the breaking route's book date; al-Tirmidhī's verdict classes by κ), each with a CSV |
+| `figures/` | fig1 (κ by threshold), fig2 (width by Taqrib layer 1–12), fig3 (list bins), fig4 (common-link death years), fig5 (chapter census), fig6 (the residue by layer, primary tag and direction), fig7 (the critics: tafarrud holds/fails per critic by the breaking route's book date; al-Tirmidhī's verdict classes by κ), fig8 (κ growth by threshold), fig9 (join classes by period), fig10 (oral-only common links: death years by class, law against the rest, and the book boundary), fig11 (dives against through routes, and by book), fig12 (ratings against solitude, tadlīs tiers against «عن»), fig13 (early books against random recording order), each with a CSV |
 
 ## Gates and gold set
 
-- **Gold set** (`tests/gold/gold.yaml`, 52 entries): 15 mutawatir topics from al-Kattani's *Nazm
+- **Gold set** (`tests/gold/gold.yaml`, 57 entries): 15 mutawatir topics from al-Kattani's *Nazm
   al-Mutanathir* (κ_everyone > 1 and ≥ 10 companions asserted; κ at every threshold recorded), and
   7 gharib / 'aziz / mashhur / mutaba'at cases from Ibn al-Salah, Ibn Hajar, Muslim and al-Tirmidhi,
   asserted down to the exact cut vertices (e.g. *innama al-a'mal* through 'Umar: cut vertices
@@ -1015,6 +1128,13 @@ against v1 and v2 under both rulesets and both code maps. **al-Bayhaqī's attrib
   «حسن غريب» (κ 1, 1, 0, 0) and «حسن صحيح» (κ 1 at every threshold); his «وفي الباب عن ابن مسعود وجابر وأنس» with Ibn
   Masʿūd and Anas found in the sibling groups 777 and 2652; al-Ḥākim's «على شرط الشيخين» that holds, and his «على شرط مسلم»
   for «لا طلاق ولا عتاق في إغلاق» that al-Dhahabī corrects: the check finds Muḥammad b. ʿUbayd outside Muslim, as he says.
+  The network adds 5, each read by hand before any corpus test, with the date and join class of the 279 selected
+  routes pinned in `tests/gold/network_routes.csv`: the routes of «إنما الأعمال بالنيات» outside ʿUmar (Abū Saʿīd's, which
+  Abū Ḥātim called «باطل ليس له أصل», first written in 430 and always through Nūḥ b. Ḥabīb from ʿAbd al-Majīd, the two men the critics blame); «طلب العلم فريضة» (first
+  written in 275, ten more companions by 650); «من كذب علي متعمدا» in the books dated by 261 (κ 17, thiqa and above 10);
+  Juynboll's dive in zakāt al-fiṭr (Ayyūb's other students are in earlier books, which Motzki says makes it improbable); and Cook's
+  «لا تكتبوا عني» (Hammām b. Yaḥyā is the common link in the books dated by 303, 360 and 405, and Zayd b. Aslam by 458,
+  through one chain with a dropped name).
 - **max_rank gate**: weakest link = `sanads.max_rank` for 100% of chains (577,020/577,020); with the
   book-role positions excluded as the derived grade does, every difference is a chain whose excluded
   compiler (or book transmitter and the compiler after him) is strictly its weakest narrator — the only
@@ -1024,6 +1144,12 @@ against v1 and v2 under both rulesets and both code maps. **al-Bayhaqī's attrib
   0.795–0.966; ours exceeds declared in 0.7% of groups.
 - **κ = 0 explained**: every group with κ_everyone = 0 has a `kappa_zero_reason`, and `other`
   (a continuous chain but no route) occurs 0 times.
+- **The network over time**: every chain has a first-written year or an undated reason; every corrected book date
+  cites a source; each later chain has exactly one join class, and new companions appear only in the group unit; every
+  oral-only common link is a common link of the full bundle or has one of three named reasons, and unambiguous
+  passages never create one the full bundle doesn't have (D116: the brief's subset gate cannot hold as written); κ
+  never falls as books are added, and over all dated books it equals the stored κ wherever no chain is undated; every
+  committed prediction gets a mechanical score.
 - **No agreement gate** (removed in PR 5, D63): agreement with the recorded grades is reported in the
   audit, never tested. In its place, rule consistency: fatal chains keep their v1 code, unrepairable
   ones max(v1, 2); every upgrade names an attested witness chain and a divergence class; a cross-group
@@ -1112,19 +1238,60 @@ common link. Below the companions al-Zuhrī now ranks 1st (PR 4: 6th), Qatāda 5
 κ_all 34 (thiqa+ 20) and 42 named companions; the Mahdī subtree (18 groups) κ_all 11 (thiqa+ 3), 14
 companions, mashhūr by width and mutawātir by κ.
 
+**The network over time** ([reports/network.md](reports/network.md); predictions committed first in
+[reports/network_predictions.md](reports/network_predictions.md)). *Dates*: 576,763 of 577,020 chains have a first-written
+year. The early record is thin: 7,174 chains (1.2%) in 23 books by 200 AH, and half the reports (10,260) are attested by
+261. 19 books' dates or compilers are corrected from sources (Musnad Zayd is left undated). On the source's own years,
+506 more reports would count as attested by 200, all because of four books. *Books and oral chains*: 153,037 chains
+(26.5%) hand on an earlier corpus book; in 117,924 of them, that book has the report from the same teacher.
+al-Ṭabarānī falls from 4th among the common links below the companions to 628th once book copying is left out. The
+share of later chains that hand on an earlier book rises from 18% (361–405 AH) to 41% (406–458), and is still 35%
+without al-Bayhaqī's books. Part of that rise is automatic.
+
+The predictions were scored mechanically, and **no account fits every test**. *Routes added later* (S) met 2 of its 15
+scored predictions, and one of those, that dives are single strands, is nearly certain by definition. *Real
+transmission, progressively recorded* (R) met 4 of 12. *The critics' own account* (C) met 2 of 12. P12 (the lists) could
+not be scored: 89 reports are matched, and the floor is 100.
+
+- **Law** (Schacht): law reports' common links are no later than the rest's (+0.2 points dying in or after 100 AH
+  [−1.6, 1.9]), and are less often Iraqi (−4.7 points [−6.9, −2.5]).
+- **Where later chains join**: 91% of those in classes a–e hand on an earlier book or add a student at or below a common
+  link. Routes that join above one or bring a new companion are 13% of the new oral routes, and that share falls in
+  later books. Left out one class at a time, though, new companions account for 85% of the κ lost. A
+  meaning group can hold several companions' reports, so the companion unit is measured too.
+- **Early books against recording order** (P4): by 261 the early books hold 13% fewer lines than random draws of the same
+  size, counting everyone (×0.87), and about 5% fewer in companion reports. Among trustworthy narrators there is no
+  material shortfall, in either unit, at either date, or in any variant. The scored ratio (×1.06 in groups) is above
+  1 because early chains are shorter, so a same-generation ratio (×0.97) is printed beside it. Common links move
+  a little more than in the draws, below the 5-point margin in groups but above it in companion reports at the two
+  loosest thresholds by 261; among trustworthy narrators the excess is small.
+- **Who carries the new routes**: they run through distrusted narrators more than the report's earliest chains in the
+  same generations (+4.9 points in groups, right at the margin; +8.9 in companion reports). Dives are much weaker than
+  routes through a common link (+28.8 points), and 58% of them have a distrusted narrator, but they are no later. The
+  collections Ibn Rajab calls «مجمع الغرائب والمناكير» together have 1.94 times the dive rate of other books of the same
+  period. All of that comes from al-Ṭabarānī's *Muʿjams* (×2.20); al-Bazzār's *Musnad* is at ×0.98. Men who
+  could have been named earlier but appear late are barely commoner in the new high-joining routes (+0.8 points),
+  and 88% of those late-appearing men are *not* rated weak or unknown.
+- **The filter**: weaker narrators have fewer reports and students, and at the same number of reports are more often
+  their teacher's only student (partial ρ +0.12). At the same number of reports, the link with the number of students
+  is −0.07, too weak to count. Among 51 mudallisūn, the tadlīs tiers run the opposite way to the prediction (ρ −0.34).
+  This shows coherence, not independence: the critics graded men by looking at much the same routes.
+- **Robustness**: 2 of the 39 scores change under any of the six variants.
+
 **Gold error rate.** In the four gold entries inspected chain by chain, 14 of 843 in-scope chains
 (1.66%) carry a documented misresolution or dropped link (audit §10).
 
 ## Layout
 
-    config/          grades.yaml, structure.yaml, source.yaml; stages/ (the cumulative PR 5 and PR 6 stages)
+    config/          grades.yaml, structure.yaml, books.yaml, source.yaml; stages/ (the cumulative PR 5 and PR 6 stages)
     src/itibar/      data, audit, audit_pr5, audit_pr6, grades, load, words, unnamed, matn, bundle, flow, structure,
                      derive, corroborate, conditional, residue, residue_report, siblings, pipeline, stages, scope,
                      gold, fixture, figures, cli, pool, lists, mudallisin, provenance, narrators, chapters,
-                     source_template, verdicts, critics, critics_report
+                     source_template, verdicts, critics, critics_report, timeline, network, network_stats,
+                     network_report, network_figures, network_gold
     lists/           kattani.yaml, suyuti.yaml, candidates.csv, confirmed.csv, mudallisin*.{yaml,csv},
                      conditional*.{yaml,csv}, shahid_inspection.yaml; source/ (fetched text)
     tests/           unit (flow vs networkx, synthetic bundles, bucket 2, PR 5, PR 6, PR 7), gold, gates; fixture/ (committed sample)
     reports/         audit.md, gold.md, lists.md, common_links.md, chapters.md, residue.md, source_grade.md, verdicts.md,
-                     shahid_inspection.md, pools/
-    figures/         fig1 – fig7
+                     shahid_inspection.md, network_predictions.md, network.md, pools/
+    figures/         fig1 – fig13

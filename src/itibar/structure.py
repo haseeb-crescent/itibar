@@ -527,6 +527,106 @@ def unnamed_split_kappa(B: Bundle, succ: dict[str, set[str]], unc: set[str]) -> 
 LOWER_HYPOTHESES = ("unmerged", "merged", "nocompat")
 
 
+@dataclass
+class Branching:
+    """Single strands, partial common links and common links of one on-path graph."""
+    narr_on: set[str]
+    narrator_role: set[str]
+    single_strand: set[str]
+    pcl: dict[int, set[str]]
+    common_links: list[str]
+    cl_in_cycle: bool
+    qualifying: dict[str, list[str]]      # common link -> its qualifying branches
+
+
+def branching(B: Bundle, on: set[str], sub: dict[str, set[str]], layer: dict[str, int] | None = None,
+              link_k: int | None = None) -> Branching:
+    """The branching structure of the on-path graph (`on`, `sub`): the one definition of single strand, partial
+    common link (k) and common link (README). `layer` only orders the common links; `link_k` is the k of the
+    common links (config: structure.common_link_k)."""
+    cfg = config.load("structure")["structure"]
+    link_k = int(cfg["common_link_k"]) if link_k is None else link_k
+    ks = sorted({*cfg["pcl_k"], link_k})
+    layer = layer or {}
+    pred_on = reverse(sub)
+    per_edge = per_edge_roles()
+    if per_edge:
+        # Compiler roles per edge (PR 5): a narrator who compiled a book of the group (or
+        # transmitted it) is terminal only on his edges into that book; his narrator-role
+        # occurrences count like anyone's. In-degree for single strands counts his
+        # narrator-role in-edges only, so the many teachers feeding his own book do not
+        # make him a branching point.
+        terminals = {n for n, k in B.kind.items() if k in ("compiler", "book")}
+        narr_on = {v for v in on if B.kind.get(v) in NARRATOR_KINDS}
+        nr_in_on = {v: {u for u in B.nr_in.get(v, ()) if u in on and v in sub.get(u, ())} for v in narr_on}
+        has_nr = {v for v in narr_on if v in B.nr_nodes
+                  and (nr_in_on[v] or any(w in sub.get(v, ()) for w in B.nr_out.get(v, ())))}
+    else:
+        terminals = B.terminals
+        narr_on = {v for v in on if B.kind.get(v) in NARRATOR_KINDS and v not in terminals}
+        nr_in_on = {v: pred_on.get(v, set()) for v in narr_on}
+        has_nr = set(narr_on)
+    # single strands
+    ss = {v for v in has_nr if len(nr_in_on[v]) == 1 and len(sub.get(v, ())) == 1}
+    # PCL: branches whose sub-bundle reaches a book through a non-single-strand
+    # narrator, or that reach a compiler/book directly
+    nss = {v for v in has_nr if v not in ss}
+    G2, C2, order2, member2 = condensation_order(sub, narr_on)
+    down_c: dict[int, bool] = {}
+    comp_nodes = defaultdict(list)
+    for v, c in member2.items():
+        comp_nodes[c].append(v)
+    for c in reversed(order2):
+        val = any(v in nss for v in comp_nodes[c])
+        if not val:
+            for d in C2.successors(c):
+                if down_c[d]:
+                    val = True
+                    break
+        down_c[c] = val
+    down = {v: down_c[member2[v]] for v in narr_on}
+
+    def qualifies(u: str, w: str) -> bool:
+        if w in terminals:
+            return True
+        if per_edge and (u, w) in B.role_in:      # the student compiled (or transmitted) the book himself
+            return True
+        return down.get(w, False)
+
+    pcl: dict[int, set[str]] = {}
+    nq = {v: sum(1 for w in sub.get(v, ()) if qualifies(v, w)) for v in narr_on}
+    for k in ks:
+        pcl[k] = {v for v, q in nq.items() if q >= k}
+    # common links: PCL(k) with no PCL ancestor
+    kcl = link_k
+    P = pcl.get(kcl, set())
+    common_links: list[str] = []
+    cl_in_cycle = False
+    if P:
+        up_c: dict[int, bool] = {}
+        pcl_in = defaultdict(int)
+        for v in P:
+            pcl_in[member2[v]] += 1
+        for c in order2:
+            val = False
+            for d in C2.predecessors(c):
+                if pcl_in[d] or up_c[d]:
+                    val = True
+                    break
+            up_c[c] = val
+        for v in P:
+            c = member2[v]
+            if not up_c[c]:
+                if pcl_in[c] > 1:
+                    cl_in_cycle = True
+                common_links.append(v)
+        common_links.sort(key=lambda v: (layer.get(v, 0), v))
+    return Branching(
+        narr_on=narr_on, narrator_role=has_nr, single_strand=ss, pcl=pcl, common_links=common_links,
+        cl_in_cycle=cl_in_cycle,
+        qualifying={v: sorted(w for w in sub.get(v, ()) if qualifies(v, w)) for v in common_links})
+
+
 def analyse(B: Bundle, corpus: Corpus) -> Structure:
     cfg = config.load("structure")["structure"]
     scale = corpus.scale
@@ -577,24 +677,6 @@ def analyse(B: Bundle, corpus: Corpus) -> Structure:
     on, sub = on_path_subgraph(succ_all)
     kappa_split = unnamed_split_kappa(B, succ_all, unc)
     layer, lsource, backward = layers(B, corpus, on)
-    pred_on = reverse(sub)
-    per_edge = per_edge_roles()
-    if per_edge:
-        # Compiler roles per edge (PR 5): a narrator who compiled a book of the group (or
-        # transmitted it) is terminal only on his edges into that book; his narrator-role
-        # occurrences count like anyone's. In-degree for single strands counts his
-        # narrator-role in-edges only, so the many teachers feeding his own book do not
-        # make him a branching point.
-        terminals = {n for n, k in B.kind.items() if k in ("compiler", "book")}
-        narr_on = {v for v in on if B.kind.get(v) in NARRATOR_KINDS}
-        nr_in_on = {v: {u for u in B.nr_in.get(v, ()) if u in on and v in sub.get(u, ())} for v in narr_on}
-        has_nr = {v for v in narr_on if v in B.nr_nodes
-                  and (nr_in_on[v] or any(w in sub.get(v, ()) for w in B.nr_out.get(v, ())))}
-    else:
-        terminals = B.terminals
-        narr_on = {v for v in on if B.kind.get(v) in NARRATOR_KINDS and v not in terminals}
-        nr_in_on = {v: pred_on.get(v, set()) for v in narr_on}
-        has_nr = set(narr_on)
     # width profile: on-path narrators (incl. compiler narrators) by layer
     width: Counter = Counter()
     for v in on:
@@ -604,61 +686,10 @@ def analyse(B: Bundle, corpus: Corpus) -> Structure:
     width_taqrib = {L: w for L, w in sorted(width.items()) if 1 <= L <= taqrib_max}
     # cut vertices: cuttable dominators of SINK in the on-path graph
     cut_vertices, has_cycle = dominator_cut_vertices(sub, unc)
-    # single strands
-    ss = {v for v in has_nr if len(nr_in_on[v]) == 1 and len(sub.get(v, ())) == 1}
-    # PCL: branches whose sub-bundle reaches a book through a non-single-strand
-    # narrator, or that reach a compiler/book directly
-    nss = {v for v in has_nr if v not in ss}
-    G2, C2, order2, member2 = condensation_order(sub, narr_on)
-    down_c: dict[int, bool] = {}
-    comp_nodes = defaultdict(list)
-    for v, c in member2.items():
-        comp_nodes[c].append(v)
-    for c in reversed(order2):
-        val = any(v in nss for v in comp_nodes[c])
-        if not val:
-            for d in C2.successors(c):
-                if down_c[d]:
-                    val = True
-                    break
-        down_c[c] = val
-    down = {v: down_c[member2[v]] for v in narr_on}
-
-    def qualifies(u: str, w: str) -> bool:
-        if w in terminals:
-            return True
-        if per_edge and (u, w) in B.role_in:      # the student compiled (or transmitted) the book himself
-            return True
-        return down.get(w, False)
-
-    pcl: dict[int, set[str]] = {}
-    nq = {v: sum(1 for w in sub.get(v, ()) if qualifies(v, w)) for v in narr_on}
-    for k in cfg["pcl_k"]:
-        pcl[k] = {v for v, q in nq.items() if q >= k}
-    # common links: PCL(k) with no PCL ancestor
-    kcl = cfg["common_link_k"]
-    P = pcl.get(kcl, set())
-    common_links: list[str] = []
-    cl_in_cycle = False
-    if P:
-        up_c: dict[int, bool] = {}
-        pcl_in = defaultdict(int)
-        for v in P:
-            pcl_in[member2[v]] += 1
-        for c in order2:
-            val = False
-            for d in C2.predecessors(c):
-                if pcl_in[d] or up_c[d]:
-                    val = True
-                    break
-            up_c[c] = val
-        for v in P:
-            c = member2[v]
-            if not up_c[c]:
-                if pcl_in[c] > 1:
-                    cl_in_cycle = True
-                common_links.append(v)
-        common_links.sort(key=lambda v: (layer.get(v, 0), v))
+    br = branching(B, on, sub, layer)
+    ss, pcl, common_links, cl_in_cycle, has_nr = (br.single_strand, br.pcl, br.common_links, br.cl_in_cycle,
+                                                  br.narrator_role)
+    per_edge = per_edge_roles()
     # bypass paths
     cap = int(cfg["path_count_cap"])
     paths_total, paths_capped, approx = count_paths(sub, on, set(), cap)
@@ -679,7 +710,7 @@ def analyse(B: Bundle, corpus: Corpus) -> Structure:
         kappa_nocompat_years=kappa_nocompat_years, kappa_lower_splice=lower_splice, cut_set=cut_set,
         routes_all=routes_by["all"], routes_by=routes_by, lower_values=lower_values,
         edge_thresholds=dict(edge_thresholds),
-        common_link_branches={v: sorted(w for w in sub.get(v, ()) if qualifies(v, w)) for v in common_links},
+        common_link_branches=br.qualifying,
         cut_vertices=cut_vertices, cut_vertices_by=cut_by, single_strand=ss, pcl=pcl, common_links=common_links,
         cl_in_cycle=cl_in_cycle, bypass_paths=bypass, bypass_capped=bcapped,
         paths_total=paths_total, paths_capped=paths_capped, paths_approx=approx,

@@ -795,11 +795,18 @@ def _plain(value):
 RECORD_SKIP = ("disjoint_routes_all", "nass")   # the routes are in receipt_structure; the opening is kept
 
 
+def network_column(key):
+    """A per-report column added by `make network` (docs/prompts/network.md). No page shows these yet, so they stay
+    out of each report's JSON, which keeps the published tree its size; records.parquet has them."""
+    return (key.startswith(("n_join_", "earliest_")) or key in ("network_version", "n_dated_chains")
+            or (key.startswith("kappa_") and ("_by_" in key or key.endswith("_dated"))))
+
+
 def record_json(record):
-    """The whole stored record, with its receipts parsed, for download (records.parquet has every column)."""
+    """The stored record, with its receipts parsed, for download (records.parquet has every column)."""
     out = {}
     for key, value in record.items():
-        if key in RECORD_SKIP:
+        if key in RECORD_SKIP or network_column(key):
             continue
         if key in ("receipt", "receipt_v2", "receipt_structure") and isinstance(value, str):
             value = json.loads(value)
