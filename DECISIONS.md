@@ -1114,7 +1114,10 @@ d. 761, not Ibn ʿAbd al-Barr's), the compiler where the recorded person is the 
 Musnad al-Shāfiʿī 204 → 360; the *Mudawwana* 179 → 240; *al-Waraʿ* 241 → 275; Musnad al-Rabīʿ 103 → 570; Tafsīr
 Mujāhid, on its compiler's `rawis` year, 103 → 352), and one year (Akhbār Makka, 250) from the printed edition. Musnad
 Zayd is undated: for its collector, Abū Khālid al-Wāsiṭī, the *Taqrīb* gives only «مات بعد سنة عشرين ومائة». Where
-sources disagree, the latest year is used, because the date is an upper bound. *Alternatives:* `dating: source` (the
+a source lists several years without choosing (al-Fazārī: 185, 186, 188; al-Aṣamm or Abū ʿAmr al-Maṭarī for Musnad
+al-Shāfiʿī), the latest is used, because the date is an upper bound. For al-Sahmī, al-Dhahabī gives 427 and adds that
+some say 428, so 427 is kept. No other book is dated 426–429, and no chain's date turns on it, so no result depends on
+the choice. *Alternatives:* `dating: source` (the
 recorded years; a whole-run variant) and `recension` (each recension dated by the transmitter its title names).
 
 **D108. Additions get their own date.** A book's later transmitter adds chains of his own (ʿAbd Allāh b. Aḥmad in
@@ -1183,3 +1186,87 @@ in `cls_departure`. *Alternative:* fold n, s and u into (b)–(e), which would c
 The report prints how many more `n_breaking` counts. PR 7 decided which books were later than al-Ṭabarānī using the
 source's years. A listed chain that D107 or D108 dates to 360 or earlier is counted (`not_later`), not classed.
 *Alternative:* re-run PR 7's test with the corrected dates, which would change PR 7's published counts.
+
+D116–D119 were written after the first corpus run. D116's changes were made before any test score was read. D117 and
+D118 answer problems in the first scores, and change none of them. D119 records how the scoring code reads points the
+predictions leave open; it was written down after the first scores, and the code's readings have not changed since.
+
+**D116. Two things the gates found.** *The companion unit.* In K the code treated a companion as new whenever all his
+earlier chains in that unit were broken, and so put 1,601 chains in class d. The predictions say new companions appear
+only in G, so in K nobody is new, and such a chain is class n. *The brief's third gate.* "Oral-only common links are a
+subset of all common links" cannot hold under the committed definitions. Leaving out book copying can take away an
+upper man's branches, so that the next man down becomes the uppermost. Of the 19,878 oral-only (report, link) pairs, 537
+(2.7%) are not common links of the full dated bundle, and each has one named reason (`out/network/exceptions.parquet`).
+507 are *successors*. 6 are *cut off*: the link above still branches, but reached them only through a book. 24 are *made
+by the cut*, which gives a teacher a branch his compiler's own book does not record. Only ambiguous passages cause that
+last kind, so `same_link` has none of them (316 exceptions, all of the first two kinds). Both graphs take compilers
+from the catalogue, which differs from `structure`'s for five books. The gate checks that every exception is listed with
+a reason, and that `same_link` has none made by the cut. *Alternative:* keep only the full bundle's common links that
+still branch orally. The gate would then hold by construction, but every report whose common link was made by copying
+would lose its link, and the link that takes its place would be left out of the census, making the links look earlier.
+
+**D117. A same-horizon benchmark for P4.** In the first scores, κ at `thiqa_up` was *higher* in the early routes than
+in the random draws: ×1.06 in G by 261 and ×1.10 in K. Early routes are shorter (5.8 narrators on average in G by 261,
+against 7.2 drawn), and a longer chain has more narrators who can fail a threshold. So the benchmark favoured the early
+books at the thresholds, which is where S and C differ. The same-horizon ratio cuts every route, early or drawn,
+before its first narrator later than the generation (tabaka) the early routes typically end in: the median of their
+last narrators outside a book role, which by 261 is typically generation 9. The line ends there, as in `open`. By 261 the
+thiqa ratios become 0.965 (G) and 0.998 (K). It is printed beside the scored ratio as an addition, and the score keeps
+the committed definition. *Alternative:* change P4's statistic, which the predictions rule out.
+
+**D118. One prediction that could not fail, and one explanation that did not hold.** *P10, single strands.* S predicted
+that most dives are single strands; 99.9% are. The result is close to certain by definition. When a second line crosses
+a dive, the place where the dive leaves has a second qualifying branch, so it becomes the common link, and the chain
+goes through the link instead of around it (`test_a_second_chain_through_a_dive_makes_it_a_branch`). The predictions
+did not foresee this. The score stays as committed (`met`), and the report says it is no evidence for S. *P11, tadlīs.*
+The correlation of tier with the share of «عن» is negative (−0.34, n = 51), the opposite of C's prediction. It could
+have come from generation, since older narrators are cited with «عن» more often whatever their tier, so the
+correlation given the narrator's tabaka was added. It is just as negative (−0.37). The result stands, and the report
+offers selection as one possible explanation, untested. *Alternative:* leave both out, which would hide a score that
+carries no information and a check that failed.
+
+**D119. How the scoring reads the points the predictions leave open.**
+(1) Where a prediction names no threshold, `all` is scored and the others are printed.
+(2) "The units disagree" means G and K give different scores. A unit that is `too few`, or where the test doesn't
+exist (new companions in K), cannot disagree.
+(3) Each "materially …" claim is three-valued. "Not materially higher" counts as true only when the interval rules a
+material rise out, so a noisy result never counts as evidence of no effect; it is `unclear`.
+(4) P10 counts distinct oral routes (D111), each at its first date, so copies of a book don't count as more dives.
+(5) P9 counts each breaking chain once, even if it breaks several of al-Ṭabarānī's claims.
+(6) P6's shares are taken over all eight classes, n, s and u included; those three count for no account.
+(7) P13's second part covers chains in reports attested by 261, since in any later report every companion is new.
+(8) P11 covers narrators on oral routes in the default tables, and the tadlīs part needs at least 10 known words.
+*Alternatives* for each would change only which numbers are printed as variants.
+
+**D120. The site leaves out the new columns and the network gold cases.** For every gold case the site prints line
+counts and "This matches the classical account". The five network cases assert dates, join classes and common links,
+not counts, so that sentence would misstate them. For «إنما الأعمال بالنيات» it would have claimed two trustworthy lines
+and called that the classical account, which is the opposite of what the critics say (D110). `site/data.py:
+read_gold` leaves them out, and a test checks it. The site isn't part of this PR, and no page shows the history yet. Each report's published JSON (`record.json.gz`) therefore leaves out the 40 columns `make network` adds
+(`site/view.py: network_column`), and a test ties that filter to `network.record_columns()`. The columns are in
+`out/records.parquet`, where a later page can read them. *Alternative:* publish them now: about 990 bytes a report
+before compression, for data no page uses yet, in a site close to GitHub Pages' limit (D105).
+
+**D121. Corrections to the predictions file's wording, which is not edited.** A separate session, on a cheaper model,
+re-fetched every Shamela quote (all 31 at the time matched the page exactly, with the right page and URL) and checked the
+Western claims against the texts. Its corrections, checked again at the source, were made everywhere except
+`reports/network_predictions.md`. That file stays as committed, so its inaccuracies are listed here. None of them
+changes a definition, a statistic, a margin or a score.
+(1) Cook's "in my view spurious" (§48) is about inferring a Medinan origin from al-Zuhrī's place in one tradition. His
+doubt about the method in general is in §16.
+(2) "Found surviving outside the great collectors" paraphrases Motzki, who writes "in oral tradition or with minor
+collectors" (52).
+(3) "Literature of the school, for the school" is W. Jaeger's formula, which Schoeler applies. He adds that the
+collections were published through lectures "in theory, at any rate" (81).
+(4) Ibn Rajab's list of books comes in a complaint about many in his day who count themselves among the hadith
+scholars and chase such books. That routes first recorded in them are dives more often (P10) is our inference.
+(5) Görke and Schoeler say their method shows whether a tradition was already circulating in the 1st century, and add
+that whether it goes back to the Prophet or a companion "is a different question" (212).
+(6) §1 places Ibn al-Ṣalāḥ's passage by its page only. It is the fourteenth point of his 23rd type, on whose
+transmission is accepted.
+(7) "7,389 chains in 23 books are first written by 200" counts the chains of the books dated by then. 215 of those
+chains are additions dated later (D108), so 7,174 chains are first written by 200. The reports use 7,174.
+(8) P10's combined ratio for the books Ibn Rajab names (×1.94) comes entirely from al-Ṭabarānī's *Muʿjams* (×2.20).
+al-Bazzār's *Musnad* is at ×0.98. The score, defined on the books together, is unchanged, and the report says this.
+*Alternative:* correct the file. The brief says not to, and a corrected file would no longer be the one committed
+before the results.

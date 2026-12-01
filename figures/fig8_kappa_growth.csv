@@ -1,0 +1,533 @@
+run,group,threshold,books_by,mean_kappa,reports
+default,all,all,200,0.2155945419103314,10260
+default,all,all,261,1.3403508771929824,10260
+default,all,all,303,1.6653996101364523,10260
+default,all,all,360,2.132553606237817,10260
+default,all,all,405,2.2608187134502926,10260
+default,all,all,458,2.426900584795322,10260
+default,all,all,all,2.6710526315789473,10260
+default,all,above_matruk,200,0.19044834307992203,10260
+default,all,above_matruk,261,1.2029239766081872,10260
+default,all,above_matruk,303,1.4839181286549707,10260
+default,all,above_matruk,360,1.8601364522417154,10260
+default,all,above_matruk,405,1.9593567251461987,10260
+default,all,above_matruk,458,2.093859649122807,10260
+default,all,above_matruk,all,2.288011695906433,10260
+default,all,saduq_up,200,0.142495126705653,10260
+default,all,saduq_up,261,0.8234892787524366,10260
+default,all,saduq_up,303,0.9813840155945419,10260
+default,all,saduq_up,360,1.1897660818713451,10260
+default,all,saduq_up,405,1.2448343079922026,10260
+default,all,saduq_up,458,1.3213450292397662,10260
+default,all,saduq_up,all,1.4296296296296296,10260
+default,all,thiqa_up,200,0.12241715399610137,10260
+default,all,thiqa_up,261,0.6551656920077973,10260
+default,all,thiqa_up,303,0.7672514619883041,10260
+default,all,thiqa_up,360,0.9152046783625731,10260
+default,all,thiqa_up,405,0.9558479532163743,10260
+default,all,thiqa_up,458,1.012280701754386,10260
+default,all,thiqa_up,all,1.0973684210526315,10260
+attested,all,all,200,0.2155945419103314,10260
+attested,all,all,261,1.3403508771929824,10260
+attested,all,all,303,1.6653996101364523,10260
+attested,all,all,360,2.132553606237817,10260
+attested,all,all,405,2.2608187134502926,10260
+attested,all,all,458,2.426900584795322,10260
+attested,all,all,all,2.6710526315789473,10260
+attested,all,above_matruk,200,0.18927875243664719,10260
+attested,all,above_matruk,261,1.18635477582846,10260
+attested,all,above_matruk,303,1.4601364522417155,10260
+attested,all,above_matruk,360,1.8107212475633527,10260
+attested,all,above_matruk,405,1.901851851851852,10260
+attested,all,above_matruk,458,2.025243664717349,10260
+attested,all,above_matruk,all,2.2031189083820664,10260
+attested,all,saduq_up,200,0.14074074074074075,10260
+attested,all,saduq_up,261,0.791130604288499,10260
+attested,all,saduq_up,303,0.9263157894736842,10260
+attested,all,saduq_up,360,1.0693957115009747,10260
+attested,all,saduq_up,405,1.1055555555555556,10260
+attested,all,saduq_up,458,1.1546783625730994,10260
+attested,all,saduq_up,all,1.2230019493177389,10260
+attested,all,thiqa_up,200,0.12046783625730995,10260
+attested,all,thiqa_up,261,0.6173489278752436,10260
+attested,all,thiqa_up,303,0.7007797270955166,10260
+attested,all,thiqa_up,360,0.7799220272904483,10260
+attested,all,thiqa_up,405,0.7974658869395711,10260
+attested,all,thiqa_up,458,0.8196881091617934,10260
+attested,all,thiqa_up,all,0.8589668615984406,10260
+default,in the Ṣaḥīḥayn,all,200,0.5468401486988848,2690
+default,in the Ṣaḥīḥayn,all,261,2.6687732342007435,2690
+default,in the Ṣaḥīḥayn,all,303,3.311524163568773,2690
+default,in the Ṣaḥīḥayn,all,360,4.214498141263941,2690
+default,in the Ṣaḥīḥayn,all,405,4.410780669144981,2690
+default,in the Ṣaḥīḥayn,all,458,4.68996282527881,2690
+default,in the Ṣaḥīḥayn,all,all,5.116728624535316,2690
+default,in the Ṣaḥīḥayn,above_matruk,200,0.5144981412639406,2690
+default,in the Ṣaḥīḥayn,above_matruk,261,2.5423791821561337,2690
+default,in the Ṣaḥīḥayn,above_matruk,303,3.1007434944237917,2690
+default,in the Ṣaḥīḥayn,above_matruk,360,3.862825278810409,2690
+default,in the Ṣaḥīḥayn,above_matruk,405,4.020446096654275,2690
+default,in the Ṣaḥīḥayn,above_matruk,458,4.2524163568773234,2690
+default,in the Ṣaḥīḥayn,above_matruk,all,4.598513011152416,2690
+default,in the Ṣaḥīḥayn,saduq_up,200,0.4275092936802974,2690
+default,in the Ṣaḥīḥayn,saduq_up,261,2.0828996282527883,2690
+default,in the Ṣaḥīḥayn,saduq_up,303,2.3933085501858735,2690
+default,in the Ṣaḥīḥayn,saduq_up,360,2.8275092936802975,2690
+default,in the Ṣaḥīḥayn,saduq_up,405,2.922304832713755,2690
+default,in the Ṣaḥīḥayn,saduq_up,458,3.0773234200743493,2690
+default,in the Ṣaḥīḥayn,saduq_up,all,3.286617100371747,2690
+default,in the Ṣaḥīḥayn,thiqa_up,200,0.38178438661710035,2690
+default,in the Ṣaḥīḥayn,thiqa_up,261,1.7717472118959108,2690
+default,in the Ṣaḥīḥayn,thiqa_up,303,2.0007434944237916,2690
+default,in the Ṣaḥīḥayn,thiqa_up,360,2.328996282527881,2690
+default,in the Ṣaḥīḥayn,thiqa_up,405,2.4052044609665426,2690
+default,in the Ṣaḥīḥayn,thiqa_up,458,2.5301115241635688,2690
+default,in the Ṣaḥīḥayn,thiqa_up,all,2.7022304832713755,2690
+default,in a ṣaḥīḥ-class book,all,200,0.34626436781609193,5568
+default,in a ṣaḥīḥ-class book,all,261,1.9416307471264367,5568
+default,in a ṣaḥīḥ-class book,all,303,2.4470186781609193,5568
+default,in a ṣaḥīḥ-class book,all,360,3.156609195402299,5568
+default,in a ṣaḥīḥ-class book,all,405,3.3478807471264367,5568
+default,in a ṣaḥīḥ-class book,all,458,3.580639367816092,5568
+default,in a ṣaḥīḥ-class book,all,all,3.9331896551724137,5568
+default,in a ṣaḥīḥ-class book,above_matruk,200,0.31788793103448276,5568
+default,in a ṣaḥīḥ-class book,above_matruk,261,1.8168103448275863,5568
+default,in a ṣaḥīḥ-class book,above_matruk,303,2.2564655172413794,5568
+default,in a ṣaḥīḥ-class book,above_matruk,360,2.8371048850574714,5568
+default,in a ṣaḥīḥ-class book,above_matruk,405,2.9854525862068964,5568
+default,in a ṣaḥīḥ-class book,above_matruk,458,3.175287356321839,5568
+default,in a ṣaḥīḥ-class book,above_matruk,all,3.4586925287356323,5568
+default,in a ṣaḥīḥ-class book,saduq_up,200,0.24604885057471265,5568
+default,in a ṣaḥīḥ-class book,saduq_up,261,1.3451867816091954,5568
+default,in a ṣaḥīḥ-class book,saduq_up,303,1.5946479885057472,5568
+default,in a ṣaḥīḥ-class book,saduq_up,360,1.9263649425287357,5568
+default,in a ṣaḥīḥ-class book,saduq_up,405,2.0132902298850577,5568
+default,in a ṣaḥīḥ-class book,saduq_up,458,2.126257183908046,5568
+default,in a ṣaḥīḥ-class book,saduq_up,all,2.2898706896551726,5568
+default,in a ṣaḥīḥ-class book,thiqa_up,200,0.21210488505747127,5568
+default,in a ṣaḥīḥ-class book,thiqa_up,261,1.087823275862069,5568
+default,in a ṣaḥīḥ-class book,thiqa_up,303,1.2665229885057472,5568
+default,in a ṣaḥīḥ-class book,thiqa_up,360,1.5062859195402298,5568
+default,in a ṣaḥīḥ-class book,thiqa_up,405,1.5705818965517242,5568
+default,in a ṣaḥīḥ-class book,thiqa_up,458,1.6578663793103448,5568
+default,in a ṣaḥīḥ-class book,thiqa_up,all,1.7889727011494252,5568
+default,law,all,200,0.20832390861795974,4421
+default,law,all,261,1.4168740104048858,4421
+default,law,all,303,1.7462112644198144,4421
+default,law,all,360,2.2264193621352635,4421
+default,law,all,405,2.3467541280253337,4421
+default,law,all,458,2.505089346301742,4421
+default,law,all,all,2.7254014928749153,4421
+default,law,above_matruk,200,0.18819271657995928,4421
+default,law,above_matruk,261,1.2859081655733997,4421
+default,law,above_matruk,303,1.5740782628364622,4421
+default,law,above_matruk,360,1.9656186383171228,4421
+default,law,above_matruk,405,2.058584030762271,4421
+default,law,above_matruk,458,2.1881927165799593,4421
+default,law,above_matruk,all,2.371182990273694,4421
+default,law,saduq_up,200,0.14340646912463242,4421
+default,law,saduq_up,261,0.9013797783306944,4421
+default,law,saduq_up,303,1.0694413028726533,4421
+default,law,saduq_up,360,1.2942773128251526,4421
+default,law,saduq_up,405,1.3465279348563672,4421
+default,law,saduq_up,458,1.425469350825605,4421
+default,law,saduq_up,all,1.5304229812259669,4421
+default,law,thiqa_up,200,0.12553720877629496,4421
+default,law,thiqa_up,261,0.7179371182990274,4421
+default,law,thiqa_up,303,0.8430219407373898,4421
+default,law,thiqa_up,360,1.0052024428862247,4421
+default,law,thiqa_up,405,1.0436552816104954,4421
+default,law,thiqa_up,458,1.1042750508934631,4421
+default,law,thiqa_up,all,1.1888712960868582,4421
+default,not law,all,200,0.22109950333961295,5839
+default,not law,all,261,1.2824113718102415,5839
+default,not law,all,303,1.6042130501798253,5839
+default,not law,all,360,2.0614831306730603,5839
+default,not law,all,405,2.1957526973796884,5839
+default,not law,all,458,2.3676999486213393,5839
+default,not law,all,all,2.629902380544614,5839
+default,not law,above_matruk,200,0.19215619112861793,5839
+default,not law,above_matruk,261,1.1400924815893132,5839
+default,not law,above_matruk,303,1.4156533653022778,5839
+default,not law,above_matruk,360,1.7802705942798425,5839
+default,not law,above_matruk,405,1.8842267511560198,5839
+default,not law,above_matruk,458,2.0224353485185818,5839
+default,not law,above_matruk,all,2.225038533995547,5839
+default,not law,saduq_up,200,0.14180510361363247,5839
+default,not law,saduq_up,261,0.7645144716561055,5839
+default,not law,saduq_up,303,0.9147114231889022,5839
+default,not law,saduq_up,360,1.1106353827710225,5839
+default,not law,saduq_up,405,1.1678369583832848,5839
+default,not law,saduq_up,458,1.2425072786436033,5839
+default,not law,saduq_up,all,1.3533139236170577,5839
+default,not law,thiqa_up,200,0.12005480390477821,5839
+default,not law,thiqa_up,261,0.6076382942284638,5839
+default,not law,thiqa_up,303,0.7098818290803219,5839
+default,not law,thiqa_up,360,0.8470628532282926,5839
+default,not law,thiqa_up,405,0.8893646172289775,5839
+default,not law,thiqa_up,458,0.9426271621853057,5839
+default,not law,thiqa_up,all,1.0280870011988354,5839
+default,chapter: الأخلاق والآداب,all,200,0.434279705573081,951
+default,chapter: الأخلاق والآداب,all,261,1.8990536277602523,951
+default,chapter: الأخلاق والآداب,all,303,2.4794952681388014,951
+default,chapter: الأخلاق والآداب,all,360,3.3207150368033647,951
+default,chapter: الأخلاق والآداب,all,405,3.544689800210305,951
+default,chapter: الأخلاق والآداب,all,458,3.8422712933753944,951
+default,chapter: الأخلاق والآداب,all,all,4.246056782334385,951
+default,chapter: الأخلاق والآداب,above_matruk,200,0.38380651945320715,951
+default,chapter: الأخلاق والآداب,above_matruk,261,1.747634069400631,951
+default,chapter: الأخلاق والآداب,above_matruk,303,2.2429022082018926,951
+default,chapter: الأخلاق والآداب,above_matruk,360,2.931650893796004,951
+default,chapter: الأخلاق والآداب,above_matruk,405,3.0977917981072554,951
+default,chapter: الأخلاق والآداب,above_matruk,458,3.3427970557308098,951
+default,chapter: الأخلاق والآداب,above_matruk,all,3.6666666666666665,951
+default,chapter: الأخلاق والآداب,saduq_up,200,0.288117770767613,951
+default,chapter: الأخلاق والآداب,saduq_up,261,1.2050473186119874,951
+default,chapter: الأخلاق والآداب,saduq_up,303,1.4794952681388012,951
+default,chapter: الأخلاق والآداب,saduq_up,360,1.8454258675078865,951
+default,chapter: الأخلاق والآداب,saduq_up,405,1.9305993690851735,951
+default,chapter: الأخلاق والآداب,saduq_up,458,2.067297581493165,951
+default,chapter: الأخلاق والآداب,saduq_up,all,2.250262881177708,951
+default,chapter: الأخلاق والآداب,thiqa_up,200,0.24921135646687698,951
+default,chapter: الأخلاق والآداب,thiqa_up,261,0.9758149316508938,951
+default,chapter: الأخلاق والآداب,thiqa_up,303,1.1650893796004207,951
+default,chapter: الأخلاق والآداب,thiqa_up,360,1.434279705573081,951
+default,chapter: الأخلاق والآداب,thiqa_up,405,1.508937960042061,951
+default,chapter: الأخلاق والآداب,thiqa_up,458,1.6109358569926393,951
+default,chapter: الأخلاق والآداب,thiqa_up,all,1.7518401682439537,951
+default,chapter: الأقضية والأحكام,all,200,0.4324853228962818,511
+default,chapter: الأقضية والأحكام,all,261,2.26027397260274,511
+default,chapter: الأقضية والأحكام,all,303,2.8943248532289627,511
+default,chapter: الأقضية والأحكام,all,360,3.7064579256360077,511
+default,chapter: الأقضية والأحكام,all,405,3.8943248532289627,511
+default,chapter: الأقضية والأحكام,all,458,4.178082191780822,511
+default,chapter: الأقضية والأحكام,all,all,4.637964774951076,511
+default,chapter: الأقضية والأحكام,above_matruk,200,0.3972602739726027,511
+default,chapter: الأقضية والأحكام,above_matruk,261,2.0861056751467713,511
+default,chapter: الأقضية والأحكام,above_matruk,303,2.6614481409001955,511
+default,chapter: الأقضية والأحكام,above_matruk,360,3.318982387475538,511
+default,chapter: الأقضية والأحكام,above_matruk,405,3.461839530332681,511
+default,chapter: الأقضية والأحكام,above_matruk,458,3.694716242661448,511
+default,chapter: الأقضية والأحكام,above_matruk,all,4.101761252446184,511
+default,chapter: الأقضية والأحكام,saduq_up,200,0.3013698630136986,511
+default,chapter: الأقضية والأحكام,saduq_up,261,1.5499021526418786,511
+default,chapter: الأقضية والأحكام,saduq_up,303,1.8806262230919766,511
+default,chapter: الأقضية والأحكام,saduq_up,360,2.252446183953033,511
+default,chapter: الأقضية والأحكام,saduq_up,405,2.336594911937378,511
+default,chapter: الأقضية والأحكام,saduq_up,458,2.4657534246575343,511
+default,chapter: الأقضية والأحكام,saduq_up,all,2.7025440313111546,511
+default,chapter: الأقضية والأحكام,thiqa_up,200,0.2563600782778865,511
+default,chapter: الأقضية والأحكام,thiqa_up,261,1.2622309197651664,511
+default,chapter: الأقضية والأحكام,thiqa_up,303,1.4951076320939334,511
+default,chapter: الأقضية والأحكام,thiqa_up,360,1.7788649706457926,511
+default,chapter: الأقضية والأحكام,thiqa_up,405,1.8395303326810175,511
+default,chapter: الأقضية والأحكام,thiqa_up,458,1.9628180039138943,511
+default,chapter: الأقضية والأحكام,thiqa_up,all,2.131115459882583,511
+default,chapter: الإيمان,all,200,0.4027050610820244,2292
+default,chapter: الإيمان,all,261,2.0039267015706805,2292
+default,chapter: الإيمان,all,303,2.607766143106457,2292
+default,chapter: الإيمان,all,360,3.4345549738219896,2292
+default,chapter: الإيمان,all,405,3.6409249563699824,2292
+default,chapter: الإيمان,all,458,3.9354275741710296,2292
+default,chapter: الإيمان,all,all,4.356893542757417,2292
+default,chapter: الإيمان,above_matruk,200,0.3599476439790576,2292
+default,chapter: الإيمان,above_matruk,261,1.8355148342059338,2292
+default,chapter: الإيمان,above_matruk,303,2.3538394415357766,2292
+default,chapter: الإيمان,above_matruk,360,3.018324607329843,2292
+default,chapter: الإيمان,above_matruk,405,3.1732111692844676,2292
+default,chapter: الإيمان,above_matruk,458,3.412303664921466,2292
+default,chapter: الإيمان,above_matruk,all,3.7521815008726005,2292
+default,chapter: الإيمان,saduq_up,200,0.27268760907504364,2292
+default,chapter: الإيمان,saduq_up,261,1.318062827225131,2292
+default,chapter: الإيمان,saduq_up,303,1.5968586387434556,2292
+default,chapter: الإيمان,saduq_up,360,1.9677137870855148,2292
+default,chapter: الإيمان,saduq_up,405,2.0589005235602094,2292
+default,chapter: الإيمان,saduq_up,458,2.195026178010471,2292
+default,chapter: الإيمان,saduq_up,all,2.386125654450262,2292
+default,chapter: الإيمان,thiqa_up,200,0.23342059336823734,2292
+default,chapter: الإيمان,thiqa_up,261,1.0645724258289704,2292
+default,chapter: الإيمان,thiqa_up,303,1.2591623036649215,2292
+default,chapter: الإيمان,thiqa_up,360,1.5318499127399652,2292
+default,chapter: الإيمان,thiqa_up,405,1.5990401396160558,2292
+default,chapter: الإيمان,thiqa_up,458,1.7050610820244327,2292
+default,chapter: الإيمان,thiqa_up,all,1.8573298429319371,2292
+default,chapter: السيرة النبوية,all,200,0.26008273009307137,1934
+default,chapter: السيرة النبوية,all,261,1.6116856256463288,1934
+default,chapter: السيرة النبوية,all,303,2.026370217166494,1934
+default,chapter: السيرة النبوية,all,360,2.579627714581179,1934
+default,chapter: السيرة النبوية,all,405,2.738366080661841,1934
+default,chapter: السيرة النبوية,all,458,2.9286452947259565,1934
+default,chapter: السيرة النبوية,all,all,3.234229576008273,1934
+default,chapter: السيرة النبوية,above_matruk,200,0.23474663908996898,1934
+default,chapter: السيرة النبوية,above_matruk,261,1.4457083764219234,1934
+default,chapter: السيرة النبوية,above_matruk,303,1.7988624612202688,1934
+default,chapter: السيرة النبوية,above_matruk,360,2.25387797311272,1934
+default,chapter: السيرة النبوية,above_matruk,405,2.377456049638056,1934
+default,chapter: السيرة النبوية,above_matruk,458,2.5434332988624613,1934
+default,chapter: السيرة النبوية,above_matruk,all,2.781799379524302,1934
+default,chapter: السيرة النبوية,saduq_up,200,0.18665977249224405,1934
+default,chapter: السيرة النبوية,saduq_up,261,1.0687693898655637,1934
+default,chapter: السيرة النبوية,saduq_up,303,1.2621509824198551,1934
+default,chapter: السيرة النبوية,saduq_up,360,1.5227507755946226,1934
+default,chapter: السيرة النبوية,saduq_up,405,1.5992761116856256,1934
+default,chapter: السيرة النبوية,saduq_up,458,1.6970010341261634,1934
+default,chapter: السيرة النبوية,saduq_up,all,1.8355739400206825,1934
+default,chapter: السيرة النبوية,thiqa_up,200,0.1623578076525336,1934
+default,chapter: السيرة النبوية,thiqa_up,261,0.8872802481902792,1934
+default,chapter: السيرة النبوية,thiqa_up,303,1.0268872802481903,1934
+default,chapter: السيرة النبوية,thiqa_up,360,1.2114788004136505,1934
+default,chapter: السيرة النبوية,thiqa_up,405,1.2605997931747672,1934
+default,chapter: السيرة النبوية,thiqa_up,458,1.328852119958635,1934
+default,chapter: السيرة النبوية,thiqa_up,all,1.437435367114788,1934
+default,chapter: العبادات,all,200,0.28930260047281325,3384
+default,chapter: العبادات,all,261,1.784869976359338,3384
+default,chapter: العبادات,all,303,2.25,3384
+default,chapter: العبادات,all,360,2.9078014184397163,3384
+default,chapter: العبادات,all,405,3.068853427895981,3384
+default,chapter: العبادات,all,458,3.28693853427896,3384
+default,chapter: العبادات,all,all,3.5930851063829787,3384
+default,chapter: العبادات,above_matruk,200,0.2647754137115839,3384
+default,chapter: العبادات,above_matruk,261,1.6320921985815602,3384
+default,chapter: العبادات,above_matruk,303,2.0390070921985815,3384
+default,chapter: العبادات,above_matruk,360,2.5842198581560285,3384
+default,chapter: العبادات,above_matruk,405,2.7047872340425534,3384
+default,chapter: العبادات,above_matruk,458,2.8835697399527187,3384
+default,chapter: العبادات,above_matruk,all,3.130614657210402,3384
+default,chapter: العبادات,saduq_up,200,0.2059692671394799,3384
+default,chapter: العبادات,saduq_up,261,1.176418439716312,3384
+default,chapter: العبادات,saduq_up,303,1.4086879432624113,3384
+default,chapter: العبادات,saduq_up,360,1.7275413711583925,3384
+default,chapter: العبادات,saduq_up,405,1.7993498817966902,3384
+default,chapter: العبادات,saduq_up,458,1.9113475177304964,3384
+default,chapter: العبادات,saduq_up,all,2.050236406619385,3384
+default,chapter: العبادات,thiqa_up,200,0.18262411347517732,3384
+default,chapter: العبادات,thiqa_up,261,0.9601063829787234,3384
+default,chapter: العبادات,thiqa_up,303,1.1282505910165486,3384
+default,chapter: العبادات,thiqa_up,360,1.363179669030733,3384
+default,chapter: العبادات,thiqa_up,405,1.41371158392435,3384
+default,chapter: العبادات,thiqa_up,458,1.4976359338061467,3384
+default,chapter: العبادات,thiqa_up,all,1.6090425531914894,3384
+default,chapter: العلم,all,200,0.4375,128
+default,chapter: العلم,all,261,2.171875,128
+default,chapter: العلم,all,303,3.03125,128
+default,chapter: العلم,all,360,4.1171875,128
+default,chapter: العلم,all,405,4.4453125,128
+default,chapter: العلم,all,458,4.7578125,128
+default,chapter: العلم,all,all,5.328125,128
+default,chapter: العلم,above_matruk,200,0.3828125,128
+default,chapter: العلم,above_matruk,261,2.0078125,128
+default,chapter: العلم,above_matruk,303,2.765625,128
+default,chapter: العلم,above_matruk,360,3.6640625,128
+default,chapter: العلم,above_matruk,405,3.890625,128
+default,chapter: العلم,above_matruk,458,4.1953125,128
+default,chapter: العلم,above_matruk,all,4.6640625,128
+default,chapter: العلم,saduq_up,200,0.2890625,128
+default,chapter: العلم,saduq_up,261,1.5390625,128
+default,chapter: العلم,saduq_up,303,1.9453125,128
+default,chapter: العلم,saduq_up,360,2.46875,128
+default,chapter: العلم,saduq_up,405,2.59375,128
+default,chapter: العلم,saduq_up,458,2.7109375,128
+default,chapter: العلم,saduq_up,all,3.0546875,128
+default,chapter: العلم,thiqa_up,200,0.2578125,128
+default,chapter: العلم,thiqa_up,261,1.3359375,128
+default,chapter: العلم,thiqa_up,303,1.53125,128
+default,chapter: العلم,thiqa_up,360,1.859375,128
+default,chapter: العلم,thiqa_up,405,1.9453125,128
+default,chapter: العلم,thiqa_up,458,2.015625,128
+default,chapter: العلم,thiqa_up,all,2.25,128
+default,chapter: الفتن والملاحم,all,200,0.2596685082872928,362
+default,chapter: الفتن والملاحم,all,261,1.5165745856353592,362
+default,chapter: الفتن والملاحم,all,303,1.8895027624309393,362
+default,chapter: الفتن والملاحم,all,360,2.3287292817679557,362
+default,chapter: الفتن والملاحم,all,405,2.4198895027624308,362
+default,chapter: الفتن والملاحم,all,458,2.5552486187845305,362
+default,chapter: الفتن والملاحم,all,all,2.776243093922652,362
+default,chapter: الفتن والملاحم,above_matruk,200,0.2265193370165746,362
+default,chapter: الفتن والملاحم,above_matruk,261,1.339779005524862,362
+default,chapter: الفتن والملاحم,above_matruk,303,1.6657458563535912,362
+default,chapter: الفتن والملاحم,above_matruk,360,2.041436464088398,362
+default,chapter: الفتن والملاحم,above_matruk,405,2.1187845303867405,362
+default,chapter: الفتن والملاحم,above_matruk,458,2.2209944751381214,362
+default,chapter: الفتن والملاحم,above_matruk,all,2.4005524861878453,362
+default,chapter: الفتن والملاحم,saduq_up,200,0.16022099447513813,362
+default,chapter: الفتن والملاحم,saduq_up,261,0.9033149171270718,362
+default,chapter: الفتن والملاحم,saduq_up,303,1.0939226519337018,362
+default,chapter: الفتن والملاحم,saduq_up,360,1.3121546961325967,362
+default,chapter: الفتن والملاحم,saduq_up,405,1.3784530386740332,362
+default,chapter: الفتن والملاحم,saduq_up,458,1.4226519337016574,362
+default,chapter: الفتن والملاحم,saduq_up,all,1.4834254143646408,362
+default,chapter: الفتن والملاحم,thiqa_up,200,0.13812154696132597,362
+default,chapter: الفتن والملاحم,thiqa_up,261,0.7265193370165746,362
+default,chapter: الفتن والملاحم,thiqa_up,303,0.850828729281768,362
+default,chapter: الفتن والملاحم,thiqa_up,360,1.0,362
+default,chapter: الفتن والملاحم,thiqa_up,405,1.0469613259668509,362
+default,chapter: الفتن والملاحم,thiqa_up,458,1.0883977900552486,362
+default,chapter: الفتن والملاحم,thiqa_up,all,1.143646408839779,362
+default,chapter: الفضائل والمناقب,all,200,0.18334606569900688,1309
+default,chapter: الفضائل والمناقب,all,261,1.4102368220015278,1309
+default,chapter: الفضائل والمناقب,all,303,1.8281130634071812,1309
+default,chapter: الفضائل والمناقب,all,360,2.3460656990068753,1309
+default,chapter: الفضائل والمناقب,all,405,2.4805194805194803,1309
+default,chapter: الفضائل والمناقب,all,458,2.660045836516425,1309
+default,chapter: الفضائل والمناقب,all,all,2.978609625668449,1309
+default,chapter: الفضائل والمناقب,above_matruk,200,0.16883116883116883,1309
+default,chapter: الفضائل والمناقب,above_matruk,261,1.2582123758594346,1309
+default,chapter: الفضائل والمناقب,above_matruk,303,1.6180290297937356,1309
+default,chapter: الفضائل والمناقب,above_matruk,360,2.035905271199389,1309
+default,chapter: الفضائل والمناقب,above_matruk,405,2.1398013750954927,1309
+default,chapter: الفضائل والمناقب,above_matruk,458,2.2880061115355232,1309
+default,chapter: الفضائل والمناقب,above_matruk,all,2.5294117647058822,1309
+default,chapter: الفضائل والمناقب,saduq_up,200,0.12834224598930483,1309
+default,chapter: الفضائل والمناقب,saduq_up,261,0.881588999236058,1309
+default,chapter: الفضائل والمناقب,saduq_up,303,1.06646294881589,1309
+default,chapter: الفضائل والمناقب,saduq_up,360,1.290297937356761,1309
+default,chapter: الفضائل والمناقب,saduq_up,405,1.3391902215431628,1309
+default,chapter: الفضائل والمناقب,saduq_up,458,1.4216959511077158,1309
+default,chapter: الفضائل والمناقب,saduq_up,all,1.5561497326203209,1309
+default,chapter: الفضائل والمناقب,thiqa_up,200,0.11459129106187929,1309
+default,chapter: الفضائل والمناقب,thiqa_up,261,0.7074102368220015,1309
+default,chapter: الفضائل والمناقب,thiqa_up,303,0.8365164247517188,1309
+default,chapter: الفضائل والمناقب,thiqa_up,360,0.9877769289533995,1309
+default,chapter: الفضائل والمناقب,thiqa_up,405,1.0213903743315509,1309
+default,chapter: الفضائل والمناقب,thiqa_up,458,1.077922077922078,1309
+default,chapter: الفضائل والمناقب,thiqa_up,all,1.1902215431627197,1309
+default,chapter: القرآن الكريم,all,200,0.4025157232704403,636
+default,chapter: القرآن الكريم,all,261,2.130503144654088,636
+default,chapter: القرآن الكريم,all,303,2.6713836477987423,636
+default,chapter: القرآن الكريم,all,360,3.4638364779874213,636
+default,chapter: القرآن الكريم,all,405,3.6666666666666665,636
+default,chapter: القرآن الكريم,all,458,3.919811320754717,636
+default,chapter: القرآن الكريم,all,all,4.328616352201258,636
+default,chapter: القرآن الكريم,above_matruk,200,0.3584905660377358,636
+default,chapter: القرآن الكريم,above_matruk,261,1.9685534591194969,636
+default,chapter: القرآن الكريم,above_matruk,303,2.459119496855346,636
+default,chapter: القرآن الكريم,above_matruk,360,3.138364779874214,636
+default,chapter: القرآن الكريم,above_matruk,405,3.292452830188679,636
+default,chapter: القرآن الكريم,above_matruk,458,3.490566037735849,636
+default,chapter: القرآن الكريم,above_matruk,all,3.8128930817610063,636
+default,chapter: القرآن الكريم,saduq_up,200,0.2783018867924528,636
+default,chapter: القرآن الكريم,saduq_up,261,1.4528301886792452,636
+default,chapter: القرآن الكريم,saduq_up,303,1.75,636
+default,chapter: القرآن الكريم,saduq_up,360,2.150943396226415,636
+default,chapter: القرآن الكريم,saduq_up,405,2.2547169811320753,636
+default,chapter: القرآن الكريم,saduq_up,458,2.3710691823899372,636
+default,chapter: القرآن الكريم,saduq_up,all,2.550314465408805,636
+default,chapter: القرآن الكريم,thiqa_up,200,0.2531446540880503,636
+default,chapter: القرآن الكريم,thiqa_up,261,1.2358490566037736,636
+default,chapter: القرآن الكريم,thiqa_up,303,1.421383647798742,636
+default,chapter: القرآن الكريم,thiqa_up,360,1.699685534591195,636
+default,chapter: القرآن الكريم,thiqa_up,405,1.7845911949685536,636
+default,chapter: القرآن الكريم,thiqa_up,458,1.8757861635220126,636
+default,chapter: القرآن الكريم,thiqa_up,all,2.0251572327044025,636
+default,chapter: المجتمع والأسرة,all,200,0.3311524911927529,1987
+default,chapter: المجتمع والأسرة,all,261,1.9018621036738803,1987
+default,chapter: المجتمع والأسرة,all,303,2.397584297936588,1987
+default,chapter: المجتمع والأسرة,all,360,3.109209864116759,1987
+default,chapter: المجتمع والأسرة,all,405,3.27176648213387,1987
+default,chapter: المجتمع والأسرة,all,458,3.4927025666834424,1987
+default,chapter: المجتمع والأسرة,all,all,3.825364871665828,1987
+default,chapter: المجتمع والأسرة,above_matruk,200,0.3029693004529441,1987
+default,chapter: المجتمع والأسرة,above_matruk,261,1.7463512833417212,1987
+default,chapter: المجتمع والأسرة,above_matruk,303,2.181680926019124,1987
+default,chapter: المجتمع والأسرة,above_matruk,360,2.765978862606945,1987
+default,chapter: المجتمع والأسرة,above_matruk,405,2.899849018621037,1987
+default,chapter: المجتمع والأسرة,above_matruk,458,3.0759939607448414,1987
+default,chapter: المجتمع والأسرة,above_matruk,all,3.346250629089079,1987
+default,chapter: المجتمع والأسرة,saduq_up,200,0.24157020634121792,1987
+default,chapter: المجتمع والأسرة,saduq_up,261,1.2601912430800202,1987
+default,chapter: المجتمع والأسرة,saduq_up,303,1.5047810770005032,1987
+default,chapter: المجتمع والأسرة,saduq_up,360,1.8334172118772019,1987
+default,chapter: المجتمع والأسرة,saduq_up,405,1.9124308002013084,1987
+default,chapter: المجتمع والأسرة,saduq_up,458,2.015601409159537,1987
+default,chapter: المجتمع والأسرة,saduq_up,all,2.178661298439859,1987
+default,chapter: المجتمع والأسرة,thiqa_up,200,0.21187720181177655,1987
+default,chapter: المجتمع والأسرة,thiqa_up,261,1.0166079516859587,1987
+default,chapter: المجتمع والأسرة,thiqa_up,303,1.1967790639154505,1987
+default,chapter: المجتمع والأسرة,thiqa_up,360,1.4363361852038248,1987
+default,chapter: المجتمع والأسرة,thiqa_up,405,1.4967287367891293,1987
+default,chapter: المجتمع والأسرة,thiqa_up,458,1.5883241066935079,1987
+default,chapter: المجتمع والأسرة,thiqa_up,all,1.7252138902868646,1987
+default,chapter: المعاملات,all,200,0.42696629213483145,623
+default,chapter: المعاملات,all,261,2.226324237560193,623
+default,chapter: المعاملات,all,303,2.812199036918138,623
+default,chapter: المعاملات,all,360,3.6468699839486356,623
+default,chapter: المعاملات,all,405,3.813804173354735,623
+default,chapter: المعاملات,all,458,4.06099518459069,623
+default,chapter: المعاملات,all,all,4.447833065810594,623
+default,chapter: المعاملات,above_matruk,200,0.4028892455858748,623
+default,chapter: المعاملات,above_matruk,261,2.0930979133226324,623
+default,chapter: المعاملات,above_matruk,303,2.6308186195826644,623
+default,chapter: المعاملات,above_matruk,360,3.316211878009631,623
+default,chapter: المعاملات,above_matruk,405,3.4719101123595504,623
+default,chapter: المعاملات,above_matruk,458,3.678972712680578,623
+default,chapter: المعاملات,above_matruk,all,4.016051364365971,623
+default,chapter: المعاملات,saduq_up,200,0.3290529695024077,623
+default,chapter: المعاملات,saduq_up,261,1.6163723916532906,623
+default,chapter: المعاملات,saduq_up,303,1.9341894060995184,623
+default,chapter: المعاملات,saduq_up,360,2.319422150882825,623
+default,chapter: المعاملات,saduq_up,405,2.3964686998394864,623
+default,chapter: المعاملات,saduq_up,458,2.539325842696629,623
+default,chapter: المعاملات,saduq_up,all,2.7431781701444624,623
+default,chapter: المعاملات,thiqa_up,200,0.27929373996789725,623
+default,chapter: المعاملات,thiqa_up,261,1.377207062600321,623
+default,chapter: المعاملات,thiqa_up,303,1.5890850722311396,623
+default,chapter: المعاملات,thiqa_up,360,1.868378812199037,623
+default,chapter: المعاملات,thiqa_up,405,1.926163723916533,623
+default,chapter: المعاملات,thiqa_up,458,2.0369181380417336,623
+default,chapter: المعاملات,thiqa_up,all,2.191011235955056,623
+default,chapter: خلق الكون بما فيه,all,200,0.4813753581661891,349
+default,chapter: خلق الكون بما فيه,all,261,2.4670487106017194,349
+default,chapter: خلق الكون بما فيه,all,303,3.160458452722063,349
+default,chapter: خلق الكون بما فيه,all,360,4.051575931232092,349
+default,chapter: خلق الكون بما فيه,all,405,4.30945558739255,349
+default,chapter: خلق الكون بما فيه,all,458,4.558739255014327,349
+default,chapter: خلق الكون بما فيه,all,all,5.01432664756447,349
+default,chapter: خلق الكون بما فيه,above_matruk,200,0.4269340974212034,349
+default,chapter: خلق الكون بما فيه,above_matruk,261,2.3008595988538683,349
+default,chapter: خلق الكون بما فيه,above_matruk,303,2.9197707736389686,349
+default,chapter: خلق الكون بما فيه,above_matruk,360,3.627507163323782,349
+default,chapter: خلق الكون بما فيه,above_matruk,405,3.845272206303725,349
+default,chapter: خلق الكون بما فيه,above_matruk,458,4.065902578796561,349
+default,chapter: خلق الكون بما فيه,above_matruk,all,4.3982808022922635,349
+default,chapter: خلق الكون بما فيه,saduq_up,200,0.35816618911174786,349
+default,chapter: خلق الكون بما فيه,saduq_up,261,1.7736389684813754,349
+default,chapter: خلق الكون بما فيه,saduq_up,303,2.0773638968481376,349
+default,chapter: خلق الكون بما فيه,saduq_up,360,2.501432664756447,349
+default,chapter: خلق الكون بما فيه,saduq_up,405,2.5931232091690544,349
+default,chapter: خلق الكون بما فيه,saduq_up,458,2.71919770773639,349
+default,chapter: خلق الكون بما فيه,saduq_up,all,2.9312320916905446,349
+default,chapter: خلق الكون بما فيه,thiqa_up,200,0.30945558739255014,349
+default,chapter: خلق الكون بما فيه,thiqa_up,261,1.4183381088825215,349
+default,chapter: خلق الكون بما فيه,thiqa_up,303,1.6446991404011462,349
+default,chapter: خلق الكون بما فيه,thiqa_up,360,1.9627507163323783,349
+default,chapter: خلق الكون بما فيه,thiqa_up,405,2.04297994269341,349
+default,chapter: خلق الكون بما فيه,thiqa_up,458,2.151862464183381,349
+default,chapter: خلق الكون بما فيه,thiqa_up,all,2.335243553008596,349
+default,chapter: قصص الأنبياء,all,200,0.3904761904761905,210
+default,chapter: قصص الأنبياء,all,261,1.7333333333333334,210
+default,chapter: قصص الأنبياء,all,303,2.1904761904761907,210
+default,chapter: قصص الأنبياء,all,360,2.842857142857143,210
+default,chapter: قصص الأنبياء,all,405,3.0238095238095237,210
+default,chapter: قصص الأنبياء,all,458,3.219047619047619,210
+default,chapter: قصص الأنبياء,all,all,3.6619047619047618,210
+default,chapter: قصص الأنبياء,above_matruk,200,0.3476190476190476,210
+default,chapter: قصص الأنبياء,above_matruk,261,1.6047619047619048,210
+default,chapter: قصص الأنبياء,above_matruk,303,1.9666666666666666,210
+default,chapter: قصص الأنبياء,above_matruk,360,2.5285714285714285,210
+default,chapter: قصص الأنبياء,above_matruk,405,2.642857142857143,210
+default,chapter: قصص الأنبياء,above_matruk,458,2.823809523809524,210
+default,chapter: قصص الأنبياء,above_matruk,all,3.1619047619047618,210
+default,chapter: قصص الأنبياء,saduq_up,200,0.2714285714285714,210
+default,chapter: قصص الأنبياء,saduq_up,261,1.1523809523809523,210
+default,chapter: قصص الأنبياء,saduq_up,303,1.3714285714285714,210
+default,chapter: قصص الأنبياء,saduq_up,360,1.6904761904761905,210
+default,chapter: قصص الأنبياء,saduq_up,405,1.776190476190476,210
+default,chapter: قصص الأنبياء,saduq_up,458,1.8857142857142857,210
+default,chapter: قصص الأنبياء,saduq_up,all,2.0761904761904764,210
+default,chapter: قصص الأنبياء,thiqa_up,200,0.2523809523809524,210
+default,chapter: قصص الأنبياء,thiqa_up,261,0.9476190476190476,210
+default,chapter: قصص الأنبياء,thiqa_up,303,1.119047619047619,210
+default,chapter: قصص الأنبياء,thiqa_up,360,1.3523809523809525,210
+default,chapter: قصص الأنبياء,thiqa_up,405,1.4285714285714286,210
+default,chapter: قصص الأنبياء,thiqa_up,458,1.5,210
+default,chapter: قصص الأنبياء,thiqa_up,all,1.6857142857142857,210
