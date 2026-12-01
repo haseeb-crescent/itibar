@@ -277,3 +277,26 @@ def test_same_horizon_kappa_ignores_what_comes_after_the_horizon(world):
     k = N.horizon_kappas(7, rs, world.oral, H, None, "node")
     assert (k["all"], k["thiqa_up"]) == (3, 2)
     assert N.kappas(7, [r.chain for r in rs], world.oral)["thiqa_up"][0] == 1       # on whole chains only `short` is left
+
+
+def test_the_site_json_leaves_out_exactly_the_network_columns():
+    """The filter in site/view.py matches the columns `make network` adds, and nothing else in a record."""
+    from itibar.site.view import network_column, record_json
+    new = set(N.record_columns())
+    assert all(network_column(c) for c in new)
+    old = {"kappa_all", "kappa_lower_thiqa_up", "kappa_nocompat_years_all", "kappa_unnamed_split", "earliest", "n_hadith",
+           "n_chains", "number_class_kappa", "structure_version"}
+    assert not any(network_column(c) for c in old)
+    assert set(record_json({c: 1 for c in new | old})) == old
+
+
+def test_network_gold_cases_stay_off_the_site():
+    """The site says each gold case "matches the classical account" and gives its line counts. The network cases
+    assert dates, classes and common links instead, so every page would misstate them (D120)."""
+    from itibar import gold, paths
+    from itibar.site.data import read_gold
+    cases = read_gold(paths.REPORTS_DIR / "gold.md")
+    ids = {c["id"] for c in cases}
+    network = {e["id"] for e in gold.entries() if e["class"] == "network"}
+    assert len(network) == 5 and not (network & ids)
+    assert ids == {e["id"] for e in gold.entries()} - network

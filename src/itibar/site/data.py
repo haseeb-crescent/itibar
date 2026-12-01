@@ -57,7 +57,10 @@ def read_gold(report: Path):
             result = scoped if "scope chains (kept)" in cells else mechanisms
         elif result is not None:
             result[cells[0]] = dict(zip(headers, cells, strict=True))
-    cases = gold.entries()
+    # Network cases (docs/prompts/network.md) pin dates, join classes and common links, some of them against a
+    # dispute in Western scholarship. They assert no count, so the page's "matches the classical account" would
+    # misstate them (for «إنما الأعمال بالنيات» it would say the opposite of the critics). No page shows them (D120).
+    cases = [c for c in gold.entries() if c["class"] != "network"]
     for case in cases:
         key = case["id"]
         case["scoped"] = scoped[key]

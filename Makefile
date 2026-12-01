@@ -1,4 +1,4 @@
-# itibar — buckets 1 and 2, PR 5, PR 6, PR 7. Every target is reproducible from an empty checkout
+# itibar — buckets 1 and 2, PR 5, PR 6, PR 7, the network over time. Every target is reproducible from an empty checkout
 # (`make lists-fetch` re-downloads the classical list text from Shamela; its output is committed).
 # Paths can be redirected with ITIBAR_DATA_DIR / ITIBAR_PARQUET_DIR / ITIBAR_OUT_DIR
 # (see src/itibar/paths.py); `make ci` uses that to run on the committed fixture.
@@ -11,9 +11,9 @@ CI_OUT  ?= .ci-out
 
 
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
-.PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools gold gates test figures fixture ci site site-check site-fixture render-gold clean
+.PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
 
-all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue gold figures
+all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
 
 setup:
 	$(UV) sync
@@ -112,6 +112,24 @@ pools:
 	$(UV) run itibar pool --topic 28754 --save reports/pools/mahdi
 	$(UV) run itibar pool --topic 28661 --save reports/pools/dajjal
 
+## make network: book dates, the oral/book split and the network over time -> out/books.parquet, out/network/,
+##   and the per-report columns in out/records.parquet (~7 min). Needs bundles, narrators, lists and verdicts.
+network:
+	$(PY) -m itibar.network
+
+## make network-variants: the same for every variant in config/structure.yaml -> out/network/variants/ (~40 min)
+network-variants:
+	$(PY) -m itibar.network --variant all
+
+## make network-report: score the predictions -> out/network/{stats,scores}.parquet, reports/network.md, fig8-fig13
+network-report:
+	$(PY) -m itibar.network_stats
+	$(PY) -m itibar.network_report
+
+## make network-gold: rewrite tests/gold/network_routes.csv from the gold entries (review the diff by hand)
+network-gold:
+	$(PY) -m itibar.network_gold
+
 ## make gold: gold-set report (reports/gold.md) + gold tests
 gold:
 	$(PY) -m itibar.gold > /dev/null
@@ -138,6 +156,7 @@ ci:
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.pipeline
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.verdicts extract
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.critics score
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.network
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PYTEST) -q
 
 ## The English layer (DECISIONS D102). translations/<kind>.parquet is the contract; any producer writes it

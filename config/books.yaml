@@ -14,11 +14,11 @@ cited:
   - {books: [18, 248], kind: year, year: 227, quotes: [date_said_b_mansur], note: "recorded 220; rawis 227"}
   - {books: [206], kind: year, year: 189, quotes: [date_shaybani],
      note: "the source gives Abu Yusuf's year, 182; rawis 189"}
-  - {books: [295], kind: year, year: 427, quotes: [date_sahmi], note: "recorded 345; rawis 427 (others say 428)"}
-  - {books: [106], kind: year, year: 367, quotes: [date_dhuhli], note: "recorded 393; rawis 367"}
+  - {books: [295], kind: year, year: 427, quotes: [date_sahmi], note: "recorded 345; rawis 427. al-Dhahabi gives 427 and says some give 428; no other book is dated 426-429 and no chain's date turns on it"}
+  - {books: [106], kind: year, year: 367, quotes: [date_dhuhli], note: "recorded 393; rawis 367. The page is about Abu l-Tahir the judge; he is at pos 0 in 172 of this book's chains"}
   - {books: [256], kind: year, year: 200, quotes: [date_ibn_sallam], note: "recorded 240"}
   - {books: [208], kind: year, year: 188, quotes: [date_fazari],
-     note: "recorded 196; the reports are 185, 186 and 188 (rawis 185): the latest is the upper bound"}
+     note: "recorded 196; the page reports 185, 186 and 188 («وقيل غير ذلك»; rawis 185): the latest named is the upper bound"}
 
   # --- author: the book is someone else's ---
   - {books: [167], kind: author, year: 761, compiler: "صلاح الدين العلائي", compiler_rawi: null,
@@ -26,7 +26,7 @@ cited:
 
   # --- compiler: the recorded person is the master whose narrations the book gathers; another man compiled it ---
   - {books: [50], kind: compiler, year: 430, compiler: "أبو نعيم الأصبهاني", compiler_rawi: 9927,
-     quotes: [compiler_abu_hanifa], note: "«رواية أبي نعيم»; Abu Nu'aym is at pos 0 in 798 of 811 chains; recorded 150"}
+     quotes: [compiler_abu_hanifa], note: "«رواية أبي نعيم»; Abu Nu'aym is at pos 0 in 798 of 811 chains (rawis 430). The quote supports only that such musnads are not Abu Hanifa's own; recorded 150"}
   - {books: [47], kind: compiler, year: 650, compiler: "موسى بن زكريا الحصكفي", compiler_rawi: null,
      quotes: [compiler_abu_hanifa, date_haskafi],
      note: "«رواية الحصكفي», an abridgement of al-Harithi's Musnad (d. 340, not in the corpus); recorded 150"}
@@ -43,15 +43,15 @@ cited:
      quotes: [date_marrudhi], note: "al-Wara', «رواية المروزي»: his questions to Ahmad; recorded 241"}
   - {books: [56], kind: compiler, year: 570, compiler: "أبو يعقوب الوارجلاني", compiler_rawi: null,
      quotes: [compiler_rabi, date_warjilani],
-     note: "Musnad al-Rabi' survives in al-Warijlani's arrangement; the recorded 103 is not al-Rabi''s year"}
+     note: "Musnad al-Rabi' survives in al-Warijlani's arrangement (the two sources are matched by his name and kunya); the recorded 103 is not al-Rabi''s year"}
   - {books: [273], kind: year, year: 250, quotes: [], basis: edition,
      citation: "ed. Rushdi al-Salih Malhas, Mecca (Dar al-Thaqafa), 3rd printing 1398 AH, title as listed in the bibliography of Ibn al-Jawzi's al-Muntazam (https://shamela.ws/book/12406/50)",
      note: "Akhbar Makka: 223 sits beside the death of al-Azraqi's grandfather (rawis r485, 217); both years fall between the 200 and 261 cutoffs, so no curve depends on the choice"}
 
   # --- undated: no death year is known for the compiler; left out of the time analyses, never guessed ---
   - {books: [55], kind: undated, year: null, compiler: "أبو خالد الواسطي", compiler_rawi: null,
-     quotes: [undated_abu_khalid],
-     note: "Musnad Zayd is Abu Khalid al-Wasiti's collection; only «مات بعد سنة عشرين ومائة» is known of his death; recorded 122 is Zayd's"}
+     quotes: [compiler_zayd, undated_abu_khalid],
+     note: "Musnad Zayd is Abu Khalid al-Wasiti's collection: he narrated a written copy (nuskha) from Zayd, and only «مات بعد سنة عشرين ومائة» is known of his death; recorded 122 is Zayd's"}
 
 # The narrator who is each book's compiler, used to recognise a later chain passing through him. Found as: the
 # book's dominant pos-0 narrator (share >= bundle.compiler_min_share), else the author's, whose `rawis` death year

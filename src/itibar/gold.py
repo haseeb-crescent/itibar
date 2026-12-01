@@ -255,6 +255,11 @@ def evaluate(entry: dict, con=None, corpus: load.Corpus | None = None) -> Result
                  for r in rows)
         if not ok:
             F.append(f"list {lm['list']}:{lm['entry']} not confirmed to group {gid} ({lm.get('confirmed_by', 'auto')}): {rows}")
+    net_obs: dict = {}
+    if exp.get("network"):
+        from itibar import network_gold
+        fails, net_obs = network_gold.check(entry, con, corpus)
+        F += fails
     res.observed = {
         "scope_chains": len(chains), "kept_chains": len(kept), "deviations": len(listed),
         **{k: rec[k] for k in ("kappa_all", "kappa_above_matruk", "kappa_saduq_up", "kappa_thiqa_up",
@@ -268,6 +273,7 @@ def evaluate(entry: dict, con=None, corpus: load.Corpus | None = None) -> Result
         **{f"{k}_v2_{rs}": rec.get(f"{k}_v2_{rs}") for rs in ruleset_names() for k in ("code", "rule", "divergence")},
         "chain_v2": chain_obs,
         **({"critic": crit_obs} if crit_obs else {}),
+        **({"network": net_obs} if net_obs else {}),
     }
     return res
 

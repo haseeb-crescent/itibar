@@ -142,7 +142,7 @@ class Timeline:
             transmitter={int(r.book_id): int(r.transmitter_rawi) for r in cat.itertuples()
                          if not pd.isna(r.transmitter_rawi)},
             death={int(i): int(d) for i, d in enumerate(nar.death) if d >= 0},
-            quoting=frozenset(int(r.book_id) for r in cat.itertuples() if r.quoting),
+            quoting=frozenset(int(r.book_id) for r in cat.itertuples() if isinstance(r.quoting, str)),   # NaN is truthy
             gap=int(cfg()["addition_min_gap"]),
         )
 

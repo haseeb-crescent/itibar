@@ -389,7 +389,7 @@ def p6_growth(run: Run, unit: str, kappa: str = "cut") -> tuple[dict[str, Est], 
         out[t] = boot(s.to_numpy(), lambda v: 1 - v[:, 0] / v[:, 1])
     a = g[g["threshold"] == "all"].set_index(N.KEY)
     q = g[g["threshold"] == "thiqa_up"].set_index(N.KEY)
-    x = a[["early", "full"]].join(q[["early", "full"]], rsuffix="_q").reset_index()
+    x = a[["early", "full"]].join(q[["early", "full"]].add_suffix("_q")).reset_index()
     s = by_report(x, e=x["early"], f=x["full"], eq=x["early_q"], fq=x["full_q"])
     r = boot(s.to_numpy(), lambda v: (1 - v[:, 2] / v[:, 3]) / (1 - v[:, 0] / v[:, 1]))
     return out, r
@@ -462,13 +462,14 @@ def p10_date(run: Run, unit: str = "G", min_chains: int = 0) -> Est:
     return Est(parts[0][0] - parts[1][0], float(lo), float(hi), len(groups))
 
 
-def p10_books(run: Run, unit: str = "G") -> Est:
+def p10_books(run: Run, unit: str = "G", books: tuple[int, ...] = ODD_BOOKS) -> Est:
+    """The dive rate of `books` over that of the other books dated 280-405 (never any of ODD_BOOKS)."""
     d = routes_of(run, unit)
     if not len(d):
         return NAN
     y = d["book_id"].map(run.books["year"]).astype(float)
-    named, dive = d["book_id"].isin(ODD_BOOKS), d["kind"] == "dive"
-    other = ~named & y.between(280, 405)
+    named, dive = d["book_id"].isin(books), d["kind"] == "dive"
+    other = ~d["book_id"].isin(ODD_BOOKS) & y.between(280, 405)
     s = by_report(d, nd=named & dive, n=named, od=other & dive, o=other)
     return boot(s.to_numpy(), lambda t: (t[:, 0] / t[:, 1]) / (t[:, 2] / t[:, 3]))
 
@@ -560,6 +561,13 @@ def tadlis_table(min_words: int = 10) -> pd.DataFrame:
 def list_groups() -> list[int]:
     from itibar import lists
     return sorted({g for gs in lists.confirmed().values() for g in gs})
+
+
+def lists_waiting() -> list[tuple[str, str]]:
+    """(list, entry) of the list entries still waiting for the reviewer (lists/confirmed.csv)."""
+    import csv
+    with open(paths.ROOT / "lists" / "confirmed.csv", encoding="utf-8") as f:
+        return [(r["list"], r["entry"]) for r in csv.DictReader(f) if r["status"] == "needs_review"]
 
 
 def p12(run: Run) -> dict:
