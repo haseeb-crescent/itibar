@@ -45,7 +45,7 @@ Western scholarship. The test suite asserts every one, the narrow cases down to 
 
 Of the 20,282 reports with chains, 55% pass through a single person somewhere on every route
 (κ = 1). 511 have ten or more fully independent routes; keeping only narrators rated *thiqa*
-(trustworthy), 108 still do. Full results are [below](#results-at-a-glance-full-corpus).
+(trustworthy), 49 still do. Full results are [below](#results-at-a-glance-full-corpus).
 
 Corroboration, the classical number class and the corpus checks of the mutawātir lists and the common
 links are in; PR 5 made the corroborated grade follow the classical rules more exactly (attested
@@ -297,8 +297,8 @@ and compiler node has capacity 1; P, books and T are never cut. By Menger's theo
     κ = min |C| over node sets C separating P from T = max number of internally vertex-disjoint P→T routes
 
 Stored: κ, one minimum cut (`cut_set_*`) and one maximum set of disjoint routes
-(`disjoint_routes_all`); the routine asserts |cut| = number of routes. `kappa_θ` is κ on the subgraph
-of narrators with ordinal ≥ θ:
+(`disjoint_routes_all`); the routine asserts |cut| = number of routes. `kappa_θ` is κ on the graph
+of threshold θ:
 
 | column | θ (ordinal) | keeps Taqrib levels |
 |---|---|---|
@@ -307,8 +307,29 @@ of narrators with ordinal ≥ θ:
 | `kappa_saduq_up` | 9 | 1–4 |
 | `kappa_thiqa_up` | 10 | 1–3 |
 
-A compiler is kept at every threshold *in his compiler role only*: if he fails θ, his edges into
-his books survive and his edges as a teacher in other chains are removed.
+**A trust threshold keeps whole chains** (structure version 6, `structure.threshold_rule: attested`,
+D123). The graph of θ is the merged graph of the chains in which every narrator passes θ, and of no
+other chain. Who passes: a narrator in a book role is exempt in the chains where he holds it (his
+other occurrences are graded like anyone's); a break marker fails; an unnamed person fails unless he
+is the group's accepted unnamed companion at the top (level 1); anyone else passes when his ordinal
+is at least θ (`structure.narrators_pass`, the same test as the network's `attested` variant). A
+link that fails the continuity rule does not drop its chain: that test rests on uncertain years and
+resolved names, and stays a κ_lower hypothesis. Everything θ produces is computed on this graph: κ,
+its cut and routes, the cut vertices (`cut_vertices_<θ>`), κ_lower's hypotheses, corroboration's
+floor graph, each edge's `threshold_mask` (the drawn trusted tree), and the chain each receipt cites
+for a link (one that passes θ). `all` is the bundle itself: it removes only break markers, which are
+one node per chain occurrence; common links are found at `all` only, so they do not move.
+
+A narrator who fails takes his whole chain with him. The links above him reach us only through him;
+the links below him end at his student, and could join a line only through another chain's route
+above that student, while their own chain says the student had the report by a different route. The
+critics treat two students who disagree about the route above their teacher as a conflict to
+resolve, not as support. Until version 5 a threshold removed the failing narrators from the merged
+graph and kept every link between the rest, including links only a removed narrator reported; the
+merged graph joined them to other chains and drew lines no source records. In «إنما الأعمال
+بالنيات» (group 319) that made two trusted lines at `thiqa_up`, the second through Zayd b. Aslam →
+Mālik, which only ʿAbd al-Majīd b. Abī Rawwād (level 5) reports; whole chains give one, through
+ʿUmar. Records keep version 5's count as `kappa_node_θ` (audit §13).
 
 ### κ_lower
 κ_lower is the minimum of κ over three stated hypotheses — same-name clusters merged, unmerged,
@@ -321,6 +342,10 @@ unquantified upward bias on κ; `tests/gold/gold.yaml` lists the instances found
                    clusters) merged into one node of min ordinal, unnamed persons merged per student
     κ_nocompat_θ = κ_θ with stubs dropped and every edge the continuity rule marks incompatible removed
     κ_lower_θ    = min(κ_unmerged_θ, κ_merged_θ, κ_nocompat_θ)
+
+At a trust threshold each hypothesis keeps the chains in which nobody fails by its own account (a
+stub fails; when merged, a narrator fails when his cluster does). The nocompat graph then removes the
+rejected links themselves; a rejected link never drops its chain (D123).
 
 `kappa_nocompat_θ` is stored as its own column; `kappa_lower_source_θ` ∈ {unmerged, merged,
 nocompat} names the first hypothesis attaining the minimum in that order. Removing edges never
@@ -414,7 +439,8 @@ no occurrence has a word. 85.8% of narrator links get a word.
     group grade    = best chain's ordinal, Taqrib level and code
 v1 ignores corroboration; derived grade v2 (below) applies it and keeps every v1 column. `receipt` is an
 ordered JSON list of `{check, rule, data, result}` steps. `widest_path_ordinal` (the best threshold
-with any route, which may splice chains) is stored beside the attested best chain.
+with any route, which may join two passing chains at a narrator they share, D123) is stored beside the attested
+best chain.
 
 ### Comparisons (never overwriting a recorded value)
 Per chain (`out/chains.parquet`): `agree_full` = our weakest link over the whole stored chain equals
@@ -482,8 +508,8 @@ added in PR 5*):
                     or unrepairable defect), carrying no node of T; from c's meaning group, else
                     (shahid_scope siblings) from a sibling group with matn overlap ≥ shahid_min_overlap
     corroborated(c) = every target has a witness
-    witness_route_exists = the union graph at the light floor has a PROPHET -> book route avoiding each target
-                    (PR 4's test, kept for the record)
+    witness_route_exists = the light floor's graph has a PROPHET -> book route avoiding each target (PR 4's
+                    test, kept for the record; since D123 that graph holds only the floor's passing chains)
 
     rule                                                          code
     a fatal defect                                                v1 code, never upgraded   fatal
@@ -1045,7 +1071,9 @@ five classes leave undefined. No account is credited with those.
 - **A threshold can make a route nobody transmitted.** Dropping a narrator at a threshold keeps the links only he
   reported, and the union graph can join them to a compiler's edge into his own book. In «إنما الأعمال بالنيات» the
   route the critics rejected comes back this way, as a second line of trustworthy narrators in the books dated by 458.
-  The `attested` variant applies a threshold to whole chains.
+  The `attested` variant applies a threshold to whole chains. Since structure version 6 that is itibar's own rule
+  for every threshold outside the network (D123); the network keeps the rule its predictions committed, and its
+  `attested` variant changes none of its 39 scores.
 - **A dropped name can move a common link.** One impossible link (a student hearing from a man who died before he was
   old enough to) is enough. The `compatible` variant leaves out chains with such a link.
 - **Longer chains fail thresholds more often.** In P4 this made the early books' trusted core look larger than it was,
@@ -1059,7 +1087,7 @@ The variants are in `config/structure.yaml: network.variants`. `strict` combines
 
 | file | content |
 |---|---|
-| `out/records.parquet` | one row per meaning group (20,745; `status = no_chains` for the 463 without chains) |
+| `out/records.parquet` | one row per meaning group (20,745; `status = no_chains` for the 463 without chains); `kappa_node_θ` keeps each trust threshold's count under the node rule of structure version 5 (D123; not in the site's record JSON) |
 | `out/chains.parquet` | one row per chain: flags, chain grade, weakest link, max_rank comparison, v2 verdicts per ruleset |
 | `out/bundles/nodes`, `out/bundles/edges` | the bundle graphs, Hive-partitioned by `bucket` (nodes carry `in_bypass`) |
 | `out/words.parquet` | transmission word per aligned (sanad, teacher pos) |
@@ -1084,7 +1112,8 @@ The variants are in `config/structure.yaml: network.variants`. `strict` combines
 | `lists/source/taqrib_sample.jsonl` | the 40-narrator sample against the Taqrīb and Taḥrīr al-Taqrīb (audit §11.7) |
 | `lists/kattani.yaml`, `lists/suyuti.yaml` | the classical lists, digitized (al-Suyūṭī secondary, via al-Kattānī) |
 | `lists/candidates.csv`, `lists/confirmed.csv` | top-5 group candidates per entry; the mapping used (`auto` / `human`) |
-| `reports/audit.md`, `reports/gold.md` | source audit (incl. §10 gold error rate, §11 v2 and every PR 5 correction's before/after, §12 number class and qarāʾin); gold-set results |
+| `reports/audit.md`, `reports/gold.md` | source audit (incl. §10 gold error rate, §11 v2 and every PR 5 correction's before/after, §12 number class and qarāʾin, §13 the thresholds on whole chains before and after); gold-set results |
+| `reports/threshold_rule_moves.csv` | every published number the whole-chain rule moved, under structure version 5 and after it (D123; audit §13.4) |
 | `reports/lists.md`, `reports/common_links.md`, `reports/chapters.md`, `reports/pools/` | bucket-2 reports |
 | `reports/residue.md` | the disagreement with the recorded grades in three layers (aggregation, chain, substance), tagged by mechanical cause, with a seeded sample of receipts (PR 6 §3, PR 7 §3) |
 | `reports/source_grade.md`, `reports/source_templates.csv` | the recorded grade decoded: template families, what the template reads, its reproduction and every residual class, the hadith and group rules (PR 7 §1–2) |
@@ -1148,8 +1177,14 @@ The variants are in `config/structure.yaml: network.variants`. `strict` combines
   cites a source; each later chain has exactly one join class, and new companions appear only in the group unit; every
   oral-only common link is a common link of the full bundle or has one of three named reasons, and unambiguous
   passages never create one the full bundle doesn't have (D116: the brief's subset gate cannot hold as written); κ
-  never falls as books are added, and over all dated books it equals the stored κ wherever no chain is undated; every
-  committed prediction gets a mechanical score.
+  never falls as books are added, and over all dated books it equals the stored κ under the network's rule
+  (`kappa_node_θ`, D123) wherever no chain is undated; every committed prediction gets a mechanical score.
+- **Thresholds on whole chains** (D123, `tests/test_structure.py`, `tests/test_network.py`): a weak narrator who is
+  the only witness to a link between two trusted narrators takes that link and his whole chain with him (the test
+  fails under the node rule); the links below him join no other chain's line; a compiler is exempt only where he
+  holds his role; a rejected link drops only itself in the nocompat hypothesis. In the records κ never exceeds
+  `kappa_node_θ`, and at every threshold it equals the network's `attested` κ (on every fixture report and a fixed
+  sample of the corpus).
 - **No agreement gate** (removed in PR 5, D63): agreement with the recorded grades is reported in the
   audit, never tested. In its place, rule consistency: fatal chains keep their v1 code, unrepairable
   ones max(v1, 2); every upgrade names an attested witness chain and a divergence class; a cross-group
@@ -1169,8 +1204,8 @@ The variants are in `config/structure.yaml: network.variants`. `strict` combines
 
 20,282 groups with chains. κ_everyone: 0 in 14.2% (no unbroken companion-ending route in this
 data: 2,448 groups with no companion-ending chain, 426 where every such chain is broken), 1 in
-55.3%, 2–4 in 22.2%, 5–9 in 5.7%, ≥ 10 in 2.5% (511 groups); at thiqa and above, ≥ 10 in 108 groups.
-κ_lower_everyone ≥ 10 in 457 groups (98 at thiqa and above); κ_lower < κ in 2,447 groups, almost all
+55.3%, 2–4 in 22.2%, 5–9 in 5.7%, ≥ 10 in 2.5% (511 groups); at thiqa and above, ≥ 10 in 49 groups.
+κ_lower_everyone ≥ 10 in 457 groups (44 at thiqa and above); κ_lower < κ in 2,447 groups, almost all
 through removed incompatible links; removing only the years-incompatible links lowers κ in 734. The
 unnamed companion (PR 6): 1,915 chain tops in 501 groups read as an unnamed companion; 82 groups that had
 no companion-ending chain now have κ_all ≥ 1; splitting the merged node per student would raise κ_all in 17
@@ -1220,11 +1255,11 @@ the Ṣaḥīḥ's chain through X is in the same group for 54.2%.
 14.7%, mutawātir by count (≥ 10) 511 groups (2.5%); no route 14.2%. The width reading (diagnostic) has
 gharīb 77.0% and 95 groups at ≥ 10; the two readings differ in 31.5% of groups, mostly gharīb by width
 with κ ≥ 2 (a lone narrator in a layer the other routes skip). **Qarāʾin**: in the Ṣaḥīḥayn 2,690;
-≥ 3 distinct ṣadūq+ routes 1,575; a ḥuffāẓ chain (not gharīb by κ) 1,195; all three 664.
+≥ 3 distinct ṣadūq+ routes 1,333; a ḥuffāẓ chain (not gharīb by κ) 1,195; all three 618.
 
 **Lists.** al-Kattānī: 308 entries; 92 auto-matched, of which 71 reach κ_all ≥ 10 in a single group
 and 21 do not; 216 await review (75 are topics). al-Suyūṭī (111, via al-Kattānī): 58 auto-matched, 46
-reach it. *man kadhaba* (group 1): κ_all 63 (an unnamed companion added), κ_thiqa+ 22, 66 named companions.
+reach it. *man kadhaba* (group 1): κ_all 63 (an unnamed companion added), κ_thiqa+ 16, 66 named companions.
 
 **Common links** (compiler roles per edge since PR 5). 21,447 (group, common link) pairs; 51.0% sit at
 the companion level. Median death year 88 AH (73 in Ṣaḥīḥayn groups); 30.3% died 100–199 AH (23.4% in
@@ -1234,8 +1269,8 @@ common link. Below the companions al-Zuhrī now ranks 1st (PR 4: 6th), Qatāda 5
 11th (26th), Shuʿba 17th (37th) and Mālik 41st (131st; his *Muwaṭṭaʾ* is one qualifying branch, D61).
 
 **Chapters.** Across the 13 top-level chapters, 43% (المعاملات) to 57% (الفضائل والمناقب) of groups have
-κ_all = 1, and 73% to 91% have at most one thiqa route. **Pools**: the Dajjāl subtree (39 groups) has
-κ_all 34 (thiqa+ 20) and 42 named companions; the Mahdī subtree (18 groups) κ_all 11 (thiqa+ 3), 14
+κ_all = 1, and 76% to 92% have at most one thiqa route. **Pools**: the Dajjāl subtree (39 groups) has
+κ_all 34 (thiqa+ 16) and 42 named companions; the Mahdī subtree (18 groups) κ_all 11 (thiqa+ 1), 14
 companions, mashhūr by width and mutawātir by κ.
 
 **The network over time** ([reports/network.md](reports/network.md); predictions committed first in

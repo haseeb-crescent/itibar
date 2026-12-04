@@ -706,6 +706,15 @@ def build() -> str:
     else:
         w("_(run `make bundles` first)_\n")
 
+    # ------------------------------------------------------------------ 13
+    w("## 13. Trust thresholds keep whole chains (structure version 6)\n")
+    if rec_exists:
+        from itibar import audit_thresholds
+        rp = paths.records_path().as_posix()
+        w(audit_thresholds.section(df(f"SELECT * FROM read_parquet('{rp}') WHERE status = 'ok'")))
+    else:
+        w("_(run `make bundles` first)_\n")
+
     # ------------------------------------------------------------------ appendix
     w("## Appendix A. Full `rawis.rank` vocabulary\n")
     voc = df("SELECT rank_no, coalesce(rank, '(NULL)') AS rank, count(*) AS n FROM rawis GROUP BY 1, 2 ORDER BY 1, n DESC, 2")

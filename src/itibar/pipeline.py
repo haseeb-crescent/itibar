@@ -94,7 +94,11 @@ def structure_receipt(B: bundle_mod.Bundle, S: structure.Structure, rec: dict, s
     """Persist evidence the site can show without running any of the graph algorithms."""
     evidence = {}
     for name, ordinal in scale.thresholds.items():
-        routes = [{"nodes": route, "sanads": [min(o[0] for o in B.edges[u, v].occurrences)
+        # each link is cited from a chain that carries it at this threshold (D123): a chain in which every
+        # narrator passes
+        cited = S.edge_sanads.get(name)
+        routes = [{"nodes": route, "sanads": [cited[u, v] if cited is not None else
+                                             min(o[0] for o in B.edges[u, v].occurrences)
                                              for u, v in zip(route, route[1:])]}
                   for route in S.routes_by[name]]
         evidence[name] = [
@@ -283,6 +287,7 @@ def analyse_group(gid: int, chains: list[load.Chain], corpus: load.Corpus, mg: d
         **{f"kappa_lower_source_{th}": S.kappa_lower_source[th] for th in scale.thresholds},
         **{f"kappa_nocompat_{th}": S.kappa_nocompat[th] for th in scale.thresholds},
         **{f"kappa_nocompat_years_{th}": S.kappa_nocompat_years[th] for th in scale.thresholds},
+        **{f"kappa_{rule}_{th}": value for rule, by in S.kappa_rules.items() for th, value in by.items()},
         "kappa_lower_splice": [k for k, v in S.kappa_lower_splice.items() if v],
         "kappa_zero_reason": kappa_zero_reason(S.kappa["all"], B.chains),
         "kappa_unnamed_split": S.kappa_unnamed_split,
@@ -632,6 +637,7 @@ _ORDER = [
     "kappa_nocompat_all", "kappa_nocompat_above_matruk", "kappa_nocompat_saduq_up", "kappa_nocompat_thiqa_up",
     "kappa_nocompat_years_all", "kappa_nocompat_years_above_matruk", "kappa_nocompat_years_saduq_up",
     "kappa_nocompat_years_thiqa_up", "kappa_lower_splice",
+    "kappa_node_above_matruk", "kappa_node_saduq_up", "kappa_node_thiqa_up",
     "width_number", "min_width", "tafarrud_layers", "number_class", "number_class_width", "gharib_cut_kind",
     "number_class_disagree",
     "in_sahihayn", "in_sahih_class", "sound_distinct_routes", "huffaz_chain", "n_huffaz_chains",

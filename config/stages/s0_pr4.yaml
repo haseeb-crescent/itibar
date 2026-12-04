@@ -4,7 +4,7 @@
 structure:
   unnamed_companion: {enabled: false}
   bundle: {book_transmitters: false}
-  structure: {compiler_terminal: node}
+  structure: {compiler_terminal: node, threshold_rule: node}
   number_class: {basis: width}
   derive:
     corroboration: {witness: route, avoid: weakest, shahid_scope: group, unknown_repair: none}

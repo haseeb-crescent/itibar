@@ -109,8 +109,8 @@ def best_chain(grades: list[ChainGrade]) -> tuple[ChainGrade | None, bool]:
 
 
 def widest_path_ordinal(B: Bundle, corpus: Corpus, kappa: dict[str, int]) -> int | None:
-    """Largest threshold ordinal with a PROPHET->book route in the graph (routes
-    may splice chains; reported beside the attested best chain)."""
+    """Largest threshold ordinal with a PROPHET->book route in that threshold's graph (since D123 the graph of
+    its passing chains, which a route may join at a narrator they share; reported beside the attested best chain)."""
     best = None
     for name, theta in corpus.scale.thresholds.items():
         if kappa.get(name, 0) > 0:

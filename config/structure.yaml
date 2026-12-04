@@ -47,7 +47,20 @@ structure:
   #    number_class_width).
   # 5: the unnamed companion (an unnamed person at the top designated a companion: PROPHET edge,
   #    Taqrib level 1, one node u<group_id> per group; kappa_unnamed_split).
-  version: 5
+  # 6: trust thresholds keep whole chains (threshold_rule: attested, D123).
+  version: 6
+  # How a trust threshold (every threshold but `all`) builds its graph (D123).
+  # attested: from the chains in which every narrator passes, and no other chain. Who passes is decided as
+  #   before: book roles are exempt, break markers fail, an unnamed person fails unless he is the accepted
+  #   unnamed companion at the top, anyone else is compared by level (structure.narrators_pass, which the
+  #   network's `attested` variant uses too). A link that fails the continuity rule does not drop its chain;
+  #   continuity stays a kappa_lower hypothesis. kappa, its routes and cut set, cut vertices, kappa_lower's
+  #   hypotheses, corroboration's floor graph and the drawn trusted tree are all computed on that graph
+  #   (common links are found at `all` only).
+  # node: structure version 5 and earlier (failing narrators removed from the union graph, every link
+  #   between the others kept, including links only a removed narrator testified to). The network keeps
+  #   it: its definitions were committed before its corpus run (D106, D123).
+  threshold_rule: attested
   # edge: a narrator who compiled a book in the group is terminal only on his edges into
   #   that book (his compiler node, or the book's transmitter); his edges as a teacher
   #   count for single strands, partial common links and common links like anyone's.

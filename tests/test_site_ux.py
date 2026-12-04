@@ -212,3 +212,20 @@ def test_weak_narrators_are_paired_with_their_own_defects():
     # The receipt lists defects and positions separately and in different orders.
     pairs = view.pair_defects(["mursal", "level_6", "mudallis_muanan_tier_3", "level_8"], ["r1", "r3", "r2"], corpus)
     assert pairs == [("level_8", "r1"), ("mudallis_muanan_tier_3", "r3"), ("level_6", "r2"), ("mursal", None)]
+
+
+def test_a_lost_line_names_the_narrator_who_fails_not_a_trusted_one():
+    """D123: a chain counts at a trust threshold only when everyone in it passes, so a trusted narrator can drop out
+    with the chain of a weak one. The sentence names the weak one: r3 (level 8), not r2 (level 3) above him, nor the
+    compiler r4 (level 10) in his book role."""
+    from collections import defaultdict
+    people = {1: {"rank_no": 1}, 2: {"rank_no": 3}, 3: {"rank_no": 8}, 4: {"rank_no": 10}}
+    nodes = {"P": {"kind": "prophet"}, "r1": {"kind": "narrator"}, "r2": {"kind": "narrator"},
+             "r3": {"kind": "narrator"}, "r4": {"kind": "narrator", "compiler_role": True}, "b1": {"kind": "book"}}
+    edges = {("P", "r1"): [{10}, 1], ("r1", "r2"): [{10}, 1], ("r2", "r3"): [{10}, 1], ("r3", "r4"): [{10}, 1],
+             ("r4", "b1"): [{10}, 1]}
+    story = {"nodes": nodes, "edges": edges, "weight": defaultdict(int)}
+    (node, level), every = view.failing_example(story, ["r1"], "thiqa_up", people)
+    assert node == "r3" and every
+    people[3] = {"rank_no": 3}                                  # now only the compiler fails, in his role: no example
+    assert view.failing_example(story, ["r1"], "thiqa_up", people) == (None, False)
