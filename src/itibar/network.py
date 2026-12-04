@@ -39,12 +39,18 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from itibar import bundle as bundle_mod
-from itibar import config, data, load, paths, timeline as T, unnamed
+from itibar import config, data, load, paths, timeline as T
 from itibar.bundle import PROPHET, SINK, Bundle
 from itibar.flow import vertex_connectivity
 from itibar.load import Chain, Corpus
 from itibar.structure import (NARRATOR_KINDS, ContinuityRule, branching, continuity, link_continuity, lower_succ,
-                              on_path_subgraph, ordinal_of, reach, reverse, threshold_succ, uncuttable)
+                              narrators_pass, on_path_subgraph, ordinal_of, reach, reverse, threshold_succ,
+                              uncuttable)
+
+# The network's thresholds drop narrators from the union graph (`trust: node`), as its predictions committed
+# before the corpus run define them. Since structure version 6 (D123) structure's own thresholds keep whole
+# chains, which is this module's `attested` variant: both test a chain with structure.narrators_pass.
+RULE = "node"
 
 CLASSES = ("a", "b", "c", "d", "e", "n", "s", "u")
 HEARING = {"haddathana", "akhbarana", "anbaana", "samitu"}
@@ -114,27 +120,15 @@ class Graph:
 
 def graph(gid: int, chains: list[Chain], corpus: Corpus, ordinal: int = 0) -> Graph:
     B = bundle_mod.build(gid, chains, corpus)
-    on, sub = on_path_subgraph(threshold_succ(B, corpus, ordinal))
+    on, sub = on_path_subgraph(threshold_succ(B, corpus, ordinal, RULE))
     return Graph(B, on, sub)
 
 
 def chain_passes(ch: Chain, corpus: Corpus, min_ordinal: int) -> bool:
-    """Does every narrator of the chain outside a book role pass the threshold? (`trust: attested`)"""
-    if min_ordinal <= 0:
-        return True
-    nar = corpus.narrators
-    roles = bundle_mod.book_roles(ch, corpus.books).positions
-    for p, rid in enumerate(ch.rawis):
-        if p in roles:
-            continue
-        if nar.is_gap(rid):
-            return False
-        if nar.is_mubham(rid):
-            if not (p == len(ch.rawis) - 1 and ch.top_unnamed in unnamed.accepted_classes()):
-                return False                         # an unnamed companion (level 1) passes; anyone else unnamed fails
-        elif int(nar.ordinal[rid]) < min_ordinal:
-            return False
-    return True
+    """Does every narrator of the chain outside a book role pass the threshold? (`trust: attested`; the same
+    test as structure's thresholds, D123)"""
+    return narrators_pass(ch.rawis, bundle_mod.book_roles(ch, corpus.books).positions, ch.top_unnamed, corpus,
+                          min_ordinal)
 
 
 def incompatible(ch: Chain, corpus: Corpus, rule: ContinuityRule) -> bool:
@@ -202,7 +196,7 @@ def kappas(gid: int, chains: list[Chain], corpus: Corpus, source: str | None = N
         if B is None or len(use) != prev:              # thresholds are nested, so equal size means equal set
             B, prev = bundle_mod.build(gid, use, corpus), len(use)
         cutoff = 0 if trust == "attested" else o
-        cut = vertex_connectivity(threshold_succ(B, corpus, cutoff), src, SINK, uncuttable(B) | {src}).value
+        cut = vertex_connectivity(threshold_succ(B, corpus, cutoff, RULE), src, SINK, uncuttable(B) | {src}).value
         op = vertex_connectivity(open_succ(B, corpus, cutoff, src), src, SINK, {PROPHET, SINK, src}).value
         out[t] = (cut, op)
     return out
@@ -219,7 +213,7 @@ def kappa_lower(gid: int, chains: list[Chain], corpus: Corpus, source: str | Non
         for merge, drop in ((False, frozenset()), (True, frozenset()), (False, bad)):
             if drop is bad and not bad:
                 continue
-            succ, unc = lower_succ(B, corpus, o, merge=merge, drop_edges=drop)
+            succ, unc = lower_succ(B, corpus, o, merge=merge, drop_edges=drop, rule=RULE)
             s = src
             if merge and source is not None:
                 h = int(corpus.narrators.homonym[int(source[1:])])

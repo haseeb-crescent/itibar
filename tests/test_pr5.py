@@ -16,7 +16,8 @@ HEARD = ("حدثنا", "حدثنا", "haddathana")
 LEGACY = {"structure": {"derive": {"corroboration": {"witness": "route", "avoid": "weakest",
                                                      "shahid_scope": "group", "unknown_repair": "none"},
                                    "tadlis": {"tiers": False, "tasrih_scope": "none",
-                                              "sahihayn_muanan_accepted": False}}}}
+                                              "sahihayn_muanan_accepted": False}},
+                        "structure": {"threshold_rule": "node"}}}
 
 
 def thiqa(t=3):
@@ -51,8 +52,9 @@ def row(out, sanad_id):
 # ---------------------------------------------------------------- 1. attested witnesses
 
 def test_a_spliced_route_is_not_a_witness():
-    """The union graph has a route avoiding W, spliced from a's top (C1 -> T) and a mursal
-    chain (T -> S -> A2), but no single continuous light-or-better chain avoids W."""
+    """The union graph of PR 4 had a route avoiding W, spliced from a's top (C1 -> T) and a mursal
+    chain (T -> S -> A2), but no single continuous light-or-better chain avoids W. Since D123 the floor
+    graph keeps whole chains too, so the splice is gone from it as well."""
     Z = 30
     a = chain(3, A1, W, T, C1)
     b = chain(4, A2, S, T, 30002)                    # T -> S -> A2, an irsal marker at the top: not continuous
@@ -61,10 +63,11 @@ def test_a_spliced_route_is_not_a_witness():
     out = run([a, b, c], ppl, books(A1, A2, A3))
     r = row(out, a.sanad_id)
     assert (r["rule_v2_ibn_hajar"], r["code_v2_ibn_hajar"]) == ("daif", 2)
-    assert r["route_exists_v2_ibn_hajar"] is True    # the graph had a route but no chain
+    assert r["route_exists_v2_ibn_hajar"] is False   # whole chains (D123): no route either
     with override(LEGACY):                           # PR 4: the spliced route counts
         r = row(run([a, b, c], ppl, books(A1, A2, A3)), a.sanad_id)
         assert r["rule_v2_ibn_hajar"] == "hasan_li_ghayrihi" and r["witness_sanad_v2_ibn_hajar"] is None
+        assert r["route_exists_v2_ibn_hajar"] is True    # the node rule's graph had a route but no chain
     d = chain(6, A4, S2, T, C1)                      # one attested chain avoiding W
     r = row(run([a, b, c, d], ppl, books(A1, A2, A3, A4)), a.sanad_id)
     assert r["rule_v2_ibn_hajar"] == "hasan_li_ghayrihi" and r["witness_sanad_v2_ibn_hajar"] == d.sanad_id

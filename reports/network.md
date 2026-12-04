@@ -774,6 +774,8 @@ A dot means the variant gives the same score as the committed definition. The va
 
 2 of the 39 scores change under at least one variant.
 
+The `attested` variant is itibar's own threshold rule since structure version 6 (D123); it changes none of the 39 scores.
+
 ## 12. What we did not think to ask
 
 **Three ways the graph can show what nobody transmitted.** Reading five bundles by eye, before any corpus test, showed that a threshold can splice a route out of a chain it rejects, that a compiler's exemption can be borrowed for a link his book doesn't have, and that a dropped name can create a branch and move a common link (D110, §10). After the first scores, longer chains turned out to fail thresholds more often (D117, §5). Each one makes the early record look different from what was transmitted, and none is visible in the totals.

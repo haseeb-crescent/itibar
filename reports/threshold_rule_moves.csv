@@ -1,0 +1,982 @@
+file,section,row,quantity,before,after
+README.md,What it finds,reports with ten or more independent routes when only thiqa narrators are kept,reports,108,49
+README.md,Results at a glance (full corpus),"κ at thiqa and above, ≥ 10",groups,108,49
+README.md,Results at a glance (full corpus),κ_lower ≥ 10 at thiqa and above,groups,98,44
+README.md,Results at a glance (full corpus),qarāʾin: ≥ 3 distinct ṣadūq+ routes,groups,"1,575","1,333"
+README.md,Results at a glance (full corpus),qarāʾin: all three together,groups,664,618
+README.md,Results at a glance (full corpus),man kadhaba (group 1),κ_thiqa+,22,16
+README.md,Results at a glance (full corpus),chapters with at most one thiqa route,share of reports,73% to 91%,76% to 92%
+README.md,Results at a glance (full corpus),pool: the Dajjāl subtree (39 groups),κ thiqa+,20,16
+README.md,Results at a glance (full corpus),pool: the Mahdī subtree (18 groups),κ thiqa+,3,1
+docs/site/02-report-319-glance-1280.png,screenshot: report 319 at a glance,report 319,with trustworthy narrators only,2,1
+docs/site/13-report-319-glance-390.png,screenshot: report 319 at a glance (390 px),report 319,with trustworthy narrators only,2,1
+docs/site/19-report-319-glance-1280-dark.png,screenshot: report 319 at a glance (dark),report 319,with trustworthy narrators only,2,1
+docs/site/03-report-319-tree-trustworthy-lines-1280.png,"screenshot: report 319's tree, trustworthy only",report 319,independent lines drawn,2,1
+docs/site/14-report-319-tree-390.png,"screenshot: report 319's tree, trustworthy only (390 px)",report 319,independent lines drawn,2,1
+docs/site/06-report-1-glance-1280.png,screenshot: report 1 at a glance,report 1 (man kadhaba),with trustworthy narrators only,22,16
+docs/site/05-search-whoever-lies-1280.png,screenshot: search,report 1 (man kadhaba),trustworthy only,22,16
+docs/site/11-search-arabic-1280.png,screenshot: search in Arabic,report 1 (man kadhaba),trustworthy only,22,16
+docs/site/11-search-arabic-1280.png,screenshot: search in Arabic,آل محمد لا يأكلون الصدقة,trustworthy only,12,9
+docs/site/01-search-intentions-1280.png,screenshot: search,report 319,trustworthy only,2,1
+docs/site/01-search-intentions-1280.png,screenshot: search,the Farewell Hajj (Jābir),trustworthy only,15,10
+docs/site/12-search-intentions-390.png,screenshot: search (390 px),report 319,trustworthy only,2,1
+docs/site/18-home-1280.png,"screenshot: home, one report in sixty seconds",report 319,lines left keeping only trustworthy narrators,2,1
+figures/fig1_kappa_share.csv,,above matruk,0,0.3033231436741939,0.30938763435558625
+figures/fig1_kappa_share.csv,,above matruk,1,0.4540972290701114,0.45414653387239917
+figures/fig1_kappa_share.csv,,above matruk,2–4,0.1761660585741051,0.17320777043684055
+figures/fig1_kappa_share.csv,,above matruk,5–9,0.04748052460309634,0.04545902770929888
+figures/fig1_kappa_share.csv,,above matruk,10+,0.018933044078493246,0.01779903362587516
+figures/fig1_kappa_share.csv,,saduq and above,0,0.5919041514643526,0.6158662853761956
+figures/fig1_kappa_share.csv,,saduq and above,1,0.27206389902376493,0.2654570555172074
+figures/fig1_kappa_share.csv,,saduq and above,2–4,0.09989152943496697,0.09155901784833843
+figures/fig1_kappa_share.csv,,saduq and above,5–9,0.027462774874272754,0.022236465831772016
+figures/fig1_kappa_share.csv,,saduq and above,10+,0.008677645202642737,0.004881175426486539
+figures/fig1_kappa_share.csv,,thiqa and above,0,0.6863721526476679,0.7161522532294645
+figures/fig1_kappa_share.csv,,thiqa and above,1,0.20993984814120895,0.20229760378660883
+figures/fig1_kappa_share.csv,,thiqa and above,2–4,0.07864115964894981,0.06557538704269796
+figures/fig1_kappa_share.csv,,thiqa and above,5–9,0.01972192091509713,0.013558820629129277
+figures/fig1_kappa_share.csv,,thiqa and above,10+,0.005324918647076226,0.0024159353120993985
+figures/fig1_kappa_survival.csv,,1,above_matruk,0.6966768563258061,0.6906123656444138
+figures/fig1_kappa_survival.csv,,1,saduq_up,0.4080958485356474,0.38413371462380436
+figures/fig1_kappa_survival.csv,,1,thiqa_up,0.3136278473523321,0.2838477467705354
+figures/fig1_kappa_survival.csv,,2,above_matruk,0.2425796272556947,0.2364658317720146
+figures/fig1_kappa_survival.csv,,2,saduq_up,0.13603194951188247,0.11867665910659699
+figures/fig1_kappa_survival.csv,,2,thiqa_up,0.10368799921112316,0.08155014298392664
+figures/fig1_kappa_survival.csv,,3,above_matruk,0.13534168227985405,0.13041120205107978
+figures/fig1_kappa_survival.csv,,3,saduq_up,0.07765506360319495,0.06572330144956119
+figures/fig1_kappa_survival.csv,,3,thiqa_up,0.05877132432698945,0.04250073957203432
+figures/fig1_kappa_survival.csv,,4,above_matruk,0.09096736022088552,0.08652992801498866
+figures/fig1_kappa_survival.csv,,4,saduq_up,0.05186865200670545,0.04220491075830786
+figures/fig1_kappa_survival.csv,,4,thiqa_up,0.036732077704368406,0.0254412779804753
+figures/fig1_kappa_survival.csv,,5,above_matruk,0.06641356868158958,0.06325806133517405
+figures/fig1_kappa_survival.csv,,5,saduq_up,0.036140420076915494,0.027117641258258555
+figures/fig1_kappa_survival.csv,,5,thiqa_up,0.025046839562173354,0.015974755941228675
+figures/fig1_kappa_survival.csv,,6,above_matruk,0.049847155112908,0.04723400059165763
+figures/fig1_kappa_survival.csv,,6,saduq_up,0.026279459619366927,0.020017749728823586
+figures/fig1_kappa_survival.csv,,6,thiqa_up,0.017700424021299673,0.010452618085001478
+figures/fig1_kappa_survival.csv,,7,above_matruk,0.03909870821418006,0.03579528646090129
+figures/fig1_kappa_survival.csv,,7,saduq_up,0.019130263287644216,0.01395325904743122
+figures/fig1_kappa_survival.csv,,7,thiqa_up,0.013164382210827335,0.006853367517996253
+figures/fig1_kappa_survival.csv,,8,above_matruk,0.029928014988659896,0.027265555665121784
+figures/fig1_kappa_survival.csv,,8,saduq_up,0.014791440686322849,0.009910265259836308
+figures/fig1_kappa_survival.csv,,8,thiqa_up,0.009860960457548565,0.004683956217335568
+figures/fig1_kappa_survival.csv,,9,above_matruk,0.023617000295828815,0.021694113006606845
+figures/fig1_kappa_survival.csv,,9,saduq_up,0.01134010452618085,0.007198501134010452
+figures/fig1_kappa_survival.csv,,9,thiqa_up,0.00680406271570851,0.0033527265555665124
+figures/fig1_kappa_survival.csv,,10,above_matruk,0.018933044078493246,0.01779903362587516
+figures/fig1_kappa_survival.csv,,10,saduq_up,0.008677645202642737,0.004881175426486539
+figures/fig1_kappa_survival.csv,,10,thiqa_up,0.005324918647076226,0.0024159353120993985
+figures/fig1_kappa_survival.csv,,11,above_matruk,0.016122670348091905,0.014544916674884134
+figures/fig1_kappa_survival.csv,,11,saduq_up,0.006705453111133025,0.0038950793807316832
+figures/fig1_kappa_survival.csv,,11,thiqa_up,0.0041416033921703975,0.0018735824869342275
+figures/fig1_kappa_survival.csv,,12,above_matruk,0.01326299181540282,0.011586628537619563
+figures/fig1_kappa_survival.csv,,12,saduq_up,0.005078394635637511,0.0029089833349768266
+figures/fig1_kappa_survival.csv,,12,thiqa_up,0.003106202544127798,0.0013312296617690564
+figures/fig1_kappa_survival.csv,,13,above_matruk,0.010551227689576965,0.00941721723695888
+figures/fig1_kappa_survival.csv,,13,saduq_up,0.0041416033921703975,0.0021201064983729415
+figures/fig1_kappa_survival.csv,,13,thiqa_up,0.0024159353120993985,0.0009860960457548566
+figures/fig1_kappa_survival.csv,,14,above_matruk,0.008579035598067252,0.007346415540873681
+figures/fig1_kappa_survival.csv,,14,saduq_up,0.003155507346415541,0.0016763632777832562
+figures/fig1_kappa_survival.csv,,14,thiqa_up,0.0018735824869342275,0.0006902672320283996
+figures/fig1_kappa_survival.csv,,15,above_matruk,0.007001281924859481,0.006212405088255596
+figures/fig1_kappa_survival.csv,,15,saduq_up,0.0024652401143871413,0.0014791440686322847
+figures/fig1_kappa_survival.csv,,15,thiqa_up,0.0013805344640567992,0.0005916576274529139
+figures/fig1_kappa_survival.csv,,16,above_matruk,0.005719357065378168,0.004930480228774283
+figures/fig1_kappa_survival.csv,,16,saduq_up,0.0018735824869342275,0.0010847056503303421
+figures/fig1_kappa_survival.csv,,16,thiqa_up,0.0010354008480425994,0.0004930480228774283
+figures/fig1_kappa_survival.csv,,17,above_matruk,0.00453604181047234,0.0038457745784439405
+figures/fig1_kappa_survival.csv,,17,saduq_up,0.0015777536732077704,0.0006902672320283996
+figures/fig1_kappa_survival.csv,,17,thiqa_up,0.0008874864411793709,0.00024652401143871415
+figures/fig1_kappa_survival.csv,,18,above_matruk,0.0038950793807316832,0.003155507346415541
+figures/fig1_kappa_survival.csv,,18,saduq_up,0.0012819248594813134,0.0006409624297406567
+figures/fig1_kappa_survival.csv,,18,thiqa_up,0.0007395720343161423,0.0001972192091509713
+figures/fig1_kappa_survival.csv,,19,above_matruk,0.0030075929395523126,0.002563849718962627
+figures/fig1_kappa_survival.csv,,19,saduq_up,0.0008874864411793709,0.0006409624297406567
+figures/fig1_kappa_survival.csv,,19,thiqa_up,0.0006902672320283996,9.860960457548565e-05
+figures/fig1_kappa_survival.csv,,20,above_matruk,0.002563849718962627,0.0021201064983729415
+figures/fig1_kappa_survival.csv,,20,saduq_up,0.0007888768366038852,0.00044374322058968543
+figures/fig1_kappa_survival.csv,,20,thiqa_up,0.0004930480228774283,4.9304802287742826e-05
+figures/fig1_kappa_survival.csv,,21,above_matruk,0.002218716102948427,0.002021496893797456
+figures/fig1_kappa_survival.csv,,21,saduq_up,0.0007395720343161423,0.0003451336160141998
+figures/fig1_kappa_survival.csv,,21,thiqa_up,0.0003944384183019426,4.9304802287742826e-05
+figures/fig1_kappa_survival.csv,,22,above_matruk,0.0019721920915097132,0.0016763632777832562
+figures/fig1_kappa_survival.csv,,22,saduq_up,0.0006409624297406567,0.00029582881372645697
+figures/fig1_kappa_survival.csv,,22,thiqa_up,0.00029582881372645697,4.9304802287742826e-05
+figures/fig1_kappa_survival.csv,,23,above_matruk,0.001725668080070999,0.0012819248594813134
+figures/fig1_kappa_survival.csv,,23,saduq_up,0.00044374322058968543,0.00024652401143871415
+figures/fig1_kappa_survival.csv,,23,thiqa_up,0.0001972192091509713,0.0
+figures/fig1_kappa_survival.csv,,24,above_matruk,0.0013312296617690564,0.0010354008480425994
+figures/fig1_kappa_survival.csv,,24,saduq_up,0.0003944384183019426,0.0001972192091509713
+figures/fig1_kappa_survival.csv,,24,thiqa_up,0.00014791440686322849,0.0
+figures/fig1_kappa_survival.csv,,25,above_matruk,0.0010354008480425994,0.0008381816388916281
+figures/fig1_kappa_survival.csv,,25,saduq_up,0.0003451336160141998,0.0001972192091509713
+figures/fig1_kappa_survival.csv,,25,thiqa_up,9.860960457548565e-05,0.0
+figures/fig1_kappa_survival.csv,,26,above_matruk,0.0009367912434671137,0.0008381816388916281
+figures/fig1_kappa_survival.csv,,26,saduq_up,0.00029582881372645697,9.860960457548565e-05
+figures/fig1_kappa_survival.csv,,26,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,27,above_matruk,0.0007888768366038852,0.0006902672320283996
+figures/fig1_kappa_survival.csv,,27,saduq_up,0.00029582881372645697,9.860960457548565e-05
+figures/fig1_kappa_survival.csv,,27,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,28,above_matruk,0.0007395720343161423,0.0006409624297406567
+figures/fig1_kappa_survival.csv,,28,saduq_up,0.00024652401143871415,9.860960457548565e-05
+figures/fig1_kappa_survival.csv,,28,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,29,saduq_up,0.0001972192091509713,4.9304802287742826e-05
+figures/fig1_kappa_survival.csv,,29,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,30,above_matruk,0.0006409624297406567,0.0005423528251651711
+figures/fig1_kappa_survival.csv,,30,saduq_up,0.00014791440686322849,4.9304802287742826e-05
+figures/fig1_kappa_survival.csv,,30,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,31,above_matruk,0.0005423528251651711,0.00044374322058968543
+figures/fig1_kappa_survival.csv,,31,saduq_up,0.00014791440686322849,0.0
+figures/fig1_kappa_survival.csv,,31,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,32,above_matruk,0.00044374322058968543,0.0003944384183019426
+figures/fig1_kappa_survival.csv,,32,saduq_up,0.00014791440686322849,0.0
+figures/fig1_kappa_survival.csv,,32,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,33,above_matruk,0.0003944384183019426,0.0003451336160141998
+figures/fig1_kappa_survival.csv,,33,saduq_up,0.00014791440686322849,0.0
+figures/fig1_kappa_survival.csv,,33,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,34,above_matruk,0.0003944384183019426,0.0003451336160141998
+figures/fig1_kappa_survival.csv,,34,saduq_up,9.860960457548565e-05,0.0
+figures/fig1_kappa_survival.csv,,34,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,35,above_matruk,0.0003451336160141998,0.00029582881372645697
+figures/fig1_kappa_survival.csv,,35,saduq_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,35,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,36,above_matruk,0.0003451336160141998,0.00029582881372645697
+figures/fig1_kappa_survival.csv,,36,saduq_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,36,thiqa_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,37,above_matruk,0.0003451336160141998,0.00024652401143871415
+figures/fig1_kappa_survival.csv,,37,saduq_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,38,above_matruk,0.00029582881372645697,0.00024652401143871415
+figures/fig1_kappa_survival.csv,,38,saduq_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,39,above_matruk,0.00024652401143871415,0.0001972192091509713
+figures/fig1_kappa_survival.csv,,39,saduq_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,40,saduq_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,41,saduq_up,4.9304802287742826e-05,0.0
+figures/fig1_kappa_survival.csv,,44,above_matruk,0.0001972192091509713,0.00014791440686322849
+figures/fig1_kappa_survival.csv,,45,above_matruk,0.0001972192091509713,0.00014791440686322849
+figures/fig1_kappa_survival.csv,,48,above_matruk,0.00014791440686322849,9.860960457548565e-05
+figures/fig1_kappa_survival.csv,,51,above_matruk,9.860960457548565e-05,4.9304802287742826e-05
+figures/fig1_kappa_survival.csv,,52,above_matruk,9.860960457548565e-05,4.9304802287742826e-05
+figures/fig1_kappa_survival.csv,,53,above_matruk,9.860960457548565e-05,4.9304802287742826e-05
+figures/fig1_kappa_survival.csv,,54,above_matruk,9.860960457548565e-05,4.9304802287742826e-05
+figures/fig1_kappa_survival.csv,,55,above_matruk,4.9304802287742826e-05,0.0
+figures/fig5_chapter_census.csv,,43669,share_kappa_thiqa_le_1,0.8245192307692307,0.8563701923076923
+figures/fig5_chapter_census.csv,,45740,share_kappa_thiqa_le_1,0.7890070921985816,0.8280141843971631
+figures/fig5_chapter_census.csv,,46715,share_kappa_thiqa_le_1,0.7388059701492538,0.7835820895522388
+figures/fig5_chapter_census.csv,,43670,share_kappa_thiqa_le_1,0.8339882121807466,0.862475442043222
+figures/fig5_chapter_census.csv,,46936,share_kappa_thiqa_le_1,0.7693236714975845,0.7983091787439613
+figures/fig5_chapter_census.csv,,46937,share_kappa_thiqa_le_1,0.8099547511312217,0.8280542986425339
+figures/fig5_chapter_census.csv,,48496,share_kappa_thiqa_le_1,0.9148936170212766,0.9574468085106383
+figures/fig5_chapter_census.csv,,47364,share_kappa_thiqa_le_1,0.7714285714285715,0.8028571428571428
+figures/fig5_chapter_census.csv,,48060,share_kappa_thiqa_le_1,0.7457627118644068,0.788135593220339
+figures/fig5_chapter_census.csv,,48393,share_kappa_thiqa_le_1,0.42105263157894735,0.47368421052631576
+figures/fig5_chapter_census.csv,,48271,share_kappa_thiqa_le_1,0.7333333333333333,0.7777777777777778
+figures/fig5_chapter_census.csv,,2,share_kappa_thiqa_le_1,0.8067700987306065,0.8436765397273155
+figures/fig5_chapter_census.csv,,5378,share_kappa_thiqa_le_1,0.7282608695652174,0.7717391304347826
+figures/fig5_chapter_census.csv,,3,share_kappa_thiqa_le_1,0.7517899761336515,0.7935560859188544
+figures/fig5_chapter_census.csv,,2024,share_kappa_thiqa_le_1,0.8296703296703297,0.8571428571428571
+figures/fig5_chapter_census.csv,,3343,share_kappa_thiqa_le_1,0.8161993769470405,0.8442367601246106
+figures/fig5_chapter_census.csv,,2420,share_kappa_thiqa_le_1,0.7931034482758621,0.8620689655172413
+figures/fig5_chapter_census.csv,,2474,share_kappa_thiqa_le_1,0.7195281782437746,0.7614678899082569
+figures/fig5_chapter_census.csv,,5547,share_kappa_thiqa_le_1,0.7844155844155845,0.8327272727272728
+figures/fig5_chapter_census.csv,,14705,share_kappa_thiqa_le_1,0.8481548699334543,0.8756805807622504
+figures/fig5_chapter_census.csv,,21804,share_kappa_thiqa_le_1,0.7878787878787878,0.803030303030303
+figures/fig5_chapter_census.csv,,21781,share_kappa_thiqa_le_1,0.8181818181818182,0.9090909090909091
+figures/fig5_chapter_census.csv,,21928,share_kappa_thiqa_le_1,0.7323943661971831,0.7464788732394366
+figures/fig5_chapter_census.csv,,22114,share_kappa_thiqa_le_1,0.7903225806451613,0.8225806451612904
+figures/fig5_chapter_census.csv,,15652,share_kappa_thiqa_le_1,0.8482841661649608,0.872366044551475
+figures/fig5_chapter_census.csv,,14706,share_kappa_thiqa_le_1,0.8390557939914163,0.8819742489270386
+figures/fig5_chapter_census.csv,,21748,share_kappa_thiqa_le_1,0.7142857142857143,0.7857142857142857
+figures/fig5_chapter_census.csv,,21380,share_kappa_thiqa_le_1,0.7025641025641025,0.7435897435897436
+figures/fig5_chapter_census.csv,,20361,share_kappa_thiqa_le_1,0.8516624040920716,0.8849104859335039
+figures/fig5_chapter_census.csv,,22107,share_kappa_thiqa_le_1,0.3333333333333333,0.6666666666666666
+figures/fig5_chapter_census.csv,,20081,share_kappa_thiqa_le_1,0.788135593220339,0.8389830508474576
+figures/fig5_chapter_census.csv,,21178,share_kappa_thiqa_le_1,0.7714285714285715,0.819047619047619
+figures/fig5_chapter_census.csv,,22364,share_kappa_thiqa_le_1,0.8888888888888888,1.0
+figures/fig5_chapter_census.csv,,22474,share_kappa_thiqa_le_1,0.9230769230769231,1.0
+figures/fig5_chapter_census.csv,,22236,share_kappa_thiqa_le_1,0.8363636363636363,0.8727272727272727
+figures/fig5_chapter_census.csv,,29848,share_kappa_thiqa_le_1,0.8310398885211635,0.8589095976310748
+figures/fig5_chapter_census.csv,,30984,share_kappa_thiqa_le_1,0.7727272727272727,0.7878787878787878
+figures/fig5_chapter_census.csv,,30920,share_kappa_thiqa_le_1,0.7435897435897436,0.7692307692307693
+figures/fig5_chapter_census.csv,,38359,share_kappa_thiqa_le_1,0.8127272727272727,0.850909090909091
+figures/fig5_chapter_census.csv,,36957,share_kappa_thiqa_le_1,0.8110344827586207,0.8289655172413793
+figures/fig5_chapter_census.csv,,39751,share_kappa_thiqa_le_1,0.7051282051282052,0.717948717948718
+figures/fig5_chapter_census.csv,,30838,share_kappa_thiqa_le_1,0.7555555555555555,0.8
+figures/fig5_chapter_census.csv,,40618,share_kappa_thiqa_le_1,0.8111587982832618,0.8497854077253219
+figures/fig5_chapter_census.csv,,35416,share_kappa_thiqa_le_1,0.8341708542713567,0.8618090452261307
+figures/fig5_chapter_census.csv,,31219,share_kappa_thiqa_le_1,0.7936580882352942,0.8221507352941176
+figures/fig5_chapter_census.csv,,36180,share_kappa_thiqa_le_1,0.7896039603960396,0.8193069306930693
+figures/fig5_chapter_census.csv,,29849,share_kappa_thiqa_le_1,0.726457399103139,0.7533632286995515
+figures/fig5_chapter_census.csv,,30692,share_kappa_thiqa_le_1,0.7777777777777778,0.8111111111111111
+figures/fig5_chapter_census.csv,,30234,share_kappa_thiqa_le_1,0.8110236220472441,0.8582677165354331
+figures/fig5_chapter_census.csv,,39955,share_kappa_thiqa_le_1,0.8770491803278688,0.907103825136612
+figures/fig5_chapter_census.csv,,39393,share_kappa_thiqa_le_1,0.8229166666666666,0.8333333333333334
+figures/fig5_chapter_census.csv,,11616,share_kappa_thiqa_le_1,0.9014084507042254,0.9154929577464789
+figures/fig5_chapter_census.csv,,11954,share_kappa_thiqa_le_1,0.7674418604651163,0.813953488372093
+figures/fig5_chapter_census.csv,,12322,share_kappa_thiqa_le_1,0.0,0.3333333333333333
+figures/fig5_chapter_census.csv,,11617,share_kappa_thiqa_le_1,0.9066666666666666,0.92
+figures/fig5_chapter_census.csv,,12267,share_kappa_thiqa_le_1,0.6428571428571429,0.7142857142857143
+figures/fig5_chapter_census.csv,,12381,share_kappa_thiqa_le_1,0.7777777777777778,0.8888888888888888
+figures/fig5_chapter_census.csv,,28644,share_kappa_thiqa_le_1,0.8767123287671232,0.8955479452054794
+figures/fig5_chapter_census.csv,,29447,share_kappa_thiqa_le_1,0.8541666666666666,0.875
+figures/fig5_chapter_census.csv,,29618,share_kappa_thiqa_le_1,0.9130434782608695,0.9347826086956522
+figures/fig5_chapter_census.csv,,28645,share_kappa_thiqa_le_1,0.8717948717948718,0.8904428904428905
+figures/fig5_chapter_census.csv,,22555,share_kappa_thiqa_le_1,0.9046419575386829,0.924433249370277
+figures/fig5_chapter_census.csv,,28544,share_kappa_thiqa_le_1,0.9629629629629629,0.9814814814814815
+figures/fig5_chapter_census.csv,,27727,share_kappa_thiqa_le_1,0.8666666666666667,0.882051282051282
+figures/fig5_chapter_census.csv,,22556,share_kappa_thiqa_le_1,0.9031158714703018,0.9245374878286271
+figures/fig5_chapter_census.csv,,27041,share_kappa_thiqa_le_1,0.9299363057324841,0.9490445859872612
+figures/fig5_chapter_census.csv,,9436,share_kappa_thiqa_le_1,0.7923875432525952,0.8252595155709342
+figures/fig5_chapter_census.csv,,11198,share_kappa_thiqa_le_1,0.5714285714285714,0.6428571428571429
+figures/fig5_chapter_census.csv,,11591,share_kappa_thiqa_le_1,0.0,1.0
+figures/fig5_chapter_census.csv,,11014,share_kappa_thiqa_le_1,0.8769230769230769,0.9230769230769231
+figures/fig5_chapter_census.csv,,11468,share_kappa_thiqa_le_1,0.0,1.0
+figures/fig5_chapter_census.csv,,11593,share_kappa_thiqa_le_1,0.0,1.0
+figures/fig5_chapter_census.csv,,9453,share_kappa_thiqa_le_1,0.7334384858044164,0.7649842271293376
+figures/fig5_chapter_census.csv,,11421,share_kappa_thiqa_le_1,0.9090909090909091,1.0
+figures/fig5_chapter_census.csv,,11471,share_kappa_thiqa_le_1,0.68,0.72
+figures/fig5_chapter_census.csv,,10590,share_kappa_thiqa_le_1,0.8563829787234043,0.9042553191489362
+figures/fig5_chapter_census.csv,,10514,share_kappa_thiqa_le_1,0.8421052631578947,0.9473684210526315
+figures/fig5_chapter_census.csv,,10952,share_kappa_thiqa_le_1,0.9,0.925
+figures/fig5_chapter_census.csv,,10548,share_kappa_thiqa_le_1,0.7,0.85
+figures/fig5_chapter_census.csv,,11438,share_kappa_thiqa_le_1,0.8947368421052632,1.0
+figures/fig5_chapter_census.csv,,11228,share_kappa_thiqa_le_1,0.8571428571428571,0.8701298701298701
+figures/fig5_chapter_census.csv,,11191,share_kappa_thiqa_le_1,0.3333333333333333,0.5
+figures/fig5_chapter_census.csv,,48595,share_kappa_thiqa_le_1,0.8157037037037037,0.8512592592592593
+figures/fig5_chapter_census.csv,,50290,share_kappa_thiqa_le_1,0.0,1.0
+figures/fig5_chapter_census.csv,,54116,share_kappa_thiqa_le_1,0.782051282051282,0.8183760683760684
+figures/fig5_chapter_census.csv,,48596,share_kappa_thiqa_le_1,0.9,0.9230769230769231
+figures/fig5_chapter_census.csv,,55067,share_kappa_thiqa_le_1,0.8041237113402062,0.845360824742268
+figures/fig5_chapter_census.csv,,49906,share_kappa_thiqa_le_1,0.5892857142857143,0.6607142857142857
+figures/fig5_chapter_census.csv,,48886,share_kappa_thiqa_le_1,0.7613412228796844,0.8165680473372781
+figures/fig5_chapter_census.csv,,50001,share_kappa_thiqa_le_1,0.6590909090909091,0.7121212121212122
+figures/fig5_chapter_census.csv,,55252,share_kappa_thiqa_le_1,0.717948717948718,0.7692307692307693
+figures/fig5_chapter_census.csv,,50285,share_kappa_thiqa_le_1,0.6666666666666666,1.0
+figures/fig5_chapter_census.csv,,53420,share_kappa_thiqa_le_1,0.8214285714285714,0.8511904761904762
+figures/fig5_chapter_census.csv,,50292,share_kappa_thiqa_le_1,0.8228915662650602,0.8542168674698796
+figures/fig5_chapter_census.csv,,41582,share_kappa_thiqa_le_1,0.7254672897196262,0.7570093457943925
+figures/fig5_chapter_census.csv,,42570,share_kappa_thiqa_le_1,0.7692307692307693,0.7884615384615384
+figures/fig5_chapter_census.csv,,41583,share_kappa_thiqa_le_1,0.6245210727969349,0.6628352490421456
+figures/fig5_chapter_census.csv,,43264,share_kappa_thiqa_le_1,0.75,0.8125
+figures/fig5_chapter_census.csv,,42480,share_kappa_thiqa_le_1,0.75,0.8125
+figures/fig5_chapter_census.csv,,43225,share_kappa_thiqa_le_1,0.5,0.5555555555555556
+figures/fig5_chapter_census.csv,,43623,share_kappa_thiqa_le_1,0.72,0.76
+figures/fig5_chapter_census.csv,,43293,share_kappa_thiqa_le_1,0.8105263157894737,0.8315789473684211
+figures/fig5_chapter_census.csv,,42972,share_kappa_thiqa_le_1,0.75,0.7647058823529411
+figures/fig5_chapter_census.csv,,42787,share_kappa_thiqa_le_1,0.7894736842105263,0.8026315789473685
+figures/fig5_chapter_census.csv,,43150,share_kappa_thiqa_le_1,0.6190476190476191,0.6666666666666666
+figures/fig5_chapter_census.csv,,43437,share_kappa_thiqa_le_1,0.5714285714285714,0.6666666666666666
+figures/fig5_chapter_census.csv,,43469,share_kappa_thiqa_le_1,0.5730337078651685,0.651685393258427
+figures/fig5_chapter_census.csv,,42739,share_kappa_thiqa_le_1,0.47619047619047616,0.5238095238095238
+figures/fig5_chapter_census.csv,,12397,share_kappa_thiqa_le_1,0.7668918918918919,0.8141891891891891
+figures/fig5_chapter_census.csv,,13365,share_kappa_thiqa_le_1,0.855072463768116,0.8840579710144928
+figures/fig5_chapter_census.csv,,12715,share_kappa_thiqa_le_1,0.7129032258064516,0.7580645161290323
+figures/fig5_chapter_census.csv,,12398,share_kappa_thiqa_le_1,0.7619047619047619,0.8367346938775511
+figures/fig5_chapter_census.csv,,13693,share_kappa_thiqa_le_1,0.8512035010940919,0.899343544857768
+figures/fig5_chapter_census.csv,,13971,share_kappa_thiqa_le_1,0.72,0.81
+figures/fig5_chapter_census.csv,,14191,share_kappa_thiqa_le_1,0.7142857142857143,1.0
+figures/fig5_chapter_census.csv,,14179,share_kappa_thiqa_le_1,0.7142857142857143,1.0
+figures/fig5_chapter_census.csv,,14400,share_kappa_thiqa_le_1,0.7777777777777778,0.8148148148148148
+figures/fig5_chapter_census.csv,,14538,share_kappa_thiqa_le_1,0.8392857142857143,0.9107142857142857
+figures/fig5_chapter_census.csv,,14531,share_kappa_thiqa_le_1,0.6666666666666666,1.0
+figures/fig5_chapter_census.csv,,14253,share_kappa_thiqa_le_1,0.8904109589041096,0.9178082191780822
+figures/fig5_chapter_census.csv,,13929,share_kappa_thiqa_le_1,0.8,1.0
+figures/fig5_chapter_census.csv,,14510,share_kappa_thiqa_le_1,0.8181818181818182,0.9090909090909091
+figures/fig5_chapter_census.csv,,14203,share_kappa_thiqa_le_1,0.7777777777777778,0.8888888888888888
+figures/fig5_chapter_census.csv,,14389,share_kappa_thiqa_le_1,0.6666666666666666,0.8333333333333334
+figures/fig5_chapter_census.csv,,13694,share_kappa_thiqa_le_1,0.8,0.8285714285714286
+figures/fig5_chapter_census.csv,,14647,share_kappa_thiqa_le_1,0.8928571428571429,0.9285714285714286
+reports/audit.md,8.7 κ_lower under three hypotheses,above_matruk,lower_below_kappa,"1,771","1,787"
+reports/audit.md,8.7 κ_lower under three hypotheses,above_matruk,nocompat_below_kappa,"1,770","1,787"
+reports/audit.md,8.7 κ_lower under three hypotheses,above_matruk,nocompat_years_below_kappa,538,561
+reports/audit.md,8.7 κ_lower under three hypotheses,above_matruk,attained_unmerged,"18,511","18,502"
+reports/audit.md,8.7 κ_lower under three hypotheses,above_matruk,attained_merged,2,1
+reports/audit.md,8.7 κ_lower under three hypotheses,above_matruk,attained_nocompat,"1,769","1,779"
+reports/audit.md,8.7 κ_lower under three hypotheses,above_matruk,kappa_2plus_lower_below_2,304,319
+reports/audit.md,8.7 κ_lower under three hypotheses,above_matruk,kappa_1plus_lower_0,747,777
+reports/audit.md,8.7 κ_lower under three hypotheses,saduq_up,lower_below_kappa,839,769
+reports/audit.md,8.7 κ_lower under three hypotheses,saduq_up,nocompat_below_kappa,831,763
+reports/audit.md,8.7 κ_lower under three hypotheses,saduq_up,nocompat_years_below_kappa,331,318
+reports/audit.md,8.7 κ_lower under three hypotheses,saduq_up,attained_unmerged,"19,443","19,514"
+reports/audit.md,8.7 κ_lower under three hypotheses,saduq_up,attained_merged,11,10
+reports/audit.md,8.7 κ_lower under three hypotheses,saduq_up,attained_nocompat,828,758
+reports/audit.md,8.7 κ_lower under three hypotheses,saduq_up,kappa_2plus_lower_below_2,132,121
+reports/audit.md,8.7 κ_lower under three hypotheses,saduq_up,kappa_1plus_lower_0,364,369
+reports/audit.md,8.7 κ_lower under three hypotheses,thiqa_up,lower_below_kappa,573,448
+reports/audit.md,8.7 κ_lower under three hypotheses,thiqa_up,nocompat_below_kappa,573,448
+reports/audit.md,8.7 κ_lower under three hypotheses,thiqa_up,nocompat_years_below_kappa,257,199
+reports/audit.md,8.7 κ_lower under three hypotheses,thiqa_up,attained_unmerged,"19,709","19,834"
+reports/audit.md,8.7 κ_lower under three hypotheses,thiqa_up,attained_nocompat,572,447
+reports/audit.md,8.7 κ_lower under three hypotheses,thiqa_up,kappa_2plus_lower_below_2,95,78
+reports/audit.md,8.7 κ_lower under three hypotheses,thiqa_up,kappa_1plus_lower_0,245,227
+reports/audit.md,12. Number class and qarāʾin,sound_distinct_routes,groups,"1,575","1,333"
+reports/audit.md,12. Number class and qarāʾin,sound_distinct_routes,share,0.078,0.066
+reports/audit.md,12. Number class and qarāʾin,sound_distinct_routes,recorded 0 (صحيح) among them,0.978,0.988
+reports/audit.md,11.2 §1 A witness is one attested chain,"had a route avoiding the positions, no single chain did), final run:",number in text,154,41
+reports/audit.md,11.2 §1 A witness is one attested chain,"le chain did), final run: 41 of 5,739 groups whose v2 chain is ḍaʿīf;",number in text,"1,762",699
+reports/audit.md,12. Number class and qarāʾin,All three flags together:,number in text,664,618
+reports/chapters.md,Level 1,الأخلاق والآداب (43669),κ_thiqa+ ≤ 1,82%,86%
+reports/chapters.md,Level 1,الأقضية والأحكام (46936),κ_thiqa+ ≤ 1,77%,80%
+reports/chapters.md,Level 1,الإيمان (2),κ_thiqa+ ≤ 1,81%,84%
+reports/chapters.md,Level 1,السيرة النبوية (14705),κ_thiqa+ ≤ 1,85%,88%
+reports/chapters.md,Level 1,العبادات (29848),κ_thiqa+ ≤ 1,83%,86%
+reports/chapters.md,Level 1,العلم (11616),κ_thiqa+ ≤ 1,90%,92%
+reports/chapters.md,Level 1,الفتن والملاحم (28644),κ_thiqa+ ≤ 1,88%,90%
+reports/chapters.md,Level 1,الفضائل والمناقب (22555),κ_thiqa+ ≤ 1,90%,92%
+reports/chapters.md,Level 1,القرآن الكريم (9436),κ_thiqa+ ≤ 1,79%,83%
+reports/chapters.md,Level 1,المجتمع والأسرة (48595),κ_thiqa+ ≤ 1,82%,85%
+reports/chapters.md,Level 1,المعاملات (41582),κ_thiqa+ ≤ 1,73%,76%
+reports/chapters.md,Level 1,خلق الكون بما فيه (12397),κ_thiqa+ ≤ 1,77%,81%
+reports/chapters.md,Level 1,قصص الأنبياء (13693),κ_thiqa+ ≤ 1,85%,90%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الأدب (45740),κ_thiqa+ ≤ 1,79%,83%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الاستئذان (46715),κ_thiqa+ ≤ 1,74%,78%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الرقاق (43670),κ_thiqa+ ≤ 1,83%,86%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الأحكام (46937),κ_thiqa+ ≤ 1,81%,83%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الأقضية (48496),κ_thiqa+ ≤ 1,91%,96%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الحدود (47364),κ_thiqa+ ≤ 1,77%,80%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الديات (48060),κ_thiqa+ ≤ 1,75%,79%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الشروط (48393),κ_thiqa+ ≤ 1,42%,47%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الشهادات (48271),κ_thiqa+ ≤ 1,73%,78%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الإيمان بالقدر خيره وشره (5378),κ_thiqa+ ≤ 1,73%,77%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الإيمان بالله وحده (3),κ_thiqa+ ≤ 1,75%,79%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الإيمان بالملائكة (2024),κ_thiqa+ ≤ 1,83%,86%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الإيمان باليوم الآخر (3343),κ_thiqa+ ≤ 1,82%,84%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الإيمان بأنبياء الله ورسله (2420),κ_thiqa+ ≤ 1,79%,86%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الإيمان بكتب الله (2474),κ_thiqa+ ≤ 1,72%,76%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",مراتب الإيمان (5547),κ_thiqa+ ≤ 1,78%,83%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",أحب الأشياء إلى النبي (21804),κ_thiqa+ ≤ 1,79%,80%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",أشياء تعجب النبي (21781),κ_thiqa+ ≤ 1,82%,91%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",أشياء يكرهها النبي (21928),κ_thiqa+ ≤ 1,73%,75%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الأمثال في السنة النبوية (22114),κ_thiqa+ ≤ 1,79%,82%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",السيرة المدنية (15652),κ_thiqa+ ≤ 1,85%,87%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",السيرة المكية (14706),κ_thiqa+ ≤ 1,84%,88%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",حب الصحابة للنبي (21748),κ_thiqa+ ≤ 1,71%,79%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",خصائص النبي (21380),κ_thiqa+ ≤ 1,70%,74%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",صفة النبي (20361),κ_thiqa+ ≤ 1,85%,88%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",عتاب الله للنبي (22107),κ_thiqa+ ≤ 1,33%,67%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",علامات النبوة (20081),κ_thiqa+ ≤ 1,79%,84%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",فضائل النبي (21178),κ_thiqa+ ≤ 1,77%,82%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ما استشهد به النبي من الشعر (22364),κ_thiqa+ ≤ 1,89%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",محاولات اغتيال النبي (22474),κ_thiqa+ ≤ 1,92%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",من حكم هدي النبي (22236),κ_thiqa+ ≤ 1,84%,87%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الأذان (30984),κ_thiqa+ ≤ 1,77%,79%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",التيمم (30920),κ_thiqa+ ≤ 1,74%,77%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الجهاد والسير (38359),κ_thiqa+ ≤ 1,81%,85%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الحج (36957),κ_thiqa+ ≤ 1,81%,83%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الحلف والأيمان (39751),κ_thiqa+ ≤ 1,71%,72%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الحيض (30838),κ_thiqa+ ≤ 1,76%,80%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الدعاء (40618),κ_thiqa+ ≤ 1,81%,85%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الزكاة (35416),κ_thiqa+ ≤ 1,83%,86%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الصلاة (31219),κ_thiqa+ ≤ 1,79%,82%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الصوم (36180),κ_thiqa+ ≤ 1,79%,82%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الطهارة (29849),κ_thiqa+ ≤ 1,73%,75%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الغسل (30692),κ_thiqa+ ≤ 1,78%,81%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الوضوء (30234),κ_thiqa+ ≤ 1,81%,86%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر الله تبارك وتعالى (39955),κ_thiqa+ ≤ 1,88%,91%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",قسمة الغنائم (39393),κ_thiqa+ ≤ 1,82%,83%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",آداب العالم والمتعلم (11954),κ_thiqa+ ≤ 1,77%,81%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الاغتباط في العلم والحكمة (12322),κ_thiqa+ ≤ 1,0%,33%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",طلب العلم (11617),κ_thiqa+ ≤ 1,91%,92%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",فضل الفقه في الدين (12267),κ_thiqa+ ≤ 1,64%,71%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",من تعلم علما من النجوم (12381),κ_thiqa+ ≤ 1,78%,89%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",أمارات الساعة (29447),κ_thiqa+ ≤ 1,85%,88%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",تتابع الفتن على الأمة (29618),κ_thiqa+ ≤ 1,91%,93%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",علامات الساعة (28645),κ_thiqa+ ≤ 1,87%,89%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",المثالب (28544),κ_thiqa+ ≤ 1,96%,98%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",المناقب (27727),κ_thiqa+ ≤ 1,87%,88%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",فضائل الصحابة (22556),κ_thiqa+ ≤ 1,90%,92%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",فضائل نساء العالمين (27041),κ_thiqa+ ≤ 1,93%,95%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",آداب قراءة القرآن (11198),κ_thiqa+ ≤ 1,57%,64%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",أعطيت مكان التوراة السبع أعطيت مكان الزبور المئين أعطيت مكان الإنجيل المثاني فضلت بالمفصل ,κ_thiqa+ ≤ 1,0%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الحروف والقراءات (11014),κ_thiqa+ ≤ 1,88%,92%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",تسمية سور القرآن (11468),κ_thiqa+ ≤ 1,0%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",تعلموا القرآن فإذا علمتموه فلا تغلوا فيه ولا تجفوا عنه ولا تأكلوا به ولا تستكثروا به (1159,κ_thiqa+ ≤ 1,0%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",تفسير القرآن (9453),κ_thiqa+ ≤ 1,73%,76%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",خيركم من تعلم القرآن وعلمه (11421),κ_thiqa+ ≤ 1,91%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",سجود القرآن (11471),κ_thiqa+ ≤ 1,68%,72%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",فضائل سور القرآن الكريم (10590),κ_thiqa+ ≤ 1,86%,90%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",فضل القرآن على سائر الكلام (10514),κ_thiqa+ ≤ 1,84%,95%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",فضل آيات مخصوصة (10952),κ_thiqa+ ≤ 1,90%,92%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",فضل تعلم القرآن (10548),κ_thiqa+ ≤ 1,70%,85%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",فضل قارئ القرآن (11438),κ_thiqa+ ≤ 1,89%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",قراءة القرآن الكريم (11228),κ_thiqa+ ≤ 1,86%,87%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",كيف نزل الوحي (11191),κ_thiqa+ ≤ 1,33%,50%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",إرسال الرسل (50290),κ_thiqa+ ≤ 1,0%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الاحتضار والموت والانتقال للآخرة (54116),κ_thiqa+ ≤ 1,78%,82%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الأسرة (48596),κ_thiqa+ ≤ 1,90%,92%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الفرائض (55067),κ_thiqa+ ≤ 1,80%,85%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",النفقات (49906),κ_thiqa+ ≤ 1,59%,66%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",النكاح (48886),κ_thiqa+ ≤ 1,76%,82%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",انفصال الزوجين (50001),κ_thiqa+ ≤ 1,66%,71%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",تعبير الرؤى (55252),κ_thiqa+ ≤ 1,72%,77%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",حقوق المملوك (50285),κ_thiqa+ ≤ 1,67%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ما يعتري الإنسان من تعب (53420),κ_thiqa+ ≤ 1,82%,85%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",مقومات حياة الإنسان (50292),κ_thiqa+ ≤ 1,82%,85%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الإجارة (42570),κ_thiqa+ ≤ 1,77%,79%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",البيوع (41583),κ_thiqa+ ≤ 1,62%,66%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الرهن (43264),κ_thiqa+ ≤ 1,75%,81%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",السلم (42480),κ_thiqa+ ≤ 1,75%,81%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الشركة (43225),κ_thiqa+ ≤ 1,50%,56%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الصلح (43623),κ_thiqa+ ≤ 1,72%,76%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",العتق (43293),κ_thiqa+ ≤ 1,81%,83%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",القرض وأداء الدين (42972),κ_thiqa+ ≤ 1,75%,76%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",المزارعة (42787),κ_thiqa+ ≤ 1,79%,80%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",المظالم والغصب (43150),κ_thiqa+ ≤ 1,62%,67%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",المكاتب (43437),κ_thiqa+ ≤ 1,57%,67%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الهبة والهدايا (43469),κ_thiqa+ ≤ 1,57%,65%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",الوكالة (42739),κ_thiqa+ ≤ 1,48%,52%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",خلق الإنسان (13365),κ_thiqa+ ≤ 1,86%,88%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",خلق عالم الشهادة (12715),κ_thiqa+ ≤ 1,71%,76%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",خلق عالم الغيب (12398),κ_thiqa+ ≤ 1,76%,84%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر إبراهيم عليه السلام (13971),κ_thiqa+ ≤ 1,72%,81%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر إسحاق عليه السلام (14191),κ_thiqa+ ≤ 1,71%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر إسماعيل عليه السلام (14179),κ_thiqa+ ≤ 1,71%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر داود عليه السلام (14400),κ_thiqa+ ≤ 1,78%,81%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر عيسى عليه السلام (14538),κ_thiqa+ ≤ 1,84%,91%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر مريم عليها السلام (14531),κ_thiqa+ ≤ 1,67%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر موسى عليه السلام (14253),κ_thiqa+ ≤ 1,89%,92%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر هود عليه السلام (13929),κ_thiqa+ ≤ 1,80%,100%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر يحيى بن زكريا عليهما السلام (14510),κ_thiqa+ ≤ 1,82%,91%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر يعقوب عليه السلام (14203),κ_thiqa+ ≤ 1,78%,89%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",ذكر يونس عليه السلام (14389),κ_thiqa+ ≤ 1,67%,83%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",سنن الأنبياء والمرسلين (13694),κ_thiqa+ ≤ 1,80%,83%
+reports/chapters.md,"Level 2 (under each level-1 chapter, in tree order)",صالحين مختلف في نبوتهم (14647),κ_thiqa+ ≤ 1,89%,93%
+reports/common_links.md,Top 30 common links,أبو هريرة الدوسي (r4396),cut (thiqa+),454,461
+reports/common_links.md,Top 30 common links,أنس بن مالك الأنصاري (r720),cut (thiqa+),386,374
+reports/common_links.md,Top 30 common links,عبد الله بن العباس القرشي (r4883),cut (thiqa+),363,340
+reports/common_links.md,Top 30 common links,عائشة بنت أبي بكر الصديق (r4049),cut (thiqa+),345,350
+reports/common_links.md,Top 30 common links,عبد الله بن عمر العدوي (r4967),cut (thiqa+),282,293
+reports/common_links.md,Top 30 common links,جابر بن عبد الله الأنصاري (r2069),cut (thiqa+),102,107
+reports/common_links.md,Top 30 common links,عبد الله بن مسعود (r5079),cut (thiqa+),145,143
+reports/common_links.md,Top 30 common links,علي بن أبي طالب الهاشمي (r5722),cut (thiqa+),120,129
+reports/common_links.md,Top 30 common links,أبو سعيد الخدري (r3260),cut (thiqa+),92,97
+reports/common_links.md,Top 30 common links,عبد الله بن عمرو السهمي (r4980),cut (thiqa+),45,55
+reports/common_links.md,Top 30 common links,عمر بن الخطاب العدوي (r5913),cut (thiqa+),66,70
+reports/common_links.md,Top 30 common links,محمد بن شهاب الزهري (r7272),cut (thiqa+),267,248
+reports/common_links.md,Top 30 common links,صدي بن عجلان الباهلي (r3929),cut (thiqa+),34,32
+reports/common_links.md,Top 30 common links,الحسن البصري (r1239),cut (thiqa+),100,78
+reports/common_links.md,Top 30 common links,نافع مولى ابن عمر (r7863),cut (thiqa+),123,120
+reports/common_links.md,Top 30 common links,سليمان بن أحمد الطبراني (r18570),cut (thiqa+),72,90
+reports/common_links.md,Top 30 common links,أم سلمة زوج النبي (r8101),cut (thiqa+),21,25
+reports/common_links.md,Top 30 common links,عويمر بن مالك الأنصاري (r6271),cut (thiqa+),29,32
+reports/common_links.md,Top 30 common links,عبد الله بن قيس الأشعري (r5021),cut (thiqa+),55,59
+reports/common_links.md,Top 30 common links,قتادة بن دعامة السدوسي (r6458),cut (thiqa+),171,167
+reports/common_links.md,Top 30 common links,حذيفة بن اليمان العبسي (r2324),cut (thiqa+),44,47
+reports/common_links.md,Top 30 common links,حماد بن سلمة البصري (r2492),cut (thiqa+),135,143
+reports/common_links.md,Top 30 common links,أبو إسحاق السبيعي (r6155),cut (thiqa+),103,111
+reports/common_links.md,Top 30 common links,عمرو بن شعيب القرشي (r6144),cut (thiqa+),10,11
+reports/common_links.md,Top 30 common links,عكرمة مولى ابن عباس (r5703),cut (thiqa+),76,69
+reports/common_links.md,Top 30 common links,سعد بن أبي وقاص الزهري (r3232),cut (thiqa+),23,30
+reports/common_links.md,Top 30 common links,سليمان بن مهران الأعمش (r3629),cut (thiqa+),198,190
+reports/common_links.md,Top 30 common links below the companion layer,محمد بن شهاب الزهري (r7272),cut (thiqa+),267,248
+reports/common_links.md,Top 30 common links below the companion layer,الحسن البصري (r1239),cut (thiqa+),100,78
+reports/common_links.md,Top 30 common links below the companion layer,نافع مولى ابن عمر (r7863),cut (thiqa+),123,120
+reports/common_links.md,Top 30 common links below the companion layer,سليمان بن أحمد الطبراني (r18570),cut (thiqa+),72,90
+reports/common_links.md,Top 30 common links below the companion layer,قتادة بن دعامة السدوسي (r6458),cut (thiqa+),171,167
+reports/common_links.md,Top 30 common links below the companion layer,حماد بن سلمة البصري (r2492),cut (thiqa+),135,143
+reports/common_links.md,Top 30 common links below the companion layer,أبو إسحاق السبيعي (r6155),cut (thiqa+),103,111
+reports/common_links.md,Top 30 common links below the companion layer,عمرو بن شعيب القرشي (r6144),cut (thiqa+),10,11
+reports/common_links.md,Top 30 common links below the companion layer,عكرمة مولى ابن عباس (r5703),cut (thiqa+),76,69
+reports/common_links.md,Top 30 common links below the companion layer,سليمان بن مهران الأعمش (r3629),cut (thiqa+),198,190
+reports/common_links.md,Top 30 common links below the companion layer,هشام بن عروة الأسدي (r8055),cut (thiqa+),108,101
+reports/common_links.md,Top 30 common links below the companion layer,ابن جريج المكي (r5223),cut (thiqa+),101,90
+reports/common_links.md,Top 30 common links below the companion layer,عروة بن الزبير الأسدي (r5594),cut (thiqa+),154,156
+reports/common_links.md,Top 30 common links below the companion layer,عبد الله بن بريدة الأسلمي (r4740),cut (thiqa+),25,29
+reports/common_links.md,Top 30 common links below the companion layer,عطاء بن أبي رباح القرشي (r5625),cut (thiqa+),73,61
+reports/common_links.md,Top 30 common links below the companion layer,شعبة بن الحجاج العتكي (r3795),cut (thiqa+),159,174
+reports/common_links.md,Top 30 common links below the companion layer,أبو سلمة بن عبد الرحمن الزهري (r4903),cut (thiqa+),44,45
+reports/common_links.md,Top 30 common links below the companion layer,سعيد بن جبير الأسدي (r3307),cut (thiqa+),83,84
+reports/common_links.md,Top 30 common links below the companion layer,مجاهد بن جبر القرشي (r6715),cut (thiqa+),56,45
+reports/common_links.md,Top 30 common links below the companion layer,ثابت بن أسلم البناني (r2009),cut (thiqa+),106,102
+reports/common_links.md,Top 30 common links below the companion layer,عامر الشعبي (r4099),cut (thiqa+),45,48
+reports/common_links.md,Top 30 common links below the companion layer,سفيان الثوري (r3436),cut (thiqa+),115,116
+reports/common_links.md,Top 30 common links below the companion layer,سفيان بن عيينة الهلالي (r3443),cut (thiqa+),127,129
+reports/common_links.md,Top 30 common links below the companion layer,مكحول بن أبي مسلم الشامي (r7659),cut (thiqa+),15,7
+reports/gold.md,Gold set results,man-kadhaba / mutawatir,κ ≥matruk,55,54
+reports/gold.md,Gold set results,man-kadhaba / mutawatir,κ saduq+,34,25
+reports/gold.md,Gold set results,man-kadhaba / mutawatir,κ thiqa+,22,16
+reports/gold.md,Gold set results,mash-alal-khuffayn / mutawatir,κ ≥matruk,45,43
+reports/gold.md,Gold set results,mash-alal-khuffayn / mutawatir,κ saduq+,29,22
+reports/gold.md,Gold set results,mash-alal-khuffayn / mutawatir,κ thiqa+,25,18
+reports/gold.md,Gold set results,raf-al-yadayn / mutawatir,κ saduq+,15,12
+reports/gold.md,Gold set results,raf-al-yadayn / mutawatir,κ thiqa+,13,11
+reports/gold.md,Gold set results,al-hawd / mutawatir,κ ≥matruk,34,32
+reports/gold.md,Gold set results,al-hawd / mutawatir,κ saduq+,27,23
+reports/gold.md,Gold set results,al-hawd / mutawatir,κ thiqa+,20,18
+reports/gold.md,Gold set results,al-shafaa / mutawatir,κ ≥matruk,12,11
+reports/gold.md,Gold set results,al-shafaa / mutawatir,κ saduq+,9,7
+reports/gold.md,Gold set results,al-shafaa / mutawatir,κ thiqa+,8,5
+reports/gold.md,Gold set results,ruyat-allah / mutawatir,κ ≥matruk,12,10
+reports/gold.md,Gold set results,ruyat-allah / mutawatir,κ saduq+,8,6
+reports/gold.md,Gold set results,ruyat-allah / mutawatir,κ thiqa+,6,5
+reports/gold.md,Gold set results,sabat-ahruf / mutawatir,κ ≥matruk,17,15
+reports/gold.md,Gold set results,sabat-ahruf / mutawatir,κ saduq+,14,12
+reports/gold.md,Gold set results,sabat-ahruf / mutawatir,κ thiqa+,13,9
+reports/gold.md,Gold set results,man-bana-masjidan / mutawatir,κ saduq+,9,7
+reports/gold.md,Gold set results,man-bana-masjidan / mutawatir,κ thiqa+,8,7
+reports/gold.md,Gold set results,nadara-allah / mutawatir,κ saduq+,8,6
+reports/gold.md,Gold set results,nadara-allah / mutawatir,κ thiqa+,5,3
+reports/gold.md,Gold set results,al-mar-maa-man-ahabba / mutawatir,κ ≥matruk,14,13
+reports/gold.md,Gold set results,al-mar-maa-man-ahabba / mutawatir,κ saduq+,10,7
+reports/gold.md,Gold set results,al-mar-maa-man-ahabba / mutawatir,κ thiqa+,7,4
+reports/gold.md,Gold set results,al-dajjal / mutawatir,κ saduq+,22,20
+reports/gold.md,Gold set results,al-dajjal / mutawatir,κ thiqa+,19,16
+reports/gold.md,Gold set results,adhab-al-qabr / mutawatir,κ ≥matruk,13,12
+reports/gold.md,Gold set results,adhab-al-qabr / mutawatir,κ saduq+,10,9
+reports/gold.md,Gold set results,adhab-al-qabr / mutawatir,κ thiqa+,8,7
+reports/gold.md,Gold set results,al-walad-lil-firash / mutawatir,κ ≥matruk,15,14
+reports/gold.md,Gold set results,al-walad-lil-firash / mutawatir,κ saduq+,11,8
+reports/gold.md,Gold set results,al-walad-lil-firash / mutawatir,κ thiqa+,7,6
+reports/gold.md,Gold set results,man-hamala-alayna-al-silah / mutawatir,κ saduq+,7,6
+reports/gold.md,Gold set results,bada-al-islam-gharib / mutawatir,κ ≥matruk,8,7
+reports/gold.md,Gold set results,bada-al-islam-gharib / mutawatir,κ saduq+,5,4
+reports/gold.md,Gold set results,bada-al-islam-gharib / mutawatir,κ thiqa+,4,1
+reports/gold.md,Gold set results,siwak-muhammad-b-amr / hasan-raised-by-other-routes,κ ≥matruk,18,17
+reports/gold.md,Gold set results,siwak-muhammad-b-amr / hasan-raised-by-other-routes,κ saduq+,13,11
+reports/gold.md,Gold set results,siwak-muhammad-b-amr / hasan-raised-by-other-routes,κ thiqa+,13,9
+reports/gold.md,Gold set results,man-kadhaba-number-class / mutawatir,κ ≥matruk,55,54
+reports/gold.md,Gold set results,man-kadhaba-number-class / mutawatir,κ saduq+,34,25
+reports/gold.md,Gold set results,man-kadhaba-number-class / mutawatir,κ thiqa+,22,16
+reports/gold.md,Gold set results,mashhur-al-muslim / mashhur,κ ≥matruk,18,17
+reports/gold.md,Gold set results,mashhur-al-muslim / mashhur,κ saduq+,11,8
+reports/gold.md,Gold set results,mashhur-al-muslim / mashhur,κ thiqa+,9,6
+reports/gold.md,Gold set results,muanan-tier-2-in-muslim / tadlis-tier-2,κ ≥matruk,45,43
+reports/gold.md,Gold set results,muanan-tier-2-in-muslim / tadlis-tier-2,κ saduq+,29,22
+reports/gold.md,Gold set results,muanan-tier-2-in-muslim / tadlis-tier-2,κ thiqa+,25,18
+reports/gold.md,Gold set results,muanan-tier-3-covered-by-tasrih / tadlis-tier-3-tasrih,κ ≥matruk,48,47
+reports/gold.md,Gold set results,muanan-tier-3-covered-by-tasrih / tadlis-tier-3-tasrih,κ saduq+,33,28
+reports/gold.md,Gold set results,muanan-tier-3-covered-by-tasrih / tadlis-tier-3-tasrih,κ thiqa+,23,15
+reports/gold.md,Gold set results,ibn-lahia-via-ibn-al-mubarak / conditional-via-student,κ thiqa+,1,0
+reports/gold.md,Gold set results,ibn-lahia-via-another-student / conditional-via-student,κ ≥matruk,54,50
+reports/gold.md,Gold set results,ibn-lahia-via-another-student / conditional-via-student,κ saduq+,41,30
+reports/gold.md,Gold set results,ibn-lahia-via-another-student / conditional-via-student,κ thiqa+,36,22
+reports/gold.md,Gold set results,ismail-b-ayyash-from-a-syrian / conditional-region,κ ≥matruk,9,8
+reports/gold.md,Gold set results,ismail-b-ayyash-from-a-syrian / conditional-region,κ saduq+,5,4
+reports/gold.md,Gold set results,ismail-b-ayyash-from-a-syrian / conditional-region,κ thiqa+,4,2
+reports/gold.md,Gold set results,ikhtilat-said-b-abi-aruba / conditional-ikhtilat,κ ≥matruk,30,29
+reports/gold.md,Gold set results,ikhtilat-said-b-abi-aruba / conditional-ikhtilat,κ saduq+,16,14
+reports/gold.md,Gold set results,ikhtilat-said-b-abi-aruba / conditional-ikhtilat,κ thiqa+,15,12
+reports/gold.md,Gold set results,ikhtilat-said-b-abi-aruba-before / conditional-ikhtilat,κ ≥matruk,30,29
+reports/gold.md,Gold set results,ikhtilat-said-b-abi-aruba-before / conditional-ikhtilat,κ saduq+,16,14
+reports/gold.md,Gold set results,ikhtilat-said-b-abi-aruba-before / conditional-ikhtilat,κ thiqa+,15,12
+reports/gold.md,Gold set results,simak-from-ikrima / conditional-from-shaykh,κ ≥matruk,8,7
+reports/gold.md,Gold set results,simak-from-ikrima / conditional-from-shaykh,κ saduq+,4,2
+reports/gold.md,Gold set results,simak-from-ikrima / conditional-from-shaykh,κ thiqa+,4,1
+reports/gold.md,Gold set results,muanan-tier-4-covered-ibn-ishaq / tadlis-tier-4-tasrih,κ saduq+,11,10
+reports/gold.md,Gold set results,muanan-tier-4-covered-ibn-ishaq / tadlis-tier-4-tasrih,κ thiqa+,9,7
+reports/gold.md,Gold set results,kattani-man-kadhaba / list-match,κ ≥matruk,55,54
+reports/gold.md,Gold set results,kattani-man-kadhaba / list-match,κ saduq+,34,25
+reports/gold.md,Gold set results,kattani-man-kadhaba / list-match,κ thiqa+,22,16
+reports/gold.md,Gold set results,hakim-shart-shaykhayn-holds / critic-shart,κ saduq+,1,0
+reports/gold.md,Gold set results,hakim-shart-shaykhayn-holds / critic-shart,κ thiqa+,1,0
+reports/gold.md,Gold set results,hakim-shart-corrected-by-dhahabi / critic-shart,κ ≥matruk,14,11
+reports/gold.md,Gold set results,hakim-shart-corrected-by-dhahabi / critic-shart,κ saduq+,10,7
+reports/gold.md,Gold set results,hakim-shart-corrected-by-dhahabi / critic-shart,κ thiqa+,6,5
+reports/gold.md,Gold set results,network-innama-outside-umar / network,κ ≥matruk,4,3
+reports/gold.md,Gold set results,network-innama-outside-umar / network,κ saduq+,2,1
+reports/gold.md,Gold set results,network-innama-outside-umar / network,κ thiqa+,2,1
+reports/gold.md,Gold set results,network-talab-al-ilm / network,κ ≥matruk,7,6
+reports/gold.md,Gold set results,network-talab-al-ilm / network,κ saduq+,2,1
+reports/gold.md,Gold set results,network-talab-al-ilm / network,κ thiqa+,2,0
+reports/gold.md,Gold set results,network-man-kadhaba-by-261 / network,κ ≥matruk,55,54
+reports/gold.md,Gold set results,network-man-kadhaba-by-261 / network,κ saduq+,34,25
+reports/gold.md,Gold set results,network-man-kadhaba-by-261 / network,κ thiqa+,22,16
+reports/gold.md,Gold set results,network-juynboll-ayyub-dive / network,κ saduq+,10,9
+reports/gold.md,Gold set results,network-juynboll-ayyub-dive / network,κ thiqa+,7,6
+reports/gold.md,Whole-group records,"roup 319, whole group): n_chains=356, kappa_all=4, kappa_above_matruk=",number in text,"4,","3,"
+reports/gold.md,Whole-group records,"oup): n_chains=356, kappa_all=4, kappa_above_matruk=3, kappa_saduq_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,", kappa_all=4, kappa_above_matruk=3, kappa_saduq_up=1, kappa_thiqa_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,"roup 276, whole group): n_chains=340, kappa_all=9, kappa_above_matruk=",number in text,"8,","7,"
+reports/gold.md,Whole-group records,"oup): n_chains=340, kappa_all=9, kappa_above_matruk=7, kappa_saduq_up=",number in text,"5,","4,"
+reports/gold.md,Whole-group records,", kappa_all=9, kappa_above_matruk=7, kappa_saduq_up=4, kappa_thiqa_up=",number in text,"4,","3,"
+reports/gold.md,Whole-group records,"oup): n_chains=268, kappa_all=5, kappa_above_matruk=5, kappa_saduq_up=",number in text,"4,","3,"
+reports/gold.md,Whole-group records,", kappa_all=5, kappa_above_matruk=5, kappa_saduq_up=3, kappa_thiqa_up=",number in text,"3,","2,"
+reports/gold.md,Whole-group records,"roup 376, whole group): n_chains=483, kappa_all=6, kappa_above_matruk=",number in text,"5,","4,"
+reports/gold.md,Whole-group records,"oup): n_chains=483, kappa_all=6, kappa_above_matruk=4, kappa_saduq_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,", kappa_all=6, kappa_above_matruk=4, kappa_saduq_up=1, kappa_thiqa_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,"roup 1, whole group): n_chains=1690, kappa_all=63, kappa_above_matruk=",number in text,"55,","54,"
+reports/gold.md,Whole-group records,"): n_chains=1690, kappa_all=63, kappa_above_matruk=54, kappa_saduq_up=",number in text,"34,","25,"
+reports/gold.md,Whole-group records,"appa_all=63, kappa_above_matruk=54, kappa_saduq_up=25, kappa_thiqa_up=",number in text,"22,","16,"
+reports/gold.md,Whole-group records,"roup 3, whole group): n_chains=1906, kappa_all=51, kappa_above_matruk=",number in text,"45,","43,"
+reports/gold.md,Whole-group records,"): n_chains=1906, kappa_all=51, kappa_above_matruk=43, kappa_saduq_up=",number in text,"29,","22,"
+reports/gold.md,Whole-group records,"appa_all=51, kappa_above_matruk=43, kappa_saduq_up=22, kappa_thiqa_up=",number in text,"25,","18,"
+reports/gold.md,Whole-group records,"p): n_chains=801, kappa_all=19, kappa_above_matruk=15, kappa_saduq_up=",number in text,"15,","12,"
+reports/gold.md,Whole-group records,"appa_all=19, kappa_above_matruk=15, kappa_saduq_up=12, kappa_thiqa_up=",number in text,"13,","11,"
+reports/gold.md,Whole-group records,"roup 55, whole group): n_chains=877, kappa_all=36, kappa_above_matruk=",number in text,"34,","32,"
+reports/gold.md,Whole-group records,"p): n_chains=877, kappa_all=36, kappa_above_matruk=32, kappa_saduq_up=",number in text,"27,","23,"
+reports/gold.md,Whole-group records,"appa_all=36, kappa_above_matruk=32, kappa_saduq_up=23, kappa_thiqa_up=",number in text,"20,","18,"
+reports/gold.md,Whole-group records,"oup 145, whole group): n_chains=441, kappa_all=14, kappa_above_matruk=",number in text,"12,","11,"
+reports/gold.md,Whole-group records,"p): n_chains=441, kappa_all=14, kappa_above_matruk=11, kappa_saduq_up=",number in text,"9,","7,"
+reports/gold.md,Whole-group records,"kappa_all=14, kappa_above_matruk=11, kappa_saduq_up=7, kappa_thiqa_up=",number in text,"8,","5,"
+reports/gold.md,Whole-group records,"oup 771, whole group): n_chains=888, kappa_all=13, kappa_above_matruk=",number in text,"12,","10,"
+reports/gold.md,Whole-group records,"p): n_chains=888, kappa_all=13, kappa_above_matruk=10, kappa_saduq_up=",number in text,"8,","6,"
+reports/gold.md,Whole-group records,"kappa_all=13, kappa_above_matruk=10, kappa_saduq_up=6, kappa_thiqa_up=",number in text,"6,","5,"
+reports/gold.md,Whole-group records,"oup 162, whole group): n_chains=470, kappa_all=17, kappa_above_matruk=",number in text,"17,","15,"
+reports/gold.md,Whole-group records,"p): n_chains=470, kappa_all=17, kappa_above_matruk=15, kappa_saduq_up=",number in text,"14,","12,"
+reports/gold.md,Whole-group records,"appa_all=17, kappa_above_matruk=15, kappa_saduq_up=12, kappa_thiqa_up=",number in text,"13,","9,"
+reports/gold.md,Whole-group records,"p): n_chains=246, kappa_all=20, kappa_above_matruk=13, kappa_saduq_up=",number in text,"9,","7,"
+reports/gold.md,Whole-group records,"kappa_all=20, kappa_above_matruk=13, kappa_saduq_up=7, kappa_thiqa_up=",number in text,"8,","7,"
+reports/gold.md,Whole-group records,"p): n_chains=325, kappa_all=16, kappa_above_matruk=15, kappa_saduq_up=",number in text,"8,","6,"
+reports/gold.md,Whole-group records,"kappa_all=16, kappa_above_matruk=15, kappa_saduq_up=6, kappa_thiqa_up=",number in text,"5,","3,"
+reports/gold.md,Whole-group records,"roup 78, whole group): n_chains=538, kappa_all=16, kappa_above_matruk=",number in text,"14,","13,"
+reports/gold.md,Whole-group records,"p): n_chains=538, kappa_all=16, kappa_above_matruk=13, kappa_saduq_up=",number in text,"10,","7,"
+reports/gold.md,Whole-group records,"kappa_all=16, kappa_above_matruk=13, kappa_saduq_up=7, kappa_thiqa_up=",number in text,"7,","4,"
+reports/gold.md,Whole-group records,"p): n_chains=784, kappa_all=28, kappa_above_matruk=26, kappa_saduq_up=",number in text,"22,","20,"
+reports/gold.md,Whole-group records,"appa_all=28, kappa_above_matruk=26, kappa_saduq_up=20, kappa_thiqa_up=",number in text,"19,","16,"
+reports/gold.md,Whole-group records,"oup 189, whole group): n_chains=422, kappa_all=13, kappa_above_matruk=",number in text,"13,","12,"
+reports/gold.md,Whole-group records,"p): n_chains=422, kappa_all=13, kappa_above_matruk=12, kappa_saduq_up=",number in text,"10,","9,"
+reports/gold.md,Whole-group records,"kappa_all=13, kappa_above_matruk=12, kappa_saduq_up=9, kappa_thiqa_up=",number in text,"8,","7,"
+reports/gold.md,Whole-group records,"oup 185, whole group): n_chains=436, kappa_all=18, kappa_above_matruk=",number in text,"15,","14,"
+reports/gold.md,Whole-group records,"p): n_chains=436, kappa_all=18, kappa_above_matruk=14, kappa_saduq_up=",number in text,"11,","8,"
+reports/gold.md,Whole-group records,"kappa_all=18, kappa_above_matruk=14, kappa_saduq_up=8, kappa_thiqa_up=",number in text,"7,","6,"
+reports/gold.md,Whole-group records,"p): n_chains=162, kappa_all=13, kappa_above_matruk=11, kappa_saduq_up=",number in text,"7,","6,"
+reports/gold.md,Whole-group records,"oup 497, whole group): n_chains=196, kappa_all=14, kappa_above_matruk=",number in text,"8,","7,"
+reports/gold.md,Whole-group records,"up): n_chains=196, kappa_all=14, kappa_above_matruk=7, kappa_saduq_up=",number in text,"5,","4,"
+reports/gold.md,Whole-group records,"kappa_all=14, kappa_above_matruk=7, kappa_saduq_up=4, kappa_thiqa_up=",number in text,"4,","1,"
+reports/gold.md,Whole-group records,"oup 121, whole group): n_chains=533, kappa_all=21, kappa_above_matruk=",number in text,"18,","17,"
+reports/gold.md,Whole-group records,"p): n_chains=533, kappa_all=21, kappa_above_matruk=17, kappa_saduq_up=",number in text,"13,","11,"
+reports/gold.md,Whole-group records,"appa_all=21, kappa_above_matruk=17, kappa_saduq_up=11, kappa_thiqa_up=",number in text,"13,","9,"
+reports/gold.md,Whole-group records,"roup 319, whole group): n_chains=356, kappa_all=4, kappa_above_matruk=",number in text,"4,","3,"
+reports/gold.md,Whole-group records,"oup): n_chains=356, kappa_all=4, kappa_above_matruk=3, kappa_saduq_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,", kappa_all=4, kappa_above_matruk=3, kappa_saduq_up=1, kappa_thiqa_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,"roup 1, whole group): n_chains=1690, kappa_all=63, kappa_above_matruk=",number in text,"55,","54,"
+reports/gold.md,Whole-group records,"): n_chains=1690, kappa_all=63, kappa_above_matruk=54, kappa_saduq_up=",number in text,"34,","25,"
+reports/gold.md,Whole-group records,"appa_all=63, kappa_above_matruk=54, kappa_saduq_up=25, kappa_thiqa_up=",number in text,"22,","16,"
+reports/gold.md,Whole-group records,"oup 218, whole group): n_chains=414, kappa_all=19, kappa_above_matruk=",number in text,"18,","17,"
+reports/gold.md,Whole-group records,"p): n_chains=414, kappa_all=19, kappa_above_matruk=17, kappa_saduq_up=",number in text,"11,","8,"
+reports/gold.md,Whole-group records,"kappa_all=19, kappa_above_matruk=17, kappa_saduq_up=8, kappa_thiqa_up=",number in text,"9,","6,"
+reports/gold.md,Whole-group records,"roup 319, whole group): n_chains=356, kappa_all=4, kappa_above_matruk=",number in text,"4,","3,"
+reports/gold.md,Whole-group records,"oup): n_chains=356, kappa_all=4, kappa_above_matruk=3, kappa_saduq_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,", kappa_all=4, kappa_above_matruk=3, kappa_saduq_up=1, kappa_thiqa_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,"roup 3, whole group): n_chains=1906, kappa_all=51, kappa_above_matruk=",number in text,"45,","43,"
+reports/gold.md,Whole-group records,"): n_chains=1906, kappa_all=51, kappa_above_matruk=43, kappa_saduq_up=",number in text,"29,","22,"
+reports/gold.md,Whole-group records,"appa_all=51, kappa_above_matruk=43, kappa_saduq_up=22, kappa_thiqa_up=",number in text,"25,","18,"
+reports/gold.md,Whole-group records,"roup 7, whole group): n_chains=1545, kappa_all=52, kappa_above_matruk=",number in text,"48,","47,"
+reports/gold.md,Whole-group records,"): n_chains=1545, kappa_all=52, kappa_above_matruk=47, kappa_saduq_up=",number in text,"33,","28,"
+reports/gold.md,Whole-group records,"appa_all=52, kappa_above_matruk=47, kappa_saduq_up=28, kappa_thiqa_up=",number in text,"23,","15,"
+reports/gold.md,Whole-group records,", kappa_all=3, kappa_above_matruk=2, kappa_saduq_up=2, kappa_thiqa_up=",number in text,"1,","0,"
+reports/gold.md,Whole-group records,"roup 2, whole group): n_chains=2159, kappa_all=57, kappa_above_matruk=",number in text,"54,","50,"
+reports/gold.md,Whole-group records,"): n_chains=2159, kappa_all=57, kappa_above_matruk=50, kappa_saduq_up=",number in text,"41,","30,"
+reports/gold.md,Whole-group records,"appa_all=57, kappa_above_matruk=50, kappa_saduq_up=30, kappa_thiqa_up=",number in text,"36,","22,"
+reports/gold.md,Whole-group records,"oup 458, whole group): n_chains=219, kappa_all=10, kappa_above_matruk=",number in text,"9,","8,"
+reports/gold.md,Whole-group records,"up): n_chains=219, kappa_all=10, kappa_above_matruk=8, kappa_saduq_up=",number in text,"5,","4,"
+reports/gold.md,Whole-group records,"kappa_all=10, kappa_above_matruk=8, kappa_saduq_up=4, kappa_thiqa_up=",number in text,"4,","2,"
+reports/gold.md,Whole-group records,"oup 13, whole group): n_chains=1138, kappa_all=32, kappa_above_matruk=",number in text,"30,","29,"
+reports/gold.md,Whole-group records,"): n_chains=1138, kappa_all=32, kappa_above_matruk=29, kappa_saduq_up=",number in text,"16,","14,"
+reports/gold.md,Whole-group records,"appa_all=32, kappa_above_matruk=29, kappa_saduq_up=14, kappa_thiqa_up=",number in text,"15,","12,"
+reports/gold.md,Whole-group records,"oup 13, whole group): n_chains=1138, kappa_all=32, kappa_above_matruk=",number in text,"30,","29,"
+reports/gold.md,Whole-group records,"): n_chains=1138, kappa_all=32, kappa_above_matruk=29, kappa_saduq_up=",number in text,"16,","14,"
+reports/gold.md,Whole-group records,"appa_all=32, kappa_above_matruk=29, kappa_saduq_up=14, kappa_thiqa_up=",number in text,"15,","12,"
+reports/gold.md,Whole-group records,"roup 407, whole group): n_chains=258, kappa_all=8, kappa_above_matruk=",number in text,"8,","7,"
+reports/gold.md,Whole-group records,"oup): n_chains=258, kappa_all=8, kappa_above_matruk=7, kappa_saduq_up=",number in text,"4,","2,"
+reports/gold.md,Whole-group records,", kappa_all=8, kappa_above_matruk=7, kappa_saduq_up=2, kappa_thiqa_up=",number in text,"4,","1,"
+reports/gold.md,Whole-group records,"p): n_chains=763, kappa_all=17, kappa_above_matruk=16, kappa_saduq_up=",number in text,"11,","10,"
+reports/gold.md,Whole-group records,"appa_all=17, kappa_above_matruk=16, kappa_saduq_up=10, kappa_thiqa_up=",number in text,"9,","7,"
+reports/gold.md,Whole-group records,"roup 1, whole group): n_chains=1690, kappa_all=63, kappa_above_matruk=",number in text,"55,","54,"
+reports/gold.md,Whole-group records,"): n_chains=1690, kappa_all=63, kappa_above_matruk=54, kappa_saduq_up=",number in text,"34,","25,"
+reports/gold.md,Whole-group records,"appa_all=63, kappa_above_matruk=54, kappa_saduq_up=25, kappa_thiqa_up=",number in text,"22,","16,"
+reports/gold.md,Whole-group records,"group): n_chains=3, kappa_all=1, kappa_above_matruk=1, kappa_saduq_up=",number in text,"1,","0,"
+reports/gold.md,Whole-group records,", kappa_all=1, kappa_above_matruk=1, kappa_saduq_up=0, kappa_thiqa_up=",number in text,"1,","0,"
+reports/gold.md,Whole-group records,"oup 437, whole group): n_chains=243, kappa_all=15, kappa_above_matruk=",number in text,"14,","11,"
+reports/gold.md,Whole-group records,"p): n_chains=243, kappa_all=15, kappa_above_matruk=11, kappa_saduq_up=",number in text,"10,","7,"
+reports/gold.md,Whole-group records,"kappa_all=15, kappa_above_matruk=11, kappa_saduq_up=7, kappa_thiqa_up=",number in text,"6,","5,"
+reports/gold.md,Whole-group records,"roup 319, whole group): n_chains=356, kappa_all=4, kappa_above_matruk=",number in text,"4,","3,"
+reports/gold.md,Whole-group records,"oup): n_chains=356, kappa_all=4, kappa_above_matruk=3, kappa_saduq_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,", kappa_all=4, kappa_above_matruk=3, kappa_saduq_up=1, kappa_thiqa_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,"oup 392, whole group): n_chains=144, kappa_all=11, kappa_above_matruk=",number in text,"7,","6,"
+reports/gold.md,Whole-group records,"up): n_chains=144, kappa_all=11, kappa_above_matruk=6, kappa_saduq_up=",number in text,"2,","1,"
+reports/gold.md,Whole-group records,"kappa_all=11, kappa_above_matruk=6, kappa_saduq_up=1, kappa_thiqa_up=",number in text,"2,","0,"
+reports/gold.md,Whole-group records,"roup 1, whole group): n_chains=1690, kappa_all=63, kappa_above_matruk=",number in text,"55,","54,"
+reports/gold.md,Whole-group records,"): n_chains=1690, kappa_all=63, kappa_above_matruk=54, kappa_saduq_up=",number in text,"34,","25,"
+reports/gold.md,Whole-group records,"appa_all=63, kappa_above_matruk=54, kappa_saduq_up=25, kappa_thiqa_up=",number in text,"22,","16,"
+reports/gold.md,Whole-group records,"p): n_chains=741, kappa_all=15, kappa_above_matruk=13, kappa_saduq_up=",number in text,"10,","9,"
+reports/gold.md,Whole-group records,"kappa_all=15, kappa_above_matruk=13, kappa_saduq_up=9, kappa_thiqa_up=",number in text,"7,","6,"
+reports/lists.md,Entries with a confirmed group,kattani / إنما الأعمال بالنيات وإنما لكل امرئ ما نوى,κ thiqa+ (best),2,1
+reports/lists.md,Entries with a confirmed group,kattani / إنما الأعمال بالنيات وإنما لكل امرئ ما نوى,κ thiqa+ (pool),2,1
+reports/lists.md,Entries with a confirmed group,kattani / من كذب علي متعمداً فليتبوأ مقعده من النار,κ thiqa+ (best),22,16
+reports/lists.md,Entries with a confirmed group,kattani / من كذب علي متعمداً فليتبوأ مقعده من النار,κ thiqa+ (pool),22,16
+reports/lists.md,Entries with a confirmed group,kattani / طلب العلم فريضة على كل مسلم,κ thiqa+ (best),2,0
+reports/lists.md,Entries with a confirmed group,kattani / طلب العلم فريضة على كل مسلم,κ thiqa+ (pool),2,0
+reports/lists.md,Entries with a confirmed group,kattani / من شهد أن لا إله إلا الله وجبت له الجنة,κ thiqa+ (best),23,15
+reports/lists.md,Entries with a confirmed group,kattani / من شهد أن لا إله إلا الله وجبت له الجنة,κ thiqa+ (pool),23,15
+reports/lists.md,Entries with a confirmed group,kattani / أمرت أن أقاتل الناس حتى يقولوا لا إله إلا الله,κ thiqa+ (best),10,6
+reports/lists.md,Entries with a confirmed group,kattani / أمرت أن أقاتل الناس حتى يقولوا لا إله إلا الله,κ thiqa+ (pool),10,6
+reports/lists.md,Entries with a confirmed group,kattani / المسلم من سلم المسلمون من لسانه ويده,κ thiqa+ (best),9,6
+reports/lists.md,Entries with a confirmed group,kattani / المسلم من سلم المسلمون من لسانه ويده,κ thiqa+ (pool),9,6
+reports/lists.md,Entries with a confirmed group,kattani / لا يزني الزاني حين يزني وهو مؤمن,κ thiqa+ (best),7,5
+reports/lists.md,Entries with a confirmed group,kattani / لا يزني الزاني حين يزني وهو مؤمن,κ thiqa+ (pool),7,5
+reports/lists.md,Entries with a confirmed group,kattani / أكمل المؤمنين إيمانا أحسنهم خلقاً,κ thiqa+ (best),13,8
+reports/lists.md,Entries with a confirmed group,kattani / أكمل المؤمنين إيمانا أحسنهم خلقاً,κ thiqa+ (pool),13,8
+reports/lists.md,Entries with a confirmed group,kattani / افترقت اليهود على إحدى وسبعين فرقة وتفرقت النصارى على ثنتين,κ thiqa+ (best),3,2
+reports/lists.md,Entries with a confirmed group,kattani / افترقت اليهود على إحدى وسبعين فرقة وتفرقت النصارى على ثنتين,κ thiqa+ (pool),3,2
+reports/lists.md,Entries with a confirmed group,kattani / أن الإسلام بدأ غريباً وسيعود غريباً كما بدأ فطوبى للغرباء,κ thiqa+ (best),4,1
+reports/lists.md,Entries with a confirmed group,kattani / أن الإسلام بدأ غريباً وسيعود غريباً كما بدأ فطوبى للغرباء,κ thiqa+ (pool),4,1
+reports/lists.md,Entries with a confirmed group,kattani / لا يقبل الله صلاة بغير طهور ولا صدقة ولا غلول,κ thiqa+ (best),5,3
+reports/lists.md,Entries with a confirmed group,kattani / لا يقبل الله صلاة بغير طهور ولا صدقة ولا غلول,κ thiqa+ (pool),5,3
+reports/lists.md,Entries with a confirmed group,kattani / ويل للأعقاب من النار,κ thiqa+ (best),8,6
+reports/lists.md,Entries with a confirmed group,kattani / ويل للأعقاب من النار,κ thiqa+ (pool),8,6
+reports/lists.md,Entries with a confirmed group,kattani / من مس فرجه فليتوضأ,κ thiqa+ (best),5,2
+reports/lists.md,Entries with a confirmed group,kattani / من مس فرجه فليتوضأ,κ thiqa+ (pool),5,2
+reports/lists.md,Entries with a confirmed group,kattani / توضئوا مما مست النار,κ thiqa+ (best),8,5
+reports/lists.md,Entries with a confirmed group,kattani / توضئوا مما مست النار,κ thiqa+ (pool),8,5
+reports/lists.md,Entries with a confirmed group,kattani / ترك الوضوء مما مست النار,κ thiqa+ (best),19,14
+reports/lists.md,Entries with a confirmed group,kattani / ترك الوضوء مما مست النار,κ thiqa+ (pool),19,14
+reports/lists.md,Entries with a confirmed group,kattani / يغفر للمؤذن مدى صوته,κ thiqa+ (best),3,2
+reports/lists.md,Entries with a confirmed group,kattani / يغفر للمؤذن مدى صوته,κ thiqa+ (pool),3,2
+reports/lists.md,Entries with a confirmed group,kattani / من بني لله مسجداً بنى الله له بيتاً في الجنة,κ thiqa+ (best),8,7
+reports/lists.md,Entries with a confirmed group,kattani / من بني لله مسجداً بنى الله له بيتاً في الجنة,κ thiqa+ (pool),8,7
+reports/lists.md,Entries with a confirmed group,kattani / من أكل من هذه الشجرة الخبيثة فلا يقربن مسجدنا,κ thiqa+ (best),14,11
+reports/lists.md,Entries with a confirmed group,kattani / من أكل من هذه الشجرة الخبيثة فلا يقربن مسجدنا,κ thiqa+ (pool),14,11
+reports/lists.md,Entries with a confirmed group,kattani / صلاة في مسجدي هذا خير من ألف صلاة فيما سواه من المساجد إلا ا,κ thiqa+ (best),7,6
+reports/lists.md,Entries with a confirmed group,kattani / صلاة في مسجدي هذا خير من ألف صلاة فيما سواه من المساجد إلا ا,κ thiqa+ (pool),7,6
+reports/lists.md,Entries with a confirmed group,kattani / جعلت لي الأرض مسجداً وطهوراً,κ thiqa+ (best),10,8
+reports/lists.md,Entries with a confirmed group,kattani / جعلت لي الأرض مسجداً وطهوراً,κ thiqa+ (pool),10,8
+reports/lists.md,Entries with a confirmed group,kattani / أسفروا بالفجر فإنه أعظم للأجر,κ thiqa+ (best),3,2
+reports/lists.md,Entries with a confirmed group,kattani / أسفروا بالفجر فإنه أعظم للأجر,κ thiqa+ (pool),3,2
+reports/lists.md,Entries with a confirmed group,kattani / إذا اشتد الحر فابردوا بالصلاة,κ thiqa+ (best),12,8
+reports/lists.md,Entries with a confirmed group,kattani / إذا اشتد الحر فابردوا بالصلاة,κ thiqa+ (pool),12,8
+reports/lists.md,Entries with a confirmed group,kattani / خير صفوف الرجال أولها وشرها آخرها وخير صفوف النساء آخرها وشر,κ thiqa+ (best),3,2
+reports/lists.md,Entries with a confirmed group,kattani / خير صفوف الرجال أولها وشرها آخرها وخير صفوف النساء آخرها وشر,κ thiqa+ (pool),3,2
+reports/lists.md,Entries with a confirmed group,kattani / لولا أن أشق على أمتي لامرتهم بالسواك عند كل صلاة,κ thiqa+ (best),13,9
+reports/lists.md,Entries with a confirmed group,kattani / لولا أن أشق على أمتي لامرتهم بالسواك عند كل صلاة,κ thiqa+ (pool),13,9
+reports/lists.md,Entries with a confirmed group,kattani / مفتاح الصلاة الطهور وتحريمها التكبير وتحليلها التسليم,κ thiqa+ (best),3,2
+reports/lists.md,Entries with a confirmed group,kattani / مفتاح الصلاة الطهور وتحريمها التكبير وتحليلها التسليم,κ thiqa+ (pool),3,2
+reports/lists.md,Entries with a confirmed group,kattani / لا صلاة لمن لم يقرأ بفاتحة الكتاب,κ thiqa+ (best),9,7
+reports/lists.md,Entries with a confirmed group,kattani / لا صلاة لمن لم يقرأ بفاتحة الكتاب,κ thiqa+ (pool),9,7
+reports/lists.md,Entries with a confirmed group,kattani / إن الله زادكم صلاة هي خير لكم من حمر النعم وهي الوتر,κ thiqa+ (best),4,2
+reports/lists.md,Entries with a confirmed group,kattani / إن الله زادكم صلاة هي خير لكم من حمر النعم وهي الوتر,κ thiqa+ (pool),4,2
+reports/lists.md,Entries with a confirmed group,kattani / أن الشمس والقمر آيتان من آيات الله لا ينكسفان لموت أحد ولا ل,κ thiqa+ (best),11,10
+reports/lists.md,Entries with a confirmed group,kattani / أن الشمس والقمر آيتان من آيات الله لا ينكسفان لموت أحد ولا ل,κ thiqa+ (pool),11,10
+reports/lists.md,Entries with a confirmed group,kattani / من ترك الجمعة ثلاثاً من غير عذر طبع الله على قلبه,κ thiqa+ (best),2,1
+reports/lists.md,Entries with a confirmed group,kattani / من ترك الجمعة ثلاثاً من غير عذر طبع الله على قلبه,κ thiqa+ (pool),2,1
+reports/lists.md,Entries with a confirmed group,kattani / من عاد مريضاً خاض في الرحمة حتى يجلس فإذا جلس غمرته الرحمة,κ thiqa+ (best),4,3
+reports/lists.md,Entries with a confirmed group,kattani / من عاد مريضاً خاض في الرحمة حتى يجلس فإذا جلس غمرته الرحمة,κ thiqa+ (pool),4,3
+reports/lists.md,Entries with a confirmed group,kattani / الحمى من فيح جهنم فأبردوها بالماء,κ thiqa+ (best),12,8
+reports/lists.md,Entries with a confirmed group,kattani / الحمى من فيح جهنم فأبردوها بالماء,κ thiqa+ (pool),12,8
+reports/lists.md,Entries with a confirmed group,kattani / من مات لا يشرك بالله شيئاً دخل الجنة,κ thiqa+ (best),23,15
+reports/lists.md,Entries with a confirmed group,kattani / من مات لا يشرك بالله شيئاً دخل الجنة,κ thiqa+ (pool),23,15
+reports/lists.md,Entries with a confirmed group,kattani / لا يموت لأحد ثلاثة من الولد فتمسه النار إلا تحلة القسم,κ thiqa+ (best),15,13
+reports/lists.md,Entries with a confirmed group,kattani / لا يموت لأحد ثلاثة من الولد فتمسه النار إلا تحلة القسم,κ thiqa+ (pool),15,13
+reports/lists.md,Entries with a confirmed group,kattani / إن الميت يعذب ببكاء الحي عليه,κ thiqa+ (best),10,9
+reports/lists.md,Entries with a confirmed group,kattani / إن الميت يعذب ببكاء الحي عليه,κ thiqa+ (pool),10,9
+reports/lists.md,Entries with a confirmed group,kattani / كنت نهيتكم عن زيارة القبور فزوروها,κ thiqa+ (best),12,8
+reports/lists.md,Entries with a confirmed group,kattani / كنت نهيتكم عن زيارة القبور فزوروها,κ thiqa+ (pool),12,8
+reports/lists.md,Entries with a confirmed group,kattani / اتقوا النار ولو بشق تمرة,κ thiqa+ (best),6,3
+reports/lists.md,Entries with a confirmed group,kattani / اتقوا النار ولو بشق تمرة,κ thiqa+ (pool),6,3
+reports/lists.md,Entries with a confirmed group,kattani / صوموا لرؤيته وافطروا لرؤيته,κ thiqa+ (best),7,5
+reports/lists.md,Entries with a confirmed group,kattani / صوموا لرؤيته وافطروا لرؤيته,κ thiqa+ (pool),7,5
+reports/lists.md,Entries with a confirmed group,kattani / ليس من البر الصيام في السفر,κ thiqa+ (best),4,2
+reports/lists.md,Entries with a confirmed group,kattani / ليس من البر الصيام في السفر,κ thiqa+ (pool),4,2
+reports/lists.md,Entries with a confirmed group,kattani / أيام التشريق أيام أكل وشرب,κ thiqa+ (best),16,12
+reports/lists.md,Entries with a confirmed group,kattani / أيام التشريق أيام أكل وشرب,κ thiqa+ (pool),16,12
+reports/lists.md,Entries with a confirmed group,kattani / تزوج ميمونة وهو حلال,κ thiqa+ (best),7,6
+reports/lists.md,Entries with a confirmed group,kattani / تزوج ميمونة وهو حلال,κ thiqa+ (pool),7,6
+reports/lists.md,Entries with a confirmed group,kattani / ذكاة الجنين ذكاة أمه,κ thiqa+ (best),2,1
+reports/lists.md,Entries with a confirmed group,kattani / ذكاة الجنين ذكاة أمه,κ thiqa+ (pool),2,1
+reports/lists.md,Entries with a confirmed group,kattani / تسموا باسمي ولا تكنوا بكنيتي,κ thiqa+ (best),5,4
+reports/lists.md,Entries with a confirmed group,kattani / تسموا باسمي ولا تكنوا بكنيتي,κ thiqa+ (pool),5,4
+reports/lists.md,Entries with a confirmed group,kattani / لا تزال طائفة من أمتي ظاهرين على الحق حتى يأتي أمر الله,κ thiqa+ (best),12,11
+reports/lists.md,Entries with a confirmed group,kattani / لا تزال طائفة من أمتي ظاهرين على الحق حتى يأتي أمر الله,κ thiqa+ (pool),12,11
+reports/lists.md,Entries with a confirmed group,kattani / الخيل معقود بنواصيها الخير إلى يوم القيامة,κ thiqa+ (best),11,6
+reports/lists.md,Entries with a confirmed group,kattani / الخيل معقود بنواصيها الخير إلى يوم القيامة,κ thiqa+ (pool),11,6
+reports/lists.md,Entries with a confirmed group,kattani / غدوة في سبيل الله أو روحة خير من الدنيا وما فيها,κ thiqa+ (best),6,5
+reports/lists.md,Entries with a confirmed group,kattani / غدوة في سبيل الله أو روحة خير من الدنيا وما فيها,κ thiqa+ (pool),6,5
+reports/lists.md,Entries with a confirmed group,kattani / من قتل قتيلاً له عليه بينة فله سلبه,κ thiqa+ (best),10,8
+reports/lists.md,Entries with a confirmed group,kattani / من قتل قتيلاً له عليه بينة فله سلبه,κ thiqa+ (pool),10,8
+reports/lists.md,Entries with a confirmed group,kattani / من قتل دون ماله ماله فهو شهيد,κ thiqa+ (best),7,5
+reports/lists.md,Entries with a confirmed group,kattani / من قتل دون ماله ماله فهو شهيد,κ thiqa+ (pool),7,5
+reports/lists.md,Entries with a confirmed group,kattani / لا نكاح إلا بولي,κ thiqa+ (best),5,3
+reports/lists.md,Entries with a confirmed group,kattani / لا نكاح إلا بولي,κ thiqa+ (pool),5,3
+reports/lists.md,Entries with a confirmed group,kattani / لا تنكح المرأة على عمتها ولا خالتها,κ thiqa+ (best),7,4
+reports/lists.md,Entries with a confirmed group,kattani / لا تنكح المرأة على عمتها ولا خالتها,κ thiqa+ (pool),7,4
+reports/lists.md,Entries with a confirmed group,kattani / المؤمن يأكل في معي واحد والكافر يأكل في سبعة أمعاء,κ thiqa+ (best),8,5
+reports/lists.md,Entries with a confirmed group,kattani / المؤمن يأكل في معي واحد والكافر يأكل في سبعة أمعاء,κ thiqa+ (pool),8,5
+reports/lists.md,Entries with a confirmed group,kattani / من شرب الخمر فاجلدوه فإن عاد الثانية فاجلدوه فإن عاد الثالثة,κ thiqa+ (best),6,4
+reports/lists.md,Entries with a confirmed group,kattani / من شرب الخمر فاجلدوه فإن عاد الثانية فاجلدوه فإن عاد الثالثة,κ thiqa+ (pool),6,4
+reports/lists.md,Entries with a confirmed group,kattani / الظلم ظلمات يوم القيامة,κ thiqa+ (best),5,4
+reports/lists.md,Entries with a confirmed group,kattani / الظلم ظلمات يوم القيامة,κ thiqa+ (pool),5,4
+reports/lists.md,Entries with a confirmed group,kattani / من ظلم قيد شبر من الأرض طوقه يوم القيامة من سبع أرضين,κ thiqa+ (best),9,6
+reports/lists.md,Entries with a confirmed group,kattani / من ظلم قيد شبر من الأرض طوقه يوم القيامة من سبع أرضين,κ thiqa+ (pool),9,6
+reports/lists.md,Entries with a confirmed group,kattani / من حلف على يمين صبر يقتطع بها مال امرئ مسلم وهو فيها فاجر لق,κ thiqa+ (best),12,9
+reports/lists.md,Entries with a confirmed group,kattani / من حلف على يمين صبر يقتطع بها مال امرئ مسلم وهو فيها فاجر لق,κ thiqa+ (pool),12,9
+reports/lists.md,Entries with a confirmed group,kattani / قل هو الله أحد تعدل ثلث القرآن,κ thiqa+ (best),10,8
+reports/lists.md,Entries with a confirmed group,kattani / قل هو الله أحد تعدل ثلث القرآن,κ thiqa+ (pool),10,8
+reports/lists.md,Entries with a confirmed group,kattani / لقد أوتي مزماراً من مزامير آل داود,κ thiqa+ (best),5,3
+reports/lists.md,Entries with a confirmed group,kattani / لقد أوتي مزماراً من مزامير آل داود,κ thiqa+ (pool),5,3
+reports/lists.md,Entries with a confirmed group,kattani / لا حول ولا قوة إلا بالله كنز من كنوز الجنة,κ thiqa+ (best),6,3
+reports/lists.md,Entries with a confirmed group,kattani / لا حول ولا قوة إلا بالله كنز من كنوز الجنة,κ thiqa+ (pool),6,3
+reports/lists.md,Entries with a confirmed group,kattani / لإن يمتلئ جوف أحدكم قيحاً خير له من أن يمتلئ شعراً,κ thiqa+ (best),6,5
+reports/lists.md,Entries with a confirmed group,kattani / لإن يمتلئ جوف أحدكم قيحاً خير له من أن يمتلئ شعراً,κ thiqa+ (pool),6,5
+reports/lists.md,Entries with a confirmed group,kattani / أن من الشعر لحكمة,κ thiqa+ (best),5,4
+reports/lists.md,Entries with a confirmed group,kattani / أن من الشعر لحكمة,κ thiqa+ (pool),5,4
+reports/lists.md,Entries with a confirmed group,kattani / أن أحدكم ليعمل بعمل أهل الجنة حتى ما يكون بينه وبينها إلا قد,κ thiqa+ (best),7,5
+reports/lists.md,Entries with a confirmed group,kattani / أن أحدكم ليعمل بعمل أهل الجنة حتى ما يكون بينه وبينها إلا قد,κ thiqa+ (pool),7,5
+reports/lists.md,Entries with a confirmed group,kattani / اللهم بارك لأمتي في بكورها,κ thiqa+ (best),3,0
+reports/lists.md,Entries with a confirmed group,kattani / اللهم بارك لأمتي في بكورها,κ thiqa+ (pool),3,0
+reports/lists.md,Entries with a confirmed group,kattani / لو كنت متخذاً خليلاً غير ربي لاتخذت أبا بكر خليلاً,κ thiqa+ (best),8,6
+reports/lists.md,Entries with a confirmed group,kattani / لو كنت متخذاً خليلاً غير ربي لاتخذت أبا بكر خليلاً,κ thiqa+ (pool),8,6
+reports/lists.md,Entries with a confirmed group,kattani / من كنت مولاه فعلي مولاه,κ thiqa+ (best),7,5
+reports/lists.md,Entries with a confirmed group,kattani / من كنت مولاه فعلي مولاه,κ thiqa+ (pool),7,5
+reports/lists.md,Entries with a confirmed group,kattani / أما ترضى أن تكون مني بمنزلة هارون من موسى,κ thiqa+ (best),9,3
+reports/lists.md,Entries with a confirmed group,kattani / أما ترضى أن تكون مني بمنزلة هارون من موسى,κ thiqa+ (pool),9,3
+reports/lists.md,Entries with a confirmed group,kattani / الحسن والحسين سيدا شباب أهل الجنة,κ thiqa+ (best),3,1
+reports/lists.md,Entries with a confirmed group,kattani / الحسن والحسين سيدا شباب أهل الجنة,κ thiqa+ (pool),3,1
+reports/lists.md,Entries with a confirmed group,kattani / تقتل عماراً الفئة الباغية,κ thiqa+ (best),11,5
+reports/lists.md,Entries with a confirmed group,kattani / تقتل عماراً الفئة الباغية,κ thiqa+ (pool),11,5
+reports/lists.md,Entries with a confirmed group,kattani / 238b / اهتز العرش لموت سعد بن معاذ,κ thiqa+ (best),5,3
+reports/lists.md,Entries with a confirmed group,kattani / 238b / اهتز العرش لموت سعد بن معاذ,κ thiqa+ (pool),5,3
+reports/lists.md,Entries with a confirmed group,kattani / خير الناس قرني ثم الذين يلونهم ثم الذين يلونهم,κ thiqa+ (best),6,5
+reports/lists.md,Entries with a confirmed group,kattani / خير الناس قرني ثم الذين يلونهم ثم الذين يلونهم,κ thiqa+ (pool),6,5
+reports/lists.md,Entries with a confirmed group,kattani / أسلم سالمها الله وغفار غفر لها,κ thiqa+ (best),15,12
+reports/lists.md,Entries with a confirmed group,kattani / أسلم سالمها الله وغفار غفر لها,κ thiqa+ (pool),15,12
+reports/lists.md,Entries with a confirmed group,kattani / أحد جبل يحبنا ونحبه,κ thiqa+ (best),4,2
+reports/lists.md,Entries with a confirmed group,kattani / أحد جبل يحبنا ونحبه,κ thiqa+ (pool),4,2
+reports/lists.md,Entries with a confirmed group,kattani / المرء مع من أحب,κ thiqa+ (best),7,4
+reports/lists.md,Entries with a confirmed group,kattani / المرء مع من أحب,κ thiqa+ (pool),7,4
+reports/lists.md,Entries with a confirmed group,kattani / أعطيت خمساً لم يعطهن أحد من الأنبياء قبلي نصرت بالرعب مسيرة,κ thiqa+ (best),10,8
+reports/lists.md,Entries with a confirmed group,kattani / أعطيت خمساً لم يعطهن أحد من الأنبياء قبلي نصرت بالرعب مسيرة,κ thiqa+ (pool),10,8
+reports/lists.md,Entries with a confirmed group,kattani / لا نورث ما تركنا صدقة,κ thiqa+ (best),6,4
+reports/lists.md,Entries with a confirmed group,kattani / لا نورث ما تركنا صدقة,κ thiqa+ (pool),6,4
+reports/lists.md,Entries with a confirmed group,kattani / من رآني في المنام فقد رآني,κ thiqa+ (best),7,5
+reports/lists.md,Entries with a confirmed group,kattani / من رآني في المنام فقد رآني,κ thiqa+ (pool),7,5
+reports/lists.md,Entries with a confirmed group,kattani / لعن الله الواصلة والمستوصلة,κ thiqa+ (best),11,9
+reports/lists.md,Entries with a confirmed group,kattani / لعن الله الواصلة والمستوصلة,κ thiqa+ (pool),11,9
+reports/lists.md,Entries with a confirmed group,kattani / لكل نبي دعوة مستجابة فتعجل كل نبي دعوته وإني اختبأت دعوتي شف,κ thiqa+ (best),8,4
+reports/lists.md,Entries with a confirmed group,kattani / لكل نبي دعوة مستجابة فتعجل كل نبي دعوته وإني اختبأت دعوتي شف,κ thiqa+ (pool),8,4
+reports/lists.md,Entries with a confirmed group,kattani / يدخل الجنة سبعون ألفاً بغير حساب,κ thiqa+ (best),14,10
+reports/lists.md,Entries with a confirmed group,kattani / يدخل الجنة سبعون ألفاً بغير حساب,κ thiqa+ (pool),14,10
+reports/lists.md,Entries with a confirmed group,suyuti / من كذب علي متعمداً فليتبوأ مقعده من النار,κ thiqa+ (best),22,16
+reports/lists.md,Entries with a confirmed group,suyuti / من كذب علي متعمداً فليتبوأ مقعده من النار,κ thiqa+ (pool),22,16
+reports/lists.md,Entries with a confirmed group,suyuti / من شهد أن لا إله إلا الله وجبت له الجنة,κ thiqa+ (best),23,15
+reports/lists.md,Entries with a confirmed group,suyuti / من شهد أن لا إله إلا الله وجبت له الجنة,κ thiqa+ (pool),23,15
+reports/lists.md,Entries with a confirmed group,suyuti / أمرت أن أقاتل الناس حتى يقولوا لا إله إلا الله,κ thiqa+ (best),10,6
+reports/lists.md,Entries with a confirmed group,suyuti / أمرت أن أقاتل الناس حتى يقولوا لا إله إلا الله,κ thiqa+ (pool),10,6
+reports/lists.md,Entries with a confirmed group,suyuti / المسلم من سلم المسلمون من لسانه ويده,κ thiqa+ (best),9,6
+reports/lists.md,Entries with a confirmed group,suyuti / المسلم من سلم المسلمون من لسانه ويده,κ thiqa+ (pool),9,6
+reports/lists.md,Entries with a confirmed group,suyuti / أكمل المؤمنين إيمانا أحسنهم خلقاً,κ thiqa+ (best),13,8
+reports/lists.md,Entries with a confirmed group,suyuti / أكمل المؤمنين إيمانا أحسنهم خلقاً,κ thiqa+ (pool),13,8
+reports/lists.md,Entries with a confirmed group,suyuti / لا يقبل الله صلاة بغير طهور ولا صدقة ولا غلول,κ thiqa+ (best),5,3
+reports/lists.md,Entries with a confirmed group,suyuti / لا يقبل الله صلاة بغير طهور ولا صدقة ولا غلول,κ thiqa+ (pool),5,3
+reports/lists.md,Entries with a confirmed group,suyuti / ويل للأعقاب من النار,κ thiqa+ (best),8,6
+reports/lists.md,Entries with a confirmed group,suyuti / ويل للأعقاب من النار,κ thiqa+ (pool),8,6
+reports/lists.md,Entries with a confirmed group,suyuti / من مس فرجه فليتوضأ,κ thiqa+ (best),5,2
+reports/lists.md,Entries with a confirmed group,suyuti / من مس فرجه فليتوضأ,κ thiqa+ (pool),5,2
+reports/lists.md,Entries with a confirmed group,suyuti / توضئوا مما مست النار,κ thiqa+ (best),8,5
+reports/lists.md,Entries with a confirmed group,suyuti / توضئوا مما مست النار,κ thiqa+ (pool),8,5
+reports/lists.md,Entries with a confirmed group,suyuti / يغفر للمؤذن مدى صوته,κ thiqa+ (best),3,2
+reports/lists.md,Entries with a confirmed group,suyuti / يغفر للمؤذن مدى صوته,κ thiqa+ (pool),3,2
+reports/lists.md,Entries with a confirmed group,suyuti / من بني لله مسجداً بنى الله له بيتاً في الجنة,κ thiqa+ (best),8,7
+reports/lists.md,Entries with a confirmed group,suyuti / من بني لله مسجداً بنى الله له بيتاً في الجنة,κ thiqa+ (pool),8,7
+reports/lists.md,Entries with a confirmed group,suyuti / من أكل من هذه الشجرة الخبيثة فلا يقربن مسجدنا,κ thiqa+ (best),14,11
+reports/lists.md,Entries with a confirmed group,suyuti / من أكل من هذه الشجرة الخبيثة فلا يقربن مسجدنا,κ thiqa+ (pool),14,11
+reports/lists.md,Entries with a confirmed group,suyuti / أسفروا بالفجر فإنه أعظم للأجر,κ thiqa+ (best),3,2
+reports/lists.md,Entries with a confirmed group,suyuti / أسفروا بالفجر فإنه أعظم للأجر,κ thiqa+ (pool),3,2
+reports/lists.md,Entries with a confirmed group,suyuti / إذا اشتد الحر فابردوا بالصلاة,κ thiqa+ (best),12,8
+reports/lists.md,Entries with a confirmed group,suyuti / إذا اشتد الحر فابردوا بالصلاة,κ thiqa+ (pool),12,8
+reports/lists.md,Entries with a confirmed group,suyuti / لولا أن أشق على أمتي لامرتهم بالسواك عند كل صلاة,κ thiqa+ (best),13,9
+reports/lists.md,Entries with a confirmed group,suyuti / لولا أن أشق على أمتي لامرتهم بالسواك عند كل صلاة,κ thiqa+ (pool),13,9
+reports/lists.md,Entries with a confirmed group,suyuti / مفتاح الصلاة الطهور وتحريمها التكبير وتحليلها التسليم,κ thiqa+ (best),3,2
+reports/lists.md,Entries with a confirmed group,suyuti / مفتاح الصلاة الطهور وتحريمها التكبير وتحليلها التسليم,κ thiqa+ (pool),3,2
+reports/lists.md,Entries with a confirmed group,suyuti / إن الله زادكم صلاة هي خير لكم من حمر النعم وهي الوتر,κ thiqa+ (best),4,2
+reports/lists.md,Entries with a confirmed group,suyuti / إن الله زادكم صلاة هي خير لكم من حمر النعم وهي الوتر,κ thiqa+ (pool),4,2
+reports/lists.md,Entries with a confirmed group,suyuti / من ترك الجمعة ثلاثاً من غير عذر طبع الله على قلبه,κ thiqa+ (best),2,1
+reports/lists.md,Entries with a confirmed group,suyuti / من ترك الجمعة ثلاثاً من غير عذر طبع الله على قلبه,κ thiqa+ (pool),2,1
+reports/lists.md,Entries with a confirmed group,suyuti / من عاد مريضاً خاض في الرحمة حتى يجلس فإذا جلس غمرته الرحمة,κ thiqa+ (best),4,3
+reports/lists.md,Entries with a confirmed group,suyuti / من عاد مريضاً خاض في الرحمة حتى يجلس فإذا جلس غمرته الرحمة,κ thiqa+ (pool),4,3
+reports/lists.md,Entries with a confirmed group,suyuti / إن الميت يعذب ببكاء الحي عليه,κ thiqa+ (best),10,9
+reports/lists.md,Entries with a confirmed group,suyuti / إن الميت يعذب ببكاء الحي عليه,κ thiqa+ (pool),10,9
+reports/lists.md,Entries with a confirmed group,suyuti / كنت نهيتكم عن زيارة القبور فزوروها,κ thiqa+ (best),12,8
+reports/lists.md,Entries with a confirmed group,suyuti / كنت نهيتكم عن زيارة القبور فزوروها,κ thiqa+ (pool),12,8
+reports/lists.md,Entries with a confirmed group,suyuti / اتقوا النار ولو بشق تمرة,κ thiqa+ (best),6,3
+reports/lists.md,Entries with a confirmed group,suyuti / اتقوا النار ولو بشق تمرة,κ thiqa+ (pool),6,3
+reports/lists.md,Entries with a confirmed group,suyuti / ليس من البر الصيام في السفر,κ thiqa+ (best),4,2
+reports/lists.md,Entries with a confirmed group,suyuti / ليس من البر الصيام في السفر,κ thiqa+ (pool),4,2
+reports/lists.md,Entries with a confirmed group,suyuti / أيام التشريق أيام أكل وشرب,κ thiqa+ (best),16,12
+reports/lists.md,Entries with a confirmed group,suyuti / أيام التشريق أيام أكل وشرب,κ thiqa+ (pool),16,12
+reports/lists.md,Entries with a confirmed group,suyuti / لا تزال طائفة من أمتي ظاهرين على الحق حتى يأتي أمر الله,κ thiqa+ (best),12,11
+reports/lists.md,Entries with a confirmed group,suyuti / لا تزال طائفة من أمتي ظاهرين على الحق حتى يأتي أمر الله,κ thiqa+ (pool),12,11
+reports/lists.md,Entries with a confirmed group,suyuti / الخيل معقود بنواصيها الخير إلى يوم القيامة,κ thiqa+ (best),11,6
+reports/lists.md,Entries with a confirmed group,suyuti / الخيل معقود بنواصيها الخير إلى يوم القيامة,κ thiqa+ (pool),11,6
+reports/lists.md,Entries with a confirmed group,suyuti / غدوة في سبيل الله أو روحة خير من الدنيا وما فيها,κ thiqa+ (best),6,5
+reports/lists.md,Entries with a confirmed group,suyuti / غدوة في سبيل الله أو روحة خير من الدنيا وما فيها,κ thiqa+ (pool),6,5
+reports/lists.md,Entries with a confirmed group,suyuti / من قتل دون ماله ماله فهو شهيد,κ thiqa+ (best),7,5
+reports/lists.md,Entries with a confirmed group,suyuti / من قتل دون ماله ماله فهو شهيد,κ thiqa+ (pool),7,5
+reports/lists.md,Entries with a confirmed group,suyuti / لا نكاح إلا بولي,κ thiqa+ (best),5,3
+reports/lists.md,Entries with a confirmed group,suyuti / لا نكاح إلا بولي,κ thiqa+ (pool),5,3
+reports/lists.md,Entries with a confirmed group,suyuti / المؤمن يأكل في معي واحد والكافر يأكل في سبعة أمعاء,κ thiqa+ (best),8,5
+reports/lists.md,Entries with a confirmed group,suyuti / المؤمن يأكل في معي واحد والكافر يأكل في سبعة أمعاء,κ thiqa+ (pool),8,5
+reports/lists.md,Entries with a confirmed group,suyuti / الظلم ظلمات يوم القيامة,κ thiqa+ (best),5,4
+reports/lists.md,Entries with a confirmed group,suyuti / الظلم ظلمات يوم القيامة,κ thiqa+ (pool),5,4
+reports/lists.md,Entries with a confirmed group,suyuti / من ظلم قيد شبر من الأرض طوقه يوم القيامة من سبع أرضين,κ thiqa+ (best),9,6
+reports/lists.md,Entries with a confirmed group,suyuti / من ظلم قيد شبر من الأرض طوقه يوم القيامة من سبع أرضين,κ thiqa+ (pool),9,6
+reports/lists.md,Entries with a confirmed group,suyuti / قل هو الله أحد تعدل ثلث القرآن,κ thiqa+ (best),10,8
+reports/lists.md,Entries with a confirmed group,suyuti / قل هو الله أحد تعدل ثلث القرآن,κ thiqa+ (pool),10,8
+reports/lists.md,Entries with a confirmed group,suyuti / لقد أوتي مزماراً من مزامير آل داود,κ thiqa+ (best),5,3
+reports/lists.md,Entries with a confirmed group,suyuti / لقد أوتي مزماراً من مزامير آل داود,κ thiqa+ (pool),5,3
+reports/lists.md,Entries with a confirmed group,suyuti / لا حول ولا قوة إلا بالله كنز من كنوز الجنة,κ thiqa+ (best),6,3
+reports/lists.md,Entries with a confirmed group,suyuti / لا حول ولا قوة إلا بالله كنز من كنوز الجنة,κ thiqa+ (pool),6,3
+reports/lists.md,Entries with a confirmed group,suyuti / لإن يمتلئ جوف أحدكم قيحاً خير له من أن يمتلئ شعراً,κ thiqa+ (best),6,5
+reports/lists.md,Entries with a confirmed group,suyuti / لإن يمتلئ جوف أحدكم قيحاً خير له من أن يمتلئ شعراً,κ thiqa+ (pool),6,5
+reports/lists.md,Entries with a confirmed group,suyuti / أن من الشعر لحكمة,κ thiqa+ (best),5,4
+reports/lists.md,Entries with a confirmed group,suyuti / أن من الشعر لحكمة,κ thiqa+ (pool),5,4
+reports/lists.md,Entries with a confirmed group,suyuti / أن أحدكم ليعمل بعمل أهل الجنة حتى ما يكون بينه وبينها إلا قد,κ thiqa+ (best),7,5
+reports/lists.md,Entries with a confirmed group,suyuti / أن أحدكم ليعمل بعمل أهل الجنة حتى ما يكون بينه وبينها إلا قد,κ thiqa+ (pool),7,5
+reports/lists.md,Entries with a confirmed group,suyuti / اللهم بارك لأمتي في بكورها,κ thiqa+ (best),3,0
+reports/lists.md,Entries with a confirmed group,suyuti / اللهم بارك لأمتي في بكورها,κ thiqa+ (pool),3,0
+reports/lists.md,Entries with a confirmed group,suyuti / لو كنت متخذاً خليلاً غير ربي لاتخذت أبا بكر خليلاً,κ thiqa+ (best),8,6
+reports/lists.md,Entries with a confirmed group,suyuti / لو كنت متخذاً خليلاً غير ربي لاتخذت أبا بكر خليلاً,κ thiqa+ (pool),8,6
+reports/lists.md,Entries with a confirmed group,suyuti / من كنت مولاه فعلي مولاه,κ thiqa+ (best),7,5
+reports/lists.md,Entries with a confirmed group,suyuti / من كنت مولاه فعلي مولاه,κ thiqa+ (pool),7,5
+reports/lists.md,Entries with a confirmed group,suyuti / أما ترضى أن تكون مني بمنزلة هارون من موسى,κ thiqa+ (best),9,3
+reports/lists.md,Entries with a confirmed group,suyuti / أما ترضى أن تكون مني بمنزلة هارون من موسى,κ thiqa+ (pool),9,3
+reports/lists.md,Entries with a confirmed group,suyuti / الحسن والحسين سيدا شباب أهل الجنة,κ thiqa+ (best),3,1
+reports/lists.md,Entries with a confirmed group,suyuti / الحسن والحسين سيدا شباب أهل الجنة,κ thiqa+ (pool),3,1
+reports/lists.md,Entries with a confirmed group,suyuti / تقتل عماراً الفئة الباغية,κ thiqa+ (best),11,5
+reports/lists.md,Entries with a confirmed group,suyuti / تقتل عماراً الفئة الباغية,κ thiqa+ (pool),11,5
+reports/lists.md,Entries with a confirmed group,suyuti / اهتز العرش لموت سعد بن معاذ,κ thiqa+ (best),5,3
+reports/lists.md,Entries with a confirmed group,suyuti / اهتز العرش لموت سعد بن معاذ,κ thiqa+ (pool),5,3
+reports/lists.md,Entries with a confirmed group,suyuti / خير الناس قرني ثم الذين يلونهم ثم الذين يلونهم,κ thiqa+ (best),6,5
+reports/lists.md,Entries with a confirmed group,suyuti / خير الناس قرني ثم الذين يلونهم ثم الذين يلونهم,κ thiqa+ (pool),6,5
+reports/lists.md,Entries with a confirmed group,suyuti / المرء مع من أحب,κ thiqa+ (best),7,4
+reports/lists.md,Entries with a confirmed group,suyuti / المرء مع من أحب,κ thiqa+ (pool),7,4
+reports/lists.md,Entries with a confirmed group,suyuti / أعطيت خمساً لم يعطهن أحد من الأنبياء قبلي نصرت بالرعب مسيرة,κ thiqa+ (best),10,8
+reports/lists.md,Entries with a confirmed group,suyuti / أعطيت خمساً لم يعطهن أحد من الأنبياء قبلي نصرت بالرعب مسيرة,κ thiqa+ (pool),10,8
+reports/lists.md,Entries with a confirmed group,suyuti / لا نورث ما تركنا صدقة,κ thiqa+ (best),6,4
+reports/lists.md,Entries with a confirmed group,suyuti / لا نورث ما تركنا صدقة,κ thiqa+ (pool),6,4
+reports/lists.md,Entries with a confirmed group,suyuti / من رآني في المنام فقد رآني,κ thiqa+ (best),7,5
+reports/lists.md,Entries with a confirmed group,suyuti / من رآني في المنام فقد رآني,κ thiqa+ (pool),7,5
+reports/lists.md,Entries with a confirmed group,suyuti / يدخل الجنة سبعون ألفاً بغير حساب,κ thiqa+ (best),14,10
+reports/lists.md,Entries with a confirmed group,suyuti / يدخل الجنة سبعون ألفاً بغير حساب,κ thiqa+ (pool),14,10
+reports/pools/dajjal.md,Pool: topic 28661: خروج الدجال,above_matruk,κ,32,31
+reports/pools/dajjal.md,Pool: topic 28661: خروج الدجال,above_matruk,κ_lower,31,29
+reports/pools/dajjal.md,Pool: topic 28661: خروج الدجال,saduq_up,κ,24,19
+reports/pools/dajjal.md,Pool: topic 28661: خروج الدجال,saduq_up,κ_lower,23,18
+reports/pools/dajjal.md,Pool: topic 28661: خروج الدجال,thiqa_up,κ,20,16
+reports/pools/dajjal.md,Pool: topic 28661: خروج الدجال,thiqa_up,κ_lower,19,15
+reports/pools/mahdi.md,Pool: topic 28754: ما جاء في المهدي,above_matruk,κ,10,9
+reports/pools/mahdi.md,Pool: topic 28754: ما جاء في المهدي,above_matruk,κ_lower,10,9
+reports/pools/mahdi.md,Pool: topic 28754: ما جاء في المهدي,thiqa_up,κ,3,1
+reports/pools/mahdi.md,Pool: topic 28754: ما جاء في المهدي,thiqa_up,κ_lower,3,1
+reports/residue.md,"group 8889: ours 2, source 4 متهم بالوضع (best chain 2, template 2) — lenient, layer `aggregation`, primary `group_below_best_chain`, tags group_below_best_chain","- **witnesses** — no witness covers these positions: not corroborated  `{""uncovered"": [5],",text,"orroborated  `{""uncovered"": [5], ""covered"": [], ""route_exists"": true}`","rroborated  `{""uncovered"": [5], ""covered"": [], ""route_exists"": false}`"
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن,kappa_above_matruk = 1,16.4%,17.4%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن,kappa_saduq_up = 1,18.6%,24.9%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن,kappa_saduq_up median,3,2
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن,kappa_thiqa_up = 1,20.8%,26.8%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن صحيح,kappa_above_matruk = 1,12.9%,13.2%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن صحيح,kappa_saduq_up = 1,19.2%,22.0%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن صحيح,kappa_saduq_up median,4,3
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن صحيح,kappa_thiqa_up = 1,23.0%,27.9%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن صحيح,kappa_thiqa_up median,3,2
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن صحيح غريب,kappa_above_matruk = 1,20.9%,21.3%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن صحيح غريب,kappa_saduq_up = 1,26.0%,27.1%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن صحيح غريب,kappa_thiqa_up = 1,24.0%,29.1%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن غريب,kappa_above_matruk = 1,26.4%,27.1%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن غريب,kappa_saduq_up = 1,26.4%,30.0%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",حسن غريب,kappa_thiqa_up = 1,19.7%,23.4%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",صحيح,kappa_above_matruk = 1,14.7%,16.2%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",صحيح,kappa_saduq_up = 1,13.2%,16.2%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",صحيح,kappa_thiqa_up = 1,22.1%,26.5%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",صحيح,kappa_thiqa_up median,3,2
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",غريب,kappa_above_matruk = 1,29.7%,31.0%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",غريب,kappa_saduq_up = 1,26.4%,24.8%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",غريب,kappa_thiqa_up = 1,20.2%,19.1%
+reports/verdicts.md,"5. al-Tirmidhī: gharīb, ḥasan and the verdict classes",غريب,kappa_thiqa_up median,1,0

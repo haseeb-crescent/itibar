@@ -4,9 +4,9 @@ Every choice the data forced that the bucket-1 definitions (and the PR 2 correct
 `docs/prompts/pr-2.md`, D30–D34, bucket 2, `docs/prompts/bucket-2.md`, D35–D55, and the PR 5
 corrections, `docs/prompts/pr-5.md`, D56–D68, PR 6, `docs/prompts/pr-6.md`, D69–D79, the site, `docs/prompts/site.md`,
 D80–D82, PR 7, `docs/prompts/pr-7.md`, D83–D96, the reading layer, `docs/prompts/site-ux.md`, D97–D105, the
-network findings, `docs/prompts/network.md`, D106–D121, and the English for the whole corpus,
-`docs/prompts/translate.md`, D122) did not settle, with
-the alternatives.
+network findings, `docs/prompts/network.md`, D106–D121, the English for the whole corpus,
+`docs/prompts/translate.md`, D122, and the thresholds on whole chains, `docs/prompts/threshold-rule.md`, D123) did not
+settle, with the alternatives.
 Numbers are from the full corpus (`reports/audit.md` has the evidence). Each entry names the config
 key that controls it, where there is one.
 
@@ -1155,6 +1155,8 @@ apparent growth, or moves a common link up, so each favours S, and the threshold
 with a link that fails the continuity rule are left out) and `strict` (both, with `same_link`) were added in response.
 `reports/network_predictions.md` is unchanged, its definitions are still the ones scored, and every test prints the
 variants' scores beside its own. *Alternative:* replace the defaults; the predictions were already committed.
+(Since D123 the thresholds outside the network keep whole chains, which fixes the first two cases there; the
+network's thresholds do not change.)
 
 **D111. Reading the random-order benchmark** (predictions §2.8). Draws are made over *distinct oral routes*: two
 recorded chains with the same narrators down to the same book are one route, at its first date. Otherwise a much
@@ -1323,3 +1325,76 @@ translate-pending`, `translate-import`, `translate-status` and `make translate` 
 now `FIXTURE_PARQUET`; `FIXTURE=1` limits the translate targets to the fixture, as documented. The alternatives
 were the main model for openings and texts, as the brief first had it, and names without the reference
 spellings, which leaves every set to settle the vowels of the same words on its own.
+
+## Thresholds keep whole chains (`docs/prompts/threshold-rule.md`; structure version 6; D123)
+
+**D123. A trust threshold keeps whole chains** (`structure.threshold_rule: attested`, `structure.version: 6`). Until
+version 5 a threshold removed the narrators who fail it from the merged graph and kept every link between the rest,
+including links that only a removed narrator testified to; the merged graph then joined those links to other chains and
+drew lines no source records. D110 found the case: in report 319 (إنما الأعمال بالنيات) `thiqa_up` removed ʿAbd al-Majīd
+b. Abī Rawwād (level 5) but kept "Mālik heard it from Zayd b. Aslam", which only he reports, and joined it to Mālik's
+edge into his own book: κ 2 where the classical count, and the right one, is 1. The grading layer had met the same cause
+(19.4% of PR 4's upgrades rested on spliced routes) and D56 fixed it for witnesses; κ never got the fix.
+
+*The rule.* At each trust threshold, keep only the chains in which every narrator passes, and build that threshold's
+merged graph from those chains alone. Who passes is decided as the network's `chain_passes` decided it, which is how the
+node rule decided who fails: a narrator in a book role is exempt in the chains where he holds it, a break marker fails,
+an unnamed person fails unless he is the group's accepted unnamed companion at the top, anyone else is compared by
+level. The test is written once, `structure.narrators_pass`; `network.chain_passes` now calls it, and
+`structure.threshold_graph` builds each threshold's graph from the edges the passing chains record (within `all`'s
+graph, so a break marker in a book role, which leaves its chain passing, still carries no route: exactly the graph of a
+bundle built from the passing chains alone, as the network's `attested` variant builds it). Everything the threshold
+produces is computed on that graph: κ, its cut and routes, the cut vertices, the κ_lower hypotheses, corroboration's
+floor graph, and the edges' `threshold_mask`, which the site draws as the trusted tree (common links are found at `all`
+only, so they do not move). Each receipt now cites, for every link of a route, a passing chain that records it (before,
+the smallest sanad id of any chain with the link). In κ_lower each hypothesis keeps the chains in which nobody fails by
+its own account: a stub fails (it is dropped in every hypothesis), and merged, a narrator fails when his same-name
+cluster does (min ordinal). The nocompat hypothesis then removes the links the continuity rule rejects, as before, from
+the passing chains.
+
+*Why whole chains.* Once the failing narrator is removed, the links below him end at his student. They can become part
+of a line only by joining another chain's route above that student, and their own chain says the student had the report
+by a different route. The critics treat two students who disagree about the route above their teacher as a conflict to
+resolve, not as support. Whole chains are also D56's rule for witnesses and the network's `attested` variant. One
+consequence: a narrator in a book role is exempt only where he holds it, not, as the node rule had it, at every
+occurrence of his node, so his links as a narrator in other chains are graded like anyone's (the second case in D110:
+report 392, «طلب العلم فريضة», which al-Bayhaqī calls weak in every route, goes from 2 lines at `thiqa_up` to 0).
+
+*What does not change.* `all` (ordinal 0) is the bundle itself under either rule: it removes only break markers, one
+node per chain occurrence. κ_all, κ_lower_all and `number_class` (on κ_all, D60) are identical in all 20,282 reports
+with chains. The derived grades do not move: with attested witnesses (D56) the floor graph decides nothing; only the
+stored route test (`witness_route_exists_v2_<rs>`, `route_exists_v2_<rs>`) changes: the floor graph now holds only links
+that passing chains record, so a route that avoids the positions where no single chain does is found in 41 groups
+instead of 154 (699 chains instead of 1,762), each of them passing chains joined at a narrator they share (audit §11.2).
+Stage 0 of `make stages` sets `threshold_rule: node` so that it still reproduces PR 4, whose route witnesses do depend
+on the graph; the later stages' grades are the same under either rule. The network keeps the node rule (`network.RULE`):
+its definitions were committed before its corpus run (D106). Its `attested` variant, now itibar's definition, changes
+none of its 39 scores (reports/network.md §11 says so in one line). Its gate that reconciles κ over all dated books with
+the record compares with `kappa_node_θ`; a new gate checks that the records' κ equals the network's `attested` κ at
+every threshold.
+
+*Effect* (audit §13). κ never rises. At `above_matruk` it falls in 869 of the 14,130 reports that had a line (6.2%), at
+`saduq_up` in 1,684 of 8,277 (20.3%), at `thiqa_up` in 1,811 of 6,361 (28.5%); mostly by one (775, 1,321 and 1,370
+reports), at most by 14 (report 2, on wuḍūʾ, 36 → 22 at `thiqa_up`). A single-chain report cannot fall; the share grows
+with size, to 43%, 74% and 79% of the reports with more than 200 chains, where the merged graph had the most orphaned
+links to join. 124, 340 and 426 reports drop to a single line, 123, 486 and 604 to none. Reports with ten or more lines
+at `thiqa_up` go from 108 to 49 (κ_lower from 98 to 44), and report 1 (man kadhaba) from 22 to 16. On the fixture κ
+falls in 40, 57 and 57 of its 360 reports, and report 319 has κ = 1 at `saduq_up` and `thiqa_up`. Every published number
+that moved is in reports/threshold_rule_moves.csv (audit §13.4).
+
+*Alternatives.* (1) **Drop only the links above the failing narrator** (the brief's first rule): each chain contributes
+its part below its lowest failing narrator, on the ground that the links below him are other people's testimony.
+Rejected: those links end at his student and can join a line only through another chain's route above that student,
+which their own chain contradicts; a route that two students' accounts give differently is a conflict to resolve, not
+corroboration. Built before it was replaced and recomputed on the full corpus against the final rule, it gives one line
+more than whole chains in 111 reports at `above_matruk`, 48 at `saduq_up` and 38 at `thiqa_up` (by two or more in eight;
+on the fixture in 4, 1 and 5), and never fewer. (2) **Also drop chains with a link that fails the continuity rule.**
+Rejected: that test rests on uncertain years and on resolved names, so it fails links that are not breaks. Report 319
+shows it. In six of its chains the source resolved al-Taymī's student Yaḥyā b. Saʿīd as al-Qaṭṭān (r8271, born 120),
+whom the years rule out, instead of al-Anṣārī (the gold set lists them as a misresolution). Its one trusted chain that
+fails the test (sanad 330726) fails because Mālik's student Ibn al-Qāsim is resolved as ʿAbd al-Raḥmān b. al-Qāsim
+al-Taymī (d. 126), a generation too early for al-Ḥārith b. Miskīn. Neither is a break. Continuity stays a κ_lower
+hypothesis (nocompat), where removing such a link is a stated assumption. On the full corpus it would drop 39,569,
+13,621 and 5,808 passing chains (in 6,466, 3,074 and 1,779 reports) and lower κ in 1,887, 797 and 463 reports, in 789,
+366 and 227 of them to 0. (3) The node rule of version 5 (`threshold_rule: node`), kept for the network and for stage 0,
+and in every record as `kappa_node_θ`, the audit's *before*; the site's record JSON leaves it out.

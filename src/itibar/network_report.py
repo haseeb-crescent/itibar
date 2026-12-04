@@ -36,6 +36,14 @@ class StaleClaim(AssertionError):
     pass
 
 
+def attested_line(rows: list[list], names: list[str]) -> str:
+    """§11's note on `attested`: the threshold rule of itibar's own records since structure version 6 (D123)."""
+    i = 3 + names.index("attested")
+    n = sum(r[i] != "·" for r in rows)
+    return (f"The `attested` variant is itibar's own threshold rule since structure version 6 (D123); it changes "
+            f"{'none' if n == 0 else n} of the {len(rows)} scores.")
+
+
 def claim(ok: bool, text: str) -> str:
     """Prose that a result must support: the build fails if it no longer does."""
     if not bool(ok):
@@ -768,7 +776,8 @@ class Report:
                  "bundles showed three ways for something nobody transmitted to look like a route or a branch, each "
                  "favouring S (D110). Nothing else changed.", "",
                  md(rows, ["test", "account", "committed", *names]), "",
-                 f"{len(changed)} of the {len(rows)} scores change under at least one variant.")
+                 f"{len(changed)} of the {len(rows)} scores change under at least one variant.", "",
+                 attested_line(rows, names))
 
     def unasked(self) -> None:
         """What nobody asked: how growth changes, which books join high, and what the dates decide."""

@@ -7,9 +7,9 @@
 | threshold | κ | κ_lower |
 |---|---|---|
 | all | 11 | 11 |
-| above_matruk | 10 | 10 |
+| above_matruk | 9 | 9 |
 | saduq_up | 5 | 5 |
-| thiqa_up | 3 | 3 |
+| thiqa_up | 1 | 1 |
 
 - number class (κ_all): **mutawatir_count** (tawatur_n = 10); by width (Taqrib layers 1–12, diagnostic): mashhur (min width 7, tafarrud layers [])
 - width by layer (1–12, narrator roles only): 1: 15, 2: 7, 3: 18, 4: 14, 5: 15, 6: 27, 7: 38, 8: 42, 9: 51, 10: 69, 11: 31, 12: 60

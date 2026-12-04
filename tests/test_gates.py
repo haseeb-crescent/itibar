@@ -59,6 +59,40 @@ def test_one_record_per_group(records, con):
     assert records["group_id"].is_unique
 
 
+def test_thresholds_keep_whole_chains(records):
+    """D123: each trust threshold's graph is the merged graph of the chains in which every narrator passes, a
+    subgraph of the node rule's (structure version 5). So κ never exceeds the stored node count, and both are
+    nested across thresholds. Report 319 has one trusted line, through ʿUmar."""
+    r = records[records["status"] == "ok"]
+    ths = ("above_matruk", "saduq_up", "thiqa_up")
+    for th in ths:
+        assert (r[f"kappa_{th}"] <= r[f"kappa_node_{th}"]).all(), th
+    for rule in ("", "node_"):
+        k = r[[f"kappa_{rule}{th}" for th in ths]].astype(float)
+        assert (k.diff(axis=1).iloc[:, 1:] <= 0).all().all(), rule
+    g = r[r["group_id"] == 319]
+    if len(g):
+        g = g.iloc[0]
+        assert g["kappa_saduq_up"] == g["kappa_thiqa_up"] == 1
+        assert g["kappa_node_thiqa_up"] == 2                      # the splice of D110
+        assert list(g["cut_vertices_thiqa_up"]) == ["r5913", "r5719", "r6796", "r8272"]
+
+
+def test_thresholds_match_the_networks_attested_variant(records, con, corpus):
+    """D123: structure's κ at each trust threshold is the network's `attested` κ (the chains that pass, merged by a
+    bundle of their own), on every report of the fixture and on a fixed sample of the corpus's."""
+    from itibar import load
+    from itibar import network as N
+    r = records[records["status"] == "ok"].sort_values("group_id")
+    if len(r) > 400:
+        r = r.iloc[::max(1, len(r) // 400)]
+    by = load.chains_by_group(con, [int(g) for g in r["group_id"]])
+    for row in r.itertuples():
+        att = N.kappas(int(row.group_id), by[int(row.group_id)], corpus, trust="attested")
+        for th in ("above_matruk", "saduq_up", "thiqa_up"):
+            assert att[th][0] == getattr(row, f"kappa_{th}"), (row.group_id, th)
+
+
 def test_kappa_lower_is_the_minimum_over_three_hypotheses(records):
     """kappa_lower = min(unmerged, merged, nocompat). We store nocompat and the
     name of the hypothesis attaining the minimum; the bound never exceeds kappa
@@ -72,7 +106,7 @@ def test_kappa_lower_is_the_minimum_over_three_hypotheses(records):
         assert set(r[f"kappa_lower_source_{th}"]) <= {"unmerged", "merged", "nocompat"}, th
         nc = r[r[f"kappa_lower_source_{th}"] == "nocompat"]
         assert (nc[f"kappa_lower_{th}"] == nc[f"kappa_nocompat_{th}"]).all(), th
-    assert (records["structure_version"] == 5).all()
+    assert (records["structure_version"] == 6).all()
     assert (records["derive_version"] == 5).all()
     # dropping only the years-incompatible links removes a subset of what nocompat drops
     for th in ("all", "above_matruk", "saduq_up", "thiqa_up"):
@@ -330,7 +364,8 @@ def test_network_kappa_over_time_reconciles_with_the_records(network, records):
         cols = [f"kappa_{t}_by_{c}" for c in N.cutoffs()] + [f"kappa_{t}_dated"]
         k = r[cols].astype("Int64").astype(float)
         assert (k.diff(axis=1).iloc[:, 1:] >= 0).all().all(), f"κ falls as books are added at {t}"
-        same = r[f"kappa_{t}"].astype(float) == k[f"kappa_{t}_dated"]
+        # the network's thresholds drop narrators (its committed rule); the records keep that count beside their own
+        same = r["kappa_all" if t == "all" else f"kappa_node_{t}"].astype(float) == k[f"kappa_{t}_dated"]
         assert same[nothing_undated].all(), f"κ_{t} over all dated books differs from the record"
     a = r[[f"kappa_{t}_dated" for t in N.load_thresholds()]].astype(float)
     assert (a.diff(axis=1).iloc[:, 1:] <= 0).all().all()                    # thresholds are nested

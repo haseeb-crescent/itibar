@@ -386,7 +386,7 @@ Each with its layers, tags and the receipt of its v2 chain (`receipt_v2`, the de
 - **ruleset** — ibn_hajar: ibn_hajar  `{"sahih_max_level": 3, "hasan_max_level": 4, "light_levels": [5, 6, 7, 8], "unrepairable_levels": [9], "fatal_levels": [10, 11, 12], "mursal_rule": "ibn_hajar", "witness": "attested", "witness_threshold": "above_matruk", "witness_min": "light", "avoid": "each_defect", "shahid_scope": "group", "shahid_min_overlap": 0.32, "unknown_repair": "named_elsewhere", "tadlis_tiers": true, "conditional": true, "mudallis_set": "union", "unnamed_top": "companion", "tasrih_scope": "group", "sahihayn_muanan_accepted": true}`
 - **chain selection** — lowest v2 code over all chains; ties: continuous, higher chain grade, lower sanad_id: sanad 340534  `{"sanad_id": 340534, "book_id": 143, "chains": 10, "rules_fired": {"daif": 9, "fatal": 1}}`
 - **positions to cover** — every light defect, each by a witness of its own: 0 node(s) to avoid  `{"positions": [5], "nodes": [], "defects": ["mursal"], "chain_ordinal": 11}`
-- **witnesses** — no witness covers these positions: not corroborated  `{"uncovered": [5], "covered": [], "route_exists": true}`
+- **witnesses** — no witness covers these positions: not corroborated  `{"uncovered": [5], "covered": [], "route_exists": false}`
 - **grade** — daif: code 2  `{}`
 
 ### group 9023: ours 2, source 4 متهم بالوضع (best chain 2, template 2) — lenient, layer `aggregation`, primary `group_below_best_chain`, tags group_below_best_chain

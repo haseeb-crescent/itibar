@@ -1,6 +1,6 @@
 # itibar — source audit
 
-Generated 2026-11-23 18:41 by `make audit` (`itibar.audit`) from the Parquet copy of `hadith-kg.db` (Hugging Face `emadjumaah/hadith-kg` @ `8ae7e3d5be28`, sha256 `d528084321e71500…`). Upstream comparison values are from `DATA_REPORT.md` at `emadjumaah/hadith@b5a0cf2`.
+Generated 2026-12-04 02:55 by `make audit` (`itibar.audit`) from the Parquet copy of `hadith-kg.db` (Hugging Face `emadjumaah/hadith-kg` @ `8ae7e3d5be28`, sha256 `d528084321e71500…`). Upstream comparison values are from `DATA_REPORT.md` at `emadjumaah/hadith@b5a0cf2`.
 
 Every number below is recomputed. Where itibar's definition differs from upstream's, both are shown.
 
@@ -239,7 +239,7 @@ So `tabaka` is the source's generation scale anchored on Taqrib, not a copy of T
 | 12 | 2,923 | 947 | 28 | 1,948 | 91 | 0 | 2,832 |
 | 13+ | 16,135 | 8,832 | 15 | 7,288 | 4,319 | 0 | 11,816 |
 
-Raw-only values are ranges or approximations the build declined to parse, e.g. `130 - 121` (16), `290 - 281` (14), `300 - 291` (11), `23 - 13` (7), `158 - 136` (6), `40 - 20` (6), `35 - 23` (5), `60 - 41` (4). itibar keeps them beside the parsed value (terminus columns) and never parses them itself. Where both the teacher's death and the student's birth are known the continuity check uses years; otherwise it falls back to tabaka (§8.5).
+Raw-only values are ranges or approximations the build declined to parse, e.g. `130 - 121` (16), `290 - 281` (14), `300 - 291` (11), `23 - 13` (7), `40 - 20` (6), `158 - 136` (6), `35 - 23` (5), `530 - 540` (4). itibar keeps them beside the parsed value (terminus columns) and never parses them itself. Where both the teacher's death and the student's birth are known the continuity check uses years; otherwise it falls back to tabaka (§8.5).
 
 ## 5. Inline mentions and transmission words
 
@@ -288,7 +288,7 @@ Words are recovered for 3,249,626 of 3,786,705 narrator links (85.8%); chains of
 | عبد الرحمن بن عبد الله السلمي | 2 | 2 | 140 |
 | شهاب بن عباد العبدي | 2 | 2 | 106 |
 | محمد بن سعد الأنصاري | 3 | 3 | 97 |
-| سعيد بن عثمان التنوخي | 2 | 2 | 95 |
+| مسلم بن سالم الجهني | 2 | 2 | 95 |
 
 A cluster can only change kappa inside a group where two of its members both occur: that happens 63 times (group × cluster). `kappa_lower` merges every cluster into one node. Misresolution across *different* full names is not caught by these clusters: e.g. `يحيى بن سعيد` resolved to al-Qattan (r8271, nickname `يحيى بن سعيد القطان`) where the student of al-Taymi is al-Ansari (r8272, `يحيى بن سعيد الأنصاري`) in six chains of *innama al-a'mal* (tests/gold/gold.yaml). Same-name clusters by `nickname` alone would be 2,545.
 
@@ -298,29 +298,29 @@ A cluster can only change kappa inside a group where two of its members both occ
 |---|---|---|---|---|
 | 40,137 | عَبْدُ اللَّهِ بْنُ عُبَيْدَةَ | 6 | 1 | 6 |
 | 47,654 | كُرَيْبٍ السَّحُولِيِّ | 6 | 6 | 10 |
-| 44,306 | مُحَمَّدِ بْنِ عَبْدِ الصَّمَدِ | 5 | 4 | 9 |
 | 51,756 | بِنْتِ كُرْزٍ | 5 | 5 | 7 |
-| 44,304 | عَبْدُ الْمُؤْمِنِ | 4 | 2 | 7 |
+| 44,306 | مُحَمَّدِ بْنِ عَبْدِ الصَّمَدِ | 5 | 4 | 9 |
 | 50,119 | أَبِي | 4 | 8 | 10 |
-| 40,741 | وَأَبُو مُسْلِمٍ | 2 | 2 | 2 |
-| 9,481 | غير معرف | 2 | 7 | 7 |
-| 40,740 | وَمُحَمَّدُ بْنُ الْحُسَيْنِ | 2 | 2 | 2 |
+| 44,304 | عَبْدُ الْمُؤْمِنِ | 4 | 2 | 7 |
 | 47,655 | عَبْدِ اللَّهِ بْنِ حُذَيْمٍ | 2 | 5 | 5 |
-| 40,138 | مُحَمَّدُ بْنُ عَمْرٍو | 2 | 1 | 3 |
+| 9,481 | غير معرف | 2 | 7 | 7 |
 | 50,437 | السُّمَيْطِ الْبَجَلِيِّ | 2 | 6 | 6 |
-| 50,436 | أَبِيهِ | 2 | 6 | 7 |
-| 26,043 | عِيسَى بْنُ الأَشْعَثِ | 2 | 4 | 8 |
-| 44,305 | أَبَاهُ | 2 | 4 | 4 |
 | 47,653 | النُّعْمَانِ بْنِ نُعَيْمٍ | 2 | 5 | 7 |
 | 60,137 | مَخْرَمَةَ الْعَبْدِيِّ | 2 | 5 | 5 |
-| 40,142 | مُحَمَّدِ بْنِ مَطَرٍ | 1 | 2 | 2 |
-| 61,758 | الأَخْنَسِ بْنِ زُهَيْرٍ | 1 | 7 | 7 |
-| 60,136 | مَنْدُوسٍ | 1 | 6 | 6 |
-| 45,024 | سَعِيدِ بْنِ عَوْسَجَةَ | 1 | 3 | 3 |
+| 40,741 | وَأَبُو مُسْلِمٍ | 2 | 2 | 2 |
+| 50,436 | أَبِيهِ | 2 | 6 | 7 |
+| 26,043 | عِيسَى بْنُ الأَشْعَثِ | 2 | 4 | 8 |
+| 40,138 | مُحَمَّدُ بْنُ عَمْرٍو | 2 | 1 | 3 |
+| 40,740 | وَمُحَمَّدُ بْنُ الْحُسَيْنِ | 2 | 2 | 2 |
+| 44,305 | أَبَاهُ | 2 | 4 | 4 |
+| 40,260 | قَيْسٌ السَّعِيدِيُّ | 1 | 4 | 4 |
 | 45,025 | جَعْفَر بْنِ الْفُرَافِصَةِ الْحَنَفِيِّ | 1 | 4 | 4 |
 | 60,677 | سَنْجَوَيْهِ النَّاهِكِيُّ | 1 | 3 | 3 |
-| 40,260 | قَيْسٌ السَّعِيدِيُّ | 1 | 4 | 4 |
+| 40,142 | مُحَمَّدِ بْنِ مَطَرٍ | 1 | 2 | 2 |
 | 40,139 | سَعْدِ بْنِ عُثْمَانَ | 1 | 4 | 4 |
+| 60,136 | مَنْدُوسٍ | 1 | 6 | 6 |
+| 61,758 | الأَخْنَسِ بْنِ زُهَيْرٍ | 1 | 7 | 7 |
+| 45,024 | سَعِيدِ بْنِ عَوْسَجَةَ | 1 | 3 | 3 |
 
 Stubs touch 60 chain links. They get ordinal 0 (below every threshold but `all`) and are dropped in `kappa_lower`. Several names are relational (`أبي`, `أبيه`, `أباه`).
 
@@ -570,9 +570,9 @@ The continuity flags feed one quantity: the `nocompat` hypothesis of `kappa_lowe
 | threshold | groups | lower_below_kappa | nocompat_below_kappa | nocompat_years_below_kappa | attained_unmerged | attained_merged | attained_nocompat | kappa_2plus_lower_below_2 | kappa_1plus_lower_0 |
 |---|---|---|---|---|---|---|---|---|---|
 | all | 20,282 | 2,447 | 2,447 | 734 | 17,838 | 1 | 2,443 | 403 | 1,022 |
-| above_matruk | 20,282 | 1,771 | 1,770 | 538 | 18,511 | 2 | 1,769 | 304 | 747 |
-| saduq_up | 20,282 | 839 | 831 | 331 | 19,443 | 11 | 828 | 132 | 364 |
-| thiqa_up | 20,282 | 573 | 573 | 257 | 19,709 | 1 | 572 | 95 | 245 |
+| above_matruk | 20,282 | 1,787 | 1,787 | 561 | 18,502 | 1 | 1,779 | 319 | 777 |
+| saduq_up | 20,282 | 769 | 763 | 318 | 19,514 | 10 | 758 | 121 | 369 |
+| thiqa_up | 20,282 | 448 | 448 | 199 | 19,834 | 1 | 447 | 78 | 227 |
 
 It is a lower bound under those hypotheses, not a guarantee: cross-name misresolution that the continuity rule does not catch (§8.4) remains an unquantified upward bias on κ.
 
@@ -699,7 +699,7 @@ Each row reruns the pipeline (`make stages`, `config/stages/`) with the correcti
 
 PR 4 accepted a route spliced from several chains in the union graph: 725 of its 3,730 upgraded groups (19.4%) rested on one. With witnesses restricted to single attested chains, upgraded groups go from 3,730 to 3,310 and the block *ours 1 / source 3–5* from 562 to 457.
 
-`witness_route_exists` (the union graph had a route avoiding the positions, no single chain did), final run: 154 of 5,739 groups whose v2 chain is ḍaʿīf; 1,762 of 26,160 such chains.
+`witness_route_exists` (the union graph had a route avoiding the positions, no single chain did), final run: 41 of 5,739 groups whose v2 chain is ḍaʿīf; 699 of 26,160 such chains.
 
 ### 11.3 §2 Tiered tadlīs, the hearing check, the Ṣaḥīḥayn convention
 
@@ -1302,10 +1302,144 @@ The readings differ in 31.5% of groups. The width reading treats each Taqrīb la
 |---|---|---|---|
 | in_sahihayn | 2,690 | 0.133 | 0.935 |
 | in_sahih_class | 6,756 | 0.333 | 0.649 |
-| sound_distinct_routes | 1,575 | 0.078 | 0.978 |
+| sound_distinct_routes | 1,333 | 0.066 | 0.988 |
 | huffaz_chain | 1,195 | 0.059 | 0.992 |
 
-All three flags together: 664 groups.
+All three flags together: 618 groups.
+
+## 13. Trust thresholds keep whole chains (structure version 6)
+
+Until structure version 5 a threshold removed the narrators who fail it from the merged graph and kept every link between the rest, including links that only a removed narrator testified to; the merged graph then joined those links to other chains and drew lines no source records (report 319 at `thiqa_up`: κ 2 for 1). Since version 6 a trust threshold keeps only the chains in which every narrator passes, and builds its graph from them alone (`structure.threshold_rule: attested`, D123; the network's `attested` variant). Who passes is decided as before, and `all` is unchanged, so κ_all and the number class do not move. *Before* below is version 5's count, which every record keeps as `kappa_node_θ`; *after* is `kappa_θ`. 20,282 reports with chains. The two rejected alternatives, dropping only the links above a failing narrator and also dropping chains with a link that fails the continuity rule, are in D123.
+
+κ never rises under the new rule (reports where it does, any threshold: 0), because each threshold's graph is now a subgraph of the old one.
+
+### 13.1 How many reports' κ falls, and by how much
+
+| threshold | reports with κ ≥ 1 before | κ falls | share of those | by 1 | by 2 | by 3–5 | by 6 or more | largest fall | κ summed before | after |
+|---|---|---|---|---|---|---|---|---|---|---|
+| above_matruk | 14,130 | 869 | 6.2% | 775 | 78 | 16 | 0 | 5 | 30,145 | 29,159 |
+| saduq_up | 8,277 | 1,684 | 20.3% | 1,321 | 228 | 129 | 6 | 11 | 16,684 | 14,422 |
+| thiqa_up | 6,361 | 1,811 | 28.5% | 1,370 | 275 | 151 | 15 | 14 | 12,355 | 9,811 |
+
+**By report size** (chains in the report): reports whose κ falls, of the reports of that size with κ ≥ 1 before.
+
+| size | reports | above_matruk | saduq_up | thiqa_up |
+|---|---|---|---|---|
+| 1 chain | 4,367 | 0 of 1,488 (0.0%) | 0 of 413 (0.0%) | 0 of 234 (0.0%) |
+| 2–5 chains | 6,029 | 63 of 3,496 (1.8%, mean fall 1.0) | 113 of 1,269 (8.9%, mean fall 1.0) | 90 of 768 (11.7%, mean fall 1.0) |
+| 6–20 | 5,164 | 163 of 4,465 (3.7%, mean fall 1.0) | 316 of 2,454 (12.9%, mean fall 1.0) | 302 of 1,691 (17.9%, mean fall 1.0) |
+| 21–50 | 2,315 | 125 of 2,274 (5.5%, mean fall 1.0) | 278 of 1,800 (15.4%, mean fall 1.1) | 292 of 1,418 (20.6%, mean fall 1.1) |
+| 51–200 | 1,831 | 272 of 1,831 (14.9%, mean fall 1.1) | 553 of 1,765 (31.3%, mean fall 1.2) | 673 of 1,674 (40.2%, mean fall 1.3) |
+| over 200 | 576 | 246 of 576 (42.7%, mean fall 1.3) | 424 of 576 (73.6%, mean fall 2.0) | 454 of 576 (78.8%, mean fall 2.2) |
+
+The falls concentrate in the large reports: the more chains a report has, the more orphaned links its merged graph can join.
+
+### 13.2 Reports that drop to a single trusted line, or to none
+
+| threshold | κ ≥ 2 → 1 | of which 2 → 1 | κ ≥ 1 → 0 | reports with κ = 0, before → after | reports with κ = 1, before → after | reports with κ ≥ 2, before → after |
+|---|---|---|---|---|---|---|
+| above_matruk | 124 | 124 | 123 | 6,152 → 6,275 | 9,210 → 9,211 | 4,920 → 4,796 |
+| saduq_up | 340 | 303 | 486 | 12,005 → 12,491 | 5,518 → 5,384 | 2,759 → 2,407 |
+| thiqa_up | 426 | 350 | 604 | 13,921 → 14,525 | 4,258 → 4,103 | 2,103 → 1,654 |
+
+Only chains in which nobody fails are left, so κ ≥ 1 exactly when some companion-ending chain is trusted throughout. A report that falls to 0 has none: its former trusted line was assembled from pieces of different chains.
+
+### 13.3 The largest drops
+
+At `thiqa_up`, the fifteen largest falls (the order is by fall, then by size):
+
+| group_id | chains | κ_all | above_matruk before → after | saduq_up before → after | thiqa_up before → after | opening |
+|---|---|---|---|---|---|---|
+| 2 | 2,159 | 57 | 54 → 50 | 41 → 30 | 36 → 22 | توضأ فغسل وجهه أخذ غرفة من ماء فمضمض بها |
+| 7 | 1,545 | 52 | 48 → 47 | 33 → 28 | 23 → 15 | الله قد حرم على النار من قال لا إله إلا  |
+| 3 | 1,906 | 51 | 45 → 43 | 29 → 22 | 25 → 18 | يتوضأ فغسل وجهه ويديه ومسح برأسه ومسح عل |
+| 16 | 995 | 31 | 30 → 29 | 21 → 16 | 18 → 11 | الخمر قد حرمت قال فقال لي أبو طلحة اخرج  |
+| 1 | 1,690 | 63 | 55 → 54 | 34 → 25 | 22 → 16 | لا تكذبوا علي فإنه من كذب علي فليلج النا |
+| 6 | 1,564 | 29 | 27 → 23 | 22 → 16 | 19 → 13 | أقام النبي تسعة عشر يقصر فنحن إذا سافرنا |
+| 24 | 1,261 | 25 | 24 → 23 | 18 → 13 | 16 → 10 | ليس فيما دون خمس أواق صدقة وليس فيما دون |
+| 30 | 786 | 25 | 24 → 19 | 17 → 14 | 15 → 9 | يصلي في ثوب |
+| 36 | 768 | 32 | 31 → 31 | 24 → 21 | 22 → 16 | ينهى عن الصلاة عند طلوع الشمس وعند غروبه |
+| 45 | 751 | 23 | 20 → 17 | 13 → 9 | 10 → 4 | ثلاثة أيام ولياليهن للمسافر يوما وليلة ل |
+| 56 | 715 | 25 | 18 → 15 | 10 → 6 | 9 → 3 | أما ترضى أن تكون مني بمنزلة هارون من موس |
+| 118 | 654 | 23 | 18 → 16 | 13 → 8 | 11 → 5 | ويح عمار تقتله الفئة الباغية عمار يدعوهم |
+| 68 | 536 | 27 | 23 → 22 | 16 → 13 | 12 → 6 | أيما رجل أعتق امرأ مسلما استنقذ الله بكل |
+| 164 | 410 | 14 | 13 → 13 | 11 → 7 | 10 → 4 | يقرأ في الوتر بسبح اسم ربك الأعلى وقل يأ |
+| 198 | 370 | 19 | 14 → 11 | 11 → 8 | 9 → 3 | عامل خيبر بشطر ما يخرج منها من ثمر أو زر |
+
+The largest relative falls among reports with κ_thiqa_up ≥ 5 before:
+
+| group_id | chains | κ_thiqa_up before → after | share lost | opening |
+|---|---|---|---|---|
+| 916 | 150 | 5 → 1 | 80% | كنت نائما في المسجد على خميصة لي ثمن ثلا |
+| 1,793 | 82 | 5 → 1 | 80% | اللهم إني أعوذ بوجهك الكريم وكلماتك التا |
+| 56 | 715 | 9 → 3 | 67% | أما ترضى أن تكون مني بمنزلة هارون من موس |
+| 198 | 370 | 9 → 3 | 67% | عامل خيبر بشطر ما يخرج منها من ثمر أو زر |
+| 348 | 277 | 6 → 2 | 67% | جاء رجل إلى النبي فاستأذنه في الجهاد فقا |
+| 654 | 167 | 6 → 2 | 67% | عم الرجل صنو أبيه |
+| 45 | 751 | 10 → 4 | 60% | ثلاثة أيام ولياليهن للمسافر يوما وليلة ل |
+| 164 | 410 | 10 → 4 | 60% | يقرأ في الوتر بسبح اسم ربك الأعلى وقل يأ |
+| 76 | 476 | 5 → 2 | 60% | من مس ذكره فلا يصل حتى يتوضأ |
+| 273 | 332 | 5 → 2 | 60% | الله لا ينزع العلم بعد أن أعطاكموه انتزا |
+
+Report 319 (إنما الأعمال بالنيات, D110): `above_matruk` 4 → 3, `saduq_up` 2 → 1, `thiqa_up` 2 → 1. Its one trusted line is ʿUmar → ʿAlqama → al-Taymī → Yaḥyā b. Saʿīd, the classical account; the second was Abū Saʿīd → ʿAṭāʾ → Zayd b. Aslam → Mālik, known only from ʿAbd al-Majīd b. Abī Rawwād (level 5).
+
+### 13.4 Published numbers that moved
+
+`reports/threshold_rule_moves.csv` lists every number in the README and its screenshots (`docs/site/`), the reports and the figures' data that the rule moved (of this audit, §8–§12; §1–§7 describe the source and read no κ), under structure version 5 and after it, one row per number (written once when the rule changed; the reports themselves are regenerated). *Before* is version 5's code with its reports regenerated, so that nothing stale in the committed reports counts as a move. The site's text is generated from these: each report page restates its record (§13.1–13.3 count those), the Method page is the README's definitions, the residue page is reports/residue.md, and the figures page shows the figures. Numbers at `all`, the derived grades and the network report (whose definitions were committed before its corpus run) do not move. By file:
+
+| file | numbers | quantities |
+|---|---|---|
+| README.md | 9 | groups, reports, share of reports, κ thiqa+, κ_thiqa+ |
+| docs/site/01-search-intentions-1280.png | 2 | trustworthy only |
+| docs/site/02-report-319-glance-1280.png | 1 | with trustworthy narrators only |
+| docs/site/03-report-319-tree-trustworthy-lines-1280.png | 1 | independent lines drawn |
+| docs/site/05-search-whoever-lies-1280.png | 1 | trustworthy only |
+| docs/site/06-report-1-glance-1280.png | 1 | with trustworthy narrators only |
+| docs/site/11-search-arabic-1280.png | 2 | trustworthy only |
+| docs/site/12-search-intentions-390.png | 1 | trustworthy only |
+| docs/site/13-report-319-glance-390.png | 1 | with trustworthy narrators only |
+| docs/site/14-report-319-tree-390.png | 1 | independent lines drawn |
+| docs/site/18-home-1280.png | 1 | lines left keeping only trustworthy narrators |
+| docs/site/19-report-319-glance-1280-dark.png | 1 | with trustworthy narrators only |
+| figures/fig1_kappa_share.csv | 15 | 0, 1, 10+, 2–4, 5–9 |
+| figures/fig1_kappa_survival.csv | 123 | above_matruk, saduq_up, thiqa_up |
+| figures/fig5_chapter_census.csv | 126 | share_kappa_thiqa_le_1 |
+| reports/audit.md | 29 | attained_merged, attained_nocompat, attained_unmerged, groups, kappa_1plus_lower_0, kappa_2plus_lower_below_2 … |
+| reports/chapters.md | 126 | κ_thiqa+ ≤ 1 |
+| reports/common_links.md | 51 | cut (thiqa+) |
+| reports/gold.md | 199 | number in text, κ saduq+, κ thiqa+, κ ≥matruk |
+| reports/lists.md | 256 | κ thiqa+ (best), κ thiqa+ (pool) |
+| reports/pools/dajjal.md | 6 | κ, κ_lower |
+| reports/pools/mahdi.md | 4 | κ, κ_lower |
+| reports/residue.md | 1 | text |
+| reports/verdicts.md | 23 | kappa_above_matruk = 1, kappa_saduq_up = 1, kappa_saduq_up median, kappa_thiqa_up = 1, kappa_thiqa_up median |
+
+The README's and its screenshots', in full:
+
+| file | section | row | quantity | before | after |
+|---|---|---|---|---|---|
+| README.md | What it finds | reports with ten or more independent routes when only thiqa narrators are kept | reports | 108 | 49 |
+| README.md | Results at a glance (full corpus) | κ at thiqa and above, ≥ 10 | groups | 108 | 49 |
+| README.md | Results at a glance (full corpus) | κ_lower ≥ 10 at thiqa and above | groups | 98 | 44 |
+| README.md | Results at a glance (full corpus) | qarāʾin: ≥ 3 distinct ṣadūq+ routes | groups | 1,575 | 1,333 |
+| README.md | Results at a glance (full corpus) | qarāʾin: all three together | groups | 664 | 618 |
+| README.md | Results at a glance (full corpus) | man kadhaba (group 1) | κ_thiqa+ | 22 | 16 |
+| README.md | Results at a glance (full corpus) | chapters with at most one thiqa route | share of reports | 73% to 91% | 76% to 92% |
+| README.md | Results at a glance (full corpus) | pool: the Dajjāl subtree (39 groups) | κ thiqa+ | 20 | 16 |
+| README.md | Results at a glance (full corpus) | pool: the Mahdī subtree (18 groups) | κ thiqa+ | 3 | 1 |
+| docs/site/02-report-319-glance-1280.png | screenshot: report 319 at a glance | report 319 | with trustworthy narrators only | 2 | 1 |
+| docs/site/13-report-319-glance-390.png | screenshot: report 319 at a glance (390 px) | report 319 | with trustworthy narrators only | 2 | 1 |
+| docs/site/19-report-319-glance-1280-dark.png | screenshot: report 319 at a glance (dark) | report 319 | with trustworthy narrators only | 2 | 1 |
+| docs/site/03-report-319-tree-trustworthy-lines-1280.png | screenshot: report 319's tree, trustworthy only | report 319 | independent lines drawn | 2 | 1 |
+| docs/site/14-report-319-tree-390.png | screenshot: report 319's tree, trustworthy only (390 px) | report 319 | independent lines drawn | 2 | 1 |
+| docs/site/06-report-1-glance-1280.png | screenshot: report 1 at a glance | report 1 (man kadhaba) | with trustworthy narrators only | 22 | 16 |
+| docs/site/05-search-whoever-lies-1280.png | screenshot: search | report 1 (man kadhaba) | trustworthy only | 22 | 16 |
+| docs/site/11-search-arabic-1280.png | screenshot: search in Arabic | report 1 (man kadhaba) | trustworthy only | 22 | 16 |
+| docs/site/11-search-arabic-1280.png | screenshot: search in Arabic | آل محمد لا يأكلون الصدقة | trustworthy only | 12 | 9 |
+| docs/site/01-search-intentions-1280.png | screenshot: search | report 319 | trustworthy only | 2 | 1 |
+| docs/site/01-search-intentions-1280.png | screenshot: search | the Farewell Hajj (Jābir) | trustworthy only | 15 | 10 |
+| docs/site/12-search-intentions-390.png | screenshot: search (390 px) | report 319 | trustworthy only | 2 | 1 |
+| docs/site/18-home-1280.png | screenshot: home, one report in sixty seconds | report 319 | lines left keeping only trustworthy narrators | 2 | 1 |
 
 ## Appendix A. Full `rawis.rank` vocabulary
 
@@ -3109,4 +3243,4 @@ Every designation of an unnamed person at a chain top (normalized, `lists.normal
 | وناسا من اصحاب رسول الله يقولون | companion | 1 |
 
 
-_Audit computed in 21.6s._
+_Audit computed in 23.5s._

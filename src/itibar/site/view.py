@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
+from functools import lru_cache
 
 from markupsafe import Markup, escape
 
@@ -179,7 +180,8 @@ def glance(record, names, story, cases, steps, why=None):
     lines = term("independent-lines", "independent lines" if k_all != 1 else "independent line")
     if k_all:
         if k_thiqa == k_all:
-            tail = Markup("and all {n} remain with {only}").format(n=k_thiqa, only=term("reliability-filter", "trustworthy narrators only"))
+            tail = Markup("and that line remains with {only}" if k_all == 1 else "and all {n} remain with {only}").format(
+                n=k_thiqa, only=term("reliability-filter", "trustworthy narrators only"))
         elif k_thiqa == 0:
             tail = Markup("but none is made up of {only}").format(only=term("reliability-filter", "trustworthy narrators only"))
         else:
@@ -706,13 +708,16 @@ def threshold_sentence(th, record, story, names, steps, people):
                 lost.append(comp)
     if lost:
         lost.sort(key=lambda c: -story["weight"][c])
-        example = weakest_on_best(story, lost[0], bit, people)
+        example, every = failing_example(story, lost, th, people)
         tail = Markup(" The chains of {names} no longer reach the books").format(names=join([names.html(c) for c in lost[:4]])
                                                                                 + (Markup(f" and {len(lost) - 4} more") if len(lost) > 4 else ""))
         if example:
             node, level = example
-            tail += Markup(": each passes through a narrator rated below this step, such as {who} ({lvl})").format(
-                who=names.html(node), lvl=level["name"].lower() if level else "unrated")
+            what = ("each of them has a narrator rated below this step" if every else
+                    "each of them is broken or has a narrator rated below this step")
+            tail += Markup(": {what}, such as {who} ({lvl})").format(
+                what=what, who=names.html(node),
+                lvl="unnamed" if node.startswith("m") else level["name"].lower() if level else "unrated")
         head += tail + Markup(".")
     return head
 
@@ -735,22 +740,64 @@ def reaches(story, start, bit):
     return False
 
 
-def weakest_on_best(story, start, bit, people):
-    """On the heaviest path down from a companion, the first narrator whose links fail at the threshold."""
-    node, seen = start, set()
-    while node and node not in seen:
-        seen.add(node)
-        nxt = [v for _, v in story["students"][node]]
-        if not nxt:
-            return None
-        for _, v in story["students"][node]:
-            mask = story["edges"].get((node, v), [None, 0])[1]
-            if not mask >> bit & 1 and story["nodes"][v]["kind"] != "book":
-                person = people.get(int(v[1:]), {}) if v.startswith("r") else {}
-                if not (story["alive"].get(v, 0) >> bit & 1):
-                    return v, vocab.level(person.get("rank_no"))
-        node = nxt[0]
-    return None
+@lru_cache(maxsize=1)
+def _scale():
+    from itibar import grades
+    return grades.load()
+
+
+def in_book_role(story, down, node, sid):
+    """Whether `node` holds a book role in chain `sid`: a compiler or book transmitter at the foot of the chain, or a
+    compiler just above his book's transmitter. Book roles are exempt from thresholds."""
+    def below(n):
+        return next((v for v, chains in down[n] if sid in chains), None)
+
+    def at_foot(n):
+        b = below(n)
+        return b is not None and story["nodes"][b]["kind"] == "book"
+
+    row = story["nodes"][node]
+    if not row.get("compiler_role"):
+        return False
+    if at_foot(node):
+        return True
+    nxt = below(node)
+    return nxt is not None and bool(story["nodes"][nxt].get("book_transmitter_role")) and at_foot(nxt)
+
+
+def failing_example(story, companions, th, people):
+    """The narrator who fails threshold `th` in the most chains from these companions (in each chain the one nearest
+    the companion; book roles are exempt), with his level, and whether every such chain has
+    one (the rest are broken). A chain counts at a trust threshold only if all its narrators pass it (D123), so this
+    names someone who does fail, not a trusted narrator whose chains fail elsewhere. ((node, level) | None, bool)"""
+    scale = _scale()
+    need = scale.thresholds[th]
+    down = defaultdict(list)
+    for (u, v), (chains, _) in story["edges"].items():
+        down[u].append((v, chains))
+    count, weight, total = defaultdict(int), story["weight"], 0
+    for comp in companions:
+        for sid in sorted(story["edges"].get(("P", comp), [set(), 0])[0]):
+            total += 1
+            node, seen = comp, set()
+            while node not in seen:
+                seen.add(node)
+                nxt = next((v for v, chains in down[node] if sid in chains), None)
+                if nxt is None or story["nodes"][nxt]["kind"] == "book":
+                    break
+                kind = story["nodes"][nxt]["kind"]
+                rid = int(nxt[1:]) if kind == "narrator" else None
+                fails = kind == "mubham" or (kind == "narrator" and scale.ordinal(
+                    (people.get(rid) or {}).get("rank_no"), False, rid) < need)
+                if fails and not in_book_role(story, down, nxt, sid):
+                    count[nxt] += 1
+                    break
+                node = nxt
+    if not count:
+        return None, False
+    node = min(count, key=lambda n: (-count[n], -weight[n], n))
+    level = vocab.level((people.get(int(node[1:])) or {}).get("rank_no")) if node.startswith("r") else None
+    return (node, level), sum(count.values()) == total
 
 
 def specialist(record, steps, names, cases):
@@ -802,11 +849,17 @@ def network_column(key):
             or (key.startswith("kappa_") and ("_by_" in key or key.endswith("_dated"))))
 
 
+def rule_column(key):
+    """κ at a trust threshold under structure version 5's node rule (`kappa_node_θ`, D123). A diagnostic for the
+    audit; records.parquet has it."""
+    return key.startswith("kappa_node_")
+
+
 def record_json(record):
     """The stored record, with its receipts parsed, for download (records.parquet has every column)."""
     out = {}
     for key, value in record.items():
-        if key in RECORD_SKIP or network_column(key):
+        if key in RECORD_SKIP or network_column(key) or rule_column(key):
             continue
         if key in ("receipt", "receipt_v2", "receipt_structure") and isinstance(value, str):
             value = json.loads(value)

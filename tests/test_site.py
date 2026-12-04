@@ -39,7 +39,7 @@ def test_structure_receipts_certify_threshold_values_and_book_edges():
         assert cuts["result"] == record["cut_vertices" if threshold == "all" else f"cut_vertices_{threshold}"]
     mask = {(edge["u"], edge["v"]): edge["threshold_mask"] for edge in result["edges"]}
     assert mask["r1", "r2"] == 0b0111
-    assert mask["r3", "c1"] == 0b1111
+    assert mask["r3", "c1"] == 0b0111        # the compiler's book edge goes with the one chain (D123)
 
 
 class PageCorpus(SimpleNamespace):

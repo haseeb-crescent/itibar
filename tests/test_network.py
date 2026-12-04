@@ -222,6 +222,27 @@ def test_attested_kappa_never_exceeds_node_kappa(world):
     assert all(att[t][j] <= node[t][j] for t in node for j in (0, 1))
 
 
+def test_structure_thresholds_are_the_attested_variant(world):
+    """Since structure version 6 (D123) structure's thresholds keep whole chains, testing each with the same
+    function as `chain_passes`: its κ is the network's `attested` κ, whatever the chains."""
+    from itibar import bundle as bundle_mod
+    from itibar.bundle import PROPHET, SINK
+    from itibar.flow import vertex_connectivity
+    from itibar.structure import threshold_succ, uncuttable
+    sets = [early() + [chain(3, 22, 17, 12, 2), chain(4, 23, 17, 14, 20, 15, 2), chain(2, 21, 16, 14, 3)],
+            [chain(1, 20, 13, 1), chain(4, 23, 17, 14, 20, 15, 2)],
+            [chain(1, 20, 13, 1), chain(2, 21, 20, 16, 2), chain(4, 23, 14, 20, 15, 3)],
+            [chain(1, 20, 13, 1), chain(2, 21, 13, 1), chain(4, 23, 14, 21, 15, 2)]]   # 14 alone has 15 -> 21
+    assert N.kappas(7, sets[-1], world.corpus)["thiqa_up"][0] == 2                    # the node rule's splice
+    assert N.kappas(7, sets[-1], world.corpus, trust="attested")["thiqa_up"][0] == 1
+    for chs in sets:
+        B = bundle_mod.build(7, chs, world.corpus)
+        att = N.kappas(7, chs, world.corpus, trust="attested")
+        for t, o in world.corpus.scale.thresholds.items():
+            k = vertex_connectivity(threshold_succ(B, world.corpus, o), PROPHET, SINK, uncuttable(B)).value
+            assert k == att[t][0], t
+
+
 def test_a_compiler_is_judged_by_his_role_not_his_level(world):
     world.corpus.narrators.ordinal[20] = 1                             # a weak compiler in his own book
     assert N.chain_passes(chain(1, 20, 13, 1), world.corpus, 10)

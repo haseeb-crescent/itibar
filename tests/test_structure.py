@@ -1,7 +1,9 @@
 """Structural definitions on synthetic bundles with known answers."""
 
+import json
+
 from itibar import pipeline
-from tests.synthetic import chain, make_corpus
+from tests.synthetic import chain, make_corpus, override
 
 COMPANION = {"rank_no": 1, "tabaka": 1}
 THIQA = {"rank_no": 3}
@@ -276,4 +278,96 @@ def test_width_taqrib_keeps_layers_1_to_12():
     r = run([chain(1, a, q, t, C)], people, books)["record"]
     assert [w["layer"] for w in r["width_profile"]] == [1, 3, 14, 16]
     assert [w["layer"] for w in r["width_taqrib"]] == [1, 3]
-    assert r["structure_version"] == 5
+    assert r["structure_version"] == 6
+
+
+# ---------------------------------------------------------------- thresholds keep whole chains (D123)
+
+def splice_like():
+    """Report 319 in miniature. The trusted line: P -> U -> A -> T -> Y -> X1 (book 1). A second companion's
+    route V -> W -> Z -> M is recorded once, by J (level 5), so Z -> M (two thiqa narrators) has J as its only
+    witness. M also compiles book 3, where his own chain comes down the trusted line through Y."""
+    U, A, T, Y, X1 = 1, 2, 3, 4, 11
+    V, W, Z, M, J, N, X2 = 21, 22, 23, 24, 25, 26, 12
+    people = {U: COMPANION, V: COMPANION, J: {"rank_no": 5}}
+    for x in (A, T, Y, X1, W, Z, M, N, X2):
+        people[x] = THIQA
+    books = {1: {"author_no": 1, "compiler_rawi": X1}, 2: {"author_no": 2, "compiler_rawi": X2},
+             3: {"author_no": 3, "compiler_rawi": M}}
+    chains = [chain(1, X1, Y, T, A, U),
+              chain(2, X2, N, J, M, Z, W, V),        # the only chain with Z -> M
+              chain(3, M, Y, T, A, U)]               # M's own book, through Y
+    return chains, people, books
+
+
+def test_a_weak_narrator_takes_his_chain_with_him():
+    """At saduq_up and thiqa_up J fails, so his chain goes, and with it Z -> M, which only he reports: one line,
+    through U. Under the node rule (structure version 5) Z -> M stayed and joined M's edge into his own book, a
+    second line that no chain records: kappa 2."""
+    out = run(*splice_like())
+    r = out["record"]
+    assert (r["kappa_all"], r["kappa_above_matruk"]) == (2, 2)
+    assert (r["kappa_saduq_up"], r["kappa_thiqa_up"]) == (1, 1)
+    assert r["kappa_lower_saduq_up"] == r["kappa_lower_thiqa_up"] == 1
+    assert r["cut_vertices_thiqa_up"] == ["r1", "r2", "r3", "r4"]
+    assert r["kappa_node_thiqa_up"] == 2                     # version 5's count, kept for the audit
+    rc = json.loads(r["receipt_structure"])
+    assert [route["nodes"][1] for route in rc["thiqa_up"][0]["data"]["routes"]] == ["r1"]
+    mask = {(e["u"], e["v"]): e["threshold_mask"] for e in out["edges"]}
+    assert mask[("r23", "r24")] == 0b0011                    # Z -> M: everyone and above_matruk only
+    assert mask[("r26", "r12")] == 0b0011                    # N -> X2, below J, goes with his chain
+    with override({"structure": {"structure": {"threshold_rule": "node"}}}):
+        out = run(*splice_like())
+        r = out["record"]
+        assert (r["kappa_saduq_up"], r["kappa_thiqa_up"]) == (2, 2)
+        assert r["cut_vertices_thiqa_up"] == []
+        assert {(e["u"], e["v"]): e["threshold_mask"] for e in out["edges"]}[("r26", "r12")] == 0b1111
+
+
+def test_the_links_below_a_failing_narrator_join_no_other_line():
+    """Q heard the report from Z, and X8 from Q, but Q's chain says Z had it from J (level 5). Without J the
+    links Z -> Q -> X8 could join a line only through another chain's route above Z (V -> W -> Z, book 7's),
+    which Q's own chain contradicts. Whole chains leave one line, through Y; the node rule made two."""
+    U, A, T, Y, X1 = 1, 2, 3, 4, 11
+    V, W, Z, Q, J, X7, X8 = 21, 22, 23, 27, 25, 17, 18
+    people = {U: COMPANION, V: COMPANION, J: {"rank_no": 5}}
+    for x in (A, T, Y, X1, W, Z, Q, X7, X8):
+        people[x] = THIQA
+    books = {1: {"author_no": 1, "compiler_rawi": X1}, 7: {"author_no": 7, "compiler_rawi": X7},
+             8: {"author_no": 8, "compiler_rawi": X8}}
+    chains = [chain(1, X1, Y, T, A, U), chain(7, X7, Y, Z, W, V), chain(8, X8, Q, Z, J)]
+    r = run(chains, people, books)["record"]
+    assert (r["kappa_thiqa_up"], r["kappa_node_thiqa_up"]) == (1, 2)
+    assert r["kappa_above_matruk"] == 2                      # J passes above_matruk: his chain counts there
+
+
+def test_a_compiler_is_exempt_only_where_he_holds_his_role():
+    """F (level 6) compiles book 2, whose own chain reaches the Prophet only through Q (level 8). He also
+    narrates in book 1, from R, a link his own book does not record. At thiqa_up book 1's chain fails at F;
+    the node rule kept R -> F because F is exempt somewhere, and joined it to F's edge into his book."""
+    C1, C2, F, Q, R, a1 = 1, 2, 5, 6, 7, 11
+    people = {C1: COMPANION, C2: COMPANION, F: {"rank_no": 6}, Q: DAIF, R: THIQA, a1: THIQA}
+    books = {1: {"author_no": 1, "compiler_rawi": a1}, 2: {"author_no": 2, "compiler_rawi": F}}
+    chains = [chain(1, a1, F, R, C1), chain(2, F, Q, C2)]
+    assert run(chains, people, books)["record"]["kappa_thiqa_up"] == 0
+    with override({"structure": {"structure": {"threshold_rule": "node"}}}):
+        assert run(chains, people, books)["record"]["kappa_thiqa_up"] == 1
+
+
+def test_kappa_lower_keeps_whole_chains_and_continuity_drops_only_its_link():
+    """Each kappa_lower hypothesis keeps the chains in which nobody fails by its account. A link the continuity
+    rule rejects is removed in the nocompat hypothesis, but it never drops its chain: that test rests on
+    uncertain years and resolved names (D123)."""
+    from itibar import bundle, structure
+    chains, people, books = splice_like()
+    corpus = make_corpus(people, books)
+    B = bundle.build(1, chains, corpus)
+    thiqa = corpus.scale.thresholds["thiqa_up"]                          # J fails here
+    succ, _ = structure.lower_succ(B, corpus, thiqa, merge=False)
+    assert "r23" not in succ and "r26" not in succ                       # J's chain, above and below him, is gone
+    succ, _ = structure.lower_succ(B, corpus, thiqa, merge=False, rule="node")
+    assert succ["r23"] == {"r24"} and succ["r26"] == {"r12"}
+    above_matruk = corpus.scale.thresholds["above_matruk"]                # J passes here
+    succ, _ = structure.lower_succ(B, corpus, above_matruk, merge=False, drop_edges={("r23", "r24")})
+    assert succ["r22"] == {"r23"} and "r24" not in succ.get("r23", set())  # only the rejected link goes
+    assert "r25" in succ["r24"] and succ["r25"] == {"r26"}

@@ -17,7 +17,7 @@
     <li><div><h3>Through one man in each early generation</h3>
       <ul class="mini-chain"><li>the Prophet</li>{% for name in walk.line %}<li>{{ name }}</li>{% endfor %}<li class="fan">his students, and theirs</li></ul>
       <p>{% if walk.kept %}{{ number(walk.kept) }} of its chains run{% else %}Its chains run{% endif %} through these four, one after another: a {{ t('gharib', 'gharīb') }} report, as Ibn Ḥajar describes it. It spreads only after {{ walk.last }}{% if walk.last_died %}, {{ walk.last_died }}{% endif %}.</p></div></li>
-    <li><div><h3>A few other lines</h3><p>Chains through three other companions also reach the books. Counted together, {{ walk.row.kappa_all }} {{ t('independent-lines', 'independent lines') }} share no narrator; keeping only narrators rated trustworthy, {{ walk.row.kappa_thiqa_up }} remain.</p></div></li>
+    <li><div><h3>A few other lines</h3><p>Chains through three other companions also reach the books. Counted together, {{ walk.row.kappa_all }} {{ t('independent-lines', 'independent lines') }} share no narrator; keeping only narrators rated trustworthy, {{ walk.row.kappa_thiqa_up }} {{ 'remains' if walk.row.kappa_thiqa_up == 1 else 'remain' }}.</p></div></li>
     <li><div><h3>Why the rules call it ṣaḥīḥ</h3><p>Its best chain is unbroken and every narrator on it is rated trustworthy or better, so the {{ t('classical-rules', 'classical rules') }} give {{ walk.grade }}.</p></div></li>
     <li><div><h3>Every number has a receipt</h3><p>Each sentence on the page links to the steps that produced it, down to the individual chains.</p>
       <p><a class="button primary" href="{{ root }}reports/{{ walk.row.group_id }}/">Open the report</a></p></div></li>

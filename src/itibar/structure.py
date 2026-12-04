@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 import networkx as nx
 
 from itibar import config
-from itibar.bundle import PROPHET, SINK, Bundle
+from itibar.bundle import PROPHET, SINK, Bundle, ChainInfo
 from itibar.flow import vertex_connectivity
 from itibar.load import Corpus
 
@@ -49,8 +49,95 @@ def role_edge_ok(B: Bundle, u: str, v: str, per_edge: bool | None = None) -> boo
     return B.kind.get(v) == "compiler"
 
 
-def threshold_succ(B: Bundle, corpus: Corpus, min_ordinal: int) -> dict[str, set[str]]:
-    """Subgraph of nodes passing the threshold, plus book -> SINK edges."""
+THRESHOLD_RULES = ("attested", "node")
+
+
+def threshold_rule() -> str:
+    """structure.threshold_rule (D123): `attested` (structure version 6: a threshold keeps the chains in which
+    every narrator passes) or `node` (version 5 and earlier, and the network's committed definitions: it removes
+    the narrators who fail from the merged graph and keeps every edge between the rest)."""
+    rule = config.load("structure")["structure"].get("threshold_rule", "attested")
+    if rule not in THRESHOLD_RULES:
+        raise ValueError(f"structure.threshold_rule: {rule!r} is not one of {THRESHOLD_RULES}")
+    return rule
+
+
+def narrators_pass(rawis, roles, top_unnamed: str | None, corpus: Corpus, min_ordinal: int) -> bool:
+    """Does every narrator of one chain pass the threshold? The one test of a chain against a threshold (D123),
+    used by structure's thresholds and by the network's `attested` variant (`network.chain_passes`). A book
+    role (`roles`: its positions) is exempt, a break marker fails, an unnamed person fails unless he is the
+    accepted unnamed companion at the top (level 1), and anyone else is compared by his level."""
+    if min_ordinal <= 0:
+        return True
+    from itibar import unnamed
+    nar = corpus.narrators
+    for p, rid in enumerate(rawis):
+        if p in roles:
+            continue
+        if nar.is_gap(rid):
+            return False
+        if nar.is_mubham(rid):
+            if not (p == len(rawis) - 1 and top_unnamed in unnamed.accepted_classes()):
+                return False
+        elif int(nar.ordinal[rid]) < min_ordinal:
+            return False
+    return True
+
+
+def exempt_positions(B: Bundle, ch: ChainInfo, per_edge: bool | None = None) -> set[int]:
+    """Positions of one chain in a book role, which no threshold tests: per edge (PR 5) its book roles; under
+    PR 4's node-terminal roles, position 0 when a role node stands there (his edge into a compiler)."""
+    per_edge = per_edge_roles() if per_edge is None else per_edge
+    if per_edge:
+        return set(ch.role_positions)
+    return {0} if ch.nodes and ch.nodes[0] in B.role_nodes else set()
+
+
+def passing_chains(B: Bundle, corpus: Corpus, min_ordinal: int) -> set[int]:
+    """Sanad ids of the chains of B in which every narrator passes the threshold (`narrators_pass`)."""
+    per_edge = per_edge_roles()
+    return {ch.sanad_id for ch in B.chains
+            if narrators_pass(ch.rawis, exempt_positions(B, ch, per_edge), ch.top_unnamed, corpus, min_ordinal)}
+
+
+def attested_edges(B: Bundle, sanads: set[int]) -> dict[tuple[str, str], int]:
+    """The edges of B that some chain in `sanads` records, each with the smallest such sanad id (the chain a
+    receipt cites). These are exactly the edges a bundle built from those chains alone would have."""
+    out: dict[tuple[str, str], int] = {}
+    for e, info in B.edges.items():
+        ids = [o[0] for o in info.occurrences if o[0] in sanads]
+        if ids:
+            out[e] = min(ids)
+    return out
+
+
+def threshold_graph(B: Bundle, corpus: Corpus, min_ordinal: int, rule: str | None = None
+                    ) -> tuple[dict[str, set[str]], dict[tuple[str, str], int] | None]:
+    """The graph at a threshold, plus book -> SINK edges, and (`attested`) the sanad each edge is cited from.
+
+    attested (D123): the merged graph of the chains in which every narrator passes, and of no other chain. A
+    narrator who fails takes his whole chain with him: the links below him end at his student, and they could
+    join a line only through another chain's route above that student, against their own chain's account.
+    node: the narrators passing the threshold and every bundle edge between them (structure version 5; the
+    network's committed definitions). `all` (min_ordinal 0) is the bundle itself under either rule: it removes
+    only break markers, which are one node per chain occurrence and so carry no route."""
+    rule = rule or threshold_rule()
+    if rule == "node" or min_ordinal <= 0:
+        return node_threshold_succ(B, corpus, min_ordinal), None
+    kept = attested_edges(B, passing_chains(B, corpus, min_ordinal))
+    # within `all`'s graph, as a bundle of the passing chains alone would be (the network's `attested`): a
+    # break marker in a book role leaves its chain passing but carries no route
+    succ = {u: {v for v in vs if v == SINK or (u, v) in kept} for u, vs in node_threshold_succ(B, corpus, 0).items()}
+    return succ, {e: sid for e, sid in kept.items() if e[1] in succ.get(e[0], ())}
+
+
+def threshold_succ(B: Bundle, corpus: Corpus, min_ordinal: int, rule: str | None = None) -> dict[str, set[str]]:
+    """The graph at a threshold (`threshold_graph`), plus book -> SINK edges."""
+    return threshold_graph(B, corpus, min_ordinal, rule)[0]
+
+
+def node_threshold_succ(B: Bundle, corpus: Corpus, min_ordinal: int) -> dict[str, set[str]]:
+    """The node rule: nodes passing the threshold, every edge between them, plus book -> SINK edges."""
     exempt = B.exempt
     per_edge = per_edge_roles()
 
@@ -113,7 +200,7 @@ def uncuttable(B: Bundle) -> set[str]:
 
 
 def lower_succ(B: Bundle, corpus: Corpus, min_ordinal: int, merge: bool = True,
-               drop_edges: set[tuple[str, str]] | frozenset = frozenset()
+               drop_edges: set[tuple[str, str]] | frozenset = frozenset(), rule: str | None = None
                ) -> tuple[dict[str, set[str]], set[str]]:
     """One hypothesis graph for kappa_lower. Stubs are always dropped.
 
@@ -123,10 +210,16 @@ def lower_succ(B: Bundle, corpus: Corpus, min_ordinal: int, merge: bool = True,
       drop_edges     bundle edges removed (the nocompat hypothesis: every link
                      the continuity rule marks incompatible), with merge=False
 
+    Under `attested` (D123, every threshold but `all`) each hypothesis keeps the chains in which nobody fails
+    by its own account (a stub fails; merged, a narrator fails when his cluster does), and the nocompat
+    hypothesis then removes its links from them. A link that fails the continuity rule never drops a chain:
+    that test rests on uncertain years and on resolved names, so it stays a hypothesis.
+
     Merging is not monotone: it can splice a dead-end half-route of one person
     onto a half-route of another and so *create* a route. Dropping edges is
     monotone (never raises kappa). kappa_lower is the minimum over the three
     graphs; it is a lower bound under those hypotheses, not a guarantee."""
+    rule = rule or threshold_rule()
     nar = corpus.narrators
 
     def m(v: str) -> str | None:
@@ -161,15 +254,32 @@ def lower_succ(B: Bundle, corpus: Corpus, min_ordinal: int, merge: bool = True,
             keep.add(mv)
             compiler_only.add(mv)
     succ: dict[str, set[str]] = defaultdict(set)
-    for (u, v) in B.edges:
-        if (u, v) in drop_edges:
-            continue
-        mu, mv = m(u), m(v)
-        if mu is None or mv is None or mu == mv or mu not in keep or mv not in keep:
-            continue
-        if mu in compiler_only and not role_edge_ok(B, u, v, per_edge):
-            continue
-        succ[mu].add(mv)
+    if rule == "node" or min_ordinal <= 0:
+        for (u, v) in B.edges:
+            if (u, v) in drop_edges:
+                continue
+            mu, mv = m(u), m(v)
+            if mu is None or mv is None or mu == mv or mu not in keep or mv not in keep:
+                continue
+            if mu in compiler_only and not role_edge_ok(B, u, v, per_edge):
+                continue
+            succ[mu].add(mv)
+    else:
+        def fails(v: str, in_role: bool) -> bool:
+            mv = m(v)
+            return mv is None or mv not in keep or (mv in compiler_only and not in_role)
+
+        ok = set()
+        for ch in B.chains:
+            ex = exempt_positions(B, ch, per_edge)
+            if not any(fails(v, p in ex) for p, v in enumerate(ch.nodes)):
+                ok.add(ch.sanad_id)
+        for (u, v) in attested_edges(B, ok):
+            if (u, v) in drop_edges:
+                continue
+            mu, mv = m(u), m(v)
+            if mu != mv:
+                succ[mu].add(mv)
     for mv in keep:
         if B.kind.get(members[mv][0]) == "book":
             succ[mv].add(SINK)
@@ -289,6 +399,10 @@ class Structure:
     routes_by: dict[str, list[list[str]]] = field(default_factory=dict)
     lower_values: dict[str, dict[str, int]] = field(default_factory=dict)
     common_link_branches: dict[str, list[str]] = field(default_factory=dict)
+    # attested (D123): per threshold, each edge of its graph with the smallest passing sanad id recording it
+    edge_sanads: dict[str, dict[tuple[str, str], int]] = field(default_factory=dict)
+    # kappa at each trust threshold under the node rule of structure version 5 (D123), the audit's "before"
+    kappa_rules: dict[str, dict[str, int]] = field(default_factory=dict)
 
 
 def dominator_cut_vertices(sub: dict[str, set[str]], unc: set[str]) -> tuple[list[str], bool]:
@@ -639,8 +753,12 @@ def analyse(B: Bundle, corpus: Corpus) -> Structure:
     routes_by, lower_values = {}, {}
     edge_thresholds: dict[tuple[str, str], int] = defaultdict(int)
     succ_all = None
+    edge_sanads: dict[str, dict[tuple[str, str], int]] = {}
+    kappa_rules: dict[str, dict[str, int]] = {"node": {}}
     for index, (name, theta) in enumerate(scale.thresholds.items()):
-        succ = threshold_succ(B, corpus, theta)
+        succ, cited = threshold_graph(B, corpus, theta)
+        if cited is not None:
+            edge_sanads[name] = cited
         for u, successors in succ.items():
             for v in successors:
                 if v != SINK:
@@ -653,6 +771,9 @@ def analyse(B: Bundle, corpus: Corpus) -> Structure:
         kappa[name] = fr.value
         cut_set[name] = fr.cut
         routes_by[name] = [[v for v in r if v != SINK] for r in fr.routes]
+        if theta > 0:             # version 5's count, the audit's "before" (D123): never below kappa
+            kappa_rules["node"][name] = kappa[name] if threshold_rule() == "node" else vertex_connectivity(
+                threshold_succ(B, corpus, theta, "node"), PROPHET, SINK, unc).value
         usucc, uunc = lower_succ(B, corpus, theta, merge=False)
         unmerged = vertex_connectivity(usucc, PROPHET, SINK, uunc).value
         lsucc, lunc = lower_succ(B, corpus, theta, merge=True)
@@ -709,7 +830,7 @@ def analyse(B: Bundle, corpus: Corpus) -> Structure:
         kappa=kappa, kappa_lower=kappa_lower, kappa_lower_source=lower_source, kappa_nocompat=kappa_nocompat,
         kappa_nocompat_years=kappa_nocompat_years, kappa_lower_splice=lower_splice, cut_set=cut_set,
         routes_all=routes_by["all"], routes_by=routes_by, lower_values=lower_values,
-        edge_thresholds=dict(edge_thresholds),
+        edge_thresholds=dict(edge_thresholds), edge_sanads=edge_sanads, kappa_rules=kappa_rules,
         common_link_branches=br.qualifying,
         cut_vertices=cut_vertices, cut_vertices_by=cut_by, single_strand=ss, pcl=pcl, common_links=common_links,
         cl_in_cycle=cl_in_cycle, bypass_paths=bypass, bypass_capped=bcapped,
