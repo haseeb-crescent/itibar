@@ -75,6 +75,22 @@ def test_story_payload_and_sentences_restate_the_record():
     assert sentence.startswith("With trustworthy narrators only, 1 independent line remains")
 
 
+def test_the_lines_sentence_counts_one_line_in_the_singular():
+    record, nodes, edges, steps = bundle()
+    story = storylib.build(record, nodes, edges, steps, THRESHOLDS)
+    names = view.Names(FakeCorpus(), {1, 2, 3})
+
+    def lines_sentence(k_all, k_thiqa):
+        glance = view.glance({**record, "kappa_all": k_all, "kappa_thiqa_up": k_thiqa}, names, story, [], steps)
+        return next(str(s) for s in glance["sentences"] if "when everyone is counted" in str(s))
+
+    one = lines_sentence(1, 1)
+    assert "along 1 " in one and "and that line remains with" in one and "all 1" not in one
+    assert "and all 3 remain with" in lines_sentence(3, 3)
+    assert "and 2 with" in lines_sentence(3, 2)
+    assert "but none is made up of" in lines_sentence(3, 0)
+
+
 class FakeCorpus:
     def __init__(self):
         self.people = {rid: {"id": rid, "nickname": f"راو {rid}", "name": f"راو {rid}", "rank_no": 3, "tabaka": 4,

@@ -180,7 +180,8 @@ def glance(record, names, story, cases, steps, why=None):
     lines = term("independent-lines", "independent lines" if k_all != 1 else "independent line")
     if k_all:
         if k_thiqa == k_all:
-            tail = Markup("and all {n} remain with {only}").format(n=k_thiqa, only=term("reliability-filter", "trustworthy narrators only"))
+            tail = Markup("and that line remains with {only}" if k_all == 1 else "and all {n} remain with {only}").format(
+                n=k_thiqa, only=term("reliability-filter", "trustworthy narrators only"))
         elif k_thiqa == 0:
             tail = Markup("but none is made up of {only}").format(only=term("reliability-filter", "trustworthy narrators only"))
         else:
