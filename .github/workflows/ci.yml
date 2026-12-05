@@ -22,6 +22,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y graphviz
       - name: Install dependencies
         run: uv sync --frozen
+      - name: Restore the pinned morphology database (text layer)
+        uses: actions/cache@v4
+        with:
+          path: data/camel
+          key: camel-calima-msa-r13-195bc25a
       - name: Pipeline and tests on the committed fixture
         run: make ci
       - name: Render a gold bundle
