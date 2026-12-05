@@ -86,7 +86,7 @@ The build briefs are [docs/prompts/bucket-1.md](docs/prompts/bucket-1.md), its c
 [docs/prompts/pr-2.md](docs/prompts/pr-2.md), [docs/prompts/bucket-2.md](docs/prompts/bucket-2.md), its
 corrections in [docs/prompts/pr-5.md](docs/prompts/pr-5.md), [docs/prompts/pr-6.md](docs/prompts/pr-6.md) (the
 unnamed companion, conditional narrators, the residue) and [docs/prompts/pr-7.md](docs/prompts/pr-7.md) (the recorded
-grade decoded, the critics' own verdicts); the network brief is [docs/prompts/network.md](docs/prompts/network.md); records carry `structure_version` (now 5) and
+grade decoded, the critics' own verdicts); the network brief is [docs/prompts/network.md](docs/prompts/network.md); the text layer's (3a) is [docs/prompts/text-layer.md](docs/prompts/text-layer.md); records carry `structure_version` (now 5) and
 `derive_version` (now 5), both in `config/structure.yaml`. Every choice the data or the sources forced that the briefs did not settle
 is in [DECISIONS.md](DECISIONS.md); the source audit is [reports/audit.md](reports/audit.md);
 gold-set results are [reports/gold.md](reports/gold.md); the disagreement with the recorded grades, tagged by
@@ -1083,6 +1083,35 @@ five classes leave undefined. No account is credited with those.
 The variants are in `config/structure.yaml: network.variants`. `strict` combines `same_link`, `attested` and
 `compatible`.
 
+## The text layer
+
+`make text` (about four minutes on the corpus; [docs/prompts/text-layer.md](docs/prompts/text-layer.md), DECISIONS
+D124–D156) turns every recorded text into a *version* tied to the chain that carries it, groups versions that are one
+saying from their words alone, and lines them up so that every difference is one row holding every version's reading.
+The findings are in [reports/text.md](reports/text.md).
+
+- **Versions** (`out/texts.parquet`, one row per block of a record: `version_id` = hadith id × 100 + block). Each
+  token keeps its offsets into the source and a label: frame, the Prophet's quoted words, a narrator's insertion or
+  doubt, formula, cut, reference, stated difference, designation, remark. The comparison layer drops vowel marks,
+  blessings, editorial apparatus and letter variants, so none of them can ever be a variant. Kinds: full, partial
+  (cut by the compiler), «مثله»/«نحوه» with or without stated differences, no text. Attribution: one chain; the chain
+  «واللفظ لفلان» names; or the meeting narrator, the lowest narrator every chain passes through (`alt_chains` keeps
+  "the last chain owns the text"). References resolve to the text they point to; copies of earlier books are linked.
+- **Units** (`out/units.parquet`): text clusters inside each meaning group, from words alone (θ calibrated on 800
+  labelled pairs: precision 97.7%, recall 85.4%), and reports = cluster × companion.
+- **Sites** (`out/sites.parquet`, `out/coverage.parquet`): one alignment per cluster; per site × version its
+  coverage (covered, asserted, fragment, divergent, cut, lacuna: a fragment is never an omission) and its reading;
+  identical readings share an id; each reading has a deterministic class (spelling, order, addition, omission,
+  prophet_title, function_word, segment, same_root, substitution).
+- **Meaning labels** (`labels/`): does a reading change what the text says? 2,997 stratified items labelled by Sonnet
+  subagents and checked by the session (95% agreement); the contract takes other producers
+  ([docs/prompts/labels-codex.md](docs/prompts/labels-codex.md)). `make labels-pending`, `make labels-import`.
+- **Gold and bench**: 38 hand-collated entries (`tests/gold/text_gold.yaml`, 199 of 201 checks pass, the 2 known
+  failures written in the entries) and a synthetic bench in the source's own schema with its truth shipped (`make
+  bench`; `bench/result.json`).
+
+Nothing on real data compares wording with chains; that is 3b's question. The site does not change.
+
 ## Outputs
 
 | file | content |
@@ -1095,6 +1124,13 @@ The variants are in `config/structure.yaml: network.variants`. `strict` combines
 | `out/narrators.parquet` | the narrator census (one row per narrator on any bundle) |
 | `out/narrator_links.parquet` | teacher → student pairs over every bundle's on-route links, counted in reports and chains (the site's teachers and students) |
 | `translations/<kind>.parquet` | the English layer for the site — books, topics, places, critics, narrators, report openings and texts — one row per item with its Arabic source, source hash, producer, model and prompt hash (D102); `translations/checks.parquet` the second-pass check; `translations/hadeethenc.parquet` and `translations/source/hadeethenc_en.jsonl` HadeethEnc's human translations and their join (D101). Nothing computed reads them |
+| `out/texts.parquet` | one row per version (block of a record): raw text and offsets, comparison tokens and their segment labels, kind, chains and attribution (`attrib_basis`, `attrib_chains`, `meeting_rawi`, `designated_rawi`, `alt_chains`), references, stated differences, cuts, companions, book copies (D124–D133) |
+| `out/morph.parquet` | CAMeL Tools analyses (roots, lemmas, POS) per word type of the comparison layer (D131) |
+| `out/units.parquet` | one row per version × companion: text cluster, report, how it joined (text or reference), weight (D134–D136) |
+| `out/sites.parquet`, `out/coverage.parquet` | one row per site × version: coverage, reading id, reading, class, size, weight; one row per aligned version: base, span, aligned share, cuts (D137–D140) |
+| `labels/meaning.jsonl`, `labels/meaning.items.jsonl`, `labels/cluster_pairs.jsonl` | the meaning labels (one row per item × producer), the stratified sample, the labelled pairs that calibrate θ (D135, D141–D144) |
+| `bench/params.json`, `bench/parquet/`, `bench/truth/`, `bench/result.json` | the synthetic bench: its parameters, its traditions in the source schema, the truth, and the score (D150–D156) |
+| `reports/text.md` | the text layer's findings: versions, attribution, references, coverage by collection, clusters and calibration, sites and classes, branch counts, gold, bench, labels, limits |
 | `config/glossary.yaml` | the site's glossary, written by hand: terms, the twelve Taqrīb levels, the twelve generations, the tiers of tadlīs (D100) |
 | `out/source_template.parquet` | one row per chain: the recorded sentence parsed (family, slots), the template code, the residual class where it differs from the record (PR 7 §1) |
 | `out/verdicts.parquet` | one row per critic's claim: book, hadith, quoted span and offsets, claim type, formula family, slots, names resolved (PR 7 §4) |

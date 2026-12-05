@@ -11,3 +11,5 @@ figures/bundles/
 /site/dist/
 /site/.site-build-*/
 *.parquet.tmp
+labels/pending/
+bench/out/
