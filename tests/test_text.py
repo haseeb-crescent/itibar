@@ -257,3 +257,27 @@ def test_outputs_invariants():
     split = con.execute(f"""SELECT count(*) FROM (SELECT version_id FROM read_parquet('{u}') GROUP BY 1
         HAVING count(DISTINCT cluster_id) > 1)""").fetchone()[0]
     assert split == 0
+
+
+# ---------------------------------------------------------------- morphology (D131)
+
+def test_analyzer_runs_from_the_pinned_database_alone(tmp_path):
+    """A clean machine: an empty home, no CAMELTOOLS_DATA, no camel_tools catalogue anywhere. The analyzer must work
+    from the pinned database and find or fetch nothing in the home directory (CI failed on ~/.camel_tools/catalogue.json)."""
+    import os
+    import subprocess
+    import sys
+    from itibar.text import morph as M
+    if not (M.db_dir() / "morphology.db").exists():
+        pytest.skip("the pinned morphology database is not downloaded (make text fetches it)")
+    env = {k: v for k, v in os.environ.items() if k != "CAMELTOOLS_DATA"}
+    env.update({"HOME": str(tmp_path), "ITIBAR_CAMEL_DIR": str(M.db_dir().parent),
+                "XDG_DATA_HOME": str(tmp_path / "xdg")})
+    code = "from itibar.text import morph as M; r = M.analyze('كتب'); print(r['n_analyses'], r['root'])"
+    out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=300)
+    assert out.returncode == 0, out.stderr[-2000:]
+    n, root = out.stdout.split()
+    assert int(n) > 0 and root == "ك.ت.ب"
+    # camel_tools makes an empty ~/.camel_tools on import (unconditionally); nothing may be read or written in it
+    home_dir = tmp_path / ".camel_tools"
+    assert not home_dir.exists() or not any(home_dir.iterdir())

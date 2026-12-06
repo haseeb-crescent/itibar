@@ -1,7 +1,8 @@
 """Roots and lemmas for every word type of the texts (D131): CAMeL Tools' morphological analyzer with its open MSA
 database (calima-msa-r13, GPL v2), pinned by version and sha256. The database is downloaded on first use into
 `data/camel/` (never committed, never redistributed) and checked byte for byte, so CI on the fixture and a full run
-on any machine give the same analyses.
+on any machine give the same analyses. Nothing else is read: camel_tools' own data catalogue (`~/.camel_tools`,
+which it would otherwise read or download on import) is replaced by an empty one of ours (`offline_catalogue`).
 
 One row per analyzer form (`Tok.ana`: marks stripped, letters not unified) in `out/morph.parquet`:
 
@@ -17,6 +18,7 @@ needs; `roots` keeps the others. Coverage (tokens and types with at least one an
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import tempfile
@@ -87,6 +89,25 @@ def ensure_db() -> Path:
     return db
 
 
+def offline_catalogue() -> Path:
+    """Point camel_tools at an empty data catalogue of ours before it is imported.
+
+    Importing camel_tools.morphology loads `$CAMELTOOLS_DATA/catalogue.json` (default `~/.camel_tools`) and downloads
+    one if it is missing, though the analyzer here opens the pinned database by path and never consults it. On a
+    clean machine (CI) that download fails. The catalogue written here lists no packages, so the analyzer runs from
+    the pinned database alone: no network, nothing in the home directory."""
+    d = db_dir().parent / "camel_tools_data"
+    cat = d / "catalogue.json"
+    if not cat.exists():
+        d.mkdir(parents=True, exist_ok=True)
+        tmp = d / f"catalogue.{os.getpid()}.tmp"
+        tmp.write_text(json.dumps({"version": CAMEL_TOOLS.rsplit(".", 1)[0], "packages": {}, "components": {}}),
+                       encoding="utf-8")
+        os.replace(tmp, cat)
+    os.environ["CAMELTOOLS_DATA"] = str(d)
+    return cat
+
+
 _AN = None
 
 
@@ -95,6 +116,7 @@ def _analyzer():
     if _AN is None:
         import warnings
         warnings.filterwarnings("ignore")
+        offline_catalogue()
         from camel_tools.morphology.analyzer import Analyzer
         from camel_tools.morphology.database import MorphologyDB
         _AN = Analyzer(MorphologyDB(str(ensure_db()), "a"), backoff="NONE", cache_size=0)
@@ -128,6 +150,7 @@ SCHEMA = pa.schema([
 def build(workers: int | None = None) -> dict:
     t0 = time.time()
     ensure_db()
+    offline_catalogue()
     t = pq.read_table(paths.OUT_DIR / "texts.parquet", columns=["tok_ana", "tok_cmp"]).to_pydict()
     count: dict[str, int] = {}
     cmp_of: dict[str, str] = {}
