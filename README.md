@@ -1085,8 +1085,8 @@ The variants are in `config/structure.yaml: network.variants`. `strict` combines
 
 ## The text layer
 
-`make text` (about four minutes on the corpus; [docs/prompts/text-layer.md](docs/prompts/text-layer.md), DECISIONS
-D124–D156) turns every recorded text into a *version* tied to the chain that carries it, groups versions that are one
+`make text` (about five minutes on the corpus; [docs/prompts/text-layer.md](docs/prompts/text-layer.md), DECISIONS
+D124–D157) turns every recorded text into a *version* tied to the chain that carries it, groups versions that are one
 saying from their words alone, and lines them up so that every difference is one row holding every version's reading.
 The findings are in [reports/text.md](reports/text.md).
 
@@ -1094,21 +1094,28 @@ The findings are in [reports/text.md](reports/text.md).
   token keeps its offsets into the source and a label: frame, the Prophet's quoted words, a narrator's insertion or
   doubt, formula, cut, reference, stated difference, designation, remark. The comparison layer drops vowel marks,
   blessings, editorial apparatus and letter variants, so none of them can ever be a variant. Kinds: full, partial
-  (cut by the compiler), «مثله»/«نحوه» with or without stated differences, no text. Attribution: one chain; the chain
-  «واللفظ لفلان» names; or the meeting narrator, the lowest narrator every chain passes through (`alt_chains` keeps
-  "the last chain owns the text"). References resolve to the text they point to; copies of earlier books are linked.
+  (cut by the compiler), «مثله»/«نحوه» with or without stated differences, no text. «زاد فلان: …» and «لم يقل فلان …»
+  inside a text are stated differences, a text written before its chain is tied to it, and «شبابة ثقة», «وهم أبو قطن»
+  are remarks (D148). Attribution: one chain; the chain «واللفظ لفلان» names; or the meeting narrator, the lowest
+  narrator every chain passes through (`alt_chains` keeps "the last chain owns the text"). References resolve to the
+  text they point to; copies of earlier books are linked by route and words (50 of 50 hand-checked links right).
 - **Units** (`out/units.parquet`): text clusters inside each meaning group, from words alone (θ calibrated on 800
-  labelled pairs: precision 97.7%, recall 85.4%), and reports = cluster × companion.
-- **Sites** (`out/sites.parquet`, `out/coverage.parquet`): one alignment per cluster; per site × version its
-  coverage (covered, asserted, fragment, divergent, cut, lacuna: a fragment is never an omission) and its reading;
-  identical readings share an id; each reading has a deterministic class (spelling, order, addition, omission,
-  prophet_title, function_word, segment, same_root, substitution).
+  labelled pairs: precision 97.7%, recall 85.6%), and reports = cluster × companion.
+- **Sites** (`out/sites.parquet`, `out/coverage.parquet`): each cluster is split into text families from words
+  alone, and each family is aligned on its own (`level = family`); the families are then compared with the largest
+  one's consensus, passage by passage (`level = cluster`), which is where different companions' versions of one
+  saying meet. Per site × version: its coverage (covered, asserted, fragment, divergent, cut, lacuna: a fragment is
+  never an omission) and its reading; identical readings share an id; each reading has a deterministic class
+  (spelling, order, addition, omission, prophet_title, function_word, segment, same_root, substitution). 1.1% of the
+  members of a family of two or more align on under half their words (30.3% with one alignment per cluster).
 - **Meaning labels** (`labels/`): does a reading change what the text says? 2,997 stratified items labelled by Sonnet
-  subagents and checked by the session (95% agreement); the contract takes other producers
-  ([docs/prompts/labels-codex.md](docs/prompts/labels-codex.md)). `make labels-pending`, `make labels-import`.
-- **Gold and bench**: 38 hand-collated entries (`tests/gold/text_gold.yaml`, 199 of 201 checks pass, the 2 known
-  failures written in the entries) and a synthetic bench in the source's own schema with its truth shipped (`make
-  bench`; `bench/result.json`).
+  subagents and checked by the session (93.1% agreement on 131 items); the contract takes other producers
+  ([docs/prompts/labels-codex.md](docs/prompts/labels-codex.md): `make labels-pending ROLE=codex`, then
+  `make labels-import`), and `make text` then reports the agreement between the two families.
+- **Gold and bench**: 49 hand-collated entries (`tests/gold/text_gold.yaml`, 233 of 233 checks pass) and a synthetic
+  bench in the source's own schema with its truth shipped (`make bench`; `bench/result.json`): 725 traditions with
+  big reports of 200+ versions, meaning groups of several related sayings, siblings and composites, and 120 planted
+  forgeries of each of five types for 3b. On it, grouping by saying scores precision 96.8% and recall 85.1%.
 
 Nothing on real data compares wording with chains; that is 3b's question. The site does not change.
 
@@ -1127,9 +1134,9 @@ Nothing on real data compares wording with chains; that is 3b's question. The si
 | `out/texts.parquet` | one row per version (block of a record): raw text and offsets, comparison tokens and their segment labels, kind, chains and attribution (`attrib_basis`, `attrib_chains`, `meeting_rawi`, `designated_rawi`, `alt_chains`), references, stated differences, cuts, companions, book copies (D124–D133) |
 | `out/morph.parquet` | CAMeL Tools analyses (roots, lemmas, POS) per word type of the comparison layer (D131) |
 | `out/units.parquet` | one row per version × companion: text cluster, report, how it joined (text or reference), weight (D134–D136) |
-| `out/sites.parquet`, `out/coverage.parquet` | one row per site × version: coverage, reading id, reading, class, size, weight; one row per aligned version: base, span, aligned share, cuts (D137–D140) |
-| `labels/meaning.jsonl`, `labels/meaning.items.jsonl`, `labels/cluster_pairs.jsonl` | the meaning labels (one row per item × producer), the stratified sample, the labelled pairs that calibrate θ (D135, D141–D144) |
-| `bench/params.json`, `bench/parquet/`, `bench/truth/`, `bench/result.json` | the synthetic bench: its parameters, its traditions in the source schema, the truth, and the score (D150–D156) |
+| `out/sites.parquet`, `out/coverage.parquet` | one row per site × version, at the family and the cluster level: coverage, reading id, reading, class, size, weight; one row per aligned version: family, base, span, aligned share, cuts (D137–D140, D157) |
+| `labels/meaning.jsonl`, `labels/meaning.items.jsonl`, `labels/cluster_pairs.jsonl`, `labels/copy_checks.jsonl` | the meaning labels (one row per item × producer), the stratified sample, the labelled pairs that calibrate θ, the hand-checked book-copy links (D133, D135, D141–D144) |
+| `bench/params.json`, `bench/parquet/`, `bench/truth/`, `bench/result.json` | the synthetic bench: its parameters, its traditions in the source schema, the truth (versions, mutations, narrators, forgeries, traditions), and the score (D150–D156) |
 | `reports/text.md` | the text layer's findings: versions, attribution, references, coverage by collection, clusters and calibration, sites and classes, branch counts, gold, bench, labels, limits |
 | `config/glossary.yaml` | the site's glossary, written by hand: terms, the twelve Taqrīb levels, the twelve generations, the tiers of tadlīs (D100) |
 | `out/source_template.parquet` | one row per chain: the recorded sentence parsed (family, slots), the template code, the residual class where it differs from the record (PR 7 §1) |

@@ -1,4 +1,4 @@
-"""reports/text.md: what the text layer found on the corpus (DECISIONS D124-D156).
+"""reports/text.md: what the text layer found on the corpus (DECISIONS D124-D157).
 
 Read from out/texts.parquet, out/units.parquet, out/sites.parquet, out/coverage.parquet and out/morph.parquet, the
 gold set (tests/gold/text_gold.yaml), the bench result (bench/result.json) and the meaning labels (labels/). Every
@@ -79,7 +79,9 @@ class Data:
         self.con.sql(f"CREATE VIEW t AS SELECT * EXCLUDE (raw, tok_start, tok_end, tok_ana, tok_quran, tok_seg) "
                      f"FROM read_parquet('{o / 'texts.parquet'}')")
         self.con.sql(f"CREATE VIEW u AS SELECT * FROM read_parquet('{o / 'units.parquet'}')")
-        self.con.sql(f"CREATE VIEW s AS SELECT * FROM read_parquet('{o / 'sites.parquet'}')")
+        # the family level (D157); the cluster level, across families, is `xs`
+        self.con.sql(f"CREATE VIEW s AS SELECT * FROM read_parquet('{o / 'sites.parquet'}') WHERE level = 'family'")
+        self.con.sql(f"CREATE VIEW xs AS SELECT * FROM read_parquet('{o / 'sites.parquet'}') WHERE level = 'cluster'")
         self.con.sql(f"CREATE VIEW cov AS SELECT * FROM read_parquet('{o / 'coverage.parquet'}')")
         self.con.sql(f"CREATE VIEW books AS SELECT * FROM read_parquet('{p / 'books.parquet'}')")
         self.con.sql(f"CREATE VIEW sr AS SELECT * FROM read_parquet('{p / 'sanad_rawis.parquet'}')")
@@ -307,23 +309,48 @@ def s_sites(d: Data) -> str:
     cls = d.q("SELECT cls, count(*), count(DISTINCT site_id) FROM s WHERE coverage = 'covered' AND cls IS NOT NULL "
               "GROUP BY 1 ORDER BY 2 DESC")
     nv = d.one("SELECT count(*), count(*) FILTER (WHERE n_aligned > 0) FROM cov")
+    fams = d.q("""
+        WITH c AS (SELECT cluster_id, max(families) nf, count(*) n FROM cov GROUP BY 1)
+        SELECT CASE WHEN n < 10 THEN '2-9' WHEN n < 50 THEN '10-49' WHEN n < 200 THEN '50-199' ELSE '200+' END b,
+               count(*), sum(n), count(*) FILTER (WHERE nf = 1), CAST(round(median(nf)) AS INTEGER), max(nf)
+        FROM c GROUP BY 1 ORDER BY min(n)""")
+    alone, alone_x = d.one("SELECT count(*), count(*) FILTER (WHERE x_aligned > 0) FROM cov WHERE family_size = 1")
     part = d.q("""
         WITH c AS (SELECT cv.*, n_aligned / greatest(n_tok, 1) AS share,
                           count(*) OVER (PARTITION BY cluster_id) AS csize FROM cov cv WHERE n_tok > 0)
         SELECT CASE WHEN csize < 10 THEN '2-9' WHEN csize < 50 THEN '10-49' WHEN csize < 200 THEN '50-199'
                ELSE '200+' END b, count(DISTINCT cluster_id), count(*),
-               count(*) FILTER (WHERE share < 0.5), median(share), count(*) FILTER (WHERE divergent > 0)
+               count(*) FILTER (WHERE family_size > 1), count(*) FILTER (WHERE family_size > 1 AND share < 0.5),
+               median(share) FILTER (WHERE family_size > 1), count(*) FILTER (WHERE family_size = 1),
+               count(*) FILTER (WHERE family_size = 1 OR share < 0.5), count(*) FILTER (WHERE divergent > 0)
         FROM c GROUP BY 1 ORDER BY min(csize)""")
-    tot_low = sum(r[3] for r in part)
+    in_fam = sum(r[3] for r in part)
+    low_fam = sum(r[4] for r in part)
     tot_n = sum(r[2] for r in part)
+    low_all = sum(r[7] for r in part)
+    xs = d.one("SELECT count(DISTINCT site_id), count(*), count(DISTINCT cluster_id) FROM xs")
+    xcl = d.one("SELECT count(DISTINCT cluster_id), count(*) FILTER (WHERE x_aligned > 0 AND family > 0), "
+                "count(*) FILTER (WHERE family > 0) FROM cov WHERE families > 1")
+    xcls = d.q("SELECT cls, count(*), count(DISTINCT site_id) FROM xs WHERE coverage = 'covered' AND cls IS NOT NULL "
+               "AND cls <> 'same' GROUP BY 1 ORDER BY 2 DESC LIMIT 6")
     return "\n".join([
         "## 8. Sites, readings and classes",
         "",
-        "Each cluster of two or more text members is aligned once (D137): the member that holds most of the "
-        "others' words is the base, a consensus is built on it, and every member is aligned to the consensus. A *site* is a stretch of "
-        "the consensus where at least one member differs; every member gets one row per site: its coverage and, "
-        "if covered, its reading. Identical readings share a `reading_id` (0 is the most common). The class of "
-        "each reading against reading 0 is deterministic (D139).",
+        "Each cluster of two or more text members is split into text families from words alone, and each family is "
+        "aligned on its own (D137, D157): the member that holds most of the others' words is the base, a consensus "
+        "is built on it, and every member is aligned to the consensus. A *site* is a stretch of the consensus where "
+        "at least one member differs; every member of the family gets one row per site: its coverage and, if "
+        "covered, its reading. Identical readings share a `reading_id` (0 is the most common). The class of each "
+        "reading against reading 0 is deterministic (D139). The tables in this section, and sections 10 and 11, are "
+        "the family level; the comparison across families is at the end of the section.",
+        "",
+        "**Families.** Two members are one family when the words they share carry at least half the idf weight of "
+        "the larger one's; a smaller family whose words lie inside a larger family's longer texts joins it; a member "
+        "its family's alignment holds on under half its words (the same things in another order, a long added "
+        "passage) is taken out and grouped again. Nothing but the words is used: no chain, book or narrator.",
+        "",
+        table(["cluster size", "clusters", "members", "with one family", "median families", "most families"],
+              [(b, c, n, one, med, mx) for b, c, n, one, med, mx in fams]),
         "",
         f"{nsite:,} sites in {ncl:,} clusters, {nrow:,} rows.",
         "",
@@ -335,15 +362,29 @@ def s_sites(d: Data) -> str:
         "",
         table(["class", "rows", "sites"], cls),
         "",
-        f"**Partial alignment.** {nv[1]:,} of {nv[0]:,} text members got readings. {tot_low:,} of {tot_n:,} "
-        f"({pct(tot_low, tot_n)}) align under half their words: a cluster built by single link can hold a short "
-        f"saying and a long composite text that contains it, and with one base for the cluster the rest of the "
-        f"long text is `fragment`. This is the main limit of 3a's alignment (D147); alignment spaces per text "
-        f"family inside a cluster are the follow-up.",
+        f"**Partial alignment.** {nv[1]:,} of {nv[0]:,} text members got readings. Of the {in_fam:,} members in a "
+        f"family of two or more, {low_fam:,} ({pct(low_fam, in_fam)}) align under half their words to their family's "
+        f"consensus (3a's first alignment, one base per cluster, left 30.3% of all members so). {alone:,} members "
+        f"are a family of their own: no other member of their cluster shares enough of their words, so they have no "
+        f"family-level sites and meet the others only across families ({alone_x:,} of them share at least one passage "
+        f"with their cluster's anchor family there). Counting them as unaligned, "
+        f"{low_all:,} of {tot_n:,} ({pct(low_all, tot_n)}).",
         "",
-        table(["cluster size", "clusters", "members", "under half aligned", "median share aligned",
-               "with a divergent stretch"],
-              [(b, c, n, f"{lo:,} ({pct(lo, n)})", med, dv) for b, c, n, lo, med, dv in part]),
+        table(["cluster size", "clusters", "members", "in a family of 2+", "under half aligned",
+               "median share aligned", "a family of their own", "either", "with a divergent stretch"],
+              [(b, c, n, f, f"{lo:,} ({pct(lo, f)})", med, al, f"{ei:,} ({pct(ei, n)})", dv)
+               for b, c, n, f, lo, med, al, ei, dv in part]),
+        "",
+        f"**Across families** (level `cluster`). In the {xcl[0]:,} clusters with two or more families, the largest "
+        f"family's consensus is the anchor; every other family's consensus is compared with it passage by passage "
+        f"(repeated local alignments anchored on shared content words, so the same things listed in another order "
+        f"are still met), and its members are carried onto the anchor through their own family's alignment. "
+        f"{xcl[1]:,} of the {xcl[2]:,} members outside the anchor family share at least one passage with it. "
+        f"{xs[0]:,} sites where families read differently, in {xs[2]:,} clusters, {xs[1]:,} rows (a carried member "
+        f"has rows only inside the passages its family shares). This is where 3b compares different companions' "
+        f"versions of one saying; the gold set's «تربتها» is one such site (section 10a).",
+        "",
+        table(["class across families", "rows", "sites"], xcls),
     ])
 
 
@@ -420,7 +461,7 @@ def s_gold() -> str:
     return "\n".join(lines)
 
 
-def s_bench() -> str:
+def s_bench(d: "Data | None" = None) -> str:
     if not BENCH.exists():
         return "## 10b. The test bench\n\nNot run (`make bench`)."
     r = json.loads(BENCH.read_text(encoding="utf-8"))
@@ -429,6 +470,12 @@ def s_bench() -> str:
     sh = [(k, v["n"], v["recovered"], v["clean"], v["untestable"]) for k, v in sorted(r.get("shared_readings", {}).items())]
     alt = r.get("alternative_last_chain", {})
     cl = r.get("clusters", {})
+    fa = r.get("families", {})
+    ax = r.get("across_families", {})
+    trs = r.get("traditions", {})
+    forg = r.get("forgeries", {})
+    big = r.get("big_reports_versions", [])
+    sz = r.get("shared_readings_by_size", {})
     lines = [
         "## 10b. The test bench",
         "",
@@ -437,6 +484,21 @@ def s_bench() -> str:
         "changes drift down every edge at the rates measured on the corpus; compilers cut, join chains, designate "
         "or not, refer back with «مثله»/«نحوه», and editions add noise. The truth is shipped in `bench/truth`; "
         "`make bench` regenerates everything from `bench/params.json` and scores it (`bench/result.json`).",
+        "",
+        f"**What it holds** (D156). {sum(trs.values()):,} traditions: {trs.get('plain', 0)} plain ones (reports with "
+        f"8-60 chains in 4+ books), {trs.get('big', 0)} big reports ({', '.join(map(str, big))} versions), "
+        f"{trs.get('sibling', 0)} siblings (another real chain tree and companion carrying a plain tradition's "
+        f"saying, drifted at the root by 4 to 48 edges' worth of change) and {trs.get('composite', 0)} composites "
+        f"(a real text of their own with a plain tradition's saying inside it). Plain traditions come in meaning "
+        f"groups of one to four sayings, the sayings of a group taken from one real meaning group's different "
+        f"clusters, so their words are related; a sibling or a composite sits in its partner's group. Besides the "
+        f"word-level changes (at the rates measured inside the corpus's families), passages are swapped or "
+        f"reworded on some edges, and now and then a narrator retells the whole text in his own words (narration "
+        f"by meaning: the variation between families, at a rate that brings the bench's share of members that "
+        f"are a family of their own close to the corpus's). Planted forgeries, "
+        + ", ".join(f"{k} {v}" for k, v in sorted(forg.items()))
+        + ": enough for 3b to give each type's detection rate with a 95% interval of at most ±9 points "
+        "(3a only carries them through; invented strands are undetectable by design).",
         "",
         table(["kind", "versions", "recovered"], kinds),
         "",
@@ -451,22 +513,73 @@ def s_bench() -> str:
                   f"construction, since the meeting narrator is above every chain.", ""]
     lines += [
         f"References resolved correctly: {r.get('references', {}).get('resolved_correctly', 0):.1%} of "
-        f"{r.get('references', {}).get('n', 0)}. Text clusters: pair precision "
-        f"{cl.get('pairs_precision', 0):.1%}, recall {cl.get('pairs_recall', 0):.1%} over "
-        f"{cl.get('text_members', 0)} members. Editorial noise: {r.get('noise', {}).get('identical_pairs', 0)} "
+        f"{r.get('references', {}).get('n', 0):,}. Editorial noise: {r.get('noise', {}).get('identical_pairs', 0):,} "
         f"pairs whose texts differ only by noise, {r.get('noise', {}).get('sites_where_they_differ', 0)} sites "
         f"where they differ.",
         "",
+        f"**Grouping**, against the sayings: two versions belong together when they carry one saying (a sibling "
+        f"carries its partner's). Over the {cl.get('text_members', 0):,} versions grouped by their words, "
+        f"{cl.get('pairs_same_saying', 0):,} pairs carry one saying and {cl.get('pairs_together', 0):,} pairs share "
+        f"a cluster: pair precision **{cl.get('pairs_precision', 0):.1%}**, recall **{cl.get('pairs_recall', 0):.1%}** "
+        f"(the corpus's own calibration, section 7: 97.7% and 85.6%; retold versions are what leave a cluster). "
+        f"Of the pairs across a sibling and its partner, {cl.get('sibling_pairs_together', 0):.1%} share a cluster "
+        f"(the most drifted siblings leave it). A composite and the saying it contains are their own row, neither "
+        f"right nor wrong together: {cl.get('composite_pairs_together', 0):.1%} of those pairs share a cluster. "
+        f"{cl.get('not_grouped_by_text', 0):,} versions with words of their own are in no cluster by their words "
+        f"(texts too short or too cut to group); they count against nothing above and are listed here instead.",
+        "",
+        f"**Families**, against the traditions (one chain tree and companion each): {fa.get('families', 0):,} "
+        f"families over {fa.get('members', 0):,} members; {fa.get('purity', 0):.1%} of members are in a family "
+        f"whose most common tradition is theirs, and {fa.get('tradition_in_its_largest_family', 0):.1%} of a "
+        f"tradition's members in a cluster sit in its largest family there. A sibling or a composite in its "
+        f"partner's cluster (one row per pair):",
+        "",
+        table(["", "one family", "met across families", "not met", "neither family the anchor",
+               "different clusters"],
+              [(k, *(ax.get(k, {}).get(c, 0) for c in ("one family", "met across families", "not met",
+                                                         "neither family the anchor", "different clusters")))
+               for k in ("sibling", "composite")]),
+        "",
+        f"Where a composite meets its partner across families, the median share of the partner's saying carried "
+        f"onto the anchor is {ax.get('composite_saying_carried_median') or 0:.0%}.",
+        "",
+    ]
+    pa_ = r.get("partial_alignment", {})
+    if pa_:
+        corp = {}
+        if d is not None:
+            corp = dict((b_, (e, dv)) for b_, e, dv in d.q("""
+                WITH c AS (SELECT cv.*, count(*) OVER (PARTITION BY cluster_id) AS csize FROM cov cv WHERE n_tok > 0)
+                SELECT CASE WHEN csize < 10 THEN '2-9' WHEN csize < 50 THEN '10-49' WHEN csize < 200 THEN '50-199'
+                       ELSE '200+' END, avg((family_size = 1 OR n_aligned / greatest(n_tok, 1) < 0.5)::INT),
+                       avg((divergent > 0)::INT)
+                FROM c GROUP BY 1"""))
+        lines += [
+            "How hard the bench is against the corpus: the share of members a family of their own or aligned on "
+            "under half their words (section 8), by cluster size.",
+            "",
+            table(["cluster size", "bench members", "bench: own family or under half", "corpus: own family or under half"],
+                  [(b_, pa_[b_].get("members", 0), pa_[b_].get("either_share", 0), corp.get(b_, (None, None))[0])
+                   for b_ in ("2-9", "10-49", "50-199", "200+") if b_ in pa_]),
+            "",
+        ]
+    lines += [
         "Planted readings: a reading planted on one edge must be shared by exactly the versions below that edge. "
         "*Recovered*: those versions hold one reading at the site; *clean*: no version outside them holds it; "
         "*untestable*: the planted change was overwritten below or fell in a stretch no two versions share.",
         "",
         table(["class", "planted", "recovered", "clean", "untestable"], sh),
         "",
-        f"All planted readings recovered: {r.get('shared_readings_all', 0):.1%}. The class given to a planted "
-        f"change agrees with the planted class {r.get('class_agreement', 0):.1%} of the time. Planted forgeries "
-        f"(for 3b; 3a only carries them through): "
-        + ", ".join(f"{k} {v}" for k, v in sorted(r.get("forgeries", {}).items())) + ".",
+        f"All planted readings recovered: {r.get('shared_readings_all', 0):.1%} "
+        f"(big reports {sz.get('big reports', {}).get('correct', 0):.1%} of {sz.get('big reports', {}).get('n', 0):,}, "
+        f"the others {sz.get('the others', {}).get('correct', 0):.1%} of {sz.get('the others', {}).get('n', 0):,}). "
+        f"The class given to a planted change agrees with the planted class {r.get('class_agreement', 0):.1%} of "
+        f"the time. These are the changes a family can show: two carriers and a version without the change in one "
+        f"family. {r.get('shared_readings_between_families', {}).get('n', 0):,} changes instead set whole families "
+        f"apart (a retelling below the change took its carriers, or the others, into another family); on the "
+        f"cluster level's sites {r.get('shared_readings_between_families', {}).get('recovered', 0):.1%} of them are "
+        f"recovered: a family is compared with the anchor family only, its members only inside the passages it "
+        f"shares with it, and by each family's most common reading (D157).",
     ]
     return "\n".join(lines)
 
@@ -477,9 +590,10 @@ def s_labels() -> str:
     except FileNotFoundError:
         return "## 11. Meaning labels\n\nNo labels yet."
     cls = [(c, v["labelled"], v["same"], v["changed"], v["unsure"], v["p_changed"],
-            f"{v['ci95'][0]:.0%}–{v['ci95'][1]:.0%}" if v.get("ci95") else "", v["p_changed_population"])
+            f"{max(0.0, v['ci95'][0]):.0%}–{v['ci95'][1]:.0%}" if v.get("ci95") else "", v["p_changed_population"])
            for c, v in r["classes"].items() if v["labelled"]]
-    agr = [(k, v["items"], v["agree"], v["kappa"]) for k, v in {**r["agreement"], **r["family_agreement"]}.items()]
+    agr = [(k, v["items"], v["agree"], "" if v["kappa"] is None else f"{v['kappa']:.2f}")
+           for k, v in {**r["agreement"], **r["family_agreement"]}.items()]
     fam = {}
     for p, n in r["producers"].items():
         fam[LB.role(p)] = fam.get(LB.role(p), 0) + n
@@ -517,16 +631,11 @@ def s_limits() -> str:
     return "\n".join([
         "## 12. Known limits",
         "",
-        "- **Heterogeneous clusters.** One base per cluster leaves the parts of a long composite text that the "
-        "base lacks as `fragment` (section 8; D147).",
-        "- **Conventions the parser does not read** (D148): a text given before its chain, with a later block "
-        "«كل هؤلاء سمعوه» (Ibn Khuzayma's habit) is two versions, the first without a chain; «فذكر حديث الخط» names "
-        "a text in another record by its subject; «زاد يحيى بن حبيب: …» inside a text is kept as text; «لم يقل "
-        "أحمد …» and narrator remarks such as «شبابة ثقة» or «وهم أبو قطن» are remarks, not stated differences.",
-        "- **Gold failures** listed in section 10a, both from the same limit: Ḥudhayfa's «تربتها» and al-Bukhārī's "
-        "inner cut in the tashahhud sit in large clusters whose base is another text family (Jābir's five things; "
-        "the tashahhud with the khuṭbat al-ḥāja), so those versions are fragments there and the passage is not a "
-        "site for them yet.",
+        "- **Across families, only against the anchor.** Every family is compared with the largest family's "
+        "consensus; a passage two smaller families share and the anchor lacks is no cluster-level site (D157). A "
+        "member that is a family of its own has no family-level sites at all (section 8).",
+        "- **A convention the parser does not read** (D148): «فذكر حديث الخط» names a text in another record by its "
+        "subject; it stays an unresolved reference.",
         "- **Labels by a subagent can slip.** One batch of 150 had a stretch where each label sat on the next "
         "item's key; the session's check caught it and the batch was labelled again with the marked words echoed "
         "beside each label (D143).",
@@ -541,7 +650,7 @@ def build(out: Path = OUT) -> str:
         "",
         "*Generated by `make text` (`itibar.text.report`) from `out/texts.parquet`, `out/units.parquet`, "
         "`out/sites.parquet` and `out/coverage.parquet`; the gold set, the bench and the labels as named in each "
-        "section. DECISIONS D124–D156.*",
+        "section. DECISIONS D124–D157.*",
         "",
         "What 3a builds: every text of the corpus as a version tied to the chain that carries it, with what each "
         "token is; clusters of versions that are one saying, found from their words alone; and, inside each "
@@ -549,7 +658,7 @@ def build(out: Path = OUT) -> str:
         "every chain figure below is a count (D145). 3b runs those comparisons.",
         "",
         s_versions(d), "", s_attribution(d), "", s_references(d), "", s_segments(d), "", s_collections(d), "",
-        s_morph(), "", s_units(d), "", s_sites(d), "", s_branches(d), "", s_gold(), "", s_bench(), "",
+        s_morph(), "", s_units(d), "", s_sites(d), "", s_branches(d), "", s_gold(), "", s_bench(d), "",
         s_labels(), "", s_limits(), "",
     ]
     text = "\n".join(parts)

@@ -72,9 +72,11 @@ class Rec:
 
 _STRONG = set(N.normalize_text("حدثنا وحدثنا حدثني وحدثني أخبرنا وأخبرنا أخبرني وأخبرني أنبأنا وأنبأنا ح ثنا "
                                "وثنا وحدثناه وحدثنيه حدثناه حدثنيه وأخبرناه أخبرناه").split())
+_NA = set(N.normalize_text("نا ونا أنا وأنا ثنا وثنا أخبرناه أنبأنا").split())
 _LEAD = set(N.normalize_text("ح و وحدثنا حدثنا وحدثني حدثني وأخبرنا أخبرنا أخبرني وأخبرني قال وقال ثنا نا وثنا "
                              "ونا أنا وأنا أنبأنا وأنبأنا وحدثناه وحدثنيه حدثناه حدثنيه وحدثنيهما وأخبرناه وأخبرنيه "
-                             "قالا وبه به وبإسناده قال وحدثناهما وحدثناها").split())
+                             "قالا وبه به وبإسناده قال وحدثناهما وحدثناها أخبرناه أخبرنيه أنبأناه وأنبأناه "
+                             "أنبأنيه ثناه فحدثناه حدثناهما أخبرناهما فيما وهذا وذلك").split())
 
 
 def gap_kind(text: str) -> str:
@@ -162,6 +164,8 @@ def _trim_lead(toks: list[N.Tok]) -> list[N.Tok]:
 
 
 _NAME_HEADS = {"عبد", "ابو", "ام", "بن", "بنت"}
+# relay words a chain's own stretch may hold besides names («عن أبيه عامر بن ربيعة يخبره عن النبي ﷺ»)
+_RELAY = set(N.normalize_text("يخبره يحدثه يرفعه يرويه يسنده أبيه أمه جده عمه خاله أخيه مولاه").split())
 
 
 def _head_cut(w: str, k: int, want: list[str], mt: list[str]) -> bool:
@@ -305,14 +309,32 @@ def split(rec: Rec, ctx: dict) -> list[dict]:
     allm = pre + post
     text_after = pre[-1] if pre and post else None
     pre_set = set(pre)
+    taken: set[int] = set()
+    post_set0 = set(post)
     for sid, rawis in rec.chains:
         needle = [r for p, r in enumerate(rawis) if p >= 1 and r not in gaps]
         got = _align(needle, ments, allm, barrier, text_after, soft) if allm else []
+        if got and set(got) <= taken:
+            # every name it matched belongs to an earlier chain (another compiler's copy of one chain, or the lower
+            # part of a longer one): if the record writes these narrators out again after the text, as fully, this
+            # chain is that later run («… . وحدثنا <the same narrators> بمثله»); a chain named once stays put
+            used_here = set(got)
+            again = _align(needle, ments, [i for i in allm if i not in used_here], barrier, text_after, soft)
+            if len(again) == len(got) and all(i in post_set0 for i in again):
+                got = again
+        taken.update(got)
         if not got:
             aligned[sid], where[sid] = [], "unaligned"
         else:
             aligned[sid] = got
             where[sid] = "pre" if got[-1] in pre_set else "post"
+            # «… فقال: أمراء الأجناد: عمرو بن العاص، وخالد بن الوليد … كل هؤلاء سمعوه من النبي ﷺ» (Ibn Khuzayma,
+            # b10#649): a chain named before the text whose companion is named only inside it carries the text (D148)
+            # — only when that last name is the chain's companion and no transmission word comes between
+            if where[sid] == "post" and len(got) > 1 and all(i in pre_set for i in got[:-1]) \
+                    and ments[got[-1]][0] == rawis[-1] and not (
+                    set(N.cmp_tokens(N.tokens(nass[ments[got[-2]][2]:ments[got[-1]][1]]))) & (_STRONG | _NA)):
+                where[sid] = "pre"
 
     # ---- blocks after the text
     post_chains = [sid for sid, _ in rec.chains if where[sid] == "post"]
@@ -454,11 +476,40 @@ def split(rec: Rec, ctx: dict) -> list[dict]:
             if m:
                 des_gap = (S.designation_text(m.group("rest")), ments[i][2])
                 break
+    # a text before its chain (D148): «… إلا أن يجيء من مغيبه. حدثناه الدورقي، ثنا عثمان بن عمر …» (Ibn Khuzayma),
+    # «… أخبرناه أبو عبد الله الحافظ … فذكره» (al-Bayhaqī). The verb's pronoun points back at the text; when the
+    # text has no chain of its own and the block after the verb has no words of its own, that block's chains are
+    # the text's chains, and the block keeps no chain (it stays a version, «chain_of_text», pointing at the text).
+    # «فذكره» closing the block points back at the text as well («… ولا يبعن في دين. أخبرنا أبو بكر الأصبهاني … ثنا
+    # سفيان، فذكره»).
+    resumed = None
+    if blocks and not main_chains and rec.chains:
+        tail = [t for t in N.tokens(nass[max(ts, te - 80):te]) if t.kind == "word" and t.cmp]
+        verb = bool(L.RESUMPTIVE.search(" " + " ".join(t.cmp for t in tail) + " "))
+        b0 = blocks[0]
+        probe = make(1, b0["chains"], b0["seg_from"], b0["seg_to"], "post", b0["ments"])
+        # no words of its own: nothing but the chain and names («… أن عبد الله بن عمرو قال: فذكره»), never a text
+        # of its own however short («… قال: وجدت مائة دينار في عهد رسول الله، فذكر الحديث»: another report)
+        own = set(probe["tok_cmp"]) - name_words - S._FORMULAISH - S._NAME_LINKS - _LEAD
+        bare = probe["kind"] in ("no_text", "similar_to") or len(own - _RELAY) <= 1    # one: a name part unmarked
+        if not probe["notes"] and bare and (verb or probe["cut_end"]):
+            resumed = b0
     k = 0
-    main = make(k, main_chains, ts, te, "main", mm, des_gap)
+    if resumed is not None:
+        main = make(k, resumed["chains"], ts, te, "main", resumed["ments"], des_gap)
+    else:
+        main = make(k, main_chains, ts, te, "main", mm, des_gap)
     out.append(main)
     k += 1
     for b in blocks:
+        if b is resumed:
+            v = make(k, [], b["seg_from"], b["seg_to"], "post", b["ments"])
+            v.update({"kind": "no_text", "no_text_reason": "chain_of_text", "ref_family": "implicit",
+                      "tok_cmp": [], "tok_seg": [], "tok_start": [], "tok_end": [], "tok_ana": [], "tok_quran": []})
+            v["_ref_local"] = main["version_id"]
+            out.append(v)
+            k += 1
+            continue
         des = None
         for i in b["ments"][:-1]:
             if gkind.get(i) == "designation":
@@ -610,12 +661,38 @@ def _names_match(named: str, chain_words: frozenset) -> bool:
 
 # ---------------------------------------------------------------- book copies (step 6)
 
+COPY_MIN_OVERLAP = 0.3   # share of the shorter text's words a copy must hold, unless its chain matches in full
+COPY_MIN_ROUTE = 0.5     # share of the route after the earlier compiler a copy's chain must share
+COPY_JOINT = 1.2         # route share + word share a copy with a partial chain must reach
+COPY_SAME_TEXT = 0.9     # Dice at which a text of 10 words or more is the same text, whatever the chain's parse
+
+
+def _overlap(a: list[str], b: list[str]) -> float:
+    from collections import Counter
+    m = min(len(a), len(b))
+    return sum((Counter(a) & Counter(b)).values()) / m if m else 0.0
+
+
 def book_copies(vs: list[dict], chain_rawis: dict[int, tuple[int, ...]]) -> dict:
+    """Link a version to the instance of an earlier book its chain runs through (D133).
+
+    The candidates are the earlier book's versions in the same meaning group whose chain starts with the earlier
+    compiler's teacher in this chain. The route after the earlier compiler is compared with each candidate's chain
+    after its compiler: the share of narrators they have in common, out of the longer of the two, a break or unnamed
+    placeholder in one matching any narrator of the other (a mursal instance of a connected route). A candidate is linked when its chain is the same, or when
+    it shares at least half the route and route share plus the share of the shorter text's words it holds reaches
+    1.2 (a strong route needs fewer words; all the words, for a text of one or two words, with four fifths of the
+    route), or when the two texts are the same text (Dice 0.9 or more over
+    10 words or more: a chain misparsed in one book does not hide its copy); the best is the one with the highest
+    route share plus Dice. A shared teacher alone never makes a copy: a prolific teacher passes on many
+    reports, and short formulas («المرء مع من احب») recur across them. Hand checks are in DECISIONS (D133).
+    """
     p = paths.OUT_DIR / "network" / "chains.parquet"
     for v in vs:
-        v.update({"copy_of": None, "copy_book": None, "copy_identical": None, "copy_sim": None})
+        v.update({"copy_of": None, "copy_book": None, "copy_identical": None, "copy_sim": None, "copy_chain": None})
     if not p.exists():
         return {"available": False}
+    placeholders = set(grades.load().placeholders)
     t = pq.read_table(p, columns=["sanad_id", "passage_pos", "passage_rawi", "passage_book"]).to_pydict()
     passage = {int(s): (int(pp), int(pr), int(pb)) for s, pp, pr, pb in
                zip(t["sanad_id"], t["passage_pos"], t["passage_rawi"], t["passage_book"]) if pb is not None}
@@ -623,7 +700,20 @@ def book_copies(vs: list[dict], chain_rawis: dict[int, tuple[int, ...]]) -> dict
     for v in vs:
         if v["group_id"] is not None and v["tok_cmp"]:
             by_gb[(v["group_id"], v["book_id"])].append(v)
-    n = same = 0
+
+    def route(r) -> tuple[tuple[int, ...], frozenset, int]:
+        r = tuple(r)
+        return r, frozenset(x for x in r if x not in placeholders), sum(x in placeholders for x in r)
+
+    def route_share(a: frozenset, pa: int, b: frozenset, pb: int) -> float:
+        """Narrators in common out of the longer route; a break or unnamed placeholder matches any one narrator, but
+        a partial match needs two named narrators in common (one, for a route of one) beside it."""
+        if len(a & b) < min(2, len(a), len(b)):
+            return 0.0
+        hit = len(a & b) + min(pb, len(a - b)) + min(pa, len(b - a))
+        return hit / max(len(a) + pa, len(b) + pb, 1)
+
+    n = same = full_n = 0
     for v in vs:
         if not v["tok_cmp"] or v["group_id"] is None:
             continue
@@ -632,23 +722,42 @@ def book_copies(vs: list[dict], chain_rawis: dict[int, tuple[int, ...]]) -> dict
         for s in own:
             if s not in passage:
                 continue
-            pos, rid, pbook = passage[s]
-            rawis = chain_rawis.get(s, ())
-            teacher = rawis[pos + 1] if pos + 1 < len(rawis) else None
+            pos, _rid, pbook = passage[s]
+            rest, rest_set, rest_ph = route(chain_rawis.get(s, ())[pos + 1:])
+            if not rest:
+                continue
             for c in by_gb.get((v["group_id"], pbook), []):
-                cr = [chain_rawis.get(x, ()) for x in (c["attrib_chains"] or c["chains"])]
-                if teacher is not None and not any(len(r) > 1 and r[1] == teacher for r in cr):
+                if c is v:
                     continue
+                share, full = 0.0, False   # share 0: no chain of the candidate shares the route
+                for x in (c["attrib_chains"] or c["chains"]):
+                    r, r_set, r_ph = route(chain_rawis.get(x, ())[1:])
+                    if not r or r[0] != rest[0]:
+                        continue
+                    full = full or r == rest
+                    share = max(share, 1.0 if r == rest else route_share(rest_set, rest_ph, r_set, r_ph))
+                if share == 0.0:
+                    continue
+                m = min(len(v["tok_cmp"]), len(c["tok_cmp"]))
+                ov = _overlap(v["tok_cmp"], c["tok_cmp"])
                 sim = _dice(v["tok_cmp"], c["tok_cmp"])
-                if best is None or sim > best[0]:
-                    best = (sim, c, pbook)
+                text_ok = v["tok_cmp"] == c["tok_cmp"] or (ov == 1.0 and share >= 0.8) or \
+                    (m >= 3 and ov >= COPY_MIN_OVERLAP and share + ov >= COPY_JOINT)
+                same_text = m >= 10 and sim >= COPY_SAME_TEXT
+                if not (full or same_text or (text_ok and share >= COPY_MIN_ROUTE)):
+                    continue
+                key = (share + sim, full, sim)
+                if best is None or key > best[0]:
+                    best = (key, c, pbook)
         if best is not None:
-            sim, c, pbook = best
+            (_score, full, sim), c, pbook = best
             v.update({"copy_of": int(c["version_id"]), "copy_book": int(pbook),
-                      "copy_identical": v["tok_cmp"] == c["tok_cmp"], "copy_sim": round(float(sim), 4)})
+                      "copy_identical": v["tok_cmp"] == c["tok_cmp"], "copy_sim": round(float(sim), 4),
+                      "copy_chain": "full" if full else "partial"})
             n += 1
             same += int(v["tok_cmp"] == c["tok_cmp"])
-    return {"available": True, "linked": n, "identical": same}
+            full_n += int(full)
+    return {"available": True, "linked": n, "identical": same, "full_chain": full_n}
 
 
 def _dice(a: list[str], b: list[str]) -> float:
@@ -676,6 +785,7 @@ SCHEMA = [
     ("notes", pa.string()), ("cut_end", pa.bool_()), ("cut_inner", pa.int16()), ("n_doubt", pa.int16()),
     ("lacuna", pa.int16()), ("no_text_reason", pa.string()), ("companions", pa.list_(pa.string())),
     ("copy_of", pa.int64()), ("copy_book", pa.int32()), ("copy_identical", pa.bool_()), ("copy_sim", pa.float32()),
+    ("copy_chain", pa.string()),
     ("compiler", pa.string()),
 ]
 

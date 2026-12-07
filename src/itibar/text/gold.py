@@ -14,7 +14,8 @@ An entry names a meaning group and states what the text layer must reproduce:
   version's cluster holds at least n versions;
 - `sites`: each with an `anchor` {version, has}: the sites where that version's covered reading overlaps the
   phrase's tokens. Over all of them: `same` versions hold the anchor's reading, `differ` versions hold another
-  covered reading, `coverage` {version: value}, `cls` {version: class}.
+  covered reading, `coverage` {version: value}, `cls` {version: class}. `level` (default `family`) picks the
+  alignment: `family`, inside the anchor's text family, or `cluster`, across the families of its cluster (D157).
 
 An entry may list `known`: {check-name prefix: reason} for checks the layer is known to fail; they are reported
 with the reason and not asserted (tests/test_text_gold.py asserts every other check, and that each known failure
@@ -23,7 +24,9 @@ still fails, so a fix is noticed).
 Version ids are hadith_id * 100 + block, the same on the corpus and on the CI fixture (which carries the gold groups
 whole). An entry or check marked `corpus_only: true` depends on groups outside the fixture and is skipped there;
 `clusters_corpus_only: true` skips only an entry's cluster and report checks there (word weights are idf over the
-run's grouped versions, so a borderline pair can fall on the other side of θ on the small fixture)."""
+run's grouped versions, so a borderline pair can fall on the other side of θ on the small fixture); a site marked
+`corpus_only: true` is skipped there for the same reason (families come from the same weights, and a cluster-level
+site needs one of its families to be the anchor)."""
 
 from __future__ import annotations
 
@@ -76,7 +79,7 @@ class Outputs:
         clusters = sorted({r["cluster_id"] for r in u})
         cl = ",".join("'" + c + "'" for c in clusters) or "''"
         s = con.sql(f"SELECT site_id, cluster_id, site_no, version_id, coverage, reading_id, reading_cmp, cls, "
-                    f"tok_from, tok_to FROM read_parquet('{out / 'sites.parquet'}') WHERE cluster_id IN ({cl})"
+                    f"tok_from, tok_to, level FROM read_parquet('{out / 'sites.parquet'}') WHERE cluster_id IN ({cl})"
                     ).to_arrow_table().to_pylist()
         self.sites: dict[str, dict[int, dict]] = {}
         for r in s:
@@ -175,8 +178,11 @@ def check(entry: dict, o: Outputs, fixture: bool = False) -> list[tuple[str, boo
             put(f"site {k}: «{a['has']}» in {av}", False, "phrase not in the anchor's tokens")
             continue
         cid = o.cluster(av)
+        level = st.get("level", "family")
+        if fixture and st.get("corpus_only"):
+            continue
         rel = [rows for rows in o.sites.values()
-               if av in rows and rows[av]["coverage"] == "covered" and rows[av]["reading_cmp"]
+               if av in rows and rows[av]["level"] == level and rows[av]["coverage"] == "covered" and rows[av]["reading_cmp"]
                and rows[av]["tok_from"] <= span[1] and rows[av]["tok_to"] >= span[0]
                and rows[av]["cluster_id"] == cid]
         put(f"site {k}: «{a['has']}» is a site in {cid}", bool(rel), f"{len(rel)} sites")

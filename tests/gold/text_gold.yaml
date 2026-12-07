@@ -112,21 +112,20 @@
 
 - id: g112-turbatuha
   group: 112
-  known:
-    'site 0:': >-
-      Ḥudhayfa's versions share the cluster with Jābir's five things but too few words in a row with its base
-      (Jābir's text) to align: they are fragments there, so the addition is not yet a site (one base per
-      cluster; D137, D138).
   why: >-
     The addition of a trusted narrator: Abū Mālik al-Ashjaʿī's version of Ḥudhayfa's hadith has «وجعلت تربتها لنا
     طهورا» where the other companions' versions have «وجعلت لي الأرض مسجدا وطهورا». Ḥudhayfa's and Jābir's versions
-    share one text cluster and are separate reports; the addition is a site where Ḥudhayfa's versions agree and
-    Jābir's differs.
+    share one text cluster and are separate reports, and separate text families: across the families of the
+    cluster (the passage Ḥudhayfa's text shares with Jābir's, D157) the addition is a site where Ḥudhayfa's versions
+    agree and Jābir's differs. On the CI fixture the word weights split group 112 into more families and neither of
+    these two is the largest (the anchor), so the cluster-level site is checked on the corpus only.
   same_cluster: [[32600, 6776900, 10654300, 19136600, 40045200]]
   same_report: [[6776900, 10654300, 19136600, 40045200]]
   other_report: [[32600, 19136600]]
   sites:
     - anchor: {version: 19136600, has: تربتها}
+      level: cluster
+      corpus_only: true
       same: [10654300, 40045200]
       differ: [32600]
 
@@ -161,12 +160,13 @@
   group: 112
   why: >-
     al-Bukhārī 3122 (b1#2906) gives only «أحلت لي الغنائم» from Jābir's five things, with no cut marker: a fragment.
-    For every passage it does not reach it is a fragment, never an omission.
+    For every passage it does not reach it is a fragment, never an omission. Its words alone put it in the
+    «أحمر وأسود» family (D157), so the passage is anchored on a member of that family (3881300).
   versions:
     290600: {kind: full, attrib_basis: single}
   same_cluster: [[290600, 42200]]
   sites:
-    - anchor: {version: 42200, has: نصرت بالرعب مسيرة شهر}
+    - anchor: {version: 3881300, has: بالرعب مسيرة شهر}
       coverage: {290600: fragment}
 
 - id: g112-bukhari-tahwil
@@ -270,10 +270,6 @@
 
 - id: g50-bukhari-inner-cut
   group: 50
-  known:
-    'site 0: 588000 is cut': >-
-      The tashahhud cluster (573 versions) aligns against a composite base (tashahhud with khuṭbat al-ḥāja);
-      this version shares too few words in a row with it and is a fragment throughout (D137, D138).
   why: >-
     al-Bukhārī 6230 (b1#5880): «فليقل: التحيات لله إلى قوله: الصالحين» — an inner cut. The words it skips are cut
     for it, not omitted.
@@ -441,3 +437,129 @@
     9000600: لفظ أحمد بن حنبل
   text_has:
     9000600: ويل للأعقاب من النار
+
+# ------------------------------------------------------------------ the conventions of D148
+
+- id: d148-said-not-named
+  group: 1708
+  corpus_only: true
+  why: >-
+    al-Bukhārī (b1#1856) closes «لم يقل الصلت: أظنه يعني رمضان»: al-Ṣalt, a narrator of the record, did not say
+    «I think he meant Ramaḍān». A stated difference (omission), not text.
+  notes:
+    185600: [{type: omission, text: أظنه يعني رمضان}]
+  text_lacks:
+    185600: أظنه يعني رمضان
+
+- id: d148-said-not-unmentioned
+  group: 307
+  corpus_only: true
+  why: >-
+    al-Bukhārī (b1#5935), Jābir's marriage: «لم يقل ابن عيينة، ومحمد بن مسلم، عن عمرو: بارك الله عليك». The
+    narrators named are not in the record's chain; the colon closes their names, and «بارك الله عليك» is what they
+    did not say.
+  notes:
+    593500: [{type: omission, text: بارك الله عليك}]
+  text_has:
+    593500: فتزوجت امرأة تقوم عليهن
+
+- id: d148-said-not-two-colons
+  group: 914
+  corpus_only: true
+  why: >-
+    al-Bukhārī (b1#6177), Saʿd's handkerchiefs: «لم يقل شعبة، وإسرائيل: عن أبي إسحاق: والذي نفسي بيده» — the
+    second colon closes the chain they are quoted with; the oath is the omitted wording.
+  notes:
+    617700: [{type: omission, text: والذي نفسي بيده}]
+  text_has:
+    617700: لمناديل سعد في الجنة خير منها
+  text_lacks:
+    617700: لم يقل شعبة
+
+- id: d148-added-named
+  group: 319
+  why: >-
+    Ibn Khuzayma (b10#449): «إنما الأعمال بالنية، زاد يحيى بن حبيب: وإنما لامرئ ما نوى» — the words one narrator
+    adds are his stated difference, not the text.
+  notes:
+    6360800: [{type: addition, text: وإنما لامرئ ما نوى}]
+  text_lacks:
+    6360800: لامرئ ما نوى
+
+- id: d148-added-inline
+  group: 3963
+  corpus_only: true
+  why: >-
+    Ibn ʿAsākir (b303#29842) merges two chains and marks one narrator's words inside the text: «أتاني جبريل - زاد
+    محمد: فأخذ بيدي، وقالا: - فأراني الباب الذي تدخل منه أمتي الجنة». The addition is a stated difference and the
+    text resumes after the closing dash.
+  notes:
+    60564900: [{type: addition, text: فأخذ بيدي}]
+  text_has:
+    60564900: فأراني الباب الذي تدخل منه أمتي الجنة
+  text_lacks:
+    60564900: فأخذ بيدي
+
+- id: d148-added-then-agreed
+  group: 954
+  corpus_only: true
+  why: >-
+    Muslim (b2#5091): «كأنه كبش أملح، زاد أبو كريب: فيوقف بين الجنة والنار، واتفقا في باقي الحديث، فيقاليا
+    أهل الجنة …» (the source runs «فيقال يا» together) — the text resumes after «واتفقا في باقي الحديث».
+  notes:
+    1212200: [{type: addition, text: فيوقف بين الجنة والنار}]
+  text_has:
+    1212200: أهل الجنة هل تعرفون هذا
+
+- id: d148-verdict-remark
+  group: 50
+  why: >-
+    al-Dāraquṭnī (b20#1160), the tashahhud: «… فاقعد. شبابة ثقة، وقد فصل آخر الحديث جعله من قول ابن مسعود»: a
+    narrator's grade after his name opens the compiler's remark.
+  segments:
+    11529700: {remark: شبابة ثقة}
+  text_lacks:
+    11529700: شبابة ثقة
+
+- id: d148-error-remark
+  group: 177
+  why: >-
+    al-Khaṭīb's Faṣl (b313#59): «… من النار. وهم أبو قطن عمرو بن الهيثم القطعي وشبابة في روايتهما …»: «وهم»
+    before a narrator, then «في روايتهما», names an error; a remark, not the text's «they».
+  segments:
+    65935500: {remark: وهم أبو قطن}
+  text_lacks:
+    65935500: وهم أبو قطن
+
+- id: d148-companions-in-text
+  group: 2616
+  corpus_only: true
+  why: >-
+    Ibn Khuzayma (b10#649): Abū ʿAbd Allāh al-Ashʿarī's report, then «من حدثك بهذا الحديث؟ فقال: أمراء الأجناد:
+    عمرو بن العاص، وخالد بن الوليد، ويزيد بن أبي سفيان، وشرحبيل بن حسنة، كل هؤلاء سمعوه من النبي ﷺ». The four
+    chains, each ending at a commander named only inside the text, carry the text before them.
+  versions:
+    6380800: {kind: full, attrib_basis: meeting}
+  text_has:
+    6380800: من مات على هذا مات على غير ملة محمد
+
+- id: d148-text-then-chain
+  group: 335
+  corpus_only: true
+  why: >-
+    Ibn Khuzayma (b10#1167) gives ʿĀʾisha's answer first («رواه كهمس … والجريري جميعا … قالت: لا، إلا أن يجيء
+    من مغيبه») and the chains after it, opened by «حدثناه الدورقي …»: the chains are the text's own, not a second
+    version without words.
+  versions:
+    6432600: {kind: full, attrib_basis: meeting}
+    6432601: {kind: no_text, no_text_reason: chain_of_text}
+
+- id: d148-text-then-akhbaranahu
+  group: 142
+  corpus_only: true
+  why: >-
+    al-Bayhaqī's Maʿrifa (b24#2276): «قد روينا في الحديث الثابت عن عبد الله بن عمرو … لا أفضل من ذلك.
+    أخبرناه أبو عبد الله الحافظ …»: the chain that follows with «أخبرناه» is the text's.
+  versions:
+    14346600: {kind: full, attrib_basis: meeting}
+    14346601: {kind: no_text, no_text_reason: chain_of_text}

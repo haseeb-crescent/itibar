@@ -139,6 +139,39 @@ def test_similar_to_resolves_to_the_preceding_hadith_in_the_book():
     assert b["ref_target"] == 100 and b["ref_how"] == "previous" and stats == {"previous": 1}
 
 
+# ---------------------------------------------------------------- book copies (D133)
+
+def test_book_copy_goes_to_the_instance_the_route_carries(tmp_path, monkeypatch):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from itibar import grades
+    gap = next(k for k, v in grades.load().placeholders.items() if v["role"] == "gap")
+    (tmp_path / "network").mkdir()
+    # later chains 1-3 run through the earlier compiler 50 (book 9) at position 1
+    pq.write_table(pa.table({"sanad_id": [1, 2, 3], "passage_pos": [1.0, 1.0, 1.0], "passage_rawi": [50.0] * 3,
+                             "passage_book": [9.0] * 3}), tmp_path / "network" / "chains.parquet")
+    monkeypatch.setattr(paths, "OUT_DIR", tmp_path)
+    chains = {1: (40, 50, 60, 61, 62, 63), 2: (40, 50, 60, 70, 71, 72), 3: (40, 50, 80, 81, 82),
+              11: (50, 60, 61, 62, 63), 12: (50, 60, 64, 65, 66), 13: (50, 60, 70, gap), 14: (50, 80, gap)}
+    words = "لا ينكح المحرم ولا ينكح ولا يخطب".split()
+    story = "ارسل الي ابان فانكر ذلك وقال سمعت عثمان يقول".split() + words
+    mawquf = "كان يقول لا ينكح المحرم ولا يخطب علي نفسه".split()
+
+    def v(vid, book, chain, toks):
+        return {"version_id": vid, "book_id": book, "group_id": 5, "tok_cmp": toks, "chains": [chain],
+                "attrib_chains": [chain]}
+    later = [v(100, 3, 1, words), v(200, 3, 2, "تلك الايام التي نهانا عنها".split()), v(300, 3, 3, words)]
+    earlier = [v(11, 9, 11, story), v(12, 9, 12, mawquf), v(13, 9, 13, "تلك الايام التي نهانا عنها رسول الله".split()),
+               v(14, 9, 14, "قال مالك هي ايام التشريق".split())]
+    V.book_copies(later + earlier, chains)
+    # the whole chain matches: linked although its words hold a story around the saying (al-Muntaqa 440)
+    assert (later[0]["copy_of"], later[0]["copy_chain"]) == (11, "full")
+    # a break in the earlier book's chain stands for the narrator it leaves out (a mursal instance)
+    assert (later[1]["copy_of"], later[1]["copy_chain"]) == (13, "partial")
+    # part of the route in common but none of the words: another report of the same teacher, no copy
+    assert later[2]["copy_of"] is None
+
+
 # ---------------------------------------------------------------- coverage and shared readings (D137-D138)
 
 def seq(vid: int, text: str, cut_end: bool = False) -> A.Seq:
@@ -281,3 +314,90 @@ def test_analyzer_runs_from_the_pinned_database_alone(tmp_path):
     # camel_tools makes an empty ~/.camel_tools on import (unconditionally); nothing may be read or written in it
     home_dir = tmp_path / ".camel_tools"
     assert not home_dir.exists() or not any(home_dir.iterdir())
+
+
+# ---------------------------------------------------------------- the conventions of D148
+
+QUTAYBA = "حدثنا قتيبة ، حدثنا الليث ، عن نافع ، عن ابن عمر ، أن رسول الله ﷺ قال : "
+Q_NAMES = [("قتيبة", 20), ("الليث", 21), ("نافع", 22), ("ابن عمر", 951)]
+Q_CHAINS = [(201, (2, 20, 21, 22, 951))]
+
+
+def _one(text: str, names=Q_NAMES, chains=Q_CHAINS, head: str = QUTAYBA) -> dict:
+    import json
+    vs = V.split(rec(head + text, names, chains), CTX)
+    V.resolve(vs)
+    vs[0]["notes"] = [(n["type"], n["text"]) for n in json.loads(vs[0]["notes"] or "[]")]
+    return vs[0]
+
+
+def words(text: str) -> str:
+    return " ".join(cmp(text))
+
+
+def test_added_and_not_said_are_stated_differences():
+    v = _one("إنما الأعمال بالنية ، زاد الليث : وإنما لامرئ ما نوى")
+    assert v["notes"] == [("addition", words("وإنما لامرئ ما نوى"))]
+    assert cmp("لامرئ")[0] not in v["tok_cmp"]
+    # narrators the record does not mention, closed by a colon; what they did not say is the difference
+    v = _one("فبارك الله عليك . لم يقل ابن عيينة ، ومحمد بن مسلم ، عن عمرو : بارك الله عليك")
+    assert v["notes"] == [("omission", words("بارك الله عليك"))]
+    # «لم يقل ذلك» and a question after «قلت» are the text's own words
+    v = _one("وهو حينئذ منكر ، لم يقل ذلك إلا لينتفي منه")
+    assert not v["notes"] and cmp("لينتفي")[0] in v["tok_cmp"]
+    v = _one("فليلبسهما ، قلت : لم يقل ليقطعهما ؟ قال : لا")
+    assert not v["notes"] and cmp("ليقطعهما")[0] in v["tok_cmp"]
+
+
+def test_an_addition_inside_the_text_lets_the_text_resume():
+    v = _one("أتاني جبريل - زاد الليث : فأخذ بيدي ، وقالا : - فأراني الباب الذي تدخل منه أمتي")
+    assert v["notes"] == [("addition", words("فأخذ بيدي"))]
+    assert v["tok_cmp"][-3:] == cmp("تدخل منه أمتي") and cmp("بيدي")[0] not in v["tok_cmp"]
+    v = _one("كأنه كبش أملح زاد الليث فيوقف بين الجنة والنار واتفقا في باقي الحديث ، فيقال يا أهل الجنة")
+    assert [t for _, t in v["notes"]] == [words("فيوقف بين الجنة والنار")]
+    assert v["tok_cmp"][-3:] == cmp("يا أهل الجنة")
+
+
+def test_narrator_remarks_are_remarks():
+    names = [("قتيبة", 20), ("شبابة", 23), ("نافع", 22), ("ابن عمر", 951)]
+    head = "حدثنا قتيبة ، حدثنا شبابة ، عن نافع ، عن ابن عمر ، أن رسول الله ﷺ قال : "
+    chains = [(201, (2, 20, 23, 22, 951))]
+    v = _one("إذا قلت هذا فقد قضيت صلاتك . شبابة ثقة ، وقد فصل آخر الحديث", names, chains, head)
+    assert v["tok_cmp"][-2:] == cmp("قضيت صلاتك")
+    v = _one("ويل للأعقاب من النار . وهم أبو قطن عمرو بن الهيثم وشبابة في روايتهما")
+    assert v["tok_cmp"][-2:] == cmp("من النار")
+    v = _one("فذكرت ذلك له ، قال موسى بن هارون : وهم فيه مروان إنما هو عن حميد")
+    assert v["tok_cmp"][-3:] == cmp("فذكرت ذلك له")
+    # «رحمة» normalizes like «رحمه»: a sentence of the text is no scholar quoted
+    v = _one("وفيهم أهل طاعة الله ؟ قال : نعم ، ثم يصيرون إلى رحمة الله")
+    assert v["tok_cmp"][-3:] == cmp("إلى رحمة الله")
+    v = _one("فاتقوا النار ، قال الشافعي رحمه الله : وبهذا نأخذ")
+    assert v["tok_cmp"][-2:] == cmp("فاتقوا النار")
+
+
+def test_a_text_before_its_chain_owns_that_chain():
+    """Ibn Khuzayma's «… قالت: لا، إلا أن يجيء من مغيبه. حدثناه الدورقي …»: the chain after the text is the text's
+    own, and the block it opens has no words of its own (chain_of_text)."""
+    nass = ("روى كهمس ، عن عبد الله بن شقيق ، قال : قلت لعائشة : كان رسول الله ﷺ يصلي الضحى ؟ قالت : لا ، إلا أن "
+            "يجيء من مغيبه . حدثناه الدورقي ، ثنا عثمان بن عمر ، نا كهمس")
+    r = rec(nass, [("كهمس", 30), ("عبد الله بن شقيق", 31), ("عائشة", 952), ("الدورقي", 32), ("عثمان بن عمر", 33),
+                   ("كهمس", 30)], [(301, (10, 32, 33, 30, 31, 952))], book=10,
+            ms=nass.index("قال : قلت"), me=nass.index(" . حدثناه"))
+    vs = V.split(r, CTX)
+    V.resolve(vs)
+    assert [(v["kind"], v["chains"], v["no_text_reason"]) for v in vs] == [
+        ("full", [301], None), ("no_text", [], "chain_of_text")]
+    assert vs[0]["tok_cmp"][-3:] == cmp("يجيء من مغيبه")
+
+
+def test_chains_whose_companions_are_named_in_the_text_carry_it():
+    """«… فقال: أمراء الأجناد: عمرو بن العاص، وخالد بن الوليد، كل هؤلاء سمعوه من النبي ﷺ» (Ibn Khuzayma, b10#649)."""
+    nass = ("حدثنا إسماعيل ، حدثنا صفوان ، حدثنا أبو صالح ، عن أبي عبد الله ، قال : صلى رسول الله ﷺ بأصحابه ، فقال : "
+            "أتموا الركوع والسجود . قال أبو صالح : فقلت لأبي عبد الله : من حدثك بهذا الحديث ؟ فقال : أمراء الأجناد : "
+            "عمرو بن العاص ، وخالد بن الوليد ، كل هؤلاء سمعوه من النبي ﷺ")
+    r = rec(nass, [("إسماعيل", 40), ("صفوان", 41), ("أبو صالح", 42), ("أبي عبد الله", 43), ("أبو صالح", 42),
+                   ("أبي عبد الله", 43), ("عمرو بن العاص", 953), ("خالد بن الوليد", 954)],
+            [(401, (10, 40, 41, 42, 43, 953)), (402, (10, 40, 41, 42, 43, 954))], book=10)
+    vs = V.split(r, CTX)
+    assert [(v["kind"], v["chains"]) for v in vs] == [("full", [401, 402])]
+    assert vs[0]["tok_cmp"][:3] == cmp("صلى رسول الله")

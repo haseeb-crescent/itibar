@@ -5,7 +5,7 @@ Three steps, each its own command:
 
   params     (needs the full corpus and its text layer) -> bench/params.json: real chain trees from real reports
              (book layers included: a later compiler whose chain runs through an earlier one), their seed texts,
-             the narrators' and books' source rows, per-class change rates measured on real within-cluster
+             the narrators' and books' source rows, per-class change rates measured on real within-family
              differences (a description of variation, not a comparison with chains), and the substitution pairs
              and added phrases actually observed in the corpus.
   generate   (deterministic from params.json and a seed) -> bench/parquet/*.parquet (the source schema) and
@@ -13,13 +13,17 @@ Three steps, each its own command:
   evaluate   runs the text layer on bench/parquet (output in bench/out) and scores it against the truth ->
              bench/result.json, the bench section of reports/text.md.
 
-What a generated tradition holds:
+What the bench holds (D156): 640 plain traditions (reports with 8-60 distinct chains in 4+ books), 5 big reports
+(200+ versions each), 40 siblings and 40 composites, and 120 planted forgeries of each of five types.
 
 * Transmission. The seed text is the companion's version; it drifts down every edge of the chain tree. On each
   edge the number of changes of each class is Poisson(rate x words x carefulness of the student), carefulness a
   per-narrator lognormal recorded in truth/narrators.parquet and drawn independently of every rating. Changes
   are substitutions (observed pairs), same-root forms, function-word changes, spellings, additions (observed
-  phrases), omissions and swaps of two words. Every change is inherited by everyone below.
+  phrases), omissions and swaps of two words, at the rates measured inside the corpus's families; and, more
+  rarely, two neighbouring passages swapped, a passage reworded, or the whole text retold in a narrator's own
+  words (narration by meaning: the variation between families, at a rate that brings the bench's share of
+  members that are a family of their own close to the corpus's). Every change is inherited by everyone below.
 * Book layers. An edge out of a compiler's own node (another compiler cites his book) copies nearly exactly.
 * Compiler and editor effects. Cuts with «فذكر الحديث»; multi-chain records (ح) with the text of one chain,
   designated by «واللفظ له» or not (then the last or the first chain's text); later blocks «بمثله», «نحوه» and
@@ -28,8 +32,14 @@ What a generated tradition holds:
 * Planted forgeries (truth/forgeries.parquet): a branch whose chain is attached to a copy of another branch's
   version; a dive (a late narrator straight to the companion) carrying that late narrator's version; a swapped
   companion; a narrator who mixes two teachers' versions; a single strand invented above a real common link
-  (undetectable by design: every version carries it).
-* Two traditions share a meaning group in a few places, so clusters must split them from text alone."""
+  (undetectable by design: every version carries it). Every sixth tradition carries none; the others carry the
+  type with the fewest plants so far that their chain tree allows, until each type has 120.
+* Meaning groups of one to four sayings: the sayings of a bench group are reports of one real meaning group in
+  different clusters (related words, different sayings), so clusters must split them from text alone.
+* Siblings: another real chain tree and companion carrying a plain tradition's saying, drifted at the root by
+  4 to 48 edges' worth of change (the same saying through another companion, which 3b compares across
+  families). Composites: a real text of their own with a plain tradition's saying inside it.
+* truth/traditions.parquet gives each tradition's role, partner, saying, group, companion and seed."""
 
 from __future__ import annotations
 
@@ -55,20 +65,35 @@ TRUTH = DIR / "truth"
 OUT = DIR / "out"
 RESULT = DIR / "result.json"
 SEED = 20261205
-N_TRADITIONS = 36
+N_TRADITIONS = 640             # plain traditions: reports with 8-60 distinct chains in 4+ books
+N_BIG = 5                      # big reports: 200+ versions in the corpus, at least BIG_MIN chains
+BIG_MIN = 240
+BIG_CHAINS = 450
+N_SIBLINGS = 40                # the same saying through another companion
+N_COMPOSITES = 40              # a longer text that contains a plain tradition's saying
+CANDIDATES = 13000             # ordinary candidate reports read (hash order) to find them: all of them
+N_SPARE = 500                  # spare narrators for invented strands
+PER_KIND = 120                 # forgeries planted of each type (D154: at least 100 each)
+DRIFT_LO, DRIFT_HI = 4.0, 48.0 # a sibling's seed drifts from its partner's by this many edges' worth of change, spread
+                               # evenly over the siblings (a composite's copy of its partner's saying by half as much)
+REORDER_RATE = 0.02            # passages (3-6 words each) swapped, per edge and text, x the student's carefulness
+REWRITE_RATE = 0.02            # passages (5-12 words) retold in other words, per edge and text, x carefulness
+RETELL_RATE = 0.055            # a whole text retold (narration by meaning), per edge, x carefulness (at most x3) ...
+RETELL_DRIFT = 30.0            # ... as this many edges' worth of change at once
+GROUP_SIZES = (1, 1, 1, 2, 3, 4)   # sayings per meaning group, in turn
 EDGES = 8.0                    # real differences from reading 0 are spread over about this many edges
 CLASSES = ("substitution", "same_root", "function_word", "spelling", "addition", "omission", "order")
-VERSION = 1
+VERSION = 2
 
 
 # ---------------------------------------------------------------- params (full corpus)
 
-def params(n: int = N_TRADITIONS, seed: int = SEED) -> dict:
+def params(seed: int = SEED) -> dict:
     import duckdb
     con = duckdb.connect()
     out_dir = paths.OUT_DIR
     pqd = paths.PARQUET_DIR
-    con.execute(f"CREATE VIEW sites AS SELECT * FROM read_parquet('{out_dir / 'sites.parquet'}')")
+    con.execute(f"CREATE VIEW sites AS SELECT * FROM read_parquet('{out_dir / 'sites.parquet'}') WHERE level = 'family'")
     con.execute(f"CREATE VIEW cov AS SELECT * FROM read_parquet('{out_dir / 'coverage.parquet'}')")
     con.execute(f"CREATE VIEW units AS SELECT * FROM read_parquet('{out_dir / 'units.parquet'}')")
     con.execute(f"""CREATE VIEW texts AS SELECT version_id, hadith_id, book_id, kind, raw, tok_seg, chains, tok_cmp,
@@ -78,7 +103,7 @@ def params(n: int = N_TRADITIONS, seed: int = SEED) -> dict:
     # rates: variant readings per aligned token, by class
     cnt = dict(con.execute("""SELECT cls, count(*) FROM sites WHERE coverage = 'covered' AND reading_id >= 1
                           GROUP BY 1""").fetchall())
-    aligned = con.execute("SELECT sum(n_aligned) FROM cov").fetchone()[0]
+    aligned = con.execute("SELECT sum(n_aligned) FROM cov").fetchall()[0][0]
     rates = {c: round(cnt.get(c, 0) / aligned / EDGES, 6) for c in CLASSES}
     # observed pairs (one word against one word) and added phrases
     pairs = {}
@@ -95,83 +120,173 @@ def params(n: int = N_TRADITIONS, seed: int = SEED) -> dict:
                       AND cls = 'addition' AND size BETWEEN 1 AND 3 AND reading_cmp <> ''
                       GROUP BY 1 HAVING count(*) >= 3 ORDER BY n DESC, 1 LIMIT 2000""").fetchall()
     additions = [a.split() for a, _ in adds]
-    # traditions: reports (cluster x companion) with 8-60 distinct chains in 4+ books, a full base text
+    # candidate reports (cluster x companion, one named companion): ordinary ones with 8-60 distinct chains in 4+
+    # books, big ones with 200+ versions (at most BIG_CHAINS chains). Hash order, so the choice is reproducible
     cand = con.execute(f"""
-        WITH m AS (SELECT u.report_id, u.group_id, u.companion, t.version_id, t.book_id, t.chains, t.kind
+        WITH m AS (SELECT u.report_id, u.group_id, u.companion, t.version_id, t.book_id, t.chains
                    FROM units u JOIN texts t USING (version_id)
                    WHERE u.how = 'text' AND u.n_companions = 1 AND u.companion NOT IN ('none', 'unnamed')),
              r AS (SELECT report_id, any_value(group_id) g, any_value(companion) comp, count(DISTINCT book_id) books,
                           count(*) n, sum(len(chains)) nch FROM m GROUP BY 1)
-        SELECT report_id, g, comp, books, n, nch FROM r WHERE books >= 4 AND nch BETWEEN 8 AND 60
+        SELECT report_id, g, comp, n, nch FROM r
+        WHERE books >= 4 AND (nch BETWEEN 8 AND 60 OR (n >= 200 AND nch <= {BIG_CHAINS}))
         ORDER BY hash(report_id || '{seed}')""").fetchall()
-    trads = []
-    used_groups = set()
-    for rid, g, comp, books, n, nch in cand:
-        if len(trads) >= n_target(n):
-            break
-        if g in used_groups:
-            continue
-        members = con.execute(f"""SELECT t.version_id, t.book_id, t.chains, t.kind, t.raw, t.tok_seg, len(t.tok_cmp),
-                                     t.tok_start, t.tok_end, t.seg_start
-                              FROM units u JOIN texts t USING (version_id) WHERE u.report_id = '{rid}'
-                              AND u.how = 'text' ORDER BY t.version_id""").fetchall()
-        base = con.execute(f"""SELECT c.base_version FROM cov c JOIN units u USING (version_id)
-                           WHERE u.report_id = '{rid}' LIMIT 1""").fetchone()
-        if not base:
-            continue
-        seed_row = next((m for m in members if m[0] == base[0]), None)
+    big_ids = [c[0] for c in cand if c[3] >= 200]
+    small = [c for c in cand if c[3] < 200][:CANDIDATES]
+    pool = [c for c in cand if c[0] in set(big_ids)] + small
+    con.execute("CREATE TEMP TABLE want(report_id VARCHAR)")
+    con.executemany("INSERT INTO want VALUES (?)", [(c[0],) for c in pool])
+    mem = defaultdict(list)
+    for row in con.execute("""
+            SELECT u.report_id, t.version_id, t.book_id, t.chains, t.kind, t.raw, t.tok_seg, len(t.tok_cmp),
+                   t.tok_start, t.tok_end, t.seg_start
+            FROM units u JOIN texts t USING (version_id)
+            WHERE u.how = 'text' AND u.report_id IN (SELECT report_id FROM want)
+            ORDER BY u.report_id, t.version_id""").fetchall():
+        mem[row[0]].append(row[1:])
+    # the seed: the most common base among the report's members (its main family's base), ties to the smaller id
+    base_of = {}
+    for rid, b, _ in con.execute("""
+            SELECT u.report_id, c.base_version, count(*) n FROM cov c JOIN units u USING (version_id)
+            WHERE u.report_id IN (SELECT report_id FROM want) AND c.base_version IS NOT NULL
+            GROUP BY 1, 2 ORDER BY 1, n DESC, 2""").fetchall():
+        base_of.setdefault(rid, b)
+    sids = sorted({sid for ms in mem.values() for m in ms for sid in (m[2] or [])})
+    con.execute("CREATE TEMP TABLE ws(sid BIGINT)")
+    con.executemany("INSERT INTO ws VALUES (?)", [(x,) for x in sids])
+    path_of = {sid: rs for sid, rs in con.execute("""
+            SELECT sanad_id, list(rawi_id ORDER BY pos) FROM sanad_rawis WHERE sanad_id IN (SELECT sid FROM ws)
+            GROUP BY 1""").fetchall()}
+
+    def build(rid, g, comp, big):
+        members = mem.get(rid, [])
+        seed_row = next((m for m in members if m[0] == base_of.get(rid)), None)
         if seed_row is None or not (15 <= seed_row[6] <= 120) or seed_row[3] != "full":
-            continue
+            return None
         # the seed: the base version's own words (frame and quoted words, as written), no formula or remark
         raw, segs, st, en, base_off = seed_row[4], seed_row[5], seed_row[7], seed_row[8], seed_row[9]
         words = [raw[a - base_off:b - base_off] for a, b, sg in zip(st, en, segs) if sg in ("frame", "quoted")]
         if len(words) < 15:
-            continue
-        chains = []
-        seen = set()
+            return None
+        chains, seen = [], set()
         for vid, book, chs, kind, *_ in members:
             for sid in chs or []:
-                rawis = con.execute(f"SELECT list(rawi_id ORDER BY pos) FROM sanad_rawis WHERE sanad_id = {sid}").fetchone()[0]
+                rawis = path_of.get(sid)
                 if not rawis or str(rawis[-1]) != str(comp) or len(rawis) < 3:
                     continue
                 path = tuple(int(x) for x in reversed(rawis))       # companion first, compiler last
-                if path in seen:
+                if path in seen and not big:      # a big report keeps a compiler's repeats of one chain
                     continue
                 seen.add(path)
                 chains.append({"rawis": list(path), "book_id": int(book)})
-        if not (8 <= len(chains) <= 60) or len({c["book_id"] for c in chains}) < 4:
+        books = len({c["book_id"] for c in chains})
+        if books < 4 or not (len(chains) >= BIG_MIN if big else 8 <= len(chains) <= 60):
+            return None
+        return {"source_report": rid, "group_id": int(g), "companion": int(comp), "seed_text": " ".join(words),
+                "seed_frame": (segs or ["quoted"])[0] == "frame", "chains": chains}
+
+    # plain traditions come in meaning groups of GROUP_SIZES sayings in turn; the sayings of one bench group are
+    # reports of one real meaning group in different clusters (related words, different sayings); big reports,
+    # siblings and composites each from a real group of their own
+    by_g = defaultdict(list)
+    for c in small:
+        by_g[c[1]].append(c)
+    trads, extra, used_groups = [], [], set()
+    n_big = 0
+    for rid, g, comp, n, nch in pool:
+        if n >= 200 and n_big < N_BIG and g not in used_groups:
+            t = build(rid, g, comp, True)
+            if t:
+                t["role"], t["bench_group"] = "big", -1 - n_big
+                trads.append(t)
+                used_groups.add(g)
+                n_big += 1
+    cyc = 0
+    for g in dict.fromkeys(c[1] for c in small):
+        if len(trads) - n_big >= N_TRADITIONS:
+            break
+        if g in used_groups:
             continue
-        trads.append({"id": f"t{len(trads) + 1:02d}", "source_report": rid, "group_id": int(g),
-                      "companion": int(comp), "seed_text": " ".join(words),
-                      "seed_frame": (segs or ["quoted"])[0] == "frame", "chains": chains})
+        size = min(GROUP_SIZES[cyc % len(GROUP_SIZES)], N_TRADITIONS - (len(trads) - n_big))
+        got, clusters = [], set()
+        for rid, _, comp, n, nch in by_g[g]:
+            cl = rid.rsplit("-", 1)[0]
+            if cl in clusters:
+                continue
+            t = build(rid, g, comp, False)
+            if t:
+                got.append(t)
+                clusters.add(cl)
+            if len(got) == size:
+                break
+        if len(got) < size:
+            continue
+        for t in got:
+            t["role"], t["bench_group"] = "plain", cyc
+        trads.extend(got)
         used_groups.add(g)
+        cyc += 1
+    for rid, g, comp, n, nch in small:
+        if len(extra) >= N_SIBLINGS + N_COMPOSITES:
+            break
+        if g in used_groups:
+            continue
+        t = build(rid, g, comp, False)
+        if t:
+            extra.append(t)
+            used_groups.add(g)
+    plain = [t for t in trads if t["role"] == "plain"]
+    # siblings: another report's chain tree carries a plain tradition's saying, drifted at its root (the same saying
+    # through another companion); composites: another report's own text with a plain tradition's saying inside it
+    for k, t in enumerate(extra):
+        sib = k < N_SIBLINGS
+        step = len(plain) // (N_SIBLINGS if sib else N_COMPOSITES)
+        partner = plain[(k if sib else k - N_SIBLINGS) * step + (3 if sib else step // 2)]
+        t["role"] = "sibling" if sib else "composite"
+        t["partner"] = partner["source_report"]
+        # how far the partner's saying drifts at the root, spread evenly from DRIFT_LO to DRIFT_HI edges' worth
+        j, m = (k, N_SIBLINGS) if sib else (k - N_SIBLINGS, N_COMPOSITES)
+        t["drift"] = round(DRIFT_LO + (DRIFT_HI - DRIFT_LO) * j / max(1, m - 1), 2)
+        trads.append(t)
+    trads.sort(key=lambda t: ({"plain": 0, "big": 1, "sibling": 2, "composite": 3}[t["role"]], t["bench_group"]
+                             if t["role"] == "plain" else 0, t["source_report"]))
+    for i, t in enumerate(trads):
+        t["id"] = f"t{i + 1:03d}"
+    ids = {t["source_report"]: t["id"] for t in trads}
+    for t in trads:
+        if "partner" in t:
+            t["partner"] = ids[t["partner"]]
     # alternative companions (for the swapped-companion forgery): companions of the other traditions
     comps = sorted({t["companion"] for t in trads})
     for i, t in enumerate(trads):
-        t["alt_companion"] = next(c for c in comps[i + 1:] + comps[:i + 1] if c != t["companion"])
+        j = comps.index(t["companion"])
+        t["alt_companion"] = comps[(j + 1 + i % (len(comps) - 1)) % len(comps)]
+        if t["alt_companion"] == t["companion"]:
+            t["alt_companion"] = comps[(j + 1) % len(comps)]
     rawi_ids = sorted({r for t in trads for c in t["chains"] for r in c["rawis"]} | set(comps))
     book_ids = sorted({c["book_id"] for t in trads for c in t["chains"]})
 
     def rows(table, key, ids):
+        """A source table's rows as (columns, row lists): the source's own column order, no key repeated."""
         df = con.execute(f"SELECT * FROM {table} WHERE {key} IN ({','.join(map(str, ids))}) ORDER BY {key}").df()
-        return json.loads(df.to_json(orient="records", force_ascii=False))
+        return list(df.columns), json.loads(df.to_json(orient="values", force_ascii=False))
     # spare narrators for invented strands: real narrators of the generations just after the companions
-    spare = [r[0] for r in con.execute("""SELECT id FROM rawis WHERE tabaka BETWEEN 2 AND 5 AND rank_no BETWEEN 2 AND 4
-                                       ORDER BY hash(id + 7) LIMIT 40""").fetchall()]
+    spare = [r[0] for r in con.execute(f"""SELECT id FROM rawis WHERE tabaka BETWEEN 2 AND 5 AND rank_no BETWEEN 2 AND 4
+                                       ORDER BY hash(id + 7) LIMIT {N_SPARE}""").fetchall()]
     out = {"version": VERSION, "seed": seed, "edges": EDGES, "rates": rates, "pairs": pairs, "additions": additions,
-           "traditions": trads, "spare_rawis": spare,
-           "rawis": rows("rawis", "id", sorted(set(rawi_ids) | set(spare))),
-           "books": rows("books", "id", book_ids), "book_compilers": rows("book_compilers", "book_id", book_ids),
-           "note": "rates = covered variant readings per aligned token in out/sites.parquet / edges; pairs and "
-                   "additions = readings observed against reading 0 three times or more"}
+           "traditions": trads, "spare_rawis": spare}
+    for name, table, key, ids in (("rawis", "rawis", "id", sorted(set(rawi_ids) | set(spare))),
+                                  ("books", "books", "id", book_ids),
+                                  ("book_compilers", "book_compilers", "book_id", book_ids)):
+        out[name + "_columns"], out[name] = rows(table, key, ids)
+    out.update({
+           "note": "rates = covered variant readings per aligned token in out/sites.parquet (family level) / edges; "
+                   "pairs and additions = readings observed against reading 0 three times or more"})
     DIR.mkdir(parents=True, exist_ok=True)
-    PARAMS.write_text(json.dumps(out, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
-    return {"traditions": len(trads), "chains": sum(len(t["chains"]) for t in trads), "rawis": len(out["rawis"]),
-            "books": len(book_ids), "rates": rates}
-
-
-def n_target(_n) -> int:
-    return N_TRADITIONS
+    PARAMS.write_text(_dump(out), encoding="utf-8")
+    return {"traditions": len(trads), "roles": dict(Counter(t["role"] for t in trads)),
+            "chains": sum(len(t["chains"]) for t in trads), "rawis": len(out["rawis"]), "books": len(book_ids),
+            "rates": rates}
 
 
 # ---------------------------------------------------------------- generation
@@ -198,6 +313,7 @@ class Gen:
             for a, b in ps:
                 self.pairs[c][a].append(b)
         self.all_subs = [b for _, b in p["pairs"]["substitution"]]
+        self.other_words = [w for t in p["traditions"] for w in t["seed_text"].split()]
         self.careful: dict[int, float] = {}
 
     def tid(self) -> int:
@@ -261,7 +377,38 @@ class Gen:
                     toks[i], toks[i + 1] = na, nb
                     rec.update(old=[a.id, b.id], new=[na.id, nb.id])
                 self.mutations.append(rec)
+        # passages: two neighbouring stretches swapped (the same things told in another order), and a stretch
+        # retold in other words (words of other traditions' texts, so nothing aligns there)
+        for cls, rate in (("passage_order", REORDER_RATE), ("rewrite", REWRITE_RATE)):
+            for _ in range(self.rng.poisson(rate * factor)):
+                if len(toks) < 12:
+                    break
+                rec = {"mid": len(self.mutations), "trad": trad, "node": node, "cls": cls}
+                if cls == "passage_order":
+                    la, lb = int(self.rng.integers(3, 7)), int(self.rng.integers(3, 7))
+                    i = int(self.rng.integers(0, len(toks) - la - lb + 1))
+                    a, b = toks[i:i + la], toks[i + la:i + la + lb]
+                    toks[i:i + la + lb] = b + a
+                    rec.update(old=[t.id for t in a + b], new=[t.id for t in b + a])
+                else:
+                    ln = int(self.rng.integers(5, 13))
+                    i = int(self.rng.integers(0, max(1, len(toks) - ln + 1)))
+                    j = int(self.rng.integers(0, len(self.other_words) - ln))
+                    gone = toks[i:i + ln]
+                    new = [Tok(w, self.tid()) for w in self.other_words[j:j + ln]]
+                    toks[i:i + ln] = new
+                    rec.update(old=[t.id for t in gone], new=[t.id for t in new],
+                               old_w=[N.normalize_text(t.w) for t in gone], new_w=[N.normalize_text(t.w) for t in new])
+                self.mutations.append(rec)
         return toks
+
+
+# words a compiler does not state as a difference on their own («غير أنه قال: فقال»): speech verbs, titles, particles
+_STATE_NOT = frozenset("""قال فقال وقال قالوا قالت فقالت يقول يقولون الله رسول النبي بنت ابن بن الي إلى على علي وهو
+وهي هو هي في من عن أن ان إن كان وكان فكان ذلك هذا هذه""".split())
+
+
+_TRANSMIT = __import__("re").compile(r"^[وف]?(?:سمع|حدث|اخبر|انبا|نبا|عن$|قال$)")
 
 
 def _name(rawi: dict) -> str:
@@ -300,9 +447,74 @@ def _noise(text: str, book: int, rng: np.random.Generator) -> str:
     return " ".join(words)
 
 
+KINDS = ("copy_branch", "dive", "swap_companion", "mix_teachers", "invented_strand")
+
+
+def _common_link(chains: list[list[int]]) -> int:
+    """Index (companion first) of the deepest narrator every chain shares, the companion being 0."""
+    depth = 0
+    while all(len(c) > depth + 1 and c[depth] == chains[0][depth] for c in chains):
+        depth += 1
+    return depth - 1
+
+
+def _dump(out: dict) -> str:
+    """params.json: sorted keys, one element of each list per line (compact, and a change diffs as lines)."""
+    def one(v):
+        return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    parts = []
+    for k in sorted(out):
+        v = out[k]
+        if isinstance(v, list) and v:
+            parts.append(json.dumps(k) + ":[\n" + ",\n".join(one(x) for x in v) + "\n]")
+        else:
+            parts.append(json.dumps(k) + ":" + one(v))
+    return "{\n" + ",\n".join(parts) + "\n}\n"
+
+
+def load_params() -> dict:
+    """params.json with its source tables as row dicts again."""
+    p = json.loads(PARAMS.read_text(encoding="utf-8"))
+    for name in ("rawis", "books", "book_compilers"):
+        cols = p.pop(name + "_columns")
+        p[name] = [dict(zip(cols, r)) for r in p[name]]
+    return p
+
+
+def _forge_plan(trads: list[dict], n_spare: int) -> tuple[dict, dict]:
+    """Which forgery each tradition carries: every sixth tradition none; the others, in order, the type with the
+    fewest plants so far among those its chain tree allows, until each type has PER_KIND (D154)."""
+    plan, cl_of, n = {}, {}, Counter()
+    for i, t in enumerate(trads):
+        if i % 6 == 5:
+            continue
+        chains = [c["rawis"] for c in t["chains"]]
+        ok = {"swap_companion"}
+        if len({c[1] for c in chains}) >= 2:
+            ok.add("copy_branch")
+        if any(len(c) >= 5 for c in chains):
+            ok.add("dive")
+        mids = {tuple(c[:3]) for c in chains if len(c) >= 3}
+        if any(a[1] != b[1] for a in mids for b in mids):
+            ok.add("mix_teachers")
+        cl = _common_link(chains)
+        if cl >= 1 and n_spare >= cl - 1:
+            ok.add("invented_strand")
+        can = [k for k in KINDS if k in ok and n[k] < PER_KIND]
+        if not can:
+            continue
+        k = min(can, key=lambda x: (n[x], KINDS.index(x)))
+        plan[t["id"]] = k
+        n[k] += 1
+        if k == "invented_strand":
+            cl_of[t["id"]] = cl
+            n_spare -= cl - 1
+    return plan, cl_of
+
+
 def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Path = TRUTH) -> dict:
     from itibar.text import normalize as N
-    p = json.loads(PARAMS.read_text(encoding="utf-8"))
+    p = load_params()
     seed = seed or p["seed"]
     g = Gen(p, seed)
     rng = g.rng
@@ -317,15 +529,23 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
     no_in_book: Counter = Counter()
     spare = list(p["spare_rawis"])
     trads = p["traditions"]
-    # shared meaning groups: every sixth tradition joins the previous one's group
-    group_of = {}
-    for i, t in enumerate(trads):
-        group_of[t["id"]] = group_of[trads[i - 1]["id"]] if i % 6 == 5 else 900000 + i
-    forge_plan = {}
-    kinds = ("copy_branch", "dive", "swap_companion", "mix_teachers", "invented_strand")
-    for i, t in enumerate(trads):
-        if i % 3 == 1:
-            forge_plan[t["id"]] = kinds[(i // 3) % len(kinds)]
+    # meaning groups: plain traditions in groups of GROUP_SIZES sayings in turn; a big report alone; a sibling or a
+    # composite in its partner's group. A saying is a plain or big tradition's; a sibling carries its partner's
+    # saying; a composite is a saying of its own that contains its partner's
+    group_of, saying_of, contains_of = {}, {}, {}
+    for t in trads:
+        if t["role"] == "plain":
+            group_of[t["id"]] = 900000 + t["bench_group"]
+    for t in trads:
+        saying_of[t["id"]] = t["partner"] if t["role"] == "sibling" else t["id"]
+        contains_of[t["id"]] = t["partner"] if t["role"] == "composite" else None
+        if t["role"] == "big":
+            group_of[t["id"]] = 800000 + int(t["id"][1:])
+        elif t["role"] in ("sibling", "composite"):
+            group_of[t["id"]] = group_of[t["partner"]]
+    forge_plan, cl_of = _forge_plan(trads, len(spare))
+    seed_of: dict[str, list[Tok]] = {}
+    TT = []
     for t in trads:
         tr = t["id"]
         chains = [list(c["rawis"]) for c in t["chains"]]
@@ -334,32 +554,37 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
         fdetail: dict = {}
         if forgery == "invented_strand":
             # the common link: the deepest position every chain shares; the strand above it is replaced
-            depth = 0
-            while all(len(c) > depth + 1 and c[depth] == chains[0][depth] for c in chains):
-                depth += 1
-            cl = depth - 1
-            if cl >= 1 and len(spare) >= cl:
-                inv = [t["alt_companion"]] + [spare.pop() for _ in range(cl - 1)]
-                fdetail = {"common_link": chains[0][cl], "replaced": chains[0][:cl], "invented": inv}
-                chains = [inv + c[cl:] for c in chains]
-            else:
-                forgery = None
+            cl = cl_of[tr]
+            inv = [t["alt_companion"]] + [spare.pop() for _ in range(cl - 1)]
+            fdetail = {"common_link": chains[0][cl], "replaced": chains[0][:cl], "invented": inv}
+            chains = [inv + c[cl:] for c in chains]
+        # the companion's text: the seed; a sibling's is its partner's saying drifted at the root; a composite's is
+        # its own text with its partner's saying (drifted half as far) in the middle
+        if t["role"] == "sibling":
+            seed_toks = g.mutate(seed_of[t["partner"]], t["drift"], f"{tr}/root", tr)
+        elif t["role"] == "composite":
+            own = [Tok(w, g.tid()) for w in t["seed_text"].split()]
+            inner = g.mutate(seed_of[t["partner"]], t["drift"] / 2, f"{tr}/root", tr)
+            seed_toks = own[:len(own) // 2] + inner + own[len(own) // 2:]
+        else:
+            seed_toks = [Tok(w, g.tid()) for w in t["seed_text"].split()]
+        seed_of[tr] = seed_toks
+        TT.append({"tradition": tr, "role": t["role"], "partner": t.get("partner"), "drift": t.get("drift"),
+                   "saying": saying_of[tr],
+                   "contains": contains_of[tr], "group_id": group_of[tr], "companion": chains[0][0],
+                   "source_report": t["source_report"], "chains": len(chains),
+                   "seed_text": " ".join(x.w for x in seed_toks), "seed_ids": [x.id for x in seed_toks]})
         # the tree of path prefixes, companion first
-        seed_toks = [Tok(w, g.tid()) for w in t["seed_text"].split()]
-        text_at: dict[tuple, list[Tok]] = {(chains[0][0],): seed_toks}
-        if forgery == "invented_strand":
-            text_at = {}
+        text_at: dict[tuple, list[Tok]] = {}
         order = sorted({tuple(c[:k]) for c in chains for k in range(1, len(c) + 1)}, key=lambda x: (len(x), x))
         mix = None
         if forgery == "mix_teachers":
+            # the mixer (a, generated after b) takes the second half of b's text: a narrator who heard two teachers
             mids = [x for x in order if len(x) == 3]
-            pairs_ = [(a, b) for a in mids for b in mids if a[1] != b[1] and a < b]
-            if pairs_:
-                a, b = pairs_[int(rng.integers(len(pairs_)))]
-                mix = (a, b)
-                fdetail = {"mixer": a[-1], "own_teacher": a[-2], "other_teacher": b[-2], "other_path": list(b)}
-            else:
-                forgery = None
+            pairs_ = [(a, b) for a in mids for b in mids if a[1] != b[1] and b < a]
+            a, b = pairs_[int(rng.integers(len(pairs_)))]
+            mix = (a, b)
+            fdetail = {"mixer": a[-1], "own_teacher": a[-2], "other_teacher": b[-2], "other_path": list(b)}
         for node in order:
             if node in text_at:
                 continue
@@ -367,11 +592,15 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
             if not parent:
                 text_at[node] = seed_toks
                 continue
-            ptoks = text_at[parent]
+            ptoks = text_at.get(parent) if len(parent) > 1 else text_at.get(parent, seed_toks)
             factor = g.carefulness(node[-1])
             if parent[-1] in compiler_rawis and len(parent) > 1:
                 factor *= 0.05                  # a later compiler copying an earlier book
             text_at[node] = g.mutate(ptoks, factor, "/".join(map(str, node)), tr)
+            # narration by meaning: now and then a student retells the whole text in his own words (the word-level
+            # rates are measured inside families; this is the variation between them)
+            if rng.random() < RETELL_RATE * min(factor, 3.0):
+                text_at[node] = g.mutate(text_at[node], RETELL_DRIFT, "/".join(map(str, node)) + "/retold", tr)
             if mix and node == mix[0] and mix[1] in text_at:
                 own, other = text_at[node], text_at[mix[1]]
                 text_at[node] = own[:len(own) // 2] + other[len(other) // 2:]
@@ -382,26 +611,19 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
             tops = defaultdict(list)
             for i, c in enumerate(chains):
                 tops[c[1]].append(i)
-            if len(tops) >= 2:
-                ks = sorted(tops)
-                src, dst = tops[ks[0]][0], tops[ks[1]][-1]
-                leaf_text[dst] = list(leaf_text[src])
-                fdetail = {"chain": dst, "copied_from_chain": src}
-            else:
-                forgery = None
+            ks = sorted(tops)
+            src, dst = tops[ks[0]][0], tops[ks[1]][-1]
+            leaf_text[dst] = list(leaf_text[src])
+            fdetail = {"chain": dst, "copied_from_chain": src}
         elif forgery == "dive":
-            deep = [i for i, c in enumerate(chains) if len(c) >= 5]
-            if deep:
-                i = deep[0]
-                c = chains[i]
-                new = [c[0]] + c[3:]
-                chains.append(new)
-                books.append(books[i])
-                claimed[len(chains) - 1] = new
-                leaf_text[len(chains) - 1] = list(leaf_text[i])
-                fdetail = {"chain": len(chains) - 1, "copies_chain": i, "skipped": c[1:3]}
-            else:
-                forgery = None
+            i = next(i for i, c in enumerate(chains) if len(c) >= 5)
+            c = chains[i]
+            new = [c[0]] + c[3:]
+            chains.append(new)
+            books.append(books[i])
+            claimed[len(chains) - 1] = new
+            leaf_text[len(chains) - 1] = list(leaf_text[i])
+            fdetail = {"chain": len(chains) - 1, "copies_chain": i, "skipped": c[1:3]}
         elif forgery == "swap_companion":
             i = len(chains) - 1
             claimed[i] = [t["alt_companion"]] + chains[i][1:]
@@ -417,10 +639,22 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
             records: list[dict] = []
             if len(idx) >= 2 and rng.random() < .45:
                 take = idx[:min(len(idx), int(rng.integers(2, 4)))]
-                idx = idx[len(take):]
                 mode = ["designated", "last", "first"][int(rng.integers(3))]
-                src = take[int(rng.integers(len(take)))] if mode == "designated" else (take[-1] if mode == "last" else take[0])
-                records.append({"chains": take, "mode": mode, "src": src})
+                # a compiler joins chains with «ح» only where each has a narrator of its own below the one they
+                # meet at (else there is nothing to write before «قالا»), and designates «واللفظ له» on a teacher
+                # who heads one chain only (else the designation names two)
+                meet = 0
+                while all(len(claimed[i]) > meet + 1 and claimed[i][meet] == claimed[take[0]][meet] for i in take):
+                    meet += 1
+                if all(len(claimed[i]) - 1 > meet for i in take):
+                    idx = idx[len(take):]
+                    heads = Counter(claimed[i][-2] for i in take)
+                    own = [i for i in take if heads[claimed[i][-2]] == 1]
+                    if mode == "designated" and not own:
+                        mode = "last"
+                    src = own[int(rng.integers(len(own)))] if mode == "designated" else (
+                        take[-1] if mode == "last" else take[0])
+                    records.append({"chains": take, "mode": mode, "src": src})
             while idx:
                 i = idx.pop()
                 rec = {"chains": [i], "mode": "single", "src": i, "after": []}
@@ -508,9 +742,15 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
                     else:
                         mine = [x.w for x in leaf_text[j]]
                         theirs = {N.normalize_text(x.w) for x in body}
-                        diff = [w for w in mine if N.normalize_text(w) not in theirs and len(N.normalize_text(w)) > 2]
+                        # the first word of its own that is text (no speech verb, title, particle, transmission
+                        # word or name), stated with its neighbours, as compilers quote a difference
+                        nw = [N.normalize_text(w) for w in mine]
+                        diff = [k for k, w in enumerate(nw) if w not in theirs and len(w) > 2 and w not in _STATE_NOT
+                                and not _TRANSMIT.match(w) and not (k + 1 < len(nw) and nw[k + 1] in ("بن", "بنت"))
+                                and not (k and nw[k - 1] in ("بن", "بنت", "ابو", "ابي", "ابا", "عبد"))]
                         if diff:
-                            stated = diff[0]
+                            k = diff[0]
+                            stated = " ".join(mine[max(0, k - 1):k + 2])
                             put(f" ، بمثله غير أنه قال : {stated}")
                         else:
                             how = "same_as"
@@ -535,7 +775,8 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
                             SR.append({"sanad_id": sid, "pos": pos_, "rawi_id": r})
                     true_text = [x.w for x in leaf_text[bl["src"]]]
                     TV.append({"hadith_id": hid, "block": bl["block"], "version_id": hid * 100 + bl["block"],
-                               "tradition": tr, "group_id": group_of[tr], "book_id": b, "kind": bl["kind"],
+                               "tradition": tr, "saying": saying_of[tr], "contains": contains_of[tr],
+                               "role": t["role"], "group_id": group_of[tr], "book_id": b, "kind": bl["kind"],
                                "basis": bl["basis"], "chains": [chain_sid[i] for i in bl["chains"]],
                                "source_chain": chain_sid[bl["src"]], "meeting_rawi": bl["meeting"],
                                "cut_at": bl["cut_at"], "stated": bl.get("stated"), "mode": bl.get("mode", "single"),
@@ -577,7 +818,8 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
                                       {"key": "bench_version", "value": str(VERSION)},
                                       {"key": "seed", "value": str(seed)}], {"key": pa.string(), "value": pa.string()})
     _write(truth_dir / "versions.parquet", TV, {"hadith_id": pa.int64(), "block": pa.int64(), "version_id": pa.int64(),
-           "tradition": pa.string(), "group_id": pa.int64(), "book_id": pa.int64(), "kind": pa.string(),
+           "tradition": pa.string(), "saying": pa.string(), "contains": pa.string(), "role": pa.string(),
+           "group_id": pa.int64(), "book_id": pa.int64(), "kind": pa.string(),
            "basis": pa.string(), "chains": pa.list_(pa.int64()), "source_chain": pa.int64(),
            "meeting_rawi": pa.int64(), "cut_at": pa.int64(), "stated": pa.string(), "mode": pa.string(), "companion": pa.int64(),
            "true_companion": pa.int64(), "text": pa.string(), "token_ids": pa.list_(pa.int64()),
@@ -590,9 +832,14 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
             "old": pa.list_(pa.int64()), "new": pa.list_(pa.int64()), "old_w": pa.string(), "new_w": pa.string()})
     _write(truth_dir / "narrators.parquet", [{"rawi_id": r, "carefulness": c} for r, c in sorted(g.careful.items())],
            {"rawi_id": pa.int64(), "carefulness": pa.float64()})
+    _write(truth_dir / "traditions.parquet", TT, {"tradition": pa.string(), "role": pa.string(),
+           "partner": pa.string(), "drift": pa.float64(), "saying": pa.string(), "contains": pa.string(), "group_id": pa.int64(),
+           "companion": pa.int64(), "source_report": pa.string(), "chains": pa.int64(), "seed_text": pa.string(),
+           "seed_ids": pa.list_(pa.int64())})
     _write(truth_dir / "forgeries.parquet", TF, {"tradition": pa.string(), "type": pa.string(), "detail": pa.string(),
            "detectable": pa.bool_()})
-    return {"traditions": len(trads), "records": len(H), "chains": len(S), "versions": len(TV),
+    return {"traditions": len(trads), "roles": dict(Counter(t["role"] for t in trads)), "records": len(H),
+            "chains": len(S), "versions": len(TV),
             "mutations": len(g.mutations), "forgeries": dict(Counter(f["type"] for f in TF))}
 
 
@@ -626,9 +873,14 @@ def evaluate(truth_dir: Path = TRUTH, out_dir: Path = OUT, result: Path | None =
         "version_id", "kind", "attrib_basis", "attrib_chains", "meeting_rawi", "alt_chains", "ref_target",
         "notes", "cut_end", "tok_cmp"]).to_pylist()}
     units = {r["version_id"]: r for r in pq.read_table(out_dir / "units.parquet").to_pylist()}
-    sites = pq.read_table(out_dir / "sites.parquet", columns=["site_id", "cluster_id", "version_id", "coverage",
-                                                          "reading_id", "reading_cmp", "cls", "col_from"]).to_pylist()
+    all_sites = pq.read_table(out_dir / "sites.parquet", columns=[
+        "site_id", "cluster_id", "version_id", "coverage", "reading_id", "reading_cmp", "cls", "col_from", "level"]
+        ).to_pylist()
+    sites = [r for r in all_sites if r["level"] == "family"]
+    xsites = [r for r in all_sites if r["level"] == "cluster"]
     res: dict = {}
+    vid_tr = {t["version_id"]: t["tradition"] for t in tv}
+    role_of = {t["tradition"]: t["role"] for t in tv}
     # attribution (block 0 of every record): the basis, the designated chain, the meeting narrator; and the stored
     # alternative («the last chain owns the text») where the truth is that the last chain's text was written
     att, alt = Counter(), Counter()
@@ -665,52 +917,156 @@ def evaluate(truth_dir: Path = TRUTH, out_dir: Path = OUT, result: Path | None =
     ref = [(t, texts.get(t["version_id"])) for t in tv if t["block"] > 0]
     ok = sum(1 for t, v in ref if v and v["ref_target"] == t["hadith_id"] * 100)
     res["references"] = {"n": len(ref), "resolved_correctly": round(ok / max(1, len(ref)), 3)}
-    # clusters: pairwise precision / recall of "same cluster" against "same tradition", within a meaning group
+    # clusters, against the sayings (D156): two versions belong together when they carry one saying (a sibling
+    # carries its partner's); a composite and the saying it contains are their own row, neither right nor wrong
+    # together. Pairs are counted inside meaning groups (no cluster crosses one). Every version with words of its
+    # own counts: one that is grouped by its words in no cluster is a miss, not left out
+    say = {t["version_id"]: t["saying"] for t in tv}
+    holds = {t["version_id"]: t["contains"] for t in tv}
+    own_words = [t for t in tv if t["kind"] in ("full", "partial") or t["kind"] == "same_except"]
     groups = defaultdict(list)
-    for t in tv:
+    lost = 0
+    for t in own_words:
         u = units.get(t["version_id"])
         if u and u["how"] == "text":
-            groups[u["group_id"]].append((t["tradition"], u["cluster_id"]))
-    tp = fp = fn = 0
+            groups[t["group_id"]].append((t["version_id"], u["cluster_id"]))
+        else:
+            lost += 1
+    tp = fp = fn = sib_n = sib_tog = comp_n = comp_tog = 0
     for ms in groups.values():
         for i in range(len(ms)):
+            vi, ci = ms[i]
             for j in range(i + 1, len(ms)):
-                st, sc = ms[i][0] == ms[j][0], ms[i][1] == ms[j][1]
+                vj, cj = ms[j]
+                sc = ci == cj
+                if holds[vi] == say[vj] or holds[vj] == say[vi]:
+                    comp_n += 1
+                    comp_tog += sc
+                    continue
+                st = say[vi] == say[vj]
                 tp += st and sc
                 fp += sc and not st
                 fn += st and not sc
+                if st and vid_tr[vi] != vid_tr[vj]:
+                    sib_n += 1
+                    sib_tog += sc
     res["clusters"] = {"pairs_precision": round(tp / max(1, tp + fp), 3), "pairs_recall": round(tp / max(1, tp + fn), 3),
-                       "text_members": sum(len(m) for m in groups.values())}
+                       "pairs_same_saying": tp + fn, "pairs_together": tp + fp,
+                       "text_members": sum(len(m) for m in groups.values()), "not_grouped_by_text": lost,
+                       "sibling_pairs": sib_n, "sibling_pairs_together": round(sib_tog / max(1, sib_n), 3),
+                       "composite_pairs": comp_n, "composite_pairs_together": round(comp_tog / max(1, comp_n), 3)}
+    # families against the traditions (one chain tree and companion each): how pure the families are, and how
+    # much of a tradition's text, inside one cluster, its largest family holds
+    covr = {r["version_id"]: r for r in pq.read_table(out_dir / "coverage.parquet").to_pylist()}
+    fam_members = defaultdict(list)
+    for v, r in covr.items():
+        if v in vid_tr:
+            fam_members[(r["cluster_id"], r["family"])].append(v)
+    pure = tot_f = 0
+    for ms in fam_members.values():
+        c = Counter(vid_tr[v] for v in ms)
+        pure += c.most_common(1)[0][1]
+        tot_f += len(ms)
+    in_largest = tot_t = 0
+    tr_fams = defaultdict(Counter)
+    for (cid, f), ms in fam_members.items():
+        for v in ms:
+            tr_fams[(cid, vid_tr[v])][f] += 1
+    for c in tr_fams.values():
+        in_largest += max(c.values())
+        tot_t += sum(c.values())
+    res["families"] = {"members": tot_f, "families": len(fam_members),
+                       "purity": round(pure / max(1, tot_f), 3),
+                       "tradition_in_its_largest_family": round(in_largest / max(1, tot_t), 3)}
+    # across families: a sibling or a composite and its partner in one cluster. One family; or different families
+    # of which one is the anchor (family 0), met when the other side's members carry words onto it (x_aligned);
+    # or two families neither of which is the anchor, which the cluster level does not compare (a known limit)
+    tt = {r["tradition"]: r for r in pq.read_table(truth_dir / "traditions.parquet").to_pylist()}
+    by_tr = defaultdict(list)
+    for v, tr in vid_tr.items():
+        if v in covr:
+            by_tr[tr].append(v)
+    across = {r: Counter() for r in ("sibling", "composite")}
+    carried = []
+    for tr, row in sorted(tt.items()):
+        if row["role"] not in across:
+            continue
+        mine, theirs = by_tr.get(tr, []), by_tr.get(row["partner"], [])
+        for cid in sorted({covr[v]["cluster_id"] for v in mine} & {covr[v]["cluster_id"] for v in theirs}):
+            a = Counter(covr[v]["family"] for v in mine if covr[v]["cluster_id"] == cid).most_common(1)[0][0]
+            b = Counter(covr[v]["family"] for v in theirs if covr[v]["cluster_id"] == cid).most_common(1)[0][0]
+            if a == b:
+                across[row["role"]]["one family"] += 1
+            elif 0 in (a, b):
+                other = [v for v in (mine if b == 0 else theirs) if covr[v]["cluster_id"] == cid]
+                met = sorted(covr[v]["x_aligned"] or 0 for v in other)
+                ok = met[len(met) // 2] > 0
+                across[row["role"]]["met across families" if ok else "not met"] += 1
+                if row["role"] == "composite" and ok:
+                    n_say = len(tt[row["partner"]]["seed_ids"])
+                    carried.append(min(1.0, met[len(met) // 2] / max(1, n_say)))
+            else:
+                across[row["role"]]["neither family the anchor"] += 1
+        if not ({covr[v]["cluster_id"] for v in mine} & {covr[v]["cluster_id"] for v in theirs}):
+            across[row["role"]]["different clusters"] += 1
+    res["across_families"] = {r: dict(sorted(c.items())) for r, c in across.items()}
+    carried.sort()
+    res["across_families"]["composite_saying_carried_median"] = round(carried[len(carried) // 2], 3) if carried else None
+    # partial alignment by cluster size, as reports/text.md gives it for the corpus
+    csize = Counter(r["cluster_id"] for r in covr.values())
+    part = defaultdict(Counter)
+    for r in covr.values():
+        if not r["n_tok"]:
+            continue
+        n = csize[r["cluster_id"]]
+        b = "2-9" if n < 10 else "10-49" if n < 50 else "50-199" if n < 200 else "200+"
+        part[b]["members"] += 1
+        alone = r["family_size"] == 1
+        low = (r["n_aligned"] or 0) / r["n_tok"] < 0.5
+        part[b]["family_of_own"] += alone
+        part[b]["under_half_in_family"] += (not alone) and low
+        part[b]["either"] += alone or low
+    res["partial_alignment"] = {b: {**dict(c), "either_share": round(c["either"] / max(1, c["members"]), 3)}
+                                for b, c in sorted(part.items(), key=lambda x: ["2-9", "10-49", "50-199", "200+"].index(x[0]))}
     # shared readings. The carriers of a change are the aligned versions whose words show it: for a new word, the
     # versions holding its id; for an omission, the versions in which the words on either side of the dropped ones
     # are adjacent. A change carried by two or more covering versions is recovered when one site has a reading
     # held by exactly the carriers among the versions covering it.
-    vid_tr = {t["version_id"]: t["tradition"] for t in tv}
     seen_ids = {}
     for t in tv:
         ids = t["token_ids"][:t["cut_at"]] if t["cut_at"] else t["token_ids"]
         seen_ids[t["version_id"]] = ids
     text_vids = {vid for vid, u in units.items() if u["how"] == "text"}
-    site_sets = defaultdict(lambda: defaultdict(set))
-    site_cov = defaultdict(set)
-    rows_at = defaultdict(dict)
-    for r in sites:
-        rows_at[r["site_id"]][r["version_id"]] = r
-        if r["coverage"] == "covered":
-            site_sets[r["site_id"]][r["reading_id"]].add(r["version_id"])
-            site_cov[r["site_id"]].add(r["version_id"])
-    sites_of_vid = defaultdict(set)
-    for sid, cov in site_cov.items():
-        for v in cov:
-            sites_of_vid[v].add(sid)
+    tr_vids = defaultdict(list)
+    for v in sorted(text_vids):
+        if v in vid_tr:
+            tr_vids[vid_tr[v]].append(v)
+    def index(rows):
+        site_sets = defaultdict(lambda: defaultdict(set))
+        site_cov = defaultdict(set)
+        rows_at = defaultdict(dict)
+        for r in rows:
+            rows_at[r["site_id"]][r["version_id"]] = r
+            if r["coverage"] == "covered":
+                site_sets[r["site_id"]][r["reading_id"]].add(r["version_id"])
+                site_cov[r["site_id"]].add(r["version_id"])
+        sites_of_vid = defaultdict(set)
+        for sid, cov in site_cov.items():
+            for v in cov:
+                sites_of_vid[v].add(sid)
+        return site_sets, site_cov, rows_at, sites_of_vid
+    FAM, XL = index(sites), index(xsites)
+    site_sets, site_cov, rows_at, sites_of_vid = FAM
+    fam_of = {v: (r["cluster_id"], r["family"]) for v, r in covr.items()}
 
     def adjacent(ids: list, a, b) -> bool:
         return any(x == a and y == b for x, y in zip(ids, ids[1:]))
-    rec, cls_conf, exact, untestable = Counter(), Counter(), Counter(), Counter()
+    rec, cls_conf, exact, untestable, rec_big = Counter(), Counter(), Counter(), Counter(), Counter()
+    rec_x = Counter()
     for m in tm:
         if m["cls"] not in CLASSES or m["cls"] == "order":
             continue
-        trv = [v for v in text_vids if vid_tr.get(v) == m["tradition"]]
+        trv = tr_vids.get(m["tradition"], [])
         if m["new"]:
             new = set(m["new"])
             carriers = {v for v in trv if new <= set(seen_ids[v])}
@@ -742,6 +1098,12 @@ def evaluate(truth_dir: Path = TRUTH, out_dir: Path = OUT, result: Path | None =
         if not holders:
             untestable[m["cls"]] += 1
             continue
+        # where it can show: inside a family that holds two carriers and a version without the change (family
+        # sites); a change whose carriers and the others are never in one family is a difference between
+        # families, scored on the cluster level's sites instead
+        fc, fh = Counter(fam_of.get(v) for v in carriers), Counter(fam_of.get(v) for v in holders)
+        between = not any(n >= 2 and fh[f] for f, n in fc.items() if f is not None)
+        S = XL if between else FAM
         # the sites must be this change's: the carriers' reading holds new words, or the others' readings dropped
         # ones. Recovered: every changed word is at a site where every carrier covering it holds one and the same
         # reading and some covering version without the change holds another (a change of several words may span
@@ -753,7 +1115,8 @@ def evaluate(truth_dir: Path = TRUTH, out_dir: Path = OUT, result: Path | None =
         ids_m = list(m["new"] or m["old"])
         id_of = dict(zip(wlist, ids_m)) if len(wlist) == len(ids_m) else {w: x for w in wlist for x in ids_m}
 
-        def judge(sid):
+        def judge(sid, S=S):
+            site_sets, site_cov, rows_at, _ = S
             want = carriers & site_cov[sid]
             if len(want) < 2:
                 return None
@@ -778,7 +1141,7 @@ def evaluate(truth_dir: Path = TRUTH, out_dir: Path = OUT, result: Path | None =
                 clean = not any(gid & set(seen_ids[v]) for v in vs)
             return got, clean
         hit_words, all_exact, found = set(), True, None
-        for sid in sorted(set.union(*(sites_of_vid[v] for v in carriers))):
+        for sid in sorted(set.union(*(S[3][v] for v in carriers))):
             j = judge(sid)
             if j:
                 hit_words |= j[0]
@@ -786,8 +1149,12 @@ def evaluate(truth_dir: Path = TRUTH, out_dir: Path = OUT, result: Path | None =
                 found = sid if found is None else found
         if hit_words != words:
             found = None
+        if between:
+            rec_x[found is not None] += 1
+            continue
         exact[(m["cls"], found is not None and all_exact)] += 1
         rec[(m["cls"], found is not None)] += 1
+        rec_big[(role_of.get(m["tradition"]) == "big", found is not None)] += 1
         if found is not None:
             # the class as the site reports it for the change's direction: the carriers' reading against reading 0,
             # or, where the carriers hold reading 0, the others' reading with addition and omission swapped
@@ -807,12 +1174,16 @@ def evaluate(truth_dir: Path = TRUTH, out_dir: Path = OUT, result: Path | None =
         res["shared_readings"][c]["untestable"] = untestable[c]
     tot = sum(rec.values())
     res["shared_readings_all"] = round(sum(v for (c, ok), v in rec.items() if ok) / max(1, tot), 3)
+    res["shared_readings_by_size"] = {"big reports": rate(rec_big, True), "the others": rate(rec_big, False)}
+    res["shared_readings_between_families"] = {"n": rec_x[True] + rec_x[False],
+                                               "recovered": round(rec_x[True] / max(1, rec_x[True] + rec_x[False]), 3)}
     res["classes"] = {c: dict(sorted(Counter({b: n for (a, b), n in cls_conf.items() if a == c}).items()))
                       for c in CLASSES if any(a == c for a, _ in cls_conf)}
     agree = sum(n for (a, b), n in cls_conf.items() if a == b)
     res["class_agreement"] = round(agree / max(1, sum(cls_conf.values())), 3)
     # coverage: past its cut a cut version must read as cut, never as an omission. Past the cut is past the last
-    # consensus position its own words align to (coverage.parquet span_to; column 2p+1 is position p). Measuring
+    # consensus position its own words align to (coverage.parquet span_to; column 2p+1 is position p) and past the
+    # insertion slot right after it (column 2p+2, where words it has after its last shared one sit). Measuring
     # from its last site with words instead counts the empty slots before a last word every version shares, which
     # is no site, as "past the cut".
     cut_vids = {t["version_id"] for t in tv if t["cut_at"]}
@@ -821,7 +1192,7 @@ def evaluate(truth_dir: Path = TRUTH, out_dir: Path = OUT, result: Path | None =
     past = Counter()
     for r in sites:
         v = r["version_id"]
-        if v in cut_vids and v in span_to and r["col_from"] > 2 * span_to[v] + 1:
+        if v in cut_vids and v in span_to and r["col_from"] > 2 * span_to[v] + 2:
             past["omission" if r["coverage"] == "covered" else r["coverage"]] += 1
     res["coverage_past_cut"] = dict(sorted(past.items()))
     # editorial noise: versions with the same words (book copies with their own marks, blessings and spelling)
@@ -839,6 +1210,9 @@ def evaluate(truth_dir: Path = TRUTH, out_dir: Path = OUT, result: Path | None =
                 noise += sum(1 for sid in both if rows_at[sid][vs[i]]["reading_id"] != rows_at[sid][vs[j]]["reading_id"])
     res["noise"] = {"identical_pairs": pairs, "sites_where_they_differ": noise}
     res["forgeries"] = dict(sorted(Counter(f["type"] for f in tf).items()))
+    res["traditions"] = dict(sorted(Counter(r["role"] for r in tt.values()).items()))
+    big_n = Counter(t["tradition"] for t in tv if t["role"] == "big")
+    res["big_reports_versions"] = sorted(big_n.values())
     res["version"] = VERSION
     if result is not None:
         result.write_text(json.dumps(res, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")

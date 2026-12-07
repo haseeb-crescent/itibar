@@ -1,0 +1,130 @@
+{"sample": "before", "version_id": 60646600, "linked": 32305900, "verdict": "right", "note": "", "after": 32305900}
+{"sample": "before", "version_id": 59132600, "linked": 17634100, "verdict": "right", "note": "", "after": 17634100}
+{"sample": "before", "version_id": 42240200, "linked": 4810200, "verdict": "right", "note": "", "after": 4810200}
+{"sample": "before", "version_id": 57509000, "linked": 26959200, "verdict": "right", "note": "", "after": 26959200}
+{"sample": "before", "version_id": 13531700, "linked": 11718400, "verdict": "right", "note": "", "after": 11718400}
+{"sample": "before", "version_id": 65989200, "linked": 26645400, "verdict": "right", "note": "", "after": 26645400}
+{"sample": "before", "version_id": 623400, "linked": 3534900, "verdict": "right", "note": "", "after": 3534900}
+{"sample": "before", "version_id": 36552700, "linked": 15008000, "verdict": "right", "note": "", "after": 15008000}
+{"sample": "before", "version_id": 66552300, "linked": 57533900, "verdict": "right", "note": "", "after": 57533900}
+{"sample": "before", "version_id": 18503300, "linked": 17069200, "verdict": "wrong", "note": "no candidate is the report: the linked instance only shares the teacher", "after": null}
+{"sample": "before", "version_id": 42417300, "linked": 14897500, "verdict": "right", "note": "", "after": 14897500}
+{"sample": "before", "version_id": 28546200, "linked": 15393900, "verdict": "right", "note": "", "after": 15393900}
+{"sample": "before", "version_id": 37986300, "linked": 3810600, "verdict": "right", "note": "", "after": 3810600}
+{"sample": "before", "version_id": 9427600, "linked": 19137500, "verdict": "right", "note": "", "after": 19137500}
+{"sample": "before", "version_id": 37001600, "linked": 3458800, "verdict": "right", "note": "", "after": 3458800}
+{"sample": "before", "version_id": 8464500, "linked": 15553400, "verdict": "right", "note": "", "after": 15553400}
+{"sample": "before", "version_id": 17680600, "linked": 16101300, "verdict": "right", "note": "", "after": 16101300}
+{"sample": "before", "version_id": 18706200, "linked": 17222400, "verdict": "right", "note": "", "after": 17222400}
+{"sample": "before", "version_id": 57108700, "linked": 26863000, "verdict": "right", "note": "", "after": 26863000}
+{"sample": "before", "version_id": 32562400, "linked": 14956300, "verdict": "right", "note": "", "after": 14956300}
+{"sample": "before", "version_id": 18202600, "linked": 16984800, "verdict": "right", "note": "", "after": 16984800}
+{"sample": "before", "version_id": 42027000, "linked": 3483200, "verdict": "right", "note": "", "after": 3483200}
+{"sample": "before", "version_id": 13070900, "linked": 7579100, "verdict": "right", "note": "", "after": 7579100}
+{"sample": "before", "version_id": 220900, "linked": 3529200, "verdict": "right", "note": "", "after": 3529200}
+{"sample": "before", "version_id": 9710000, "linked": 17065500, "verdict": "right", "note": "", "after": 17065500}
+{"sample": "before", "version_id": 19303400, "linked": 24944400, "verdict": "right", "note": "", "after": 24944400}
+{"sample": "before", "version_id": 62667600, "linked": 57451600, "verdict": "right", "note": "", "after": 57451600}
+{"sample": "before", "version_id": 11347700, "linked": 3511100, "verdict": "wrong", "note": "a teacher-only instance chosen for its words over the instance whose whole chain matches", "after": 3510900}
+{"sample": "before", "version_id": 60615800, "linked": 36481900, "verdict": "right", "note": "", "after": 36481900}
+{"sample": "before", "version_id": 10975700, "linked": 15406700, "verdict": "right", "note": "", "after": 15406700}
+{"sample": "before", "version_id": 8549600, "linked": 20109400, "verdict": "right", "note": "", "after": 20109400}
+{"sample": "before", "version_id": 717301, "linked": 22754700, "verdict": "right", "note": "", "after": 22754700}
+{"sample": "before", "version_id": 2728000, "linked": 23143000, "verdict": "right", "note": "", "after": 23143000}
+{"sample": "before", "version_id": 4410100, "linked": 31036200, "verdict": "right", "note": "", "after": 31036200}
+{"sample": "before", "version_id": 57009300, "linked": 1906700, "verdict": "right", "note": "", "after": 1906700}
+{"sample": "before", "version_id": 9598700, "linked": 54712900, "verdict": "right", "note": "", "after": 54712900}
+{"sample": "before", "version_id": 70572700, "linked": 26653900, "verdict": "right", "note": "", "after": 26653900}
+{"sample": "before", "version_id": 39788400, "linked": 38518300, "verdict": "right", "note": "", "after": 38518300}
+{"sample": "before", "version_id": 39780900, "linked": 3577100, "verdict": "right", "note": "", "after": 3577100}
+{"sample": "before", "version_id": 66434000, "linked": 68805200, "verdict": "right", "note": "", "after": 68805200}
+{"sample": "before", "version_id": 11330300, "linked": 14911200, "verdict": "right", "note": "", "after": 14911200}
+{"sample": "before", "version_id": 55659200, "linked": 30047500, "verdict": "right", "note": "", "after": 30047500}
+{"sample": "before", "version_id": 9469800, "linked": 17183800, "verdict": "right", "note": "", "after": 17183800}
+{"sample": "before", "version_id": 49403100, "linked": 3499700, "verdict": "right", "note": "", "after": 3499700}
+{"sample": "before", "version_id": 65825100, "linked": 1352000, "verdict": "right", "note": "", "after": 1352000}
+{"sample": "before", "version_id": 41442800, "linked": 23723400, "verdict": "right", "note": "", "after": 23723400}
+{"sample": "before", "version_id": 36285000, "linked": 32240800, "verdict": "right", "note": "", "after": 32240800}
+{"sample": "before", "version_id": 28184000, "linked": 22299700, "verdict": "right", "note": "", "after": 22299700}
+{"sample": "before", "version_id": 49068500, "linked": 34834100, "verdict": "right", "note": "", "after": 34834100}
+{"sample": "before", "version_id": 56664700, "linked": 29228300, "verdict": "right", "note": "", "after": 29228300}
+{"sample": "after", "version_id": 19482600, "linked": 15319100, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 66308600, "linked": 6313900, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 70944200, "linked": 4145800, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 8766500, "linked": 15078000, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 62253800, "linked": 31104700, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 66591700, "linked": 24958800, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 66131200, "linked": 15851300, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 35372300, "linked": 5273800, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 41689902, "linked": 14778600, "verdict": "right", "note": "a block discussing chains; linked to the instance its chain carries"}
+{"sample": "after", "version_id": 4376700, "linked": 21892100, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 12062300, "linked": 22828000, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 5716200, "linked": 31079800, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 51576400, "linked": 15063100, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 2727400, "linked": 3438200, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 19608600, "linked": 3466000, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 14555600, "linked": 14983500, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 7147800, "linked": 6336800, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 2425600, "linked": 15339300, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 42324600, "linked": 11673500, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 39752900, "linked": 3528000, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 50370100, "linked": 27462400, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 36076001, "linked": 34997300, "verdict": "right", "note": "a four-word note; linked to the instance its chain carries"}
+{"sample": "after", "version_id": 65204000, "linked": 57410700, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 42103100, "linked": 3517400, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 42385200, "linked": 11807500, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 55599600, "linked": 15080800, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 39768000, "linked": 14945300, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 7508600, "linked": 5193300, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 19240500, "linked": 32800400, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 42283300, "linked": 3807000, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 37450200, "linked": 31202000, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 18837000, "linked": 20044300, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 65670500, "linked": 1274600, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 13989800, "linked": 2067300, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 582500, "linked": 14726500, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 27250000, "linked": 21862800, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 65869800, "linked": 19967100, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 4131700, "linked": 3497400, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 30092500, "linked": 1834000, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 9584500, "linked": 27149500, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 7018800, "linked": 21952600, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 9337700, "linked": 3713600, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 13768301, "linked": 15105400, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 34072400, "linked": 53929300, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 14619800, "linked": 3533500, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 4422400, "linked": 31048500, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 61332300, "linked": 3527300, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 66528600, "linked": 69728700, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 51717400, "linked": 26653400, "verdict": "right", "note": ""}
+{"sample": "after", "version_id": 30903400, "linked": 35184200, "verdict": "right", "note": ""}
+{"sample": "repointed", "version_id": 10355100, "old": 21793400, "linked": 21793800, "verdict": "right", "old_verdict": "wrong", "note": ""}
+{"sample": "repointed", "version_id": 70368700, "old": 7525500, "linked": 7610800, "verdict": "right", "old_verdict": "right", "note": "both instances are the report; the new one has the same route"}
+{"sample": "repointed", "version_id": 11381300, "old": 22621600, "linked": null, "verdict": "lost", "old_verdict": "right", "note": "the version's chain names عبد الله بن أبي بكر under another narrator id: one named narrator in common"}
+{"sample": "repointed", "version_id": 35013701, "old": 15018900, "linked": 15014200, "verdict": "right", "old_verdict": "wrong", "note": ""}
+{"sample": "repointed", "version_id": 8519900, "old": 3536800, "linked": 14896300, "verdict": "right", "old_verdict": "right", "note": "both instances are the report; the new one has the same route"}
+{"sample": "repointed", "version_id": 3779200, "old": 22806500, "linked": 21922800, "verdict": "right", "old_verdict": "right", "note": "both instances are the report; the new one has the same route"}
+{"sample": "repointed", "version_id": 31946800, "old": 8597300, "linked": 485500, "verdict": "right", "old_verdict": "right", "note": "both instances are the report; the new one has the same route"}
+{"sample": "repointed", "version_id": 39810800, "old": 38547100, "linked": 38547200, "verdict": "right", "old_verdict": "wrong", "note": ""}
+{"sample": "repointed", "version_id": 41320203, "old": 15559100, "linked": 15598800, "verdict": "right", "old_verdict": "wrong", "note": ""}
+{"sample": "repointed", "version_id": 42264800, "old": 3710400, "linked": 6030900, "verdict": "right", "old_verdict": "wrong", "note": ""}
+{"sample": "repointed", "version_id": 65697100, "old": 34798600, "linked": 54827200, "verdict": "right", "old_verdict": "right", "note": "both instances are the report; the new one has the same route"}
+{"sample": "repointed", "version_id": 13348700, "old": 21962600, "linked": 21962500, "verdict": "right", "old_verdict": "wrong", "note": ""}
+{"sample": "repointed", "version_id": 14523900, "old": 38521900, "linked": 38523600, "verdict": "right", "old_verdict": "right", "note": "both instances are the report; the new one has the same route"}
+{"sample": "repointed", "version_id": 11308800, "old": 20973000, "linked": 20973100, "verdict": "right", "old_verdict": "wrong", "note": ""}
+{"sample": "repointed", "version_id": 41428300, "old": 1642100, "linked": 1643300, "verdict": "right", "old_verdict": "wrong", "note": ""}
+{"sample": "dropped", "version_id": 19915900, "old": 38257800, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 18829301, "old": 5496900, "linked": null, "verdict": "lost", "note": "an editor's note on the chain; partial chain, no words in common"}
+{"sample": "dropped", "version_id": 13999800, "old": 8077700, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 70335500, "old": 7435600, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 12109400, "old": 7417500, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 56533600, "old": 27399900, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 5163500, "old": 21876100, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 63462400, "old": 3587200, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 12639900, "old": 7754500, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 35850600, "old": 5486600, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 9376800, "old": 27489800, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 37412000, "old": 8130100, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 7142500, "old": 21793400, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 10839600, "old": 15257900, "linked": null, "verdict": "right", "note": "the old link was a different report"}
+{"sample": "dropped", "version_id": 48809400, "old": 3534200, "linked": null, "verdict": "right", "note": "the old link was a different report"}

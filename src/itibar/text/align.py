@@ -1,7 +1,12 @@
-"""Alignment (D137-D139): one table of sites per text cluster, one row per site x version (`out/sites.parquet`), and
-one row per aligned version (`out/coverage.parquet`).
+"""Alignment (D137-D139, D157): sites per text family inside each text cluster and across the families of a
+cluster, one row per site x version (`out/sites.parquet`), and one row per aligned version (`out/coverage.parquet`).
 
-Method, per cluster (its text members, units.how = text):
+Families, per cluster (its text members, units.how = text), from words alone (D157): two members are linked when the
+idf weight of the words they share is at least FAMILY_MUTUAL of the larger one's; families are the linked parts, and
+a smaller family whose words lie inside a larger family's longer texts joins it (fragments and abridged versions go
+with the text they come from). Words alone do not see order: a member that its family's alignment holds on under
+PEEL_SHARE of its words (the same things listed in another order, a long added passage) is taken out and grouped
+again among such members (PEEL_ROUNDS). Each family is aligned on its own (level `family`):
 
 1. Base: the member that contains most of the others' words (the sum of the share of each member's distinct
    words it has), so fragments and cut versions fall inside it; ties go to full texts, then mean Dice, the longer,
@@ -26,7 +31,15 @@ reading). Covered members get the reading (comparison form and
 raw text), a reading id (identical comparison forms share one id; 0 is the most common reading), the class of the
 difference from reading 0 (classify.py), its size and weight, and whether the site sits at the edge of the member's
 span. Members that only assert their text (same_as and the like, units.how = ref) get a row with coverage
-`asserted` and their target's reading.
+`asserted` and their target's reading, in their target's family.
+
+Across families (level `cluster`, when a cluster holds two or more): the largest family's consensus is the anchor.
+Every other family's consensus is compared with it passage by passage (_hits: repeated local alignments, anchored on
+shared content words, so passages that come in another order are still found), and its members are carried onto the
+anchor through their own family's alignment. A carried member covers only the passages its family shares with the
+anchor, and has no row for a site outside them. Steps 4 on run over all members; a site is kept when the families
+covering it read it differently (each family's most common reading is not the same). This is the comparison 3b
+needs between different companions' versions of one saying.
 
 Deterministic: no randomness; every tie has a fixed order."""
 
@@ -50,9 +63,17 @@ from itibar.text import normalize as N
 VERSION = 1
 S_MATCH, S_SPELL, S_STEM, S_ROOT, S_MIS = 2.0, 1.5, 1.0, 0.5, -2.0
 GAP_OPEN, GAP_EXT = -2.0, -0.5
+_GAP_OPEN, _GAP_EXT = GAP_OPEN, GAP_EXT
 MAX_CELLS = 1_500_000           # above this a pair is cut at shared unique triples
 CLIP = 5.0                      # the cost of leaving a member's unshared end out of the alignment
 MAX_SUB = 5                     # between two anchors, more words than this on both sides is a rewrite
+FAMILY_MUTUAL = 0.5             # two members share this much of the larger one's word weight: one family
+FAMILY_CONTAIN = 0.6            # a smaller family inside a larger one's longer texts joins it
+PEEL_SHARE = 0.5                # a member aligned on less than this share of its words leaves its family
+PEEL_ROUNDS = 2
+HIT_MIN = 4.0                   # a passage two families share scores at least this (two content words)
+HIT_MAX = 8
+HIT_IDF_REF = 4.0
 CLIPPED = -2                    # (i, CLIPPED): member word i was clipped (left out of the alignment)
 NEG = -1e9
 
@@ -124,7 +145,8 @@ def score_matrix(a: Seq, b: Seq, ia=None, ib=None) -> np.ndarray:
 
 # ---------------------------------------------------------------- pairwise alignment
 
-def dp(S: np.ndarray, lead: bool = True, trail: bool = True) -> list[tuple[int, int]]:
+def dp(S: np.ndarray, lead: bool = True, trail: bool = True, gap_open: float = None, gap_ext: float = None,
+       clip_cost: float = None) -> list[tuple[int, int]]:
     """Affine-gap alignment of rows (a, the member) against columns (b, the base) of score matrix S; returns
     [(i or -1, j or -1 or CLIPPED)] pairs in order.
 
@@ -134,6 +156,8 @@ def dp(S: np.ndarray, lead: bool = True, trail: bool = True) -> list[tuple[int, 
     clipping penalty): words of the member the base does not have at that end stay out of the alignment (marked
     (i, CLIPPED)) instead of being forced against the base's words. A short differing tail (fewer than
     about CLIP words) is still cheaper to align, so it reads as a variant. With lead/trail off that end is global."""
+    GAP_OPEN = np.float32(_GAP_OPEN if gap_open is None else gap_open)
+    GAP_EXT = np.float32(_GAP_EXT if gap_ext is None else gap_ext)
     n, m = S.shape
     if n == 0 or m == 0:
         return [(i, -1) for i in range(n)] + [(-1, j) for j in range(m)]
@@ -142,7 +166,7 @@ def dp(S: np.ndarray, lead: bool = True, trail: bool = True) -> list[tuple[int, 
     Y = np.full((n + 1, m + 1), NEG, dtype=np.float32)    # b_j against a gap (horizontal)
     Mx[0, 0] = 0.0
     jj = np.arange(m + 1, dtype=np.float32)
-    clip = np.float32(-CLIP)
+    clip = np.float32(-(CLIP if clip_cost is None else clip_cost))
     if lead:
         # a free start feeds the match state only: the alignment begins with a match, so a member's first words
         # are never an insertion that follows a stretch of the base it does not reach (and the reverse)
@@ -201,8 +225,9 @@ def dp(S: np.ndarray, lead: bool = True, trail: bool = True) -> list[tuple[int, 
             c = (Mx[i, j], X[i, j], Y[i, j])
             if lead and (i == 0 or j == 0):
                 break
-            if lead and max(c) < v:
+            if lead and max(c) < v - 1e-3:
                 # started here: the member's words before i are clipped, the base's before j not reached
+                # (a tolerance: weighted scores are not exact in float32)
                 for t in range(i - 1, -1, -1):
                     ops.append((t, CLIPPED))
                 i = 0
@@ -262,15 +287,15 @@ def _anchors(a: Seq, b: Seq) -> list[tuple[int, int]]:
     return out
 
 
-def align_pair(a: Seq, b: Seq) -> list[tuple[int, int]]:
-    """a (member) against b (base/consensus)."""
+def align_pair(a: Seq, b: Seq, **kw) -> list[tuple[int, int]]:
+    """a (member) against b (base/consensus); kw: dp's gap and clipping costs."""
     if len(a) * len(b) <= MAX_CELLS:
-        return dp(score_matrix(a, b))
+        return dp(score_matrix(a, b), **kw)
     anchors = _anchors(a, b)
     if not anchors:
         # no shared anchor: align the first MAX_CELLS-sized window only (still deterministic)
         lim = max(1, MAX_CELLS // max(1, len(b)))
-        ops = dp(score_matrix(a, b, slice(0, lim), None))
+        ops = dp(score_matrix(a, b, slice(0, lim), None), **kw)
         return ops + [(i, -1) for i in range(lim, len(a))]
     ops: list[tuple[int, int]] = []
     pa_, pb_ = 0, 0
@@ -280,7 +305,7 @@ def align_pair(a: Seq, b: Seq) -> list[tuple[int, int]]:
         if (x - pa_) * (y - pb_) > MAX_CELLS * 4:      # a gap between anchors too large: no alignment inside
             sub = [(i, -1) for i in range(x - pa_)] + [(-1, j) for j in range(y - pb_)]
         else:
-            sub = dp(score_matrix(a, b, seg_a, seg_b), lead=first, trail=x == len(a))
+            sub = dp(score_matrix(a, b, seg_a, seg_b), lead=first, trail=x == len(a), **kw)
         ops.extend(((i + pa_) if i >= 0 else -1, (j + pb_) if j >= 0 else j) for i, j in sub)
         if x < len(a):
             ops.extend((x + k, y + k) for k in range(3))
@@ -445,20 +470,239 @@ def _subalign(tups: dict[int, tuple[str, ...]]) -> tuple[int, dict[int, list[int
     return len(ref), {k: [index[q] for q in amap[t]] if t else [] for k, t in tups.items()}
 
 
-def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
-    """Rows for sites.parquet and coverage.parquet of one cluster."""
-    cid, seqs, asserted, idf = args
-    if len(seqs) < 2:
-        return [], []
+def families(seqs: list[Seq], idf: dict[str, float]) -> list[list[int]]:
+    """Text families inside a cluster (D157), from words alone: the distinct comparison words of each member,
+    weighted by idf. Two members are linked when their shared weight is at least FAMILY_MUTUAL of the larger one's
+    (so a short saying is not linked to a long composite text that contains it); families are the connected parts.
+    Then a smaller family whose members' words lie inside longer members of a family at least as large (each member's
+    best containment, averaged, at least FAMILY_CONTAIN) joins it: fragments and abridged versions go with the text
+    they come from. Families are ordered by size (members, then the first member's index)."""
+    n = len(seqs)
+    if n == 1:
+        return [[0]]
+    vocab: dict[str, int] = {}
+    rows, cols = [], []
+    for i, s in enumerate(seqs):
+        for w in sorted(set(s.cmp)):
+            rows.append(i)
+            cols.append(vocab.setdefault(w, len(vocab)))
+    B = np.zeros((n, max(1, len(vocab))), dtype=np.float64)
+    if rows:
+        B[rows, cols] = 1.0
+    wv = np.ones(B.shape[1], dtype=np.float64)
+    for w, j in vocab.items():
+        wv[j] = idf.get(w, 1.0)
+    inter = (B * wv) @ B.T
+    W = np.maximum(np.diag(inter).copy(), 1e-9)
+    mutual = inter / np.maximum(W[:, None], W[None, :])
+    contain = inter / W[:, None]                      # row i's words inside member j
+    parent = list(range(n))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    ii, jj = np.nonzero(np.triu(mutual >= FAMILY_MUTUAL - 1e-9, 1))
+    for x, y in zip(ii.tolist(), jj.tolist()):
+        rx, ry = find(x), find(y)
+        if rx != ry:
+            parent[max(rx, ry)] = min(rx, ry)
+    comp: dict[int, list[int]] = {}
+    for i in range(n):
+        comp.setdefault(find(i), []).append(i)
+    changed = True
+    while changed:
+        changed = False
+        for g in sorted(comp, key=lambda r: (len(comp[r]), float(W[comp[r]].max()), r)):
+            if g not in comp:
+                continue
+            gm = comp[g]
+            best, key = None, None
+            for f in sorted(comp):
+                fm = comp[f]
+                if f == g or len(fm) < len(gm):
+                    continue
+                sub = contain[np.ix_(gm, fm)]
+                score = float(sub.max(axis=1).mean())
+                if score < FAMILY_CONTAIN - 1e-9:
+                    continue
+                holders = np.asarray(fm)[sub.argmax(axis=1)]
+                if float(np.mean(W[holders] >= W[gm] - 1e-9)) < 0.5:     # the holders are the longer texts
+                    continue
+                k = (round(score, 9), round(float(mutual[np.ix_(gm, fm)].max(axis=1).mean()), 9), len(fm), -f)
+                if key is None or k > key:
+                    best, key = f, k
+            if best is not None:
+                comp[best] = sorted(comp[best] + gm)
+                del comp[g]
+                changed = True
+    return sorted(comp.values(), key=lambda ms: (-len(ms), ms[0]))
+
+
+def _family_alignment(seqs: list[Seq]):
+    """Base, consensus and every member's mapping onto it, for one family (steps 1-3 of the method)."""
     b = _medoid(seqs)
     base = seqs[b]
     cons = base
     maps = [_mapping(align_pair(s, base), len(base)) if s is not base else
             (list(range(len(base))), {}) for s in seqs]
-    ctoks = _consensus(base, seqs, maps)
-    if ctoks is not None and len(ctoks) > 0:
-        cons = Cons(ctoks)
-        maps = [_mapping(align_pair(s, cons), len(cons)) for s in seqs]
+    if len(seqs) > 1:
+        ctoks = _consensus(base, seqs, maps)
+        if ctoks is not None and len(ctoks) > 0:
+            cons = Cons(ctoks)
+            maps = [_mapping(align_pair(s, cons), len(cons)) for s in seqs]
+    return b, cons, maps
+
+
+def _peeled_families(seqs: list[Seq], idf: dict[str, float]):
+    """Families (D157), each with its alignment. Words alone do not see order: a family whose members list the same
+    things in another order, or add a long passage, aligns some of them on under half their words. Those members are
+    taken out and grouped again among themselves (at most PEEL_ROUNDS times); the rest are aligned again without
+    them. Returns [(member indices, (base, consensus, maps))], largest family first."""
+    out = []
+    pending = [sorted(f) for f in families(seqs, idf)]
+    for rnd in range(PEEL_ROUNDS + 1):
+        nxt = []
+        for members in pending:
+            sub = [seqs[i] for i in members]
+            al = _family_alignment(sub)
+            if rnd == PEEL_ROUNDS or len(members) < 3:
+                out.append((members, al))
+                continue
+            maps = al[2]
+            low = [i for i, m, s in zip(members, maps, sub)
+                   if len(s) and sum(1 for t in m[0] if t >= 0) < PEEL_SHARE * len(s)]
+            if not low or len(low) == len(members):
+                out.append((members, al))
+                continue
+            keep = [i for i in members if i not in set(low)]
+            out.append((keep, _family_alignment([seqs[i] for i in keep])) if len(keep) < len(members) else (keep, al))
+            sub_low = [seqs[i] for i in low]
+            nxt.extend(sorted(low[j] for j in f) for f in families(sub_low, idf))
+        pending = nxt
+        if not pending:
+            break
+    return sorted(out, key=lambda x: (-len(x[0]), x[0][0]))
+
+
+def _hits(a, b, idf: dict[str, float]) -> list[list[tuple[int, int]]]:
+    """Passages two family consensuses share (D157): the best local alignment of a against b, then the best one in
+    what is left, and so on, while a passage scores at least HIT_MIN. Families differ by definition, so a passage is
+    anchored on shared content words: a positive token score is weighted by the word's idf (over HIT_IDF_REF, kept in
+    [0.5, 2]) and gaps cost half. Returns each passage's aligned pairs (i, j), i and j increasing; passages may come
+    in another order in b than in a (two lists of the same things in different orders)."""
+    S = score_matrix(a, b).astype(np.float64)
+    w = np.array([min(2.0, max(0.5, idf.get(x, 1.0) / HIT_IDF_REF)) for x in b.cmp], dtype=np.float64)
+    S = np.where(S > 0, S * w[None, :], S).astype(np.float32)
+    go, ge = _GAP_OPEN / 2, _GAP_EXT / 2
+    out = []
+    for _ in range(HIT_MAX):
+        ops = dp(S, gap_open=go, gap_ext=ge, clip_cost=0.0)
+        pairs = [(i, j) for i, j in ops if i >= 0 and j >= 0]
+        if not pairs:
+            break
+        score, last = 0.0, None
+        for i, j in ops:
+            if i >= 0 and j >= 0:
+                score += float(S[i, j])
+                last = None
+            elif (i >= 0 and j == -1) or (i == -1 and j >= 0):
+                kind = "a" if j == -1 else "b"
+                if pairs[0][0] <= (i if i >= 0 else pairs[0][0]) and (i < 0 or i <= pairs[-1][0]) and \
+                        (j < 0 or pairs[0][1] <= j <= pairs[-1][1]):
+                    score += ge if last == kind else go
+                    last = kind
+        if score < HIT_MIN:
+            break
+        out.append(pairs)
+        i0, i1, j0, j1 = pairs[0][0], pairs[-1][0], pairs[0][1], pairs[-1][1]
+        S[i0:i1 + 1, :] = -1e4
+        S[:, j0:j1 + 1] = -1e4
+    return sorted(out)
+
+
+def _hit_mapping(hits, L_anchor: int):
+    """A family consensus's passages as a mapping onto the anchor: pos_q[j] (its position at anchor position j or
+    -1) and slot_q[s] (its positions inside a passage that the anchor lacks, after anchor position s)."""
+    pos_q = [-1] * L_anchor
+    slot_q: dict[int, list[int]] = defaultdict(list)
+    for pairs in hits:
+        prev_i, prev_j = None, None
+        for i, j in pairs:
+            if prev_i is not None:
+                for q in range(prev_i + 1, i):
+                    slot_q[prev_j].append(q)
+            pos_q[j] = i
+            prev_i, prev_j = i, j
+    return pos_q, slot_q
+
+
+def _compose(m, to_anchor, L_anchor: int):
+    """A member's mapping onto its family consensus, carried onto the anchor consensus through the family
+    consensus's own mapping onto it (to_anchor: (pos_q, slot_q) as _mapping gives them, plus the consensus positions
+    the alignment clipped). Consensus positions that the anchor lacks become insertions at the anchor slot where
+    they fall, with the member's own insertions around them in order; clipped positions drop out."""
+    pos_tok, slots = m
+    pos_q, slot_q, clipped = to_anchor
+    where: dict[int, tuple[str, int]] = {}
+    for p, q in enumerate(pos_q):
+        if q >= 0:
+            where[q] = ("pos", p)
+    for sl, qs in slot_q.items():
+        for q in qs:
+            where[q] = ("slot", sl)
+    out_pos = [-1] * L_anchor
+    out_slots: dict[int, list[int]] = defaultdict(list)
+    Lc = len(pos_tok)
+    last_slot = None                  # the anchor slot the family consensus is in, walking it in order
+
+    def slot_after(q):
+        w = where.get(q)
+        if w is None:
+            return None
+        return w[1] if w[0] == "pos" else w[1]
+    first = next((q for q in range(Lc) if q in where), None)
+    if first is not None:
+        w = where[first]
+        last_slot = w[1] - 1 if w[0] == "pos" else w[1]
+    for t in slots.get(-1, ()):
+        if last_slot is not None:
+            out_slots[last_slot].append(t)
+    for q in range(Lc):
+        w = where.get(q)
+        t = pos_tok[q]
+        if w is None:
+            continue                  # clipped: outside the anchor
+        if w[0] == "pos":
+            if t >= 0:
+                out_pos[w[1]] = t
+        elif t >= 0:
+            out_slots[w[1]].append(t)
+        last_slot = slot_after(q)
+        for tt in slots.get(q, ()):
+            out_slots[last_slot].append(tt)
+    return out_pos, out_slots
+
+
+def _between_families(cols, col_cover, col_reading, fam_of) -> bool:
+    """A cluster-level site is kept when the families covering it read it differently: the most common reading of
+    each covering family (ties: the smaller reading) is not the same for all of them."""
+    rd: dict[int, tuple] = {}
+    for k in set.intersection(*(col_cover[c] for c in cols)):
+        rd[k] = tuple(col_reading[c].get(k, "") for c in cols)
+    per: dict[int, Counter] = defaultdict(Counter)
+    for k, r in rd.items():
+        per[fam_of[k]][r] += 1
+    if len(per) < 2:
+        return False
+    major = {min(cnt.items(), key=lambda kv: (-kv[1], kv[0]))[0] for cnt in per.values()}
+    return len(major) > 1
+
+
+def _site_rows(cid, label, site_no0, seqs, cons, maps, asserted, idf, fam_of, level, ranges=None):
+    """Sites of one alignment (members mapped onto one consensus): rows for sites.parquet, the number of sites,
+    each member's span and divergent columns."""
     L = len(cons)
     ncol = 2 * L + 1          # col 0: slot before position 0; col 2p+1: position p; col 2p+2: slot after p
 
@@ -466,6 +710,11 @@ def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
     for s, (pos_tok, slots) in zip(seqs, maps):
         hit = [p for p in range(L) if pos_tok[p] >= 0]
         spans.append((hit[0], hit[-1]) if hit else None)
+    # carried members (cluster level): covered only inside the passages their family shares with the anchor
+    ranges = ranges or [None] * len(seqs)
+    for k, r in enumerate(ranges):
+        if r is not None and not r:
+            spans[k] = None
 
     # Anchors: positions where the member has the consensus word (identical, same spelling or same stem) inside a
     # run of two, or a content word on its own. Between two anchors (or the span's ends) the member is a variant
@@ -502,20 +751,21 @@ def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
         sp = spans[k]
         if sp is None or c in div[k]:
             return False
-        lo, hi = sp
-        if c % 2 == 1:
-            p = (c - 1) // 2
-            return lo <= p <= hi
-        sl = c // 2 - 1
-        if col_tokens(k, c):
-            return True
-        return lo <= sl and sl + 1 <= hi
+        for lo, hi in (ranges[k] if ranges[k] is not None else [sp]):
+            if c % 2 == 1:
+                if lo <= (c - 1) // 2 <= hi:
+                    return True
+                continue
+            sl = c // 2 - 1
+            if lo <= sl and sl + 1 <= hi:
+                return True
+        return c % 2 == 0 and bool(col_tokens(k, c))
 
     def uncovered_kind(k, c):
         s, sp = seqs[k], spans[k]
         if c in div[k]:
             return "divergent"
-        if sp is None:
+        if sp is None or ranges[k] is not None:
             return "fragment"
         lo, hi = sp
         p = (c - 1) / 2 if c % 2 == 1 else c / 2 - 0.5
@@ -635,10 +885,12 @@ def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
         i += 1
     sites = merged
 
-    rows = []
     vid_of = [s.vid for s in seqs]
+    if level == "cluster":
+        sites = [cols for cols in sites if _between_families(cols, col_cover, col_reading, fam_of)]
+    srows = []
     for si, cols in enumerate(sites):
-        site_id = f"{cid}:{si}"
+        site_id = f"{cid}:{label}.{si}"
         cfrom, cto = vcols[cols[0]][0], vcols[cols[-1]][0]
         readings: dict[int, tuple[list[int], str]] = {}
         for k in range(len(seqs)):
@@ -674,32 +926,92 @@ def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
                 else:                       # an empty reading: the place it would be (tok_to = tok_from - 1)
                     t_from = prev_tok(k, cols[0]) + 1
                     t_to = t_from - 1
-                rows.append((site_id, cid, si, vid_of[k], "covered", rid[rcmp], rcmp, raw, cls, size, w, edge,
-                             t_from, t_to, cfrom, cto, len(order)))
+                srows.append((site_id, cid, site_no0 + si, vid_of[k], "covered", rid[rcmp], rcmp, raw, cls, size, w,
+                              edge, t_from, t_to, cfrom, cto, len(order), fam_of[k], level))
             else:
                 kinds = [uncovered_kind(k, c) if not covers(k, c) else gap_kind(k, c)
                          for c in sorted({vcols[v][0] for v in cols})]
                 cov = next((x for x in ("cut", "lacuna", "divergent") if x in kinds), "fragment")
-                rows.append((site_id, cid, si, vid_of[k], cov, None, None, None, None, None, None, None, None, None,
-                             cfrom, cto, len(order)))
+                if level == "cluster" and cov == "fragment":
+                    continue            # outside the passages its family shares with the anchor: no row
+                srows.append((site_id, cid, site_no0 + si, vid_of[k], cov, None, None, None, None, None, None, None,
+                              None, None, cfrom, cto, len(order), fam_of[k], level))
         # members asserted to share a member's text (same_as and the like): the target's reading
         for avid, target in asserted:
             if target in vid_of:
                 k = vid_of.index(target)
                 if k in readings:
                     toks, rcmp = readings[k]
-                    rows.append((site_id, cid, si, avid, "asserted", rid[rcmp], rcmp, None, cls_cache[rcmp][0],
-                                 cls_cache[rcmp][1], cls_cache[rcmp][2], None, None, None, cfrom, cto, len(order)))
+                    srows.append((site_id, cid, site_no0 + si, avid, "asserted", rid[rcmp], rcmp, None,
+                                  cls_cache[rcmp][0], cls_cache[rcmp][1], cls_cache[rcmp][2], None, None, None, cfrom,
+                                  cto, len(order), fam_of[k], level))
                 else:
-                    rows.append((site_id, cid, si, avid, "asserted", None, None, None, None, None, None, None, None,
-                                 None, cfrom, cto, len(order)))
-    cov_rows = []
-    for k, s in enumerate(seqs):
-        sp = spans[k]
-        aligned = sum(1 for t in maps[k][0] if t >= 0)
-        cov_rows.append((vid_of[k], cid, seqs[b].vid, L, sp[0] if sp else None, sp[1] if sp else None, len(s),
-                         aligned, round((sp[1] - sp[0] + 1) / L, 4) if sp and L else 0.0, s.cut_end,
-                         len(s.cut_after), sum(1 for c in div[k] if c % 2 == 1), len(sites)))
+                    srows.append((site_id, cid, site_no0 + si, avid, "asserted", None, None, None, None, None, None,
+                                  None, None, None, cfrom, cto, len(order), fam_of[k], level))
+    return srows, len(sites), spans, div
+
+
+def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
+    """Rows for sites.parquet and coverage.parquet of one cluster: each text family aligned on its own (level
+    `family`), then, when the cluster holds two or more families, every member carried onto the largest family's
+    consensus through its own family's consensus (level `cluster`), keeping the sites where families read
+    differently (D157)."""
+    cid, seqs, asserted, idf = args
+    if len(seqs) < 2:
+        return [], []
+    fams = _peeled_families(seqs, idf)
+    rows, cov_rows = [], []
+    site_no = 0
+    fam_al = []
+    for f, (members, (b, cons, maps)) in enumerate(fams):
+        sub = [seqs[i] for i in members]
+        vids = {s.vid for s in sub}
+        srows, nsites, spans, div = _site_rows(cid, str(f), site_no, sub, cons, maps,
+                                               [(a, t) for a, t in asserted if t in vids], idf, [f] * len(sub),
+                                               "family")
+        rows.extend(srows)
+        site_no += nsites
+        fam_al.append((members, sub, b, cons, maps, spans, div, nsites))
+    x_aligned: dict[int, int] = {}
+    if len(fams) > 1:
+        members0, sub0, b0, anchor, maps0, *_ = fam_al[0]
+        La = len(anchor)
+        all_seqs, all_maps, all_rng, fam_of = [], [], [], []
+        for f, (members, sub, b, cons, maps, *_r) in enumerate(fam_al):
+            if f == 0:
+                carried, rng = maps, [None] * len(maps)
+            else:
+                hits = _hits(cons, anchor, idf)
+                pos_q, slot_q = _hit_mapping(hits, La)
+                carried = [_compose(m, (pos_q, slot_q, set()), La) for m in maps]
+                # a member covers, in each passage, the anchor positions between its first and last word there
+                rng = []
+                for m in carried:
+                    rr = []
+                    for pairs in hits:
+                        got = [j for _, j in pairs if m[0][j] >= 0]
+                        if got:
+                            rr.append((got[0], got[-1]))
+                    rng.append(rr)
+            for s, m, r in zip(sub, carried, rng):
+                all_seqs.append(s)
+                all_maps.append(m)
+                all_rng.append(r)
+                fam_of.append(f)
+                x_aligned[s.vid] = sum(1 for t in m[0] if t >= 0)
+        srows, nsites, _, _ = _site_rows(cid, "x", site_no, all_seqs, anchor, all_maps, asserted, idf, fam_of,
+                                         "cluster", all_rng)
+        rows.extend(srows)
+        site_no += nsites
+    for f, (members, sub, b, cons, maps, spans, div, nsites) in enumerate(fam_al):
+        L = len(cons)
+        for k, s in enumerate(sub):
+            sp = spans[k]
+            aligned = sum(1 for t in maps[k][0] if t >= 0)
+            cov_rows.append((s.vid, cid, sub[b].vid, L, sp[0] if sp else None, sp[1] if sp else None, len(s),
+                             aligned, round((sp[1] - sp[0] + 1) / L, 4) if sp and L else 0.0, s.cut_end,
+                             len(s.cut_after), sum(1 for c in div[k] if c % 2 == 1), nsites, f, len(sub), len(fams),
+                             x_aligned.get(s.vid)))
     return rows, cov_rows
 
 
@@ -708,13 +1020,14 @@ SITE_SCHEMA = pa.schema([
     ("coverage", pa.string()), ("reading_id", pa.int16()), ("reading_cmp", pa.string()), ("reading_raw", pa.string()),
     ("cls", pa.string()), ("size", pa.int16()), ("weight", pa.float32()), ("edge", pa.bool_()),
     ("tok_from", pa.int32()), ("tok_to", pa.int32()), ("col_from", pa.int32()), ("col_to", pa.int32()),
-    ("n_readings", pa.int16()),
+    ("n_readings", pa.int16()), ("family", pa.int16()), ("level", pa.string()),
 ])
 COV_SCHEMA = pa.schema([
     ("version_id", pa.int64()), ("cluster_id", pa.string()), ("base_version", pa.int64()),
     ("consensus_len", pa.int32()), ("span_from", pa.int32()), ("span_to", pa.int32()), ("n_tok", pa.int32()),
     ("n_aligned", pa.int32()), ("span_share", pa.float32()), ("cut_end", pa.bool_()), ("inner_cuts", pa.int16()),
-    ("divergent", pa.int32()), ("cluster_sites", pa.int32()),
+    ("divergent", pa.int32()), ("cluster_sites", pa.int32()), ("family", pa.int16()), ("family_size", pa.int32()),
+    ("families", pa.int16()), ("x_aligned", pa.int32()),
 ])
 
 

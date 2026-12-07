@@ -120,7 +120,7 @@ def _population(clusters: list[str] | None = None):
     q = f"""
     WITH cov AS (
       SELECT site_id, cluster_id, site_no, reading_id, reading_cmp, cls, size, edge, version_id, tok_from, tok_to
-      FROM read_parquet('{sites}') WHERE coverage = 'covered' {where}
+      FROM read_parquet('{sites}') WHERE coverage = 'covered' AND level = 'family' {where}
     ), rep AS (
       SELECT site_id, cluster_id, site_no, reading_id, any_value(reading_cmp) AS reading_cmp,
              any_value(cls) AS cls, any_value(size) AS size, bool_or(edge) AS any_edge,
