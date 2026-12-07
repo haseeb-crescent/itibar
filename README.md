@@ -1086,7 +1086,7 @@ The variants are in `config/structure.yaml: network.variants`. `strict` combines
 ## The text layer
 
 `make text` (about five minutes on the corpus; [docs/prompts/text-layer.md](docs/prompts/text-layer.md), DECISIONS
-D124–D157) turns every recorded text into a *version* tied to the chain that carries it, groups versions that are one
+D124–D158) turns every recorded text into a *version* tied to the chain that carries it, groups versions that are one
 saying from their words alone, and lines them up so that every difference is one row holding every version's reading.
 The findings are in [reports/text.md](reports/text.md).
 
@@ -1109,9 +1109,14 @@ The findings are in [reports/text.md](reports/text.md).
   (spelling, order, addition, omission, prophet_title, function_word, segment, same_root, substitution). 1.1% of the
   members of a family of two or more align on under half their words (30.3% with one alignment per cluster).
 - **Meaning labels** (`labels/`): does a reading change what the text says? 2,997 stratified items labelled by Sonnet
-  subagents and checked by the session (93.1% agreement on 131 items); the contract takes other producers
+  subagents and checked by the session (91.4% agreement on 140 items) and by Codex (86.4% agreement with Claude on
+  2,987, κ 0.65); the contract takes other producers
   ([docs/prompts/labels-codex.md](docs/prompts/labels-codex.md): `make labels-pending ROLE=codex`, then
   `make labels-import`), and `make text` then reports the agreement between the two families.
+- **Reproducible**: the layer rebuilds byte for byte under any hash seed and worker count, and its content is the
+  same on another machine (D158). `make text-repro` builds it twice and compares every output;
+  `tests/test_reproducible.py` does the same for the fixture in CI and checks it against a digest committed from
+  another machine (`tests/fixture/text_digest.json`).
 - **Gold and bench**: 49 hand-collated entries (`tests/gold/text_gold.yaml`, 233 of 233 checks pass) and a synthetic
   bench in the source's own schema with its truth shipped (`make bench`; `bench/result.json`): 725 traditions with
   big reports of 200+ versions, meaning groups of several related sayings, siblings and composites, and 120 planted

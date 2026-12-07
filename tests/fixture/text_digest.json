@@ -1,0 +1,22 @@
+{
+ "coverage.parquet": {
+  "content": "362942e26c5d4ef1d165f35c811c4691370cb802823a976493b6df5f766cd5be",
+  "rows": 28514
+ },
+ "morph.parquet": {
+  "content": "66b2d9d974b479b8774469f5c0d7dbb19307872953537a0696d91142fbbde360",
+  "rows": 35460
+ },
+ "sites.parquet": {
+  "content": "95047334713cfd123e054a744899cdeae92e4f3346135cfa228e8511b3e401b8",
+  "rows": 1894922
+ },
+ "texts.parquet": {
+  "content": "286710ef0164959d1e5e1b2d9aff59520267ad03a0908b9b49e2e17ec02a6fd9",
+  "rows": 30794
+ },
+ "units.parquet": {
+  "content": "65dab29f6b0ce5c591734830edd7a53aa4fc41dd12227221657190112ec8a6e8",
+  "rows": 31084
+ }
+}

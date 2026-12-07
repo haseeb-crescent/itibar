@@ -10,7 +10,7 @@ FIXTURE_PARQUET := tests/fixture/parquet
 CI_OUT  ?= .ci-out
 
 
-.PHONY: text text-report bench bench-params labels-pending labels-import labels-report
+.PHONY: text text-report text-repro bench bench-params labels-pending labels-import labels-report
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
 .PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
 
@@ -164,7 +164,7 @@ ci:
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.align
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PYTEST) -q
 
-## The text layer (3a, DECISIONS D124-D156): versions tied to chains, text clusters and reports, the sites where
+## The text layer (3a, DECISIONS D124-D158): versions tied to chains, text clusters and reports, the sites where
 ## versions differ, their classes, and the meaning labels -> out/texts.parquet, out/units.parquet, out/sites.parquet,
 ## reports/text.md (~4 min on the corpus; morph needs data/camel, fetched on first use)
 text:
@@ -176,6 +176,11 @@ text:
 
 text-report:
 	$(PY) -m itibar.text.report
+
+## make text-repro: build the text layer twice from the current outputs' inputs (out/repro/a: one worker, hash seed 1;
+##   out/repro/b: every core, hash seed 271828) and compare every output byte for byte (D158; ~15 min on the corpus)
+text-repro:
+	$(PY) -m itibar.text.digest twice out/repro
 
 ## make bench: the synthetic test bench from the committed bench/params.json -> bench/parquet (source schema),
 ##   bench/truth, the text layer on it (bench/out, not committed) and bench/result.json

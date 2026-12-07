@@ -486,13 +486,15 @@ def families(seqs: list[Seq], idf: dict[str, float]) -> list[list[int]]:
         for w in sorted(set(s.cmp)):
             rows.append(i)
             cols.append(vocab.setdefault(w, len(vocab)))
-    B = np.zeros((n, max(1, len(vocab))), dtype=np.float64)
+    # integer arithmetic (idf in thousandths, as idf_words rounds it): a float matrix product goes through BLAS,
+    # whose summation order differs between machines and thread counts (D158)
+    B = np.zeros((n, max(1, len(vocab))), dtype=np.int64)
     if rows:
-        B[rows, cols] = 1.0
-    wv = np.ones(B.shape[1], dtype=np.float64)
+        B[rows, cols] = 1
+    wv = np.full(B.shape[1], 1000, dtype=np.int64)
     for w, j in vocab.items():
-        wv[j] = idf.get(w, 1.0)
-    inter = (B * wv) @ B.T
+        wv[j] = int(round(idf.get(w, 1.0) * 1000))
+    inter = ((B * wv) @ B.T).astype(np.float64) / 1000.0
     W = np.maximum(np.diag(inter).copy(), 1e-9)
     mutual = inter / np.maximum(W[:, None], W[None, :])
     contain = inter / W[:, None]                      # row i's words inside member j

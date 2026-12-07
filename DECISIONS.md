@@ -1713,3 +1713,42 @@ recovered (big reports 90.4%), class agreement 87.5%; the changes that set whole
 of the time on the cluster level's sites (one comparison against the anchor, by each family's most common reading).
 It cannot show conventions it does not generate (D148), nor whether real variation is distributed like Poisson drift
 with occasional retelling. It tests the machinery, not the history.
+
+## What the words say about the chains (`docs/prompts/wording.md`; 3b; D158–)
+
+**D158. The text layer rebuilds byte for byte.** A fresh `make text` on another machine did not reproduce 4 of the
+2,997 sampled label keys (PR 16). Two rebuilds here from scratch, under different hash seeds, differed too: 1,456
+versions in 27 meaning groups sat in different clusters, and scores differed in their last digits. Three causes, each
+fixed where it arose:
+- *Float sums over sets of strings* (`text.units`). The idf-weighted overlap of two versions summed floats over a
+  Python set, whose order changes with the per-process hash seed, so a score could move by one unit in the last place
+  and cross θ or change which cluster was best. Idf values are now rounded to multiples of 2⁻²⁰, so every sum of them
+  is exact and the same in any order.
+- *An order-dependent merge test* (`text.units`). Two clusters merge when a member of each has Dice ≥ 0.7 (D134), but
+  the test was made against the best cluster found so far, so a strong link seen before the final best was found was
+  lost or kept depending on the order candidates were visited. It is now judged against the final best. This is
+  D134's rule as written; it merges a little more: 43,119 clusters and 75,664 reports, against 43,243 and 76,091.
+- *A BLAS matrix product* (`text.align`, families). Its summation order differs between machines and thread counts.
+  The weighted overlaps are now an integer product (idf in thousandths, as `idf_words` already rounds it).
+
+Dependency versions were already pinned (`uv.lock`); outputs carry no timestamps. `python -m itibar.text.digest`
+rebuilds the layer into a directory of its own under a chosen hash seed and worker count and digests every output
+twice: the file's bytes, and the table's content as an Arrow IPC stream (data and schema, not the Parquet encoding).
+On the corpus, two full builds (eight workers with a random hash seed; three workers with hash seed 12345) agreed byte
+for byte on texts and morph before the fix, and two builds of units and align after it (eight workers, random seed;
+three workers, seed 7) agree byte for byte on units, sites and coverage. `tests/test_reproducible.py` builds the fixture twice in CI (one worker, hash seed 1; three workers, hash seed
+271828), requires byte-for-byte agreement, and compares the content with `tests/fixture/text_digest.json`, which was
+written on a Mac, so a Linux run checks another machine; `make text-repro` runs the same comparison on the corpus.
+
+*What happened to the labels.* 25 of the 2,997 sampled keys changed (the cluster or the contexts an item hashes
+changed with the clusters). 15 of the new items are old items word for word in their new cluster, and their labels
+were carried over (`carried_from` names the old key); one of them coincided with an item already labelled in an
+earlier pass, which keeps its own subagent label and gains the carried Codex label. The other 10 old items left the
+sample and the resample drew 10 in their strata: 2 already had labels from an earlier pass, and 8 were labelled by a
+Sonnet subagent blind to the class and checked by the session, which overrode 2 (both `changed` → `same`). The 10 await
+Codex (`make labels-pending ROLE=codex`). The agreements barely move: Sonnet against the session's checks 91.4% on 140
+items (κ 0.72; 93.1% on 131 before), Claude against Codex 86.4% on 2,987 (κ 0.65; 86.5% on 2,997). No class's share
+of `changed` moved by more than a point. *Alternatives:* sorting every set before summing (fixes the order but leaves
+each sum's rounding, so a new word anywhere can still move a score across θ); a tolerance on θ (moves the problem to
+the tolerance's edge); keeping the old merge order and recording the seed (reproducible on one machine only, and not
+the rule D134 states); float64 BLAS with one thread (still differs between CPU kernels).
