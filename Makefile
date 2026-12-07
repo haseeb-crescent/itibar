@@ -203,6 +203,36 @@ wording-bench:
 wording-bench-params:
 	$(PY) -m itibar.bench wording-params
 
+## make wording-notes: the instrument check on the compilers' notes (§7, D170) -> out/wording/notes.{parquet,json}
+wording-notes:
+	$(PY) -m itibar.wording.notes
+
+## make wording-worlds: the simulated worlds (§3.7, D169) -> out/wording/worlds/: the 1,000 sampled reports (from
+##   chains and books only), their trees, the drift and retelling factors, the anchors, the 600 main worlds and the
+##   simulator variants (~11 h on 18 cores; a stopped run resumes). The predictive check's worlds need the corpus's
+##   summaries, so they run in `make wording`.
+wording-worlds:
+	$(PY) -m itibar.wording.worlds sample
+	$(PY) -m itibar.wording.worlds params
+	$(PY) -m itibar.wording.worlds factors
+	$(PY) -m itibar.wording.worlds run --set anchors
+	$(PY) -m itibar.wording.worlds run --set main
+	$(PY) -m itibar.wording.worlds run --set variants
+
+## make wording: the real run and its variants (§2-§3, §9) -> out/wording/{nodes,reports,versions,entries,narrators,
+##   ...}.parquet; the posterior, the predictive check's worlds, the posterior again; the scores and robustness
+wording:
+	$(PY) -m itibar.wording.run --variants
+	$(PY) -m itibar.wording.worlds infer
+	$(PY) -m itibar.wording.worlds run --set ppc
+	$(PY) -m itibar.wording.worlds infer
+	$(PY) -m itibar.wording.analysis
+	$(PY) -m itibar.wording.analysis --robustness
+
+## make wording-report: reports/wording.md and figures/fig14-fig17
+wording-report:
+	$(PY) -m itibar.wording.report
+
 ## The meaning labels (DECISIONS D141-D144): labels/meaning.jsonl is the contract; any producer writes it through
 ## `import`, which checks every row against the current outputs.
 ## make labels-pending ROLE=codex OUT=dir [RESAMPLE=1]: the sample items that role has not labelled, in batches

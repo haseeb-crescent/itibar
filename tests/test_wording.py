@@ -94,3 +94,60 @@ def test_flags_use_their_own_thresholds():
     f = stats.flags(v, 2.438, 0.856).set_index("version_id")
     assert f.loc[1, "flagged"] and f.loc[2, "flagged"] and not f.loc[3, "flagged"]
     assert f.loc[2, "mixed_flag"] and not f.loc[3, "mixed_flag"]
+
+
+def test_node_position_against_common_links():
+    from itibar.wording import analysis as A
+    assert A.node_pos("1/2/3", {3}) == "at"
+    assert A.node_pos("1/2/3", {2}) == "below"
+    assert A.node_pos("1/2/3", {9}) == "other"
+
+
+def test_classes_of_narrators_and_branches():
+    from itibar.wording import worlds as W
+    lv = {10: 2, 11: 5, 12: 9, 13: 0}
+    assert [W.narrator_class(x, lv) for x in (10, 11, 12, 13, 99)] == ["trusted", "middle", "distrusted",
+                                                                       "distrusted", "distrusted"]
+    assert W.narrator_class(11, lv, trusted_max=5) == "trusted"
+    assert W.tops_class([10, 10], lv) == "trusted" and W.tops_class([10, 12], lv) == "distrusted"
+    assert W.tops_class([10, 11], lv) == "middle" and W.tops_class([], lv) is None
+    assert W.carrier_class([1, 10, 11], lv) == "middle" and W.carrier_class([1, 10, -5], lv) == "distrusted"
+    assert W.carrier_class([1], lv) is None
+
+
+def test_scores_of_shares_differences_and_medians():
+    from itibar.wording import analysis as A
+    rng = np.random.default_rng(0)
+    unit = np.repeat(np.arange(300), 4)
+    flag = rng.random(len(unit)) < 0.3
+    s = A.share(flag, unit)
+    assert s.lo < flag.mean() < s.hi and s.n == 300
+    m1 = np.arange(len(unit)) % 2 == 0
+    d = A.diff(np.where(m1, rng.random(len(unit)) < 0.6, flag), unit, m1, ~m1)
+    assert d.higher(0.05) is True and d.n == 300
+    med = A.boot_median(np.arange(len(unit), dtype=float), unit)
+    assert med.lo < med.point < med.hi
+    pu = A.pair_units(pd.DataFrame({"cluster_id": ["c", "c"], "A": ["c-1", "c-2"], "B": ["c-2", "c-1"]}))
+    assert pu[0] == pu[1]
+
+
+def test_too_few_is_checked_part_by_part():
+    from itibar.wording import analysis as A
+    assert A.pred("Q", "", "S", "", True, 500)["score"] == "met"
+    assert A.pred("Q", "", "S", "", True, 500, also=((20, 30),))["score"] == "too few"
+    assert A.pred("Q", "", "S", "", None, 99)["score"] == "too few"
+    assert A.pred("Q", "", "S", "", False, 30, 30)["score"] == "not met"
+
+
+def test_world_spec_borrows_only_when_asked():
+    """A world with no borrowing writes every edge honestly; a heavy one borrows at about its rate."""
+    w = B._World.__new__(B._World)
+    w.rank = {5: 2, 6: 9}
+    assert w.cls(5) == 0 and w.cls(6) == 2 and w.cls(7) == 2
+    assert B._World._other((1, 2), (1, 3)) and not B._World._other((1, 2), (1, 2, 4))
+    assert B.Spec().world is False and B.Spec(world=True, mu=(0.1, 0.2, 0.3)).mu[2] == 0.3
+
+
+def test_structure_only_runs_no_wording_statistic():
+    o = core.default_opts(structure_only=True)
+    assert o.structure_only and not core.default_opts().structure_only

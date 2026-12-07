@@ -1866,3 +1866,69 @@ reported as not measured: the flags are in `versions.parquet` and in the worlds'
 on them. Every other gate passes (`gate.json`: gate 4 for three types of four, gate 7 on the span). *Alternatives:*
 more drift or longer mixed passages on the bench (a bench made to pass rather than to match the corpus); a looser
 mixed condition (iteration 4: no gain).
+
+**D169. The worlds (§3.7), as built before the real run.** Four points where the simulator is not what the plan's
+words say, or says more:
+- *Record structure.* The plan gives each world "each sampled report's real tree, books and record structure (kinds,
+  attribution, designations, cuts, references)". The worlds keep the real chain trees and books of the 1,000 sampled
+  reports (`worlds/params.json`), but the records' apparatus (joined chains, «مثله» references, designations, cuts)
+  comes from the bench's process, whose rates were fitted to the corpus (`bench/params.json`), not replayed record by
+  record: the generator writes records from that process, and replaying each real record's apparatus would need a
+  second generator. The text layer then parses what the generator wrote, as on the corpus.
+- *Drift and retelling factors.* Fixed from the two chain-blind summaries (within-family disagreement per aligned word;
+  share of versions a family of their own) over the sample's versions, on a 5 × 5 grid of worlds with no borrowing and
+  no contamination (drift 0.5–2, retelling 0.25–4; `worlds/factor_grid.jsonl`), each summary scaled by its spread over
+  the grid. The nearest world is drift 2.0, retelling 0.5: disagreement 0.221 against the corpus's 0.214, singletons
+  0.063 against 0.066 (`worlds/factors.json`). Drift 2.0 is the grid's edge, but the corpus value is bracketed (drift
+  1.4 gives 0.176). The factors are set at μ = γ = 0 and kept for every world.
+- *Strata for RC.* Q1 and Q2 compare strata with the R-anchors (RC "in the same stratum"; C's "where every branch is
+  trusted"). Every world therefore also records the pass share at the companion where all the companion's students on
+  the branches are trusted and where one is distrusted, and Q2's V overall and in the trusted stratum. These are not
+  among the nine summaries and play no part in the inference.
+- *Mechanisms.* Copy, dive, mix and swap in equal shares. A copy takes another line's text at the student's depth (a
+  brother line first); a mix, the first half of his teacher's text and the second half of another teacher's line at
+  his depth; a swap, the text nearest his depth in another companion's report of the same cluster already written,
+  else a copy (as §3.7 says); a dive waits until the tradition's tree is written, then takes a later generation's text
+  in another line (two or more generations deeper where there is one) and writes his line again below him. Where no
+  source in another line exists, the edge is honest. Edges are counted by class and mechanism (`edges` in each
+  world's row).
+The corpus's summaries are taken over the same 1,000 reports, each analysed in its whole cluster as in the main run;
+a world's text layer sees only the sampled reports, so its families are drawn from fewer versions.
+Each world runs in a process of its own on 3 workers, 6 at a time (about 22 s a world). *Alternatives:* a finer
+factor grid (the edge point is within 0.007 of the corpus's disagreement); per-record replay (above).
+
+**D170. The instrument check (§7) fails.** 13,199 compiler notes of the three types were considered; 1,620 are
+testable (left out: 458 with no quoted words, 6,337 whose described or compared chain could not be found, 2,752 whose
+version is in no report, 576 whose lines do not part below the companion, 1,456 with a line that has no version from
+another compiler). Agreement **0.293** (95% 0.272–0.316), with the lines swapped 0.072, margin **0.221**: the pass
+level (0.70, margin 0.30) is not reached. By type: addition 0.333 (swapped 0.028), omission 0.259 (0.063), reading
+0.283 (0.106). This is reported as a failed check, and the main run goes ahead as the plan says (the check measures
+the instrument; it is not a gate).
+*Post hoc (after the result was seen):* in 59.9% of testable notes the quoted words are held by fewer than half the
+versions on both lines, so the note can neither agree nor disagree; the quoted stretches are long (median 6 kept
+words, up to 370), and inspection shows 3a's note spans often run past the note into the source's name or the next
+text. Where the words are held on exactly one line (28.7% of notes), that line is the one the compiler named in 73%
+(addition 94%, omission 84%, reading 83%). The failure is therefore mostly in what the check can find, not a sign
+that the words point the other way; but the pre-registered result stands, and no refined check is scored.
+
+**D171. How the analysis reads the plan (§4-§5), fixed before the real run** (`itibar.wording.analysis`):
+- *Thresholds as claims.* "x ≥ a" is True when the interval's lower bound is at least a, False when its upper bound is
+  below a, else unclear (the network's `at_least`); "x < a" is its negation; "at most a" is True when the upper bound
+  is at most a. Posterior medians (Q3) are compared as points.
+- *RC* is the corpus's pass share (with its bootstrap interval) divided by the R-anchors' mean pass share on the
+  sample, in the same stratum. Every claim that uses an anchor or the posterior is unclear unless the posterior
+  predictive check has passed (§4).
+- *G* uses the earliest first-written date among the chains of the report's evidence versions; its interval resamples
+  reports.
+- *Carrier classes.* A gap or unnamed narrator on a path counts as distrusted (an unknown, §2.4). A node's branches are
+  "all trusted" when every student on a branch (the branch's top narrator) is trusted, "distrusted" when one is.
+- *Late companions* compare class-e lines with other lines within the same carrier class of line B (trusted with
+  trusted, distrusted with distrusted); nested shares resample companion pairs, both directions of a pair together.
+- *Rate ratios in the Q4 model* (precision terms; Q5's distrusted against trusted) are ratios of observed to expected
+  counts (expected from the model without the attribute), over every narrator in the model, resampling narrators.
+- *Q5's common-link ratio* counts meaning-weighted additions at opportunities whose node is at a common link, against
+  opportunities below one; the law split is the ratio in law over the ratio in the rest.
+- *Mixed versions* (Q3's named pattern) are reported as not measured (D168); the would-be score is kept beside it.
+- *Secondary attributes of a version:* its generation and region are those of its path's last narrator (the compiler's
+  teacher), its period the century of its chains' earliest first-written date.
+- *Too few* is checked part by part, each in its own unit (reports, narrators, pairs).

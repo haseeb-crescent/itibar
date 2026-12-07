@@ -54,6 +54,7 @@ class Opts:
     tau: float = 0.75
     tau_diag: float = 0.9                 # a branch's diagnostic reading: at least this share of its holders in it
     class_weights: tuple = ()             # (class, weight) pairs; empty = from config
+    structure_only: bool = False          # nodes and testability only, from chains and books: no wording statistic
 
     def weight_of(self) -> np.ndarray:
         w = dict(self.class_weights) or cfg()["class_weights"]
@@ -445,8 +446,6 @@ def node_test(S: np.ndarray, idx: np.ndarray, lab: np.ndarray, comp: np.ndarray,
     om = wk / np.asarray([cnt[c] for c in comp.tolist()], float)
     diff = comp[:, None] != comp[None, :]
     P = np.outer(om, om) * diff
-    Ssub = S[np.ix_(idx, idx)]
-    PS = P * Ssub
     same = lab[:, None] == lab[None, :]
     wd = float((P * same).sum())
     xd = float(P.sum()) - wd
@@ -455,6 +454,12 @@ def node_test(S: np.ndarray, idx: np.ndarray, lab: np.ndarray, comp: np.ndarray,
            "null_mean": np.nan, "null_sd": np.nan, "T_mean": np.nan, "p_mean": np.nan}
     if wd <= 0 or xd <= 0:
         return out
+    if O.structure_only:
+        arr = arrangements(lab, node_strata(comp, O.strata))
+        out.update(arrangements=int(arr), testable=bool(arr >= O.min_arr))
+        return out
+    Ssub = S[np.ix_(idx, idx)]
+    PS = P * Ssub
     Tm = float((PS * same).sum() / wd - (PS.sum() - (PS * same).sum()) / xd)
     NN = nearest(Ssub, comp) * wk[:, None]
     tot = float(NN.sum())
@@ -636,6 +641,8 @@ def analyse_cluster(cid: str) -> dict:
                                   "depth": len(pre) - 1, "position": pos,
                                   "branch_tops": tops, "compiler_branches": sum(1 for k in keys if k[0] == "c"),
                                   **res})
+            if O.structure_only:
+                continue
             kinds = {code[k]: k[0] for k in keys}
             names = {code[k]: str(k[1]) for k in keys}
             Xn, wn, hn = node_characters(st, idx, comp, fam, codes, cls_of, col_of, fam_of, W)
@@ -649,6 +656,8 @@ def analyse_cluster(cid: str) -> dict:
                 "asserted": e.asserted, "kind": e.kind, "sanad_ids": list(e.sids),
                 "score_depth": [s[0] for s in sc], "score_D": [s[1] for s in sc], "score_branch": [s[2] for s in sc],
                 "score_kind": [s[3] for s in sc], "score_mixed": [s[4] for s in sc]})
+    if O.structure_only:
+        return rows
     # ---- the cluster tree: entries (Q5), opportunities (Q4), companion pairs (Q6)
     items = [(rep, e) for rep in sorted(by_rep) for e in by_rep[rep]]
     vids = sorted({e.vid for _, e in items})

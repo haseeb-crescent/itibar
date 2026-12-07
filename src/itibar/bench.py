@@ -97,6 +97,15 @@ class Spec:
     recurrent: float = 0.0         # share of spelling, function-word and one-word omission changes that fall on one
     unstable: int = 4              # ... of this many unstable places per class and text (homoplasy)
     null: bool = False             # leaf texts shuffled among chains, half the books harmonised, no forgeries
+    # 3b's simulated worlds (reports/wording_predictions.md §3.7, `itibar.wording.worlds`): no forgeries; texts drift
+    # at `drift` x the measured rates and retell at `retell` x RETELL_RATE; on each edge the wording comes from
+    # elsewhere with probability mu[class of the student] (trusted, middle, distrusted); contamination replaces a
+    # passage of contam_frac of the text; traditions keep their real meaning groups
+    world: bool = False
+    drift: float = 1.0
+    retell: float = 1.0
+    mu: tuple = (0.0, 0.0, 0.0)
+    contam_frac: tuple = ()
 
 
 WORDING_DIR = DIR / "wording"      # 3b's bench: params.json, main/ and null/ (each parquet/, truth/, out/)
@@ -583,6 +592,99 @@ def _forge_plan(trads: list[dict], n_spare: int) -> tuple[dict, dict]:
     return plan, cl_of
 
 
+class _World:
+    """Where a world's wording comes from (§3.7). On each edge below the companion, with probability mu[class of the
+    student], the student's text comes from elsewhere, by one of four mechanisms in equal shares: a copy of another
+    line's text at his depth (a brother line first), a dive (deferred until the tree is done: the text of a later
+    generation in another line), a mix (the first half his teacher's, the second another teacher's line at his
+    depth), a swap (the text at his depth in another companion's report of the same cluster, where one is in the
+    world and already written; else a copy). A source must be in another line; with none, the edge is honest."""
+    KINDS = ("copy", "dive", "mix", "swap")
+
+    def __init__(self, g: "Gen", spec: Spec, p: dict, trads: list[dict]):
+        self.g, self.spec, self.rng = g, spec, g.rng
+        self.rank = {r["id"]: (0 if r.get("is_stub") else int(r.get("rank_no") or 0)) for r in p["rawis"]}
+        self.cluster = {t["id"]: t["source_report"].rsplit("-", 1)[0] for t in trads}
+        self.texts: dict[str, dict] = {}          # tradition -> node -> tokens, once written
+        self.edges = Counter()                    # (class, borrowed kind or "") over edges below the companion
+        self.dives: dict[str, list] = defaultdict(list)
+
+    def cls(self, rawi: int) -> int:
+        lv = self.rank.get(rawi, 0)
+        return 0 if 1 <= lv <= 3 else (1 if 4 <= lv <= 7 else 2)
+
+    @staticmethod
+    def _other(node: tuple, x: tuple) -> bool:
+        return x[:len(node)] != node and node[:len(x)] != x
+
+    def source(self, tr: str, node: tuple, ptoks: list, text_at: dict) -> list:
+        if len(node) < 2:
+            return ptoks
+        c = self.cls(node[-1])
+        mu = self.spec.mu[c]
+        if mu <= 0 or self.rng.random() >= mu:
+            self.edges[(c, "")] += 1
+            return ptoks
+        kind = self.KINDS[int(self.rng.integers(4))]
+        same = [x for x in text_at if len(x) == len(node) and self._other(node, x)]
+        bros = [x for x in same if x[:-1] == node[:-1]]
+        out = None
+        if kind == "dive":
+            self.dives[tr].append(node)
+            self.edges[(c, "dive")] += 1
+            return ptoks
+        if kind == "swap":
+            others = [t for t, txt in self.texts.items() if self.cluster[t] == self.cluster[tr] and t != tr]
+            if others:
+                t = others[int(self.rng.integers(len(others)))]
+                cand = sorted(self.texts[t], key=lambda x: (abs(len(x) - len(node)), x))
+                out = list(self.texts[t][cand[0]]) if cand else None
+            if out is None:
+                kind = "copy"
+        if kind == "mix":
+            other = [x for x in same if x[:-1] != node[:-1]] or bros
+            if other:
+                o = text_at[other[int(self.rng.integers(len(other)))]]
+                out = list(ptoks[:len(ptoks) // 2]) + list(o[len(o) // 2:])
+        if kind == "copy":
+            pool = bros or same
+            if pool:
+                out = list(text_at[pool[int(self.rng.integers(len(pool)))]])
+        if out is None:
+            self.edges[(c, "")] += 1
+            return ptoks
+        self.edges[(c, kind)] += 1
+        return out
+
+    def finish(self, tr: str, order: list, text_at: dict, compiler_rawis: set) -> None:
+        """The deferred dives, top down: the student's text is a later generation's in another line, and his line is
+        written again below him."""
+        for node in self.dives.get(tr, []):
+            later = [x for x in text_at if len(x) > len(node) and self._other(node, x)]
+            if not later:
+                later = [x for x in text_at if len(x) == len(node) and self._other(node, x)]
+            if not later:
+                continue
+            deep = max(len(x) for x in later)
+            pool = [x for x in later if len(x) >= min(deep, len(node) + 2)]
+            src = pool[int(self.rng.integers(len(pool)))]
+            text_at[node] = self.g.mutate(text_at[src], self.g.carefulness(node[-1]) * self.spec.drift,
+                                          "/".join(map(str, node)), tr)
+            for x in order:
+                if len(x) > len(node) and x[:len(node)] == node:
+                    f = self.g.carefulness(x[-1]) * (0.05 if x[-2] in compiler_rawis and len(x) > 2 else 1.0)
+                    text_at[x] = self.g.mutate(text_at[x[:-1]], f * self.spec.drift, "/".join(map(str, x)), tr)
+        self.texts[tr] = text_at
+
+    def summary(self) -> dict:
+        names = ("trusted", "middle", "distrusted")
+        out = {}
+        for c, nm in enumerate(names):
+            n = sum(v for (k, _), v in self.edges.items() if k == c)
+            out[nm] = {"edges": n, **{kind: self.edges[(c, kind)] for kind in self.KINDS}}
+        return out
+
+
 def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Path = TRUTH,
              params_path: Path = PARAMS, spec: Spec = Spec()) -> dict:
     from itibar.text import normalize as N
@@ -615,9 +717,12 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
             group_of[t["id"]] = 800000 + int(t["id"][1:])
         elif t["role"] in ("sibling", "composite"):
             group_of[t["id"]] = group_of[t["partner"]]
-    forge_plan, cl_of = _forge_plan(trads, len(spare))
+    if spec.world:
+        group_of = {t["id"]: int(t["group_id"]) for t in trads}
+    forge_plan, cl_of = _forge_plan(trads, len(spare)) if not spec.world else ({}, {})
     if spec.null:
         forge_plan, cl_of = {}, {}
+    W = _World(g, spec, p, trads) if spec.world else None
     seed_of: dict[str, list[Tok]] = {}
     TT = []
     for t in trads:
@@ -671,10 +776,12 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
             factor = g.carefulness(node[-1])
             if parent[-1] in compiler_rawis and len(parent) > 1:
                 factor *= 0.05                  # a later compiler copying an earlier book
-            text_at[node] = g.mutate(ptoks, factor, "/".join(map(str, node)), tr)
+            if W is not None:
+                ptoks = W.source(tr, node, ptoks, text_at)
+            text_at[node] = g.mutate(ptoks, factor * spec.drift, "/".join(map(str, node)), tr)
             # narration by meaning: now and then a student retells the whole text in his own words (the word-level
             # rates are measured inside families; this is the variation between them)
-            if rng.random() < RETELL_RATE * min(factor, 3.0):
+            if rng.random() < RETELL_RATE * spec.retell * min(factor, 3.0):
                 text_at[node] = g.mutate(text_at[node], RETELL_DRIFT, "/".join(map(str, node)) + "/retold", tr)
             if mix and node == mix[0] and mix[1] in text_at:
                 own, other = text_at[node], text_at[mix[1]]
@@ -688,7 +795,8 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
                 if pool:
                     src_node = pool[int(rng.integers(len(pool)))]
                     own, src_t = list(text_at[node]), text_at[src_node]
-                    ln = int(rng.integers(5, 13))
+                    ln = int(rng.integers(5, 13)) if not spec.contam_frac else max(2, int(round(
+                        len(own) * (spec.contam_frac[0] + (spec.contam_frac[1] - spec.contam_frac[0]) * rng.random()))))
                     if len(own) >= ln + 2 and len(src_t) >= ln + 2:
                         i = int(rng.integers(0, len(own) - ln + 1))
                         j = min(len(src_t) - ln, int(round(i * len(src_t) / len(own))))
@@ -700,6 +808,8 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
                                             "old": [x.id for x in gone], "new": [x.id for x in src_t[j:j + ln]],
                                             "old_w": [N.normalize_text(x.w) for x in gone],
                                             "new_w": [N.normalize_text(x.w) for x in src_t[j:j + ln]]})
+        if W is not None:
+            W.finish(tr, order, text_at, compiler_rawis)
         # versions at the leaves (compiler nodes); the forgeries that touch one chain
         leaf_text = {i: list(text_at[tuple(c)]) for i, c in enumerate(chains)}
         if spec.null:
@@ -948,9 +1058,12 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
            "seed_ids": pa.list_(pa.int64())})
     _write(truth_dir / "forgeries.parquet", TF, {"tradition": pa.string(), "type": pa.string(), "detail": pa.string(),
            "detectable": pa.bool_()})
-    return {"traditions": len(trads), "roles": dict(Counter(t["role"] for t in trads)), "records": len(H),
-            "chains": len(S), "versions": len(TV),
-            "mutations": len(g.mutations), "forgeries": dict(Counter(f["type"] for f in TF))}
+    out = {"traditions": len(trads), "roles": dict(Counter(t["role"] for t in trads)), "records": len(H),
+           "chains": len(S), "versions": len(TV),
+           "mutations": len(g.mutations), "forgeries": dict(Counter(f["type"] for f in TF))}
+    if W is not None:
+        out["world"] = W.summary()
+    return out
 
 
 def _write(path: Path, rows: list[dict], schema: dict) -> None:

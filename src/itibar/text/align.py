@@ -67,7 +67,8 @@ _GAP_OPEN, _GAP_EXT = GAP_OPEN, GAP_EXT
 MAX_CELLS = 1_500_000           # above this a pair is cut at shared unique triples
 CLIP = 5.0                      # the cost of leaving a member's unshared end out of the alignment
 MAX_SUB = 5                     # between two anchors, more words than this on both sides is a rewrite
-FAMILY_MUTUAL = 0.5             # two members share this much of the larger one's word weight: one family
+FAMILY_MUTUAL = float(os.environ.get("ITIBAR_FAMILY_MUTUAL", "0.5"))  # two members share this much of the
+                                # larger one's word weight: one family (the env: 3b's robustness rebuilds)
 FAMILY_CONTAIN = 0.6            # a smaller family inside a larger one's longer texts joins it
 PEEL_SHARE = 0.5                # a member aligned on less than this share of its words leaves its family
 PEEL_ROUNDS = 2
