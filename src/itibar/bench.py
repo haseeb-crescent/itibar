@@ -50,6 +50,7 @@ import os
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -86,9 +87,26 @@ CLASSES = ("substitution", "same_root", "function_word", "spelling", "addition",
 VERSION = 2
 
 
+@dataclass(frozen=True)
+class Spec:
+    """What a generated bench holds beyond its params. The default is the text layer's bench (v2, D150-D156); 3b's
+    bench (v3, reports/wording_predictions.md §6, DECISIONS D159-) adds honest contamination, recurrent changes and a
+    null twin, from params with 120 siblings."""
+    version: int = VERSION
+    contamination: float = 0.0     # per edge: one passage replaced with another line's text (an honest mismatch)
+    recurrent: float = 0.0         # share of spelling, function-word and one-word omission changes that fall on one
+    unstable: int = 4              # ... of this many unstable places per class and text (homoplasy)
+    null: bool = False             # leaf texts shuffled among chains, half the books harmonised, no forgeries
+
+
+WORDING_DIR = DIR / "wording"      # 3b's bench: params.json, main/ and null/ (each parquet/, truth/, out/)
+WORDING_SIBLINGS = 120
+WORDING_SPEC = Spec(version=3, contamination=0.02, recurrent=0.9, unstable=2)
+
+
 # ---------------------------------------------------------------- params (full corpus)
 
-def params(seed: int = SEED) -> dict:
+def params(seed: int = SEED, n_siblings: int = N_SIBLINGS, path: Path = PARAMS) -> dict:
     import duckdb
     con = duckdb.connect()
     out_dir = paths.OUT_DIR
@@ -227,7 +245,7 @@ def params(seed: int = SEED) -> dict:
         used_groups.add(g)
         cyc += 1
     for rid, g, comp, n, nch in small:
-        if len(extra) >= N_SIBLINGS + N_COMPOSITES:
+        if len(extra) >= n_siblings + N_COMPOSITES:
             break
         if g in used_groups:
             continue
@@ -239,13 +257,13 @@ def params(seed: int = SEED) -> dict:
     # siblings: another report's chain tree carries a plain tradition's saying, drifted at its root (the same saying
     # through another companion); composites: another report's own text with a plain tradition's saying inside it
     for k, t in enumerate(extra):
-        sib = k < N_SIBLINGS
-        step = len(plain) // (N_SIBLINGS if sib else N_COMPOSITES)
-        partner = plain[(k if sib else k - N_SIBLINGS) * step + (3 if sib else step // 2)]
+        sib = k < n_siblings
+        step = len(plain) // (n_siblings if sib else N_COMPOSITES)
+        partner = plain[(k if sib else k - n_siblings) * step + (3 if sib else step // 2)]
         t["role"] = "sibling" if sib else "composite"
         t["partner"] = partner["source_report"]
         # how far the partner's saying drifts at the root, spread evenly from DRIFT_LO to DRIFT_HI edges' worth
-        j, m = (k, N_SIBLINGS) if sib else (k - N_SIBLINGS, N_COMPOSITES)
+        j, m = (k, n_siblings) if sib else (k - n_siblings, N_COMPOSITES)
         t["drift"] = round(DRIFT_LO + (DRIFT_HI - DRIFT_LO) * j / max(1, m - 1), 2)
         trads.append(t)
     trads.sort(key=lambda t: ({"plain": 0, "big": 1, "sibling": 2, "composite": 3}[t["role"]], t["bench_group"]
@@ -282,8 +300,8 @@ def params(seed: int = SEED) -> dict:
     out.update({
            "note": "rates = covered variant readings per aligned token in out/sites.parquet (family level) / edges; "
                    "pairs and additions = readings observed against reading 0 three times or more"})
-    DIR.mkdir(parents=True, exist_ok=True)
-    PARAMS.write_text(_dump(out), encoding="utf-8")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(_dump(out), encoding="utf-8")
     return {"traditions": len(trads), "roles": dict(Counter(t["role"] for t in trads)),
             "chains": sum(len(t["chains"]) for t in trads), "rawis": len(out["rawis"]), "books": len(book_ids),
             "rates": rates}
@@ -302,9 +320,25 @@ class Tok:
         self.w, self.id = w, id_
 
 
+RECURRENT = ("spelling", "function_word", "omission")
+
+
+def _recur(cls: str, c: str) -> str | None:
+    """The one change a recurrent class makes at an unstable word (normalised `c`): the same wherever it falls, so
+    independent edges can make it twice. None where the word allows none."""
+    if cls == "function_word":
+        return c[1:] if c[:1] in ("و", "ف") and len(c) > 3 else ("و" + c if len(c) >= 2 else None)
+    if cls == "spelling":
+        j = c.find("ا", 1)
+        return (c[:j] + c[j + 1:]) if 0 < j < len(c) - 1 else None
+    return "" if c else None
+
+
 class Gen:
-    def __init__(self, p: dict, seed: int):
+    def __init__(self, p: dict, seed: int, spec: Spec = Spec()):
         self.p = p
+        self.spec = spec
+        self.unstable: dict[str, dict[str, set]] = {}
         self.rng = np.random.default_rng(seed)
         self.next_id = 1
         self.mutations: list[dict] = []
@@ -326,6 +360,40 @@ class Gen:
             self.careful[rawi] = float(round(math.exp(self.rng.normal(0.0, 0.7)), 4))
         return self.careful[rawi]
 
+    def set_unstable(self, trad: str, toks: list[Tok]) -> None:
+        """A text's unstable places (v3): per recurrent class, a few of its seed words where that change can fall."""
+        if self.spec.recurrent <= 0:
+            return
+        from itibar.text import normalize as N
+        out = {}
+        for cls in RECURRENT:
+            ok = [t.id for t in toks if _recur(cls, N.normalize_text(t.w)) is not None]
+            k = min(self.spec.unstable, len(ok))
+            out[cls] = {ok[int(j)] for j in self.rng.choice(len(ok), size=k, replace=False)} if k else set()
+        self.unstable[trad] = out
+
+    def _recurrent(self, toks: list[Tok], cls: str, node: str, trad: str) -> bool:
+        """A recurrent change at one of the text's unstable places still holding its seed word; False if none."""
+        from itibar.text import normalize as N
+        places = self.unstable.get(trad, {}).get(cls, set())
+        at = [i for i, t in enumerate(toks) if t.id in places]
+        if not at:
+            return False
+        i = at[int(self.rng.integers(len(at)))]
+        old = toks[i]
+        c = N.normalize_text(old.w)
+        new = _recur(cls, c)
+        rec = {"mid": len(self.mutations), "trad": trad, "node": node, "cls": cls, "recurrent": True}
+        if cls == "omission":
+            del toks[i]
+            rec.update(old=[old.id], new=[], old_w=[c])
+        else:
+            t = Tok(new, self.tid())
+            toks[i] = t
+            rec.update(old=[old.id], new=[t.id], old_w=[c], new_w=[new])
+        self.mutations.append(rec)
+        return True
+
     def mutate(self, toks: list[Tok], factor: float, node: str, trad: str) -> list[Tok]:
         from itibar.text import normalize as N
         toks = list(toks)
@@ -335,6 +403,9 @@ class Gen:
             for _ in range(k):
                 if not toks:
                     break
+                if (self.spec.recurrent > 0 and cls in RECURRENT and self.rng.random() < self.spec.recurrent
+                        and self._recurrent(toks, cls, node, trad)):
+                    continue
                 i = int(self.rng.integers(len(toks)))
                 rec = {"mid": len(self.mutations), "trad": trad, "node": node, "cls": cls}
                 if cls in ("substitution", "same_root", "function_word", "spelling"):
@@ -472,9 +543,9 @@ def _dump(out: dict) -> str:
     return "{\n" + ",\n".join(parts) + "\n}\n"
 
 
-def load_params() -> dict:
+def load_params(path: Path = PARAMS) -> dict:
     """params.json with its source tables as row dicts again."""
-    p = json.loads(PARAMS.read_text(encoding="utf-8"))
+    p = json.loads(path.read_text(encoding="utf-8"))
     for name in ("rawis", "books", "book_compilers"):
         cols = p.pop(name + "_columns")
         p[name] = [dict(zip(cols, r)) for r in p[name]]
@@ -512,11 +583,12 @@ def _forge_plan(trads: list[dict], n_spare: int) -> tuple[dict, dict]:
     return plan, cl_of
 
 
-def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Path = TRUTH) -> dict:
+def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Path = TRUTH,
+             params_path: Path = PARAMS, spec: Spec = Spec()) -> dict:
     from itibar.text import normalize as N
-    p = load_params()
+    p = load_params(params_path)
     seed = seed or p["seed"]
-    g = Gen(p, seed)
+    g = Gen(p, seed, spec)
     rng = g.rng
     rawis = {r["id"]: r for r in p["rawis"]}
     from itibar import grades
@@ -544,6 +616,8 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
         elif t["role"] in ("sibling", "composite"):
             group_of[t["id"]] = group_of[t["partner"]]
     forge_plan, cl_of = _forge_plan(trads, len(spare))
+    if spec.null:
+        forge_plan, cl_of = {}, {}
     seed_of: dict[str, list[Tok]] = {}
     TT = []
     for t in trads:
@@ -569,6 +643,7 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
         else:
             seed_toks = [Tok(w, g.tid()) for w in t["seed_text"].split()]
         seed_of[tr] = seed_toks
+        g.set_unstable(tr, seed_toks)
         TT.append({"tradition": tr, "role": t["role"], "partner": t.get("partner"), "drift": t.get("drift"),
                    "saying": saying_of[tr],
                    "contains": contains_of[tr], "group_id": group_of[tr], "companion": chains[0][0],
@@ -604,8 +679,33 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
             if mix and node == mix[0] and mix[1] in text_at:
                 own, other = text_at[node], text_at[mix[1]]
                 text_at[node] = own[:len(own) // 2] + other[len(other) // 2:]
+            # honest contamination (v3): a passage replaced with another line's text at the same depth, a brother
+            # line where there is one (no forgery: recorded as a source of mismatch)
+            if spec.contamination > 0 and rng.random() < spec.contamination:
+                same = [x for x in text_at if len(x) == len(node) and x != node]
+                sib = [x for x in same if x[:-1] == parent]
+                pool = sib or same
+                if pool:
+                    src_node = pool[int(rng.integers(len(pool)))]
+                    own, src_t = list(text_at[node]), text_at[src_node]
+                    ln = int(rng.integers(5, 13))
+                    if len(own) >= ln + 2 and len(src_t) >= ln + 2:
+                        i = int(rng.integers(0, len(own) - ln + 1))
+                        j = min(len(src_t) - ln, int(round(i * len(src_t) / len(own))))
+                        gone = own[i:i + ln]
+                        own[i:i + ln] = src_t[j:j + ln]
+                        text_at[node] = own
+                        g.mutations.append({"mid": len(g.mutations), "trad": tr, "node": "/".join(map(str, node)),
+                                            "cls": "contamination", "source": "/".join(map(str, src_node)),
+                                            "old": [x.id for x in gone], "new": [x.id for x in src_t[j:j + ln]],
+                                            "old_w": [N.normalize_text(x.w) for x in gone],
+                                            "new_w": [N.normalize_text(x.w) for x in src_t[j:j + ln]]})
         # versions at the leaves (compiler nodes); the forgeries that touch one chain
         leaf_text = {i: list(text_at[tuple(c)]) for i, c in enumerate(chains)}
+        if spec.null:
+            # the null twin: the leaf texts shuffled among the chains, so wording carries no branch
+            perm = rng.permutation(len(chains))
+            leaf_text = {i: list(text_at[tuple(chains[int(perm[i])])]) for i in range(len(chains))}
         claimed = {i: list(c) for i, c in enumerate(chains)}
         if forgery == "copy_branch":
             tops = defaultdict(list)
@@ -632,6 +732,12 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
         by_book = defaultdict(list)
         for i, b in enumerate(books):
             by_book[b].append(i)
+        if spec.null:
+            # ... and in half the books every version of the tradition harmonised to one of them
+            for b, idx in by_book.items():
+                if (b + seed) % 2 == 0:
+                    for i in idx:
+                        leaf_text[i] = list(leaf_text[min(idx)])
         chain_sid = {}
         for b in sorted(by_book):
             idx = by_book[b]
@@ -814,9 +920,11 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
            "sahaba_qty": None, "repeat_qty": None, "nass": None} for gid in groups],
            {"id": pa.int64(), "taraf_id": pa.int64(), "is_qudsi": pa.int64(), "matn_no": pa.int64(),
             "sahaba_qty": pa.int64(), "repeat_qty": pa.int64(), "nass": pa.string()})
-    _write(parquet_dir / "meta.parquet", [{"key": "source", "value": "itibar synthetic bench"},
-                                      {"key": "bench_version", "value": str(VERSION)},
-                                      {"key": "seed", "value": str(seed)}], {"key": pa.string(), "value": pa.string()})
+    meta = [{"key": "source", "value": "itibar synthetic bench"}, {"key": "bench_version", "value": str(spec.version)},
+            {"key": "seed", "value": str(seed)}]
+    if spec != Spec():
+        meta.append({"key": "spec", "value": json.dumps(spec.__dict__, sort_keys=True)})
+    _write(parquet_dir / "meta.parquet", meta, {"key": pa.string(), "value": pa.string()})
     _write(truth_dir / "versions.parquet", TV, {"hadith_id": pa.int64(), "block": pa.int64(), "version_id": pa.int64(),
            "tradition": pa.string(), "saying": pa.string(), "contains": pa.string(), "role": pa.string(),
            "group_id": pa.int64(), "book_id": pa.int64(), "kind": pa.string(),
@@ -824,12 +932,14 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
            "meeting_rawi": pa.int64(), "cut_at": pa.int64(), "stated": pa.string(), "mode": pa.string(), "companion": pa.int64(),
            "true_companion": pa.int64(), "text": pa.string(), "token_ids": pa.list_(pa.int64()),
            "chain_texts": pa.string()})
+    mschema = {"mid": pa.int64(), "tradition": pa.string(), "node": pa.string(), "cls": pa.string(),
+               "old": pa.list_(pa.int64()), "new": pa.list_(pa.int64()), "old_w": pa.string(), "new_w": pa.string()}
+    if spec.version >= 3:
+        mschema.update(recurrent=pa.bool_(), source=pa.string())
     _write(truth_dir / "mutations.parquet", [{"mid": m["mid"], "tradition": m["trad"], "node": m["node"],
            "cls": m["cls"], "old": m.get("old", []), "new": m.get("new", []),
-           "old_w": " ".join(m.get("old_w", []) or []), "new_w": " ".join(m.get("new_w", []) or [])}
-           for m in g.mutations],
-           {"mid": pa.int64(), "tradition": pa.string(), "node": pa.string(), "cls": pa.string(),
-            "old": pa.list_(pa.int64()), "new": pa.list_(pa.int64()), "old_w": pa.string(), "new_w": pa.string()})
+           "old_w": " ".join(m.get("old_w", []) or []), "new_w": " ".join(m.get("new_w", []) or []),
+           "recurrent": bool(m.get("recurrent")), "source": m.get("source")} for m in g.mutations], mschema)
     _write(truth_dir / "narrators.parquet", [{"rawi_id": r, "carefulness": c} for r, c in sorted(g.careful.items())],
            {"rawi_id": pa.int64(), "carefulness": pa.float64()})
     _write(truth_dir / "traditions.parquet", TT, {"tradition": pa.string(), "role": pa.string(),
@@ -1219,12 +1329,29 @@ def evaluate(truth_dir: Path = TRUTH, out_dir: Path = OUT, result: Path | None =
     return res
 
 
+def wording(null: bool = False, text_layer: bool = True) -> dict:
+    """3b's bench (v3): the main bench or its null twin from bench/wording/params.json -> bench/wording/<main|null>/
+    {parquet, truth} and the text layer's output in out/ (none of it committed: it regenerates byte for byte)."""
+    from dataclasses import replace
+    d = WORDING_DIR / ("null" if null else "main")
+    res = generate(parquet_dir=d / "parquet", truth_dir=d / "truth", params_path=WORDING_DIR / "params.json",
+                   spec=replace(WORDING_SPEC, null=null))
+    if text_layer:
+        run_text_layer(d / "parquet", d / "out")
+    return res
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="itibar.bench")
-    ap.add_argument("cmd", choices=["params", "generate", "run", "evaluate", "all"])
+    ap.add_argument("cmd", choices=["params", "generate", "run", "evaluate", "all", "wording-params", "wording"])
     a = ap.parse_args(argv)
     if a.cmd == "params":
         print(params())
+    if a.cmd == "wording-params":
+        print(params(n_siblings=WORDING_SIBLINGS, path=WORDING_DIR / "params.json"))
+    if a.cmd == "wording":
+        print(wording(False))
+        print(wording(True))
     if a.cmd in ("generate", "all"):
         print(generate())
     if a.cmd in ("run", "all"):

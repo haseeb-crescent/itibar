@@ -1,0 +1,199 @@
+{
+ "all_passed": false,
+ "bench": {
+  "spec": {
+   "contamination": 0.02,
+   "null": false,
+   "recurrent": 0.9,
+   "unstable": 2,
+   "version": 3
+  },
+  "version": 3
+ },
+ "gate1_null": {
+  "ci": [
+   0.0286,
+   0.0523
+  ],
+  "ok": true,
+  "passed": 44,
+  "share": 0.0392,
+  "share_mean_stat": 0.0508,
+  "testable": 1122
+ },
+ "gate1_null_unstratified": {
+  "ci": [
+   0.0288,
+   0.0481
+  ],
+  "ok": true,
+  "passed": 60,
+  "share": 0.0376,
+  "share_mean_stat": 0.0645,
+  "testable": 1597
+ },
+ "gate2_power": {
+  "by_depth": {
+   "0": [
+    39,
+    0.667
+   ],
+   "1": [
+    24,
+    0.75
+   ],
+   "2": [
+    70,
+    0.757
+   ],
+   "3": [
+    71,
+    0.366
+   ],
+   "4": [
+    40,
+    0.275
+   ],
+   "5": [
+    11,
+    0.273
+   ],
+   "6": [
+    4,
+    0.25
+   ]
+  },
+  "ci": [
+   0.4701,
+   0.5948
+  ],
+  "ok": true,
+  "passed": 138,
+  "share": 0.5328,
+  "share_mean_stat": 0.3127,
+  "testable": 259
+ },
+ "gate3_depth": {
+  "exact": 0.9321,
+  "mean_difference": 0.061,
+  "ok": true,
+  "only_estimated": 14,
+  "only_true": 424,
+  "reports": 574
+ },
+ "gate4_5_detection": {
+  "copy_branch": {
+   "ci": [
+    0.1453,
+    0.2895
+   ],
+   "detected": 25,
+   "honest": 0.0362,
+   "ok": true,
+   "planted": 120,
+   "rate": 0.2083,
+   "rate_with_evidence": 0.2336,
+   "with_evidence": 107
+  },
+  "dive": {
+   "ci": [
+    0.3481,
+    0.5227
+   ],
+   "detected": 52,
+   "honest": 0.0362,
+   "ok": true,
+   "planted": 120,
+   "rate": 0.4333,
+   "rate_with_evidence": 0.5652,
+   "with_evidence": 92
+  },
+  "invented_strand": {
+   "difference_ci": [
+    -0.2848,
+    -0.0853
+   ],
+   "flagged": 0.2167,
+   "honest_flagged": 0.4,
+   "ok": true,
+   "traditions": 120
+  },
+  "mix_teachers": {
+   "ci": [
+    0.1174,
+    0.2528
+   ],
+   "detected": 21,
+   "honest": 0.1774,
+   "ok": false,
+   "planted": 120,
+   "rate": 0.175,
+   "rate_with_evidence": 0.2079,
+   "with_evidence": 101
+  },
+  "siblings_nested": {
+   "pairs": 111,
+   "share": 0.0991
+  },
+  "swap_companion": {
+   "ci": [
+    0.2402,
+    0.4045
+   ],
+   "detected": 38,
+   "honest": 0.0991,
+   "ok": true,
+   "planted": 120,
+   "rate": 0.3167,
+   "rate_with_evidence": 0.3725,
+   "with_evidence": 102
+  }
+ },
+ "gate6_honest_held_out": {
+  "calibration_versions": 1609,
+  "held_out_flagged": 0.0452,
+  "held_out_mixed": 0.0238,
+  "held_out_versions": 1594,
+  "ok": true
+ },
+ "gate7_entries": {
+  "exact": 0.7347,
+  "ok": true,
+  "recovered_accepted": 2959,
+  "strict_exact": 0.509,
+  "strict_ok": false,
+  "strict_within_one": 0.7445,
+  "within_one": 0.8506
+ },
+ "gate7_strict_passed": false,
+ "gate8_fidelity": {
+  "narrators": 235,
+  "ok": true,
+  "rho": 0.346
+ },
+ "m3": 2.438,
+ "m3_mixed": 0.856,
+ "m6": 0.2317,
+ "passed": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": false,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true
+ },
+ "passed_by_type": {
+  "copy_branch": true,
+  "dive": true,
+  "mix_teachers": false,
+  "swap_companion": true
+ },
+ "sibling_pairs": 111,
+ "thresholds_exact": {
+  "m3": "2.438",
+  "m3_mixed": "0.8560000000000001",
+  "m6": "0.23173186374225105"
+ }
+}

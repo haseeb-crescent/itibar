@@ -1,0 +1,35 @@
+# 3b, what the words say about the chains (reports/wording_predictions.md; DECISIONS D158-).
+# Values marked "bench" are set on the bench (make wording-bench) and frozen before the real run; every change is
+# an iteration recorded in DECISIONS.
+
+seed: 20261207
+perms: 999                 # permutations per node (p = (1 + #{T* >= T}) / 1000)
+min_arrangements: 50       # testable: at least this many distinct stratified arrangements (p can reach 0.02)
+alpha: 0.05                # a node passes at p <= alpha
+bh_q: 0.05                 # a node is declared at Benjamini-Hochberg q <= this over all testable nodes
+tau_entry: 0.75            # an entry node: at least this share of its covered descendants carry the reading
+min_opportunities: 5       # narrators ranked in Q4
+trusted_max: 3             # trusted = Taqrib levels 1..trusted_max; middle up to 7; distrusted 8-12 or unknown
+asserted_in: false         # bench (D164): «مثله» versions carry their target's readings, not their own chain's
+
+# bench: inheritance reliability per class (share of planted changes that stay clean, bench/result.json, v2;
+# order and segment, too rare there to measure, at 0.5; the title convention 0: D148)
+class_weights:
+  addition: 0.856
+  substitution: 0.756
+  same_root: 0.855
+  omission: 0.55
+  function_word: 0.826
+  spelling: 0.911
+  order: 0.5
+  segment: 0.5
+  prophet_title: 0.0
+
+diag_purity: 0.9           # bench (D162): a branch's diagnostic reading has at least this share of its holders in it
+# frozen from bench/wording/gate.json (thresholds_exact); a flag is score >= threshold
+m3: 2.438                  # bench: excess diagnostic weight at which a version sits with another branch (5% honest)
+m3_mixed: 0.8560000000000001  # bench (D162): excess on one half, the other half with its own branch (5% honest)
+m6: 0.23173186374225105    # bench: excess closeness at which a companion line is nested (10% of siblings)
+
+honesty_terms: ["كذاب", "وضاع", "متروك", "متهم"]
+precision_terms: ["يهم", "أوهام", "سيء الحفظ", "سيئ الحفظ", "اختلط"]

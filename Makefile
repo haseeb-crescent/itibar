@@ -13,6 +13,7 @@ CI_OUT  ?= .ci-out
 .PHONY: text text-report text-repro bench bench-params labels-pending labels-import labels-report
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
 .PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
+.PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
 
 all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
 
@@ -190,6 +191,17 @@ bench:
 ## make bench-params: re-derive bench/params.json from the corpus outputs (change rates and pairs; needs make text)
 bench-params:
 	$(PY) -m itibar.bench params
+
+## What the words say about the chains (3b; reports/wording_predictions.md, DECISIONS D158-)
+## make wording-bench: the 3b bench (v3, D159) from bench/wording/params.json -> bench/wording/main and null (not
+##   committed; they regenerate), then the bench gate -> bench/wording/gate.json (~2 min)
+wording-bench:
+	$(PY) -m itibar.bench wording
+	$(PY) -m itibar.wording.benchgate
+
+## make wording-bench-params: re-derive bench/wording/params.json from the corpus outputs (120 siblings)
+wording-bench-params:
+	$(PY) -m itibar.bench wording-params
 
 ## The meaning labels (DECISIONS D141-D144): labels/meaning.jsonl is the contract; any producer writes it through
 ## `import`, which checks every row against the current outputs.
