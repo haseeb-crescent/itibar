@@ -360,27 +360,30 @@ All planted readings recovered: 90.8% (big reports 90.4% of 727, the others 90.8
 
 ## 11. Meaning labels
 
-Does a reading say something different from reading 0, in context? `changed`, `same` or `unsure` (D141). The sample is 2,997 items stratified by class, size and place (D142); 2,997 are labelled (changed 505, same 2,304, unsure 188). Labels per pass: Sonnet subagents 2,997, the session 131. Sonnet subagents labelled every batch blind to the class; the session checked a sample of each batch, and a check overrides the subagent's label (D143). The contract is open to another family: `docs/prompts/labels-codex.md` (D144).
+Does a reading say something different from reading 0, in context? `changed`, `same` or `unsure` (D141). The sample is 2,997 items stratified by class, size and place (D142); 2,997 are labelled (changed 387, same 2,102, unsure 508). Labels per pass: Sonnet subagents 2,997, the session 131, codex 2,997. Sonnet subagents labelled every batch blind to the class; the session checked a sample of each batch, and a check overrides the subagent's label (D143). The contract is open to another family: `docs/prompts/labels-codex.md` (D144).
 
 | passes compared | items | agree | κ |
 |---|---|---|---|
 | A vs check | 131 | 93.1% | 0.76 |
+| A vs codex | 2,997 | 86.4% | 0.65 |
+| check vs codex | 131 | 88.5% | 0.59 |
+| claude vs codex | 2,997 | 86.5% | 0.65 |
 
 How well each class predicts `changed` (sample, with a Wilson 95% interval, and weighted to the population of all readings):
 
 | class | labelled | same | changed | unsure | P(changed) | 95% | population P(changed) |
 |---|---|---|---|---|---|---|---|
-| spelling | 333 | 303 | 24 | 6 | 7.3% | 5%–11% | 7.2% |
-| order | 333 | 325 | 8 | 0 | 2.4% | 1%–5% | 2.4% |
-| addition | 333 | 202 | 101 | 30 | 33.3% | 28%–39% | 33.3% |
-| omission | 333 | 180 | 108 | 45 | 37.5% | 32%–43% | 37.0% |
-| prophet_title | 333 | 333 | 0 | 0 | 0.0% | 0%–1% | 0.0% |
-| function_word | 333 | 296 | 21 | 16 | 6.6% | 4%–10% | 6.3% |
-| segment | 333 | 224 | 87 | 22 | 28.0% | 23%–33% | 27.9% |
-| same_root | 333 | 278 | 50 | 5 | 15.2% | 12%–20% | 14.5% |
-| substitution | 333 | 163 | 106 | 64 | 39.4% | 34%–45% | 39.3% |
+| spelling | 333 | 284 | 21 | 28 | 6.9% | 4%–10% | 6.7% |
+| order | 333 | 317 | 7 | 9 | 2.2% | 1%–4% | 2.2% |
+| addition | 333 | 180 | 75 | 78 | 29.4% | 24%–35% | 29.3% |
+| omission | 333 | 149 | 85 | 99 | 36.3% | 30%–43% | 35.7% |
+| prophet_title | 333 | 331 | 0 | 2 | 0.0% | 0%–1% | 0.0% |
+| function_word | 333 | 274 | 14 | 45 | 4.9% | 3%–8% | 4.3% |
+| segment | 333 | 187 | 58 | 88 | 23.7% | 19%–29% | 23.6% |
+| same_root | 333 | 241 | 42 | 50 | 14.8% | 11%–20% | 13.9% |
+| substitution | 333 | 139 | 85 | 109 | 37.9% | 32%–44% | 37.9% |
 
-A two-way rule, "function_word, order, prophet_title, same_root, segment, spelling keep the sense; the rest change it": precision 35.9%, recall 91.8%, accuracy 50.7% for `changed`, population-weighted. The classes rank well (a title or a word order almost never changes the sense; a substitution, addition or omission does about two times in five), but no class is a change of sense by itself: 3b should weigh classes by these rates rather than treat any as a change.
+A two-way rule, "function_word, order, prophet_title, same_root, segment, spelling keep the sense; the rest change it": precision 33.3%, recall 92.0%, accuracy 50.1% for `changed`, population-weighted. The classes rank well (a title or a word order almost never changes the sense; a substitution, addition or omission does about two times in five), but no class is a change of sense by itself: 3b should weigh classes by these rates rather than treat any as a change.
 
 ## 12. Known limits
 
