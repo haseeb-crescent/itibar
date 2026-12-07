@@ -1398,3 +1398,318 @@ hypothesis (nocompat), where removing such a link is a stated assumption. On the
 13,621 and 5,808 passing chains (in 6,466, 3,074 and 1,779 reports) and lower κ in 1,887, 797 and 463 reports, in 789,
 366 and 227 of them to 0. (3) The node rule of version 5 (`threshold_rule: node`), kept for the network and for stage 0,
 and in every record as `kappa_node_θ`, the audit's *before*; the site's record JSON leaves it out.
+## The text layer (`docs/prompts/text-layer.md`; 3a; D124–D157)
+
+3a turns every recorded text into a version tied to the chain that carries it, groups versions that are one saying
+from their words alone, lines them up so that every difference is one row holding every version's reading, and
+labels a sample of those differences for meaning. It builds a synthetic test bench with known answers. Outputs:
+`out/texts.parquet`, `out/units.parquet`, `out/sites.parquet`, `out/coverage.parquet`, `out/morph.parquet`; the
+contract files in `labels/`; the bench in `bench/`; the findings in reports/text.md. The site does not change.
+
+### Versions
+
+**D124. Two layers.** Every token keeps its offsets into `hadiths.nass` (the raw layer, so any span can be cut from
+the source). Versions are compared on a comparison layer: NFC (98% of the source writes a vowel before the shadda),
+vowel and Quranic marks and tatweel removed, letter variants unified (alif forms, ى/ي, ة/ه, every hamza seat, so
+رءوس/رؤوس and مسئول/مسؤول are one spelling), blessing and eulogy formulas and editorial apparatus (verse numbers,
+«سورة … آية …», page and footnote markup, digits) marked and left out. «عليه السلام» counts as a formula only after
+a prophet's or angel's name, because it is content in «فرد عليه السلام». A run of dots is a lacuna token. So vowel
+marks and blessings can never be a variant: they are not in the layer. *Alternatives:* compare on the raw text
+(every edition's vowelling becomes a variant: the bench's noise test, 0 sites on 6,827 noise-only pairs, would fail);
+unify less (keep hamza seats: thousands of spelling variants that no reader would call a variant); unify more (drop
+ة/ه and the article: merges different words).
+
+**D125. Transmission vocabulary and chain connectors** (`lexicon.py`). The record is read as narrator mentions
+(`hadith_rawis`, with offsets) and the gaps between them. A gap that only connects chains («ح وحدثنا», «قالا حدثنا»,
+«كلاهما عن») keeps the block open; any other gap closes it. A chain the compiler starts again after the text with no
+mentions the source tagged («وأخبرنا أبو … نا …», al-Bayhaqī's habit) is found by its verbs (`CHAIN_RESTART`, with
+the short forms «نا», «أنا» only after a full verb and never «رسول»/«النبي» between them), so the text ends there.
+*Alternative:* trust the source's `matn` span alone (it runs the text on into later chains and remarks).
+
+**D126. What each token is.** A closing segment's tokens are formula, frame (the companion's narrative), quoted (the
+Prophet's words: after a speech formula, «سمعت النبي ﷺ يقول», «أن رسول الله ﷺ قال», «علمه التشهد التحيات …»),
+insertion (a gloss «يعني …» or «قال X:» where X is a narrator of the block's chains below the companion), doubt
+(«أو قال», «شك فلان»), cut, reference, note, designation, remark. When the companion speaks again after the Prophet's
+words («قال عبد الله: …», «قال أبو هريرة: …», matched on the companion's own name in the chain) the frame resumes,
+so Ibn Masʿūd's «إذا فعلت هذا فقد قضيت صلاتك» is not the Prophet's. The comparison layer keeps frame, quoted,
+insertion and doubt: narrators' insertions and doubts are evidence 3b needs (a mudraj is an insertion that one
+branch merged into the quoted words), while formulas and the apparatus are not transmitted wording.
+*Alternatives:* keep only the quoted words (loses the companion's narrative, which is transmitted too, and every
+mudraj); keep everything (formulas differ by book habit, not by transmission).
+
+**D127. References and cuts.** «مثله», «نحوه», «بمعناه», «بهذا الإسناد», and cuts («فذكر الحديث», «إلى أن قال», «مختصر»)
+are read with what they name («بمثل حديث جرير»). A reference resolves to the same record's text, else to the nearest
+earlier text of the same book (up to 25 records back) whose chain has the named narrator, matched word by word on the
+first four words of his name or his nickname (a substring match found «مالك» inside long lineages), else to the
+nearest earlier text. 76.5% resolve in the record, 22.3% to the previous text, 366 by name, 8 not at all; 91.8% land in
+the same meaning group. *Alternative:* resolve only inside the record (leaves 7,607 versions without a text).
+
+**D128. Stated differences.** «غير أنه قال: …», «وزاد: …», «ولم يذكر …», «وفي حديث فلان: …» become notes ({type, who,
+text}: reading, addition, omission, chain, differs). A note that names a narrator becomes a version of its own for
+the chains through him, of kind `*_except`, pointing at the main version. *Alternative:* keep notes as free text
+(3b could not use them as readings).
+
+**D129. Compiler remarks.** Grades, «ورواه فلان», «حديثهم واحد», «لفظهما سواء», «والمعنى واحد», «مختصر» and kin end the
+text: they are the compiler's, not transmitted. «شبابة ثقة» and «وهم أبو قطن» are remarks too, not stated
+differences (D148). *Alternative:* end the text at the source's `matn_end` (it often includes the remark).
+
+**D130. Blocks and kinds.** The chains named before the text are the main block; each chain the compiler adds after
+it starts a block of its own, ended by a gap that is not a connector. Every block is a version, `version_id =
+hadith_id × 100 + block` (stable on the corpus and the fixture). Kinds: full, partial (cut), same_as, similar_to,
+same_except, similar_except, no_text (`no_text_reason`: chain_only, remark_only, empty). 315,778 versions have no
+chain tied to them, 312,422 because the source has no chain rows for their records (it parses chains mainly for
+records in meaning groups); their texts are still clustered and aligned. A chain whose narrators all belong to an
+earlier chain of the record (another compiler's copy of one chain, or the lower part of a longer one) is matched to
+a later run of the same narrators after the text when the record writes them out again as fully («… . وحدثنا <the
+same narrators> بمثله»), else it stays on its one run. *Reversal:* each chain took the earliest run of its
+narrators, so the later block merged into the first (the bench found it: 75 later blocks missing, 1.5%).
+
+**D131. Morphology: CAMeL Tools' analyzer with the open MSA database** (calima-msa-r13), on every word type, cached
+in `out/morph.parquet` (77.4% of types, 97.7% of tokens get an analysis). Roots feed the `same_root` class and a
+small alignment bonus; they never decide a cluster. The database is fetched on first use into `data/camel`, checked
+by sha256 and cached in CI under a pinned key. Nothing else is read: importing camel_tools would read
+`~/.camel_tools/catalogue.json` and download one if it is missing (the cause of the first failing CI run), so
+`morph.offline_catalogue` points `CAMELTOOLS_DATA` at an empty catalogue of ours before the import, and a test runs
+the analyzer with an empty home directory. *Alternatives:* no morphology (every تربتها/ترابها becomes a
+substitution); a light stemmer (no roots); the Classical Arabic databases (not openly licensed); installing
+camel_tools' data in CI (a second download that the analyzer never uses).
+
+**D132. Attribution.** One chain: the text is that chain's. A designation «واللفظ لفلان» (and «لفظ فلان», «واللفظ
+لهما»): the chains through the narrator it names. A name is matched on the designation's words; a name head (عبد,
+أبو, أم, ابن, بنت) must be followed by the designation's next word or by «بن»/nothing, so «واللفظ لعبد» (Muslim 50)
+is ʿAbd b. Ḥumayd, never the companion «عبد الله». A leading «و» on the mention is ignored. Otherwise the text is
+evidence for the *meeting narrator*, the lowest narrator that every chain of the block passes through (the one
+nearest the compiler), and for everyone above him; it belongs to no branch below him. Break placeholders are not
+narrators and are skipped. `alt_chains` keeps "the last chain written owns the text" (al-Bukhārī's habit), for 3b's
+sensitivity test. *Reversal:* the first rule took the narrator where the chains first join from the top; on
+diamond-shaped records (one teacher giving two routes) that is the companion, which says nothing. The bench's truth
+uses the same rule. *Alternatives:* last chain always (the bench: right on 575 of 575 records where that is true,
+wrong on 480 of 480 where the first chain's text was given); first chain always (the reverse).
+
+**D133. Book copies.** When a version's chain runs through an earlier compiler (the network's passage through a
+book, join class (a)), the candidates are that book's versions in the same meaning group whose chain starts with the
+earlier compiler's teacher in this chain. The route after the earlier compiler is compared with each candidate's
+chain after its compiler: the narrators they have in common out of the longer route, a break or unnamed placeholder
+in one matching any one narrator of the other, and at least two named narrators in common (one, for a route of one).
+A candidate is linked when its chain is the same; when it shares at least half the route and route share plus the
+share of the shorter text's words it holds reaches 1.2 (all the words for a text of one or two words, with four
+fifths of the route); or when the two are the same text (Dice 0.9 or more over 10 words or more: a chain misparsed
+in one book does not hide its copy). The best is the one with the highest route share plus Dice. A shared teacher
+alone never makes a copy: a prolific teacher passes on many reports, and short formulas recur across them. 74,560
+links (62,784 on the same chain), 12,271 identical in the comparison layer. 3b must not count a copy as an
+independent branch. *Hand check* (`labels/copy_checks.jsonl`, each read in the Arabic): of 50 links made by the
+first rule whose texts are not identical, 48 pointed to the right instance; one linked an instance that shares only
+the teacher (the book has no instance of the report), one chose a teacher-only instance for its words over the
+instance whose whole chain matches. The rule above unlinks the first and repoints the second. Under it, 50 of 50
+links whose texts are not identical are right; of 15 links it repointed, the old one was wrong in 8 and the new one
+is right in 14, one link lost (the version names a narrator under another id, which leaves one named narrator in
+common); of 15 links it dropped, 14 were another report and one is lost (an editor's note on the chain, no words in
+common). All 130 still hold on the final outputs. *Reversal:* the first rule linked the instance with the most words
+in common among those from the same teacher, even with none in common (78,871 links, 12,184 identical).
+*Alternative:* leave copies to 3b (the join needs the text layer's versions).
+
+### Units
+
+**D134. Text clusters from words alone.** Inside each meaning group, versions are scored on idf-weighted words and
+adjacent word pairs: score = max(Dice, containment × m / (m + 4)), m the shorter version's words, so a fragment joins
+a longer text that contains it, more surely the longer it is. Longest first, single link at θ = 0.15; two clusters
+of a group merge when a member of each has Dice ≥ 0.7; versions with fewer than 3 kept words join only through their
+reference. No chain, book or narrator is read, except the companion for reports (D136). *Alternatives:* average or
+complete link (splits a long composite text from its fragments, which is what the gold's «من كذب علي» needs kept
+together); the source's meaning groups as clusters (they join different sayings on one theme); embeddings (not
+deterministic across versions of a model, and opaque to the bench).
+
+**D135. θ calibrated on labelled pairs.** 800 candidate pairs, stratified by score, labelled "same saying" or not by
+Sonnet subagents; the session checked 151 and changed 38. θ is the best F0.5 among thresholds with
+population-weighted precision ≥ 0.97: θ = 0.15, precision 97.7% (95% 96.2–98.9%), recall 85.6% (82.2–88.9%) on the final clusters.
+*Alternative:* θ by F1 (0.1: more recall, precision below 0.97; merging two sayings misleads 3b more than splitting
+one).
+
+**D136. Reports = cluster × companion.** A version whose chains reach k companions is in k reports with weight 1/k;
+"unnamed" and "none" are companions of their own. *Alternative:* cluster only (two companions' versions of one
+saying are two reports for every classical critic).
+
+### Sites
+
+**D137. One alignment per cluster.** Base: the member holding most of the others' words. Every member is aligned to
+it (free end gaps, affine gaps, scores for identical, same skeleton, same stem with a doubled final letter
+collapsed, same root), a consensus is built (words most members lack dropped, words most insert added), and every
+member is aligned to the consensus once. Columns are consensus words and the slots between; adjacent variation
+columns with the same coverage and reading groups form one site. Identical readings share a `reading_id`, 0 the most
+common. Since D157 this is done per text family inside a cluster, not per cluster. *Alternatives:* progressive
+multiple alignment (order-dependent); pairwise against every member (no shared columns, so no "every version's
+reading in one row").
+
+**D138. Coverage is stated, never inferred.** Per site × member: covered (a reading, possibly empty: an omission),
+asserted («مثله»: the target's reading, kept apart), fragment (outside the member's span: never an omission), cut
+(past a compiler's cut), lacuna, divergent. Between two anchors (same word, same spelling or same stem, in a run of
+two, or a content word alone) a stretch is a variant while one side is empty or neither side exceeds 5 words; with
+two or more words on both sides and more than 5 on one, it is a rewrite, `divergent`, with no word-level reading.
+One word against many is an omission beside a one-word variant, not a rewrite (al-Bayhaqī's «فإن لم يجد فليخط»
+against «فإن لم يكن معه شيء … فليخط»). *Alternatives:* every gap an omission (a fragment would "omit" most of a long
+text); no divergent value (a rewritten clause becomes a run of nonsense substitutions).
+
+**D139. Deterministic classes**, first match wins: same, spelling, order, addition, omission, prophet_title,
+function_word, segment (the difference is all insertion or doubt tokens), same_root, substitution; with size and an
+idf weight. 3b's main tests use these and their weights only; the labels (D141) say what each is worth.
+*Alternative:* classes from the labels (a learned model; ruled out by the design rule).
+
+**D140. Spelling skeleton:** no spaces, no alif, no word-final hamza, on top of the comparison layer, so «مائة/مئة»,
+«يابن/يا ابن» are spelling. *Alternative:* edit distance (calls «قال/قام» spelling).
+
+### Meaning labels
+
+**D141. A label contract like translations/.** One question per item: does reading B say something different from
+reading 0, in context? `changed`, `same`, `unsure`. Items are keyed by a hash of the cluster, both readings and their
+contexts, so a label stays on the same words when the alignment is rebuilt. `labels/meaning.jsonl` holds one row per
+item × producer; `import` checks every row (unknown key, changed source, bad label, duplicate). Nothing in 3a's
+computation reads the labels.
+
+**D142. A stratified sample of 2,997 items** (target 3,000) from 946,965 readings of the family alignments (D157),
+by class × size (1, 2–3, 4+) × place (edge or inner), with population weights. `pending --resample` rebuilds the
+sample from new outputs and keeps every label whose key survives: after the families rebuilt the alignment it kept
+2,062 of the first pass's labels, and a second pass labelled the rest (D143). *Alternative:* a random sample (order,
+segment and spelling would have a handful of items each).
+
+**D143. Sonnet subagents label, the session checks.** Batches of 150, blind to the class, with the prompt in
+`labels/pending/*/PROMPT.md` (its hash on every row). The session labelled about 5 items of every batch blind and
+compared; a check overrides the subagent. One batch slipped: from one item on each label sat on the next item's key.
+The check caught it (a note about the Prophet's title on an item with none); the batch was labelled again and every
+other batch was screened for the same slip. Since then every subagent writes the marked words of its item beside
+each label (`marked`), compared with the item before import. The second pass (the 935 items of the final sample that
+were new after D157: seven batches and one of ten) was labelled that way. On the final sample the session's checks
+cover 131 items: 93.1% agreement, κ 0.76 (first pass 95 of 97, second pass 27 of 34; in five of the second pass's
+seven disagreements the subagent called a change what the session read as the same sense). *Alternative:* the
+session labels everything (3,000 items is days of reading; the check measures the subagents instead).
+
+**D144. Another family can label** (`docs/prompts/labels-codex.md`): same file, producer `codex:<date>:<label>`.
+Inside a family a check overrides; across families the final label is the one they share, `unsure` when they
+disagree. The report gives each class's P(changed), sample and population-weighted, and family agreement when there
+are two.
+
+**D157. Text families inside a cluster, each aligned on its own.** Families come from words alone (no chain, book or
+narrator): two members are linked when the distinct words they share carry at least half the idf weight of the
+larger member's; a smaller family whose words lie inside a larger family's longer texts (60% of its weight) joins
+it; a member its family's alignment holds on under half its words (the same things in another order, a long added
+passage) is taken out and grouped again, at most twice. Each family is aligned as D137 aligned a cluster (level
+`family`). Across families (level `cluster`): the largest family's consensus is the anchor; every other family's
+consensus is compared with it passage by passage (repeated local alignments anchored on shared content words, so the
+same things listed in another order still meet) and its members are carried onto the anchor through their own
+family's alignment; a site is kept where the families' most common readings differ. This is where 3b compares
+different companions' versions of one saying: «تربتها» is such a site, and al-Bukhārī's inner cut in the tashahhud
+now holds. On the corpus: 1.1% of the 360,680 members in a family of two or more align on under half their words
+(0.4%, 0.3%, 1.2%, 4.6% by cluster size 2–9, 10–49, 50–199, 200+), against 30.3% with one alignment per cluster;
+38,731 members are a family of their own (33,249 of them meet the anchor across families), and counting them as
+unaligned the share is 10.6% (16.6%, 9.6%, 8.7%, 11.6% by size). 16,272 clusters have two or more families; 206,729
+cluster-level sites in 14,350 of them. *Alternatives:* one alignment per cluster (D147); families by chain or
+companion (peeks at chains, which the text layer must not do); every family against every other (a quadratic number
+of comparisons, and no one row per difference).
+
+### Rules and checks
+
+**D145. Nothing on real data compares wording with chains.** 3a counts how much text sits under each branch
+(reports/text.md §9) and stops there; who changed what is 3b's question, asked once with the bench as its control.
+The site does not change in 3a.
+
+**D146. A gold set of 49 entries collated by hand** (`tests/gold/text_gold.yaml`): 319 with al-Ḥumaydī, the
+designated and multi-chain Muslim and Nasāʾī records, «تربتها», «أسبغوا الوضوء», the end of Ibn Masʿūd's tashahhud,
+the hadith of the line, al-Bukhārī's cut versions (his inner cut in the tashahhud among them), «من كذب علي», named
+references, copies, and one entry for each convention of D148. 233 checks, all passing. A check that fails for a
+known reason is written in the entry with the reason, and the test asserts both that every other check passes and
+that each known one still fails, so a fix is noticed; none is known now (the first run's two, «تربتها» and
+al-Bukhārī's inner cut, pass since D157). Two checks were corrected against the Arabic, each with its reason in the
+entry: al-Bukhārī's fragment of g112 anchors on a version of its own family, and «فيقاليا» is the source's own
+run-together «فيقال يا». The fixture carries the gold groups whole; the cluster-level site of «تربتها» is
+checked on the corpus only, since on the fixture's word weights neither of its two families is the anchor.
+
+**D147. Heterogeneous clusters (superseded by D157).** With one alignment per cluster, 30.3% of aligned members
+aligned on under half their words (51.7% in clusters of 200+): single link keeps a short saying and a long composite
+text together, and with one base the rest of the long text is `fragment`. Both of the first gold failures came from
+it. *Reversal:* this was a known limit with alignment per text family as the follow-up; D157 is that follow-up.
+
+**D148. Conventions read inside a text.** (1) «زاد فلان: …» and «لم يقل فلان …» inside a text are stated differences
+(addition, omission) of the narrator named, not text: a narrator of the record named right after the phrase, or
+names closed by a colon («لم يقل ابن عيينة، ومحمد بن مسلم، عن عمرو: بارك الله عليك»; a second colon closes the chain
+they are quoted with). The difference ends at a closing dash («أتاني جبريل - زاد محمد: فأخذ بيدي، وقالا: - فأراني
+…»), at «واتفقا في باقي الحديث» or «ثم اتفقوا», or at a near «وقالا», and the text resumes there. «لم يقل» with no
+narrator named is wording («لم يقل ذلك إلا لينتفي منه»), unless what he said instead follows («لم يقل عبدي، وقال في
+آخره …») or a pause opens it and nothing makes it a sentence of the text (a speech verb before, «ذلك» or «له»
+after). (2) A text before its chain: a chain opened by a verb whose pronoun points back at the text («حدثناه»,
+«أخبرناه», «حدثنا به», «وهذا فيما أنبأنا» …) carries that text, so it is not a version without words (Ibn Khuzayma's
+«… إلا أن يجيء من مغيبه. حدثناه الدورقي …», al-Bayhaqī's «… أخبرناه أبو عبد الله الحافظ …»); chains named before the
+text whose companion is named only inside it («من حدثك بهذا الحديث؟ فقال: أمراء الأجناد: عمرو بن العاص، وخالد بن
+الوليد … كل هؤلاء سمعوه من النبي ﷺ») carry the text. (3) Narrator remarks: a grade after a narrator's name («شبابة
+ثقة», «فلان وهو صدوق»; ثقة, صدوق, ضعيف, متروك, ثبت, كذاب, لين, مجهول) opens a remark at the name; «وهم» before a
+narrator of the chain and then «فيه», «حيث» or «في روايتهما», «في حديثه» … names an error and is a remark, while
+«وهم» opening the text or before a name that is no narrator is the text's «they»; «وهم فيه فلان», «وقد وهم», «أخطأ
+فيه» are remarks. Eleven gold entries hold one case each (D146). Still not read: «فذكر حديث الخط» (a text named by
+its subject in another record), which stays an unresolved reference. *Reversal:* these were a known limit, listed in
+the report.
+
+**D149. Configuration and versions.** `config/text.yaml` holds the cluster parameters; each output carries its
+module's version. `make text` runs versions, morph, units, align and the report (about four minutes on the corpus);
+`make ci` runs the layer on the fixture.
+
+### The bench
+
+**D150. Synthetic traditions in the source's own schema** (`bench/parquet`), so the text layer, and 3b after it, run
+on them unchanged; the truth is shipped (`bench/truth`: versions, mutations, narrators, forgeries, traditions).
+Version 2 makes the bench as hard as the corpus: big reports, meaning groups of several related sayings, siblings
+and composites, passage changes and retelling, and 120 forgeries of each type. `bench/params.json` keeps its tables
+in columns, one list element per line (3.9 MB).
+
+**D151. Real skeletons, measured rates.** `bench params` takes real reports with their chain trees, seed texts and
+the narrators' and books' rows: 640 plain traditions (reports with 8–60 distinct chains in 4+ books), 5 big ones
+(reports of 200+ versions in the corpus, at least 240 chains), and for each sibling another real tree and companion,
+for each composite a real longer text. Plain traditions come in meaning groups of one to four sayings taken from one
+real meaning group's different clusters, so their words are related and clusters must split them from text alone; a
+sibling or a composite sits in its partner's group. The rates are the corpus's change rates by class inside its
+families (per aligned word, spread over about 8 edges), its observed substitution pairs and added phrases. That
+describes variation; it compares nothing with chains.
+
+**D152. Transmission.** The seed drifts down every edge: per class Poisson(rate × words × the student's carefulness
+× the tradition's drift), carefulness a lognormal per narrator drawn independently of every rating; changes are
+inherited below. Some edges swap two passages (3–6 words) or reword one (5–12 words), at 2% each per edge ×
+carefulness; now and then a narrator retells the whole text (narration by meaning: 30 edges' worth of change at
+once, at 5.5% per edge × carefulness, at most × 3). The retelling rate is set so the bench's share of members that
+are a family of their own or aligned on under half their words (D157) comes near the corpus's: 8.9%, 8.1%, 6.5%,
+10.1% in clusters of 2–9, 10–49, 50–199, 200+, against the corpus's 16.6%, 9.6%, 8.7%, 11.6%, so the bench is still
+easier in small clusters. A sibling carries a plain tradition's saying down its own tree, drifted at the root by 4
+to 48 edges' worth of change; a composite is a real text of its own with the saying set inside it. An edge out of a
+compiler's own book copies nearly exactly.
+
+**D153. Compilers and editors.** Cuts, multi-chain records with or without a designation (then the last or the first
+chain's text), «مثله»/«نحوه»/«مثله غير أنه قال», and per-book editorial noise that must never become a variant. A
+designation names a teacher that only one chain has; a stated difference quotes the changed word with a word on each
+side, never a speech verb, title or name alone. *Reversals* (generator faults the first scores showed, not the text
+layer's): added chains with no narrator of their own below the join; designations naming a teacher two chains share;
+one-word stated differences; and mix_teachers, which never mixed (the mixer was generated before the teacher whose
+text it was to take).
+
+**D154. Planted forgeries for 3b, 120 of each type:** a branch attached to a copy of another branch's version, a
+dive, a swapped companion, a narrator mixing two teachers, and a strand invented above a real common link
+(undetectable by design). Each goes to the tradition with the fewest plants so far among those whose chain tree
+allows it. 120 gives each type's detection rate a 95% interval of at most ±9 points. 3a carries them through.
+
+**D155. Scoring** (`bench/result.json`): kinds, attribution (including what the last-chain rule would get),
+references; grouping against the sayings (pair precision and recall, a sibling carrying its partner's saying; the
+pairs of a composite and the saying it contains on a row of their own, neither right nor wrong; versions in no
+cluster listed apart); families against the traditions (purity, each tradition's share in its largest family, how
+siblings and composites meet their partners); the partial-alignment shares by cluster size against the corpus;
+planted readings (recovered: the versions below the edge share one reading; clean: no other version has it), at the
+family level, and for a change that sets whole families apart on the cluster level's sites; class agreement;
+coverage past a cut (past the last consensus word the version's own words align to, and past the slot after it);
+noise. `tests/test_bench.py` checks that the bench regenerates byte for byte, that it holds what was asked (5 big
+reports of 200+ versions, 40 siblings and 40 composites, 100+ forgeries of each type, the shares above between 5%
+and 20%), and its recovery levels, set below what it gives: grouping precision ≥ 0.9 and recall ≥ 0.8, family purity
+≥ 0.95, planted readings ≥ 0.85.
+
+**D156. What the bench holds and shows.** 725 traditions (640 plain, 5 big of 235–401 versions, 40 siblings, 40
+composites), 14,933 versions, 600 forgeries. Grouping by saying: pair precision 96.8%, recall 85.1%, against the
+corpus calibration's 97.7% and 85.6% (D135): honest numbers, because retold versions leave their cluster as real
+ones do; 56.5% of the pairs across a sibling and its partner share a cluster, 88.6% of a composite's with its
+saying. Families: 98.0% of members sit in a family whose most common tradition is theirs. Planted readings: 90.8%
+recovered (big reports 90.4%), class agreement 87.5%; the changes that set whole families apart are recovered 39.1%
+of the time on the cluster level's sites (one comparison against the anchor, by each family's most common reading).
+It cannot show conventions it does not generate (D148), nor whether real variation is distributed like Poisson drift
+with occasional retelling. It tests the machinery, not the history.

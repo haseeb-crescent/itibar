@@ -10,6 +10,7 @@ FIXTURE_PARQUET := tests/fixture/parquet
 CI_OUT  ?= .ci-out
 
 
+.PHONY: text text-report bench bench-params labels-pending labels-import labels-report
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
 .PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
 
@@ -157,7 +158,46 @@ ci:
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.verdicts extract
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.critics score
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.network
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.versions
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.morph
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.units
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.align
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PYTEST) -q
+
+## The text layer (3a, DECISIONS D124-D156): versions tied to chains, text clusters and reports, the sites where
+## versions differ, their classes, and the meaning labels -> out/texts.parquet, out/units.parquet, out/sites.parquet,
+## reports/text.md (~4 min on the corpus; morph needs data/camel, fetched on first use)
+text:
+	$(PY) -m itibar.text.versions
+	$(PY) -m itibar.text.morph
+	$(PY) -m itibar.text.units
+	$(PY) -m itibar.text.align
+	$(PY) -m itibar.text.report
+
+text-report:
+	$(PY) -m itibar.text.report
+
+## make bench: the synthetic test bench from the committed bench/params.json -> bench/parquet (source schema),
+##   bench/truth, the text layer on it (bench/out, not committed) and bench/result.json
+bench:
+	$(PY) -m itibar.bench all
+
+## make bench-params: re-derive bench/params.json from the corpus outputs (change rates and pairs; needs make text)
+bench-params:
+	$(PY) -m itibar.bench params
+
+## The meaning labels (DECISIONS D141-D144): labels/meaning.jsonl is the contract; any producer writes it through
+## `import`, which checks every row against the current outputs.
+## make labels-pending ROLE=codex OUT=dir [RESAMPLE=1]: the sample items that role has not labelled, in batches
+labels-pending:
+	$(PY) -m itibar.text.labels pending --out $(or $(OUT),labels/pending) $(if $(ROLE),--role $(ROLE),) $(if $(RESAMPLE),--resample,)
+
+## make labels-import FILES="dir/*.jsonl" PRODUCER=family:YYYY-MM-DD:pass [MODEL=...]
+labels-import:
+	$(PY) -m itibar.text.labels import $(FILES) --producer $(PRODUCER) $(if $(MODEL),--model $(MODEL),)
+
+labels-report:
+	$(PY) -m itibar.text.labels report
 
 ## The English layer (DECISIONS D102). translations/<kind>.parquet is the contract; any producer writes it
 ## through `import`, which checks every item against the current Arabic source.
@@ -208,4 +248,4 @@ render-gold:
 	for g in 319 276 397 2852 1581; do $(UV) run itibar render $$g; done
 
 clean:
-	rm -rf out $(CI_OUT) .pytest_cache
+	rm -rf out $(CI_OUT) .pytest_cache bench/out

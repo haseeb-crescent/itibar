@@ -1,0 +1,565 @@
+# The text layer's gold set (DECISIONS D146): reports collated by hand from the Arabic of hadiths.nass, and what
+# texts.parquet, units.parquet and sites.parquet must say about them. The schema is in src/itibar/text/gold.py.
+# Version ids are hadith_id * 100 + block. Every expectation was set by reading the record, not the output.
+
+# ------------------------------------------------------------------ report 319: إنما الأعمال بالنيات
+
+- id: g319-humaydi
+  group: 319
+  why: >-
+    al-Bukhārī's first hadith (b1#1) is his copy of al-Ḥumaydī's version, and it lacks the first half of the hijra
+    clause («فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله»), which Ibn Ḥajar discusses; al-Ḥumaydī's own
+    Musnad (b31#30) has it. The layer links the copy, and the missing clause is an omission in a version that
+    reaches past it, never a cut or a fragment.
+  versions:
+    100: {kind: full, attrib_basis: single, copy_of: 15497400, copy_identical: false}
+    15497400: {kind: full, attrib_basis: single}
+  text_lacks:
+    100: فمن كانت هجرته إلى الله ورسوله
+  text_has:
+    15497400: فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله
+    5300: الأعمال بالنية ولكل امرئ ما نوى
+  same_cluster: [[100, 15497400, 5300, 1056800, 2098800]]
+  same_report: [[100, 15497400, 5300, 1056800]]
+  sites:
+    - anchor: {version: 15497400, has: هجرته إلى الله ورسوله فهجرته إلى الله ورسوله}
+      differ: [100]
+      coverage: {100: covered}
+      cls: {100: omission}
+
+- id: g319-muslim-except
+  group: 319
+  why: >-
+    Muslim 1907 gives Mālik's text with one chain, then eight chains «كلهم عن يحيى بن سعيد بإسناد مالك ومعنى
+    حديثه», and notes «وفي حديث سفيان: سمعت عمر بن الخطاب على المنبر يخبر عن النبي ﷺ». The second block is
+    similar-except, its chains meet at Yaḥyā b. Saʿīd, and the note is Sufyān's reading.
+  versions:
+    1056800: {kind: full, attrib_basis: single}
+    1056801: {kind: similar_except, attrib_basis: meeting, meeting_rawi: 8272, ref_target: 1056800, ref_family: similar}
+  notes:
+    1056801: [{type: reading, who_text: سفيان, text: سمعت عمر بن الخطاب على المنبر يخبر عن النبي}]
+  same_cluster: [[1056800, 1056801]]
+
+- id: g319-bayhaqi-except
+  group: 319
+  why: >-
+    al-Bayhaqī (b22#163) gives Sufyān's text, then a second chain «فذكره بمثله، إلا أنه قال: أيها الناس، إنما
+    الأعمال بالنيات»: same-except, pointing at the text in its own record, with the stated difference parsed.
+  versions:
+    12055900: {kind: full, attrib_basis: single}
+    12055901: {kind: same_except, ref_target: 12055900, ref_family: same}
+  notes:
+    12055901: [{type: reading, text: أيها الناس إنما الأعمال بالنيات}]
+
+- id: g319-nasai-designated
+  group: 319
+  why: >-
+    al-Nasāʾī 75 has three chains (Ḥammād, Mālik, Ibn al-Mubārak) and «أنبأنا عبد الله بن المبارك واللفظ له»: the
+    text belongs to the chain through Ibn al-Mubārak alone.
+  versions:
+    2098800: {kind: full, attrib_basis: designated, designated_rawi: 4716, attrib_chains: [33920]}
+
+- id: g319-kubra-designated
+  group: 319
+  why: >-
+    al-Sunan al-Kubrā (b17#76): two chains and «واللفظ لابن المبارك», named rather than «له»; the last chain
+    written is Ḥammād's, which «the last chain owns» would have picked instead.
+  versions:
+    9891100: {kind: full, attrib_basis: designated, designated_rawi: 4716, attrib_chains: [133959], alt_chains: [133958]}
+
+- id: g319-daraqutni-designated
+  group: 319
+  why: 'al-Dāraquṭnī (b20#109) «واللفظ ليزيد»: the chain through Yazīd b. Hārūn, not Jaʿfar b. ʿAwn''s.'
+  versions:
+    11424600: {kind: full, attrib_basis: designated, designated_rawi: 8488, attrib_chains: [149065]}
+
+- id: g319-cut
+  group: 319
+  why: >-
+    Ibn Jumayʿ (b74#278) gives the opening words and «وذكر الحديث»: a partial version cut at the end. Where it stops,
+    every later passage is cut for it, never omitted.
+  versions:
+    30693100: {kind: partial, cut_end: true, attrib_basis: single}
+  sites:
+    - anchor: {version: 5300, has: فمن كانت هجرته إلى الله ورسوله}
+      coverage: {30693100: cut}
+
+- id: g319-chain-restart
+  group: 319
+  why: >-
+    al-Bayhaqī's al-Sunan al-Ṣaghīr (b21#1) writes a second chain straight after the text, with no narrator
+    mentions: «… فهجرته إلى ما هاجر إليه. وأخبرنا أبو عبد الله الحافظ وأبو زكريا بن أبي إسحاق، قالا: أخبرنا أبو
+    عبد الله الشيباني، نا إبراهيم …». The text ends before «وأخبرنا».
+  versions:
+    11840100: {kind: full, attrib_basis: meeting}
+  text_has:
+    11840100: فهجرته إلى ما هاجر إليه
+  text_lacks:
+    11840100: وأخبرنا أبو عبد الله الحافظ
+
+- id: g319-abridged-remark
+  group: 319
+  why: >-
+    Musnad al-Shihāb (b48#1090) gives «إنما الأعمال بالنيات» and the compiler's «مختصر»; Abū ʿAwāna (b13#5881)
+    closes with «حديثهم واحد». Neither word is transmitted text.
+  versions:
+    19835600: {kind: partial, cut_end: true}
+  text_lacks:
+    19835600: مختصر
+    8847700: حديثهم واحد
+
+# ------------------------------------------------------------------ وجعلت تربتها لنا طهورا
+
+- id: g112-turbatuha
+  group: 112
+  why: >-
+    The addition of a trusted narrator: Abū Mālik al-Ashjaʿī's version of Ḥudhayfa's hadith has «وجعلت تربتها لنا
+    طهورا» where the other companions' versions have «وجعلت لي الأرض مسجدا وطهورا». Ḥudhayfa's and Jābir's versions
+    share one text cluster and are separate reports, and separate text families: across the families of the
+    cluster (the passage Ḥudhayfa's text shares with Jābir's, D157) the addition is a site where Ḥudhayfa's versions
+    agree and Jābir's differs. On the CI fixture the word weights split group 112 into more families and neither of
+    these two is the largest (the anchor), so the cluster-level site is checked on the corpus only.
+  same_cluster: [[32600, 6776900, 10654300, 19136600, 40045200]]
+  same_report: [[6776900, 10654300, 19136600, 40045200]]
+  other_report: [[32600, 19136600]]
+  sites:
+    - anchor: {version: 19136600, has: تربتها}
+      level: cluster
+      corpus_only: true
+      same: [10654300, 40045200]
+      differ: [32600]
+
+- id: g6898-muslim-hudhayfa
+  group: 6898
+  why: >-
+    Muslim 522 gives Ḥudhayfa's three things and stops with «وذكر خصلة أخرى» (a cut at the end); the second chain
+    (Saʿd b. Ṭāriq) says «بمثله»: same-as, pointing at the text above it.
+  versions:
+    784700: {kind: partial, cut_end: true, attrib_basis: single}
+    784701: {kind: same_as, ref_target: 784700, ref_family: same}
+  text_has:
+    784700: وجعلت تربتها لنا طهورا إذا لم نجد الماء
+  segments:
+    784700: {cut: وذكر خصلة أخرى}
+
+- id: g6898-commentary
+  group: 6898
+  why: >-
+    al-Khaṭīb's al-Kifāya (b156#304) quotes the hadith, cuts it («وذكر خصلة أخرى»), and comments «قوله: وجعلت تربتها
+    لنا طهورا، زيادة لم يروها فيما أعلم غير سعد بن طارق»: the gloss is a remark, not text.
+  versions:
+    33886500: {kind: partial, cut_end: true}
+  text_has:
+    33886500: وجعلت تربتها لنا طهورا إذا لم نجد الماء
+  text_lacks:
+    33886500: زيادة لم يروها
+  segments:
+    33886500: {remark: قوله وجعلت تربتها لنا طهورا زيادة}
+
+- id: g112-bukhari-fragment
+  group: 112
+  why: >-
+    al-Bukhārī 3122 (b1#2906) gives only «أحلت لي الغنائم» from Jābir's five things, with no cut marker: a fragment.
+    For every passage it does not reach it is a fragment, never an omission. Its words alone put it in the
+    «أحمر وأسود» family (D157), so the passage is anchored on a member of that family (3881300).
+  versions:
+    290600: {kind: full, attrib_basis: single}
+  same_cluster: [[290600, 42200]]
+  sites:
+    - anchor: {version: 3881300, has: بالرعب مسيرة شهر}
+      coverage: {290600: fragment}
+
+- id: g112-bukhari-tahwil
+  group: 112
+  why: >-
+    al-Bukhārī 335 (b1#326): «حدثنا محمد بن سنان حدثنا هشيم ح وحدثني سعيد بن النضر أخبرنا هشيم» — two chains
+    meeting at Hushaym, no designation.
+  versions:
+    32600: {kind: full, attrib_basis: meeting, meeting_rawi: 8062, attrib_chains: []}
+
+- id: g112-muslim-meeting
+  group: 112
+  why: >-
+    Muslim 523 (b2#817): Yaḥyā b. Ayyūb, Qutayba and ʿAlī b. Ḥujr «قالوا: حدثنا إسماعيل»: the chains meet at Ismāʿīl
+    b. Jaʿfar, and the last chain (ʿAlī b. Ḥujr) is the stored alternative. Muslim 523's next record (b2#818) has
+    two «مثل حديث» / «بمثله» blocks after the text, both same-as its text.
+  versions:
+    784800: {kind: full, attrib_basis: meeting, meeting_rawi: 1012, attrib_chains: [], alt_chains: [10738]}
+    784901: {kind: same_as, ref_target: 784900}
+    784902: {kind: same_as, ref_target: 784900}
+
+# ------------------------------------------------------------------ أسبغوا الوضوء
+
+- id: g177-mudraj-abu-hurayra
+  group: 177
+  why: >-
+    Narrators' words merged into the Prophet's: «أسبغوا الوضوء» is Abū Hurayra's (al-Bukhārī 165: «قال: أسبغوا
+    الوضوء، فإن أبا القاسم ﷺ قال: ويل للأعقاب من النار»), but in Shuʿba's line given by al-Khaṭīb's al-Faṣl (b313#58)
+    it stands inside the Prophet's words. The segments keep the speaker: the companion's frame in al-Bukhārī, the
+    Prophet's quoted words in the merged version.
+  segments:
+    16200: {frame: أسبغوا الوضوء, quoted: ويل للأعقاب من النار}
+    65935400: {quoted: أسبغوا الوضوء ويل للأعقاب من النار}
+  same_cluster: [[16200, 65935400, 739000, 739300]]
+  same_report: [[16200, 65935400, 739300]]
+  other_report: [[739000, 16200]]
+  # word weights are idf over the run's grouped versions; on the fixture's 376 groups ʿAbd Allāh b. ʿAmr's
+  # reordered version (739000) falls just under θ and starts a cluster of its own
+  clusters_corpus_only: true
+
+- id: g177-abdullah-b-amr
+  group: 177
+  why: >-
+    In ʿAbd Allāh b. ʿAmr's version (Muslim 241) the Prophet does say both: «فقال رسول الله ﷺ: ويل للأعقاب من النار،
+    أسبغوا الوضوء». Zuhayr and Isḥāq both from Jarīr: the chains meet at Jarīr, Isḥāq's chain written last.
+  versions:
+    739000: {kind: full, attrib_basis: meeting, meeting_rawi: 2122, alt_chains: [9657]}
+  segments:
+    739000: {quoted: ويل للأعقاب من النار أسبغوا الوضوء}
+
+- id: g177-muslim-except
+  group: 177
+  why: >-
+    Muslim 241's next block: Shuʿba's and Sufyān's chains «عن منصور بهذا الإسناد … وليس في حديث شعبة: أسبغوا
+    الوضوء» — same-except, meeting at Manṣūr, the note an omission in Shuʿba's reading.
+  versions:
+    739001: {kind: same_except, attrib_basis: meeting, meeting_rawi: 7673, ref_target: 739000}
+  notes:
+    739001: [{type: omission, who_text: شعبة, text: أسبغوا الوضوء}]
+
+- id: g177-muslim-waki
+  group: 177
+  why: Muslim 242 (b2#362) has three chains through Wakīʿ «عن شعبة»; they meet at Wakīʿ.
+  versions:
+    739300: {kind: full, attrib_basis: meeting, meeting_rawi: 8160, attrib_chains: []}
+  segments:
+    739300: {frame: أسبغوا الوضوء, quoted: ويل للعراقيب من النار}
+
+- id: g177-nasai-designated
+  group: 177
+  why: >-
+    al-Nasāʾī 111: Maḥmūd b. Ghaylān from Wakīʿ from Sufyān, and ʿAmr b. ʿAlī from ʿAbd al-Raḥmān from Sufyān
+    «واللفظ له»: the text belongs to ʿAmr b. ʿAlī's chain, whose Sufyān the «له» follows.
+  versions:
+    2102400: {kind: full, attrib_basis: designated, designated_rawi: 3436, attrib_chains: [33976]}
+
+# ------------------------------------------------------------------ the ending of Ibn Masʿūd's tashahhud
+
+- id: g50-tashahhud-zuhayr
+  group: 50
+  why: >-
+    Zuhayr b. Muʿāwiya's version (al-Dārimī 1311) runs Ibn Masʿūd's own «إذا فعلت هذا أو قضيت فقد قضيت صلاتك» on
+    from the tashahhud, as the Prophet's words; Shabāba's (al-Dāraquṭnī b20#1160) separates it with «قال عبد الله».
+    The merged ending is in the quoted words in al-Dārimī; in al-Dāraquṭnī it follows Ibn Masʿūd's own «قال».
+  segments:
+    3225600: {quoted: فقد قضيت صلاتك}
+    11529700: {frame: فإذا قلت ذلك فقد قضيت ما عليك من الصلاة}
+  same_cluster: [[3225600, 11529700, 79100]]
+  same_report: [[3225600, 11529700, 79100]]
+
+- id: g50-muslim-ibn-abbas
+  group: 50
+  why: >-
+    Muslim 403: Qutayba and Ibn Rumḥ from al-Layth, from Abū al-Zubayr, from Saʿīd b. Jubayr and from Ṭāwūs, from
+    Ibn ʿAbbās. The four chains part at Saʿīd/Ṭāwūs and rejoin at Abū al-Zubayr; they meet at al-Layth, the narrator
+    nearest Muslim that all of them pass through. The note «وفي رواية ابن رمح: كما يعلمنا القرآن» is Ibn Rumḥ's.
+  versions:
+    764600: {kind: full, attrib_basis: meeting, meeting_rawi: 6641, attrib_chains: []}
+  notes:
+    764600: [{type: reading, who_text: ابن رمح, text: كما يعلمنا القرآن}]
+
+- id: g50-bukhari-inner-cut
+  group: 50
+  why: >-
+    al-Bukhārī 6230 (b1#5880): «فليقل: التحيات لله إلى قوله: الصالحين» — an inner cut. The words it skips are cut
+    for it, not omitted.
+  versions:
+    588000: {kind: partial, cut_inner: 1, attrib_basis: single}
+  sites:
+    - anchor: {version: 79100, has: السلام عليك أيها النبي}
+      coverage: {588000: cut}
+
+# ------------------------------------------------------------------ the hadith of the line (الخط)
+
+- id: g395-line
+  group: 395
+  why: >-
+    The hadith of the line, Abū Hurayra's: its disorder is in the chain (Abū ʿAmr b. Muḥammad b. Ḥurayth or Abū
+    Muḥammad b. ʿAmr, from his grandfather or his father), which 3a does not judge. In the text the versions are one
+    cluster and one report; Abū Dāwūd's «فلينصب عصا» is one reading, Aḥmad's «فعصا» and Ibn Ḥibbān's «فليلق عصا»
+    others.
+  same_cluster: [[1691200, 2753800, 4345300, 6844700, 11883600, 12358200]]
+  same_report: [[1691200, 2753800, 4345300, 6844700, 11883600, 12358200]]
+  sites:
+    - anchor: {version: 1691200, has: فلينصب عصا}
+      same: [2753800, 11883600]
+      differ: [4345300, 6844700]
+
+- id: g395-line-omission
+  group: 395
+  why: >-
+    al-Bayhaqī (b22#3187) skips the stick: «فليجعل بين يديه شيئا فإن لم يجد فليخط خطا ثم لا يضر ما مر أمامه». It
+    reaches past the passage, so the missing stick is an omission it covers.
+  sites:
+    - anchor: {version: 1691200, has: فلينصب عصا}
+      differ: [12358300]
+      coverage: {12358300: covered}
+
+# ------------------------------------------------------------------ من كذب علي: a large cluster
+
+- id: g1-large-cluster
+  group: 1
+  why: >-
+    «من كذب علي متعمدا فليتبوأ مقعده من النار» is one of the largest clusters. al-Bukhārī's al-Mughīra (1291),
+    Muslim's Abū Hurayra (Muslim 3) and Muslim's al-Mughīra (Muslim 4) share it; Abū Hurayra and al-Mughīra are
+    separate reports.
+  same_cluster: [[703500, 121500, 703600]]
+  same_report: [[121500, 703600]]
+  other_report: [[703500, 121500]]
+  cluster_min: {703500: 150}
+
+- id: g1-muslim-except
+  group: 1
+  why: >-
+    Muslim 4: al-Mughīra's text, then ʿAlī b. Rabīʿa's second chain «بمثله، ولم يذكر: إن كذبا علي ليس ككذب على
+    أحد». The text's blessing is written «صلى اللهعليه وسلم» and must not reach the comparison layer.
+  versions:
+    703600: {kind: full, attrib_basis: single}
+    703601: {kind: same_except, ref_target: 703600}
+  notes:
+    703601: [{type: omission, text: إن كذبا علي ليس ككذب على أحد}]
+  text_lacks:
+    703600: صلى
+
+- id: g1-ali
+  group: 1
+  why: >-
+    ʿAlī's «لا تكذبوا علي، فإنه من كذب علي فليلج النار» (al-Bukhārī 106) and Muslim's «من يكذب علي يلج النار» are one
+    report; «يكذب … يلج» against «كذب … فليلج» is a site.
+  same_cluster: [[10400, 703300]]
+  same_report: [[10400, 703300]]
+  sites:
+    - anchor: {version: 10400, has: فليلج}
+      differ: [703300]
+
+# ------------------------------------------------------------------ Muslim: واللفظ لفلان
+
+- id: m50-abd
+  group: 3290
+  why: >-
+    Muslim 50: «حدثني عمرو الناقد وأبو بكر بن النضر وعبد بن حميد، واللفظ لعبد»: ʿAbd b. Ḥumayd's chain, not a later
+    «عبد الله» (the companion Ibn Masʿūd) or «عبد الرحمن».
+  versions:
+    710500: {kind: full, attrib_basis: designated, designated_rawi: 4232, attrib_chains: [8963]}
+
+- id: m-ibn-muthanna
+  group: 13936
+  why: >-
+    Muslim 2461: Ibn al-Muthannā and Ibn Bashshār «واللفظ لابن المثنى»; the record names two companions (Abū Mūsā
+    and Abū Masʿūd), so each teacher has two chains, and the text belongs to both of Ibn al-Muthannā's.
+  versions:
+    1153800: {kind: full, attrib_basis: designated, designated_rawi: 6861, attrib_chains: [19992, 19993], alt_chains: [19995]}
+
+- id: m-lahuma
+  group: 7112
+  why: >-
+    Muslim 1594: Isḥāq b. Manṣūr's chain, then «وحدثني محمد بن سهل التميمي وعبد الله بن عبد الرحمن الدارمي، واللفظ
+    لهما جميعا»: the text belongs to both of their chains and not to Isḥāq's.
+  versions:
+    1002400: {kind: full, attrib_basis: designated, attrib_chains: [15733, 15734]}
+
+- id: m-ibn-rafi
+  group: 6631
+  why: >-
+    Muslim 1798: Isḥāq, Ibn Rāfiʿ and ʿAbd b. Ḥumayd «واللفظ لابن رافع»: Ibn Rāfiʿ's chain; ʿAbd b. Ḥumayd, written
+    last, is the stored alternative.
+  versions:
+    1039300: {kind: full, attrib_basis: designated, designated_rawi: 6964, attrib_chains: [16896], alt_chains: [16897]}
+
+# ------------------------------------------------------------------ the apparatus around the text
+
+- id: g112-companion-again
+  group: 112
+  why: >-
+    Muslim 523 (b2#818): the Prophet's «بعثت بجوامع الكلم … فوضعت بين يدي», then «قال أبو هريرة: فذهب رسول الله ﷺ
+    وأنتم تنتثلونها» — the companion speaks again; his words are frame, not the Prophet's.
+  segments:
+    784900: {quoted: بعثت بجوامع الكلم ونصرت بالرعب, frame: فذهب رسول الله وأنتم تنتثلونها}
+
+- id: g112-copy-tirmidhi
+  group: 112
+  why: >-
+    al-Tirmidhī 1553 (b3#1472) is word for word the text of Ismāʿīl b. Jaʿfar's own collection (b86), which ʿAlī b.
+    Ḥujr transmits: an identical book copy. al-Tirmidhī's «هذا حديث حسن صحيح» is his remark, not text. It is one
+    report with Muslim 523 (Ismāʿīl b. Jaʿfar, from al-ʿAlāʾ, from his father, from Abū Hurayra).
+  versions:
+    1387000: {kind: full, attrib_basis: single, copy_of: 31073800, copy_identical: true}
+  text_lacks:
+    1387000: حسن صحيح
+  same_cluster: [[1387000, 784800]]
+  same_report: [[1387000, 784800]]
+
+- id: m-named-reference
+  group: 852
+  why: >-
+    Muslim 291 (b2#443): Wakīʿ's and Yaḥyā b. Saʿīd's chains «واللفظ له» after Muḥammad b. Ḥātim (Yaḥyā's student), then four
+    more chains «كلهم عن هشام بن عروة بهذا الإسناد مثل حديث يحيى بن سعيد»: same-as, naming Yaḥyā, pointing at
+    the text above.
+  versions:
+    747400: {kind: full, attrib_basis: designated, designated_rawi: 6912, attrib_chains: [9858]}
+    747401: {kind: same_as, attrib_basis: meeting, ref_family: same, ref_named: يحيي بن سعيد, ref_target: 747400}
+
+- id: ad-named-across-records
+  group: 92
+  why: >-
+    Abū Dāwūd 4449 (b4#3861): Ibn ʿUmar's hadith from Hishām b. Saʿd, «ثم ذكر قصة الرجم نحو حديث مالك» — the
+    reference names Mālik, whose chain is Abū Dāwūd 4446 (b4#3858: Mālik, from Nāfiʿ, from Ibn ʿUmar), three
+    records back; not the record before it (al-Barāʾ's), whose lineage merely contains a «مالك».
+  versions:
+    2018300: {ref_family: similar, ref_target: 2018000, ref_how: named}
+
+- id: m-isnad-reference
+  group: 2124
+  why: >-
+    Muslim 2725 (b2#4910): ʿAlī's prayer, then Ibn Numayr's chain «بهذا الإسناد، قال: قال لي رسول الله ﷺ …» with words
+    of its own: a version with its own text and a chain-only reference to the record's first text.
+  versions:
+    1194101: {kind: partial, ref_family: isnad, ref_target: 1194100}
+
+- id: an-lafz-designation
+  group: 177
+  why: >-
+    Abū Nuʿaym's Mustakhraj (b14#484) closes with «لفظ أحمد بن حنبل، رواه مسلم عن قتيبة …»: a bare «لفظ فلان»
+    designates the chain through Aḥmad (via his son ʿAbd Allāh), and «رواه مسلم» is a remark.
+  versions:
+    9000600: {kind: full, attrib_basis: designated, attrib_chains: [118358]}
+  text_lacks:
+    9000600: لفظ أحمد بن حنبل
+  text_has:
+    9000600: ويل للأعقاب من النار
+
+# ------------------------------------------------------------------ the conventions of D148
+
+- id: d148-said-not-named
+  group: 1708
+  corpus_only: true
+  why: >-
+    al-Bukhārī (b1#1856) closes «لم يقل الصلت: أظنه يعني رمضان»: al-Ṣalt, a narrator of the record, did not say
+    «I think he meant Ramaḍān». A stated difference (omission), not text.
+  notes:
+    185600: [{type: omission, text: أظنه يعني رمضان}]
+  text_lacks:
+    185600: أظنه يعني رمضان
+
+- id: d148-said-not-unmentioned
+  group: 307
+  corpus_only: true
+  why: >-
+    al-Bukhārī (b1#5935), Jābir's marriage: «لم يقل ابن عيينة، ومحمد بن مسلم، عن عمرو: بارك الله عليك». The
+    narrators named are not in the record's chain; the colon closes their names, and «بارك الله عليك» is what they
+    did not say.
+  notes:
+    593500: [{type: omission, text: بارك الله عليك}]
+  text_has:
+    593500: فتزوجت امرأة تقوم عليهن
+
+- id: d148-said-not-two-colons
+  group: 914
+  corpus_only: true
+  why: >-
+    al-Bukhārī (b1#6177), Saʿd's handkerchiefs: «لم يقل شعبة، وإسرائيل: عن أبي إسحاق: والذي نفسي بيده» — the
+    second colon closes the chain they are quoted with; the oath is the omitted wording.
+  notes:
+    617700: [{type: omission, text: والذي نفسي بيده}]
+  text_has:
+    617700: لمناديل سعد في الجنة خير منها
+  text_lacks:
+    617700: لم يقل شعبة
+
+- id: d148-added-named
+  group: 319
+  why: >-
+    Ibn Khuzayma (b10#449): «إنما الأعمال بالنية، زاد يحيى بن حبيب: وإنما لامرئ ما نوى» — the words one narrator
+    adds are his stated difference, not the text.
+  notes:
+    6360800: [{type: addition, text: وإنما لامرئ ما نوى}]
+  text_lacks:
+    6360800: لامرئ ما نوى
+
+- id: d148-added-inline
+  group: 3963
+  corpus_only: true
+  why: >-
+    Ibn ʿAsākir (b303#29842) merges two chains and marks one narrator's words inside the text: «أتاني جبريل - زاد
+    محمد: فأخذ بيدي، وقالا: - فأراني الباب الذي تدخل منه أمتي الجنة». The addition is a stated difference and the
+    text resumes after the closing dash.
+  notes:
+    60564900: [{type: addition, text: فأخذ بيدي}]
+  text_has:
+    60564900: فأراني الباب الذي تدخل منه أمتي الجنة
+  text_lacks:
+    60564900: فأخذ بيدي
+
+- id: d148-added-then-agreed
+  group: 954
+  corpus_only: true
+  why: >-
+    Muslim (b2#5091): «كأنه كبش أملح، زاد أبو كريب: فيوقف بين الجنة والنار، واتفقا في باقي الحديث، فيقاليا
+    أهل الجنة …» (the source runs «فيقال يا» together) — the text resumes after «واتفقا في باقي الحديث».
+  notes:
+    1212200: [{type: addition, text: فيوقف بين الجنة والنار}]
+  text_has:
+    1212200: أهل الجنة هل تعرفون هذا
+
+- id: d148-verdict-remark
+  group: 50
+  why: >-
+    al-Dāraquṭnī (b20#1160), the tashahhud: «… فاقعد. شبابة ثقة، وقد فصل آخر الحديث جعله من قول ابن مسعود»: a
+    narrator's grade after his name opens the compiler's remark.
+  segments:
+    11529700: {remark: شبابة ثقة}
+  text_lacks:
+    11529700: شبابة ثقة
+
+- id: d148-error-remark
+  group: 177
+  why: >-
+    al-Khaṭīb's Faṣl (b313#59): «… من النار. وهم أبو قطن عمرو بن الهيثم القطعي وشبابة في روايتهما …»: «وهم»
+    before a narrator, then «في روايتهما», names an error; a remark, not the text's «they».
+  segments:
+    65935500: {remark: وهم أبو قطن}
+  text_lacks:
+    65935500: وهم أبو قطن
+
+- id: d148-companions-in-text
+  group: 2616
+  corpus_only: true
+  why: >-
+    Ibn Khuzayma (b10#649): Abū ʿAbd Allāh al-Ashʿarī's report, then «من حدثك بهذا الحديث؟ فقال: أمراء الأجناد:
+    عمرو بن العاص، وخالد بن الوليد، ويزيد بن أبي سفيان، وشرحبيل بن حسنة، كل هؤلاء سمعوه من النبي ﷺ». The four
+    chains, each ending at a commander named only inside the text, carry the text before them.
+  versions:
+    6380800: {kind: full, attrib_basis: meeting}
+  text_has:
+    6380800: من مات على هذا مات على غير ملة محمد
+
+- id: d148-text-then-chain
+  group: 335
+  corpus_only: true
+  why: >-
+    Ibn Khuzayma (b10#1167) gives ʿĀʾisha's answer first («رواه كهمس … والجريري جميعا … قالت: لا، إلا أن يجيء
+    من مغيبه») and the chains after it, opened by «حدثناه الدورقي …»: the chains are the text's own, not a second
+    version without words.
+  versions:
+    6432600: {kind: full, attrib_basis: meeting}
+    6432601: {kind: no_text, no_text_reason: chain_of_text}
+
+- id: d148-text-then-akhbaranahu
+  group: 142
+  corpus_only: true
+  why: >-
+    al-Bayhaqī's Maʿrifa (b24#2276): «قد روينا في الحديث الثابت عن عبد الله بن عمرو … لا أفضل من ذلك.
+    أخبرناه أبو عبد الله الحافظ …»: the chain that follows with «أخبرناه» is the text's.
+  versions:
+    14346600: {kind: full, attrib_basis: meeting}
+    14346601: {kind: no_text, no_text_reason: chain_of_text}

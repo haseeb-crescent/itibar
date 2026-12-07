@@ -17,6 +17,8 @@ dependencies = [
     "huggingface_hub>=0.25",
     "jinja2>=3.1,<4",
     "markdown-it-py>=3,<5",
+    # the text layer's roots and lemmas (D131); its neural extras are never installed (override below)
+    "camel-tools==1.6.0",
 ]
 
 [project.optional-dependencies]
@@ -38,6 +40,15 @@ testpaths = ["tests"]
 markers = [
     "gold: gold-set structural expectations",
     "gate: corpus-level agreement gates",
+]
+
+[tool.uv]
+# camel-tools pulls torch, transformers and kenlm for its neural taggers; the text layer uses only the
+# morphological analyzer, so they are overridden away on every platform (D131).
+override-dependencies = [
+    "torch ; sys_platform == 'never'",
+    "transformers ; sys_platform == 'never'",
+    "camel-kenlm ; sys_platform == 'never'",
 ]
 
 [dependency-groups]

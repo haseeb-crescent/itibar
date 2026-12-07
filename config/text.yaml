@@ -1,0 +1,9 @@
+# The text layer (docs/prompts/text-layer.md, DECISIONS D124-D156).
+
+cluster:
+  # score = max(dice, containment * m / (m + k)) over idf-weighted words and word pairs (units.py)
+  theta: 0.15         # labels/cluster_pairs.jsonl: best F0.5 with weighted precision >= 0.97 (units.evaluate, units.calibrate; D135)
+  k: 4                # how many words a fragment needs before containment counts in full
+  merge: 0.7          # two clusters of a group merge when versions of the two have this Dice score (D134)
+  min_words: 3        # versions with fewer kept words cluster only through their reference
+  index_idf: 2.0      # candidate members must share an item at least this rare (speed only)
