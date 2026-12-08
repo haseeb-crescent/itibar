@@ -2173,3 +2173,27 @@ posterior meets its edge (the box is the prior, fixed with the draws before any 
 prior box alone (seven parameters; 192 worlds leave the nearest few far apart); fit the slot parameters to chain-aware
 summaries (the brief forbids it: the instrument would be tuned to the answer); keep round 1's recurrent places as well
 as the slots (two mechanisms for one pattern, not identifiable from chain-blind summaries).
+
+**D183. The Q7 lists and the gold cases' named lines, from the sources** (step 5; lists/q7.yaml,
+lists/source/q7_attributions.jsonl, q7_sources.md, wording2_gold_quotes.jsonl; config/wording2.yaml `gold`; committed
+with the plan, before any chain-aware run). One collection pass through the Shamela server read every page of
+al-Kifāya's wording chapter (13055/601-611) and its sub-chapters, its meaning chapter (722-759), the matching chapters
+of al-Muḥaddith al-fāṣil (13059) and Jāmiʿ bayān al-ʿilm (22367), and searched the narrators' entries in Ibn Saʿd,
+Tahdhīb al-kamāl, Siyar, Tahdhīb al-tahdhīb, al-Jarḥ wa-l-taʿdīl and Taʾrīkh Baghdād: 209 attributions, each a quote
+sliced from the page text and checked to be a substring of it (250 quotes with the gold cases', all found again on
+their pages before commit). An attribution is `practice` (how the man transmitted) or `opinion` (what is allowed). A
+narrator is on a list when at least one attribution on that side is practice and none is on the other side: 21
+wording, 18 meaning. On neither: Mālik and Ibn ʿUyayna, with attributions on both sides (Mālik's care over particles
+against Ibn Bukayr's "his wording differed between morning and evening"; Ibn ʿUyayna keeping al-Aʿmash's forms against
+ʿAlī b. Khashram's "he repeated hadiths in other words"); nine with opinions only, who join their side in a variant;
+one name matching no record. Bare names («الحسن», «إبراهيم», «سفيان») are resolved only where the reporter in the
+chain settles them, the basis in each note. Left out on purpose: Ibn ʿUyayna's «على وجهه» for al-Zuhrī, Yaḥyā
+al-Anṣārī and Ibn Jurayj ("properly", not "word for word"); praise of a man's accuracy; the chapters on correcting
+lahn and on abridging (they concern grammar and length, not wording against meaning). The gold cases: al-Khaṭīb's
+al-Faṣl li-l-waṣl names the lines that put «أسبغوا الوضوء» (Abū Qaṭan and Shabāba, from Shuʿba) and the tashahhud's
+end (Zuhayr b. Muʿāwiya, from al-Ḥasan b. al-Ḥurr) in the Prophet's words; Ibn al-Ṣalāḥ names Abū Mālik for «تربتها»,
+and Ibn Ḥajar's objection (the whole saying is a single strand Ḥudhayfa → Ribʿī → Abū Mālik, and the word is also in
+ʿAlī's report) is recorded beside it. *Alternatives:* lists from one source only (al-Kifāya alone gives 17 and 14 of
+these names); a narrator on the side with more attributions (Mālik and Ibn ʿUyayna would go to wording on counts that
+reflect what was collected, not what they did); the biographical dictionaries' general praise of precision («ثبت»,
+«متقن») as a wording list (that is accuracy of chains and texts, not a stated practice of keeping the words).

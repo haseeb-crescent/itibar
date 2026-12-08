@@ -12,3 +12,60 @@ split_forced_held_out:
   6898: "«وجعلت تربتها لنا طهورا» (the same saying's second group)"
   177: "«أسبغوا الوضوء» (Abū Hurayra)"
   50: "the end of Ibn Masʿūd's tashahhud (Zuhayr b. Muʿāwiya's line)"
+
+# The corrected gold cases (the brief's step 5; reports/wording2_predictions.md §8; DECISIONS D183), scored on the
+# held-out half by `itibar.wording2.analysis2.gold`. Named lines from the classical accounts quoted in
+# lists/source/wording2_gold_quotes.jsonl. A quote move's phrases are the corpus's own forms of the words (comparison
+# forms, read from the texts of the case's meaning group); a move counts where its words lie inside one of them.
+gold:
+- case: turbatuha
+  kind: entry
+  groups:
+  - 112
+  - 6898
+  pattern: تربتها
+  narrator: 3248
+  across: true
+  expectation: '«وجعلت تربتها لنا طهورا» enters with Abū Mālik al-Ashjaʿī''s line (Saʿd b. Ṭāriq, 3248): an accepted entry at a cross-family level (cluster or pair) whose span (the entry narrator and the strand above him) holds Abū Mālik'
+- case: asbighu
+  kind: move
+  groups:
+  - 177
+  phrases:
+  - اسبغوا الوضوء
+  within: 4396
+  narrators:
+  - 6096
+  - 3741
+  expectation: '«أسبغوا الوضوء» is Abū Hurayra''s words: among Abū Hurayra''s (4396) lines, those through Abū Qaṭan (6096) and Shabāba (3741), from Shuʿba, have it inside the Prophet''s words, the others outside (al-Khaṭīb, al-Faṣl)'
+- case: tashahhud
+  kind: move
+  groups:
+  - 50
+  phrases:
+  - اذا فرغت من هذا فقد قضيت صلاتك
+  - اذا فرغت من هذا فقد قضيت صلاتك فان شءت فاقعد
+  - اذا فعلت هذا او قضيت فقد قضيت صلاتك
+  - اذا فعلت هذا او قضيت فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - اذا فعلت هذا او قضيت هذا فقد قضيت صلاتك
+  - اذا فعلت هذا او قضيت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - اذا فعلت هذا او قضيت هذا فقد قضيت صلاتك وان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - اذا فعلت هذا فقد قضيت صلاتك
+  - اذا فعلت هذا فقد قضيت صلاتك وان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - اذا قضيت هذا او فعلت هذا فقد قضيت صلاتك
+  - اذا قضيت هذا او فعلت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تجلس فاجلس
+  - اذا قضيت هذا او فعلت هذا فقد قضيت صلاتك فان شءت ان تقوم فقم وان شءت ان تجلس فاجلس
+  - اذا قلت هذا او قضيت هذا فقد قضيت صلاتك
+  - اذا قلت هذا او قضيت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تجلس فاجلس
+  - اذا قلت هذا او قضيت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - فاذا فعلت هذا او قلت هذا فقد قضيت صلاتك
+  - فاذا فعلت هذا او قلت هذا فقد قضيت صلاتك فان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - فاذا فعلت هذا فقد قضيت صلاتك
+  - فاذا فعلت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - فاذا فعلت هذا فقد قضيت صلاتك ان شءت ان تقوم قم وان شءت ان تقعد فاقعد
+  - فاذا قلت هذا فقد قضيت صلاتك
+  - فاذا قلت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  within: 5079
+  narrators:
+  - 3044
+  expectation: 'the end of Ibn Masʿūd''s tashahhud («إذا قلت هذا ... فقد قضيت صلاتك») is his own words: among Ibn Masʿūd''s (5079) lines, those through Zuhayr b. Muʿāwiya (3044) have it inside the Prophet''s words, the others outside (Ibn al-Ṣalāḥ; al-Khaṭīb, al-Faṣl)'

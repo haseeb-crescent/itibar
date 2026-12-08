@@ -1,0 +1,2298 @@
+meta:
+  question: 'Q7 of 3b round 2: do the narrators known for keeping the exact wording vary less, and change the meaning less, than their peers? (reports/wording2_predictions.md §9; DECISIONS D183)'
+  sources: 'al-Khaṭīb, al-Kifāya (Shamela 13055: the wording chapter p. 601 and its sub-chapters, the meaning chapter p. 722); al-Rāmahurmuzī, al-Muḥaddith al-fāṣil (13059); Ibn ʿAbd al-Barr, Jāmiʿ bayān al-ʿilm (22367); and the narrators'' entries in Ibn Saʿd (146), Tahdhīb al-kamāl (3722), Siyar (10906), Tahdhīb al-tahdhīb (3310), Taʾrīkh Baghdād (736). Every page read is listed in lists/source/q7_sources.md; every quote is sliced from the page text (lists/source/q7_attributions.jsonl).'
+  rule: A narrator is on a list when at least one attribution on that side reports how he himself transmitted (kind `practice`) and none puts him on the other side. Narrators on both sides (Mālik, Ibn ʿUyayna) and those with opinions only (what is allowed or preferred) are listed under `excluded` and are on neither list; the opinion-only narrators join their side in a robustness variant. A name the sources give that matches no narrator record stays unresolved and out.
+  generation: 'from rawis.parquet `tabaka`: 1 companion, 2-5 successor, 6 and above later'
+  committed: with the plan (reports/wording2_predictions.md), before any chain-aware run of round 2
+  counts:
+    wording: 21
+    meaning: 18
+    both_sides: 2
+    opinion_only_wording: 3
+    opinion_only_meaning: 6
+    unresolved: 1
+    attributions: 209
+wording:
+- rawi_id: 891
+  name: Ibrāhīm b. Maysara
+  name_ar: إبراهيم بن ميسرة الطائفي
+  generation: later
+  practice: 3
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'ثنا سُفْيَانُ , قَالَ: «كَانَ عَمْرُو بْنُ دِينَارٍ يُحَدِّثُ بِالْحَدِيثِ عَلَى الْمَعْنَى , وَكَانَ إِبْرَاهِيمُ بْنُ مَيْسَرَةَ لَا يُحَدِّثُهُ إِلَّا عَلَى مَا سَمِعَ'
+    speaker: Sufyān [b. ʿUyayna] (via al-Ḥumaydī)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 732
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): A wording report inside the meaning chapter.'
+  - side: wording
+    kind: practice
+    quote: 'عَنْ سُفْيَانَ , قَالَ: «كَانَ عَمْرُو بْنُ دِينَارٍ وَابْنُ أَبِي نَجِيحٍ يُحَدِّثَانِ بِالْمَعَانِي , وَكَانَ إِبْرَاهِيمُ بْنُ مَيْسَرَةَ وَابْنُ طَاوُسٍ يُحَدِّثَانِ كَمَا سَمِعَا'
+    speaker: Sufyān [b. ʿUyayna] (via Abū Maʿmar [al-Hudhalī])
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 735
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: wording
+    kind: practice
+    quote: 'حَدَّثَنَا ابْنُ عُيَيْنَةَ، قَالَ:
+
+      كَانَ عَمْرُو بنُ دِيْنَارٍ يُحَدِّثُ بِالمَعَانِي، وَكَانَ إِبْرَاهِيْمُ بنُ مَيْسَرَةَ يُحَدِّثُ كَمَا سَمِعَ'
+    speaker: Ibn ʿUyayna (via Abū Muslim al-Mustamlī)
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 4373
+    printed_page: ٦/ ١٢٣
+    note: Biographical work. In Ibrāhīm b. Maysara's entry; it also has ʿAmr b. Dīnār "يُحَدِّثُ بِالمَعَانِي".
+- rawi_id: 1003
+  name: Ismāʿīl b. ʿUlayya
+  name_ar: إسماعيل بن علية الأسدي
+  generation: later
+  practice: 2
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'أنا قُتَيْبَةُ , قَالَ: " كَانُوا يَقُولُونَ: الْحُفَّاظُ أَرْبَعَةٌ: إِسْمَاعِيلُ ابْنُ عُلَيَّةَ , وَعَبْدُ الْوَارِثِ , وَيَزِيدُ بْنُ زُرَيْعٍ , وَوُهَيْبٌ , كَانَ هَؤُلَاءِ يُؤَدُّونَ اللَّفْظَ'
+    speaker: Qutayba b. Saʿīd ("كَانُوا يَقُولُونَ")
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 755
+    printed_page: ص ٢١٠
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): A wording report inside the meaning chapter.'
+  - side: wording
+    kind: practice
+    quote: 'أَخْبَرَنَا قُتَيْبَةُ بنُ سَعِيْدٍ، قَالَ:
+
+      كَانُوا يَقُوْلُوْنَ: الحُفَّاظُ أَرْبَعَةٌ: ابْنُ عُلَيَّةَ، وَعَبْدُ الوَارِثِ، وَوُهَيْبٌ، وَيَزِيْدُ بنُ زُرَيْعٍ.
+
+      وَكَانُوا يُؤَدُّونَ اللَّفْظَ'
+    speaker: Qutayba b. Saʿīd ("كَانُوا يَقُوْلُوْنَ")
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 5350
+    printed_page: ٨/ ٢٢٤
+    note: Biographical work. In Wuhayb's entry.
+- rawi_id: 1598
+  name: al-Qāsim b. Muḥammad b. Abī Bakr
+  name_ar: القاسم بن محمد التيمي
+  generation: successor
+  practice: 11
+  opinion: 1
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ , يَقُولُ: «أَدْرَكْتُ سِتَّةً , ثَلَاثَةٌ مِنْهُمْ يُشَدِّدُونَ فِي الْحُرُوفِ , وَثَلَاثَةٌ يُرَخِّصُونَ فِي الْمَعَانِي , وَكَانَ أَصْحَابَ الْحُرُوفِ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَمُحَمَّدُ بْنُ سِيرِينَ , وَكَانَ أَصْحَابَ الْمَعَانِي الْحَسَنُ وَالشَّعْبِيُّ وَالنَّخَعِيُّ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 658
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Ibn ʿAwn''s list of six, one of the three brief sources.'
+  - side: wording
+    kind: practice
+    quote: 'عَنِ ابْنِ عَوْنٍ , قَالَ: «كَانَ الْحَسَنُ وَالشَّعْبِيُّ وَإِبْرَاهِيمُ يُحَدِّثُونَ بِالْمَعَانِي , وَكَانَ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَابْنُ سِيرِينَ يُحَدِّثُونَ كَمَا سَمِعُوا'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 733
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: wording
+    kind: practice
+    quote: وَالَّذِينَ كَانُوا يُحِبُّونَ أَنْ يُحْدِثُوا كَمَا سَمِعُوا مُحَمَّدُ بْنُ سِيرِينَ، وَرَجَاءُ بْنُ حَيْوَةَ، وَالْقَاسِمُ بْنُ مُحَمَّدٍ
+    speaker: Ibn ʿAwn (via ʿAbd al-ʿAzīz b. ʿUbayd Allāh)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 772
+    printed_page: ص ٥٣٤
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: " أَدْرَكْتُ ثَلَاثَةً يُرَخِّصُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُشَدِّدُونَ فِيهَا، فَالَّذِينَ يُرَخِّصُونَ فِيهَا: الْحَسَنُ الْبَصْرِيُّ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ وَالَّذِينَ يُشَدِّدُونَ: مُحَمَّدٌ، وَرَجَاءٌ، وَالْقَاسِمُ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 773
+    printed_page: ص ٥٣٥
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward). The text says only "الْقَاسِمُ"; other versions of the same Ibn ʿAwn report give "الْقَاسِمُ بْنُ مُحَمَّدٍ".
+  - side: wording
+    kind: opinion
+    quote: وَرُوِي نَحْوُهُ عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو، وَزَيْدِ بْنِ أَرْقَمَ وَهُوَ قَوْلُ ابْنِ سِيرِينَ، وَقَوْلُ الْقَاسِمِ بْنِ مُحَمَّدٍ، وَرَجَاءِ بْنِ حَيْوَةَ
+    speaker: al-Rāmahurmuzī
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 783
+    printed_page: ص ٥٣٨
+    note: al-Muḥaddith al-fāṣil, "بَابُ مَنْ قَالَ بِاتِّبَاعِ اللَّفْظِ" (p. 782 onward). He says this is their view ("وَهُوَ قَوْلُ ابْنِ سِيرِينَ").
+  - side: wording
+    kind: practice
+    quote: 'أَتَيْتُ الْقَاسِمَ وَسَأَلْتُهُ عَنْ أَشْيَاءَ، فَقُلْتُ: أَكْتُبُهَا؟ قَالَ: نَعَمْ، فَقَالَ لِابْنِهِ: انْظُرْ فِي كِتَابِهِ، لَا يَزِيدُ عَلَيَّ شَيْئًا قُلْتُ: يَا أَبَا مُحَمَّدٍ، إِنِّي لَوْ أَرَدْتُ أَنْ أَكْذُبَ لَمْ آتِكَ قَالَ: إِنِّي لَمْ أُرِدْ، إِنَّمَا أَرَدْتُ إِنْ أَسْقَطْتَ شَيْئًا يَعُدِّلْهُ لَكَ'
+    speaker: Ṭalḥa b. ʿAbd al-Malik
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 787
+    printed_page: ص ٥٣٩
+    note: 'al-Muḥaddith al-fāṣil, "بَابُ مَنْ قَالَ بِاتِّبَاعِ اللَّفْظِ" (p. 782 onward). Indirect: al-Qāsim has his son check what the student wrote, so that nothing is added and nothing omitted. Placed by al-Rāmahurmuzī under wording. The text says only "الْقَاسِمَ"; other versions of the same Ibn ʿAwn report give "الْقَاسِمُ بْنُ مُحَمَّدٍ".'
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: «أَدْرَكْتُ ثَلَاثَةً يَتَشَدَّدُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُرَخِّصُونَ فِي الْمَعَانِي، فَأَمَّا الَّذِينَ يَتَشَدَّدُونَ فِي الْحُرُوفِ فَالْقَاسِمُ، وَرَجَاءٌ، وَابْنُ سِيرِينَ، وَكَانَ أَصْحَابُ الْمَعَانِي الْحَسَنَ وَالشَّعْبِيَّ وَإِبْرَاهِيمَ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 387
+    printed_page: ١/ ٣٤٧
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). The text says only "الْقَاسِمُ"; other versions of the same Ibn ʿAwn report give "الْقَاسِمُ بْنُ مُحَمَّدٍ".
+  - side: wording
+    kind: practice
+    quote: 'عَنِ ابْنُ عَوْنٍ قَالَ: " كَانَ مَنْ يَتَّبِعُ أَنْ يُحَدِّثَ بِالْحَدِيثِ كَمَا سَمِعَ، مُحَمَّدُ بْنُ سِيرِينَ، وَالْقَاسِمُ بْنُ مُحَمَّدٍ، وَرَجَاءُ بْنُ حَيْوَةَ، وَكَانَ مِمَّنْ لَا يَتَّبِعُ ذَلِكَ الْحَسَنُ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 389
+    printed_page: ١/ ٣٤٨
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: wording
+    kind: practice
+    quote: 'أخبرنا ابن عون قال: كان القاسم بن محمد يحدّث بالحديث على حروفه'
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 146
+    book: الطبقات الكبرى
+    page_id: 2926
+    printed_page: ٧/ ١٨٦
+    note: Biographical work. In al-Qāsim's entry.
+  - side: wording
+    kind: practice
+    quote: 'وَقَال عَبد الله بْن عون (٢) : كان القاسم، وابن سيرين، ورجاء ابن حيوة يحدثون بالحديث على حروفه، وكان الحسن، وإبراهيم، والشعبي يحدثون بالمعاني'
+    speaker: Ibn ʿAwn
+    book_id: 3722
+    book: تهذيب الكمال في أسماء الرجال
+    page_id: 12320
+    printed_page: ٢٣/ ٤٣٢
+    note: Biographical work. In al-Qāsim's entry (the list of six).
+  - side: wording
+    kind: practice
+    quote: 'وَقَالَ ابْنُ عَوْنٍ: كَانَ القَاسِمُ، وَابْنُ سِيْرِيْنَ، وَرَجَاءُ بنُ حَيْوَةَ يُحَدِّثُوْنَ بِالحَدِيْثِ عَلَى حُرُوْفِهِ، وَكَانَ الحَسَنُ، وَإِبْرَاهِيْمُ، وَالشَّعْبِيُّ يُحَدِّثُوْنَ بِالمَعَانِي'
+    speaker: Ibn ʿAwn
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 3828
+    printed_page: ٥/ ٥٦
+    note: Biographical work. In al-Qāsim's entry (the list of six; repeated in Ibn Sīrīn's entry, 4/611).
+  - side: wording
+    kind: practice
+    quote: وقال ابن عون كان القاسم وابن سيرين ورجاء بن حيوة يحدثون بالحديث على حروفه
+    speaker: Ibn ʿAwn
+    book_id: 3310
+    book: تهذيب التهذيب
+    page_id: 3610
+    printed_page: ٨/ ٣٣٤
+    note: Biographical work. In al-Qāsim's entry. Only the wording half of the list is quoted here; Ibn Sīrīn, also named, is taken from his own entry (3310/3960).
+- rawi_id: 2911
+  name: Rajāʾ b. Ḥaywa
+  name_ar: رجاء بن حيوة الكندي
+  generation: successor
+  practice: 10
+  opinion: 1
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ , يَقُولُ: «أَدْرَكْتُ سِتَّةً , ثَلَاثَةٌ مِنْهُمْ يُشَدِّدُونَ فِي الْحُرُوفِ , وَثَلَاثَةٌ يُرَخِّصُونَ فِي الْمَعَانِي , وَكَانَ أَصْحَابَ الْحُرُوفِ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَمُحَمَّدُ بْنُ سِيرِينَ , وَكَانَ أَصْحَابَ الْمَعَانِي الْحَسَنُ وَالشَّعْبِيُّ وَالنَّخَعِيُّ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 658
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Ibn ʿAwn''s list of six, one of the three brief sources.'
+  - side: wording
+    kind: practice
+    quote: 'عَنِ ابْنِ عَوْنٍ , قَالَ: «كَانَ الْحَسَنُ وَالشَّعْبِيُّ وَإِبْرَاهِيمُ يُحَدِّثُونَ بِالْمَعَانِي , وَكَانَ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَابْنُ سِيرِينَ يُحَدِّثُونَ كَمَا سَمِعُوا'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 733
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: wording
+    kind: practice
+    quote: وَالَّذِينَ كَانُوا يُحِبُّونَ أَنْ يُحْدِثُوا كَمَا سَمِعُوا مُحَمَّدُ بْنُ سِيرِينَ، وَرَجَاءُ بْنُ حَيْوَةَ، وَالْقَاسِمُ بْنُ مُحَمَّدٍ
+    speaker: Ibn ʿAwn (via ʿAbd al-ʿAzīz b. ʿUbayd Allāh)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 772
+    printed_page: ص ٥٣٤
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: " أَدْرَكْتُ ثَلَاثَةً يُرَخِّصُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُشَدِّدُونَ فِيهَا، فَالَّذِينَ يُرَخِّصُونَ فِيهَا: الْحَسَنُ الْبَصْرِيُّ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ وَالَّذِينَ يُشَدِّدُونَ: مُحَمَّدٌ، وَرَجَاءٌ، وَالْقَاسِمُ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 773
+    printed_page: ص ٥٣٥
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: wording
+    kind: opinion
+    quote: وَرُوِي نَحْوُهُ عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو، وَزَيْدِ بْنِ أَرْقَمَ وَهُوَ قَوْلُ ابْنِ سِيرِينَ، وَقَوْلُ الْقَاسِمِ بْنِ مُحَمَّدٍ، وَرَجَاءِ بْنِ حَيْوَةَ
+    speaker: al-Rāmahurmuzī
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 783
+    printed_page: ص ٥٣٨
+    note: al-Muḥaddith al-fāṣil, "بَابُ مَنْ قَالَ بِاتِّبَاعِ اللَّفْظِ" (p. 782 onward). He says this is their view ("وَهُوَ قَوْلُ ابْنِ سِيرِينَ").
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: «أَدْرَكْتُ ثَلَاثَةً يَتَشَدَّدُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُرَخِّصُونَ فِي الْمَعَانِي، فَأَمَّا الَّذِينَ يَتَشَدَّدُونَ فِي الْحُرُوفِ فَالْقَاسِمُ، وَرَجَاءٌ، وَابْنُ سِيرِينَ، وَكَانَ أَصْحَابُ الْمَعَانِي الْحَسَنَ وَالشَّعْبِيَّ وَإِبْرَاهِيمَ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 387
+    printed_page: ١/ ٣٤٧
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: wording
+    kind: practice
+    quote: 'عَنِ ابْنُ عَوْنٍ قَالَ: " كَانَ مَنْ يَتَّبِعُ أَنْ يُحَدِّثَ بِالْحَدِيثِ كَمَا سَمِعَ، مُحَمَّدُ بْنُ سِيرِينَ، وَالْقَاسِمُ بْنُ مُحَمَّدٍ، وَرَجَاءُ بْنُ حَيْوَةَ، وَكَانَ مِمَّنْ لَا يَتَّبِعُ ذَلِكَ الْحَسَنُ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 389
+    printed_page: ١/ ٣٤٨
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: wording
+    kind: practice
+    quote: 'حدّثنا ابن عون قال: كان رجاء بن حيوة يحدّث بالحديث على حروفه'
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 146
+    book: الطبقات الكبرى
+    page_id: 4351
+    printed_page: ٩/ ٤٥٧
+    note: Biographical work. In Rajāʾ's entry.
+  - side: wording
+    kind: practice
+    quote: 'وَقَال مُحَمَّد بْن عَبد الله الأَنْصارِيّ، عن ابْن عون: كان إبراهيم النخعي، والحسن والشعبي يأتون بالحديث على المعاني، وكان القاسم بْن مُحَمَّد، ومُحَمَّد بْن سيرين، ورجاء بْن حيوة يعيدون الحديث على حروفه'
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 3722
+    book: تهذيب الكمال في أسماء الرجال
+    page_id: 4396
+    printed_page: ٩/ ١٥٥
+    note: Biographical work. In Rajāʾ's entry (the list of six).
+  - side: wording
+    kind: practice
+    quote: 'الأَنْصَارِيُّ: عَنِ ابْنِ عَوْنٍ، قَالَ:
+
+      كَانَ إِبْرَاهِيْمُ، وَالشَّعْبِيُّ، وَالحَسَنُ يَأْتُوْنَ بِالحَدِيْثِ عَلَى المَعَانِي، وَكَانَ القَاسِمُ، وَابْنُ سِيْرِيْنَ، وَرجَاءٌ يُعِيْدُوْنَ الحَدِيْثَ عَلَى حُرُوْفِهِ'
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 3712
+    printed_page: ٤/ ٥٥٩
+    note: Biographical work. In Rajāʾ's entry (the list of six).
+  - side: wording
+    kind: practice
+    quote: وقال ابن عون كان القاسم وابن سيرين ورجاء بن حيوة يحدثون بالحديث على حروفه
+    speaker: Ibn ʿAwn
+    book_id: 3310
+    book: تهذيب التهذيب
+    page_id: 3610
+    printed_page: ٨/ ٣٣٤
+    note: Biographical work. In al-Qāsim's entry. Only the wording half of the list is quoted here; Ibn Sīrīn, also named, is taken from his own entry (3310/3960).
+- rawi_id: 3081
+  name: Ziyād b. Khaythama
+  name_ar: زياد بن خيثمة الجعفي
+  generation: later
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'قَالَ زِيَادٌ: أَمَا إِنَّهَا لَحْنٌ , وَلَكِنْ هَكَذَا حَدَّثَنَا الَّذِي حَدَّثَنَا'
+    speaker: Ziyād b. Khaythama
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 657
+    printed_page: ص ١٨٥
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): From the chapter "بَابُ ذِكْرِ الرِّوَايَةِ عَمَّنْ كَانَ لَا يَرَى تَغْيِيرَ اللَّحْنِ فِي الْحَدِيثِ".'
+- rawi_id: 3121
+  name: Zayd b. Arqam
+  name_ar: زيد بن أرقم الأنصاري
+  generation: companion
+  practice: 1
+  opinion: 1
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'قُلْنَا لِزَيْدِ بْنِ أَرْقَمَ: يَا أَبَا عَمْرٍو , أَلَا تُحَدِّثُنَا؟ فَقَالَ: «قَدْ كَبِرْنَا وَنَسِينَا , وَالْحَدِيثُ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ شَدِيدٌ'
+    speaker: ʿAbd al-Raḥmān b. Abī Laylā (Zayd b. Arqam answering)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 604
+    printed_page: ص ١٧١
+    note: 'al-Kifāya, wording chapter (p. 601 onward): Indirect: Zayd declines to narrate because transmitting from the Prophet is a heavy charge. Al-Khaṭīb cites it under wording, and al-Rāmahurmuzī (MF p. 783) lists Zayd b. Arqam with ʿUmar''s view.'
+  - side: wording
+    kind: opinion
+    quote: وَرُوِي نَحْوُهُ عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو، وَزَيْدِ بْنِ أَرْقَمَ وَهُوَ قَوْلُ ابْنِ سِيرِينَ، وَقَوْلُ الْقَاسِمِ بْنِ مُحَمَّدٍ، وَرَجَاءِ بْنِ حَيْوَةَ
+    speaker: al-Rāmahurmuzī
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 783
+    printed_page: ص ٥٣٨
+    note: al-Muḥaddith al-fāṣil, "بَابُ مَنْ قَالَ بِاتِّبَاعِ اللَّفْظِ" (p. 782 onward). He reports that the like of ʿUmar's saying is transmitted from them ("وَرُوِي نَحْوُهُ").
+- rawi_id: 3929
+  name: Abū Umāma al-Bāhilī (Ṣudayy b. ʿAjlān)
+  name_ar: صدي بن عجلان الباهلي
+  generation: companion
+  practice: 2
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'حَدَّثَنِي حَبِيبُ بْنُ عُبَيْدٍ ,: «أَنَّ أَبَا أُمَامَةَ , كَانَ يُحَدِّثُ بِالْحَدِيثِ كَالرَّجُلِ الَّذِي يُؤَدِّي مَا سَمِعَ'
+    speaker: Ḥabīb b. ʿUbayd al-Raḥabī
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 606
+    printed_page: ص ١٧٢
+    note: 'al-Kifāya, wording chapter (p. 601 onward): The text says only "Abū Umāma"; identified as al-Bāhilī because the reporter is Ḥabīb b. ʿUbayd al-Raḥabī of Ḥimṣ, his student (al-Kifāya p. 607 names him "حَبِيبٍ يَعْنِي ابْنَ عُبَيْدٍ الرَّحَبِيَّ").'
+  - side: wording
+    kind: practice
+    quote: 'عَنْ حَبِيبٍ يَعْنِي ابْنَ عُبَيْدٍ الرَّحَبِيَّ , قَالَ: «إِنْ كَانَ أَبُو أُمَامَةَ لَيُحَدِّثُنَا بِالْحَدِيثِ كَالرَّجُلِ الَّذِي عَلَيْهِ أَنْ يُؤَدِّيَ مَا سَمِعَ'
+    speaker: Ḥabīb b. ʿUbayd al-Raḥabī
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 607
+    printed_page: ص ١٧٢
+    note: 'al-Kifāya, wording chapter (p. 601 onward): The text says only "Abū Umāma"; identified as al-Bāhilī because the reporter is Ḥabīb b. ʿUbayd al-Raḥabī of Ḥimṣ, his student (al-Kifāya p. 607 names him "حَبِيبٍ يَعْنِي ابْنَ عُبَيْدٍ الرَّحَبِيَّ").'
+- rawi_id: 4002
+  name: Ṭāwūs b. Kaysān
+  name_ar: طاوس بن كيسان اليماني
+  generation: successor
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'قَالَ: وَكَانَ طَاوُسٌ يَعُدُّ الْحَدِيثَ حَرْفًا حَرْفًا'
+    speaker: unnamed ("he said") after the chain Sufyān ← Layth ← Ṭāwūs
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 786
+    printed_page: ص ٥٣٩
+    note: al-Muḥaddith al-fāṣil, "بَابُ مَنْ قَالَ بِاتِّبَاعِ اللَّفْظِ" (p. 782 onward). The speaker is not named; it is presumably Layth [b. Abī Sulaym], but this is not stated.
+- rawi_id: 4612
+  name: ʿAbd al-Karīm b. Mālik al-Jazarī
+  name_ar: عبد الكريم بن مالك الجزري
+  generation: later
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ عَبْدَ الْكَرِيمِ الْجَزَرِيَّ، يَقُولُ: «إِنِّي لَأُحَدِّثُ الْحَدِيثَ مَا أَتْرُكُ مِنْهُ كَلِمَةً'
+    speaker: Sufyān [b. ʿUyayna] hearing ʿAbd al-Karīm
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 800
+    printed_page: ص ٥٤٣
+    note: al-Muḥaddith al-fāṣil, "الْقَوْلُ فِي التَّقْدِيمِ وَالتَّأْخِيرِ" (p. 790 onward).
+- rawi_id: 4824
+  name: Abū Maʿmar ʿAbd Allāh b. Sakhbara al-Azdī
+  name_ar: عبد الله بن سخبرة الأزدي
+  generation: successor
+  practice: 7
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'عَنْ عُمَارَةَ بْنِ عُمَيْرٍ , قَالَ: «كَانَ أَبُو مَعْمَرٍ يُحَدِّثُ الْحَدِيثَ فِيهِ اللَّحْنُ فَيَلْحَنُ اقْتِدَاءً بِمَا سَمِعَ'
+    speaker: ʿUmāra b. ʿUmayr
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 660
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Abū Maʿmar of the chain al-Aʿmash ← ʿUmāra b. ʿUmayr ← Abū Maʿmar is ʿAbd Allāh b. Sakhbara. Jāmiʿ bayān p. 393 calls him "عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ".'
+  - side: wording
+    kind: practice
+    quote: 'عَنْ أَبِي مَعْمَرٍ , قَالَ: «إِنِّي لَأَسْمَعُ الْحَدِيثَ لَحْنًا فَأَلْحَنُ , اتِّبَاعًا لِمَا سَمِعْتُ'
+    speaker: Abū Maʿmar himself (via ʿUmāra b. ʿUmayr)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 661
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Abū Maʿmar of the chain al-Aʿmash ← ʿUmāra b. ʿUmayr ← Abū Maʿmar is ʿAbd Allāh b. Sakhbara. Jāmiʿ bayān p. 393 calls him "عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ".'
+  - side: wording
+    kind: practice
+    quote: 'عَنْ أَبِي مَعْمَرٍ قَالَ: «إِنِّي لَأَسْمَعُ الْحَدِيثَ لَحْنًا، فَأَلْحَنُ اتِّبَاعًا لِمَا سَمِعْتُ'
+    speaker: Abū Maʿmar himself (via ʿUmāra)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 789
+    printed_page: ص ٥٤٠
+    note: al-Muḥaddith al-fāṣil, "بَابُ مَنْ قَالَ بِاتِّبَاعِ اللَّفْظِ" (p. 782 onward). Abū Maʿmar of the chain al-Aʿmash ← ʿUmāra b. ʿUmayr ← Abū Maʿmar is ʿAbd Allāh b. Sakhbara. Jāmiʿ bayān p. 393 calls him "عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ".
+  - side: wording
+    kind: practice
+    quote: وَكَانَ مِمَّنْ يَأْبَى أَنْ يَنْصَرِفَ عَنِ اللَّحْنِ فِيمَا رُوِيَ عَنْهُ نَافِعٌ مَوْلَى ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا، وَأَبُو مَعْمَرٍ عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ، وَأَبُو الضُّحَى مُسْلِمُ بْنُ صُبَيْحٍ، وَمُحَمَّدُ بْنُ سِيرِينَ
+    speaker: Ibn ʿAbd al-Barr (Abū ʿUmar)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 393
+    printed_page: ١/ ٣٥٠
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). He refused to correct lahn in what he transmitted. Abū Maʿmar of the chain al-Aʿmash ← ʿUmāra b. ʿUmayr ← Abū Maʿmar is ʿAbd Allāh b. Sakhbara. Jāmiʿ bayān p. 393 calls him "عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ".
+  - side: wording
+    kind: practice
+    quote: 'عَنْ أَبِي مَعْمَرٍ قَالَ: «إِنِّي لَأَسْمَعُ فِي الْحَدِيثِ لَحْنًا فَأَلْحَنُ اتِّبَاعًا لِمَا سَمِعْتُ'
+    speaker: Abū Maʿmar himself
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 395
+    printed_page: ١/ ٣٥٢
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). Abū Maʿmar of the chain al-Aʿmash ← ʿUmāra b. ʿUmayr ← Abū Maʿmar is ʿAbd Allāh b. Sakhbara. Jāmiʿ bayān p. 393 calls him "عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ".
+  - side: wording
+    kind: practice
+    quote: عن عُمارة بن عُمير، عن أبي مَعْمر أنّه كان يحدّث بالحديث فيلحن فيه اقتداءً بالذي سمع
+    speaker: ʿUmāra b. ʿUmayr (via al-Aʿmash)
+    book_id: 146
+    book: الطبقات الكبرى
+    page_id: 3580
+    printed_page: ٨/ ٢٢٤
+    note: Biographical work. In Abū Maʿmar's entry. Abū Maʿmar of the chain al-Aʿmash ← ʿUmāra b. ʿUmayr ← Abū Maʿmar is ʿAbd Allāh b. Sakhbara. Jāmiʿ bayān p. 393 calls him "عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ".
+  - side: wording
+    kind: practice
+    quote: 'وَرَوَى: الأَعْمَشُ، عَنْ عُمَارَةَ بنِ عُمَيْرٍ، عَنْ أَبِي مَعْمَرٍ:
+
+      أَنَّهُ كَانَ يُحَدِّثُ بِالحَدِيْثِ، فَيَلْحَنُ فِيْهِ اقْتدَاءً بِالَّذِي سَمِعَ'
+    speaker: ʿUmāra b. ʿUmayr (via al-Aʿmash)
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 3287
+    printed_page: ٤/ ١٣٤
+    note: Biographical work. In Abū Maʿmar's entry. Abū Maʿmar of the chain al-Aʿmash ← ʿUmāra b. ʿUmayr ← Abū Maʿmar is ʿAbd Allāh b. Sakhbara. Jāmiʿ bayān p. 393 calls him "عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ".
+- rawi_id: 4871
+  name: ʿAbd Allāh b. Ṭāwūs
+  name_ar: عبد الله بن طاوس اليماني
+  generation: later
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'عَنْ سُفْيَانَ , قَالَ: «كَانَ عَمْرُو بْنُ دِينَارٍ وَابْنُ أَبِي نَجِيحٍ يُحَدِّثَانِ بِالْمَعَانِي , وَكَانَ إِبْرَاهِيمُ بْنُ مَيْسَرَةَ وَابْنُ طَاوُسٍ يُحَدِّثَانِ كَمَا سَمِعَا'
+    speaker: Sufyān [b. ʿUyayna] (via Abū Maʿmar [al-Hudhalī])
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 735
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+- rawi_id: 4967
+  name: ʿAbd Allāh b. ʿUmar
+  name_ar: عبد الله بن عمر العدوي
+  generation: companion
+  practice: 6
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'عَنْ أَبِي جَعْفَرٍ مُحَمَّدِ بْنِ عَلِيٍّ , قَالَ: : " لَمْ يَكُنْ مِنْ أَصْحَابِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ أَحَدٌ , إِذَا سَمِعَ مِنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ لَا يَزِيدُ فِيهِ وَلَا يَنْقُصُ , وَلَا وَلَا مِثْلَ عَبْدِ اللَّهِ بْنِ عُمَرَ'
+    speaker: Abū Jaʿfar Muḥammad b. ʿAlī [al-Bāqir]
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 602
+    printed_page: ص ١٧١
+    note: 'al-Kifāya, wording chapter (p. 601 onward): The text reads "وَلَا وَلَا مِثْلَ"; the editor''s note: "فِي أَصْلِ ابْنِ بِشْرَانَ: «مِنْ» مَكَانَ «مِثْلَ»".'
+  - side: wording
+    kind: practice
+    quote: 'عَنْ مُحَمَّدِ بْنِ عَلِيٍّ , قَالَ: كَانَ ابْنُ عُمَرَ إِذَا سَمِعَ الْحَدِيثَ لَمْ يَزِدْ فِيهِ وَلَمْ يَنْقُصْ مِنْهُ , وَلَمْ يُجَاوِزْهُ وَلَمْ يَقْصُرْ عَنْهُ'
+    speaker: Muḥammad b. ʿAlī [Abū Jaʿfar al-Bāqir]
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 603
+    printed_page: ص ١٧١
+    note: 'al-Kifāya, wording chapter (p. 601 onward):'
+  - side: wording
+    kind: practice
+    quote: 'فَقَالَ ابْنُ عُمَرَ: وَيْلَكُمْ لَا تَكْذِبُوا عَلَى رَسُولِ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ'
+    speaker: Yaʿfur b. Rūdhī (narrating the scene)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 613
+    printed_page: ص ١٧٣
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Ibn ʿUmar corrects ʿUbayd b. ʿUmayr''s wording of the hypocrite simile ("الرَّابِضَةِ بَيْنَ الْغَنَمَيْنِ") to the wording he heard.'
+  - side: wording
+    kind: practice
+    quote: 'فَقَالَ عَبْدُ اللَّهِ بْنُ عُمَرَ: لَيْسَ هَكَذَا قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ'
+    speaker: ʿAbd Allāh b. ʿUbayd b. ʿUmayr (narrating the scene)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 614
+    printed_page: ص ١٧٣
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): The same correction of the hypocrite simile ("بَيْنَ الرَّبِيضَيْنِ مِنَ الْغَنَمِ") by another chain.'
+  - side: wording
+    kind: practice
+    quote: 'قَالَ: لَا , اجْعَلْ صِيَامَ رَمَضَانَ آخِرَهُنَّ , كَمَا سَمِعْتُ مِنْ فِي رَسُولِ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ'
+    speaker: Ibn ʿUmar (via Saʿd b. ʿUbayda)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 621
+    printed_page: ص ١٧٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): He insists on the order of the five pillars as he heard it.'
+  - side: wording
+    kind: practice
+    quote: 'فَقَالَ ابْنُ عُمَرَ: لَا، وَلَكِنْ «حَجِّ الْبَيْتِ وَصِيَامِ رَمَضَانَ» هَكَذَا قَالَ رَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ'
+    speaker: Yazīd b. Bishr al-Saksakī (narrating)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 622
+    printed_page: ص ١٧٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): The same point by another chain.'
+- rawi_id: 5233
+  name: ʿAbd al-Malik b. ʿUmayr
+  name_ar: عبد الملك بن عمير اللخمي
+  generation: successor
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ عَبْدَ الْمَلِكِ بْنَ عُمَيْرٍ , يَقُولُ: «وَاللَّهِ إِنِّي لَأُحَدِّثُ بِالْحَدِيثِ فَمَا أَدَعُ مِنْهُ حَرْفًا'
+    speaker: Sufyān [b. ʿUyayna] hearing ʿAbd al-Malik b. ʿUmayr
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 679
+    printed_page: ص ١٩٠
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): From the sub-chapter on abridgement (p. 675).'
+- rawi_id: 5270
+  name: ʿAbd al-Wārith b. Saʿīd
+  name_ar: عبد الوارث بن سعيد العنبري
+  generation: later
+  practice: 2
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'أنا قُتَيْبَةُ , قَالَ: " كَانُوا يَقُولُونَ: الْحُفَّاظُ أَرْبَعَةٌ: إِسْمَاعِيلُ ابْنُ عُلَيَّةَ , وَعَبْدُ الْوَارِثِ , وَيَزِيدُ بْنُ زُرَيْعٍ , وَوُهَيْبٌ , كَانَ هَؤُلَاءِ يُؤَدُّونَ اللَّفْظَ'
+    speaker: Qutayba b. Saʿīd ("كَانُوا يَقُولُونَ")
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 755
+    printed_page: ص ٢١٠
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): A wording report inside the meaning chapter.'
+  - side: wording
+    kind: practice
+    quote: 'أَخْبَرَنَا قُتَيْبَةُ بنُ سَعِيْدٍ، قَالَ:
+
+      كَانُوا يَقُوْلُوْنَ: الحُفَّاظُ أَرْبَعَةٌ: ابْنُ عُلَيَّةَ، وَعَبْدُ الوَارِثِ، وَوُهَيْبٌ، وَيَزِيْدُ بنُ زُرَيْعٍ.
+
+      وَكَانُوا يُؤَدُّونَ اللَّفْظَ'
+    speaker: Qutayba b. Saʿīd ("كَانُوا يَقُوْلُوْنَ")
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 5350
+    printed_page: ٨/ ٢٢٤
+    note: Biographical work. In Wuhayb's entry.
+- rawi_id: 7016
+  name: Muḥammad b. Sīrīn
+  name_ar: محمد بن سيرين الأنصاري
+  generation: successor
+  practice: 15
+  opinion: 4
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ , يَقُولُ: «أَدْرَكْتُ سِتَّةً , ثَلَاثَةٌ مِنْهُمْ يُشَدِّدُونَ فِي الْحُرُوفِ , وَثَلَاثَةٌ يُرَخِّصُونَ فِي الْمَعَانِي , وَكَانَ أَصْحَابَ الْحُرُوفِ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَمُحَمَّدُ بْنُ سِيرِينَ , وَكَانَ أَصْحَابَ الْمَعَانِي الْحَسَنُ وَالشَّعْبِيُّ وَالنَّخَعِيُّ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 658
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Ibn ʿAwn''s list of six, one of the three brief sources.'
+  - side: wording
+    kind: practice
+    quote: 'عَنِ الْأَشْعَثِ , قَالَ: «كُنْتُ أَحْفَظُ عَنِ الْحَسَنِ وَابْنِ سِيرِينَ وَالشَّعْبِيِّ , فَأَمَّا الْحَسَنُ وَالشَّعْبِيُّ فَكَانَا يَأْتِيَانِ بِالْمَعْنَى , وَأَمَّا ابْنُ سِيرِينَ فَكَانَ يَحْكِي صَاحِبَهُ حَتَّى يَلْحَنُ كَمَا يَلْحَنُ'
+    speaker: al-Ashʿath [b. ʿAbd al-Malik al-Ḥumrānī]
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 659
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): He reproduced his source''s lahn.'
+  - side: wording
+    kind: practice
+    quote: 'قَالَ رَجُلٌ لِلْأَعْمَشِ: إِنْ كَانَ ابْنُ سِيرِينَ لَيَسْمَعُ الْحَدِيثَ فِيهِ اللَّحْنُ فَيُحَدِّثُ بِهِ عَلَى لَحْنِهِ'
+    speaker: an unnamed man speaking to al-Aʿmash (via ʿĪsā b. Yūnus)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 694
+    printed_page: ص ١٩٤
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): From the lahn-correction chapter (p. 693). Al-Aʿmash disapproves.'
+  - side: wording
+    kind: practice
+    quote: قَالَ لَهُ رَجُلٌ إِنَّ ابْنَ سِيرِينَ يَسْمَعُ الْحَدِيثَ فِيهِ اللَّحْنُ فَيُحَدِّثُ بِهِ عَلَى لَحْنِهِ
+    speaker: an unnamed man speaking to al-Aʿmash (via ʿĪsā b. Yūnus)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 695
+    printed_page: ص ١٩٤
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): The same report by another chain.'
+  - side: wording
+    kind: practice
+    quote: 'عَنِ ابْنِ عَوْنٍ , قَالَ: «كَانَ الْحَسَنُ وَالشَّعْبِيُّ وَإِبْرَاهِيمُ يُحَدِّثُونَ بِالْمَعَانِي , وَكَانَ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَابْنُ سِيرِينَ يُحَدِّثُونَ كَمَا سَمِعُوا'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 733
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: wording
+    kind: opinion
+    quote: 'فَذُكِرَ ذَلِكَ لِابْنِ سِيرِينَ فَقَالَ: «أَمَا إِنَّهُمْ لَوْ حَدَّثُوا كَمَا سَمِعُوا كَانَ أَفْضَلَ'
+    speaker: Ibn Sīrīn (via Ibn ʿAwn)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 734
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): His comment on the three who varied the wording.'
+  - side: wording
+    kind: opinion
+    quote: 'فَذَكَرْتُ لِمُحَمَّدِ بْنِ سِيرِينَ قَالَ: «أَمَا إِنَّهُمْ لَوْ جَاءُوا بِهِ كَمَا سَمِعُوهُ كَانَ خَيْرًا لَهُمْ'
+    speaker: Ibn Sīrīn (via Ibn ʿAwn)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 770
+    printed_page: ص ٥٣٤
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: wording
+    kind: practice
+    quote: وَالَّذِينَ كَانُوا يُحِبُّونَ أَنْ يُحْدِثُوا كَمَا سَمِعُوا مُحَمَّدُ بْنُ سِيرِينَ، وَرَجَاءُ بْنُ حَيْوَةَ، وَالْقَاسِمُ بْنُ مُحَمَّدٍ
+    speaker: Ibn ʿAwn (via ʿAbd al-ʿAzīz b. ʿUbayd Allāh)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 772
+    printed_page: ص ٥٣٤
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: " أَدْرَكْتُ ثَلَاثَةً يُرَخِّصُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُشَدِّدُونَ فِيهَا، فَالَّذِينَ يُرَخِّصُونَ فِيهَا: الْحَسَنُ الْبَصْرِيُّ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ وَالَّذِينَ يُشَدِّدُونَ: مُحَمَّدٌ، وَرَجَاءٌ، وَالْقَاسِمُ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 773
+    printed_page: ص ٥٣٥
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: wording
+    kind: opinion
+    quote: وَرُوِي نَحْوُهُ عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو، وَزَيْدِ بْنِ أَرْقَمَ وَهُوَ قَوْلُ ابْنِ سِيرِينَ، وَقَوْلُ الْقَاسِمِ بْنِ مُحَمَّدٍ، وَرَجَاءِ بْنِ حَيْوَةَ
+    speaker: al-Rāmahurmuzī
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 783
+    printed_page: ص ٥٣٨
+    note: al-Muḥaddith al-fāṣil, "بَابُ مَنْ قَالَ بِاتِّبَاعِ اللَّفْظِ" (p. 782 onward). He says this is their view ("وَهُوَ قَوْلُ ابْنِ سِيرِينَ").
+  - side: wording
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: «أَدْرَكْتُ ثَلَاثَةً يَتَشَدَّدُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُرَخِّصُونَ فِي الْمَعَانِي، فَأَمَّا الَّذِينَ يَتَشَدَّدُونَ فِي الْحُرُوفِ فَالْقَاسِمُ، وَرَجَاءٌ، وَابْنُ سِيرِينَ، وَكَانَ أَصْحَابُ الْمَعَانِي الْحَسَنَ وَالشَّعْبِيَّ وَإِبْرَاهِيمَ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 387
+    printed_page: ١/ ٣٤٧
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: wording
+    kind: practice
+    quote: 'عَنِ ابْنُ عَوْنٍ قَالَ: " كَانَ مَنْ يَتَّبِعُ أَنْ يُحَدِّثَ بِالْحَدِيثِ كَمَا سَمِعَ، مُحَمَّدُ بْنُ سِيرِينَ، وَالْقَاسِمُ بْنُ مُحَمَّدٍ، وَرَجَاءُ بْنُ حَيْوَةَ، وَكَانَ مِمَّنْ لَا يَتَّبِعُ ذَلِكَ الْحَسَنُ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 389
+    printed_page: ١/ ٣٤٨
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: wording
+    kind: opinion
+    quote: 'فَقُلْتُ لِمُحَمَّدٍ: إِنَّ فُلَانًا لَا يَتَّبِعُ الْحَدِيثَ أَنْ يُحَدِّثَ بِهِ كَمَا ⦗٣٤٩⦘ سَمِعَ فَقَالَ: أَمَا إِنَّهُ لَوِ اتَّبَعَهُ كَانَ خَيْرًا لَهُ'
+    speaker: Ibn Sīrīn (via Ibn ʿAwn)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 389
+    printed_page: ١/ ٣٤٨
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: wording
+    kind: practice
+    quote: 'عَنْ أَشْعَثَ، عَنِ الْحَسَنِ، وَالشَّعْبِيِّ: «أَنَّهُمَا كَانَا لَا يَرَيَانِ بَأْسًا بِتَقْدِيمِ الْحَدِيثِ وَتَأْخِيرِهِ، وَكَانَ ابْنُ سِيرِينَ يَتَكَلَّفُهُ كَمَا سَمِعَ'
+    speaker: Ashʿath
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 390
+    printed_page: ١/ ٣٤٩
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: wording
+    kind: practice
+    quote: وَكَانَ مِمَّنْ يَأْبَى أَنْ يَنْصَرِفَ عَنِ اللَّحْنِ فِيمَا رُوِيَ عَنْهُ نَافِعٌ مَوْلَى ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا، وَأَبُو مَعْمَرٍ عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ، وَأَبُو الضُّحَى مُسْلِمُ بْنُ صُبَيْحٍ، وَمُحَمَّدُ بْنُ سِيرِينَ
+    speaker: Ibn ʿAbd al-Barr (Abū ʿUmar)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 393
+    printed_page: ١/ ٣٥٠
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). He refused to correct lahn in what he transmitted.
+  - side: wording
+    kind: practice
+    quote: 'حدّثنا ابن عون قال: كان محمّد يحدّث بالحديث على حروفه'
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 146
+    book: الطبقات الكبرى
+    page_id: 4087
+    printed_page: ٩/ ١٩٣
+    note: Biographical work. In Ibn Sīrīn's entry. The same page has his remark "كنت أسمع الحديث من عشرة المعنى واحد واللفظ مختلف", which describes other people and is not counted.
+  - side: wording
+    kind: practice
+    quote: 'وَقَال الأَنْصارِيّ (٦) ، عن عَبد اللَّه بْن عون: كان مُحَمَّد يحدث'
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 3722
+    book: تهذيب الكمال في أسماء الرجال
+    page_id: 13443
+    printed_page: ٢٥/ ٣٤٩
+    note: 'Biographical work. In Ibn Sīrīn''s entry. The sentence continues on the next page (3722/13444): "بالحديث على حروفه".'
+  - side: wording
+    kind: practice
+    quote: 'قَالَ ابْنُ عَوْنٍ: كَانَ مُحَمَّدٌ يَأْتِي بِالحَدِيْثِ عَلَى حُرُوْفِهِ، وَكَانَ الحَسَنُ صَاحِبَ مَعْنَىً'
+    speaker: Ibn ʿAwn
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 3761
+    printed_page: ٤/ ٦٠٨
+    note: Biographical work. In Ibn Sīrīn's entry.
+  - side: wording
+    kind: practice
+    quote: وقال الأنصاري عن ابن عون كان ابن سيرين يحدث بالحديث على حروفه
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 3310
+    book: تهذيب التهذيب
+    page_id: 3960
+    printed_page: ٩/ ٢١٥
+    note: Biographical work. In Ibn Sīrīn's entry.
+- rawi_id: 7323
+  name: Muḥammad b. Yaḥyā al-Dhuhlī
+  name_ar: محمد بن يحيى الذهلي
+  generation: later
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'قَالَ مُحَمَّدُ بْنُ يَحْيَى: هَكَذَا قَيَّدْنَا عَنْ يَزِيدَ بْنِ هَارُونَ وَإِنَّمَا هِيَ فَتُلَّتْ فِي يَدِي'
+    speaker: Muḥammad b. Yaḥyā [al-Dhuhlī]
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 634
+    printed_page: ص ١٧٨
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): He transmits the word as he recorded it from Yazīd b. Hārūn ("فَثُلَّتْ") and notes the correct reading ("فَتُلَّتْ"). The text says "مُحَمَّدُ بْنُ يَحْيَى"; identified as al-Dhuhlī, who transmits from Yazīd b. Hārūn.'
+- rawi_id: 7469
+  name: Abū al-Ḍuḥā Muslim b. Ṣubayḥ
+  name_ar: مسلم بن صبيح الهمداني
+  generation: successor
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: وَكَانَ مِمَّنْ يَأْبَى أَنْ يَنْصَرِفَ عَنِ اللَّحْنِ فِيمَا رُوِيَ عَنْهُ نَافِعٌ مَوْلَى ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا، وَأَبُو مَعْمَرٍ عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ، وَأَبُو الضُّحَى مُسْلِمُ بْنُ صُبَيْحٍ، وَمُحَمَّدُ بْنُ سِيرِينَ
+    speaker: Ibn ʿAbd al-Barr (Abū ʿUmar)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 393
+    printed_page: ١/ ٣٥٠
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). He refused to correct lahn in what he transmitted.
+- rawi_id: 7863
+  name: Nāfiʿ mawlā Ibn ʿUmar
+  name_ar: نافع مولى ابن عمر
+  generation: successor
+  practice: 3
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'عَنْ إِسْمَاعِيلَ بْنِ أُمَيَّةَ , قَالَ: «كُنَّا نُرِيدُ نَافِعًا عَلَى أَنْ لَا يَلْحَنَ فَيَأْبَى إِلَّا الَّذِي سَمِعَ'
+    speaker: Ismāʿīl b. Umayya
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 663
+    printed_page: ص ١٨٧
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md):'
+  - side: wording
+    kind: practice
+    quote: وَكَانَ مِمَّنْ يَأْبَى أَنْ يَنْصَرِفَ عَنِ اللَّحْنِ فِيمَا رُوِيَ عَنْهُ نَافِعٌ مَوْلَى ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا، وَأَبُو مَعْمَرٍ عَبْدُ اللَّهِ بْنُ صَخْرٍ الْأَزْدِيُّ، وَأَبُو الضُّحَى مُسْلِمُ بْنُ صُبَيْحٍ، وَمُحَمَّدُ بْنُ سِيرِينَ
+    speaker: Ibn ʿAbd al-Barr (Abū ʿUmar)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 393
+    printed_page: ١/ ٣٥٠
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). He refused to correct lahn in what he transmitted.
+  - side: wording
+    kind: practice
+    quote: 'عَنْ إِسْمَاعِيلَ بْنِ أُمَيَّةَ قَالَ: «كُنَّا نُرِيدُ نَافِعًا عَلَى إِقَامَةِ اللَّحْنِ فِي الْحَدِيثِ فَيَأْبَى'
+    speaker: Ismāʿīl b. Umayya
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 394
+    printed_page: ١/ ٣٥١
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+- rawi_id: 8186
+  name: Wuhayb b. Khālid
+  name_ar: وهيب بن خالد الباهلي
+  generation: later
+  practice: 2
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'أنا قُتَيْبَةُ , قَالَ: " كَانُوا يَقُولُونَ: الْحُفَّاظُ أَرْبَعَةٌ: إِسْمَاعِيلُ ابْنُ عُلَيَّةَ , وَعَبْدُ الْوَارِثِ , وَيَزِيدُ بْنُ زُرَيْعٍ , وَوُهَيْبٌ , كَانَ هَؤُلَاءِ يُؤَدُّونَ اللَّفْظَ'
+    speaker: Qutayba b. Saʿīd ("كَانُوا يَقُولُونَ")
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 755
+    printed_page: ص ٢١٠
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): A wording report inside the meaning chapter.'
+  - side: wording
+    kind: practice
+    quote: 'أَخْبَرَنَا قُتَيْبَةُ بنُ سَعِيْدٍ، قَالَ:
+
+      كَانُوا يَقُوْلُوْنَ: الحُفَّاظُ أَرْبَعَةٌ: ابْنُ عُلَيَّةَ، وَعَبْدُ الوَارِثِ، وَوُهَيْبٌ، وَيَزِيْدُ بنُ زُرَيْعٍ.
+
+      وَكَانُوا يُؤَدُّونَ اللَّفْظَ'
+    speaker: Qutayba b. Saʿīd ("كَانُوا يَقُوْلُوْنَ")
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 5350
+    printed_page: ٨/ ٢٢٤
+    note: Biographical work. In Wuhayb's entry.
+- rawi_id: 8387
+  name: Yazīd b. Ibrāhīm al-Tustarī
+  name_ar: يزيد بن إبراهيم التستري
+  generation: later
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: ويحدثنا عن ابن سيرين فيلحن يعني أنه كان يحدث كما سمع
+    speaker: Abū al-Walīd [al-Ṭayālisī] (via ʿUthmān al-Dārimī), glossed by Ibn Ḥajar
+    book_id: 3310
+    book: تهذيب التهذيب
+    page_id: 5096
+    printed_page: ١١/ ٣١٣
+    note: 'Biographical work. In Yazīd b. Ibrāhīm al-Tustarī''s entry. The sentence begins on 3310/5095: "وقال عثمان الدارمي عن أبي الوليد ما رأيت أكيس منه كان يحدث عن الحسن فيغرب". It parallels al-Kifāya p. 662 ("يَزِيدُ بْنُ أَبِي عُمَرَ").'
+- rawi_id: 8418
+  name: Yazīd b. Zurayʿ
+  name_ar: يزيد بن زريع العيشي
+  generation: later
+  practice: 2
+  opinion: 0
+  attributions:
+  - side: wording
+    kind: practice
+    quote: 'أنا قُتَيْبَةُ , قَالَ: " كَانُوا يَقُولُونَ: الْحُفَّاظُ أَرْبَعَةٌ: إِسْمَاعِيلُ ابْنُ عُلَيَّةَ , وَعَبْدُ الْوَارِثِ , وَيَزِيدُ بْنُ زُرَيْعٍ , وَوُهَيْبٌ , كَانَ هَؤُلَاءِ يُؤَدُّونَ اللَّفْظَ'
+    speaker: Qutayba b. Saʿīd ("كَانُوا يَقُولُونَ")
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 755
+    printed_page: ص ٢١٠
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): A wording report inside the meaning chapter.'
+  - side: wording
+    kind: practice
+    quote: 'أَخْبَرَنَا قُتَيْبَةُ بنُ سَعِيْدٍ، قَالَ:
+
+      كَانُوا يَقُوْلُوْنَ: الحُفَّاظُ أَرْبَعَةٌ: ابْنُ عُلَيَّةَ، وَعَبْدُ الوَارِثِ، وَوُهَيْبٌ، وَيَزِيْدُ بنُ زُرَيْعٍ.
+
+      وَكَانُوا يُؤَدُّونَ اللَّفْظَ'
+    speaker: Qutayba b. Saʿīd ("كَانُوا يَقُوْلُوْنَ")
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 5350
+    printed_page: ٨/ ٢٢٤
+    note: Biographical work. In Wuhayb's entry.
+meaning:
+- rawi_id: 720
+  name: Anas b. Mālik
+  name_ar: أنس بن مالك الأنصاري
+  generation: companion
+  practice: 5
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ مُحَمَّدٍ , قَالَ: كَانَ أَنَسٌ إِذَا حَدَّثَ حَدِيثًا عَنْ رَسُولِ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ , فَفَرَغَ مِنْهُ قَالَ: أَوْ كَمَا قَالَ رَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ'
+    speaker: Muḥammad [b. Sīrīn] (via Ibn ʿAwn)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 730
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): A caution formula ("or as the Messenger of God said").'
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ ابْنِ سِيرِينَ قَالَ: " كَانَ أَنَسُ بْنُ مَالِكٍ إِذَا حَدَّثَ عَنْ رَسُولِ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَفَرَغَ مِنْهُ قَالَ: أَوْ كَمَا قَالَ'
+    speaker: Ibn Sīrīn (via Ibn ʿAwn)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 822
+    printed_page: ص ٥٥٠
+    note: al-Muḥaddith al-fāṣil, "بَابُ مَنْ كَانَ يَتَهَيَّبُ الرِّوَايَةَ وَيَتَوَقَّاهَا وَيُكْثِرُ التَّشَكُّكَ" (p. 818), a chapter on caution rather than on wording. A caution formula.
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ مُحَمَّدِ بْنِ سِيرِينَ قَالَ: ⦗٣٤٣⦘ " كَانَ أَنَسُ بْنُ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ إِذَا حَدَّثَ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ حَدِيثًا فَفَرَغَ مِنْهُ قَالَ: «أَوْ كَمَا قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ'
+    speaker: Ibn Sīrīn
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 379
+    printed_page: ١/ ٣٤٢
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). A caution formula.
+  - side: meaning
+    kind: practice
+    quote: 'حدّثنا ابن عَوْن، عن محمد (٤)، قال: كان أنس إذا حَدّث عن النبي، - صلى الله عليه وسلم -، قال: أو كما قال رسولُ الله'
+    speaker: Muḥammad [b. Sīrīn] (via Ibn ʿAwn)
+    book_id: 146
+    book: الطبقات الكبرى
+    page_id: 2115
+    printed_page: ٥/ ٣٣٠
+    note: Biographical work. A caution formula. Repeated in Ibn Saʿd 9/20 (146/3914).
+  - side: meaning
+    kind: practice
+    quote: 'وَقَال ابن عون (٣) ، عن ابن سيرين: كَانَ أَنَس بْن مالك، قليل الْحَدِيث عن رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وسَلَّمَ، فكان إذا حدث، أو قل ما تحدث إلا قال حين يفرغ: أو كما قال رَسُولُ اللَّهِ صلى الله عَلَيْهِ وسَلَّمَ'
+    speaker: Ibn Sīrīn (via Ibn ʿAwn)
+    book_id: 3722
+    book: تهذيب الكمال في أسماء الرجال
+    page_id: 1385
+    printed_page: ٣/ ٣٧٠
+    note: Biographical work. In Anas's entry. A caution formula.
+- rawi_id: 902
+  name: Ibrāhīm al-Nakhaʿī
+  name_ar: إبراهيم النخعي
+  generation: successor
+  practice: 11
+  opinion: 2
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ , يَقُولُ: «أَدْرَكْتُ سِتَّةً , ثَلَاثَةٌ مِنْهُمْ يُشَدِّدُونَ فِي الْحُرُوفِ , وَثَلَاثَةٌ يُرَخِّصُونَ فِي الْمَعَانِي , وَكَانَ أَصْحَابَ الْحُرُوفِ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَمُحَمَّدُ بْنُ سِيرِينَ , وَكَانَ أَصْحَابَ الْمَعَانِي الْحَسَنُ وَالشَّعْبِيُّ وَالنَّخَعِيُّ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 658
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Ibn ʿAwn''s list of six.'
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ ابْنِ عَوْنٍ , قَالَ: «كَانَ الْحَسَنُ وَالشَّعْبِيُّ وَإِبْرَاهِيمُ يُحَدِّثُونَ بِالْمَعَانِي , وَكَانَ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَابْنُ سِيرِينَ يُحَدِّثُونَ كَمَا سَمِعُوا'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 733
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ ابْنِ عَوْنٍ , قَالَ: كَانَ الْحَسَنُ وَالنَّخَعِيُّ وَالشَّعْبِيُّ يُحَدِّثُونَ بِالْحَدِيثِ مَرَّةً هَكَذَا وَمَرَّةً هَكَذَا'
+    speaker: Ibn ʿAwn (via Ismāʿīl b. ʿUlayya)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 734
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ أَبِي حَمْزَةَ قَالَ: قُلْتُ لِإِبْرَاهِيمَ: " إِنَّا نَسْمَعُ مِنْكَ الْحَدِيثَ، فَلَا نَسْتَطِيعُ أَنْ نَجِيءَ بِهِ كَمَا سَمِعْنَاهُ، قَالَ: أَرَأَيْتَكَ إِذَا سَمِعْتَ تَعْلَمُ أَنَّهُ حَلَالٌ مِنْ حَرَامٍ؟ قَالَ: نَعَمْ، قَالَ: فَهَكَذَا كُلُّ مَا نُحَدِّثُ'
+    speaker: Abū Ḥamza (Ibrāhīm answering)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 769
+    printed_page: ص ٥٣٣
+    note: 'al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward). The text says only "إِبْرَاهِيمَ". Identified as al-Nakhaʿī from the reporter, a Kufan student of his. Other candidate: Ibrāhīm al-Taymī.'
+  - side: meaning
+    kind: practice
+    quote: 'أنا ابْنُ عَوْنٍ قَالَ: كَانَ الْحَسَنُ وَالشَّعْبِيُّ وَإِبْرَاهِيمُ يُحَدِّثُونَ مَرَّةً هَكَذَا وَمَرَّةً هَكَذَا'
+    speaker: Ibn ʿAwn (via Ismāʿīl b. ʿUlayya)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 770
+    printed_page: ص ٥٣٤
+    note: 'al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward). The text says only "إِبْرَاهِيمُ". Identified as al-Nakhaʿī: other versions of Ibn ʿAwn''s list name him (al-Kifāya p. 658 "النَّخَعِيُّ", Tahdhīb al-kamāl 9/155 "إبراهيم النخعي").'
+  - side: meaning
+    kind: practice
+    quote: وَمِنَ الَّذِينَ كَانُوا لَا يُبَالُونَ إِذَا أَصَابُوا الْمَعْنَى الْحَسَنُ، وَعَامِرٌ، وَإِبْرَاهِيمُ النَّخَعِيُّ
+    speaker: Ibn ʿAwn (via ʿAbd al-ʿAzīz b. ʿUbayd Allāh)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 772
+    printed_page: ص ٥٣٤
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: " أَدْرَكْتُ ثَلَاثَةً يُرَخِّصُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُشَدِّدُونَ فِيهَا، فَالَّذِينَ يُرَخِّصُونَ فِيهَا: الْحَسَنُ الْبَصْرِيُّ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ وَالَّذِينَ يُشَدِّدُونَ: مُحَمَّدٌ، وَرَجَاءٌ، وَالْقَاسِمُ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 773
+    printed_page: ص ٥٣٥
+    note: 'al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward). The text says only "إِبْرَاهِيمُ". Identified as al-Nakhaʿī: other versions of Ibn ʿAwn''s list name him (al-Kifāya p. 658 "النَّخَعِيُّ", Tahdhīb al-kamāl 9/155 "إبراهيم النخعي").'
+  - side: meaning
+    kind: opinion
+    quote: 'عَنْ أَشْعَثَ، عَنِ الْحَسَنِ، وَالشَّعْبِيِّ، وَعُبَيْدَةَ، عَنْ إِبْرَاهِيمَ قَالَ: «لَا بَأْسَ أَنْ تُقَدِّمَ فِي الْحَدِيثِ وَتُؤَخِّرَ، إِذَا كَانَ صُلْبُ الْحَدِيثِ قَائِمًا'
+    speaker: Ibrāhīm (via ʿUbayda [b. Muʿattib])
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 792
+    printed_page: ص ٥٤١
+    note: 'al-Muḥaddith al-fāṣil, "الْقَوْلُ فِي التَّقْدِيمِ وَالتَّأْخِيرِ" (p. 790 onward). About word order. The chain is compressed ("عَنْ أَشْعَثَ، عَنِ الْحَسَنِ، وَالشَّعْبِيِّ، وَعُبَيْدَةَ، عَنْ إِبْرَاهِيمَ قَالَ"), so the words are given as Ibrāhīm''s; Jāmiʿ bayān p. 390 gives al-Ḥasan''s and al-Shaʿbī''s view separately. The text says only "إِبْرَاهِيمَ". Identified as al-Nakhaʿī from the reporter, a Kufan student of his. Other candidate: Ibrāhīm al-Taymī.'
+  - side: meaning
+    kind: opinion
+    quote: 'عَنْ إِبْرَاهِيمَ قَالَ: «لَا بَأْسَ بِتَقْدِيمِ الْحَدِيثِ وَتَأْخِيرِهِ، إِذَا أَصَبْتَ الْمَعْنَى مَا لَمْ تَزِدْ فِيهِ'
+    speaker: Ibrāhīm (via Zakariyyā b. Yaḥyā al-Baddī)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 793
+    printed_page: ص ٥٤١
+    note: 'al-Muḥaddith al-fāṣil, "الْقَوْلُ فِي التَّقْدِيمِ وَالتَّأْخِيرِ" (p. 790 onward). About word order. The text says only "إِبْرَاهِيمَ". Identified as al-Nakhaʿī from the reporter, a Kufan student of his. Other candidate: Ibrāhīm al-Taymī.'
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: «أَدْرَكْتُ ثَلَاثَةً يَتَشَدَّدُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُرَخِّصُونَ فِي الْمَعَانِي، فَأَمَّا الَّذِينَ يَتَشَدَّدُونَ فِي الْحُرُوفِ فَالْقَاسِمُ، وَرَجَاءٌ، وَابْنُ سِيرِينَ، وَكَانَ أَصْحَابُ الْمَعَانِي الْحَسَنَ وَالشَّعْبِيَّ وَإِبْرَاهِيمَ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 387
+    printed_page: ١/ ٣٤٧
+    note: 'Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). The text says only "إِبْرَاهِيمَ". Identified as al-Nakhaʿī: other versions of Ibn ʿAwn''s list name him (al-Kifāya p. 658 "النَّخَعِيُّ", Tahdhīb al-kamāl 9/155 "إبراهيم النخعي").'
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ ابْنُ عَوْنٍ قَالَ: " كَانَ مَنْ يَتَّبِعُ أَنْ يُحَدِّثَ بِالْحَدِيثِ كَمَا سَمِعَ، مُحَمَّدُ بْنُ سِيرِينَ، وَالْقَاسِمُ بْنُ مُحَمَّدٍ، وَرَجَاءُ بْنُ حَيْوَةَ، وَكَانَ مِمَّنْ لَا يَتَّبِعُ ذَلِكَ الْحَسَنُ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 389
+    printed_page: ١/ ٣٤٨
+    note: 'Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). The text says only "إِبْرَاهِيمُ". Identified as al-Nakhaʿī: other versions of Ibn ʿAwn''s list name him (al-Kifāya p. 658 "النَّخَعِيُّ", Tahdhīb al-kamāl 9/155 "إبراهيم النخعي").'
+  - side: meaning
+    kind: practice
+    quote: 'وَقَال مُحَمَّد بْن عَبد الله الأَنْصارِيّ، عن ابْن عون: كان إبراهيم النخعي، والحسن والشعبي يأتون بالحديث على المعاني، وكان القاسم بْن مُحَمَّد، ومُحَمَّد بْن سيرين، ورجاء بْن حيوة يعيدون الحديث على حروفه'
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 3722
+    book: تهذيب الكمال في أسماء الرجال
+    page_id: 4396
+    printed_page: ٩/ ١٥٥
+    note: Biographical work. In Rajāʾ's entry (the list of six). In this entry he is named in full ("إبراهيم النخعي").
+  - side: meaning
+    kind: practice
+    quote: 'الأَنْصَارِيُّ: عَنِ ابْنِ عَوْنٍ، قَالَ:
+
+      كَانَ إِبْرَاهِيْمُ، وَالشَّعْبِيُّ، وَالحَسَنُ يَأْتُوْنَ بِالحَدِيْثِ عَلَى المَعَانِي، وَكَانَ القَاسِمُ، وَابْنُ سِيْرِيْنَ، وَرجَاءٌ يُعِيْدُوْنَ الحَدِيْثَ عَلَى حُرُوْفِهِ'
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 3712
+    printed_page: ٤/ ٥٥٩
+    note: 'Biographical work. In Rajāʾ''s entry (the list of six). The text says only "إِبْرَاهِيْمُ". Identified as al-Nakhaʿī: other versions of Ibn ʿAwn''s list name him (al-Kifāya p. 658 "النَّخَعِيُّ", Tahdhīb al-kamāl 9/155 "إبراهيم النخعي").'
+- rawi_id: 1239
+  name: al-Ḥasan al-Baṣrī
+  name_ar: الحسن البصري
+  generation: successor
+  practice: 19
+  opinion: 16
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ , يَقُولُ: «أَدْرَكْتُ سِتَّةً , ثَلَاثَةٌ مِنْهُمْ يُشَدِّدُونَ فِي الْحُرُوفِ , وَثَلَاثَةٌ يُرَخِّصُونَ فِي الْمَعَانِي , وَكَانَ أَصْحَابَ الْحُرُوفِ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَمُحَمَّدُ بْنُ سِيرِينَ , وَكَانَ أَصْحَابَ الْمَعَانِي الْحَسَنُ وَالشَّعْبِيُّ وَالنَّخَعِيُّ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 658
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Ibn ʿAwn''s list of six. The text says only "الْحَسَنُ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ الْأَشْعَثِ , قَالَ: «كُنْتُ أَحْفَظُ عَنِ الْحَسَنِ وَابْنِ سِيرِينَ وَالشَّعْبِيِّ , فَأَمَّا الْحَسَنُ وَالشَّعْبِيُّ فَكَانَا يَأْتِيَانِ بِالْمَعْنَى , وَأَمَّا ابْنُ سِيرِينَ فَكَانَ يَحْكِي صَاحِبَهُ حَتَّى يَلْحَنُ كَمَا يَلْحَنُ'
+    speaker: al-Ashʿath [b. ʿAbd al-Malik al-Ḥumrānī]
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 659
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): The text says only "الْحَسَنِ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ ابْنِ عَوْنٍ , قَالَ: «كَانَ الْحَسَنُ وَالشَّعْبِيُّ وَإِبْرَاهِيمُ يُحَدِّثُونَ بِالْمَعَانِي , وَكَانَ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَابْنُ سِيرِينَ يُحَدِّثُونَ كَمَا سَمِعُوا'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 733
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says only "الْحَسَنُ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ ابْنِ عَوْنٍ , قَالَ: كَانَ الْحَسَنُ وَالنَّخَعِيُّ وَالشَّعْبِيُّ يُحَدِّثُونَ بِالْحَدِيثِ مَرَّةً هَكَذَا وَمَرَّةً هَكَذَا'
+    speaker: Ibn ʿAwn (via Ismāʿīl b. ʿUlayya)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 734
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says only "الْحَسَنُ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: practice
+    quote: 'ثنا جَرِيرُ بْنُ حَازِمٍ , قَالَ: «سَمِعْتُ الْحَسَنَ يُحَدِّثُ بِالْأَحَادِيثِ الْأَصْلُ وَاحِدٌ وَالْكَلَامُ مُخْتَلِفٌ'
+    speaker: Jarīr b. Ḥāzim
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 736
+    printed_page: ص ٢٠٧
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says only "الْحَسَنَ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: practice
+    quote: 'قِيلَ لِلْحَسَنِ: يَا أَبَا سَعِيدٍ , إِنَّكَ تُحَدِّثُنَا بِالْحَدِيثِ الْيَوْمَ وَتُحَدِّثُ مِنَ الْغَدِ بِكَلَامٍ آخَرَ؟ فَقَالَ: «لَا بَأْسَ بِالْحَدِيثِ إِذَا أَصَبْتُ الْمَعْنَى'
+    speaker: Hishām [b. Ḥassān] (al-Ḥasan answering)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 737
+    printed_page: ص ٢٠٧
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): Practice: he narrated in different words on different days.'
+  - side: meaning
+    kind: opinion
+    quote: 'قِيلَ لِلْحَسَنِ: يَا أَبَا سَعِيدٍ , إِنَّكَ تُحَدِّثُنَا بِالْحَدِيثِ الْيَوْمَ وَتُحَدِّثُ مِنَ الْغَدِ بِكَلَامٍ آخَرَ؟ فَقَالَ: «لَا بَأْسَ بِالْحَدِيثِ إِذَا أَصَبْتُ الْمَعْنَى'
+    speaker: Hishām [b. Ḥassān] (al-Ḥasan answering)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 737
+    printed_page: ص ٢٠٧
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): Opinion: "no harm if you get the meaning right". Same report as the practice entry.'
+  - side: meaning
+    kind: opinion
+    quote: 'عَنِ الْحَسَنِ , قَالَ: «لَا بَأْسَ بِتَقْدِيمِ الْحَدِيثِ وَتَأْخِيرِهِ إِذَا أَصَبْتَ الْمَعْنَى'
+    speaker: al-Ḥasan (via Hishām b. Ḥassān)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 738
+    printed_page: ص ٢٠٧
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): About word order. The text says only "الْحَسَنِ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: opinion
+    quote: عَنِ الْحَسَنِ , «أَنَّهُ كَانَ لَا يَرَى بَأْسًا أَنْ يُقَدِّمَ وَيُؤَخِّرَ إِذَا أَصَابَ الْمَعْنَى
+    speaker: al-Mubārak b. Faḍāla
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 739
+    printed_page: ص ٢٠٧
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): About word order. The text says only "الْحَسَنِ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: opinion
+    quote: 'عَنِ الْحَسَنِ , قَالَ: «لَا بَأْسَ إِذَا أُصِيبَ مَعْنَى الْحَدِيثِ'
+    speaker: al-Ḥasan (via al-Rabīʿ b. Ṣubayḥ)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 740
+    printed_page: ص ٢٠٧
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says only "الْحَسَنُ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: opinion
+    quote: 'قُلْتُ لِلْحَسَنِ: " الرَّجُلُ يَسْمَعُ الْحَدِيثَ فَيُحَدِّثُ بِهِ لَا يَأْلُو يَكُونُ فِيهِ الزِّيَادَةُ وَالنُّقْصَانُ , قَالَ: فَقَالَ الْحَسَنُ: «لَا بَأْسَ بِهِ'
+    speaker: Ghaylān b. Jarīr (al-Ḥasan answering)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 741
+    printed_page: ص ٢٠٧
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says only "الْحَسَنُ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: opinion
+    quote: 'قُلْتُ لِلْحَسَنِ: " الرَّجُلُ يُحَدِّثُ بِالْحَدِيثِ لَا يَأْلُو , فَتَكُونُ فِيهِ الزِّيَادَةُ وَالنُّقْصَانُ , قَالَ: وَمَنْ يُطِيقُ ذَلِكَ'
+    speaker: Ghaylān [b. Jarīr] (al-Ḥasan answering)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 742
+    printed_page: ص ٢٠٨
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says only "لِلْحَسَنِ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: opinion
+    quote: 'سَأَلْتُ الْحَسَنَ: " أَسْمَعُ الْحَدِيثَ فَلَا آلُو أَنْ أُحَدِّثَ بِهِ كَمَا سَمِعْتُ , فَأَزِيدُ فِيهِ أَوْ أَنْقُصُ؟ قَالَ: سُبْحَانَ اللَّهِ وَمَنْ يُطِيقُ ذَلِكَ'
+    speaker: Ghaylān al-Maʿwalī (al-Ḥasan answering)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 743
+    printed_page: ص ٢٠٨
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says only "الْحَسَنُ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.'
+  - side: meaning
+    kind: opinion
+    quote: 'فَقَالَ لَهُ غَيْلَانُ: يَا أَبَا سَعِيدٍ الرَّجُلُ , يُحَدِّثُ بِالْحَدِيثِ فَلَا يُحَدِّثُهُ كَمَا سَمِعَهُ يَزِيدُ فِيهِ وَيَنْقُصُ , فَقَالَ الْحَسَنُ: «إِنَّمَا الْكَذِبُ عَلَى مَنْ تَعَمَّدَهُ'
+    speaker: Shuʿayb b. al-Ḥabḥāb (al-Ḥasan answering Ghaylān)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 744
+    printed_page: ص ٢٠٨
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: opinion
+    quote: 'فَقَالَ: يَا أَبَا سَعِيدٍ الرَّجُلُ , يُحَدِّثُ بِالْحَدِيثِ فَيَزِيدُ فِيهِ وَيَنْقُصُ مِنْهُ فَقَالَ: «إِنَّمَا الْكَذِبُ عَلَى مَنْ تَعَمَّدَهُ'
+    speaker: Shuʿayb b. al-Ḥabḥāb (al-Ḥasan answering Ghaylān)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 745
+    printed_page: ص ٢٠٨
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: opinion
+    quote: 'فَمِمَّنْ رَخَّصَ فِيهَا الْحَسَنُ، وَكَانَ الْحَسَنُ يَقُولُ: يَحْكِي اللَّهُ تَعَالَى عَنِ الْقُرُونِ السَّالِفَةِ بِغَيْرِ لُغَاتِهَا، أَفَكَذَبَ هُوَ'
+    speaker: Muḥammad b. Muslim b. Masʿada (to Muḥammad b. Manṣūr, qāḍī of al-Ahwāz)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 762
+    printed_page: ص ٥٣٠
+    note: al-Muḥaddith al-fāṣil, before the meaning chapter. Lists al-Ḥasan among those who were lenient on wording, with his argument that the Qurʾān reports earlier peoples in other languages. The text says only "الْحَسَنُ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.
+  - side: meaning
+    kind: opinion
+    quote: 'عَنِ الْحَسَنِ قَالَ: «إِذَا أَصَبْتَ مَعْنَى الْحَدِيثِ أَجْزَأَكَ'
+    speaker: al-Ḥasan (via ʿAṭāʾ and al-Rabīʿ)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 767
+    printed_page: ص ٥٣٣
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward). The text says only "الْحَسَنِ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ هِشَامٍ قَالَ: «كَانَ الْحَسَنُ يُحَدِّثُنِي الْيَوْمَ بِحَدِيثٍ، وَيُعِيدُهُ مِنَ الْغَدِ فَيَزِيدُ فِيهِ وَيُنْقِصُ مِنْهُ، غَيْرَ أَنَّ الْمَعْنَى وَاحِدٌ'
+    speaker: Hishām [b. Ḥassān]
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 768
+    printed_page: ص ٥٣٣
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward). The text says only "الْحَسَنِ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.
+  - side: meaning
+    kind: practice
+    quote: 'أنا ابْنُ عَوْنٍ قَالَ: كَانَ الْحَسَنُ وَالشَّعْبِيُّ وَإِبْرَاهِيمُ يُحَدِّثُونَ مَرَّةً هَكَذَا وَمَرَّةً هَكَذَا'
+    speaker: Ibn ʿAwn (via Ismāʿīl b. ʿUlayya)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 770
+    printed_page: ص ٥٣٤
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: meaning
+    kind: practice
+    quote: وَمِنَ الَّذِينَ كَانُوا لَا يُبَالُونَ إِذَا أَصَابُوا الْمَعْنَى الْحَسَنُ، وَعَامِرٌ، وَإِبْرَاهِيمُ النَّخَعِيُّ
+    speaker: Ibn ʿAwn (via ʿAbd al-ʿAzīz b. ʿUbayd Allāh)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 772
+    printed_page: ص ٥٣٤
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: " أَدْرَكْتُ ثَلَاثَةً يُرَخِّصُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُشَدِّدُونَ فِيهَا، فَالَّذِينَ يُرَخِّصُونَ فِيهَا: الْحَسَنُ الْبَصْرِيُّ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ وَالَّذِينَ يُشَدِّدُونَ: مُحَمَّدٌ، وَرَجَاءٌ، وَالْقَاسِمُ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 773
+    printed_page: ص ٥٣٥
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: meaning
+    kind: practice
+    quote: 'حَدَّثَنِي عَمْرُو بْنُ عُبَيْدٍ قَالَ: «مَا سَمِعْتُ مِنَ الْحَسَنِ حَدِيثًا مَرَّتَيْنِ قَطُّ إِلَّا بِلَفْظَتَيْنِ مُخْتَلِفَتَيْنِ وَالْمَعْنَى وَاحِدٌ'
+    speaker: ʿAmr b. ʿUbayd
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 778
+    printed_page: ص ٥٣٦
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: meaning
+    kind: opinion
+    quote: 'عَنِ الْحَسَنِ: «أَنَّهُ كَانَ لَا يَرَى بَأْسًا إِذَا حَدَّثَ بِالْحَدِيثِ أَنْ يُصِيبَ الْمَعْنَى'
+    speaker: al-Ḥasan b. Dīnār
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 779
+    printed_page: ص ٥٣٦
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward). The text says only "الْحَسَنُ". Identified as al-Ḥasan al-Baṣrī from the reporter (a Basran student of his) and/or the kunya Abū Saʿīd.
+  - side: meaning
+    kind: opinion
+    quote: 'سَمِعْتُ الْحَسَنَ بْنَ أَبِي الْحَسَنِ يَقُولُ: «لَا بَأْسَ بِالْحَدِيثِ أَنْ تُقَدِّمَ أَوْ تُؤَخِّرَ إِذَا أُصِيبَ الْمَعْنَى'
+    speaker: al-Ḥasan (via al-Mubārak b. Faḍāla)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 791
+    printed_page: ص ٥٤١
+    note: al-Muḥaddith al-fāṣil, "الْقَوْلُ فِي التَّقْدِيمِ وَالتَّأْخِيرِ" (p. 790 onward). About word order.
+  - side: meaning
+    kind: opinion
+    quote: 'سَأَلَ رَجُلٌ الْحَسَنَ قَالَ: يَا أَبَا سَعِيدٍ، الرَّجُلُ يُحَدِّثُ بِالْحَدِيثِ لَا يَأْلُو فِيهِ، يَزِيدُ وَيَنْقُصُ؟ فَقَالَ: «وَأَيُّنَا يُطِيقُ ذَلِكَ'
+    speaker: Mahdī b. Maymūn (al-Ḥasan answering)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 796
+    printed_page: ص ٥٤٢
+    note: al-Muḥaddith al-fāṣil, "الْقَوْلُ فِي التَّقْدِيمِ وَالتَّأْخِيرِ" (p. 790 onward).
+  - side: meaning
+    kind: opinion
+    quote: 'عَنِ الْحَسَنِ قَالَ: قُلْنَا: يَا أَبَا سَعِيدٍ: " إِنَّكَ تُحَدِّثُنَا بِالْحَدِيثِ أَنْتَ أَجْوَدُ لَهُ سِيَاقًا مِنَّا قَالَ: إِذَا كَانَ الْمَعْنَى وَاحِدًا فَلَا بَأْسَ'
+    speaker: al-Rabīʿ b. Ṣubayḥ (al-Ḥasan answering)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 383
+    printed_page: ١/ ٣٤٥
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: «أَدْرَكْتُ ثَلَاثَةً يَتَشَدَّدُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُرَخِّصُونَ فِي الْمَعَانِي، فَأَمَّا الَّذِينَ يَتَشَدَّدُونَ فِي الْحُرُوفِ فَالْقَاسِمُ، وَرَجَاءٌ، وَابْنُ سِيرِينَ، وَكَانَ أَصْحَابُ الْمَعَانِي الْحَسَنَ وَالشَّعْبِيَّ وَإِبْرَاهِيمَ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 387
+    printed_page: ١/ ٣٤٧
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ ابْنُ عَوْنٍ قَالَ: " كَانَ مَنْ يَتَّبِعُ أَنْ يُحَدِّثَ بِالْحَدِيثِ كَمَا سَمِعَ، مُحَمَّدُ بْنُ سِيرِينَ، وَالْقَاسِمُ بْنُ مُحَمَّدٍ، وَرَجَاءُ بْنُ حَيْوَةَ، وَكَانَ مِمَّنْ لَا يَتَّبِعُ ذَلِكَ الْحَسَنُ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 389
+    printed_page: ١/ ٣٤٨
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: meaning
+    kind: opinion
+    quote: 'عَنْ أَشْعَثَ، عَنِ الْحَسَنِ، وَالشَّعْبِيِّ: «أَنَّهُمَا كَانَا لَا يَرَيَانِ بَأْسًا بِتَقْدِيمِ الْحَدِيثِ وَتَأْخِيرِهِ، وَكَانَ ابْنُ سِيرِينَ يَتَكَلَّفُهُ كَمَا سَمِعَ'
+    speaker: Ashʿath
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 390
+    printed_page: ١/ ٣٤٩
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). About word order.
+  - side: meaning
+    kind: practice
+    quote: 'حدّثنا ابن عون قال: كان الحسن يحدّث بالحديث والمعانى'
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 146
+    book: الطبقات الكبرى
+    page_id: 4053
+    printed_page: ٩/ ١٥٩
+    note: Biographical work. In al-Ḥasan's entry.
+  - side: meaning
+    kind: practice
+    quote: 'حدّثنا جَرير بن حازم قال: كان الحسن يحدّثنا الحديث يختلف فيزيد في الحديث وينقص منه ولكنّ المعنى واحد'
+    speaker: Jarīr b. Ḥāzim
+    book_id: 146
+    book: الطبقات الكبرى
+    page_id: 4053
+    printed_page: ٩/ ١٥٩
+    note: Biographical work. In al-Ḥasan's entry.
+  - side: meaning
+    kind: practice
+    quote: وَقَال هشيم عن ابْن عون، كَانَ الشعبي والحسن يحدثان بالمعاني
+    speaker: Ibn ʿAwn (via Hushaym)
+    book_id: 3722
+    book: تهذيب الكمال في أسماء الرجال
+    page_id: 2786
+    printed_page: ٦/ ١٢١
+    note: Biographical work. In al-Ḥasan's entry.
+  - side: meaning
+    kind: practice
+    quote: 'قَالَ ابْنُ عَوْنٍ: كَانَ مُحَمَّدٌ يَأْتِي بِالحَدِيْثِ عَلَى حُرُوْفِهِ، وَكَانَ الحَسَنُ صَاحِبَ مَعْنَىً'
+    speaker: Ibn ʿAwn
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 3761
+    printed_page: ٤/ ٦٠٨
+    note: Biographical work. In Ibn Sīrīn's entry ("وَكَانَ الحَسَنُ صَاحِبَ مَعْنَىً").
+  - side: meaning
+    kind: practice
+    quote: 'وَقَالَ ابْنُ عَوْنٍ: كَانَ الحَسَنُ يَرْوِي بِالمَعْنَى'
+    speaker: Ibn ʿAwn
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 3736
+    printed_page: ٤/ ٥٨٣
+    note: Biographical work. In al-Ḥasan's entry.
+  - side: meaning
+    kind: practice
+    quote: وقال هشيم عن ابن عون كان الحسن والشعبي يحدثان بالمعاني
+    speaker: Ibn ʿAwn (via Hushaym)
+    book_id: 3310
+    book: تهذيب التهذيب
+    page_id: 780
+    printed_page: ٢/ ٢٦٥
+    note: Biographical work. In al-Ḥasan's entry.
+- rawi_id: 2163
+  name: Jaʿfar b. Muḥammad al-Ṣādiq
+  name_ar: جعفر الصادق
+  generation: later
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ جَعْفَرِ بْنِ مُحَمَّدٍ , قَالَ: «إِنَّ رَجُلَيْنِ يَأْتِيَانِ مِنْ أَهْلِ الْكُوفَةِ فَيُشَدِّدَانِ عَلَيَّ فِي الْحَدِيثِ , فَمَا أَجِيءُ بِهِ كَمَا سَمِعْتُهُ , إِلَّا أَنِّي أَجِيءُ بِالْمَعْنَى'
+    speaker: Jaʿfar b. Muḥammad (via al-Ḥasan b. ʿAyyāsh)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 747
+    printed_page: ص ٢٠٨
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+- rawi_id: 2491
+  name: Ḥammād b. Zayd
+  name_ar: حماد بن زيد الأزدي
+  generation: later
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'قَالَ أَبُو رَجَاءٍ قُتَيْبَةُ: وَكَانَ حَمَّادُ بْنُ زَيْدٍ يُحَدِّثُ عَلَى الْمَعْنَى، سُئِلَ عَنْ حَدِيثٍ فِي النَّهَارِ كَذَا أَوْ كَذَا، يُغَيِّرُ اللَّفْظَ'
+    speaker: Qutayba b. Saʿīd (Abū Rajāʾ)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 755
+    printed_page: ص ٢١٠
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+- rawi_id: 3260
+  name: Abū Saʿīd al-Khudrī
+  name_ar: أبو سعيد الخدري
+  generation: companion
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ أَبِي سَعِيدٍ , قَالَ: «كُنَّا نَجْلِسُ إِلَى النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ عَسَى أَنْ نَكُونَ عَشْرَةَ نَفَرٍ نَسْمَعُ الْحَدِيثَ , فَمَا مِنَّا اثْنَانِ يُؤَدِّيَانِهِ عَلَى حَرْفٍ، غَيْرَ أَنَّ الْمَعْنَى وَاحِدٌ'
+    speaker: Abū Saʿīd [al-Khudrī] (via Abū Naḍra)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 725
+    printed_page: ص ٢٠٤
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says "أَبِي سَعِيدٍ" through Abū Naḍra; this is al-Khudrī.'
+- rawi_id: 3436
+  name: Sufyān al-Thawrī
+  name_ar: سفيان الثوري
+  generation: later
+  practice: 7
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'قُلْتُ لِسُفْيَانَ الثَّوْرِيِّ: حَدِّثْنَا بِحَدِيثِ أَبِي الزَّعْرَاءِ كَمَا سَمِعْتَ , قَالَ: «يَا سُبْحَانَ اللَّهِ , وَمَنْ يُطِيقُ ذَلِكَ , إِنَّمَا نَجِيئُكُمْ بِالْمَعْنَى'
+    speaker: ʿAbd al-Razzāq (al-Thawrī answering)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 748
+    printed_page: ص ٢٠٩
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ سُفْيَانَ , يَقُولُ: " لَوْ أَرَدْنَا أَنْ نُحَدِّثَكُمْ بِالْحَدِيثِ كَمَا سَمِعْنَاهُ - وَقَالَ ابْنُ بُرْهَانٍ: كَمَا سَمِعْنَا - مَا حَدَّثْنَاكُمْ بِحَدِيثٍ وَاحِدٍ'
+    speaker: Sufyān (via al-Firyābī)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 749
+    printed_page: ص ٢٠٩
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says only "سُفْيَانَ". Identified as al-Thawrī from the reporter (al-Firyābī or Zayd b. al-Ḥubāb, both quoting al-Thawrī by name in the next report).'
+  - side: meaning
+    kind: practice
+    quote: 'وَقَالَ سُفْيَانُ: «إِذَا ذَهَبْتُ أُحَدِّثُكُمْ كَمَا سَمِعْتُ فَلَا تُصَدِّقُونِي» . قَالَ زَيْدٌ: يَعْنِي أَنَّهُ يُحَدِّثُ عَلَى الْمَعَانِي'
+    speaker: Sufyān, glossed by Zayd b. al-Ḥubāb
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 750
+    printed_page: ص ٢٠٩
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says only "سُفْيَانُ". Identified as al-Thawrī from the reporter (al-Firyābī or Zayd b. al-Ḥubāb, both quoting al-Thawrī by name in the next report).'
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ سُفْيَانَ الثَّوْرِيَّ , يَقُولُ: " إِنْ قُلْتُ لَكُمْ: إِنِّي أُحَدِّثُكُمْ كَمَا سَمِعْتُ فَلَا تُصَدِّقُونِي - قَالَ زَيْدٌ: يَعْنِي أَنَّهُ يُحَدِّثُ عَلَى الْمَعَانِي'
+    speaker: Sufyān al-Thawrī, glossed by Zayd b. al-Ḥubāb
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 751
+    printed_page: ص ٢٠٩
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: practice
+    quote: 'قَالَ صَاحِبٌ لَنَا لِسُفْيَانَ الثَّوْرِيِّ: حَدِّثْنَا كَمَا سَمِعْتَ , فَقَالَ: «لَا وَاللَّهِ مَا إِلَيْهِ سَبِيلٌ , وَمَا هُوَ إِلَّا الْمَعْنَى'
+    speaker: ʿAbd al-Razzāq (al-Thawrī answering)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 752
+    printed_page: ص ٢٠٩
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ سُفْيَانَ الثَّوْرِيَّ، يَقُولُ: «إِنَّمَا نُحَدِّثُكُمْ بِالْمَعَانِي'
+    speaker: Sufyān al-Thawrī (via Yaḥyā b. Ādam)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 775
+    printed_page: ص ٥٣٥
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: meaning
+    kind: practice
+    quote: 'مُهَنَّا بنُ يَحْيَى: حَدَّثَنَا عَبْدُ الرَّزَّاقِ، قَالَ صَاحِبٌ لَنَا لِسُفْيَانَ: حَدِّثْنَا كَمَا سَمِعْتَ.
+
+      فَقَالَ: لاَ وَاللهِ، لاَ سَبِيْلَ إِلَيْهِ، مَا هُوَ إِلاَّ المَعَانِي'
+    speaker: ʿAbd al-Razzāq (via Muhannā b. Yaḥyā)
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 4920
+    printed_page: ٧/ ٢٥٦
+    note: Biographical work. In al-Thawrī's entry.
+- rawi_id: 3579
+  name: Sulaymān b. Ḥarb
+  name_ar: سليمان بن حرب الواشحي
+  generation: later
+  practice: 4
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'سمعت أبا داود يقول: كان سُلَيْمان بْن حرب يُحَدِّثُ بحديث ثم يُحَدِّثُ بِهِ كأنه ليس ذاك.
+
+      قال الحافظ أَبُو بَكْر (٢) : كان سُلَيْمان يروي الحديث عَلَى المعنى فتتغير ألفاظه فِي روايته'
+    speaker: Abū Dāwūd, then al-Khaṭīb ("الحافظ أَبُو بَكْر")
+    book_id: 3722
+    book: تهذيب الكمال في أسماء الرجال
+    page_id: 5712
+    printed_page: ١١/ ٣٩١
+    note: Biographical work. In Sulaymān b. Ḥarb's entry.
+  - side: meaning
+    kind: practice
+    quote: 'قَالَ الخَطِيْبُ: كَانَ يُحَدِّثُ عَلَى المَعْنَى، فَتَتَغَيَّرُ أَلْفَاظُ الحَدِيْثِ فِي رِوَايَتِهِ'
+    speaker: al-Khaṭīb
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 6583
+    printed_page: ١٠/ ٣٣٤
+    note: Biographical work. In Sulaymān b. Ḥarb's entry.
+  - side: meaning
+    kind: practice
+    quote: وقال الآجري عن أبي داود كان سليمان بن حرب يحدث بالحديث ثم يحدث به كأنه ليس ذاك. قال الخطيب كان يروي على المعنى فيغير ألفاظه
+    speaker: Abū Dāwūd, then al-Khaṭīb
+    book_id: 3310
+    book: تهذيب التهذيب
+    page_id: 1635
+    printed_page: ٤/ ١٨٠
+    note: Biographical work. In Sulaymān b. Ḥarb's entry.
+  - side: meaning
+    kind: practice
+    quote: 'سمعت أبا داود يقول: كان سليمان بن حرب يحدث بحديث، ثم يحدث به كأنه ليس ذاك.
+
+      قلت: كان سليمان يروي الحديث على المعنى فتتغير ألفاظه في روايته'
+    speaker: Abū Dāwūd (via al-Ājurrī), then al-Khaṭīb ("قلت")
+    book_id: 736
+    book: تاريخ بغداد
+    page_id: 5472
+    printed_page: ١٠/ ٤٨
+    note: Biographical work. In Sulaymān b. Ḥarb's entry; this is the source of the later citations. A name not in al-Kifāya.
+- rawi_id: 4099
+  name: ʿĀmir al-Shaʿbī
+  name_ar: عامر الشعبي
+  generation: successor
+  practice: 12
+  opinion: 1
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ , يَقُولُ: «أَدْرَكْتُ سِتَّةً , ثَلَاثَةٌ مِنْهُمْ يُشَدِّدُونَ فِي الْحُرُوفِ , وَثَلَاثَةٌ يُرَخِّصُونَ فِي الْمَعَانِي , وَكَانَ أَصْحَابَ الْحُرُوفِ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَمُحَمَّدُ بْنُ سِيرِينَ , وَكَانَ أَصْحَابَ الْمَعَانِي الْحَسَنُ وَالشَّعْبِيُّ وَالنَّخَعِيُّ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 658
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Ibn ʿAwn''s list of six.'
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ الْأَشْعَثِ , قَالَ: «كُنْتُ أَحْفَظُ عَنِ الْحَسَنِ وَابْنِ سِيرِينَ وَالشَّعْبِيِّ , فَأَمَّا الْحَسَنُ وَالشَّعْبِيُّ فَكَانَا يَأْتِيَانِ بِالْمَعْنَى , وَأَمَّا ابْنُ سِيرِينَ فَكَانَ يَحْكِي صَاحِبَهُ حَتَّى يَلْحَنُ كَمَا يَلْحَنُ'
+    speaker: al-Ashʿath [b. ʿAbd al-Malik al-Ḥumrānī]
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 659
+    printed_page: ص ١٨٦
+    note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md):'
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ ابْنِ عَوْنٍ , قَالَ: «كَانَ الْحَسَنُ وَالشَّعْبِيُّ وَإِبْرَاهِيمُ يُحَدِّثُونَ بِالْمَعَانِي , وَكَانَ الْقَاسِمُ بْنُ مُحَمَّدٍ وَرَجَاءُ بْنُ حَيْوَةَ وَابْنُ سِيرِينَ يُحَدِّثُونَ كَمَا سَمِعُوا'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 733
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ ابْنِ عَوْنٍ , قَالَ: كَانَ الْحَسَنُ وَالنَّخَعِيُّ وَالشَّعْبِيُّ يُحَدِّثُونَ بِالْحَدِيثِ مَرَّةً هَكَذَا وَمَرَّةً هَكَذَا'
+    speaker: Ibn ʿAwn (via Ismāʿīl b. ʿUlayya)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 734
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: practice
+    quote: 'أنا ابْنُ عَوْنٍ قَالَ: كَانَ الْحَسَنُ وَالشَّعْبِيُّ وَإِبْرَاهِيمُ يُحَدِّثُونَ مَرَّةً هَكَذَا وَمَرَّةً هَكَذَا'
+    speaker: Ibn ʿAwn (via Ismāʿīl b. ʿUlayya)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 770
+    printed_page: ص ٥٣٤
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: meaning
+    kind: practice
+    quote: وَمِنَ الَّذِينَ كَانُوا لَا يُبَالُونَ إِذَا أَصَابُوا الْمَعْنَى الْحَسَنُ، وَعَامِرٌ، وَإِبْرَاهِيمُ النَّخَعِيُّ
+    speaker: Ibn ʿAwn (via ʿAbd al-ʿAzīz b. ʿUbayd Allāh)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 772
+    printed_page: ص ٥٣٤
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward). The text says "عَامِرٌ"; this is ʿĀmir b. Sharāḥīl al-Shaʿbī.
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: " أَدْرَكْتُ ثَلَاثَةً يُرَخِّصُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُشَدِّدُونَ فِيهَا، فَالَّذِينَ يُرَخِّصُونَ فِيهَا: الْحَسَنُ الْبَصْرِيُّ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ وَالَّذِينَ يُشَدِّدُونَ: مُحَمَّدٌ، وَرَجَاءٌ، وَالْقَاسِمُ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 773
+    printed_page: ص ٥٣٥
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ ابْنَ عَوْنٍ يَقُولُ: «أَدْرَكْتُ ثَلَاثَةً يَتَشَدَّدُونَ فِي الْحُرُوفِ، وَثَلَاثَةً يُرَخِّصُونَ فِي الْمَعَانِي، فَأَمَّا الَّذِينَ يَتَشَدَّدُونَ فِي الْحُرُوفِ فَالْقَاسِمُ، وَرَجَاءٌ، وَابْنُ سِيرِينَ، وَكَانَ أَصْحَابُ الْمَعَانِي الْحَسَنَ وَالشَّعْبِيَّ وَإِبْرَاهِيمَ'
+    speaker: Ibn ʿAwn (via al-Aṣmaʿī)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 387
+    printed_page: ١/ ٣٤٧
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ ابْنُ عَوْنٍ قَالَ: " كَانَ مَنْ يَتَّبِعُ أَنْ يُحَدِّثَ بِالْحَدِيثِ كَمَا سَمِعَ، مُحَمَّدُ بْنُ سِيرِينَ، وَالْقَاسِمُ بْنُ مُحَمَّدٍ، وَرَجَاءُ بْنُ حَيْوَةَ، وَكَانَ مِمَّنْ لَا يَتَّبِعُ ذَلِكَ الْحَسَنُ، وَإِبْرَاهِيمُ، وَالشَّعْبِيُّ'
+    speaker: Ibn ʿAwn (via Muʿādh b. Muʿādh)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 389
+    printed_page: ١/ ٣٤٨
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: meaning
+    kind: opinion
+    quote: 'عَنْ أَشْعَثَ، عَنِ الْحَسَنِ، وَالشَّعْبِيِّ: «أَنَّهُمَا كَانَا لَا يَرَيَانِ بَأْسًا بِتَقْدِيمِ الْحَدِيثِ وَتَأْخِيرِهِ، وَكَانَ ابْنُ سِيرِينَ يَتَكَلَّفُهُ كَمَا سَمِعَ'
+    speaker: Ashʿath
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 390
+    printed_page: ١/ ٣٤٩
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). About word order.
+  - side: meaning
+    kind: practice
+    quote: وَقَال هشيم عن ابْن عون، كَانَ الشعبي والحسن يحدثان بالمعاني
+    speaker: Ibn ʿAwn (via Hushaym)
+    book_id: 3722
+    book: تهذيب الكمال في أسماء الرجال
+    page_id: 2786
+    printed_page: ٦/ ١٢١
+    note: Biographical work. In al-Ḥasan's entry.
+  - side: meaning
+    kind: practice
+    quote: 'الأَنْصَارِيُّ: عَنِ ابْنِ عَوْنٍ، قَالَ:
+
+      كَانَ إِبْرَاهِيْمُ، وَالشَّعْبِيُّ، وَالحَسَنُ يَأْتُوْنَ بِالحَدِيْثِ عَلَى المَعَانِي، وَكَانَ القَاسِمُ، وَابْنُ سِيْرِيْنَ، وَرجَاءٌ يُعِيْدُوْنَ الحَدِيْثَ عَلَى حُرُوْفِهِ'
+    speaker: Ibn ʿAwn (via al-Anṣārī)
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 3712
+    printed_page: ٤/ ٥٥٩
+    note: Biographical work. In Rajāʾ's entry (the list of six).
+  - side: meaning
+    kind: practice
+    quote: وقال هشيم عن ابن عون كان الحسن والشعبي يحدثان بالمعاني
+    speaker: Ibn ʿAwn (via Hushaym)
+    book_id: 3310
+    book: تهذيب التهذيب
+    page_id: 780
+    printed_page: ٢/ ٢٦٥
+    note: Biographical work. In al-Ḥasan's entry.
+- rawi_id: 4653
+  name: ʿAbd Allāh b. Abī Najīḥ
+  name_ar: عبد الله بن أبي نجيح الثقفي
+  generation: later
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ سُفْيَانَ , قَالَ: «كَانَ عَمْرُو بْنُ دِينَارٍ وَابْنُ أَبِي نَجِيحٍ يُحَدِّثَانِ بِالْمَعَانِي , وَكَانَ إِبْرَاهِيمُ بْنُ مَيْسَرَةَ وَابْنُ طَاوُسٍ يُحَدِّثَانِ كَمَا سَمِعَا'
+    speaker: Sufyān [b. ʿUyayna] (via Abū Maʿmar [al-Hudhalī])
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 735
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+- rawi_id: 4883
+  name: ʿAbd Allāh b. ʿAbbās
+  name_ar: عبد الله بن العباس القرشي
+  generation: companion
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'عَنِ الشَّعْبِيِّ قَالَ: قُلْتُ لِابْنِ الْعَبَّاسِ: إِنَّكَ تُحَدِّثُنَا بِالْحَدِيثِ الْيَوْمَ، فَإِذَا كَانَ مِنَ الْغَدِ قَلَبْتُهُ قَالَ: فَقَالَ وَهُوَ غَضْبَانُ: «أَمَا تَرْضَوْنَ أَنْ نَحْفَظَ لَكُمْ مَعَانِيَ الْحَدِيثِ، حَتَّى تَسْأَلُونَا عَنْ سِيَاقَتِهَا'
+    speaker: al-Shaʿbī (Ibn ʿAbbās answering)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 781
+    printed_page: ص ٥٣٧
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward). The chain has Abū Bakr al-Hudhalī. The text has "ابْنِ الْعَبَّاسِ".
+- rawi_id: 5079
+  name: ʿAbd Allāh b. Masʿūd
+  name_ar: عبد الله بن مسعود
+  generation: companion
+  practice: 3
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ عَبْدِ اللَّهِ , قَالَ: حَدَّثَ حَدِيثًا , فَقَالَ: " سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ , ثُمَّ أَرْعَدَ وَأَرْعَدَتْ ثِيَابُهُ , فَقَالَ: أَوْ شِبْهَ ذَا أَوْ نَحْوَ ذَا'
+    speaker: Masrūq
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 727
+    printed_page: ص ٢٠٥
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): A caution formula ("or something like it") after quoting the Prophet. The text says "عَبْدِ اللَّهِ" through Masrūq or ʿAmr b. Maymūn; this is Ibn Masʿūd.'
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ عَبْدِ اللَّهِ، أَنَّهُ حَدَّثَ يَوْمًا بِحَدِيثٍ فَقَالَ: " سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ثُمَّ أَرْعَدَ وَأَرْعَدَتْ ثِيَابُهُ وَقَالَ: أَوْ نَحْوَ هَذَا أَوْ شِبْهَ هَذَا'
+    speaker: Masrūq
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 380
+    printed_page: ١/ ٣٤٣
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). A caution formula. The text says "عَبْدِ اللَّهِ" through Masrūq or ʿAmr b. Maymūn; this is Ibn Masʿūd.
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ عَمْرِو بنِ مَيْمُوْنٍ، قَالَ:
+
+      صَحِبْتُ عَبْدَ اللهِ ثَمَانِيَةَ عَشَرَ شَهْراً، فَمَا سَمِعْتُهُ يُحَدِّثُ عَنْ رَسُوْلِ اللهِ -صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ- إِلاَّ حَدِيْثاً وَاحِداً، فَرَأَيْتُهُ يَفْرَقُ، ثُمَّ غَشِيَهُ بُهْرٌ، ثُمَّ قَالَ نَحْوَهُ، أَوْ شِبْهَهُ'
+    speaker: ʿAmr b. Maymūn
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 1920
+    printed_page: ١/ ٤٩٤
+    note: Biographical work. In Ibn Masʿūd's entry. A caution formula. The text says "عَبْدِ اللَّهِ" through Masrūq or ʿAmr b. Maymūn; this is Ibn Masʿūd.
+- rawi_id: 6123
+  name: ʿAmr b. Dīnār al-Makkī
+  name_ar: عمرو بن دينار الجمحي
+  generation: successor
+  practice: 4
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'ثنا سُفْيَانُ , قَالَ: «كَانَ عَمْرُو بْنُ دِينَارٍ يُحَدِّثُ بِالْحَدِيثِ عَلَى الْمَعْنَى , وَكَانَ إِبْرَاهِيمُ بْنُ مَيْسَرَةَ لَا يُحَدِّثُهُ إِلَّا عَلَى مَا سَمِعَ'
+    speaker: Sufyān [b. ʿUyayna] (via al-Ḥumaydī)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 732
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ سُفْيَانَ , قَالَ: «كَانَ عَمْرُو بْنُ دِينَارٍ وَابْنُ أَبِي نَجِيحٍ يُحَدِّثَانِ بِالْمَعَانِي , وَكَانَ إِبْرَاهِيمُ بْنُ مَيْسَرَةَ وَابْنُ طَاوُسٍ يُحَدِّثَانِ كَمَا سَمِعَا'
+    speaker: Sufyān [b. ʿUyayna] (via Abū Maʿmar [al-Hudhalī])
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 735
+    printed_page: ص ٢٠٦
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: practice
+    quote: 'حدّثنا سفيان قال: كان عمرو يحدّث بالمعاني وكان فقيهًا'
+    speaker: Sufyān [b. ʿUyayna]
+    book_id: 146
+    book: الطبقات الكبرى
+    page_id: 3397
+    printed_page: ٨/ ٤١
+    note: Biographical work. In ʿAmr b. Dīnār's entry.
+  - side: meaning
+    kind: practice
+    quote: 'قَالَ: وَكَانَ يُحَدِّثُ بِالمَعْنَى، وَكَانَ فَقِيْهاً'
+    speaker: Sufyān b. ʿUyayna (the passage starts "وَقَالَ ابْنُ عُيَيْنَةَ")
+    book_id: 10906
+    book: سير أعلام النبلاء
+    page_id: 4074
+    printed_page: ٥/ ٣٠٢
+    note: Biographical work. In ʿAmr b. Dīnār's entry.
+- rawi_id: 6197
+  name: ʿAmr b. Murra al-Murādī
+  name_ar: عمرو بن مرة المرادي
+  generation: successor
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ عَمْرِو بْنِ مُرَّةَ , قَالَ: «إِنَّا لَا نَسْتَطِيعُ أَنْ نُحَدِّثَكُمُ الْحَدِيثَ كَمَا سَمِعْنَاهُ , وَلَكِنْ عَمُودُهُ وَنَحْوُهُ'
+    speaker: ʿAmr b. Murra (via Misʿar)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 746
+    printed_page: ص ٢٠٨
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): Identified from the chain Misʿar ← ʿAmr b. Murra; the companion ʿAmr b. Murra al-Juhanī (6196) is excluded by the chain.'
+- rawi_id: 6271
+  name: Abū al-Dardāʾ ʿUwaymir
+  name_ar: عويمر بن مالك الأنصاري
+  generation: companion
+  practice: 4
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ أَبِي الدَّرْدَاءِ , أَنَّهُ: " كَانَ إِذَا حَدَّثَ الْحَدِيثَ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ ثُمَّ فَرَغَ مِنْهُ قَالَ: اللَّهُمَّ لَا هَكَذَا فَكَشَكْلِهِ'
+    speaker: Rabīʿa b. Yazīd
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 728
+    printed_page: ص ٢٠٥
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): A caution formula.'
+  - side: meaning
+    kind: practice
+    quote: 'أَنَّ أَبَا الدَّرْدَاءِ ,: " كَانَ يُحَدِّثُ بِالْحَدِيثِ عَنْ رَسُولِ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ , فَإِذَا فَرَغَ مِنْهُ قَالَ: هَذَا أَوْ نَحْوُ هَذَا , أَوْ شَكْلُهُ'
+    speaker: Abū Idrīs [al-Khawlānī]
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 729
+    printed_page: ص ٢٠٥
+    note: 'al-Kifāya, meaning chapter (p. 722 onward): A caution formula.'
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ أَبِي الدَّرْدَاءِ: " أَنَّهُ كَانَ إِذَا حَدَّثَ قَالَ: أَوْ نَحْوَهُ، أَوْ شَكْلَهُ'
+    speaker: Rabīʿa b. Yazīd
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 821
+    printed_page: ص ٥٥٠
+    note: al-Muḥaddith al-fāṣil, "بَابُ مَنْ كَانَ يَتَهَيَّبُ الرِّوَايَةَ وَيَتَوَقَّاهَا وَيُكْثِرُ التَّشَكُّكَ" (p. 818), a chapter on caution rather than on wording. A caution formula.
+  - side: meaning
+    kind: practice
+    quote: 'أَنَّ أَبَا الدَّرْدَاءِ، كَانَ إِذَا حَدَّثَ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ثُمَّ فَرَغَ مِنْهُ قَالَ: «اللَّهُمَّ إِنْ لَمْ يَكُنْ هَكَذَا فَكَشَكْلِهِ'
+    speaker: Rabīʿa b. Yazīd
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 378
+    printed_page: ١/ ٣٤١
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). A caution formula.
+- rawi_id: 8062
+  name: Hushaym b. Bashīr
+  name_ar: هشيم بن بشير السلمي
+  generation: later
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: وقال الحربي كان يحدث بالمعنى
+    speaker: Ibrāhīm al-Ḥarbī
+    book_id: 3310
+    book: تهذيب التهذيب
+    page_id: 4844
+    printed_page: ١١/ ٦١
+    note: Biographical work. In Hushaym's entry. A name not in al-Kifāya.
+- rawi_id: 8115
+  name: Wāthila b. al-Asqaʿ
+  name_ar: واثلة بن الأسقع الليثي
+  generation: companion
+  practice: 4
+  opinion: 1
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: فَكَيْفَ وَنَحْنُ نُحَدِّثُ بِحَدِيثٍ سَمِعْنَاهُ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ مَرَّةً أَوْ مَرَّتَيْنِ , إِذَا حَدَّثْتُكُمْ عَلَى مَعْنَاهُ فَحَسْبُكُمْ
+    speaker: Wāthila (via Makḥūl)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 723
+    printed_page: ص ٢٠٣
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: practice
+    quote: 'عَنْ وَاثِلَةَ بْنِ الْأَسْقَعِ , قَالَ: " إِذَا حَدَّثْنَاكُمْ - وَقَالَ قُتَيْبَةُ: إِذَا جِئْنَاكُمْ - بِالْحَدِيثِ عَلَى مَعْنَاهُ فَحَسْبُكُمْ'
+    speaker: Wāthila (via Makḥūl)
+    book_id: 13055
+    book: الكفاية في علم الرواية للخطيب البغدادي
+    page_id: 724
+    printed_page: ص ٢٠٤
+    note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+  - side: meaning
+    kind: opinion
+    quote: 'عَنْ وَاثِلَةَ بْنِ الْأَسْقَعِ، قَالَ: «إِذَا حَدَّثْتُمْ بِالْحَدِيثِ عَلَى الْمَعْنَى فَحَسْبُكُمْ'
+    speaker: Wāthila (via Makḥūl)
+    book_id: 13059
+    book: المحدث الفاصل ت عجاج
+    page_id: 766
+    printed_page: ص ٥٣٣
+    note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward). This version is addressed to the hearers ("إِذَا حَدَّثْتُمْ"), so it is listed as opinion.
+  - side: meaning
+    kind: practice
+    quote: 'سَمِعْتُ وَاثِلَةَ بْنَ الْأَسْقَعِ يَقُولُ: «حَسْبُكُمْ إِذَا جِئْنَاكُمْ بِالْحَدِيثِ عَلَى مَعْنَاهُ'
+    speaker: Wāthila (via Makḥūl)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 377
+    printed_page: ١/ ٣٤١
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371).
+  - side: meaning
+    kind: practice
+    quote: فَكَيْفَ بِأَحَادِيثَ سَمِعْنَاهَا مِنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عَسَى أَلَّا يَكُونَ سَمِعْنَاهَا مِنْهُ إِلَّا مَرَّةً وَاحِدَةً، حَسْبُكُمْ إِذَا حَدَّثْتُكُمْ بِالْحَدِيثِ عَلَى الْمَعْنَى
+    speaker: Wāthila (via Makḥūl)
+    book_id: 22367
+    book: جامع بيان العلم وفضله
+    page_id: 388
+    printed_page: ١/ ٣٤٧
+    note: Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). The end of the longer story (as in al-Kifāya p. 723).
+- rawi_id: 8160
+  name: Wakīʿ b. al-Jarrāḥ
+  name_ar: وكيع بن الجراح الرؤاسي
+  generation: later
+  practice: 1
+  opinion: 0
+  attributions:
+  - side: meaning
+    kind: practice
+    quote: بأخرة من حفظه فيغير ألفاظ الحديث كأنه كان يحدث بالمعنى ولم يكن من أهل اللسان
+    speaker: Muḥammad b. Naṣr al-Marwazī
+    book_id: 3310
+    book: تهذيب التهذيب
+    page_id: 4914
+    printed_page: ١١/ ١٣١
+    note: 'Biographical work. In Wakīʿ b. al-Jarrāḥ''s entry. The sentence begins on the previous page (3310/4913): "وقال محمد بن نصر المروزي كان يحدث". It is hedged ("كأنه"). A name not in al-Kifāya.'
+excluded:
+  both_sides:
+  - rawi_id: 3443
+    name: Sufyān b. ʿUyayna
+    name_ar: سفيان بن عيينة الهلالي
+    generation: later
+    practice: 3
+    opinion: 0
+    attributions:
+    - side: wording
+      kind: practice
+      quote: 'فَقِيلَ لِسُفْيَانَ: أَنْ يُنْبَذَ فِيهِ , فَقَالَ: لَا , هَكَذَا قَالَهُ لَنَا الزُّهْرِيُّ: يُنْتَبَذَ فِيهِ'
+      speaker: al-Ḥumaydī (Sufyān answering)
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 629
+      printed_page: ص ١٧٧
+      note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Sufyān here is Ibn ʿUyayna (al-Ḥumaydī''s teacher, narrating from al-Zuhrī). He refuses to change "يُنْتَبَذَ فِيهِ" to "يُنْبَذَ فِيهِ".'
+    - side: wording
+      kind: practice
+      quote: 'قَالَ سُفْيَانُ: هَكَذَا قَالَ الْأَعْمَشُ: لَا تُزْجِي يُرِيدُ: لَا تُجْزِي'
+      speaker: al-Ḥumaydī (Sufyān answering)
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 638
+      printed_page: ص ١٧٩
+      note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): Sufyān [b. ʿUyayna] keeps al-Aʿmash''s "لَا تُزْجِي" while explaining it as "لَا تُجْزِي".'
+    - side: meaning
+      kind: practice
+      quote: 'سَمِعْتُ عَلِيَّ بْنَ خَشْرَمٍ , يَقُولُ: «كَانَ ابْنُ عُيَيْنَةَ يُحَدِّثُنَا , فَإِذَا سُئِلَ عَنْهُ بَعْدَ ذَلِكَ حَدَّثَنَا بِغَيْرِ لَفْظِهِ الْأَوَّلِ وَالْمَعْنَى وَاحِدٌ'
+      speaker: ʿAlī b. Khashram
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 754
+      printed_page: ص ٢١٠
+      note: 'al-Kifāya, meaning chapter (p. 722 onward): Practice by meaning. This conflicts with the wording reports for Ibn ʿUyayna.'
+  - rawi_id: 6659
+    name: Mālik b. Anas
+    name_ar: مالك بن أنس الأصبحي
+    generation: later
+    practice: 3
+    opinion: 5
+    attributions:
+    - side: wording
+      kind: practice
+      quote: 'عَنْ مَعْنِ بْنِ عِيسَى , قَالَ: «كَانَ مَالِكُ بْنُ أَنَسٍ يَتَّقِي فِي حَدِيثِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ مَا بَيْنَ الَّتِي وَالَّذِي وَنَحْوِهِمَا'
+      speaker: Maʿn b. ʿĪsā
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 632
+      printed_page: ص ١٧٨
+      note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md):'
+    - side: wording
+      kind: practice
+      quote: 'سَمِعْتُ مَعْنًا , يَقُولُ: «كَانَ مَالِكٌ يَتَحَفَّظُ مِنَ الْبَاءِ وَالتَّاءِ وَالثَّاءِ فِي حَدِيثِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ'
+      speaker: Maʿn b. ʿĪsā
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 633
+      printed_page: ص ١٧٨
+      note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md):'
+    - side: wording
+      kind: opinion
+      quote: 'قَالَ مَالِكُ بْنُ أَنَسٍ: «كُلُّ حَدِيثٍ لِلنَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ يُؤَدَّى عَلَى لَفْظِهِ وَعَلَى مَا رُوِيَ , وَمَا كَانَ عَنْ غَيْرِهِ فَلَا بَأْسَ إِذَا أَصَابَ الْمَعْنَى'
+      speaker: Mālik (via Saʿīd b. ʿUfayr)
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 671
+      printed_page: ص ١٨٨
+      note: 'al-Kifāya, "بَابُ ذِكْرِ الْحِكَايَةِ عَمَّنْ قَالَ: يَجِبُ أَدَاءُ حَدِيثِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ عَلَى لَفْظِهِ , وَيَجُوزُ رِوَايَةُ غَيْرِهِ عَلَى الْمَعْنَى" (p. 670): Mixed opinion: the Prophet''s own words on their wording; other reports by meaning. Listed under wording for the prophetic part.'
+    - side: wording
+      kind: opinion
+      quote: 'سَمِعْتُ مَالِكَ بْنَ أَنَسٍ , يَقُولُ: «مَا كَانَ مِنْ حَدِيثِ رَسُولِ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَلَا تَعْدُ اللَّفْظَ , وَمَا كَانَ عَنْ غَيْرِهِ فَأَصَبْتَ الْمَعْنَى فَلَا بَأْسَ'
+      speaker: Mālik (via ʿAbd al-ʿAzīz b. Yaḥyā al-Madanī)
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 672
+      printed_page: ص ١٨٨
+      note: 'al-Kifāya, "بَابُ ذِكْرِ الْحِكَايَةِ عَمَّنْ قَالَ: يَجِبُ أَدَاءُ حَدِيثِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ عَلَى لَفْظِهِ , وَيَجُوزُ رِوَايَةُ غَيْرِهِ عَلَى الْمَعْنَى" (p. 670): Mixed opinion: the Prophet''s own words on their wording; other reports by meaning. Listed under wording for the prophetic part.'
+    - side: wording
+      kind: opinion
+      quote: 'قَالَ: «أَمَّا مَا كَانَ مِنْهَا مِنْ قَوْلِ رَسُولِ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَإِنِّي أَكْرَهُ ذَلِكَ , وَأَكْرَهُ أَنْ يُزَادَ فِيهَا وَيُنْقَصَ مِنْهَا'
+      speaker: Mālik (answering Ashhab)
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 673
+      printed_page: ص ١٨٩
+      note: 'al-Kifāya, "بَابُ ذِكْرِ الْحِكَايَةِ عَمَّنْ قَالَ: يَجِبُ أَدَاءُ حَدِيثِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ عَلَى لَفْظِهِ , وَيَجُوزُ رِوَايَةُ غَيْرِهِ عَلَى الْمَعْنَى" (p. 670): Mixed opinion: the Prophet''s own words on their wording; other reports by meaning. Listed under wording for the prophetic part. The answer goes on: "وَمَا كَانَ مِنْ قَوْلِ غَيْرِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَلَا أَرَى بِذَلِكَ بَأْسًا , إِذَا كَانَ الْمَعْنَى وَاحِدًا".'
+    - side: wording
+      kind: opinion
+      quote: 'سَأَلْتُ مَالِكًا عَنْ مَعْنَى الْحَدِيثِ , فَقَالَ: «أَمَّا حَدِيثُ الرَّسُولِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَأَدِّهِ كَمَا سَمِعْتَهُ , وَأَمَّا غَيْرُ ذَلِكَ فَلَا بَأْسَ بِالْمَعْنَى'
+      speaker: Maʿn [b. ʿĪsā] asking Mālik
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 674
+      printed_page: ص ١٨٩
+      note: 'al-Kifāya, "بَابُ ذِكْرِ الْحِكَايَةِ عَمَّنْ قَالَ: يَجِبُ أَدَاءُ حَدِيثِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَّ عَلَى لَفْظِهِ , وَيَجُوزُ رِوَايَةُ غَيْرِهِ عَلَى الْمَعْنَى" (p. 670): Mixed opinion: the Prophet''s own words on their wording; other reports by meaning. Listed under wording for the prophetic part.'
+    - side: meaning
+      kind: practice
+      quote: 'سَمِعْتُ ابْنَ بُكَيْرٍ , يَقُولُ: «رُبَّمَا سَمِعْتُ مَالِكًا , يُحَدِّثُنَا بِالْحَدِيثِ , فَيَكُونُ ⦗٢١٠⦘ لَفْظُهُ مُخْتَلِفًا بِالْغَدَاةِ وَالْعَشِيِّ'
+      speaker: '[Yaḥyā] Ibn Bukayr'
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 753
+      printed_page: ص ٢٠٩
+      note: 'al-Kifāya, meaning chapter (p. 722 onward): Practice by meaning. This conflicts with the wording reports for Mālik.'
+    - side: wording
+      kind: opinion
+      quote: 'قَالَ: «أَمَّا مَا كَانَ مِنْ قَوْلِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَإِنِّي أَكْرَهُ ذَلِكَ، وَأَكْرَهُ أَنْ يُزَادَ فِيهَا أَوْ يُنْقَصَ وَمَا كَانَ مِنْهَا غَيْرَ قَوْلِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَلَا أَرَى بِذَلِكَ بَأْسًا'
+      speaker: Mālik (answering Ashhab)
+      book_id: 22367
+      book: جامع بيان العلم وفضله
+      page_id: 392
+      printed_page: ١/ ٣٥٠
+      note: 'Jāmiʿ bayān al-ʿilm, "بَابُ الْأَمْرِ بِإِصْلَاحِ اللَّحْنِ وَالْخَطَأِ فِي الْحَدِيثِ وَتَتَبُّعِ أَلْفَاظِهِ وَمَعَانِيهِ" (p. 371). Mixed opinion: the Prophet''s own words on their wording; other reports by meaning. Listed under wording for the prophetic part.'
+  opinion_only:
+    wording:
+    - rawi_id: 488
+      name: Aḥmad b. Ḥanbal
+      name_ar: أحمد بن حنبل الشيباني
+      generation: later
+      practice: 0
+      opinion: 1
+      attributions:
+      - side: wording
+        kind: opinion
+        quote: 'سَأَلْتُ أَبَا عَبْدِ اللَّهِ عَنِ الرَّجُلِ يَسْمَعُ الْحَدِيثَ وَهُوَ إِسْنَادٌ وَاحِدٌ فَيَجْعَلُهُ ثَلَاثَةَ أَحَادِيثَ؟ قَالَ: «لَا يَلْزَمُهُ كَذِبٌ وَيَنْبَغِي أَنْ يُحَدِّثَ بِالْحَدِيثِ كَمَا سَمِعَ وَلَا يُغَيِّرَهُ'
+        speaker: Isḥāq b. Ibrāhīm asking Abū ʿAbd Allāh [Aḥmad] (via al-Khallāl)
+        book_id: 13055
+        book: الكفاية في علم الرواية للخطيب البغدادي
+        page_id: 692
+        printed_page: ص ١٩٤
+        note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): The question is about splitting one isnad into three hadiths (p. 688 chapter on "تَقْطِيعِ الْمَتْنِ"). The text says "أَبَا عَبْدِ اللَّهِ"; this is the al-Khallāl / Isḥāq b. Ibrāhīm [b. Hāniʾ] chain of questions to Aḥmad.'
+    - rawi_id: 4980
+      name: ʿAbd Allāh b. ʿAmr b. al-ʿĀṣ
+      name_ar: عبد الله بن عمرو السهمي
+      generation: companion
+      practice: 0
+      opinion: 1
+      attributions:
+      - side: wording
+        kind: opinion
+        quote: وَرُوِي نَحْوُهُ عَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو، وَزَيْدِ بْنِ أَرْقَمَ وَهُوَ قَوْلُ ابْنِ سِيرِينَ، وَقَوْلُ الْقَاسِمِ بْنِ مُحَمَّدٍ، وَرَجَاءِ بْنِ حَيْوَةَ
+        speaker: al-Rāmahurmuzī
+        book_id: 13059
+        book: المحدث الفاصل ت عجاج
+        page_id: 783
+        printed_page: ص ٥٣٨
+        note: al-Muḥaddith al-fāṣil, "بَابُ مَنْ قَالَ بِاتِّبَاعِ اللَّفْظِ" (p. 782 onward). He reports that the like of ʿUmar's saying is transmitted from them ("وَرُوِي نَحْوُهُ").
+    - rawi_id: 5913
+      name: ʿUmar b. al-Khaṭṭāb
+      name_ar: عمر بن الخطاب العدوي
+      generation: companion
+      practice: 0
+      opinion: 2
+      attributions:
+      - side: wording
+        kind: opinion
+        quote: 'قَالَ عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ: «مَنْ سَمِعَ حَدِيثًا فَحَدَّثَ بِهِ كَمَا سَمِعَ , فَقَدْ سَلِمَ'
+        speaker: ʿUmar b. al-Khaṭṭāb (via Qays b. ʿUbād)
+        book_id: 13055
+        book: الكفاية في علم الرواية للخطيب البغدادي
+        page_id: 609
+        printed_page: ص ١٧٢
+        note: 'al-Kifāya, wording chapter (p. 601 onward):'
+      - side: wording
+        kind: opinion
+        quote: 'قَالَ عُمَرُ بْنُ الْخَطَّابِ: «مَنْ سَمِعَ حَدِيثًا فَحَدَّثَ بِهِ كَمَا سَمِعَ، فَقَدَ سَلِمَ'
+        speaker: ʿUmar (via Qays b. ʿUbād)
+        book_id: 13059
+        book: المحدث الفاصل ت عجاج
+        page_id: 783
+        printed_page: ص ٥٣٨
+        note: al-Muḥaddith al-fāṣil, "بَابُ مَنْ قَالَ بِاتِّبَاعِ اللَّفْظِ" (p. 782 onward).
+    meaning:
+    - rawi_id: 4049
+      name: ʿĀʾisha
+      name_ar: عائشة بنت أبي بكر الصديق
+      generation: companion
+      practice: 0
+      opinion: 1
+      attributions:
+      - side: meaning
+        kind: opinion
+        quote: 'فَقَالَتْ: هَلْ تَسْمَعُ فِي الْمَعْنَى خِلَافًا؟ قُلْتُ: لَا , قَالَتْ: لَا بَأْسَ بِذَلِكَ'
+        speaker: ʿĀʾisha to ʿUrwa (via Hishām b. ʿUrwa)
+        book_id: 13055
+        book: الكفاية في علم الرواية للخطيب البغدادي
+        page_id: 726
+        printed_page: ص ٢٠٥
+        note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+    - rawi_id: 4929
+      name: ʿAbd Allāh b. ʿUbayd b. ʿUmayr
+      name_ar: عبد الله بن عبيد الليثي
+      generation: successor
+      practice: 0
+      opinion: 1
+      attributions:
+      - side: meaning
+        kind: opinion
+        quote: 'فَقَالَ عَبْدُ اللَّهِ بْنُ عُبَيْدِ بْنِ عُمَيْرٍ: هِيَ وَاحِدَةٌ , إِذَا لَمْ تَجْعَلِ الْحَرَامَ حَلَالًا وَالْحَلَالَ حَرَامًا فَلَا يَضُرُّكَ أَنْ قَدَّمْتَ شَيْئًا أَوْ أَخَّرْتَهُ , فَهُوَ وَاحِدٌ'
+        speaker: ʿAbd Allāh b. ʿUbayd b. ʿUmayr
+        book_id: 13055
+        book: الكفاية في علم الرواية للخطيب البغدادي
+        page_id: 614
+        printed_page: ص ١٧٣
+        note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): His comment on Ibn ʿUmar''s correction: changing the order does no harm if the meaning is kept.'
+    - rawi_id: 5401
+      name: Abū Zurʿa al-Rāzī (ʿUbayd Allāh b. ʿAbd al-Karīm)
+      name_ar: عبيد الله بن عبد الكريم المخزومي
+      generation: later
+      practice: 0
+      opinion: 1
+      attributions:
+      - side: meaning
+        kind: opinion
+        quote: 'قُلْتُ لِأَبِي زُرْعَةَ: إِذَا سَمِعْتُكَ تُذَاكِرُ بِالشَّيْءِ عَنْ بَعْضِ الْمَشْيَخَةِ قَدْ سَمِعْتُهُ مِنْ غَيْرِكَ , فَأَقُولُ: ثَنَا أَبُو زُرْعَةَ وَفُلَانٌ , وَإِنَّمَا ذَاكَرْتَنِي أَنْتَ بِالْمَعْنَى , وَالْإِسْنَادُ؟ قَالَ: أَرْجُو'
+        speaker: Saʿīd b. ʿAmr al-Bardhaʿī (Abū Zurʿa answering)
+        book_id: 13055
+        book: الكفاية في علم الرواية للخطيب البغدادي
+        page_id: 759
+        printed_page: ص ٢١١
+        note: 'al-Kifāya, meaning chapter (p. 722 onward): Qualified: he hopes it is allowed to cite him for a hadith he only gave by meaning in discussion; for a long hadith "فَهَذَا أَضْيَقُ". The text says "أَبِي زُرْعَةَ". Identified as al-Rāzī because the questioner is his student Saʿīd b. ʿAmr al-Bardhaʿī.'
+    - rawi_id: 6715
+      name: Mujāhid b. Jabr
+      name_ar: مجاهد بن جبر القرشي
+      generation: successor
+      practice: 0
+      opinion: 3
+      attributions:
+      - side: meaning
+        kind: opinion
+        quote: 'عَنْ مُجَاهِدٍ , قَالَ: «أُنْقِصُ الْحَدِيثَ أَحَبُّ إِلَيَّ مِنْ أَنْ أَزِيدَ فِيهِ'
+        speaker: Mujāhid (via Sayf al-Makkī)
+        book_id: 13055
+        book: الكفاية في علم الرواية للخطيب البغدادي
+        page_id: 750
+        printed_page: ص ٢٠٩
+        note: 'al-Kifāya, meaning chapter (p. 722 onward): This is about omitting rather than paraphrasing; al-Khaṭīb puts it in the meaning chapter.'
+      - side: meaning
+        kind: opinion
+        quote: 'عَنْ مُجَاهِدٍ قَالَ: «لِأَنْ أُنْقِصَ مِنَ الْحَدِيثِ أَحَبُّ إِلَيَّ مِنْ أَنْ أَزِيدَ فِيهِ'
+        speaker: Mujāhid (via Sayf b. Sulaymān)
+        book_id: 13059
+        book: المحدث الفاصل ت عجاج
+        page_id: 797
+        printed_page: ص ٥٤٢
+        note: al-Muḥaddith al-fāṣil, "الْقَوْلُ فِي التَّقْدِيمِ وَالتَّأْخِيرِ" (p. 790 onward). About omission rather than paraphrase.
+      - side: meaning
+        kind: opinion
+        quote: 'عَنْ مُجَاهِدٍ قَالَ: «أَنْقِصْ مِنَ الْحَدِيثِ مَا شِئْتَ وَلَا تَزِدْ فِيهِ'
+        speaker: Mujāhid (via Sayf)
+        book_id: 13059
+        book: المحدث الفاصل ت عجاج
+        page_id: 798
+        printed_page: ص ٥٤٣
+        note: al-Muḥaddith al-fāṣil, "الْقَوْلُ فِي التَّقْدِيمِ وَالتَّأْخِيرِ" (p. 790 onward). About omission rather than paraphrase.
+    - rawi_id: 7276
+      name: Muḥammad b. Muṣʿab al-Qarqasānī
+      name_ar: محمد بن مصعب القرقساني
+      generation: later
+      practice: 0
+      opinion: 2
+      attributions:
+      - side: meaning
+        kind: opinion
+        quote: 'كَانَ مُحَمَّدُ بْنُ مُصْعَبٍ الْقَرْقَسَانِيُّ يَقُولُ: «إِيشْ تُشَدِّدُونَ عَلَى أَنْفُسِكُمْ , إِذَا أَصَبْتُمُ الْمَعْنَى فَحَسْبُكُمْ'
+        speaker: Saʿīd b. Raḥma al-Aṣbaḥī
+        book_id: 13055
+        book: الكفاية في علم الرواية للخطيب البغدادي
+        page_id: 758
+        printed_page: ص ٢١٠
+        note: 'al-Kifāya, meaning chapter (p. 722 onward):'
+      - side: meaning
+        kind: opinion
+        quote: 'كَانَ مُحَمَّدُ بْنُ مُصْعَبٍ الْقُرْقُسَانِيُّ يَقُولُ: «أَيشْ تُشَدِّدُونَ عَلَى أَنْفُسِكُمْ إِذَا أَصَبْتُمُ الْمَعْنَى فَحَسْبُكُمْ'
+        speaker: Saʿīd b. Raḥma al-Aṣbaḥī
+        book_id: 13059
+        book: المحدث الفاصل ت عجاج
+        page_id: 777
+        printed_page: ص ٥٣٦
+        note: al-Muḥaddith al-fāṣil, "مَنْ قَالَ بِإِصَابَةِ الْمَعْنَى وَلَمْ يَعْتَدَّ بِاللَّفْظِ" (p. 765 onward).
+    - rawi_id: 8271
+      name: Yaḥyā b. Saʿīd al-Qaṭṭān
+      name_ar: يحيى بن سعيد القطان
+      generation: later
+      practice: 0
+      opinion: 3
+      attributions:
+      - side: meaning
+        kind: opinion
+        quote: 'سَمِعْتُ يَحْيَى بْنَ سَعِيدٍ , يَقُولُ: «أَخَافُ أَنْ يُضَيَّقَ عَلَى النَّاسِ تَتَبُّعُ الْأَلْفَاظِ , لِأَنَّ الْقُرْآنَ أَعْظَمُ حُرْمَةً وَوَسِعَ أَنْ يُقْرَأَ عَلَى وُجُوهٍ إِذَا كَانَ الْمَعْنَى وَاحِدًا'
+        speaker: Yaḥyā b. Saʿīd (via ʿUbayd Allāh b. Saʿīd)
+        book_id: 13055
+        book: الكفاية في علم الرواية للخطيب البغدادي
+        page_id: 756
+        printed_page: ص ٢١٠
+        note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says "يَحْيَى بْنَ سَعِيدٍ". Identified as al-Qaṭṭān, not al-Anṣārī (8272): the hearers ʿUbayd Allāh b. Saʿīd [Abū Qudāma] and Azhar b. Jamīl are his students. Siyar 9/181 (10906/5847) puts the same saying in al-Qaṭṭān''s entry.'
+      - side: meaning
+        kind: opinion
+        quote: 'فَقَالَ لَهُ يَحْيَى: «يَا هَذَا , إِلَى كَمْ هَذَا؟ لَيْسَ فِي يَدِ النَّاسِ أَشْرَفُ وَلَا أَجَلُّ مِنْ كِتَابِ اللَّهِ تَعَالَى , وَقَدْ رُخِّصَ فِيهِ عَلَى سَبْعَةِ أَحْرُفٍ'
+        speaker: Azhar b. Jamīl (Yaḥyā speaking)
+        book_id: 13055
+        book: الكفاية في علم الرواية للخطيب البغدادي
+        page_id: 757
+        printed_page: ص ٢١٠
+        note: 'al-Kifāya, meaning chapter (p. 722 onward): The text says "يَحْيَى بْنَ سَعِيدٍ". Identified as al-Qaṭṭān, not al-Anṣārī (8272): the hearers ʿUbayd Allāh b. Saʿīd [Abū Qudāma] and Azhar b. Jamīl are his students. Siyar 9/181 (10906/5847) puts the same saying in al-Qaṭṭān''s entry.'
+      - side: meaning
+        kind: opinion
+        quote: 'قَالَ أَبُو قُدَامَةَ السَّرَخْسِيُّ: سَمِعْتُ يَحْيَى بنَ سَعِيْدٍ يَقُوْلُ:
+
+          أَخَافُ أَنْ يُضَيَّقَ عَلَى النَّاسِ تَتَبُّعُ الأَلْفَاظِ؛ لأَنَّ القُرْآنَ أَعْظَمُ حُرمَةً، وَوُسِّعَ أَنْ يُقْرَأَ عَلَى وُجُوْهٍ إِذَا كَانَ المَعْنَى وَاحِداً'
+        speaker: Abū Qudāma al-Sarakhsī
+        book_id: 10906
+        book: سير أعلام النبلاء
+        page_id: 5847
+        printed_page: ٩/ ١٨١
+        note: 'Biographical work. In al-Qaṭṭān''s entry. The text says "يَحْيَى بْنَ سَعِيدٍ". Identified as al-Qaṭṭān, not al-Anṣārī (8272): the hearers ʿUbayd Allāh b. Saʿīd [Abū Qudāma] and Azhar b. Jamīl are his students. Siyar 9/181 (10906/5847) puts the same saying in al-Qaṭṭān''s entry.'
+  unresolved:
+  - rawi_id: null
+    name: '"Yazīd b. Abī ʿUmar" (name as printed in al-Kifāya)'
+    name_ar: يَزِيدُ بْنُ أَبِي عُمَرَ
+    generation: later
+    practice: 1
+    opinion: 0
+    attributions:
+    - side: wording
+      kind: practice
+      quote: 'قَالَ لِي عَفَّانُ وَأَبُو الْوَلِيدِ: «كَانَ يَزِيدُ بْنُ أَبِي عُمَرَ إِذَا حَدَّثَ عَنِ الْحَسَنِ أَعْرَبَ , وَإِذَا حَدَّثَ عَنِ ابْنِ سِيرِينَ يَلْحَنُ'
+      speaker: ʿAffān and Abū al-Walīd [al-Ṭayālisī] (via ʿUmar b. Shabba)
+      book_id: 13055
+      book: الكفاية في علم الرواية للخطيب البغدادي
+      page_id: 662
+      printed_page: ص ١٨٦
+      note: 'al-Kifāya, a wording sub-chapter (pp. 612-695; see sources.md): With al-Ḥasan he corrected the Arabic; with Ibn Sīrīn he kept the lahn as heard. No narrator of this name in rawis.parquet. Candidate: Yazīd b. Ibrāhīm al-Tustarī (8387). Tahdhīb al-tahdhīb 11/312-313 (3310/5095-5096) has the same report in his entry from Abū al-Walīd: he narrated from al-Ḥasan in good Arabic and reproduced Ibn Sīrīn''s lahn. Left null because the printed name differs.'
+    candidates:
+    - 8387
