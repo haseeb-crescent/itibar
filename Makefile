@@ -222,7 +222,8 @@ wording-worlds:
 	$(PY) -m itibar.wording.worlds run --set variants
 
 ## make wording: the real run and its variants (§2-§3, §9) -> out/wording/{nodes,reports,versions,entries,narrators,
-##   ...}.parquet; the posterior, the predictive check's worlds, the posterior again; the scores and robustness
+##   ...}.parquet; the posterior, the predictive check's worlds, the posterior again; the scores and robustness;
+##   then the post hoc work (D173): 20 honest worlds that record the pass share by depth, and posthoc.json
 wording:
 	$(PY) -m itibar.wording.run --variants
 	$(PY) -m itibar.wording.worlds infer
@@ -230,6 +231,8 @@ wording:
 	$(PY) -m itibar.wording.worlds infer
 	$(PY) -m itibar.wording.analysis
 	$(PY) -m itibar.wording.analysis --robustness
+	$(PY) -m itibar.wording.worlds run --set posthoc_r
+	$(PY) -m itibar.wording.analysis --post-hoc
 
 ## make wording-report: reports/wording.md and figures/fig14-fig17
 wording-report:

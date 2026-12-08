@@ -46,6 +46,7 @@ CONTAM_FRAC = (0.25, 1 / 3)                   # a contaminating passage: a quart
 SUMMARIES = ("pass_companion", "z_companion", "pass_below", "z_below", "flag_trusted", "flag_middle",
              "flag_distrusted", "mismatch_companion", "mixed")
 EXTRA = ("pass_companion_trusted", "pass_companion_distrusted", "verified_companion", "verified_companion_trusted")
+DEPTHS = tuple(f"pass_depth_{k}" for k in range(6))      # post hoc (D173)
 VARIANTS = {"drift_0.7": {"drift": 0.7}, "drift_1.4": {"drift": 1.4}, "retell_0.5": {"retell": 0.5},
             "retell_2": {"retell": 2.0}, "gamma_0.4": {"gamma_max": 0.4}}
 FACTOR_GRID = {"drift": (0.5, 0.7, 1.0, 1.4, 2.0), "retell": (0.25, 0.5, 1.0, 2.0, 4.0)}
@@ -223,6 +224,12 @@ def summaries(res: dict, lv: dict, m3: float, m3x: float) -> dict:
     out["mismatch_companion"] = float((at0["D"] >= m3).groupby(at0["version_id"]).max().mean()) if len(at0) else np.nan
     out["mixed"] = float(fl["mixed_flag"].mean()) if len(fl) else np.nan
     out["n_testable_companion"], out["n_testable_below"], out["n_scored"] = len(comp_), len(below), len(fl)
+    # post hoc (after the real run, D173): the pass share by depth, for the depth profile; not used by the inference
+    dd = t["depth"].clip(upper=5) if len(t) else pd.Series(dtype=float)
+    for k in range(6):
+        m = dd == k
+        out[f"pass_depth_{k}"] = float((t.loc[m, "p"] <= 0.05).mean()) if m.any() else np.nan
+        out[f"n_depth_{k}"] = int(m.sum())
     # beside the nine (not used by the inference): Q2's V, the share of reports testable at the companion whose
     # verified depth is the companion, and the declared share of testable nodes
     cls0 = comp_["branch_tops"].map(lambda x: tops_class(x, lv)) if len(comp_) else pd.Series(dtype=object)
@@ -392,6 +399,9 @@ def jobs_for(which: str) -> list[tuple[str, dict, float, float]]:
                                                ch.get("gamma_max", GAMMA_MAX))):
                 out.append((f"var_{v}_{k:03d}", th, dr * ch.get("drift", 1.0), rt * ch.get("retell", 1.0)))
         return out
+    if which == "posthoc_r":                # post hoc (D173): honest worlds that record the depth profile
+        r = {"mu_t": 0.0, "mu_d": 0.0, "gamma": 0.0}
+        return [(f"posthoc_R_{k:02d}", r, dr, rt) for k in range(20)]
     if which == "ppc":
         post = json.loads((DIR / "posterior.json").read_text(encoding="utf-8"))
         draws = post["ppc_draws"]
@@ -504,7 +514,7 @@ def infer(real_path: Path | None = None) -> dict:
             a = anc[anc["name"].str.startswith(pre)]
             out["anchors"][k] = {c: {"mean": float(a[c].mean()), "p975": float(a[c].quantile(0.975)),
                                      "p025": float(a[c].quantile(0.025)), "worlds": int(a[c].notna().sum())}
-                                 for c in SUMMARIES + EXTRA if c in a}
+                                 for c in SUMMARIES + EXTRA + DEPTHS if c in a}
     (DIR / "posterior.json").write_text(json.dumps({**out, "ppc_draws": post["ppc_draws"]}, indent=1,
                                                    default=float) + "\n", encoding="utf-8")
     return out
@@ -516,7 +526,7 @@ def main(argv=None) -> None:
         return _one_cli(argv[1:])
     ap = argparse.ArgumentParser(prog="itibar.wording.worlds")
     ap.add_argument("cmd", choices=["sample", "params", "factors", "run", "infer"])
-    ap.add_argument("--set", default="main", choices=["main", "anchors", "ppc", "variants"])
+    ap.add_argument("--set", default="main", choices=["main", "anchors", "ppc", "variants", "posthoc_r"])
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--workers", type=int, default=3)
     a = ap.parse_args(argv)

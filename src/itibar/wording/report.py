@@ -147,7 +147,7 @@ def build() -> str:
                                     "Mismatch rate per edge by carrier class in the worlds"),
              q4(s) + img("fig17_wording_fidelity", "Measured change rate by Taqrīb level"),
              q5(s), q6(s), gold(s), instrument(notes), robustness(rob, preds), results(preds),
-             plain(s, post, ex), cannot(post)]
+             plain(s, post, ex), cannot(post), post_hoc(s, notes)]
     return "\n\n".join(p for p in parts if p) + "\n"
 
 
@@ -163,7 +163,7 @@ def header() -> str:
             "analysis plan are in [wording_predictions.md](wording_predictions.md), committed (f5628a1) before any "
             "code that sets wording against chains had run on the corpus, and not edited since. The instrument was "
             "fixed on the bench (`make wording-bench`) before the one real run. Every departure from the plan is in "
-            "DECISIONS (D158–D172), and anything worked out after the results were seen is marked post hoc.*\n\n"
+            "DECISIONS (D158–D173), and anything worked out after the results were seen is marked post hoc.*\n\n"
             "Three accounts are scored the same way. **S**, the skeptic (Schacht, Juynboll, Cook): isnāds grow "
             "backwards and spread. **R**: real transmission, progressively recorded (Motzki, Schoeler, Görke). "
             "**C**, the classical critics: transmission is real, a fringe of weak narrators borrowed and changed "
@@ -691,6 +691,81 @@ def cannot(post: dict | None = None) -> str:
             + (", and here the check failed, so the worlds give no rate (§4)" if failed else "") + ". Mismatch is a "
             "neutral name: borrowing, an honest narrator conflating two teachers and plain error all produce it, "
             "and the wording alone cannot tell them apart.")
+
+
+def depth_words(ds: dict, r: dict | None) -> str:
+    """The depth table in words: how the honest worlds fall, and how far below them the corpus runs."""
+    ks = [k for k in sorted(ds) if r and ok(r.get("depth_" + k))]
+    if not ks:
+        return ""
+    gap = [r["depth_" + k] - ds[k]["pass"] for k in ks]
+    lo, hi = ks[0], ks[-1]
+    return ("\n\nThe honest worlds fall too, from " + pct(r["depth_" + lo], 0) + " at the companion to "
+            + pct(r["depth_" + hi], 0) + " at depth 5 and below, so most of the fall comes from the trees and the "
+            "test, not from the history. " + ("The corpus runs below them at every depth, by "
+                                              if min(gap) > 0 else "The corpus runs below them at some depths, by ")
+            + f"{100 * min(gap):.0f} to {100 * max(gap):.0f} points.")
+
+
+def post_hoc(s, notes) -> str:
+    """Worked out after the results were seen (D173): `analysis --post-hoc` -> posthoc.json."""
+    ph = _read(OUT / "posthoc.json")
+    if not ph:
+        return ""
+    out = ["## 14. Post hoc\n\n*Worked out after the results were seen (D173). Nothing in this section changes a "
+           "score.*"]
+    ds, dw = ph.get("depth_sample", {}), ph.get("depth_worlds", [])
+    if ds:
+        sets = {w["set"]: w for w in dw}
+        cols = [("posthoc_r", "honest worlds"), ("ppc", "posterior worlds")]
+        cols = [(k, lab) for k, lab in cols if k in sets]
+        rows = [[k if k != "5" else "5+", n_(v["nodes"]), pct(v["pass"])]
+                + [pct(sets[c]["depth_" + k]) for c, _ in cols] for k, v in sorted(ds.items())]
+        note = ", ".join(f"{sets[c]['worlds']} {lab}" for c, lab in cols)
+        out.append("**Pass share by depth.** The share of testable nodes that pass falls from the companion down "
+                   "(§2), and it fell on the bench too, where the history is known. The worlds now also record it "
+                   "by depth, so the corpus's 1,000 sampled reports can be set beside worlds built on the same "
+                   "trees: the honest worlds (no borrowing, no contamination; added post hoc) and the predictive "
+                   "check's worlds drawn from the posterior, which fail that check (§4)" + (f" ({note})" if note else "")
+                   + ".\n\n"
+                   + table(["depth", "nodes (sample)", "corpus"] + [lab for _, lab in cols], rows)
+                   + depth_words(ds, sets.get("posthoc_r")))
+    gc = {g["case"]: g for g in ph.get("gold_counts", [])}
+    ge = {g["case"]: g for g in s.get("gold", [])}
+    if gc:
+        tb, asb, ta = gc.get("turbatuha", {}), gc.get("asbighu", {}), gc.get("tashahhud", {})
+        e_tb = next((e for e in ge.get("turbatuha", {}).get("entries", [])), None)
+        out.append(
+            "**Why the gold cases fall short** (§8). Counting the words plainly, version by version: "
+            f"«وجعلت تربتها لنا طهورا» is in {tb.get('with')} of the {tb.get('versions')} report versions, and every "
+            f"one of them comes through Abū Mālik al-Ashjaʿī; but only {tb.get('line_with')} of the "
+            f"{tb.get('line')} versions on his line hold it"
+            + (f", so the instrument finds it at his node and does not place it there (an entry needs 75% of the "
+               f"versions below a node; counted on the aligned readings, as the instrument counts, it is "
+               f"{pct(e_tb['purity'], 0)})" if e_tb else "")
+            + ". The place is right; the share is not. "
+            f"The end of Ibn Masʿūd's tashahhud is in {ta.get('with')} of his {ta.get('companion')} versions, "
+            f"{ta.get('line_with')} of them through Zuhayr b. Muʿāwiya ({ta.get('line_with')} of the {ta.get('line')} "
+            f"versions on Zuhayr's line; {ta.get('off_line_with')} elsewhere), but the alignment breaks the phrase "
+            "into several shorter readings («قضيت», «أو قضيت», «فإذا قضيت هذا أو»), none holding it whole, so the "
+            "lookup finds nothing to place. "
+            f"«أسبغوا الوضوء» is in {asb.get('companion_with')} of Abū Hurayra's {asb.get('companion')} versions; "
+            "the case is about who speaks the words (Abū Hurayra, or the Prophet in his quotation), and the "
+            "instrument sees words, not speakers. "
+            "In 319 the expected pass at Yaḥyā is absent (§12). These are descriptions, not scores.")
+    n = ph.get("notes")
+    if n:
+        bt = n.get("by_type", {})
+        out.append("**The instrument check's notes.** In "
+                   f"{pct(n['neither'])} of the {n_(n['testable'])} testable notes the quoted words are held by "
+                   f"fewer than half the versions on both lines, and in {pct(n['both'])} by half or more on both; "
+                   "neither can agree or disagree. The quoted stretches are long (median "
+                   f"{num(n['median_words'], 0)} words, up to {n_(n['max_words'])}). Where the words are held on "
+                   f"exactly one line ({n_(n['decisive'])} notes), it is the line the compiler named in "
+                   f"**{pct(n['decisive_agree'])}** ("
+                   + ", ".join(f"{k} {pct(v['agree_share'])} of {n_(v['decisive'])}" for k, v in sorted(bt.items()))
+                   + "). The failure in §9 is mostly in what the check can find; the pre-registered result stands.")
+    return "\n\n".join(out)
 
 
 def main() -> None:

@@ -1907,9 +1907,10 @@ the instrument; it is not a gate).
 *Post hoc (after the result was seen):* in 59.9% of testable notes the quoted words are held by fewer than half the
 versions on both lines, so the note can neither agree nor disagree; the quoted stretches are long (median 6 kept
 words, up to 370), and inspection shows 3a's note spans often run past the note into the source's name or the next
-text. Where the words are held on exactly one line (28.7% of notes), that line is the one the compiler named in 73%
-(addition 94%, omission 84%, reading 83%). The failure is therefore mostly in what the check can find, not a sign
-that the words point the other way; but the pre-registered result stands, and no refined check is scored.
+text. Where the words are held on exactly one line (28.7% of notes), that line is the one the compiler named in 87%
+(addition 94%, omission 84%, reading 83%; an earlier draft gave 73%, counting omissions the wrong way round, D173).
+The failure is therefore mostly in what the check can find, not a sign that the words point the other way; but the
+pre-registered result stands, and no refined check is scored.
 
 **D171. How the analysis reads the plan (§4-§5), fixed before the real run** (`itibar.wording.analysis`):
 - *Thresholds as claims.* "x ≥ a" is True when the interval's lower bound is at least a, False when its upper bound is
@@ -1960,3 +1961,31 @@ that the words point the other way; but the pre-registered result stands, and no
 from §3.7, rejected); printing the rates marked "not a result" (rejected: §3.7 says no rate is claimed, and a table
 of rates reads as one); leaving the failure to the check's own table (it shows that each summary misses, not where
 the corpus lies against the worlds).
+
+**D173. Post hoc, after the real run** (step 6; `itibar.wording.analysis --post-hoc` -> `out/wording/posthoc.json`;
+§14 of the report). Worked out after the results were seen; nothing here changes a score.
+- *The pass share by depth, in honest worlds.* On the worlds' 1,000 sampled reports the corpus's pass share falls
+  from the companion down: 57% at the companion (435 nodes), 57% at depth 1 (345), 42% at 2 (577), 26% at 3 (467),
+  22% at 4 (168), 12% at 5 and below (43). The bench showed a fall where the history is known, so the question is
+  whether honest transmission on these same trees gives the same one. The worlds now record the pass share and the
+  number of testable nodes at each depth (`pass_depth_0`-`5`, `n_depth_0`-`5`; the inference does not read them). The
+  fields were added while the main worlds ran, so the later main worlds and the predictive check's 50 carry them, and
+  a new set of 20 honest worlds (`posthoc_r`: no borrowing, no contamination, the R-anchors' settings with their own
+  seeds) gives the honest profile. It falls too, from 74% at the companion to 29% at 5 and below, so most of the fall
+  comes from the trees and the test, not from the history. The corpus runs below it at every depth, by 15 to 23
+  points; as a share of the honest value it keeps 78% at the companion and depth 1, 68% at 2, and 41% to 59% from 3
+  down. The predictive check's worlds sit between the two.
+- *The gold cases, counted plainly* (§8). For each case, the versions that hold its words, on and off the line it
+  names. «وجعلت تربتها لنا طهورا» is in 14 of 265 versions, every one through Abū Mālik al-Ashjaʿī, but on his line
+  only 14 of 28 versions hold it, below the 75% an entry needs: the place is right, the share is not. The tashahhud's
+  closing phrase is in 11 of Ibn Masʿūd's 367 versions, 10 of them on Zuhayr b. Muʿāwiya's line, but the alignment
+  splits it across several shorter readings, none holding it whole, so the lookup finds nothing to place.
+  «أسبغوا الوضوء» is a question of who speaks the words, which the instrument does not see.
+- *The instrument check's notes* (D170). In 59.9% of the 1,620 testable notes the quoted words are held by fewer than
+  half the versions on both lines, and in 11.4% by half or more on both, so the note can neither agree nor disagree.
+  Where the words are held on exactly one line (465 notes), it is the line the compiler named in 86.9%. An earlier
+  draft of D170 gave 73%, counting omission notes the wrong way round; D170 now gives the corrected figure.
+*Alternatives:* rerunning all 600 main worlds to record depth (rejected: the main worlds are the inference's input,
+fixed before the result, and the honest worlds are the comparison that matters); scoring a refined instrument check
+or lowering the 75% entry share so the gold cases place (rejected: both were frozen before the run, and changing them
+after the result is exactly what the plan forbids).

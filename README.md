@@ -1131,7 +1131,7 @@ The findings are in [reports/text.md](reports/text.md).
 
 [docs/prompts/wording.md](docs/prompts/wording.md); the predictions and analysis plan,
 [reports/wording_predictions.md](reports/wording_predictions.md), were committed (f5628a1) before any code that sets
-wording against chains ran on the corpus; DECISIONS D158–D172; findings in [reports/wording.md](reports/wording.md).
+wording against chains ran on the corpus; DECISIONS D158–D173; findings in [reports/wording.md](reports/wording.md).
 Six questions, each scored against the skeptic's account (S), real transmission progressively recorded (R) and the
 classical critics' (C):
 
@@ -1166,8 +1166,10 @@ by line less well than in honest worlds but sit with another line no more often)
 5.2% of versions sit with another branch, against 4.5% for honest versions on the bench. The critics' levels do not
 line up with how often a narrator's line changes the text (Spearman ρ −0.07). Additions that change the meaning enter
 at common links about half as often as below them. In 16% of companion pairs one line's wording sits inside
-another's. The instrument check against the compilers' own notes fails (agreement 0.29; 0.70 was needed; D170). Of
-the scored predictions, S has 1 met and 3 not met, R 2 and 3, C none and 5; the rest are unclear.
+another's. The instrument check against the compilers' own notes fails (agreement 0.29; 0.70 was needed); a look
+taken after the result finds the notes' words are rarely held by one line alone, and where they are, it is the line
+the compiler named in 87% (D170, post hoc). Of the scored predictions, S has 1 met and 3 not met, R 2 and 3, C none
+and 5; the rest are unclear.
 
 ## Outputs
 

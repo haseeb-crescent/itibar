@@ -999,11 +999,94 @@ def report_319(c: Ctx) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- post hoc (after the real run; D173)
+
+def post_hoc(c: Ctx) -> dict:
+    """Worked out after the results were seen, and labelled so in the report: the pass share by depth on the worlds'
+    sample (to set beside honest worlds' depth profile), the gold cases' words counted plainly, and where the
+    instrument check's quoted words were found."""
+    out = {}
+    t = c.t["nodes"]
+    t = t[t["testable"].fillna(False).astype(bool)]
+    sp = worlds.DIR / "sample.json"
+    if sp.exists():
+        samp = set(worlds.load_sample())
+        ts = t[t["report_id"].isin(samp)]
+        dd = ts["depth"].clip(upper=5)
+        out["depth_sample"] = {int(k): {"nodes": int(len(g)), "pass": float(g["passed"].mean())}
+                               for k, g in ts.groupby(dd)}
+        rows = []
+        for name in ("posthoc_r", "ppc", "main"):
+            w = worlds.read_set(name)
+            if not len(w) or "pass_depth_0" not in w:
+                continue
+            w = w[w["pass_depth_0"].notna()]
+            if name == "main":
+                w = w[(w["mu_t"] < 0.05) & (w["mu_d"] < 0.05) & (w["gamma"] < 0.02)]
+            if len(w):
+                rows.append({"set": name, "worlds": int(len(w)),
+                             **{f"depth_{k}": float(w[f"pass_depth_{k}"].mean()) for k in range(6)}})
+        out["depth_worlds"] = rows
+    out["gold_counts"] = gold_counts(c)
+    p = OUT / "notes.parquet"
+    if p.exists():
+        n = pd.read_parquet(p)
+        n = n[n["testable"]]
+        d, o = n["share_described"] >= 0.5, n["share_other"] >= 0.5
+        out["notes"] = {"testable": int(len(n)), "neither": float((~d & ~o).mean()), "both": float((d & o).mean()),
+                        "described_only": float((d & ~o).mean()), "other_only": float((~d & o).mean()),
+                        "median_words": float(n["words"].median()), "max_words": int(n["words"].max())}
+        by = {}
+        for k, g in n.groupby("type"):
+            dd_, oo = g["share_described"] >= 0.5, g["share_other"] >= 0.5
+            a, b = (dd_ & ~oo).sum(), (~dd_ & oo).sum()
+            agree = b if k == "omission" else a
+            by[k] = {"decisive": int(a + b), "agree_share": float(agree / (a + b)) if a + b else np.nan}
+        a, b = (d & ~o), (~d & o)
+        agree = np.where(n["type"] == "omission", b, a).sum()
+        out["notes"]["decisive"] = int((a | b).sum())
+        out["notes"]["decisive_agree"] = float(agree / (a | b).sum()) if (a | b).sum() else np.nan
+        out["notes"]["by_type"] = by
+    return out
+
+
+def gold_counts(c: Ctx) -> list[dict]:
+    """The gold cases' words counted plainly: report versions of the group whose text holds them, on and off the line
+    of the narrator the expectation names (and, for the named companion, how many of his versions hold them)."""
+    from itibar.text.normalize import normalize_text
+    cases = [("turbatuha", (112, 6898), "تربتها", GOLD["abu_malik"], None),
+             ("asbighu", (177,), "اسبغوا الوضوء", GOLD["abu_hurayra"], GOLD["abu_hurayra"]),
+             ("tashahhud", (50,), "قضيت صلاتك", GOLD["zuhayr"], GOLD["ibn_masud"])]
+    v = c.t["versions"][["version_id", "companion", "path"]].drop_duplicates("version_id")
+    out = []
+    for name, groups, pat, who, comp in cases:
+        tx = pq.read_table(paths.OUT_DIR / "texts.parquet", columns=["version_id", "group_id", "cmp_text"],
+                           filters=[("group_id", "in", list(groups))]).to_pandas()
+        has = set(tx.loc[tx["cmp_text"].fillna("").str.contains(normalize_text(pat), regex=False), "version_id"])
+        x = v[v["version_id"].isin(set(tx["version_id"]))]
+        on = x["path"].map(lambda p_: who in [int(z) for z in p_])
+        h = x["version_id"].isin(has)
+        d = {"case": name, "texts": int(len(tx)), "texts_with": len(has), "versions": int(len(x)),
+             "with": int(h.sum()), "line": int(on.sum()), "line_with": int((on & h).sum()),
+             "off_line_with": int((~on & h).sum())}
+        if comp is not None:
+            m = x["companion"] == comp
+            d.update(companion=int(m.sum()), companion_with=int((m & h).sum()))
+        out.append(d)
+    return out
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="itibar.wording.analysis")
     ap.add_argument("--run", type=Path, default=OUT)
     ap.add_argument("--robustness", action="store_true")
+    ap.add_argument("--post-hoc", action="store_true", help="the analyses worked out after the results (D173)")
     a = ap.parse_args(argv)
+    if a.post_hoc:
+        ph = post_hoc(load(a.run))
+        write(ph, a.run / "posthoc.json")
+        print(json.dumps(_clean(ph), ensure_ascii=False, indent=1)[:6000])
+        return
     if a.robustness:
         r = robustness()
         print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "_headline"} for k, v in r.items()},
