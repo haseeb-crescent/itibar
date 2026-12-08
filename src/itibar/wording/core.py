@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import yaml
 
@@ -90,6 +91,7 @@ class Inputs:
     common_links: dict = field(default_factory=dict)  # (group_id, companion) -> set of rawi ids
     passage: dict = field(default_factory=dict)      # sanad_id -> passage position (book point), if any
     clusters: list = field(default_factory=list)
+    pair_level: bool = False                         # level `pair` sites loaded (D176)
 
 
 G: Inputs | None = None
@@ -137,7 +139,7 @@ def _paths(parquet_dir: Path, out_dir: Path) -> dict[int, tuple]:
     return out
 
 
-def load(out_dir: Path, parquet_dir: Path, network_dir: Path | None = None) -> Inputs:
+def load(out_dir: Path, parquet_dir: Path, network_dir: Path | None = None, pair_level: bool = False) -> Inputs:
     out_dir, parquet_dir = Path(out_dir), Path(parquet_dir)
     I = Inputs()
     t = pq.read_table(out_dir / "texts.parquet", columns=[
@@ -162,6 +164,9 @@ def load(out_dir: Path, parquet_dir: Path, network_dir: Path | None = None) -> I
     s = pq.read_table(out_dir / "sites.parquet", columns=[
         "cluster_id", "site_id", "version_id", "coverage", "reading_id", "cls", "family", "level", "col_from",
         "col_to"])
+    if not pair_level:     # round 2's level `pair` (D176) is not part of round 1's instrument
+        s = s.filter(pc.not_equal(s.column("level"), "pair"))
+    I.pair_level = pair_level
     s = s.sort_by([("cluster_id", "ascending"), ("site_id", "ascending"), ("version_id", "ascending")])
     cl = s.column("cluster_id").to_numpy(zero_copy_only=False)
     site = s.column("site_id").dictionary_encode().combine_chunks()

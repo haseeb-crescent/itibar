@@ -2016,3 +2016,73 @@ until the one confirmation run. *Alternatives:* a permutation of the sorted grou
 group is added); splitting by text cluster (clusters move when the text layer is rebuilt, and two clusters of one
 meaning group would fall in different halves); stratifying by size (not asked for; the halves are already balanced
 in reports and versions).
+
+**D175. Compilers' notes stop at the note** (step 1; `itibar.text.segment.parse_notes`). Round 1's instrument check
+failed partly because a stated difference ran on past the note into the next chain or text (D173). A note's words
+now start after the narrator it names and stop at the first of: a chain opener («حدثنا», «ثنا», «أنا» before a
+name), the compiler going back to his text («ثم ذكر», «فذكر الحديث», «وذكر نحوه»), a remark after a full stop
+(«قلت», «رواه», «وكذلك قاله», «وذلك مرسل», a record name), and another narrator's note («وقال ابن رمح في روايته»,
+«قال صالح بن أبي الأخضر في الحديث»: «قال» and a name, then «في» or a colon). The narrator is read more widely: names
+the record does not mention when they read as names (a link, a nisba, the word after «بن»), «X، وY، في حديثهما»,
+«لم يقل شعبة، وإسرائيل: عن أبي إسحاق: …» (two names closed by a colon, the chain they are quoted with after), a kunya
+whose link is followed by its name («أبو أويس»), and the words after a noun of construct up to a comma («وفي رواية
+الفريابي ،»). An omission whose link and word close the note with no pause («ولم يذكر أم حبيبة») is the omitted words.
+A note that opens with its own chain («زاد قتيبة في روايته، قال سفيان: قال أبو النضر: …») is read past it, for
+additions and readings only (an omission's words may be a chain: «لم يقل: عن عائشة»). Re-parsing the corpus keeps the
+13,199 notes (readings, additions and omissions) and changes the text of 2,635; their median length goes from 7 to 6
+words and the 90th percentile from 37 to 29. Twelve hand-checked records cover the five note types the brief names («زاد», «غير أنه قال», «لم يذكر»,
+«مثله», «نحوه») in `tests/fixture/note_cases.json` (the records' own text, mentions, chains and companions), with the
+note each must give and words no note may contain (`tests/test_notes.py`). Notes feed only the instrument check: the
+comparison layer, units and sites do not read them. *Alternatives:* cutting every note at its first full stop (cuts
+dialogue the note quotes: «غير أنه قال: قلت: …»); keeping only notes of a few words (loses the long additions the
+instrument check most needs); parsing notes with a model (not reproducible byte for byte, D158).
+
+**D176. Two non-anchor families compared on their own** (step 1; level `pair` in `sites.parquet`). At level
+`cluster` every family is compared with the anchor (the largest family) only, so two other families are compared on
+the anchor's passages and never on words the anchor lacks. Level `pair` compares two non-anchor families on the
+passages they share that the anchor lacks: the larger family's consensus is the reference; positions of it that the
+anchor's passages already cover are left out; the other family's consensus is found on what remains (`_hits`, cut
+into runs of free positions, PAIR_MIN_WORDS = 3 words at least) and its members are carried onto the reference as at
+level `cluster`. Sites are kept where the two families read differently. Only the PAIR_FAMILIES = 8 largest
+non-anchor families of PAIR_MIN_MEMBERS = 2 members or more take part (28 pairs at most per cluster), which holds
+the cost to that of a few more families; Q6 compares companions' lines, and lines of one or two versions add little
+to it. The gold case «وجعلت تربتها لنا طهورا» needs no pair: it is a cluster-level site already (Ḥudhayfa's family
+against the anchor, `c112-32600:x.116`), which round 1's within-report placement could not place; the round-2
+instrument places entries across companions' reports on cross-family sites (step 4). Round 1's code reads `pair`
+rows as family rows if it is ever run on the new tables, so `itibar.wording.core.load` drops them unless told to
+(`pair_level=True`; off by default). *Alternatives:* every family in turn as the anchor (the cluster level k times
+over: 57 families in the tashahhud's cluster); all pairs (1,596 in that cluster, for passages most of which the
+anchor already has); a multiple alignment of all families at once (not available at this scale).
+
+**D177. Who speaks the words** (step 1; `segment.py` and `out/quote_moves.parquet`). Two of round 1's gold cases are
+interpolations (idrāj): a narrator's words read as the Prophet's in some lines. They need the segments (frame, the
+quoted words, insertions) to say who speaks, and a table of the words that move.
+- *Quoted words after the Prophet as subject.* Round 1 marked the Prophet's words only after an explicit formula
+  («فقال رسول الله ﷺ:»). «رأى رسول الله ﷺ قوما يتوضؤون … فقال: ويل للأعقاب» stayed frame. Now a speech verb
+  («فقال», «ثم قال», «يقول», «فيقول», «ويقول», and «قال»/«وقال» only when he was just asked: «سئل النبي ﷺ: …؟ قال:»)
+  opens the quote when the narrative named the Prophet within 15 words before it, with no other person named since
+  (a narrator of the record, a word of its names, «رجل», «أعرابي», «عمر», «بعضهم», …) nor in the four words before
+  him, and the title is not addressed («أيها النبي») nor a noun of his («بعد وفاة رسول الله», «إلى النبي»). Not when
+  the words address him («فقال: يا رسول الله») or name a speaker («فقال رجل»), nor when a question about him comes
+  between («هل كان النبي ﷺ شاب؟ فقال:»). The teaching of the tashahhud is read in more of its forms («فعلمه التشهد في
+  الصلاة، قال: قل: التحيات»). On the corpus this moves 0.89 million words from frame to quoted (0.46 thousand the
+  other way) in 44,921 versions. A sample of 25 changed versions, read by hand after the last change, had 2 wrong
+  (the Prophet as object: «فأتى عبد الله بن سلام رسول الله فقال»; «جاء رجل إلى النبي فقال»), which the last two guards
+  (no person in the four words before him; «إلى» before him) address. Frame and quoted are both in the comparison
+  layer, so words, units and sites do not change; only the segment of each word does.
+- *Quote moves* (`quote_moves.parquet`, one row per move × member). Read over all text members of a cluster, on each
+  member's own words rather than on an alignment, so that words a family's consensus lacks (the tashahhud's end is in
+  21 of 574 versions) or a member's clipped end still count. The unit is a pair of adjacent words that occurs once in
+  each member that has it, with a content word and no title of the Prophet, «الله» or speech verb (those frame a quote;
+  they are not its content). A member's side on a pair is `in` when both words are quoted and `out` when both are
+  frame or insertion. Pairs next to each other in some member join one move when they split the members the same way
+  and the same members are outside on both (QUOTE_AGREE = 0.9). A member counts as `out` only when its own quoted
+  words lie within QUOTE_NEAR = 8 words of the move, so that the boundary of its quote falls there; a version in which
+  nothing was read as quoted says nothing about where the quote ends. On the gold clusters: «أسبغوا الوضوء» is one
+  move with 32 versions inside the quote and 28 outside (`c177-5900`); the tashahhud's end gives «فقد قضيت» with 10
+  inside and 2 outside, beside smaller pieces of it (`c50-79100`). Moves also come from chain words left in a text and
+  from formula variants («كما يعلمنا السورة من القرآن»); the instrument weighs moves as it weighs readings (step 2).
+*Alternatives:* moves on the alignment's consensus positions and insertion slots (tried first: misses words a
+member's clipped end holds, which is where the tashahhud's end is); marking the Prophet's words with a model (not
+reproducible byte for byte, D158); counting a version with no quoted words as outside (every version whose formula was
+not recognised then looks like an interpolation of the whole saying).

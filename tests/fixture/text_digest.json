@@ -7,12 +7,16 @@
   "content": "66b2d9d974b479b8774469f5c0d7dbb19307872953537a0696d91142fbbde360",
   "rows": 35460
  },
+ "quote_moves.parquet": {
+  "content": "852c623da46d6c731531172df3637eb287d62f9836eaf683f42bc67b5e4e2b61",
+  "rows": 24899
+ },
  "sites.parquet": {
-  "content": "95047334713cfd123e054a744899cdeae92e4f3346135cfa228e8511b3e401b8",
-  "rows": 1894922
+  "content": "a2a943251fcc3e28b53e30a70f118392b4f2d5b1172bb995f0df274ad579de2d",
+  "rows": 1946892
  },
  "texts.parquet": {
-  "content": "286710ef0164959d1e5e1b2d9aff59520267ad03a0908b9b49e2e17ec02a6fd9",
+  "content": "b57255a3f96c13a8f39f1f66b260daed3556359663c2178620916b4fd089de58",
   "rows": 30794
  },
  "units.parquet": {
