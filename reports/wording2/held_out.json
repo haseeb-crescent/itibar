@@ -1,0 +1,536 @@
+{
+ "half": "held_out",
+ "status": "scored: the one confirmation run with the frozen code (8a513cc), make wording2, 8 December 2026",
+ "run": {
+  "nodes": 53879,
+  "testable": 7905,
+  "reports": 28068,
+  "versions": 149557,
+  "entries": 55629,
+  "narrators_ranked": 1241,
+  "strands": {
+   "opportunities": 47329,
+   "mean_narrators": 1.6815694394557248,
+   "share_single": 0.6341355194489636
+  }
+ },
+ "headline": {
+  "pass_below": 0.36015108593012274,
+  "pass_companion": 0.5141700404858299,
+  "V": 0.3591671486408329,
+  "G": 99.5,
+  "flagged": 0.05545370817069427,
+  "rho": -0.03610117677179958,
+  "cl_ratio": 0.5033226544267777,
+  "nested": 0.13684384831925817
+ },
+ "headline_unweighted": {
+  "pass_below": 0.36279508970727103,
+  "pass_companion": 0.5159051474840949,
+  "V": 0.3603238866396761,
+  "G": 100.0,
+  "flagged": 0.07833866935660716,
+  "rho": -0.03610117677179958,
+  "cl_ratio": 0.5033226544267777,
+  "nested": 0.13603245570458686
+ },
+ "predictions": [
+  {
+   "question": "Q1",
+   "part": "below the common link",
+   "account": "S-J, R, C",
+   "claim": "pass share materially above 5% and RC >= 0.80",
+   "score": "unclear",
+   "n": 2915,
+   "would_be": null
+  },
+  {
+   "question": "Q1",
+   "part": "below the common link",
+   "account": "S-C",
+   "claim": "RC < 0.50",
+   "score": "unclear",
+   "n": 2915,
+   "would_be": null
+  },
+  {
+   "question": "Q1",
+   "part": "at the companion",
+   "account": "S",
+   "claim": "pass share at most the heavy anchors' 97.5th percentile, and RC < 0.50",
+   "score": "unclear",
+   "n": 1729,
+   "would_be": null
+  },
+  {
+   "question": "Q1",
+   "part": "at the companion",
+   "account": "R",
+   "claim": "RC >= 0.80, and no material difference trusted against distrusted",
+   "score": "not met",
+   "n": 500,
+   "would_be": null
+  },
+  {
+   "question": "Q1",
+   "part": "at the companion",
+   "account": "C",
+   "claim": "RC >= 0.80 where every branch is trusted, and materially lower where a branch is distrusted",
+   "score": "unclear",
+   "n": 500,
+   "would_be": null
+  },
+  {
+   "question": "Q2",
+   "part": "",
+   "account": "S",
+   "claim": "V / V_R <= 0.50, and G below 100 years",
+   "score": "unclear",
+   "n": 1304,
+   "would_be": null
+  },
+  {
+   "question": "Q2",
+   "part": "",
+   "account": "R",
+   "claim": "V / V_R >= 0.80, and G at least 100 years",
+   "score": "unclear",
+   "n": 1304,
+   "would_be": null
+  },
+  {
+   "question": "Q2",
+   "part": "",
+   "account": "C",
+   "claim": "where the companion-level branches are all trusted, V / V_R >= 0.80 and G at least 100 years",
+   "score": "unclear",
+   "n": 247,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "worlds",
+   "account": "S",
+   "claim": "overall rate's posterior median >= 20% and trusted rate's >= 15%",
+   "score": "unclear",
+   "n": 1000,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "worlds",
+   "account": "R",
+   "claim": "overall rate's upper bound <= 10%, and trusted and distrusted within 5 points",
+   "score": "unclear",
+   "n": 1000,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "worlds",
+   "account": "C",
+   "claim": "trusted rate's upper bound <= 10%; distrusted materially higher and at least twice the trusted",
+   "score": "unclear",
+   "n": 1000,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "dives",
+   "account": "S",
+   "claim": "materially higher among trusted and distrusted carriers alike",
+   "score": "too few",
+   "n": 60,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "dives",
+   "account": "R",
+   "claim": "no material difference",
+   "score": "not met",
+   "n": 449,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "dives",
+   "account": "C",
+   "claim": "materially higher among distrusted carriers; no material difference among trusted",
+   "score": "too few",
+   "n": 60,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "late companions",
+   "account": "S",
+   "claim": "materially higher",
+   "score": "not met",
+   "n": 6875,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "late companions",
+   "account": "R",
+   "claim": "no material difference",
+   "score": "met",
+   "n": 6875,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "late companions",
+   "account": "C",
+   "claim": "materially higher where the class-e line is distrusted; no material difference where trusted",
+   "score": "not met",
+   "n": 899,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "mixed versions",
+   "account": "C",
+   "claim": "materially higher (distrusted minus trusted carriers)",
+   "score": "not measured",
+   "n": 3678,
+   "would_be": "not met"
+  },
+  {
+   "question": "Q4",
+   "part": "",
+   "account": "S",
+   "claim": "no material relation (rho inside +-0.10); precision terms and honesty terms no material difference",
+   "score": "not scored (gate 7)",
+   "n": 148,
+   "would_be": "unclear"
+  },
+  {
+   "question": "Q4",
+   "part": "",
+   "account": "C",
+   "claim": "rho >= 0.10 with its interval above 0; the mean rate rising trusted -> middle -> distrusted (each step >= 1.10); precision terms materially higher; honesty terms materially higher",
+   "score": "not scored (gate 7)",
+   "n": 148,
+   "would_be": "not met"
+  },
+  {
+   "question": "Q5",
+   "part": "",
+   "account": "S",
+   "claim": "common-link ratio materially above 1, and materially higher in law than in the rest",
+   "score": "not met",
+   "n": 2231,
+   "would_be": null
+  },
+  {
+   "question": "Q5",
+   "part": "",
+   "account": "R",
+   "claim": "common-link ratio with no material difference from 1",
+   "score": "not met",
+   "n": 4959,
+   "would_be": null
+  },
+  {
+   "question": "Q5",
+   "part": "",
+   "account": "C",
+   "claim": "common-link ratio materially below 1, and distrusted ratio materially above 1",
+   "score": "not met",
+   "n": 4959,
+   "would_be": null
+  },
+  {
+   "question": "Q6",
+   "part": "",
+   "account": "S",
+   "claim": "nested is the majority over all pairs",
+   "score": "not met",
+   "n": 30195,
+   "would_be": null
+  },
+  {
+   "question": "Q6",
+   "part": "",
+   "account": "R",
+   "claim": "nested is the minority, and trusted and distrusted lines show no material difference",
+   "score": "met",
+   "n": 14877,
+   "would_be": null
+  },
+  {
+   "question": "Q6",
+   "part": "",
+   "account": "C",
+   "claim": "nested is the minority for trusted lines and materially higher for distrusted lines",
+   "score": "not met",
+   "n": 14877,
+   "would_be": null
+  },
+  {
+   "question": "Q7",
+   "part": "",
+   "account": "C",
+   "claim": "wording men: R materially below 1 (at most 0.90, interval below 1) and the meaning-changing share materially lower (at most -5 points, interval below 0)",
+   "score": "not met",
+   "n": 18,
+   "would_be": null
+  },
+  {
+   "question": "Q7",
+   "part": "",
+   "account": "S",
+   "claim": "no relation: R with no material difference from 1 for both lists (interval inside 0.90-1.10)",
+   "score": "not met",
+   "n": 18,
+   "would_be": null
+  },
+  {
+   "question": "Q7",
+   "part": "",
+   "account": "R",
+   "claim": "none",
+   "score": "none",
+   "n": 0,
+   "would_be": null
+  }
+ ],
+ "Q7": {
+  "wording": {
+   "listed": 21,
+   "measured": 18,
+   "with_peers": 18,
+   "R": {
+    "point": 0.8354100852002171,
+    "lo": 0.6884307249365629,
+    "hi": 0.9965702673110595,
+    "n": 18
+   },
+   "R_stock": {
+    "point": 0.8511314761074174,
+    "lo": 0.6861996163050508,
+    "hi": 1.007036089490573,
+    "n": 18
+   },
+   "R_telling": {
+    "point": 0.9238365340899839,
+    "lo": 0.7708291796973679,
+    "hi": 1.0671361268917097,
+    "n": 18
+   },
+   "dm": {
+    "point": 0.005754128959695331,
+    "lo": -0.011023491499281994,
+    "hi": 0.021922984800679626,
+    "n": 18
+   },
+   "peers_median": 43.0
+  },
+  "meaning": {
+   "listed": 18,
+   "measured": 18,
+   "with_peers": 18,
+   "R": {
+    "point": 0.8527279214147913,
+    "lo": 0.7475770455194088,
+    "hi": 0.9814643058713356,
+    "n": 18
+   },
+   "R_stock": {
+    "point": 0.8961624024290084,
+    "lo": 0.7766689687726138,
+    "hi": 1.029262449273085,
+    "n": 18
+   },
+   "R_telling": {
+    "point": 0.8556136398556217,
+    "lo": 0.7606530863052402,
+    "hi": 0.9621217150521515,
+    "n": 18
+   },
+   "dm": {
+    "point": -0.0032919144112198272,
+    "lo": -0.01581902997073227,
+    "hi": 0.00816342560772047,
+    "n": 18
+   },
+   "peers_median": 51.0
+  },
+  "wording_over_meaning": {
+   "point": 0.9796912522978707,
+   "lo": 0.7497508476335145,
+   "hi": 1.2704304985268022,
+   "n": 18
+  }
+ },
+ "Q7_variants": {
+  "with_opinion": {
+   "C": "not met",
+   "S": "not met",
+   "R": "none"
+  },
+  "credit_round1": {
+   "C": "not met",
+   "S": "unclear",
+   "R": "none"
+  }
+ },
+ "slot_map": {
+  "pairs": 2176,
+  "frame_positions": 30669,
+  "slot_positions": 16039,
+  "left_out_sites": 3108,
+  "frame_agreement": 0.9605138739443738,
+  "slot_agreement": 0.765010287424403,
+  "gap": 0.1955035865199708,
+  "by_class": {
+   "distrusted/distrusted": {
+    "pairs": 8,
+    "frame_positions": 170,
+    "slot_positions": 38,
+    "left_out_sites": 0,
+    "frame_agreement": 0.9941176470588236,
+    "slot_agreement": 0.9473684210526315,
+    "gap": 0.046749226006192024
+   },
+   "distrusted/middle": {
+    "pairs": 38,
+    "frame_positions": 583,
+    "slot_positions": 334,
+    "left_out_sites": 90,
+    "frame_agreement": 0.9845626072041166,
+    "slot_agreement": 0.7395209580838323,
+    "gap": 0.24504164912028426
+   },
+   "distrusted/trusted": {
+    "pairs": 117,
+    "frame_positions": 2362,
+    "slot_positions": 673,
+    "left_out_sites": 144,
+    "frame_agreement": 0.9657070279424217,
+    "slot_agreement": 0.75037147102526,
+    "gap": 0.21533555691716166
+   },
+   "middle/middle": {
+    "pairs": 80,
+    "frame_positions": 1079,
+    "slot_positions": 819,
+    "left_out_sites": 156,
+    "frame_agreement": 0.9555143651529193,
+    "slot_agreement": 0.7545787545787546,
+    "gap": 0.20093561057416476
+   },
+   "middle/trusted": {
+    "pairs": 461,
+    "frame_positions": 6470,
+    "slot_positions": 3126,
+    "left_out_sites": 930,
+    "frame_agreement": 0.9641421947449769,
+    "slot_agreement": 0.7648752399232246,
+    "gap": 0.19926695482175227
+   },
+   "trusted/trusted": {
+    "pairs": 1472,
+    "frame_positions": 20005,
+    "slot_positions": 11049,
+    "left_out_sites": 1788,
+    "frame_agreement": 0.9580104973756561,
+    "slot_agreement": 0.7668567291157571,
+    "gap": 0.19115376825989905
+   }
+  },
+  "prediction": {
+   "claim": "frame agreement >= 0.95 and slot agreement at least 0.10 below it",
+   "value": true,
+   "score": "met"
+  }
+ },
+ "gold": [
+  {
+   "case": "turbatuha",
+   "kind": "entry",
+   "found": 1,
+   "met": false,
+   "members": null,
+   "line_members": null,
+   "line_in": null,
+   "other_members": null,
+   "other_in": null
+  },
+  {
+   "case": "asbighu",
+   "kind": "move",
+   "found": 1,
+   "met": true,
+   "members": 23,
+   "line_members": 2,
+   "line_in": 1.0,
+   "other_members": 21,
+   "other_in": 0.0
+  },
+  {
+   "case": "tashahhud",
+   "kind": "move",
+   "found": 3,
+   "met": false,
+   "members": 14,
+   "line_members": 10,
+   "line_in": 0.9,
+   "other_members": 4,
+   "other_in": 0.75
+  }
+ ],
+ "instrument_check": {
+  "notes": 4748,
+  "testable": 720,
+  "agreement": 0.30277777777777776,
+  "agreement_ci": [
+   0.2703361022404156,
+   0.3373128640527623
+  ],
+  "swapped": 0.0875,
+  "margin": 0.2152777777777778,
+  "passed": false
+ },
+ "report_319": {
+  "report_id": "c319-100-5913",
+  "node": "5913/5719/6796/8272",
+  "name": "يحيى بن سعيد الأنصاري",
+  "versions": 85,
+  "branches": 28,
+  "p": 0.974,
+  "passed": false,
+  "readings": 68
+ },
+ "telling_case": {
+  "report_id": "c848-424100-5079",
+  "node": "5079/5448/902/3629/3436",
+  "name": "سفيان الثوري",
+  "versions": 15,
+  "branches": 5,
+  "p": 0.025
+ },
+ "robustness_changes": {
+  "trusted_4": {
+   "Q3|dives|S": "met",
+   "Q3|dives|C": "not met"
+  },
+  "strict_depth": {
+   "Q2||R": "not met"
+  },
+  "credit_round1": {
+   "Q7||S": "unclear"
+  },
+  "null_unstratified": {
+   "Q2||S": "not met"
+  },
+  "single_chain": {
+   "Q3|late companions|C": "unclear"
+  },
+  "theta_0.10": {
+   "Q2||S": "not met"
+  }
+ }
+}
