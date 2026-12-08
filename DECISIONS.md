@@ -2086,3 +2086,37 @@ quoted words, insertions) to say who speaks, and a table of the words that move.
 member's clipped end holds, which is where the tashahhud's end is); marking the Prophet's words with a model (not
 reproducible byte for byte, D158); counting a version with no quoted words as outside (every version whose formula was
 not recognised then looks like an interpolation of the whole saying).
+
+**D178. What varies, from the texts alone** (step 2; `itibar.wording2.measure`, `out/wording2/`). Every measurement
+reads the text layer's sites, book dates and the meaning labels, and no chain; the same code measures a simulated world.
+- *Units.* Families of three members or more (29,519 families, 321,844 versions); a family-level site with two
+  readings or more is a variable place. A place's width is the consensus words it spans; an addition between two words
+  spans none. **Slots** are places two members or more leave (a slot rather than a one-off slip). The **frame** is the
+  rest of the family's consensus.
+- *Slot distribution.* 39.6% of consensus words vary in some member; 20.7% are slots; the most variable 10% of
+  places hold 58% of the off-majority readings; 25% of variable sites have three readings or more.
+- *The stock lexicon.* An alternation is a minority reading against its site's majority reading, as an unordered pair
+  of comparison forms, with three more general keys: the differing words' stems (proclitics off: «دنيا/لدنيا»), their
+  lemmas (`morph.parquet`; «ينكحها/يتزوجها»), and for one word against one of the same lemma the shape of the change
+  («بالنية/بالنيات» → «ه>ات»). Its **recurrence** is the number of meaning groups in which its most general key occurs
+  (meaning groups, not clusters, so a saying's several clusters count once). **Stock**: recurrence of 3 or more
+  (STOCK_GROUPS; variants 2, 5 and 10 in the robustness list). 337,207 alternations, 41.6% stock; 76% of minority
+  readings are stock. 319's «بالنيات/بالنية» is stock by its shape (90 groups), «يتزوجها/ينكحها» by its lemmas (16).
+- *Meaning change.* From the two-family labels (D141-D144): an alternation's own share of `changed` where three or
+  more of its items are labelled, else its class and size's. Stock readings change the sense in 19% (6% where their
+  own pair is labelled), others in 41%.
+- *Compatibility.* The four-gamete test between every two informative sites of a family (two members or more on each
+  side) that four members or more cover both. 91% of tested informative sites conflict with at least one other; the
+  mean conflict share is 0.34.
+- *The vulgate pull.* Per member, the share of its covered family sites where it has the majority reading, centred on
+  its family's mean, against its book's date: +0.005 per century (within-family slope); by century and collection in
+  `measure.json`. Later books are not measurably closer to the majority reading.
+- *Tellingness inputs* (`telling.parquet`, 1,348,868 readings at every level): class reliability, recurrence,
+  conflict share (within the family, or the cluster for a cluster or pair site) and change rate per reading. The
+  formula that combines them is fixed on the bench (D180).
+- The development and held-out halves give the same numbers to the second decimal (`measure.json`, `by_half`).
+*Alternatives:* recurrence counted over clusters (a saying's many clusters inflate it), or over forms only (misses
+«بالنية/بالنيات» against «بالنيه/بالنيات», which differ in form but not in shape); stock as a share of the word's
+occurrences rather than a count of groups (frequent words would never be stock: the corpus's commonest alternations
+are of its commonest words); compatibility on all readings rather than majority against the rest (more pairs, but the
+four-gamete test is for binary characters).

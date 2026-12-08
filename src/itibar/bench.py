@@ -106,11 +106,24 @@ class Spec:
     retell: float = 1.0
     mu: tuple = (0.0, 0.0, 0.0)
     contam_frac: tuple = ()
+    # round 2 (v4, docs/prompts/wording2.md step 3, D179): slots. A text's words switch among a few stock
+    # alternatives (from the measured lexicon, params["stock"]) at heavy-tailed rates, `invariant` of them never;
+    # a switch can go back; the other changes (round 1's classes and passages) run at `telling` x their rates; a
+    # book written after PULL_FROM sets each switched word back to the seed's form with chance `pull` per century
+    slots: bool = False
+    invariant: float = 0.4
+    tail: float = 1.0
+    stock_rate: float = 0.01
+    telling: float = 1.0
+    pull: float = 0.0
+    alts: int = 3
+    polygenesis: bool = False      # gate 8: no switch is inherited; each line's slots switch on their own at its leaf
 
 
 WORDING_DIR = DIR / "wording"      # 3b's bench: params.json, main/ and null/ (each parquet/, truth/, out/)
 WORDING_SIBLINGS = 120
 WORDING_SPEC = Spec(version=3, contamination=0.02, recurrent=0.9, unstable=2)
+PULL_FROM = 200                    # AH: the vulgate pull acts on books written after this year (v4)
 
 
 # ---------------------------------------------------------------- params (full corpus)
@@ -358,6 +371,13 @@ class Gen:
         self.all_subs = [b for _, b in p["pairs"]["substitution"]]
         self.other_words = [w for t in p["traditions"] for w in t["seed_text"].split()]
         self.careful: dict[int, float] = {}
+        # slots (v4): token id -> (tradition, slot); per tradition and slot its rate and its alternatives as
+        # [form, token id] (the seed's form first); a switch to an alternative reuses its id, so two lines that
+        # make one switch independently share a reading, as in the texts
+        self.slot_of: dict[int, tuple[str, int]] = {}
+        self.slot_rate: dict[str, np.ndarray] = {}
+        self.slot_alts: dict[str, list[list[list]]] = {}
+        self.stock = {w: [(a, float(n)) for a, n in alts] for w, alts in p.get("stock", {}).items()}
 
     def tid(self) -> int:
         self.next_id += 1
@@ -368,6 +388,95 @@ class Gen:
         if rawi not in self.careful:
             self.careful[rawi] = float(round(math.exp(self.rng.normal(0.0, 0.7)), 4))
         return self.careful[rawi]
+
+    def set_slots(self, trad: str, toks: list[Tok]) -> None:
+        """A text's slots (v4): each seed word never switches (share `invariant`, and words with no stock
+        alternative) or switches at a rate drawn from a lognormal of sigma `tail`, scaled to mean 1 over the text's
+        switching words; its alternatives are its seed form and up to alts-1 stock forms, drawn by weight."""
+        if not self.spec.slots:
+            return
+        from itibar.text import normalize as N
+        rates = np.zeros(len(toks))
+        alts: list[list[list]] = []
+        for i, t in enumerate(toks):
+            c = N.normalize_text(t.w)
+            cand = [(a, n) for a, n in self.stock.get(c, ()) if a != c]
+            alt = [[t.w, t.id]]
+            if cand and self.rng.random() >= self.spec.invariant:
+                w = np.asarray([n for _, n in cand], dtype=float)
+                k = min(self.spec.alts - 1, len(cand))
+                pick = self.rng.choice(len(cand), size=k, replace=False, p=w / w.sum())
+                alt += [[cand[int(j)][0], self.tid()] for j in sorted(pick)]
+                rates[i] = float(np.exp(self.rng.normal(0.0, self.spec.tail)))
+            alts.append(alt)
+            for _, x in alt:
+                self.slot_of[x] = (trad, i)
+        if rates.sum() > 0:
+            rates *= (rates > 0).sum() / rates.sum()
+        self.slot_rate[trad] = rates
+        self.slot_alts[trad] = alts
+
+    def _switch(self, toks: list[Tok], factor: float, node: str, trad: str) -> None:
+        """Stock switches on one edge: Poisson(stock_rate x factor x the text's switching words), each at a word
+        drawn by its rate, to another of its alternatives (the seed's form among them)."""
+        rates = self.slot_rate.get(trad)
+        if rates is None:
+            return
+        at = [(i, self.slot_of[t.id][1]) for i, t in enumerate(toks) if t.id in self.slot_of
+              and self.slot_of[t.id][0] == trad and rates[self.slot_of[t.id][1]] > 0]
+        if not at:
+            return
+        w = np.asarray([rates[j] for _, j in at])
+        for _ in range(self.rng.poisson(self.spec.stock_rate * factor * len(at))):
+            i, j = at[int(self.rng.choice(len(at), p=w / w.sum()))]
+            alts = self.slot_alts[trad][j]
+            cur = next(k for k, (_, x) in enumerate(alts) if x == toks[i].id)
+            k = int(self.rng.choice([q for q in range(len(alts)) if q != cur]))
+            old = toks[i]
+            toks[i] = Tok(alts[k][0], alts[k][1])
+            self.mutations.append({"mid": len(self.mutations), "trad": trad, "node": node, "cls": "stock",
+                                   "slot": j, "old": [old.id], "new": [toks[i].id], "old_w": [old.w],
+                                   "new_w": [alts[k][0]], "back": k == 0})
+
+    def leaf_switch(self, toks: list[Tok], edges: int, node: str, trad: str) -> list[Tok]:
+        """Polygenesis (gate 8's bench): each switching word of a leaf's text goes to another of its forms with
+        chance 1 - exp(-stock_rate x its rate x the chain's edges), on its own, inheriting nothing."""
+        rates = self.slot_rate.get(trad)
+        if not self.spec.polygenesis or rates is None:
+            return toks
+        out = list(toks)
+        for i, t in enumerate(out):
+            sl = self.slot_of.get(t.id)
+            if sl is None or sl[0] != trad or rates[sl[1]] <= 0:
+                continue
+            if self.rng.random() < 1 - math.exp(-self.spec.stock_rate * rates[sl[1]] * edges):
+                alts = self.slot_alts[trad][sl[1]]
+                cur = next(k for k, (_, x) in enumerate(alts) if x == t.id)
+                k = int(self.rng.choice([q for q in range(len(alts)) if q != cur]))
+                out[i] = Tok(alts[k][0], alts[k][1])
+                self.mutations.append({"mid": len(self.mutations), "trad": trad, "node": node, "cls": "stock",
+                                       "slot": sl[1], "old": [t.id], "new": [alts[k][1]], "old_w": [t.w],
+                                       "new_w": [alts[k][0]], "back": k == 0})
+        return out
+
+    def pull_back(self, toks: list[Tok], year: int | None, node: str, trad: str) -> list[Tok]:
+        """The vulgate pull at the book (v4): each switched word set back to the seed's form with chance
+        pull x (year - PULL_FROM) / 100."""
+        if not self.spec.slots or self.spec.pull <= 0 or not year or year <= PULL_FROM:
+            return toks
+        pr = min(1.0, self.spec.pull * (year - PULL_FROM) / 100.0)
+        out = list(toks)
+        for i, t in enumerate(out):
+            sl = self.slot_of.get(t.id)
+            if sl is None or sl[0] != trad:
+                continue
+            seed_form, seed_id = self.slot_alts[trad][sl[1]][0]
+            if t.id != seed_id and self.rng.random() < pr:
+                out[i] = Tok(seed_form, seed_id)
+                self.mutations.append({"mid": len(self.mutations), "trad": trad, "node": node, "cls": "vulgate",
+                                       "slot": sl[1], "old": [t.id], "new": [seed_id], "old_w": [t.w],
+                                       "new_w": [seed_form], "back": True})
+        return out
 
     def set_unstable(self, trad: str, toks: list[Tok]) -> None:
         """A text's unstable places (v3): per recurrent class, a few of its seed words where that change can fall."""
@@ -406,6 +515,10 @@ class Gen:
     def mutate(self, toks: list[Tok], factor: float, node: str, trad: str) -> list[Tok]:
         from itibar.text import normalize as N
         toks = list(toks)
+        if self.spec.slots:
+            if not self.spec.polygenesis:
+                self._switch(toks, factor, node, trad)
+            factor *= self.spec.telling
         n = len(toks)
         for cls in CLASSES:
             k = self.rng.poisson(self.p["rates"][cls] * n * factor)
@@ -416,6 +529,8 @@ class Gen:
                         and self._recurrent(toks, cls, node, trad)):
                     continue
                 i = int(self.rng.integers(len(toks)))
+                if not toks[i].w:                   # a slot's empty alternative (v4): nothing to change there
+                    continue
                 rec = {"mid": len(self.mutations), "trad": trad, "node": node, "cls": cls}
                 if cls in ("substitution", "same_root", "function_word", "spelling"):
                     old = toks[i]
@@ -696,6 +811,7 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
     from itibar import grades
     gaps = {k for k, v in grades.load().placeholders.items() if v["role"] == "gap"}
     compilers = {r["book_id"]: r.get("compiler_rawi_id") for r in p["book_compilers"]}
+    year_of = {r["id"]: r.get("author_death_year") for r in p["books"]}
     compiler_rawis = {v for v in compilers.values() if v}
     H, HR, S, SR = [], [], [], []
     TV, TF = [], []
@@ -749,6 +865,7 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
             seed_toks = [Tok(w, g.tid()) for w in t["seed_text"].split()]
         seed_of[tr] = seed_toks
         g.set_unstable(tr, seed_toks)
+        g.set_slots(tr, seed_toks)
         TT.append({"tradition": tr, "role": t["role"], "partner": t.get("partner"), "drift": t.get("drift"),
                    "saying": saying_of[tr],
                    "contains": contains_of[tr], "group_id": group_of[tr], "companion": chains[0][0],
@@ -812,10 +929,17 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
             W.finish(tr, order, text_at, compiler_rawis)
         # versions at the leaves (compiler nodes); the forgeries that touch one chain
         leaf_text = {i: list(text_at[tuple(c)]) for i, c in enumerate(chains)}
+        if spec.slots:
+            # the vulgate pull at the book, then a slot's empty alternative leaves no word in the text
+            leaf_text = {i: [x for x in g.pull_back(
+                g.leaf_switch(toks, len(chains[i]) - 1, "/".join(map(str, chains[i])) + "/leaf", tr),
+                year_of.get(books[i]), "/".join(map(str, chains[i])) + "/book", tr) if x.w]
+                for i, toks in leaf_text.items()}
         if spec.null:
             # the null twin: the leaf texts shuffled among the chains, so wording carries no branch
             perm = rng.permutation(len(chains))
-            leaf_text = {i: list(text_at[tuple(chains[int(perm[i])])]) for i in range(len(chains))}
+            base = leaf_text
+            leaf_text = {i: list(base[int(perm[i])]) for i in range(len(chains))}
         claimed = {i: list(c) for i, c in enumerate(chains)}
         if forgery == "copy_branch":
             tops = defaultdict(list)
@@ -1046,10 +1170,13 @@ def generate(seed: int | None = None, parquet_dir: Path = PARQUET, truth_dir: Pa
                "old": pa.list_(pa.int64()), "new": pa.list_(pa.int64()), "old_w": pa.string(), "new_w": pa.string()}
     if spec.version >= 3:
         mschema.update(recurrent=pa.bool_(), source=pa.string())
+    if spec.slots:
+        mschema.update(slot=pa.int64(), back=pa.bool_())
     _write(truth_dir / "mutations.parquet", [{"mid": m["mid"], "tradition": m["trad"], "node": m["node"],
            "cls": m["cls"], "old": m.get("old", []), "new": m.get("new", []),
            "old_w": " ".join(m.get("old_w", []) or []), "new_w": " ".join(m.get("new_w", []) or []),
-           "recurrent": bool(m.get("recurrent")), "source": m.get("source")} for m in g.mutations], mschema)
+           "recurrent": bool(m.get("recurrent")), "source": m.get("source"), "slot": m.get("slot"),
+           "back": m.get("back")} for m in g.mutations], mschema)
     _write(truth_dir / "narrators.parquet", [{"rawi_id": r, "carefulness": c} for r, c in sorted(g.careful.items())],
            {"rawi_id": pa.int64(), "carefulness": pa.float64()})
     _write(truth_dir / "traditions.parquet", TT, {"tradition": pa.string(), "role": pa.string(),
@@ -1454,9 +1581,55 @@ def wording(null: bool = False, text_layer: bool = True) -> dict:
     return res
 
 
+WORDING2_DIR = DIR / "wording2"    # round 2's bench (v4, D179): params.json, spec.json, main/, null/, stock/
+
+
+def wording2_params() -> dict:
+    """Round 2's bench params: 3b's (bench/wording/params.json, unchanged) with the stock table for its seeds' words
+    from the corpus lexicon (`itibar.wording2.worlds2.stock_table`)."""
+    from itibar.text import normalize as N
+    from itibar.wording2 import worlds2
+    p = json.loads((WORDING_DIR / "params.json").read_text(encoding="utf-8"))
+    words = {N.normalize_text(w) for t in p["traditions"] for w in t["seed_text"].split()}
+    p["stock"] = worlds2.stock_table(words)
+    p["version"] = 4
+    p["note"] = (p.get("note", "") + "; v4 (round 2): stock alternatives from out/wording2/lexicon.parquet").lstrip("; ")
+    WORDING2_DIR.mkdir(parents=True, exist_ok=True)
+    (WORDING2_DIR / "params.json").write_text(_dump(p), encoding="utf-8")
+    return {"traditions": len(p["traditions"]), "stock_words": len(p["stock"]), "seed_words": len(words)}
+
+
+def wording2_spec(kind: str = "main") -> Spec:
+    """Round 2's bench spec: 3b's (honest contamination 2%, 120 siblings, the five forgeries) with the slot model at
+    the chain-blind fit's values (bench/wording2/spec.json); round 1's recurrent places off (the slots carry the
+    homoplasy). `null`: the null twin; `stock`: gate 8's bench, where stock switches are the only change and arise
+    in every line on its own (polygenesis), so the wording carries no branch."""
+    from dataclasses import replace
+    v = json.loads((WORDING2_DIR / "spec.json").read_text(encoding="utf-8"))["slots"]
+    sp = replace(WORDING_SPEC, version=4, recurrent=0.0, slots=True, invariant=float(v["invariant"]),
+                 tail=float(v["tail"]), stock_rate=float(v["stock_rate"]), telling=float(v["telling"]),
+                 pull=float(v["pull"]), alts=int(v["alts"]), retell=float(v["retell"]))
+    if kind == "null":
+        sp = replace(sp, null=True)
+    elif kind == "stock":
+        sp = replace(sp, telling=0.0, retell=0.0, contamination=0.0, polygenesis=True)
+    return sp
+
+
+def wording2(kind: str = "main", text_layer: bool = True) -> dict:
+    """Round 2's bench (v4) -> bench/wording2/<main|null|stock>/{parquet, truth, out} (not committed)."""
+    d = WORDING2_DIR / kind
+    res = generate(parquet_dir=d / "parquet", truth_dir=d / "truth", params_path=WORDING2_DIR / "params.json",
+                   spec=wording2_spec(kind))
+    if text_layer:
+        run_text_layer(d / "parquet", d / "out")
+    return res
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="itibar.bench")
-    ap.add_argument("cmd", choices=["params", "generate", "run", "evaluate", "all", "wording-params", "wording"])
+    ap.add_argument("cmd", choices=["params", "generate", "run", "evaluate", "all", "wording-params", "wording",
+                                    "wording2-params", "wording2"])
     a = ap.parse_args(argv)
     if a.cmd == "params":
         print(params())
@@ -1465,6 +1638,11 @@ def main(argv=None) -> None:
     if a.cmd == "wording":
         print(wording(False))
         print(wording(True))
+    if a.cmd == "wording2-params":
+        print(wording2_params())
+    if a.cmd == "wording2":
+        for kind in ("main", "null", "stock"):
+            print(kind, wording2(kind))
     if a.cmd in ("generate", "all"):
         print(generate())
     if a.cmd in ("run", "all"):
