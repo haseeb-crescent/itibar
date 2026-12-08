@@ -1993,3 +1993,26 @@ the corpus lies against the worlds).
 fixed before the result, and the honest worlds are the comparison that matters); scoring a refined instrument check
 or lowering the 75% entry share so the gold cases place (rejected: both were frozen before the run, and changing them
 after the result is exactly what the plan forbids).
+
+## Count only the differences that tell (`docs/prompts/wording2.md`; 3b round 2; D174–)
+
+Round 2 is a second round of 3b, prompted by round 1's failed checks (the predictive check, the instrument check,
+the gold cases and the fidelity gate's weak recovery; `reports/wording.md`). Round 1's plan and report are the
+preregistered record and are not edited. Round 2 keeps round 1's predictions and decision rules for Q1–Q6, rebuilds
+the instrument and the simulator, fixes the text layer, adds Q7 and the slot map with predictions of their own, and
+confirms once on a held-out half of the corpus.
+
+**D174. The split, before anything else.** Every meaning group of the source (`meaning_groups.parquet`, 20,745) goes
+to the development half or the held-out half by a keyed hash of its id: blake2b with the committed seed (20261208,
+`config/wording2.yaml`) as the key, the first eight bytes as an integer, even to development, odd to held out
+(`itibar.wording2.split`). The groups of the gold cases go to the held-out half by rule: 319 (ʿUmar's «إنما الأعمال
+بالنيات», the worked example), 112 and 6898 («وجعلت تربتها لنا طهورا»), 177 («أسبغوا الوضوء») and 50 (Ibn Masʿūd's
+tashahhud). Result: 10,294 groups in development and 10,451 held out; in round 1's text layer, 39,058 and 36,606
+reports, 231,364 and 211,398 report versions. The split is committed before the text-layer fixes, which the brief's
+order of commits puts first, because rule 3 says the split comes before anything else, and because it depends only on
+source group ids, never on the text layer. Chain-blind work (the text layer, the slot measurements, the simulator's
+fit) may read both halves; chain-aware code (anything that sets wording against chains) reads the development half
+until the one confirmation run. *Alternatives:* a permutation of the sorted group ids (moves every assignment when a
+group is added); splitting by text cluster (clusters move when the text layer is rebuilt, and two clusters of one
+meaning group would fall in different halves); stratifying by size (not asked for; the halves are already balanced
+in reports and versions).

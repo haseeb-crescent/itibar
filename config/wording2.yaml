@@ -1,0 +1,14 @@
+# 3b round 2: count only the differences that tell (docs/prompts/wording2.md; reports/wording2_predictions.md;
+# DECISIONS D174-). Round 1's settings stay in config/wording.yaml and are not changed.
+
+# The split (rule 3 of the brief), committed before anything else: every meaning group of the source goes to the
+# development half or the held-out half by a keyed hash of its id with this seed (blake2b, key = the seed; the first
+# eight bytes as an integer, even = development, odd = held out). The groups of the gold cases go to the held-out
+# half by rule, so no development work can tune to them.
+split_seed: 20261208
+split_forced_held_out:
+  319: "ʿUmar, «إنما الأعمال بالنيات» (report 319, the worked example)"
+  112: "«وجعلت تربتها لنا طهورا» (Abū Mālik al-Ashjaʿī's line)"
+  6898: "«وجعلت تربتها لنا طهورا» (the same saying's second group)"
+  177: "«أسبغوا الوضوء» (Abū Hurayra)"
+  50: "the end of Ibn Masʿūd's tashahhud (Zuhayr b. Muʿāwiya's line)"
