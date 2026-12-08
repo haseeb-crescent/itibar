@@ -620,11 +620,13 @@ def main(argv=None) -> None:
             return
         r = draws(a.set)
     elif a.cmd == "run":
+        if a.set in CHAIN_SETS:                 # before the draws file is read: none is written when the check fails
+            _guard(CHAIN_SETS[a.set], a.confirm)
+            if not chain_blind_passed():
+                print("the chain-blind check (step 3) did not pass: no chain-aware world is run (§7)")
+                return
         info = set_info(a.set)
         _guard(info["half"], a.confirm)
-        if info["chain"] and not chain_blind_passed():
-            print("the chain-blind check (step 3) did not pass: no chain-aware world is run (§7)")
-            return
         if a.set == "variants":                 # §7: the variants run only if the held-out predictive check passed
             pp = DIR / "posterior.json"
             if not (pp.exists() and json.loads(pp.read_text(encoding="utf-8")).get("ppc", {}).get("passed")):

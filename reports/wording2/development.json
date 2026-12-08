@@ -1,0 +1,448 @@
+{
+ "half": "development",
+ "status": "exploratory: the half the instrument was built on; nothing here is scored",
+ "run": {
+  "nodes": 59250,
+  "testable": 8797,
+  "reports": 29998,
+  "versions": 163982,
+  "entries": 63147,
+  "narrators_ranked": 1320,
+  "strands": {
+   "opportunities": 52640,
+   "mean_narrators": 1.674772036474164,
+   "share_single": 0.6366071428571428
+  }
+ },
+ "headline": {
+  "pass_below": 0.3685961410512309,
+  "pass_companion": 0.5365457498646453,
+  "V": 0.38548998375744453,
+  "G": 104.0,
+  "flagged": 0.057355204086488885,
+  "rho": -0.01784614905731345,
+  "cl_ratio": 0.5594175590940036,
+  "nested": 0.13290139924865246
+ },
+ "predictions": [
+  {
+   "question": "Q1",
+   "part": "below the common link",
+   "account": "S-J, R, C",
+   "claim": "pass share materially above 5% and RC >= 0.80",
+   "score": "unclear",
+   "n": 3227,
+   "would_be": null
+  },
+  {
+   "question": "Q1",
+   "part": "below the common link",
+   "account": "S-C",
+   "claim": "RC < 0.50",
+   "score": "unclear",
+   "n": 3227,
+   "would_be": null
+  },
+  {
+   "question": "Q1",
+   "part": "at the companion",
+   "account": "S",
+   "claim": "pass share at most the heavy anchors' 97.5th percentile, and RC < 0.50",
+   "score": "unclear",
+   "n": 1847,
+   "would_be": null
+  },
+  {
+   "question": "Q1",
+   "part": "at the companion",
+   "account": "R",
+   "claim": "RC >= 0.80, and no material difference trusted against distrusted",
+   "score": "not met",
+   "n": 558,
+   "would_be": null
+  },
+  {
+   "question": "Q1",
+   "part": "at the companion",
+   "account": "C",
+   "claim": "RC >= 0.80 where every branch is trusted, and materially lower where a branch is distrusted",
+   "score": "unclear",
+   "n": 558,
+   "would_be": null
+  },
+  {
+   "question": "Q2",
+   "part": "",
+   "account": "S",
+   "claim": "V / V_R <= 0.50, and G below 100 years",
+   "score": "not met",
+   "n": 1513,
+   "would_be": null
+  },
+  {
+   "question": "Q2",
+   "part": "",
+   "account": "R",
+   "claim": "V / V_R >= 0.80, and G at least 100 years",
+   "score": "unclear",
+   "n": 1513,
+   "would_be": null
+  },
+  {
+   "question": "Q2",
+   "part": "",
+   "account": "C",
+   "claim": "where the companion-level branches are all trusted, V / V_R >= 0.80 and G at least 100 years",
+   "score": "unclear",
+   "n": 296,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "worlds",
+   "account": "S",
+   "claim": "overall rate's posterior median >= 20% and trusted rate's >= 15%",
+   "score": "unclear",
+   "n": 1000,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "worlds",
+   "account": "R",
+   "claim": "overall rate's upper bound <= 10%, and trusted and distrusted within 5 points",
+   "score": "unclear",
+   "n": 1000,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "worlds",
+   "account": "C",
+   "claim": "trusted rate's upper bound <= 10%; distrusted materially higher and at least twice the trusted",
+   "score": "unclear",
+   "n": 1000,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "dives",
+   "account": "S",
+   "claim": "materially higher among trusted and distrusted carriers alike",
+   "score": "too few",
+   "n": 60,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "dives",
+   "account": "R",
+   "claim": "no material difference",
+   "score": "not met",
+   "n": 453,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "dives",
+   "account": "C",
+   "claim": "materially higher among distrusted carriers; no material difference among trusted",
+   "score": "too few",
+   "n": 60,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "late companions",
+   "account": "S",
+   "claim": "materially higher",
+   "score": "unclear",
+   "n": 8477,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "late companions",
+   "account": "R",
+   "claim": "no material difference",
+   "score": "unclear",
+   "n": 8477,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "late companions",
+   "account": "C",
+   "claim": "materially higher where the class-e line is distrusted; no material difference where trusted",
+   "score": "not met",
+   "n": 1507,
+   "would_be": null
+  },
+  {
+   "question": "Q3",
+   "part": "mixed versions",
+   "account": "C",
+   "claim": "materially higher (distrusted minus trusted carriers)",
+   "score": "not measured",
+   "n": 4005,
+   "would_be": "not met"
+  },
+  {
+   "question": "Q4",
+   "part": "",
+   "account": "S",
+   "claim": "no material relation (rho inside +-0.10); precision terms and honesty terms no material difference",
+   "score": "not scored (gate 7)",
+   "n": 152,
+   "would_be": "unclear"
+  },
+  {
+   "question": "Q4",
+   "part": "",
+   "account": "C",
+   "claim": "rho >= 0.10 with its interval above 0; the mean rate rising trusted -> middle -> distrusted (each step >= 1.10); precision terms materially higher; honesty terms materially higher",
+   "score": "not scored (gate 7)",
+   "n": 152,
+   "would_be": "not met"
+  },
+  {
+   "question": "Q5",
+   "part": "",
+   "account": "S",
+   "claim": "common-link ratio materially above 1, and materially higher in law than in the rest",
+   "score": "not met",
+   "n": 2743,
+   "would_be": null
+  },
+  {
+   "question": "Q5",
+   "part": "",
+   "account": "R",
+   "claim": "common-link ratio with no material difference from 1",
+   "score": "not met",
+   "n": 5647,
+   "would_be": null
+  },
+  {
+   "question": "Q5",
+   "part": "",
+   "account": "C",
+   "claim": "common-link ratio materially below 1, and distrusted ratio materially above 1",
+   "score": "not met",
+   "n": 5647,
+   "would_be": null
+  },
+  {
+   "question": "Q6",
+   "part": "",
+   "account": "S",
+   "claim": "nested is the majority over all pairs",
+   "score": "not met",
+   "n": 36734,
+   "would_be": null
+  },
+  {
+   "question": "Q6",
+   "part": "",
+   "account": "R",
+   "claim": "nested is the minority, and trusted and distrusted lines show no material difference",
+   "score": "met",
+   "n": 19262,
+   "would_be": null
+  },
+  {
+   "question": "Q6",
+   "part": "",
+   "account": "C",
+   "claim": "nested is the minority for trusted lines and materially higher for distrusted lines",
+   "score": "not met",
+   "n": 19262,
+   "would_be": null
+  },
+  {
+   "question": "Q7",
+   "part": "",
+   "account": "C",
+   "claim": "wording men: R materially below 1 (at most 0.90, interval below 1) and the meaning-changing share materially lower (at most -5 points, interval below 0)",
+   "score": "not met",
+   "n": 19,
+   "would_be": null
+  },
+  {
+   "question": "Q7",
+   "part": "",
+   "account": "S",
+   "claim": "no relation: R with no material difference from 1 for both lists (interval inside 0.90-1.10)",
+   "score": "unclear",
+   "n": 18,
+   "would_be": null
+  },
+  {
+   "question": "Q7",
+   "part": "",
+   "account": "R",
+   "claim": "none",
+   "score": "none",
+   "n": 0,
+   "would_be": null
+  }
+ ],
+ "Q7": {
+  "wording": {
+   "listed": 21,
+   "measured": 20,
+   "with_peers": 20,
+   "R": {
+    "point": 0.876913524237201,
+    "lo": 0.7432726632287109,
+    "hi": 1.0177546033761544,
+    "n": 20
+   },
+   "R_stock": {
+    "point": 0.8860113200231805,
+    "lo": 0.7607960683134835,
+    "hi": 1.0273617007359173,
+    "n": 20
+   },
+   "R_telling": {
+    "point": 1.0036532835626262,
+    "lo": 0.8584975182422603,
+    "hi": 1.1771037328499157,
+    "n": 20
+   },
+   "dm": {
+    "point": -0.00048231319579517863,
+    "lo": -0.010392165865851897,
+    "hi": 0.011087439244790533,
+    "n": 19
+   },
+   "peers_median": 35.0
+  },
+  "meaning": {
+   "listed": 18,
+   "measured": 18,
+   "with_peers": 18,
+   "R": {
+    "point": 0.9838163200678814,
+    "lo": 0.8328828275037601,
+    "hi": 1.169583210944867,
+    "n": 18
+   },
+   "R_stock": {
+    "point": 1.0016078694385486,
+    "lo": 0.8400307877002052,
+    "hi": 1.1955961228545107,
+    "n": 18
+   },
+   "R_telling": {
+    "point": 0.9829681798094992,
+    "lo": 0.8684071692221503,
+    "hi": 1.108611607771059,
+    "n": 18
+   },
+   "dm": {
+    "point": -0.00010916802942126842,
+    "lo": -0.009585475803527501,
+    "hi": 0.007157332366925023,
+    "n": 18
+   },
+   "peers_median": 53.0
+  },
+  "wording_over_meaning": {
+   "point": 0.8913386638846321,
+   "lo": 0.6909441852947237,
+   "hi": 1.1198272423014086,
+   "n": 18
+  }
+ },
+ "slot_map": {
+  "pairs": 2326,
+  "frame_positions": 24871,
+  "slot_positions": 16379,
+  "left_out_sites": 2929,
+  "frame_agreement": 0.9493787945800329,
+  "slot_agreement": 0.7671408510898101,
+  "gap": 0.18223794349022282,
+  "by_class": {
+   "distrusted/distrusted": {
+    "pairs": 5,
+    "frame_positions": 26,
+    "slot_positions": 5,
+    "left_out_sites": 0,
+    "frame_agreement": 0.9615384615384616,
+    "slot_agreement": 0.8,
+    "gap": 0.16153846153846152
+   },
+   "distrusted/middle": {
+    "pairs": 38,
+    "frame_positions": 395,
+    "slot_positions": 304,
+    "left_out_sites": 49,
+    "frame_agreement": 0.9063291139240506,
+    "slot_agreement": 0.7236842105263158,
+    "gap": 0.18264490339773476
+   },
+   "distrusted/trusted": {
+    "pairs": 135,
+    "frame_positions": 1480,
+    "slot_positions": 699,
+    "left_out_sites": 153,
+    "frame_agreement": 0.9547297297297297,
+    "slot_agreement": 0.7381974248927039,
+    "gap": 0.2165323048370258
+   },
+   "middle/middle": {
+    "pairs": 82,
+    "frame_positions": 934,
+    "slot_positions": 719,
+    "left_out_sites": 143,
+    "frame_agreement": 0.9486081370449678,
+    "slot_agreement": 0.7746870653685675,
+    "gap": 0.17392107167640036
+   },
+   "middle/trusted": {
+    "pairs": 437,
+    "frame_positions": 4953,
+    "slot_positions": 3320,
+    "left_out_sites": 438,
+    "frame_agreement": 0.9378154653745205,
+    "slot_agreement": 0.7530120481927711,
+    "gap": 0.18480341718174942
+   },
+   "trusted/trusted": {
+    "pairs": 1629,
+    "frame_positions": 17083,
+    "slot_positions": 11332,
+    "left_out_sites": 2146,
+    "frame_agreement": 0.9532868934027982,
+    "slot_agreement": 0.7737380868337451,
+    "gap": 0.17954880656905303
+   }
+  },
+  "prediction": {
+   "claim": "frame agreement >= 0.95 and slot agreement at least 0.10 below it",
+   "value": false,
+   "score": "not met"
+  }
+ },
+ "instrument_check": {
+  "notes": 5660,
+  "testable": 906,
+  "agreement": 0.31125827814569534,
+  "agreement_ci": [
+   0.281958826412734,
+   0.3421515681878207
+  ],
+  "swapped": 0.0684326710816777,
+  "margin": 0.24282560706401765,
+  "passed": false
+ },
+ "telling_case": {
+  "report_id": "c144-314100-5680",
+  "node": "5680/7112/6796/6811",
+  "name": "ابن إسحاق القرشي",
+  "versions": 9,
+  "branches": 3,
+  "p": 0.031
+ }
+}
