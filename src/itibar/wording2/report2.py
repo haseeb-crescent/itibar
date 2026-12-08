@@ -519,7 +519,69 @@ def results(I: Inputs) -> str:
                                                    "All the held-out scores in one table")
 
 
-PLAIN_READING = ""   # written after the held-out run (step 6)
+# Written after the one held-out run (step 6), by hand, from the numbers above; each piece follows what it reads.
+PLAIN_READING = {
+    "findings": (
+        "*The paragraphs below were written after the held-out run, reading the numbers in this report.*\n\n"
+        "**What round 2 finds.** Weighing each difference by how much it tells barely moves the node test. On the "
+        "held-out half 51.4% of testable nodes pass at the companion and 36.0% below the common link; counted "
+        "unweighted, as round 1 did, 51.6% and 36.3%; round 1 on all data, 52.7% and 36.6%. The stock swaps were "
+        "not what made nodes pass or fail: the words follow the chains about as often as round 1 found, far more "
+        "often than the 5% that unrelated wording and chains would give. Where the weights matter is in the "
+        "versions that sit with another line's wording: 7.8% unweighted, 5.5% weighted, against 5.7% for honest "
+        "versions on the bench. Stock choices shared across lines had made some versions look as if they came "
+        "from another line.\n\n"
+        "How far the corpus falls short of honest transmission is still not measured. The slot simulator could not "
+        "reproduce the corpus's texts even before any chain was involved (§4): the corpus has more variation that "
+        "is shared within one family of versions and that conflicts with the history of other places in the text "
+        "than a model of stock slots and rare telling changes produces. So no world was run with chains, and every "
+        "prediction that needs one is unclear, as in round 1.\n\n"
+        "**Q7.** Both lists vary less than their peers: the men the sources say kept the exact words introduce "
+        "about 17% less new variation per opportunity than narrators of their generation and region (R 0.84 "
+        "[0.69, 1.00]), and the men they say transmitted by the meaning about 15% less (0.85 [0.75, 0.98]). The "
+        "two lists do not differ from each other (0.98 [0.75, 1.27]), nor in the share of their changes that "
+        "alter the meaning. The critics' prediction (wording men vary less, and less in meaning) and the "
+        "skeptic's (no relation for either list) are both not met. One reading is that being named in these "
+        "chapters at all goes with careful transmission, whichever practice a man is said to have followed; the "
+        "practice itself does not show in the texts. Under round 1's credit rule the skeptic's prediction becomes "
+        "unclear (§15).\n\n"
+        "**The slot map.** Between independent lines (two student lines of the same narrator), the frame of a "
+        "saying agrees in 96.1% of positions and the slots in 76.5%. The frame is stable and the variation sits "
+        "in a few places that switch among stock forms, as transmission by meaning predicts; the prediction is "
+        "met on the held-out half. On the development half the frame agreed in 94.9%, just under the 95% the "
+        "prediction asked, so the margin is thin.\n\n"
+        "**The gold cases.** «أسبغوا الوضوء» comes out as al-Khaṭīb said: on the line through Abū Qaṭan and "
+        "Shabāba from Shuʿba both versions have the words inside the Prophet's speech, and none of the other 21 "
+        "versions of Abū Hurayra's report that have the words does. «تربتها» is found on Abū Mālik's line but in 58% of the versions "
+        "below his node, short of the 75% an entry needs (as in round 1). The end of Ibn Masʿūd's tashahhud is "
+        "inside the Prophet's words in 9 of the 10 versions on Zuhayr's line, but also in 3 of the 4 others, so "
+        "the named line does not stand apart.\n\n"
+        "**Against the three accounts.** On the held-out half the skeptic's account (S) has no prediction met and "
+        "4 not met, real transmission (R) 2 met and 3 not met, the classical critics' (C) none met and 4 not met; "
+        "the rest are unclear, too few or not scored. R's two are the same as in round 1: the lines of late "
+        "companions sit inside another companion's wording only slightly more often than other lines (+3.3 "
+        "points, less than the plan counts as material), and different companions' versions are mostly "
+        "independent (13.7% nested), with no material difference by the critics' ratings. No account fits as it "
+        "was stated."),
+    "319": (
+        "Nine of the ten readings held by the most versions below Yaḥyā are stock swaps: alternations that recur "
+        "in 90 to 7,859 unrelated sayings, weighing 0.17 to 0.41 against a mean of 1. Each is spread over 7 to 15 "
+        "of his student lines, and of the lines with two or more versions at most two hold any of them in every "
+        "version. These are the choices narrators made again and again, in this saying and in others. Weighing "
+        "them down leaves almost nothing that could sort Yaḥyā's students' versions by line, and his node still "
+        "does not pass (p = 0.974; round 1, 0.853). For this saying the words below Yaḥyā neither confirm nor "
+        "contradict that his students received it from him separately; they look like a short text whose few "
+        "variable places were filled with stock forms by many hands."),
+    "telling": (
+        "The report is Ibn Masʿūd's reciting Sūrat al-Nisāʾ to the Prophet. The verse he stopped at, «فكيف إذا "
+        "جئنا من كل أمة بشهيد», is quoted in every covered version on three of al-Thawrī's student lines "
+        "(al-Firyābī, Wakīʿ, Yaḥyā al-Qaṭṭān) and in neither version on Muʿāwiya b. Hishām's line. Words like "
+        "these are rarely dropped or added the same way twice, so the versions that share the presence or the "
+        "absence most likely share a source; but both versions on Muʿāwiya's line are al-Tirmidhī's, so the words "
+        "show that the line differs, not whether Muʿāwiya or al-Tirmidhī shortened it. The swap «عيناه» against "
+        "«وعيناه» crosses the lines (Wakīʿ's line has «وعيناه», al-Qaṭṭān's has both). It is the kind of "
+        "difference anyone could make, and it says nothing about who learned from whom."),
+}
 
 
 def telling_case(tc: dict) -> str:
@@ -578,12 +640,16 @@ def plain(I: Inputs) -> str:
         "added that changes the sense, a clause dropped, a phrase in another order: these rarely happen twice "
         "the same way, so two versions sharing one most likely share a source. Round 1 counted both alike. Round 2 "
         "weighs each difference by how much it tells, measured from the texts alone.")
+    if PLAIN_READING.get("findings"):
+        parts.append(PLAIN_READING["findings"])
     if s.get("readings_319"):
         parts.append(readings_319(s["readings_319"]))
+        if PLAIN_READING.get("319"):
+            parts.append(PLAIN_READING["319"])
     if s.get("telling_case"):
         parts.append(telling_case(s["telling_case"]))
-    if PLAIN_READING:
-        parts.append(PLAIN_READING)
+        if PLAIN_READING.get("telling"):
+            parts.append(PLAIN_READING["telling"])
     return "\n\n".join(parts)
 
 
