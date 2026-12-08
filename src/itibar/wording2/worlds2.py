@@ -58,15 +58,16 @@ BOX = {"invariant": (0.0, 0.95, "lin"), "tail": (0.0, 3.0, "lin"), "stock_rate":
        "alts": (2.0, 5.0, "int")}
 N_COARSE, N_REFINE, N_CHECK = 64, 64, 50
 REFINE_SPAN = 0.25                   # the refine box: the emulator's best +- this share of the coarse box per parameter
-KEEP_FIT = 20                        # ABC on the fit worlds: the nearest 20, local-linear adjusted
+N_CAND, N_POST = 200_000, 1000     # the emulator posterior: candidates in the box, and the points kept from it
 # what the fit and the check compare (measure.SUMMARIES; the counts beside them are not summaries)
 FIT = M.SUMMARIES
 
 
 # ---------------------------------------------------------------- the sample (structure only)
 
-def half_clusters(half: str) -> list[str]:
-    u = pq.read_table(paths.OUT_DIR / "units.parquet", columns=["cluster_id", "group_id"]).to_pandas().dropna()
+def half_clusters(half: str, out_dir: Path | None = None) -> list[str]:
+    u = pq.read_table((out_dir or paths.OUT_DIR) / "units.parquet",
+                      columns=["cluster_id", "group_id"]).to_pandas().dropna()
     a = SP.assignment()
     hf = dict(zip(a["group_id"].astype(int), a["half"]))
     u = u.drop_duplicates("cluster_id")
@@ -210,7 +211,9 @@ def one(name: str, th: dict, half: str, workers: int = 2, keep: bool = False, st
     s = M.summaries(d / "out", None, stock if stock is not None else corpus_stock(), books_dir=paths.OUT_DIR)
     mut = pd.read_parquet(d / "truth" / "mutations.parquet", columns=["cls"]) \
         if (d / "truth" / "mutations.parquet").exists() else pd.DataFrame({"cls": []})
-    out = {"name": name, "seed": seed, **th, **{k: v for k, v in s.items() if not k.startswith("_")},
+    # the summaries follow theta and `pull` is both a parameter and a summary: the row's `pull` is the summary, and
+    # theta is kept whole under its own key (D179)
+    out = {"name": name, "seed": seed, **th, **{k: v for k, v in s.items() if not k.startswith("_")}, "theta": th,
            "mutations": {k: int(v) for k, v in mut["cls"].value_counts().items()}, "world": g.get("world", {})}
     if chain:
         out.update(chain_summaries(d, workers))
@@ -309,9 +312,19 @@ def draws(which: str) -> dict:
         U = lhs(N_REFINE, SEED + 12, lo, hi)
         out = {"set": "refine", "centre": f["best"], "span": REFINE_SPAN, "seed": SEED + 12,
                "worlds": [{"name": f"refine_{k:03d}", **_from_unit(u)} for k, u in enumerate(U)]}
+    elif which == "refine2":
+        # the first refine box was centred by the coarse emulator before the `pull` clash was found (D179); this one
+        # is centred by the corrected emulator over the coarse and refine worlds
+        f = json.loads((DIR / "fit.json").read_text(encoding="utf-8"))
+        c = _to_unit(f["best"])
+        lo, hi = np.clip(c - REFINE_SPAN, 0, 1), np.clip(c + REFINE_SPAN, 0, 1)
+        U = lhs(N_REFINE, SEED + 13, lo, hi)
+        out = {"set": "refine2", "centre": f["best"], "span": REFINE_SPAN, "seed": SEED + 13,
+               "from": f"fit.json over {f['worlds']} worlds (coarse and refine)",
+               "worlds": [{"name": f"refine2_{k:03d}", **_from_unit(u)} for k, u in enumerate(U)]}
     elif which == "check":
         f = json.loads((DIR / "fit.json").read_text(encoding="utf-8"))
-        out = {"set": "check", "from": "fit.json (ABC on the coarse and refine worlds)",
+        out = {"set": "check", "from": f"fit.json (the emulator posterior over {f['worlds']} worlds)",
                "worlds": [{"name": f"check_{k:03d}", **th} for k, th in enumerate(f["check_draws"])]}
     elif which in CHAIN_SETS:
         out = chain_draws(which)
@@ -409,65 +422,78 @@ def _scale(S: np.ndarray) -> np.ndarray:
     return np.where(mad > 0, mad, np.where(sd > 0, sd, 1.0))
 
 
+def thetas(w: pd.DataFrame) -> pd.DataFrame:
+    """The slot parameters of each world, from its committed draws (a row's own `pull` is the summary of that name;
+    rows written since keep theta whole as well)."""
+    by = {}
+    for f in DRAWS.glob("*.json"):
+        for x in json.loads(f.read_text(encoding="utf-8")).get("worlds", []):
+            by[x["name"]] = x
+    rows = []
+    for name, th in zip(w["name"], w["theta"] if "theta" in w else [None] * len(w)):
+        src = th if isinstance(th, dict) else by[name]
+        rows.append({k: src[k] for k in BOX})
+    return pd.DataFrame(rows, index=w.index)
+
+
 def fit(stage: str = "all") -> dict:
-    """The emulator (ridge regression of each summary on the parameters' quadratic terms) over the worlds run so far,
-    its best point in the box (the refine box's centre, after the coarse set); then, after the refine set, rejection
-    ABC (the nearest KEEP_FIT worlds by the scaled distance, local-linear adjusted) and N_CHECK draws from it for the
-    predictive check."""
+    """The emulator (ridge regression of each summary, on the fit's scale, on the parameters' quadratic terms) over
+    the worlds run so far, and its best point in the box (the refine box's centre, after the coarse set). After the
+    refine set, the posterior: over N_CAND points of the box (uniform prior, a Latin hypercube), each weighted by the
+    emulator's synthetic likelihood, exp(-1/2 sum_j z_j^2 / v_j), with z_j the predicted difference from the corpus
+    in summary j and v_j the emulator's residual variance there (world-to-world noise and the emulator's own error);
+    N_POST points resampled by weight, and N_CHECK of them drawn for the predictive check (D179)."""
     real_ = json.loads((DIR / f"real_{SP.DEV}.json").read_text(encoding="utf-8"))
-    sets = ["coarse"] if stage == "coarse" else ["coarse", "refine"]
+    sets = ["coarse"] if stage == "coarse" else ["coarse", "refine", "refine2"]
     w = pd.concat([read_set(s) for s in sets], ignore_index=True)
     cols = [c for c in FIT if c in w and np.isfinite(real_.get(c, np.nan)) and w[c].notna().all()]
     S = w[cols].to_numpy(float)
     s0 = np.asarray([real_[c] for c in cols], float)
     sc = _scale(S)
-    U = np.stack([_to_unit(r) for r in w[list(BOX)].to_dict("records")])
+    U = np.stack([_to_unit(r) for r in thetas(w).to_dict("records")])
     X = _features(U)
     lam = 1e-3 * len(U)
     B = np.linalg.solve(X.T @ X + lam * np.eye(X.shape[1]), X.T @ ((S - s0) / sc))
     resid = (S - s0) / sc - X @ B
     r2 = 1 - resid.var(axis=0) / np.maximum(((S - s0) / sc).var(axis=0), 1e-12)
-    cand = lhs(200_000, SEED + 21)
+    v = (resid ** 2).sum(axis=0) / max(1, len(U) - X.shape[1])
+    cand = lhs(N_CAND, SEED + 21)
     pred = _features(cand) @ B
     dist = np.sqrt((pred ** 2).sum(axis=1))
     best = _from_unit(cand[int(np.argmin(dist))])
     d_world = np.sqrt((((S - s0) / sc) ** 2).sum(axis=1))
     out = {"stage": stage, "worlds": int(len(w)), "summaries": cols, "scale": dict(zip(cols, sc.tolist())),
            "real": dict(zip(cols, s0.tolist())), "emulator_r2": dict(zip(cols, r2.tolist())),
+           "emulator_resid_sd": dict(zip(cols, np.sqrt(v).tolist())),
            "best": best, "best_predicted_distance": float(dist.min()),
+           "best_predicted": dict(zip(cols, (s0 + pred[int(np.argmin(dist))] * sc).tolist())),
            "nearest_world": {"name": w.loc[int(np.argmin(d_world)), "name"], "distance": float(d_world.min()),
                              **{c: float(w.loc[int(np.argmin(d_world)), c]) for c in cols}}}
     if stage == "coarse":
         (DIR / "fit_coarse.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8")
         return out
-    k = min(KEEP_FIT, len(w))
-    idx = np.argsort(d_world)[:k]
-    h = d_world[idx].max() or 1.0
-    wt = 1 - (d_world[idx] / h) ** 2
-    Xs = (S[idx] - s0) / sc
-    Xd = np.column_stack([np.ones(k), Xs])
-    sw = np.sqrt(np.maximum(wt, 0))
-    post = np.empty((k, len(BOX)))
-    for j in range(len(BOX)):
-        y = U[idx, j]
-        beta, *_ = np.linalg.lstsq(Xd * sw[:, None], y * sw, rcond=None)
-        post[:, j] = np.clip(y - Xs @ beta[1:], 0, 1)
+    ll = -0.5 * (pred ** 2 / v).sum(axis=1)
+    wt = np.exp(ll - ll.max())
+    wt = wt / wt.sum()
+    ess = float(1.0 / (wt ** 2).sum())
     rng = np.random.default_rng(SEED + 31)
-    pick = rng.choice(k, size=N_CHECK, replace=True, p=wt / wt.sum()) if wt.sum() > 0 else rng.choice(k, N_CHECK)
-    check = [_from_unit(post[i]) for i in pick]
+    keep = rng.choice(len(cand), size=N_POST, replace=True, p=wt)
+    check = [_from_unit(cand[i]) for i in keep[:N_CHECK]]     # the first N_CHECK of the weighted resample
 
     def q(x, wts):
         o = np.argsort(x)
         cw = np.cumsum(wts[o]) / max(wts.sum(), 1e-12)
         return {p: float(x[o][min(len(x) - 1, np.searchsorted(cw, p))]) for p in (0.025, 0.5, 0.975)}
-    est = {}
-    for j, key in enumerate(BOX):
-        vals = np.asarray([_from_unit(post[i])[key] for i in range(k)], float)
-        est[key] = q(vals, np.maximum(wt, 1e-12))
-    out.update({"kept": int(k), "bandwidth": float(h), "estimates": est, "check_draws": check,
-                "posterior": [{"weight": float(wt[i]), **_from_unit(post[i])} for i in range(k)]})
+    vals = pd.DataFrame([_from_unit(u) for u in cand[wt > wt.max() * 1e-12]])
+    wv = wt[wt > wt.max() * 1e-12]
+    est = {k: q(vals[k].to_numpy(float), wv) for k in BOX}
+    post_pred = s0 + (wt[:, None] * pred).sum(axis=0) * sc
+    out.update({"posterior_method": "emulator synthetic likelihood", "candidates": N_CAND,
+                "effective_candidates": ess, "estimates": est,
+                "posterior_predicted_mean": dict(zip(cols, post_pred.tolist())),
+                "check_draws": check, "posterior": [{"weight": 1.0, **_from_unit(cand[i])} for i in keep]})
     (DIR / "fit.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8")
-    return {kk: v for kk, v in out.items() if kk not in ("check_draws", "posterior")}
+    return {kk: vv for kk, vv in out.items() if kk not in ("check_draws", "posterior")}
 
 
 def check() -> dict:
@@ -518,7 +544,8 @@ def infer(half: str = SP.HELD) -> dict:
         post = W1.abc(main_, real_)
         rows = _kept(main_, real_)
         assert len(rows) == len(post["ppc_draws"])
-        draws_ = [{**th, **{k: main_.iloc[int(i)][k] for k in BOX}} for th, i in zip(post["ppc_draws"], rows)]
+        tm = thetas(main_)
+        draws_ = [{**th, **{k: tm.iloc[int(i)][k] for k in BOX}} for th, i in zip(post["ppc_draws"], rows)]
         out = {"half": half, "real": real_, "main": {k: v for k, v in post.items() if k != "ppc_draws"},
                "worlds": int(len(main_))}
         cb = json.loads((DIR / "check.json").read_text(encoding="utf-8")) if (DIR / "check.json").exists() else {}
@@ -578,6 +605,15 @@ def main(argv=None) -> None:
     elif a.cmd == "run":
         info = set_info(a.set)
         _guard(info["half"], a.confirm)
+        cb = DIR / "check.json"
+        if info["chain"] and not (cb.exists() and json.loads(cb.read_text(encoding="utf-8")).get("passed")):
+            print("the chain-blind check (step 3) did not pass: no chain-aware world is run (§7)")
+            return
+        if a.set == "variants":                 # §7: the variants run only if the held-out predictive check passed
+            pp = DIR / "posterior.json"
+            if not (pp.exists() and json.loads(pp.read_text(encoding="utf-8")).get("ppc", {}).get("passed")):
+                print("the held-out predictive check did not pass: the simulator variants are not run (§7)")
+                return
         run_many(jobs_for(a.set), DIR / f"{a.set}.jsonl", info["half"], a.parallel, a.workers, info["chain"])
         r = {"set": a.set, "worlds": len(read_set(a.set))}
     elif a.cmd == "fit":
