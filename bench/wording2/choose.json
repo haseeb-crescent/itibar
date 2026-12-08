@@ -1,0 +1,273 @@
+{
+ "grid": [
+  {
+   "alpha": 0.0,
+   "beta": 0.0,
+   "gamma": 0.0,
+   "power": 0.4781,
+   "testable": 274,
+   "null": 0.0408,
+   "null_ok": true,
+   "stock": 0.0325,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.0,
+   "beta": 0.0,
+   "gamma": 1.0,
+   "power": 0.4781,
+   "testable": 274,
+   "null": 0.0443,
+   "null_ok": true,
+   "stock": 0.0359,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.0,
+   "beta": 1.0,
+   "gamma": 0.0,
+   "power": 0.4818,
+   "testable": 274,
+   "null": 0.0434,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.0,
+   "beta": 1.0,
+   "gamma": 1.0,
+   "power": 0.4818,
+   "testable": 274,
+   "null": 0.0426,
+   "null_ok": true,
+   "stock": 0.0256,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.0,
+   "beta": 2.0,
+   "gamma": 0.0,
+   "power": 0.4708,
+   "testable": 274,
+   "null": 0.0426,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.0,
+   "beta": 2.0,
+   "gamma": 1.0,
+   "power": 0.4854,
+   "testable": 274,
+   "null": 0.04,
+   "null_ok": true,
+   "stock": 0.0256,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.5,
+   "beta": 0.0,
+   "gamma": 0.0,
+   "power": 0.4745,
+   "testable": 274,
+   "null": 0.0426,
+   "null_ok": true,
+   "stock": 0.0333,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.5,
+   "beta": 0.0,
+   "gamma": 1.0,
+   "power": 0.4708,
+   "testable": 274,
+   "null": 0.0426,
+   "null_ok": true,
+   "stock": 0.0333,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.5,
+   "beta": 1.0,
+   "gamma": 0.0,
+   "power": 0.4745,
+   "testable": 274,
+   "null": 0.0417,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.5,
+   "beta": 1.0,
+   "gamma": 1.0,
+   "power": 0.4927,
+   "testable": 274,
+   "null": 0.0417,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.5,
+   "beta": 2.0,
+   "gamma": 0.0,
+   "power": 0.4708,
+   "testable": 274,
+   "null": 0.0417,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 0.5,
+   "beta": 2.0,
+   "gamma": 1.0,
+   "power": 0.4781,
+   "testable": 274,
+   "null": 0.0434,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 1.0,
+   "beta": 0.0,
+   "gamma": 0.0,
+   "power": 0.4708,
+   "testable": 274,
+   "null": 0.0408,
+   "null_ok": true,
+   "stock": 0.0333,
+   "stock_ok": true
+  },
+  {
+   "alpha": 1.0,
+   "beta": 0.0,
+   "gamma": 1.0,
+   "power": 0.4745,
+   "testable": 274,
+   "null": 0.0417,
+   "null_ok": true,
+   "stock": 0.0333,
+   "stock_ok": true
+  },
+  {
+   "alpha": 1.0,
+   "beta": 1.0,
+   "gamma": 0.0,
+   "power": 0.4891,
+   "testable": 274,
+   "null": 0.0365,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 1.0,
+   "beta": 1.0,
+   "gamma": 1.0,
+   "power": 0.4927,
+   "testable": 274,
+   "null": 0.0408,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 1.0,
+   "beta": 2.0,
+   "gamma": 0.0,
+   "power": 0.4745,
+   "testable": 274,
+   "null": 0.04,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 1.0,
+   "beta": 2.0,
+   "gamma": 1.0,
+   "power": 0.4818,
+   "testable": 274,
+   "null": 0.0426,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 2.0,
+   "beta": 0.0,
+   "gamma": 0.0,
+   "power": 0.4708,
+   "testable": 274,
+   "null": 0.046,
+   "null_ok": true,
+   "stock": 0.0333,
+   "stock_ok": true
+  },
+  {
+   "alpha": 2.0,
+   "beta": 0.0,
+   "gamma": 1.0,
+   "power": 0.4745,
+   "testable": 274,
+   "null": 0.0452,
+   "null_ok": true,
+   "stock": 0.0325,
+   "stock_ok": true
+  },
+  {
+   "alpha": 2.0,
+   "beta": 1.0,
+   "gamma": 0.0,
+   "power": 0.4781,
+   "testable": 274,
+   "null": 0.0417,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 2.0,
+   "beta": 1.0,
+   "gamma": 1.0,
+   "power": 0.4708,
+   "testable": 274,
+   "null": 0.0426,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 2.0,
+   "beta": 2.0,
+   "gamma": 0.0,
+   "power": 0.4745,
+   "testable": 274,
+   "null": 0.04,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  },
+  {
+   "alpha": 2.0,
+   "beta": 2.0,
+   "gamma": 1.0,
+   "power": 0.4745,
+   "testable": 274,
+   "null": 0.0408,
+   "null_ok": true,
+   "stock": 0.0248,
+   "stock_ok": true
+  }
+ ],
+ "chosen": {
+  "alpha": 0.5,
+  "beta": 1.0,
+  "gamma": 1.0
+ }
+}

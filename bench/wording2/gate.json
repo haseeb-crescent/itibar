@@ -1,0 +1,284 @@
+{
+ "all_passed": false,
+ "bench": {
+  "spec": {
+   "alts": 3,
+   "contam_frac": [],
+   "contamination": 0.02,
+   "drift": 1.0,
+   "invariant": 0.8891,
+   "mu": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "null": false,
+   "polygenesis": false,
+   "pull": 0.2973,
+   "recurrent": 0.0,
+   "retell": 0.3029,
+   "slots": true,
+   "stock_rate": 0.0712,
+   "tail": 2.6827,
+   "telling": 0.4909,
+   "unstable": 2,
+   "version": 4,
+   "world": false
+  },
+  "version": 4
+ },
+ "gate1_null": {
+  "ci": [
+   0.0309,
+   0.0549
+  ],
+  "ok": true,
+  "passed": 48,
+  "share": 0.0417,
+  "share_mean_stat": 0.046,
+  "testable": 1151
+ },
+ "gate1_null_unstratified": {
+  "ci": [
+   0.03,
+   0.0493
+  ],
+  "ok": true,
+  "passed": 64,
+  "share": 0.0388,
+  "share_mean_stat": 0.0515,
+  "testable": 1650
+ },
+ "gate2_power": {
+  "by_depth": {
+   "0": [
+    45,
+    0.622
+   ],
+   "1": [
+    26,
+    0.615
+   ],
+   "2": [
+    77,
+    0.61
+   ],
+   "3": [
+    73,
+    0.37
+   ],
+   "4": [
+    38,
+    0.342
+   ],
+   "5": [
+    12,
+    0.333
+   ],
+   "6": [
+    3,
+    0.0
+   ]
+  },
+  "ci": [
+   0.432,
+   0.5535
+  ],
+  "ok": false,
+  "passed": 135,
+  "share": 0.4927,
+  "share_mean_stat": 0.354,
+  "testable": 274
+ },
+ "gate2_power_unweighted": {
+  "by_depth": {
+   "0": [
+    45,
+    0.622
+   ],
+   "1": [
+    26,
+    0.615
+   ],
+   "2": [
+    77,
+    0.597
+   ],
+   "3": [
+    73,
+    0.329
+   ],
+   "4": [
+    38,
+    0.342
+   ],
+   "5": [
+    12,
+    0.333
+   ],
+   "6": [
+    3,
+    0.0
+   ]
+  },
+  "ci": [
+   0.4177,
+   0.539
+  ],
+  "ok": false,
+  "passed": 131,
+  "share": 0.4781,
+  "share_mean_stat": 0.3613,
+  "testable": 274
+ },
+ "gate3_depth": {
+  "exact": 0.9658,
+  "mean_difference": 0.0068,
+  "ok": true,
+  "only_estimated": 15,
+  "only_true": 58,
+  "reports": 585
+ },
+ "gate4_detection": {
+  "copy_branch": {
+   "ci": [
+    0.1811,
+    0.3344
+   ],
+   "detected": 30,
+   "honest": 0.0378,
+   "ok": true,
+   "planted": 120,
+   "rate": 0.25,
+   "rate_with_evidence": 0.2885,
+   "with_evidence": 104
+  },
+  "dive": {
+   "ci": [
+    0.2858,
+    0.4558
+   ],
+   "detected": 44,
+   "honest": 0.0378,
+   "ok": true,
+   "planted": 120,
+   "rate": 0.3667,
+   "rate_with_evidence": 0.55,
+   "with_evidence": 80
+  },
+  "invented_strand": {
+   "difference_ci": [
+    -0.2025,
+    0.0006
+   ],
+   "flagged": 0.3417,
+   "honest_flagged": 0.4439,
+   "ok": true,
+   "traditions": 120
+  },
+  "mix_teachers": {
+   "ci": [
+    0.1811,
+    0.3344
+   ],
+   "detected": 30,
+   "honest": 0.2509,
+   "ok": false,
+   "planted": 120,
+   "rate": 0.25,
+   "rate_with_evidence": 0.3125,
+   "with_evidence": 96
+  },
+  "siblings_nested": {
+   "pairs": 153,
+   "share": 0.098
+  },
+  "swap_companion": {
+   "ci": [
+    0.2935,
+    0.4642
+   ],
+   "detected": 45,
+   "honest": 0.098,
+   "ok": true,
+   "planted": 120,
+   "rate": 0.375,
+   "rate_with_evidence": 0.45,
+   "with_evidence": 100
+  }
+ },
+ "gate5_honest_held_out": {
+  "calibration_versions": 1606,
+  "held_out_flagged": 0.0569,
+  "held_out_mixed": 0.0532,
+  "held_out_versions": 1634,
+  "ok": true
+ },
+ "gate6_entry_spans": {
+  "exact": 0.7271,
+  "ok": false,
+  "recovered_accepted": 1744,
+  "strict_exact": 0.4845,
+  "strict_ok": false,
+  "strict_within_one": 0.7047,
+  "within_one": 0.8177
+ },
+ "gate7_fidelity": {
+  "ok": false,
+  "round1": {
+   "narrators": 247,
+   "rho": 0.3042
+  },
+  "strand": {
+   "narrators": 226,
+   "rho": 0.3661
+  }
+ },
+ "gate8_stock": {
+  "ci": [
+   0.0167,
+   0.0354
+  ],
+  "ok": true,
+  "passed": 29,
+  "share": 0.0248,
+  "share_mean_stat": 0.0333,
+  "testable": 1170
+ },
+ "invented_strand_ok": true,
+ "m3": 1.4625,
+ "m3_mixed": 0.384,
+ "m6": 0.2592,
+ "passed": {
+  "1": true,
+  "2": false,
+  "3": true,
+  "4": false,
+  "5": true,
+  "6": false,
+  "7": false,
+  "8": true
+ },
+ "passed_by_type": {
+  "copy_branch": true,
+  "dive": true,
+  "mix_teachers": false,
+  "swap_companion": true
+ },
+ "sibling_pairs": 153,
+ "strands": {
+  "mean_narrators": 1.4955,
+  "opportunities": 5177,
+  "share_single": 0.6892
+ },
+ "telling": {
+  "alpha": 0.5,
+  "beta": 1.0,
+  "gamma": 1.0
+ },
+ "thresholds_exact": {
+  "m3": "1.462496372129555",
+  "m3_mixed": "0.38396720447513794",
+  "m6": "0.2591821361787086"
+ }
+}

@@ -91,7 +91,9 @@ class Inputs:
     common_links: dict = field(default_factory=dict)  # (group_id, companion) -> set of rawi ids
     passage: dict = field(default_factory=dict)      # sanad_id -> passage position (book point), if any
     clusters: list = field(default_factory=list)
-    pair_level: bool = False                         # level `pair` sites loaded (D176)
+    # round 2 (D180): site code -> {reading: tellingness multiplier}; empty = round 1's weights (class only)
+    tell: dict = field(default_factory=dict)
+    pair_level: bool = False                         # round 2: level `pair` sites loaded (lvl 2)
 
 
 G: Inputs | None = None
@@ -179,7 +181,8 @@ def load(out_dir: Path, parquet_dir: Path, network_dir: Path | None = None, pair
         "vid": s.column("version_id").to_numpy(),
         "cov": cov_, "rd": rd, "cls": cls_,
         "fam": s.column("family").to_pandas().fillna(-1).to_numpy(np.int16),
-        "lvl": (s.column("level").to_pandas() == "cluster").to_numpy(np.int8),
+        # 0 family, 1 cluster (against the anchor), 2 pair (two non-anchor families; round 2, D176)
+        "lvl": s.column("level").to_pandas().map({"family": 0, "cluster": 1, "pair": 2}).fillna(0).to_numpy(np.int8),
         "col": s.column("col_from").to_pandas().fillna(-1).to_numpy(np.int32),
         "col_to": s.column("col_to").to_pandas().fillna(-1).to_numpy(np.int32),
     }
@@ -355,7 +358,7 @@ def characters(st: np.ndarray, codes: np.ndarray, cls_of: dict, col_of: dict, fa
                 others = [cls_of.get((j, int(v)), -1) for v in vals if v != r]
                 cc = max(others, key=lambda z: W[z] if z >= 0 else -1) if others else -1
             cols.append(x)
-            ws.append(W[cc] if cc >= 0 else 0.5)
+            ws.append((W[cc] if cc >= 0 else 0.5) * _tell(int(codes[j]), int(r), vals))
             sites.append(int(codes[j]))
             reads.append(int(r))
             clss.append(cc)
@@ -366,6 +369,18 @@ def characters(st: np.ndarray, codes: np.ndarray, cls_of: dict, col_of: dict, fa
     X = np.column_stack(cols) if cols else np.zeros((n, 0))
     return Chars(X, np.asarray(ws, float), np.asarray(sites, np.int64), np.asarray(reads, np.int64),
                  np.asarray(clss, np.int64), np.asarray(halves, np.int64), np.asarray(modes, bool))
+
+
+def _tell(site: int, r: int, vals) -> float:
+    """A character's tellingness multiplier (round 2, D180): its reading's, or for reading 0 (the anchor's or the
+    family's own) the largest of the readings it is set against; 1 where no table is loaded."""
+    t = G.tell.get(site) if G is not None and G.tell else None
+    if not t:
+        return 1.0
+    if r >= 1:
+        return float(t.get(r, 1.0))
+    xs = [t[int(v)] for v in vals if int(v) >= 1 and int(v) in t]
+    return float(max(xs)) if xs else 1.0
 
 
 def agreement(X: np.ndarray, w: np.ndarray) -> np.ndarray:
@@ -673,7 +688,7 @@ def analyse_cluster(cid: str) -> dict:
     fam = np.asarray([e.fam for _, e in items])
     paths_ = [e.path for _, e in items]
     chars_by_level = {}
-    for level in (0, 1):
+    for level in ((0, 1, 2) if G.pair_level else (0, 1)):
         st, codes, cls_of, col_of, fam_of = site_states(a, b, vids, level)
         st = st[rowv] if st.shape[1] else np.zeros((len(items), 0), np.int16)
         chars_by_level[level] = characters(st, codes, cls_of, col_of, fam_of, comp, W, include_mode=True)
@@ -682,7 +697,12 @@ def analyse_cluster(cid: str) -> dict:
     if len(by_rep) >= 2:
         c0, c1 = chars_by_level[0], chars_by_level[1]
         A0 = agreement(c0.X[:, ~c0.mode], c0.w[~c0.mode])
-        A1 = agreement(c1.X[:, ~c1.mode], c1.w[~c1.mode])
+        if 2 in chars_by_level:             # round 2: two non-anchor families' own sites join the cross-family part
+            c2 = chars_by_level[2]
+            A1 = agreement(np.column_stack([c1.X[:, ~c1.mode], c2.X[:, ~c2.mode]]),
+                           np.r_[c1.w[~c1.mode], c2.w[~c2.mode]])
+        else:
+            A1 = agreement(c1.X[:, ~c1.mode], c1.w[~c1.mode])
         same = (fam[:, None] == fam[None, :]) & (fam[:, None] >= 0)
         S6 = np.where(same, 0.5 + 0.5 * A0, 0.25 * A1)
         _pairs(cid, items, comp, S6, rows)
@@ -752,11 +772,15 @@ def _entries(cid, gid, items, paths_, comp, chars_by_level, rows) -> None:
                         kids = {q[L] for q in paths_ if len(q) > L and tuple(q[:L]) == par}
                         if len(kids) > 1:
                             break
+                        # round 2 (D181): nor past a narrator a version ends at (its compiler heard him without the
+                        # change), as the opportunity's strand stops there
+                        if G.pair_level and any(tuple(q) == tuple(par) for q in paths_):
+                            break
                         strand.append(int(par[-1]))
                         p = par
                 carriers = [items[i][1].vid for i in np.flatnonzero(ch.X[:, k] == 1)]
                 rows["entries"].append({
-                    "cluster_id": cid, "group_id": gid, "level": "cluster" if lv else "family", "site_code": int(site),
+                    "cluster_id": cid, "group_id": gid, "level": ("family", "cluster", "pair")[lv], "site_code": int(site),
                     "reading_id": int(ch.reading[k]), "cls": CLS_NAMES[ch.cls[k]] if ch.cls[k] >= 0 else None,
                     "mode": bool(ch.mode[k]), "placed": placed, "node": _key(lca) if lca else "",
                     "narrator": int(lca[-1]) if lca else None, "depth": len(lca) - 1 if lca else -1,
@@ -768,7 +792,9 @@ def _opportunities(cid, items, paths_, rows) -> None:
     """Every node of the cluster tree where a change entering at its narrator would be seen (§3.5)."""
     children = defaultdict(set)
     under = defaultdict(list)
+    ends = Counter()
     for i, p in enumerate(paths_):
+        ends[tuple(p)] += 1
         for L in range(1, len(p) + 1):
             under[p[:L]].append(i)
             children[p[:L - 1]].add(p[L - 1])
@@ -788,10 +814,17 @@ def _opportunities(cid, items, paths_, rows) -> None:
                 if pp is not None:
                     # positions count from the compiler end; the node sits at len(chain)-1-depth on the raw chain
                     book.append(1.0 if (len(G.path.get(sid, ())) - 1 - (len(pre) - 1)) < pp else 0.0)
+        # round 2's credit rule (D181): the narrators down the single strand below this node (one student each, no
+        # version ending there) down to where it branches; a change entering anywhere on it is seen alike, so they
+        # share this opportunity as an entry's strand shares its credit
+        strand, p = [], pre
+        while len(children[p]) == 1 and not ends[p]:
+            p = p + (next(iter(children[p])),)
+            strand.append(int(p[-1]))
         rows["opps"].append({"cluster_id": cid, "node": _key(pre), "narrator": int(pre[-1]), "depth": len(pre) - 1,
                              "companion": int(pre[0]), "n_desc": len(idx), "n_compilers": len(comps),
                              "n_siblings": len(sibs), "words": words,
-                             "book_share": float(np.mean(book)) if book else 0.0})
+                             "book_share": float(np.mean(book)) if book else 0.0, "strand": strand})
 
 
 def _pairs(cid, items, comp, S6, rows) -> None:

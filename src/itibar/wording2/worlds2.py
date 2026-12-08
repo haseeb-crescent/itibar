@@ -388,6 +388,11 @@ def chain_draws(which: str) -> dict:
     return {"set": which, "half": CHAIN_SETS[which], "chain": True, "seed": s, "worlds": ws}
 
 
+def chain_blind_passed() -> bool:
+    cb = DIR / "check.json"
+    return bool(cb.exists() and json.loads(cb.read_text(encoding="utf-8")).get("passed"))
+
+
 def set_info(which: str) -> dict:
     d = json.loads((DRAWS / f"{which}.json").read_text(encoding="utf-8"))
     return {"half": d.get("half", SP.DEV), "chain": bool(d.get("chain", False))}
@@ -610,12 +615,14 @@ def main(argv=None) -> None:
     elif a.cmd == "real":
         r = real(a.half, a.confirm)
     elif a.cmd == "draws":
+        if a.set in CHAIN_SETS and not chain_blind_passed():
+            print("the chain-blind check (step 3) did not pass: no chain-aware draws (§7)")
+            return
         r = draws(a.set)
     elif a.cmd == "run":
         info = set_info(a.set)
         _guard(info["half"], a.confirm)
-        cb = DIR / "check.json"
-        if info["chain"] and not (cb.exists() and json.loads(cb.read_text(encoding="utf-8")).get("passed")):
+        if info["chain"] and not chain_blind_passed():
             print("the chain-blind check (step 3) did not pass: no chain-aware world is run (§7)")
             return
         if a.set == "variants":                 # §7: the variants run only if the held-out predictive check passed
@@ -629,6 +636,9 @@ def main(argv=None) -> None:
         r = fit(a.stage)
     elif a.cmd == "infer":
         _guard(a.half, a.confirm)
+        if not chain_blind_passed():
+            print("the chain-blind check (step 3) did not pass: no chain-aware worlds to infer from (§7)")
+            return
         r = infer(a.half)
     else:
         r = check()

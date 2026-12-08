@@ -2174,6 +2174,60 @@ prior box alone (seven parameters; 192 worlds leave the nearest few far apart); 
 summaries (the brief forbids it: the instrument would be tuned to the answer); keep round 1's recurrent places as well
 as the slots (two mechanisms for one pattern, not identifiable from chain-blind summaries).
 
+**D180. Readings that tell** (step 4; `itibar.wording2.instrument`, `itibar.wording.core` with `Inputs.tell`). Round 1
+weighed a character by its class's reliability on the bench (D160). Round 2 multiplies that by its reading's
+tellingness multiplier, read from the texts alone (`telling.parquet`, D178): `(1 + ln r)^-alpha x (1 - c)^beta x ((0.5
++ m) / 0.5)^gamma`, normalised to mean 1 over the table, with r the alternation's recurrence (meaning groups), c its
+site's four-gamete conflict share (no factor where untested) and m its change rate. A character set against the site's
+reading 0 takes the largest multiplier among the readings it is set against. The exponents were chosen on the round-2
+bench before any chain-aware run on the corpus (D182): α = 0.5, β = 1, γ = 1 (power 49.3% against 47.8% unweighted).
+Every one of the 24 settings passed gates 1 and 8, and power ranged only from 47.1% to 49.3%: on the bench a slot
+switch is inherited down the lines as a telling change is, so weighing it down costs as much signal as it removes
+noise (bench/wording2/choose.json). With all three at 0 the test is round 1's (the unweighted variant, reported
+beside). Level `pair` sites (D176) join level `cluster` sites wherever round 1 used cross-family characters (Q6's
+similarity, entries on the cluster tree); within a report only family sites are read, as in round 1. *Alternatives:*
+drop stock alternations outright (a hard threshold where recurrence is continuous; and a stock swap that two lines
+share by descent still tells a little); weight by a learnt classifier of "telling" (no labels for tellingness itself,
+only for meaning); per-site weights from the conflict share alone (homoplasy is visible only at sites with enough
+members).
+
+**D181. The strand credit rule** (step 4; `itibar.wording2.credit`; `core._opportunities` and `_entries`). A change
+that enters on a single strand (narrators with one student each) could have entered with any of them; round 1 credited
+it to the narrator at the strand's lower end, where the line branches, and counted opportunities only there. Branching
+narrators are the prolific and mostly trusted ones, so the comparison leaned against the critics' account: the bench
+recovered rho 0.35 with round 1's rule. Round 2 credits each narrator on the strand 1/k of the entry, and counts
+opportunities on the same footing: an opportunity is a strand from a node whose teacher has another student line down
+to where it branches (or a version ends), each narrator holding 1/k of it. An entry's strand stops below a narrator a
+version ends at (its compiler heard him without the change); round 1's entries are unchanged (the stop applies with
+`pair_level` only). The model is round 1's on the shares. On the round-2 bench the strand rule recovers ρ 0.37 over
+226 narrators against round 1's rule's 0.30 over 247 (5,177 opportunities, 1.50 narrators to a strand on average, 69%
+of strands a single narrator): better, and still short of the 0.50 that gate 7 asks, so Q4 is not scored (§6 of the
+plan) and is reported with the score it would have had. *Alternatives:* credit the top of the strand (the narrator who
+first could have changed it; leans the other way); credit by each narrator's prior rate (circular for Q4); count only
+single-narrator strands (most strands have two or more).
+
+**D182. The round-2 bench and its gates** (step 4; `itibar.bench` v4 `wording2`, `itibar.wording2.benchgate2`,
+bench/wording2/). Round 1's traditions (bench/wording/params.json) with the stock table of their seed words from the
+corpus lexicon (bench/wording2/params.json, v4), written with the slot model at the chain-blind posterior's medians
+(bench/wording2/spec.json: invariant 0.89, tail 2.68, stock rate 0.071, telling 0.49, pull 0.30, retelling 0.30, three
+forms), round 1's recurrent places off; its null twin; and gate 8's stock bench, where stock switches are the only
+change and each arises at a leaf on its own. 805 traditions, 16,612 versions. The gates (bench/wording2/gate.json),
+with the formula of D180: 1, null 4.2% [3.1, 5.5], passes; 2, power 49.3% [43.2, 55.4], **fails** (unweighted 47.8%);
+3, depth exact 96.6%, passes; 4, copy_branch 25%, dive 37% and swap_companion 38% pass, mix_teachers 25% against an
+honest 25% fails (as in round 1, D168: not scored), invented strands are flagged no more than honest ones; 5, honest
+versions flagged on the held-out half 5.7%, passes; 6, entry spans 72.7% in the span and 81.8% within one generation,
+**fails** (85% asked); 7, fidelity ρ 0.37, **fails**; 8, stock 2.5% [1.7, 3.5], passes. m3 1.462, m3_mixed 0.384 and
+m6 0.259 (153 sibling pairs) go to config/wording2.yaml `thresholds`. Gate 6 leaves out the vulgate pull's 10,039
+changes on the main bench: a late book setting a word back to the common form is not a change on a narrator's edge. As
+round 1 did, a failed gate is reported with the result it qualifies and the run goes ahead. The bench and its gates
+ran on simulated texts after the chain-blind check and before the plan was committed; the plan's choice rule (§4) and
+levels (§6) were written first and are not changed (its known-facts list says so). Gate 2 qualifies Q1 and Q2 (on the
+bench the test finds a little under half of the nodes whose lines are honest and separate, so a low pass share is
+partly the test's), gate 6 qualifies Q5's placements (more than a generation off in 18% of recovered changes), gate 7
+stops Q4 from being scored. *Alternatives:* a finer grid for the formula (the 24 settings move power by two points;
+finer steps would choose among noise); no gate 8 (a weighting that took stock homoplasy for descent would pass
+unseen); gate 6 on every change, the pull's included (those changes have no edge, so the gate could not be scored)
+
 **D183. The Q7 lists and the gold cases' named lines, from the sources** (step 5; lists/q7.yaml,
 lists/source/q7_attributions.jsonl, q7_sources.md, wording2_gold_quotes.jsonl; config/wording2.yaml `gold`; committed
 with the plan, before any chain-aware run). One collection pass through the Shamela server read every page of

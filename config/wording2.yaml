@@ -69,3 +69,18 @@ gold:
   narrators:
   - 3044
   expectation: 'the end of Ibn Masʿūd''s tashahhud («إذا قلت هذا ... فقد قضيت صلاتك») is his own words: among Ibn Masʿūd''s (5079) lines, those through Zuhayr b. Muʿāwiya (3044) have it inside the Prophet''s words, the others outside (Ibn al-Ṣalāḥ; al-Khaṭīb, al-Faṣl)'
+
+# The tellingness formula (D180), chosen on the round-2 bench before any chain-aware run on the corpus
+# (`python -m itibar.wording2.benchgate2 --choose` -> bench/wording2/choose.json): the highest power among the settings
+# that pass gates 1 and 8, ties to the smaller exponents. Frozen with the code (commit 6).
+telling:
+  alpha: 0.5
+  beta: 1.0
+  gamma: 1.0
+
+# m3, m3_mixed and m6 as the round-2 bench set them (`python -m itibar.wording2.benchgate2` -> bench/wording2/gate.json,
+# `thresholds_exact`; D182): 5% of honest versions flagged, 10% of independent formulations called nested.
+thresholds:
+  m3: 1.462496372129555
+  m3_mixed: 0.38396720447513794
+  m6: 0.2591821361787086
