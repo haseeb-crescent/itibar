@@ -129,6 +129,7 @@ def quoted(preds: list[dict], q: str) -> str:
 
 def build() -> str:
     s = _read(OUT / "scores.json")
+    ex = _read(OUT / "example.json")
     run = _read(OUT / "run.json")
     rob = _read(OUT / "robustness.json")
     notes = _read(OUT / "notes.json")
@@ -137,10 +138,22 @@ def build() -> str:
     from itibar import bench
     gate = _read(bench.WORDING_DIR / "gate.json")
     preds = s.get("predictions", [])
-    parts = [header(), material(s, run, gate), q1(s), q2(s), q3(s, post, fac), q4(s), q5(s), q6(s), gold(s),
-             instrument(notes), robustness(rob, preds), results(preds), plain(s, post, notes), cannot(),
-             post_hoc(s, notes)]
+    parts = [header(), material(s, run, gate),
+             q1(s) + img("fig14_wording_nodes", "Pass share of testable nodes by depth, against the honest and "
+                         "heavy-borrowing worlds"),
+             q2(s) + img("fig15_wording_depth", "Reports by testable and verified depth"),
+             q3(s, post, fac) + img("fig16_wording_worlds", "The nine summaries in the corpus against the simulated "
+                                    "worlds" if post.get("ppc") and not post["ppc"].get("passed") else
+                                    "Mismatch rate per edge by carrier class in the worlds"),
+             q4(s) + img("fig17_wording_fidelity", "Measured change rate by Taqrīb level"),
+             q5(s), q6(s), gold(s), instrument(notes), robustness(rob, preds), results(preds),
+             plain(s, post, ex), cannot(post)]
     return "\n\n".join(p for p in parts if p) + "\n"
+
+
+def img(name: str, alt: str) -> str:
+    f = paths.FIGURES_DIR / f"{name}.png"
+    return f"\n\n![{alt}](../figures/{name}.png)" if f.exists() else ""
 
 
 def header() -> str:
@@ -150,7 +163,7 @@ def header() -> str:
             "analysis plan are in [wording_predictions.md](wording_predictions.md), committed (f5628a1) before any "
             "code that sets wording against chains had run on the corpus, and not edited since. The instrument was "
             "fixed on the bench (`make wording-bench`) before the one real run. Every departure from the plan is in "
-            "DECISIONS (D158–D171), and anything worked out after the results were seen is marked post hoc.*\n\n"
+            "DECISIONS (D158–D172), and anything worked out after the results were seen is marked post hoc.*\n\n"
             "Three accounts are scored the same way. **S**, the skeptic (Schacht, Juynboll, Cook): isnāds grow "
             "backwards and spread. **R**: real transmission, progressively recorded (Motzki, Schoeler, Görke). "
             "**C**, the classical critics: transmission is real, a fringe of weak narrators borrowed and changed "
@@ -261,6 +274,35 @@ def q2(s) -> str:
             + ", ".join(f"{k} {n_(x)}" for k, x in e.get("verified_position", {}).items()) + ".")
 
 
+def no_rate(real: dict, span: dict, anc: dict, est: dict, n_worlds: int) -> str:
+    """§3.7: where the predictive check failed, say plainly that no world reproduces the corpus, and claim no rate."""
+    below = [k for k, (lo, hi) in span.items() if ok(real.get(k)) and real[k] < lo]
+    above = [k for k, (lo, hi) in span.items() if ok(real.get(k)) and real[k] > hi]
+    R = anc.get("R", {})
+    flags = ("flag_trusted", "flag_middle", "flag_distrusted", "mismatch_companion")
+    low_flags = all(ok(real.get(k)) and k in R and real[k] <= R[k]["p975"] for k in flags)
+    low_pass = all(ok(real.get(k)) and k in R and real[k] < R[k]["p025"] for k in ("pass_companion", "pass_below"))
+    out = ("\n\n**No simulated world reproduces the corpus's summaries.** The posterior predictive check below "
+           "failed, so **no rate is claimed** (§3.7), and every comparison with the worlds is scored unclear (§4).")
+    side = []
+    if below:
+        side.append("below every one of them on " + ", ".join(f"`{k}`" for k in below))
+    if above:
+        side.append("above every one of them on " + ", ".join(f"`{k}`" for k in above))
+    if side:
+        out += f" Against the {n_(n_worlds)} main worlds, the corpus lies " + " and ".join(side) + "."
+    if low_flags and low_pass:
+        out += (" Its flagged and mismatch shares lie within the honest worlds' range or below it, while its pass "
+                "shares lie far below the honest worlds'. No mix of borrowing (μ) and contamination (γ) in the "
+                "simulator gives both at once.")
+    if all(k in est for k in ("mu_t", "mu_d", "gamma")):
+        out += (" The posterior runs into the edges of its priors (medians: μ_T "
+                f"{est['mu_t']['0.5']:.2f} and μ_D {est['mu_d']['0.5']:.2f} on U(0, 0.6), γ {est['gamma']['0.5']:.2f} "
+                "on U(0, 0.2)): the regression adjustment extrapolates past every world, the same misfit seen from "
+                "the other side. Its rates are kept in `out/wording/worlds/posterior.json` and are not a result.")
+    return out
+
+
 def q3(s, post, fac) -> str:
     q = s.get("Q3", {})
     e = q.get("estimates", {})
@@ -280,15 +322,22 @@ def q3(s, post, fac) -> str:
         d = ppc["distance"]
         prow.append(["distance to the predictive mean", num(d["real"]), f"≤ {num(d['p95'])}",
                      "yes" if d["inside"] else "**no**"])
-    vrows = [[k, v.get("S", "–"), v.get("R", "–"), v.get("C", "–"), cred(v.get("estimates", {}).get("overall")),
-              cred(v.get("estimates", {}).get("trusted")), cred(v.get("estimates", {}).get("distrusted"))]
+    failed = bool(ppc) and not ppc.get("passed")
+    vrows = [[k, v.get("S", "–"), v.get("R", "–"), v.get("C", "–")]
+             + ([] if failed else [cred(v.get("estimates", {}).get(c)) for c in ("overall", "trusted", "distrusted")])
              for k, v in q.get("variants", {}).items()]
     sec = q.get("secondary", {})
     crow = [[r["carrier"], n_(r["versions"]), sh(r["flagged"])] for r in sec.get("carrier", [])]
     real = post.get("real", {})
     anc = post.get("anchors", {})
-    srow = [[k, num(real.get(k), 3), num(anc.get("R", {}).get(k, {}).get("mean"), 3),
-             num(anc.get("H", {}).get(k, {}).get("mean"), 3)] for k in worlds.SUMMARIES]
+    mw = worlds.read_set("main")
+    span = {k: (float(mw[k].min()), float(mw[k].max())) for k in worlds.SUMMARIES if len(mw) and k in mw}
+    dp = {k: 4 if k.startswith(("flag", "mismatch", "mixed")) else 3 for k in worlds.SUMMARIES}
+    srow = [[k, num(real.get(k), dp[k]), f"{num(span[k][0], dp[k])} – {num(span[k][1], dp[k])}" if k in span else "–",
+             num(anc.get("R", {}).get(k, {}).get("mean"), dp[k]), num(anc.get("H", {}).get(k, {}).get("mean"), dp[k])]
+            for k in worlds.SUMMARIES]
+    rates = ("\n\n**The mismatch rate per edge** (1 − (1 − μ)(1 − γ)), posterior median and 95% credible interval:\n\n"
+             + table(["carrier class", "rate"], wrows)) if not failed else no_rate(real, span, anc, est, len(mw))
     return ("## 4. Q3: how many branches carry another branch's wording?\n\n"
             "A version **sits with another branch** at a node when its readings agree with that branch's own "
             "diagnostic readings more than its own branch's do, by at least the bench's threshold (set so that 5% of "
@@ -304,17 +353,20 @@ def q3(s, post, fac) -> str:
             f"{num(fac.get('real', {}).get('singletons'), 3)}). {n_(post.get('worlds'))} main worlds, nearest "
             f"{n_(m.get('kept'))} kept.\n\n"
             "The nine summaries, on the corpus's 1,000 sampled reports and in the anchors (R: no borrowing; H: "
-            "μ = 0.6 everywhere):\n\n" + table(["summary", "corpus", "R-anchors", "H-anchors"], srow)
-            + "\n\n**The mismatch rate per edge** (1 − (1 − μ)(1 − γ)), posterior median and 95% credible interval:\n\n"
-            + table(["carrier class", "rate"], wrows)
+            "μ = 0.6 everywhere; means), with the range over the main worlds:\n\n"
+            + table(["summary", "corpus", "main worlds, min – max", "R-anchors", "H-anchors"], srow)
+            + rates
             + ("\n\n**Posterior predictive check** (50 worlds from the posterior; the real value must lie in the "
                f"central 98% of each summary): **{'passed' if ppc.get('passed') else 'failed'}**.\n\n"
                + table(["summary", "corpus", "predictive 1–99%", "inside"], prow) if ppc else
                "\n\nThe posterior predictive check has not been run.")
             + "\n\n" + quoted(s.get("predictions", []), "Q3")
             + ("\n\nSimulator variants (200 worlds each; a rate that holds under only one of them is not a "
-               "result):\n\n" + table(["variant", "S", "R", "C", "overall", "trusted", "distrusted"], vrows)
-               if vrows else "")
+               "result" + ("; with the main worlds' predictive check failed, no variant's rate is claimed either"
+                           if failed else "") + "):\n\n"
+               + table(["variant", "S", "R", "C"] + ([] if failed else ["overall", "trusted", "distrusted"]), vrows)
+               if vrows else "\n\nSimulator variants (five, 200 worlds each, §3.7): **still running** when this "
+               "version of the report was generated; they are added when done.")
             + "\n\nNamed patterns, direct flagged shares: dives − through "
             f"{pts(e.get('dive_minus_through'))} (trusted carriers {pts(e.get('dive_trusted'))}, distrusted "
             f"{pts(e.get('dive_distrusted'))}); late companions (class e) − other lines, nested share "
@@ -467,40 +519,184 @@ def results(preds) -> str:
             + "\n\n" + table(["account", "met", "not met", "unclear", "too few", "not measured"], tally(preds)))
 
 
-def plain(s, post, notes) -> str:
-    """Written after the real run; see PLAIN (filled in step 5)."""
-    return PLAIN.format(**plain_numbers(s, post, notes)) if PLAIN else ""
+def plain(s, post, ex) -> str:
+    """Written after the real run (step 5): the findings in ordinary words, and report 319 step by step."""
+    if not s:
+        return ""
+    e1, e2 = s.get("Q1", {}).get("estimates", {}), s.get("Q2", {}).get("estimates", {})
+    e4, e5 = s.get("Q4", {}).get("estimates", {}), s.get("Q5", {}).get("estimates", {})
+    e6 = s.get("Q6", {}).get("estimates", {})
+    sec3 = s.get("Q3", {}).get("secondary", {})
+    car = {r["carrier"]: r["flagged"] for r in sec3.get("carrier", [])}
+    anc = post.get("anchors", {})
+    R, H = anc.get("R", {}), anc.get("H", {})
+    ppc = post.get("ppc", {})
+    est = post.get("main", {}).get("estimates", {})
+    tal = {r[0]: r for r in tally(s.get("predictions", []))}
+    cm = e4.get("class_means", {})
+
+    def am(a, k):
+        return pct(a.get(k, {}).get("mean"), 0)
+
+    parts = ["## 12. In plain words"]
+    parts.append(
+        "**The idea.** When a teacher passes a saying to several students and each passes on what he heard, the "
+        "small differences between the written versions (a word added, a word dropped, another word in its place) "
+        "should follow the chains: versions that came down through the same student should resemble each other "
+        "more than versions that came down through his fellow students. If chains and texts had little to do with "
+        "each other (chains attached later, or wording passed freely from one line to another), they would not. "
+        "That is the whole test. It was run at every narrator with two or more student lines, and "
+        f"{n_(e1.get('testable_nodes'))} times there was enough material for an answer.")
+    if ppc:
+        fit = ("The simulated worlds reproduce the corpus's summaries (the predictive check passed), so the "
+               "comparisons with them below are scored." if ppc.get("passed") else
+               "The simulated worlds do not reproduce the corpus's summaries (the predictive check failed), "
+               "so every claim that leans on them is left unclear, and the comparisons with them below are "
+               "descriptions only.")
+    else:
+        fit = "The predictive check of the simulated worlds has not been run."
+    q3w = ""
+    if ppc and not ppc.get("passed"):
+        q3w = (" How often a link carries another line's wording cannot be estimated: no simulated world reproduces "
+               "the corpus, whose flagged shares are as low as with honest transmission while its pass shares are "
+               "well below it, so no rate is given.")
+    elif est and ppc:
+        q3w = (f" Matched to simulated worlds on the same trees, the rate at which a link carries another line's "
+               f"wording is {cred(est.get('overall'))} overall: {cred(est.get('trusted'))} where the carrier is "
+               f"trusted and {cred(est.get('distrusted'))} where he is distrusted.")
+    bul = [
+        f"*The words follow the chains often, though not everywhere.* At the companion the versions sort by "
+        f"student line at {pct(e1.get('pass_companion', {}).get('point'), 0)} of the testable points, and below "
+        f"the common link at {pct(e1.get('pass_below', {}).get('point'), 0)}; with no link between wording and "
+        f"chains about 5% would. In simulated corpora built on the corpus's own chain trees, honest transmission "
+        f"gives {am(R, 'pass_companion')} and {am(R, 'pass_below')}, and heavy borrowing {am(H, 'pass_companion')} "
+        f"and {am(H, 'pass_below')}. The corpus sits between the two. " + fit,
+        f"*Where it can be tested, the words confirm separate transmission back to the companion in "
+        f"{pct(e2.get('V', {}).get('point'), 0)} of reports* ({n_(e2.get('reports_testable_companion'))} reports). "
+        "That is a floor, not a ceiling: above the highest branching a chain is a single strand, and nothing can be "
+        "tested there. The median gap between the narrator the words reach and the first book to write the report "
+        f"down is {yrs(e2.get('G'))}.",
+        f"*Some versions carry another line's wording.* {pct(sec3.get('overall', {}).get('point'))} of versions "
+        f"sit with another branch at the bench's threshold, against {pct(sec3.get('bench_honest_rate'))} for "
+        f"honest versions on the bench; more where the narrator below the companion is distrusted "
+        f"({pct(car.get('distrusted', {}).get('point'))}) than where he is trusted "
+        f"({pct(car.get('trusted', {}).get('point'))})." + q3w,
+        "*The critics' ratings do not line up with how often a narrator's line changes the text.* Narrators the "
+        "critics rated weakest change it no more often than the most trusted (Spearman ρ "
+        f"{num(e4.get('rho', {}).get('point'), 2)}; changes observed against expected, after generation, "
+        f"descendants and book transmission: {num(cm.get('trusted'), 2)} for trusted narrators, "
+        f"{num(cm.get('middle'), 2)} middle, {num(cm.get('distrusted'), 2)} distrusted). The critics rated men "
+        "partly by comparing these versions, so this checks how systematic their method was; it is not an "
+        "independent test of it.",
+        "*Additions that change the meaning enter less often at common links than below them* (ratio "
+        f"{rat(e5.get('cl_ratio'))}), no differently in legal texts ({rat(e5.get('law_over_rest'))}), and less "
+        f"often than expected where a distrusted narrator is on the span ({rat(e5.get('distrusted_ratio'))}).",
+        "*Different companions' versions are mostly independent.* In "
+        f"{pct(e6.get('nested_all', {}).get('point'), 0)} of companion pairs one line's wording sits inside "
+        f"another's; a little more often when the second line's narrator is distrusted "
+        f"({pct(e6.get('nested_distrusted', {}).get('point'), 0)} against "
+        f"{pct(e6.get('nested_trusted', {}).get('point'), 0)} trusted)."]
+    parts.append("**What was found.**\n\n" + "\n".join(f"- {b}" for b in bul))
+    if tal:
+        parts.append(
+            "**Against the three accounts.** Of the scored predictions, the skeptic's account (S) has "
+            f"{tal['S'][1]} met and {tal['S'][2]} not met; real transmission (R) {tal['R'][1]} and {tal['R'][2]}; "
+            f"the classical critics' (C) {tal['C'][1]} and {tal['C'][2]}. The rest are unclear (§11). "
+            + PLAIN_READING)
+    if ex:
+        parts.append(example(ex))
+    return "\n\n".join(parts)
 
 
-def plain_numbers(s, post, notes) -> dict:
-    e1 = s.get("Q1", {}).get("estimates", {})
-    e2 = s.get("Q2", {}).get("estimates", {})
-    g319 = next((g for g in s.get("gold", []) if g["case"] == "319"), {})
-    return {"testable": n_(e1.get("testable_nodes")), "pass_below": pct(e1.get("pass_below", {}).get("point")),
-            "pass_companion": pct(e1.get("pass_companion", {}).get("point")),
-            "V": pct(e2.get("V", {}).get("point")), "yahya_p": num(g319.get("yahya_p"), 3)}
+PLAIN_READING = (  # written after the worlds' predictive check failed (step 5)
+    "No account fits as it was stated. The words follow the chains far more often than chance would allow, so "
+    "chains and wording are not unrelated. How far they fall short of honest transmission cannot be measured: no "
+    "simulated world reproduces the corpus, whose versions sort by line less well than in the honest worlds but sit "
+    "with another line no more often than in them. Something in the corpus blurs the lines without pulling a version "
+    "toward any particular other line. Wording that drew together across all lines over time would do it; so would "
+    "a test that sees less in real texts than in simulated ones. This run cannot tell which. Of the predictions "
+    "scored directly, real transmission's are met on the companions' independence and on the late companions, the "
+    "skeptic's on the dives, and the classical critics' on none: a weak narrator's line changes the text no more "
+    "often than a trusted one's, and the higher flagged share under distrusted carriers is matched in the honest "
+    "worlds, where it comes from the shape of the trees alone.")
+
+NAMES = {  # the narrators of report 319 named in the text (transliterations as in translations/narrator.parquet)
+    5913: "ʿUmar", 5719: "ʿAlqama b. Waqqāṣ", 6796: "Muḥammad b. Ibrāhīm al-Taymī", 8272: "Yaḥyā b. Saʿīd al-Anṣārī",
+    8488: "Yazīd b. Hārūn", 4457: "al-Awzāʿī", 2491: "Ḥammād b. Zayd", 3436: "Sufyān al-Thawrī",
+    3443: "Sufyān b. ʿUyayna", 5280: "ʿAbd al-Wahhāb al-Thaqafī"}
 
 
-PLAIN = ""
+def example(ex: dict) -> str:
+    """Report 319 step by step (out/wording/example.json)."""
+    nd = {x["narrator"]: x for x in ex.get("nodes", [])}
+    al, mi, ya, yz = nd.get(5719, {}), nd.get(6796, {}), nd.get(8272, {}), nd.get(8488, {})
+    rd = (ex.get("line_readings", {}) or {}).get("يزيد بن هارون الواسطي", [])
+    hu = ex.get("humaydi", {})
+    rows = [[x["depth"], NAMES.get(x["narrator"], x["name"]), x["n"], x["branches"],
+             n_(x["arrangements"]) if x["arrangements"] < 1e9 else "> 10⁹",
+             num(x["p"], 3) if x["testable"] else "untestable",
+             num(x["T"], 3) if x["T"] is not None else "–",
+             num(x["null_mean"], 3) if x["null_mean"] is not None else "–",
+             "passes" if x["passed"] else ""] for x in ex.get("nodes", [])]
+    txt = (
+        "**One saying, step by step: report 319.** ʿUmar's «إنما الأعمال بالنيات» is the classic case of a famous "
+        "saying on a single strand: ʿUmar, ʿAlqama b. Waqqāṣ, Muḥammad b. Ibrāhīm al-Taymī, Yaḥyā b. Saʿīd "
+        f"al-Anṣārī, and then a fan of students from Yaḥyā on. Here it has {ex['versions']} versions as ʿUmar's, "
+        f"in {ex['compilers']} compilers' books.\n\n"
+        f"Above Yaḥyā there is almost nothing to test. ʿAlqama has {al.get('branches')} student lines, too few "
+        f"ways of arranging them for any answer ({al.get('arrangements')}). Muḥammad b. Ibrāhīm has "
+        f"{mi.get('branches')}, but {mi.get('by_student', {}).get('8272')} of his {mi.get('through')} versions "
+        "come through Yaḥyā (one of the others names a Yaḥyā b. Saʿīd resolved as al-Qaṭṭān, born the year after "
+        f"Muḥammad b. Ibrāhīm died), so the test can say little (p = {num(mi.get('p'), 3)}).\n\n"
+        f"At Yaḥyā there is plenty: {ya.get('n')} versions on {ya.get('branches')} student lines. The plan "
+        "expected his node to pass, that is, his students' versions to be nearer their own line's than other "
+        "lines'. It does not. A version's nearest version from another book is on its own student line "
+        f"{pct(ya.get('T'))} of the time, against {pct(ya.get('null_mean'))} with the lines shuffled "
+        f"(p = {num(ya.get('p'), 3)}). The saying is short, and its few variable places («بالنية» or «بالنيات», "
+        "«لدنيا» or «إلى دنيا», «إلى» repeated before «رسوله» or not, «ينكحها» or «يتزوجها») recur across many "
+        "of Yaḥyā's students' lines instead of marking one line each.")
+    if yz and rd:
+        txt += (
+            f" One line below him does keep its own wording: Yazīd b. Hārūn's students repeat the preposition "
+            f"(«وإلى رسوله») in {pct(rd[0]['share_in'], 0)} of their versions against {pct(rd[0]['share_out'], 0)} "
+            f"in the rest, and his node passes (p = {num(yz.get('p'), 3)}), though not after the correction for "
+            "testing many nodes.")
+    txt += (
+        "\n\nSo for this saying the words neither confirm nor contradict that Yaḥyā's students received it "
+        "separately from him. The words that vary are shared across his students. That is what one would see if "
+        "transmitters and compilers knew the saying from more than one line, or if a famous text drifted towards "
+        "its best-known form; the wording alone cannot tell which. The plan's expectation for 319 (§8) is not met.")
+    if hu:
+        txt += (
+            "\n\nThe first hadith of al-Bukhārī's Ṣaḥīḥ comes from al-Ḥumaydī from Sufyān b. ʿUyayna from Yaḥyā. "
+            f"3a found it to be a copy of al-Ḥumaydī's own Musnad (no. {hu['no_inbook']}): the same text, except "
+            "that al-Bukhārī's lacks the first of the two emigration clauses («فمن كانت هجرته إلى الله ورسوله فهجرته "
+            "إلى الله ورسوله»). A copy is not counted as new evidence (D148), so al-Bukhārī's omission does not enter "
+            "the test as a variant of its own.")
+    return (txt + "\n\nThe nodes of report 319 (T is the share of versions whose nearest version from another "
+            "book is on their own branch; the null mean is the same share with the branches shuffled within "
+            "books):\n\n" + table(["depth", "narrator", "versions", "branches", "arrangements", "p", "T",
+                                    "null mean", ""], rows))
 
 
-def cannot() -> str:
+def cannot(post: dict | None = None) -> str:
+    failed = bool((post or {}).get("ppc")) and not post["ppc"].get("passed")
     return ("## 13. What this cannot show\n\n"
             "Agreement between wording and chains shows that versions descend along the branches their chains "
             "claim; it cannot show who first said the words. Above the highest branching a single strand is "
             "untestable by construction, so a verified depth is a lower bound on how far the words confirm separate "
             "transmission, never an upper bound on how old the words are. The ratings were made by critics who "
             "compared these versions, so Q4 measures whether their method was systematic. The worlds estimate is "
-            "only as good as the simulator; the predictive check and the variants are the guard. Mismatch is a "
+            "only as good as the simulator; the predictive check and the variants are the guard"
+            + (", and here the check failed, so the worlds give no rate (§4)" if failed else "") + ". Mismatch is a "
             "neutral name: borrowing, an honest narrator conflating two teachers and plain error all produce it, "
             "and the wording alone cannot tell them apart.")
 
 
-def post_hoc(s, notes) -> str:
-    return ""
-
-
 def main() -> None:
+    from itibar.wording import figures
+    if (OUT / "scores.json").exists():
+        figures.main()
     text = build()
     (paths.REPORTS_DIR / "wording.md").write_text(text, encoding="utf-8")
     print(paths.REPORTS_DIR / "wording.md")

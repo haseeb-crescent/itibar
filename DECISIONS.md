@@ -1932,3 +1932,31 @@ that the words point the other way; but the pre-registered result stands, and no
 - *Secondary attributes of a version:* its generation and region are those of its path's last narrator (the compiler's
   teacher), its period the century of its chains' earliest first-written date.
 - *Too few* is checked part by part, each in its own unit (reports, narrators, pairs).
+
+**D172. Reporting the one real run** (step 5; `itibar.wording.report`).
+- *The worked example.* The plain-words section (§12 of the report) walks through report 319 node by node, from
+  `out/wording/example.json`, written by `itibar.wording.analysis` beside the scores: the nodes on the line ʿUmar,
+  ʿAlqama, Muḥammad b. Ibrāhīm, Yaḥyā b. Saʿīd and the larger nodes below Yaḥyā, the versions on each line by the
+  next narrator down, the readings that set a passing line below Yaḥyā apart (their share in the line against the
+  rest of the report), and al-Bukhārī's first hadith against the version of al-Ḥumaydī that it copies. Nothing in it
+  is scored.
+- *Names.* The few narrators the report names are written as in `translations/narrator.parquet`, typed into
+  `itibar.wording.report`; the computation reads no translation (D102).
+- *The simulator variants come in a later commit of the same PR.* The plan's 1,650 worlds take about 15 hours on
+  this machine. The PR is opened once the main worlds, the posterior and the predictive check are in, with the
+  variants' section marked as still running; their scores are added when their 1,000 worlds finish. Nothing else
+  waits on them, and nothing about them changes.
+- *CI* now runs `itibar.wording.run` and `itibar.wording.analysis` on the fixture. The fixture is real data, so this
+  waited until after the real run; with no worlds on the fixture, the run skips the worlds' summaries.
+- *Where the predictive check fails.* §3.7 says the report then states plainly that no world reproduces the real
+  summaries, and claims no rate. The report and fig16 had been written for a passing check (the rates by carrier
+  class). With the check failed, §4 of the report drops the rate table and says so, gives the range over the 600 main
+  worlds beside each summary, names the summaries on which the corpus lies outside every world, and notes that the
+  posterior runs into the edges of its priors; fig16 shows the nine summaries in the corpus against the prior,
+  posterior and anchor worlds instead of the rates; the plain-words section gives no rate. These were chosen after
+  the check had failed. They describe the failure, no score depends on them, and the posterior's rates stay in
+  `out/wording/worlds/posterior.json`.
+*Alternatives:* opening the PR only when the variants are in (about 9 hours later); fewer variant worlds (a departure
+from §3.7, rejected); printing the rates marked "not a result" (rejected: §3.7 says no rate is claimed, and a table
+of rates reads as one); leaving the failure to the check's own table (it shows that each summary misses, not where
+the corpus lies against the worlds).

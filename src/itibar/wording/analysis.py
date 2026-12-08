@@ -925,6 +925,80 @@ def robustness() -> dict:
     return out
 
 
+# ---------------------------------------------------------------- the worked example (§12)
+
+def report_319(c: Ctx) -> dict:
+    """The worked example of the plain-words section: ʿUmar's «إنما الأعمال بالنيات» (group 319), the nodes on the
+    line to Yaḥyā b. Saʿīd and below him, the readings that set a passing line apart, and al-Bukhārī's copy."""
+    rep = c.t["reports"]
+    r = rep[(rep["group_id"] == 319) & (rep["companion"] == GOLD["umar"])].sort_values("n_versions", ascending=False)
+    if not len(r):
+        return {}
+    rid = r.iloc[0]["report_id"]
+    n = c.t["nodes"]
+    n = n[n["report_id"] == rid]
+    v = c.t["versions"]
+    v = v[v["report_id"] == rid]
+    nick = pq.read_table(paths.PARQUET_DIR / "rawis.parquet", columns=["id", "nickname"]).to_pandas()
+    nick = dict(zip(nick["id"].astype(int), nick["nickname"]))
+    keep = ["node", "narrator", "depth", "n", "branches", "compilers", "arrangements", "testable", "T", "null_mean",
+            "p", "q", "passed", "declared"]
+    rows = []
+    for _, x in n.sort_values(["depth", "n"], ascending=[True, False]).iterrows():
+        if x["depth"] <= 3 or (x["depth"] == 4 and x["n"] >= 5):
+            d = {k: (x[k].item() if hasattr(x[k], "item") else x[k]) for k in keep}
+            d["name"] = nick.get(int(x["narrator"]))
+            d["tops"] = [nick.get(int(y), int(y)) for y in x["branch_tops"]]
+            L = int(x["depth"]) + 1     # versions on the line to this node, by the next narrator down (or none)
+            on = v["path"].map(lambda p_: len(p_) >= L and [int(z) for z in p_[:L]] == [int(z) for z in
+                                                                                        str(x["node"]).split("/")])
+            nxt = v.loc[on, "path"].map(lambda p_: str(int(p_[L])) if len(p_) > L else "none")
+            d["through"] = int(on.sum())
+            d["by_student"] = {k: int(n_) for k, n_ in nxt.value_counts().items()}
+            rows.append(d)
+    out = {"report_id": rid, "versions": int(r.iloc[0]["n_versions"]), "compilers": int(r.iloc[0]["n_compilers"]),
+           "families": int(r.iloc[0]["n_families"]), "characters": int(r.iloc[0]["n_chars"]), "nodes": rows}
+    # the readings that set each tested line below Yaḥyā apart (share in the line against the rest of the report)
+    s = pq.read_table(paths.OUT_DIR / "sites.parquet", columns=["site_id", "version_id", "coverage", "reading_id",
+                                                                  "reading_cmp", "cls"],
+                      filters=[("cluster_id", "=", r.iloc[0]["cluster_id"]), ("level", "=", "family")]).to_pandas()
+    s = s[s["version_id"].isin(set(v["version_id"])) & (s["coverage"] == "covered")]
+    lines = {}
+    for x in n[(n["depth"] == 4) & n["passed"].astype(bool)]["narrator"]:
+        inl = set(v.loc[v["path"].map(lambda p: len(p) > 4 and int(p[4]) == int(x)), "version_id"])
+        s["in"] = s["version_id"].isin(inl)
+        g = s.groupby(["site_id", "reading_id", "reading_cmp", "cls"]).agg(n=("version_id", "size"),
+                                                                          k=("in", "sum")).reset_index()
+        tot = s.groupby("site_id").agg(N=("version_id", "size"), K=("in", "sum")).reset_index()
+        g = g.merge(tot, on="site_id")
+        g = g[(g["reading_id"] >= 1) & (g["K"] > 0) & (g["N"] > g["K"])]
+        g["share_in"], g["share_out"] = g["k"] / g["K"], (g["n"] - g["k"]) / (g["N"] - g["K"])
+        g = g.sort_values(["share_in", "share_out"], ascending=[False, True]).head(3)
+        lines[nick.get(int(x), int(x))] = g[["site_id", "reading_cmp", "cls", "share_in", "share_out"]].to_dict(
+            "records")
+    out["line_readings"] = lines
+    # al-Ḥumaydī's own version from Sufyān and al-Bukhārī's copy of it (b1#1): does each hold the clause of the
+    # emigration to God and His Messenger?
+    tx = pq.read_table(paths.OUT_DIR / "texts.parquet", columns=["version_id", "book_id", "no_inbook", "kind",
+                                                                   "copy_of", "cmp_text"],
+                       filters=[("group_id", "=", 319)]).to_pandas()
+    b1 = tx[(tx["book_id"] == 1) & (tx["no_inbook"] == 1)]
+    if len(b1) and b1.iloc[0]["copy_of"] == b1.iloc[0]["copy_of"]:
+        orig = tx[tx["version_id"] == int(b1.iloc[0]["copy_of"])]
+        clause = "فمن كانت هجرته الي الله ورسوله"
+        out["humaydi"] = {"version_id": int(orig.iloc[0]["version_id"]), "book_id": int(orig.iloc[0]["book_id"]),
+                          "no_inbook": int(orig.iloc[0]["no_inbook"]),
+                          "plural": "بالنيات" in orig.iloc[0]["cmp_text"],
+                          "god_clause": clause in orig.iloc[0]["cmp_text"],
+                          "path": [int(x) for x in v.loc[v["version_id"] == int(orig.iloc[0]["version_id"]),
+                                                         "path"].iloc[0]] if (v["version_id"] == int(
+                                                             orig.iloc[0]["version_id"])).any() else None,
+                          "bukhari_version": int(b1.iloc[0]["version_id"]),
+                          "bukhari_plural": "بالنيات" in b1.iloc[0]["cmp_text"],
+                          "bukhari_god_clause": clause in b1.iloc[0]["cmp_text"]}
+    return out
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="itibar.wording.analysis")
     ap.add_argument("--run", type=Path, default=OUT)
@@ -939,6 +1013,7 @@ def main(argv=None) -> None:
     c = load(a.run)
     s = score_all(c, label_weights())
     write(s, a.run / "scores.json")
+    write(report_319(c), a.run / "example.json")     # the plain-words section's worked example (§12)
     for p in s["predictions"]:
         print(f"{p['question']:3} {p['part'][:24]:24} {p['account']:10} {p['score']:9} n={p['n']}")
 

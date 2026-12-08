@@ -96,11 +96,12 @@ def primary(workers: int | None = None) -> dict:
     c = core.cfg()
     # the worlds' summaries are taken on the worlds' 1,000 sampled reports (§3.7: the same sample for the real
     # summaries and for every world)
-    samp = set(worlds.load_sample())
-    sub = {k: (v[v["report_id"].isin(samp)] if k in ("nodes", "versions") else v) for k, v in res.items()}
-    summ = worlds.summaries(sub, worlds.levels(paths.PARQUET_DIR), float(c["m3"]), float(c["m3_mixed"]))
-    summ["sample_reports"] = int(sub["nodes"]["report_id"].nunique())
-    (OUT / "summaries.json").write_text(json.dumps(summ, indent=1, default=float) + "\n", encoding="utf-8")
+    if (worlds.DIR / "sample.json").exists():      # not on the CI fixture, which has no worlds
+        samp = set(worlds.load_sample())
+        sub = {k: (v[v["report_id"].isin(samp)] if k in ("nodes", "versions") else v) for k, v in res.items()}
+        summ = worlds.summaries(sub, worlds.levels(paths.PARQUET_DIR), float(c["m3"]), float(c["m3_mixed"]))
+        summ["sample_reports"] = int(sub["nodes"]["report_id"].nunique())
+        (OUT / "summaries.json").write_text(json.dumps(summ, indent=1, default=float) + "\n", encoding="utf-8")
     info.update(labelled_readings=len(labels), opts={k: v for k, v in opts.__dict__.items()})
     return info
 

@@ -1,7 +1,8 @@
 """Figures of 3b (`make wording-report`), each a PNG and an SVG with a CSV of the plotted numbers beside it:
 fig14 - the node test's pass share by depth, against the honest and heavy-borrowing worlds;
 fig15 - reports by testable and verified depth;
-fig16 - the worlds' mismatch rate per edge by carrier class, under the main worlds and the simulator variants;
+fig16 - the worlds' mismatch rate per edge by carrier class (main worlds and simulator variants); where the predictive
+        check failed, the nine summaries in the corpus against the worlds instead (no rate is claimed, §3.7);
 fig17 - the critics' levels against measured change rates (calibration)."""
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from itibar.wording import worlds  # noqa: E402
 
 NOTE = "Source: hadith-kg (CC-BY-4.0), itibar 3b (reports/wording.md)."
 B = F.BLUE
+MUTED_DOT = "#b3b2ad"                     # the prior worlds' dots: lighter than the muted text ink
 
 
 def _save(fig, name: str, df: pd.DataFrame) -> None:
@@ -55,7 +57,7 @@ def fig14(s: dict, post: dict) -> None:
         _interval(ax, r["depth"], r["pass"], B[550], horizontal=False,
                   label="corpus, testable nodes" if r["depth"] == 0 else None)
         ax.annotate(f"{r['nodes']:,}", (r["depth"], r["pass"]["point"]), xytext=(9, -3), textcoords="offset points",
-                    fontsize=7, color=F.INK2)
+                    fontsize=7, color=F.INK2, bbox=dict(boxstyle="square,pad=0.15", fc=F.SURFACE, ec="none"))
         rows.append({"depth": r["depth"], "nodes": r["nodes"], **{k: r["pass"].get(k) for k in ("point", "lo", "hi")}})
     for k, lab, col, ls in (("R", "honest worlds (R-anchors)", F.INK2, "-"), ("H", "heavy-borrowing worlds", F.MUTED,
                                                                               "--")):
@@ -66,7 +68,7 @@ def fig14(s: dict, post: dict) -> None:
                 ax.plot([x0, x1], [v, v], color=col, lw=1.2, ls=ls, label=lab if summ == "pass_companion" else None)
                 rows.append({"depth": f"{k} anchors, {summ}", "point": v})
     ax.axhline(0.05, color=F.GRID, lw=1)
-    ax.text(5.3, 0.06, "5%: chance", fontsize=7, color=F.MUTED, ha="right", va="bottom")
+    ax.text(-0.3, 0.06, "5%: chance", fontsize=7, color=F.MUTED, ha="left", va="bottom")
     ax.set_xticks(range(6), ["companion", "1", "2", "3", "4", "5+"])
     ax.set_xlabel("depth of the node below the companion (anchor lines: at the companion; below the common link)")
     ax.yaxis.set_major_formatter(PercentFormatter(1.0))
@@ -100,7 +102,53 @@ def fig15(s: dict) -> None:
                                                     "verified": [v.get(str(k), 0) for k in ks]}))
 
 
+FIT_LABELS = {"pass_companion": "pass share, companion", "z_companion": "mean z, companion",
+              "pass_below": "pass share, below the common link", "z_below": "mean z, below the common link",
+              "flag_trusted": "flagged versions, trusted carriers", "flag_middle": "flagged versions, middle carriers",
+              "flag_distrusted": "flagged versions, distrusted carriers",
+              "mismatch_companion": "mismatch share, companion", "mixed": "mixed versions"}
+
+
+def fig16_fit(post: dict) -> None:
+    """Where the predictive check failed: each summary in the corpus against the worlds (no rate is claimed, §3.7)."""
+    anc = worlds.read_set("anchors")
+    sets = [("600 worlds from the prior", worlds.read_set("main"), MUTED_DOT),
+            ("50 worlds from the posterior", worlds.read_set("ppc"), B[450]),
+            ("honest worlds (R)", anc[anc["name"].str.startswith("anchor_R_")] if len(anc) else anc, B[700]),
+            ("heavy-borrowing worlds (H)", anc[anc["name"].str.startswith("anchor_H_")] if len(anc) else anc, B[250])]
+    real = post.get("real", {})
+    fig, axes = plt.subplots(3, 3, figsize=(10.5, 6.6), sharey=True)
+    rng = np.random.default_rng(worlds.SEED)
+    rows = []
+    for ax, c in zip(axes.flat, worlds.SUMMARIES):
+        for y, (lab, df, col) in enumerate(sets):
+            if not len(df) or c not in df:
+                continue
+            x = df[c].dropna().to_numpy(float)
+            ax.plot(x, y + rng.uniform(-0.2, 0.2, len(x)), "o", ms=2.4, color=col, alpha=0.55, mec="none",
+                    rasterized=True)
+            rows.append({"summary": c, "worlds": lab, "n": len(x), "min": x.min(), "p01": np.percentile(x, 1),
+                         "median": np.median(x), "p99": np.percentile(x, 99), "max": x.max(), "corpus": real.get(c)})
+        if real.get(c) is not None:
+            ax.axvline(real[c], color=F.INK, lw=1.6)
+        ax.set_title(FIT_LABELS[c], fontsize=8.5, fontweight="normal", color=F.INK2)
+        if not c.startswith("z_"):
+            ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0 if c.startswith("pass") else 1))
+        ax.grid(axis="x", color=F.GRID, lw=0.6)
+        ax.tick_params(axis="x", labelsize=7.5)
+    axes[0, 0].set_yticks(range(len(sets)), [s[0] for s in sets])
+    axes[0, 0].set_ylim(len(sets) - 0.5, -0.5)
+    for a in axes[:, 0]:
+        a.tick_params(axis="y", labelsize=8)
+    fig.suptitle("The corpus (black line) against the simulated worlds: the predictive check failed, so no rate is "
+                 "claimed", x=0.01, ha="left", fontsize=10, fontweight="bold")
+    fig.tight_layout(rect=(0, 0.03, 1, 0.97))
+    _save(fig, "fig16_wording_worlds", pd.DataFrame(rows))
+
+
 def fig16(post: dict) -> None:
+    if "ppc" in post and not post["ppc"].get("passed"):
+        return fig16_fit(post)
     runs = [("main worlds", post.get("main", {}).get("estimates", {}))]
     runs += [(f"variant: {k}", v) for k, v in (post.get("variants") or {}).items()]
     classes = [("trusted", B[300]), ("middle", B[450]), ("distrusted", B[650])]
@@ -144,9 +192,15 @@ def fig17(s: dict) -> None:
     y = [r["rate"] for r in cal]
     ax.plot(x, y, color=B[550], lw=2)
     ax.plot(x, y, "o", color=B[550], ms=7, markeredgecolor=F.SURFACE, markeredgewidth=1)
-    for r in cal:
-        ax.annotate(f"{r['narrators']:,}", (r["level"], r["rate"]), xytext=(0, 8), textcoords="offset points",
-                    fontsize=7, color=F.INK2, ha="center")
+    for i, r in enumerate(cal):
+        prev = y[i - 1] if i else None
+        nxt = y[i + 1] if i + 1 < len(y) else None
+        hi_prev, hi_next = prev is not None and prev > y[i], nxt is not None and nxt > y[i]
+        # the label on the side away from the line: below a valley, else above, leaning away from a rising neighbour
+        off, ha, va = (((0, -9), "center", "top") if hi_prev and hi_next else ((6, 5), "left", "bottom") if hi_prev
+                       else ((-6, 5), "right", "bottom") if hi_next else ((0, 8), "center", "bottom"))
+        ax.annotate(f"{r['narrators']:,}", (r["level"], r["rate"]), xytext=off, textcoords="offset points",
+                    fontsize=7, color=F.INK2, ha=ha, va=va)
     ax.axhline(1.0, color=F.GRID, lw=1)
     for x0, x1, lab in ((0.5, 3.5, "trusted"), (3.5, 7.5, "middle"), (7.5, 12.5, "distrusted")):
         ax.text((x0 + x1) / 2, 0.02, lab, transform=ax.get_xaxis_transform(), ha="center", fontsize=8,
@@ -160,7 +214,8 @@ def fig17(s: dict) -> None:
     rho = s["Q4"]["estimates"].get("rho", {})
     rtxt = f"ρ = {rho['point']:.3f} [{rho['lo']:.3f}, {rho['hi']:.3f}]" if rho.get("lo") is not None else ""
     ax.set_title("The critics' levels against changes measured in the words")
-    ax.text(0.99, 0.97, f"{rtxt}\nnumbers: ranked narrators", transform=ax.transAxes, ha="right", va="top",
+    ax.set_ylim(min(y) - 0.1, max(y) + 0.08)
+    ax.text(0.01, 0.97, f"{rtxt}\nnumbers: ranked narrators", transform=ax.transAxes, ha="left", va="top",
             fontsize=8, color=F.INK2)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     _save(fig, "fig17_wording_fidelity", pd.DataFrame(cal))
