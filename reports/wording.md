@@ -167,7 +167,15 @@ The nine summaries, on the corpus's 1,000 sampled reports and in the anchors (R:
 - *late companions*, **C**: materially higher where the class-e line is distrusted; no material difference where trusted. **not met** (n = 2,406).
 - *mixed versions*, **C**: materially higher (distrusted minus trusted carriers). **not measured** (would be not met) (n = 7,683).
 
-Simulator variants (five, 200 worlds each, §3.7): **still running** when this version of the report was generated; they are added when done.
+Simulator variants (200 worlds each; a rate that holds under only one of them is not a result; with the main worlds' predictive check failed, no variant's rate is claimed either):
+
+| variant | S | R | C |
+|---|---|---|---|
+| drift_0.7 | unclear | unclear | unclear |
+| drift_1.4 | unclear | unclear | unclear |
+| retell_0.5 | unclear | unclear | unclear |
+| retell_2 | unclear | unclear | unclear |
+| gamma_0.4 | unclear | unclear | unclear |
 
 Named patterns, direct flagged shares: dives − through +8.7 [+6.8, +10.8] pts (trusted carriers +7.3 [+2.2, +13.1] pts, distrusted +8.7 [+6.1, +11.6] pts); late companions (class e) − other lines, nested share +4.1 [+3.5, +4.8] pts (trusted +3.4 [+1.9, +5.0] pts, distrusted +3.0 [+2.1, +3.9] pts; 4,490 class-e reports); mixed, distrusted − trusted +0.7 [+0.4, +1.0] pts (not scored, D168).
 

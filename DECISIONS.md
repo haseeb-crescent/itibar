@@ -1946,7 +1946,11 @@ pre-registered result stands, and no refined check is scored.
 - *The simulator variants come in a later commit of the same PR.* The plan's 1,650 worlds take about 15 hours on
   this machine. The PR is opened once the main worlds, the posterior and the predictive check are in, with the
   variants' section marked as still running; their scores are added when their 1,000 worlds finish. Nothing else
-  waits on them, and nothing about them changes.
+  waits on them, and nothing about them changes. They finished on 8 December, after the machine had slept for nine
+  hours mid-run (this changes no world: each world's draws are fixed before it runs). With the main worlds' check
+  failed, every variant comparison is unclear. The variants' own posteriors do not rescue a rate: in four of the
+  five a parameter's median sits on an edge of its prior, as in the main worlds, and they disagree with one another
+  on the sign of the gap between distrusted and trusted carriers. Their estimates stay in `posterior.json`.
 - *CI* now runs `itibar.wording.run` and `itibar.wording.analysis` on the fixture. The fixture is real data, so this
   waited until after the real run; with no worlds on the fixture, the run skips the worlds' summaries.
 - *Where the predictive check fails.* §3.7 says the report then states plainly that no world reproduces the real
