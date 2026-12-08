@@ -137,6 +137,16 @@ _SPEECH_START = set(L._n(x) for x in "قال قالت يقول تقول سمعت
 # words of narrator mentions that are no narrator by themselves («علي» is also «على»)
 _NOT_NAME = set(L._n(x) for x in "الله رسول النبي نبي رجل امرأة قوم ناس على علي من في عن".split())
 _SAID = set(L._n(x) for x in "قال وقال".split())
+_BARE_SAID = set(L._n(x) for x in "قال فقال وقال ثم يقول فيقول ويقول".split()) - {"ثم"}
+# a bare «قال» is the Prophet's only when he was just asked («سئل النبي ﷺ: أي الأعمال أفضل؟ قال: …»); after a
+# description («شهدت مع رسول الله ﷺ حنينا، قال: …») it is the narrator going on
+_ASKED = set(L._n(x) for x in "سأل سأله سئل سألت سألنا فسأل فسألت فسئل وسئل يسأل سألوا فسألوا سأله رجل".split())
+_TO_THEM = set(L._n(x) for x in "لهم لنا له لي لها".split())
+_PERSON = set(L._n(x) for x in "رجل رجلا أعرابي أعرابيا امرأة امراة الرجل المرأة الأعرابي غلام جارية عمر "
+                               "بكر عثمان عائشة جبريل بعضهم أحدهما أحدهم الناس القوم رجلان".split())
+_OF_HIM = set(L._n(x) for x in "وفاة وفاه موت عهد زمان زمن أصحاب اصحاب بيت مسجد قبر منبر بنت ابنة زوج أزواج "
+                               "مولى حديث سنة حياة حياه بعد قبل دعوة أهل آل وفد رسل إلى".split())
+_TITLE_HEAD = set(L._n(x) for x in "رسول نبي محمد أبا".split())
 _SAID_NOT = set(L._n(x) for x in "لم يقل|ولم يقل".split("|"))
 _SAID_INSTEAD = set(L._n(x) for x in "وقال وزاد".split())
 _SPEECH_BEFORE = set(L._n(x) for x in "قلت فقلت وقلت قال فقال قالت فقالت قالوا فقالوا".split())
@@ -509,12 +519,30 @@ def parse(toks: list[Tok], nass: str, book_id: int, mentions: list[Mention] = ()
                 names_at.setdefault(j, mn)
     state = "quoted" if speech else "frame"
     since: list[str] = []
+    prophet_at, other_at = None, -99    # where the narrative last named the Prophet, and any other person (D177)
     k = f_end
     while k < end_text:
         if lab[k] != "frame":
             k += 1
             continue
         here = v.s[v.starts[k] - 1:]
+        # «رأى رسول الله ﷺ قوما يتوضؤون … فقال: ويل للأعقاب»: a bare speech verb whose subject is the Prophet, named
+        # a few words before with no other person since, opens his words, unless they address him («يا رسول الله»)
+        if state == "frame" and prophet_at is not None and prophet_at - other_at > 4 and k - prophet_at <= 15 \
+                and v.words[k] in _BARE_SAID and (v.words[k] not in ("قال", "وقال") or any(
+                    v.words[x] in _ASKED for x in range(max(f_end, prophet_at - 3), prophet_at))):
+            j = k + 1 + (1 if k + 1 < end_text and v.words[k + 1] in _TO_THEM else 0)
+            nxt = v.words[j] if j < end_text else ""
+            asked = any(v.words[x] in _ASKED for x in range(max(f_end, prophet_at - 3), prophet_at))
+            question = any(q in nass_between(v, toks, x) for x in range(prophet_at, k) for q in ("؟", "?"))
+            if j < end_text and nxt not in names and j not in names_at and nxt not in _PERSON \
+                    and nxt not in _NAME_LINKS and nxt not in _TITLE_HEAD and nxt != "النبي" \
+                    and not (question and not asked) \
+                    and not (nxt == "يا" and j + 1 < end_text and v.words[j + 1] in _TITLE_HEAD):
+                for jj in range(k, j):
+                    lab[jj] = "frame"
+                k, state, since = j, "quoted", []
+                continue
         m = L.PROPHET_SPEECH.match(here) or L.PROPHET_HEARD.match(here) or L.TEACH_TASHAHHUD.match(here)
         if m:
             b = v.word_at(v.starts[k] - 1 + m.end() - 1)
@@ -522,6 +550,7 @@ def parse(toks: list[Tok], nass: str, book_id: int, mentions: list[Mention] = ()
             continue
         m = RE_OTHER.match(here)
         if m and (k == f_end or v.pause[k - 1] or v.words[k][:1] in ("ف", "و")):
+            other_at = k
             k, state, since = v.word_at(v.starts[k] - 1 + m.end() - 1), "frame", []
             continue
         if state == "frame" and L.BARE_SPEECH.match(here) and L.YA_PROPHET.search(" " + " ".join(since) + " "):
@@ -564,6 +593,15 @@ def parse(toks: list[Tok], nass: str, book_id: int, mentions: list[Mention] = ()
             continue
         lab[k] = state
         since.append(v.words[k])
+        if state == "frame":
+            w = v.words[k]
+            head = k - (1 if w in ("الله", "القاسم") else 0)
+            if (w == "النبي" or (w == "الله" and k > 0 and v.words[k - 1] in ("رسول", "نبي")) or (
+                    w == "القاسم" and k > 0 and v.words[k - 1] in ("ابو", "ابا", "ابي"))) \
+                    and not (head > 0 and (v.words[head - 1] in ("يا", "ايها") or v.words[head - 1] in _OF_HIM)):
+                prophet_at = head       # not «أيها النبي» (addressed) nor «بعد وفاة رسول الله» (a noun of his)
+            elif k in names_at or w in _PERSON or (w in names and w not in _NOT_NAME and w not in _FORMULAISH):
+                other_at = k
         k += 1
     # frame tokens the loop left as frame keep "frame"; tokens after the remark
     for k in range(end, n):
@@ -648,10 +686,28 @@ def parse_notes(v: View, a: int, b: int, toks: list[Tok], mentions, names: froze
         # the narrator the note names: the name words right after the phrase («وليس في حديث شعبة أسبغوا الوضوء»:
         # شعبة); the stated difference is what follows him, without «قال» and the like
         k = e
-        while k < min(stop, e + 6) and (v.words[k] in names or v.words[k] in _NAME_LINKS or (
-            k > e and v.words[k][:1] == "و" and v.words[k][1:] in names)) \
+        in_ment = {j for j in range(e, min(stop, e + 8))
+                   if any(mn.start <= toks[v.idx[j]].start < mn.end for mn in mentions)}
+        while k < min(stop, e + 6) and (v.words[k] in names or v.words[k] in _NAME_LINKS or k in in_ment or (
+            k > e and v.words[k][:1] == "و" and (v.words[k][1:] in names or v.words[k][1:] in _NAME_LINKS))) \
                 and not (k > e and ":" in nass_between(v, toks, k - 1)):     # «زاد حيدرة، والهاشمي: …»; the colon ends him
             k += 1
+        # a name never ends on a link: «زاد أبو أويس، عن الزهري» takes the word after it; «ولم يذكر أم حبيبة», an
+        # omission whose link and word close the note with no pause, is the omitted words, not a narrator
+        if k > e and v.words[k - 1] in _NAME_LINKS and k < stop:
+            if typ == "omission" and k - e == 1 and k + 1 >= stop:
+                k = e
+            else:
+                k += 1
+        # «زاد إسحاق، وابن أبي عمر، في حديثهما»: the words before «في حديثه/حديثهما/روايته» a few words on are
+        # the narrators, named or not in the record, when each after the first reads as a name or a link
+        if k == e:
+            for c in range(e + 1, min(stop - 1, e + 8)):
+                if v.words[c] == L._n("في") and v.words[c + 1] in _WHOSE:
+                    if all(_name_like(v, i, names) or (v.words[i][:1] == "و" and len(v.words[i]) > 2 and (
+                            v.words[i][1:] in names or v.words[i][1:] in _NAME_LINKS)) for i in range(e + 1, c)):
+                        k = c + 2
+                    break
         # «لم يقل ابن عيينة، ومحمد بن مسلم، عن عمرو: بارك الله عليك»: names the record does not mention, closed by a
         # colon within a few words, before which every word looks like a name or a link
         # («لم يقل شعبة، وإسرائيل: عن أبي إسحاق: والذي نفسي بيده»: the word right after the phrase is the narrator
@@ -661,16 +717,144 @@ def parse_notes(v: View, a: int, b: int, toks: list[Tok], mentions, names: froze
             for c in range(k, min(stop - 1, k + 8)):
                 if ":" in nass_between(v, toks, c):
                     if all((i == e and hop == 0) or v.words[i] in names or v.words[i] in _NAME_LINKS
-                           or v.words[i] in _CHAIN_WORDS or v.words[i][:1] == "و" or v.words[i].startswith("ال")
+                           or v.words[i] in _CHAIN_WORDS or v.words[i].startswith("ال")
+                           or (v.words[i][:1] == "و" and (v.words[i][1:] in names or v.words[i][1:].startswith("ال")))
+                           or (hop == 0 and i == e + 1 and i == c and v.words[i][:1] == "و"   # «شعبة، وإسرائيل:»
+                               and len(v.words[i]) > 2 and any(p in nass_between(v, toks, e) for p in ("،", ",")))
+                           or v.words[i] == L._n("ولا")
                            or v.words[i + 1] in ("بن", "ابن") or v.words[i - 1] in _NAME_LINKS
                            or v.words[i - 1] in _CHAIN_WORDS for i in range(k, c + 1)):
                         k, moved = c + 1, True
                     break
             if not moved:
                 break
-        while k < stop and v.words[k] in _NOTE_LEAD:
-            k += 1
+        # «وفي رواية الفريابي ، وإن جاء على فرسه»: after a phrase ending in a noun of construct («حديث», «رواية»,
+        # «لفظ»), the words up to a comma or colon a few words on are the narrator whose version it is, named or not
+        # in the record (D175)
+        if k == e and phrase.split() and phrase.split()[-1] in _CONSTRUCT:
+            for c in range(e, min(stop - 1, e + 4)):
+                if any(p in nass_between(v, toks, c) for p in ("،", ",", ":")):
+                    if all(_name_like(v, i, names) for i in range(e, c + 1)):
+                        k = c + 1
+                    break
+        k = _skip_lead(v, k, stop)
+        if typ in ("addition", "reading"):         # an omission's words may be a chain's own («لم يقل: عن عائشة»)
+            k = _lead_chain(v, toks, k, stop, names)
+        end = _note_end(v, toks, k, stop, names)
+        while end > k + 1 and (v.words[end - 1] in _DANGLING or (
+                end > k + 2 and v.words[end - 1] in _WHOSE and v.words[end - 2] == L._n("في"))):
+            end -= 2 if v.words[end - 1] in _WHOSE else 1
         notes.append({"type": typ, "phrase": phrase, "who": who,
-                      "who_text": " ".join(w for w in v.words[e:k] if w not in _NOTE_LEAD),
-                      "text": " ".join(v.words[k:stop]), "raw": " ".join(words)})
+                      "who_text": " ".join(w for w in v.words[e:k] if w not in _NOTE_LEAD and w not in _IN_WHERE
+                                            and w not in _WHOSE),
+                      "text": " ".join(v.words[k:end]), "raw": " ".join(words)})
     return notes
+
+
+# where a stated difference's own words stop (D175): a new chain, the compiler going back to his text («ثم ذكر
+# نحوه»), a remark after a full stop («قال أبو عيسى», «رواه», «وكذلك قاله …»), another narrator's difference
+# («وقال ابن حمدان في أثرهما»)
+_CONSTRUCT = set(L._n(x) for x in "حديث رواية روايه لفظ".split())
+_CHAIN_OPEN = set(L._n(x) for x in "حدثنا حدثني حدثناه أخبرنا أخبرني أخبرناه أنبأنا أنبأني ثنا نا وحدثنا وحدثني "
+                  "وأخبرنا وأخبرني وأنبأنا وثنا ونا وحدثناه وأخبرناه".split())
+_ANA = set(L._n(x) for x in "أنا وأنا".split())     # «أنا» abbreviates «أخبرنا» only before a name
+_BACK_TO_TEXT = set(L._n(x) for x in "فذكر فذكره وذكر وذكره فساق وساق فساقه وساقه".split())
+_BACK_OBJ = set(L._n(x) for x in "الحديث نحوه مثله بنحوه بمثله معناه بمعناه نحو مثل بقيته بقية تمامه".split())
+_REMARK = set(L._n(x) for x in "قلت وقلت رواه ورواه أخرجه وأخرجه وكذلك كذلك وكذا كذا هكذا وهكذا وهذا هذا "
+                             "ويحتمل ولفظ لفظ والحديث وفي وروي وقد قاله".split())
+_DANGLING = set(L._n(x) for x in "قال وقال فقال قالت وقالت قالا ثم وربما ربما".split())
+_LEAD_SAID = set(L._n(x) for x in "قال وقال فقال عن".split())
+_SCHOLAR = set(L._n(x) for x in "أبو الشيخ المصنف الإمام الحافظ القاضي".split())
+_WHOSE = set(L._n(x) for x in "حديثه حديثهما حديثهم روايته روايتهما روايتهم".split())
+
+
+def _name_like(v: "View", i: int, names: frozenset) -> bool:
+    """Word i reads as part of a narrator's name: a name word of the record, a link («بن», «أبي»), a nisba
+    («الفريابي»), or a word next to «بن» or after a link."""
+    w = v.words[i]
+    if w in _FORMULAISH and w not in _NAME_LINKS:
+        return False
+    return (w in names and w not in _NOT_NAME) or w in _NAME_LINKS or (w.startswith("ال") and w.endswith("ي")) or (
+        i + 1 < len(v.words) and v.words[i + 1] in ("بن", "ابن")) or (i > 0 and v.words[i - 1] in _NAME_LINKS)
+
+
+def _lead_chain(v: "View", toks: list[Tok], k: int, stop: int, names: frozenset) -> int:
+    """Past the chain a stated difference opens with («زاد قتيبة في روايته، قال سفيان: قال أبو النضر: عن أبي أنس،
+    قال: …», «غير أن في الحديث، قال سعد في بعض: …»): «قال», «عن» or nothing, a narrator's name, at most two words
+    more («في بعض», «في حديثه»), then a colon or comma; repeated."""
+    if k < stop and v.words[k] == L._n("الحديث") and k > 0 and v.words[k - 1] == L._n("في"):
+        k += 1
+    for _ in range(6):
+        j = k + (1 if k < stop and v.words[k] in _LEAD_SAID else 0)
+        m = _names_after(v, j, names)
+        if not m:
+            m = 0
+            while j + m < stop and m < 4 and _name_like(v, j + m, names):
+                m += 1
+        if not m or j + m >= stop:
+            break
+        hit = None
+        for x in range(j + m - 1, min(stop - 1, j + m + 2)):
+            gap = nass_between(v, toks, x)
+            if ":" in gap or "،" in gap or "," in gap:
+                hit = x + 1
+                break
+            if x >= j + m and v.words[x] not in (L._n("في"), L._n("بعض"), L._n("قال"), L._n("الحديث")) \
+                    and v.words[x] not in _WHOSE:
+                break
+        if hit is None or (v.words[k] not in _LEAD_SAID and ":" not in nass_between(v, toks, hit - 1)):
+            break
+        k = _skip_lead(v, hit, stop)
+    return k
+
+
+_IN_WHERE = set(L._n(x) for x in "الحديث اوله أوله آخره اخره".split())
+
+
+def _skip_lead(v: "View", k: int, stop: int) -> int:
+    """Past «قال», «فيه», «في حديثه», «في أوله» before a stated difference; a «في» that is the difference's own
+    first word stays («زاد ابن حجر: في عهد رسول الله»)."""
+    while k < stop and v.words[k] in _NOTE_LEAD:
+        if v.words[k] == L._n("في"):
+            if k + 1 < stop and (v.words[k + 1] in _WHOSE or v.words[k + 1] in _IN_WHERE):
+                k += 2
+                continue
+            break
+        k += 1
+    return k
+
+
+def _note_end(v: "View", toks: list[Tok], k: int, stop: int, names: frozenset) -> int:
+    """The first word after the stated difference that starts at word k (at most `stop`)."""
+    for j in range(k + 1, stop):
+        w = v.words[j]
+        nxt = v.words[j + 1] if j + 1 < stop else ""
+        gap = nass_between(v, toks, j - 1)
+        if w in _CHAIN_OPEN or (w in _ANA and _names_after(v, j + 1, names) > 0):
+            return j
+        if w == "ثم" and nxt in (L._n("ذكر"), L._n("ساق")):
+            return j
+        if w in _BACK_TO_TEXT and (v.pause[j - 1] or nxt in _BACK_OBJ):
+            return j
+        if w in _BACK_OBJ and j == stop - 1 and v.pause[j - 1]:
+            return j
+        if "." in gap and (w in _REMARK or (w in names and w not in _NOT_NAME and w not in _FORMULAISH)):
+            return j
+        if w in (L._n("وكذلك"), L._n("كذلك"), L._n("وكذا"), L._n("هكذا")) and nxt[:3] in ("قال", "روا"):
+            return j
+        if w == L._n("وذلك") and v.pause[j - 1]:      # «لم يقل: عن عائشة، وذلك مرسل»: the compiler's judgment
+            return j
+        if w in (L._n("قال"), L._n("وقال")):
+            if nxt in _SCHOLAR and v.pause[j - 1]:
+                return j
+            m = _names_after(v, j + 1, names)
+            if not m:   # «قال صالح بن أبي الأخضر في الحديث»: a name the record does not mention, with a link in it
+                while j + 1 + m < stop and m < 5 and _name_like(v, j + 1 + m, names):
+                    m += 1
+                if not any(v.words[x] in _NAME_LINKS for x in range(j + 1, j + 1 + m)):
+                    m = 0
+            if m:
+                after = v.words[j + 1 + m] if j + 1 + m < stop else ""
+                if after in _WHOSE or after == L._n("في") or ":" in nass_between(v, toks, j + m):
+                    return j
+    return stop

@@ -189,7 +189,7 @@ FULL = "انما الاعمال بالنيات وانما لكل امري ما �
 
 
 def sites_of(seqs):
-    rows, _ = A.align_cluster(("c1-1", seqs, [], {}))
+    rows = A.align_cluster(("c1-1", seqs, [], {}))[0]
     out = {}
     for r in rows:
         out.setdefault(r[0], {})[r[3]] = {"coverage": r[4], "reading": r[5], "cmp": r[6], "cls": r[8]}

@@ -1993,3 +1993,279 @@ the corpus lies against the worlds).
 fixed before the result, and the honest worlds are the comparison that matters); scoring a refined instrument check
 or lowering the 75% entry share so the gold cases place (rejected: both were frozen before the run, and changing them
 after the result is exactly what the plan forbids).
+
+## Count only the differences that tell (`docs/prompts/wording2.md`; 3b round 2; D174–)
+
+Round 2 is a second round of 3b, prompted by round 1's failed checks (the predictive check, the instrument check,
+the gold cases and the fidelity gate's weak recovery; `reports/wording.md`). Round 1's plan and report are the
+preregistered record and are not edited. Round 2 keeps round 1's predictions and decision rules for Q1–Q6, rebuilds
+the instrument and the simulator, fixes the text layer, adds Q7 and the slot map with predictions of their own, and
+confirms once on a held-out half of the corpus.
+
+**D174. The split, before anything else.** Every meaning group of the source (`meaning_groups.parquet`, 20,745) goes
+to the development half or the held-out half by a keyed hash of its id: blake2b with the committed seed (20261208,
+`config/wording2.yaml`) as the key, the first eight bytes as an integer, even to development, odd to held out
+(`itibar.wording2.split`). The groups of the gold cases go to the held-out half by rule: 319 (ʿUmar's «إنما الأعمال
+بالنيات», the worked example), 112 and 6898 («وجعلت تربتها لنا طهورا»), 177 («أسبغوا الوضوء») and 50 (Ibn Masʿūd's
+tashahhud). Result: 10,294 groups in development and 10,451 held out; in round 1's text layer, 39,058 and 36,606
+reports, 231,364 and 211,398 report versions. The split is committed before the text-layer fixes, which the brief's
+order of commits puts first, because rule 3 says the split comes before anything else, and because it depends only on
+source group ids, never on the text layer. Chain-blind work (the text layer, the slot measurements, the simulator's
+fit) may read both halves; chain-aware code (anything that sets wording against chains) reads the development half
+until the one confirmation run. *Alternatives:* a permutation of the sorted group ids (moves every assignment when a
+group is added); splitting by text cluster (clusters move when the text layer is rebuilt, and two clusters of one
+meaning group would fall in different halves); stratifying by size (not asked for; the halves are already balanced
+in reports and versions).
+
+**D175. Compilers' notes stop at the note** (step 1; `itibar.text.segment.parse_notes`). Round 1's instrument check
+failed partly because a stated difference ran on past the note into the next chain or text (D173). A note's words
+now start after the narrator it names and stop at the first of: a chain opener («حدثنا», «ثنا», «أنا» before a
+name), the compiler going back to his text («ثم ذكر», «فذكر الحديث», «وذكر نحوه»), a remark after a full stop
+(«قلت», «رواه», «وكذلك قاله», «وذلك مرسل», a record name), and another narrator's note («وقال ابن رمح في روايته»,
+«قال صالح بن أبي الأخضر في الحديث»: «قال» and a name, then «في» or a colon). The narrator is read more widely: names
+the record does not mention when they read as names (a link, a nisba, the word after «بن»), «X، وY، في حديثهما»,
+«لم يقل شعبة، وإسرائيل: عن أبي إسحاق: …» (two names closed by a colon, the chain they are quoted with after), a kunya
+whose link is followed by its name («أبو أويس»), and the words after a noun of construct up to a comma («وفي رواية
+الفريابي ،»). An omission whose link and word close the note with no pause («ولم يذكر أم حبيبة») is the omitted words.
+A note that opens with its own chain («زاد قتيبة في روايته، قال سفيان: قال أبو النضر: …») is read past it, for
+additions and readings only (an omission's words may be a chain: «لم يقل: عن عائشة»). Re-parsing the corpus keeps the
+13,199 notes (readings, additions and omissions) and changes the text of 2,635; their median length goes from 7 to 6
+words and the 90th percentile from 37 to 29. Twelve hand-checked records cover the five note types the brief names («زاد», «غير أنه قال», «لم يذكر»,
+«مثله», «نحوه») in `tests/fixture/note_cases.json` (the records' own text, mentions, chains and companions), with the
+note each must give and words no note may contain (`tests/test_notes.py`). Notes feed only the instrument check: the
+comparison layer, units and sites do not read them. *Alternatives:* cutting every note at its first full stop (cuts
+dialogue the note quotes: «غير أنه قال: قلت: …»); keeping only notes of a few words (loses the long additions the
+instrument check most needs); parsing notes with a model (not reproducible byte for byte, D158).
+
+**D176. Two non-anchor families compared on their own** (step 1; level `pair` in `sites.parquet`). At level
+`cluster` every family is compared with the anchor (the largest family) only, so two other families are compared on
+the anchor's passages and never on words the anchor lacks. Level `pair` compares two non-anchor families on the
+passages they share that the anchor lacks: the larger family's consensus is the reference; positions of it that the
+anchor's passages already cover are left out; the other family's consensus is found on what remains (`_hits`, cut
+into runs of free positions, PAIR_MIN_WORDS = 3 words at least) and its members are carried onto the reference as at
+level `cluster`. Sites are kept where the two families read differently. Only the PAIR_FAMILIES = 8 largest
+non-anchor families of PAIR_MIN_MEMBERS = 2 members or more take part (28 pairs at most per cluster), which holds
+the cost to that of a few more families; Q6 compares companions' lines, and lines of one or two versions add little
+to it. The gold case «وجعلت تربتها لنا طهورا» needs no pair: it is a cluster-level site already (Ḥudhayfa's family
+against the anchor, `c112-32600:x.116`), which round 1's within-report placement could not place; the round-2
+instrument places entries across companions' reports on cross-family sites (step 4). Round 1's code reads `pair`
+rows as family rows if it is ever run on the new tables, so `itibar.wording.core.load` drops them unless told to
+(`pair_level=True`; off by default). *Alternatives:* every family in turn as the anchor (the cluster level k times
+over: 57 families in the tashahhud's cluster); all pairs (1,596 in that cluster, for passages most of which the
+anchor already has); a multiple alignment of all families at once (not available at this scale).
+
+**D177. Who speaks the words** (step 1; `segment.py` and `out/quote_moves.parquet`). Two of round 1's gold cases are
+interpolations (idrāj): a narrator's words read as the Prophet's in some lines. They need the segments (frame, the
+quoted words, insertions) to say who speaks, and a table of the words that move.
+- *Quoted words after the Prophet as subject.* Round 1 marked the Prophet's words only after an explicit formula
+  («فقال رسول الله ﷺ:»). «رأى رسول الله ﷺ قوما يتوضؤون … فقال: ويل للأعقاب» stayed frame. Now a speech verb
+  («فقال», «ثم قال», «يقول», «فيقول», «ويقول», and «قال»/«وقال» only when he was just asked: «سئل النبي ﷺ: …؟ قال:»)
+  opens the quote when the narrative named the Prophet within 15 words before it, with no other person named since
+  (a narrator of the record, a word of its names, «رجل», «أعرابي», «عمر», «بعضهم», …) nor in the four words before
+  him, and the title is not addressed («أيها النبي») nor a noun of his («بعد وفاة رسول الله», «إلى النبي»). Not when
+  the words address him («فقال: يا رسول الله») or name a speaker («فقال رجل»), nor when a question about him comes
+  between («هل كان النبي ﷺ شاب؟ فقال:»). The teaching of the tashahhud is read in more of its forms («فعلمه التشهد في
+  الصلاة، قال: قل: التحيات»). On the corpus this moves 0.89 million words from frame to quoted (0.46 thousand the
+  other way) in 44,921 versions. A sample of 25 changed versions, read by hand after the last change, had 2 wrong
+  (the Prophet as object: «فأتى عبد الله بن سلام رسول الله فقال»; «جاء رجل إلى النبي فقال»), which the last two guards
+  (no person in the four words before him; «إلى» before him) address. Frame and quoted are both in the comparison
+  layer, so words, units and sites do not change; only the segment of each word does.
+- *Quote moves* (`quote_moves.parquet`, one row per move × member). Read over all text members of a cluster, on each
+  member's own words rather than on an alignment, so that words a family's consensus lacks (the tashahhud's end is in
+  21 of 574 versions) or a member's clipped end still count. The unit is a pair of adjacent words that occurs once in
+  each member that has it, with a content word and no title of the Prophet, «الله» or speech verb (those frame a quote;
+  they are not its content). A member's side on a pair is `in` when both words are quoted and `out` when both are
+  frame or insertion. Pairs next to each other in some member join one move when they split the members the same way
+  and the same members are outside on both (QUOTE_AGREE = 0.9). A member counts as `out` only when its own quoted
+  words lie within QUOTE_NEAR = 8 words of the move, so that the boundary of its quote falls there; a version in which
+  nothing was read as quoted says nothing about where the quote ends. On the gold clusters: «أسبغوا الوضوء» is one
+  move with 32 versions inside the quote and 28 outside (`c177-5900`); the tashahhud's end gives «فقد قضيت» with 10
+  inside and 2 outside, beside smaller pieces of it (`c50-79100`). Moves also come from chain words left in a text and
+  from formula variants («كما يعلمنا السورة من القرآن»); the instrument weighs moves as it weighs readings (step 2).
+*Alternatives:* moves on the alignment's consensus positions and insertion slots (tried first: misses words a
+member's clipped end holds, which is where the tashahhud's end is); marking the Prophet's words with a model (not
+reproducible byte for byte, D158); counting a version with no quoted words as outside (every version whose formula was
+not recognised then looks like an interpolation of the whole saying).
+
+**D178. What varies, from the texts alone** (step 2; `itibar.wording2.measure`, `out/wording2/`). Every measurement
+reads the text layer's sites, book dates and the meaning labels, and no chain; the same code measures a simulated world.
+- *Units.* Families of three members or more (29,519 families, 321,844 versions); a family-level site with two
+  readings or more is a variable place. A place's width is the consensus words it spans; an addition between two words
+  spans none. **Slots** are places two members or more leave (a slot rather than a one-off slip). The **frame** is the
+  rest of the family's consensus.
+- *Slot distribution.* 39.6% of consensus words vary in some member; 20.7% are slots; the most variable 10% of
+  places hold 58% of the off-majority readings; 25% of variable sites have three readings or more.
+- *The stock lexicon.* An alternation is a minority reading against its site's majority reading, as an unordered pair
+  of comparison forms, with three more general keys: the differing words' stems (proclitics off: «دنيا/لدنيا»), their
+  lemmas (`morph.parquet`; «ينكحها/يتزوجها»), and for one word against one of the same lemma the shape of the change
+  («بالنية/بالنيات» → «ه>ات»). Its **recurrence** is the number of meaning groups in which its most general key occurs
+  (meaning groups, not clusters, so a saying's several clusters count once). **Stock**: recurrence of 3 or more
+  (STOCK_GROUPS; variants 2, 5 and 10 in the robustness list). 337,207 alternations, 41.6% stock; 76% of minority
+  readings are stock. 319's «بالنيات/بالنية» is stock by its shape (90 groups), «يتزوجها/ينكحها» by its lemmas (16).
+- *Meaning change.* From the two-family labels (D141-D144): an alternation's own share of `changed` where three or
+  more of its items are labelled, else its class and size's. Stock readings change the sense in 19% (6% where their
+  own pair is labelled), others in 41%.
+- *Compatibility.* The four-gamete test between every two informative sites of a family (two members or more on each
+  side) that four members or more cover both. 91% of tested informative sites conflict with at least one other; the
+  mean conflict share is 0.34.
+- *The vulgate pull.* Per member, the share of its covered family sites where it has the majority reading, centred on
+  its family's mean, against its book's date: +0.005 per century (within-family slope); by century and collection in
+  `measure.json`. Later books are not measurably closer to the majority reading.
+- *Tellingness inputs* (`telling.parquet`, 1,348,868 readings at every level): class reliability, recurrence,
+  conflict share (within the family, or the cluster for a cluster or pair site) and change rate per reading. The
+  formula that combines them is fixed on the bench (D180).
+- The development and held-out halves give the same numbers to the second decimal (`measure.json`, `by_half`).
+*Alternatives:* recurrence counted over clusters (a saying's many clusters inflate it), or over forms only (misses
+«بالنية/بالنيات» against «بالنيه/بالنيات», which differ in form but not in shape); stock as a share of the word's
+occurrences rather than a count of groups (frequent words would never be stock: the corpus's commonest alternations
+are of its commonest words); compatibility on all readings rather than majority against the rest (more pairs, but the
+four-gamete test is for binary characters).
+
+**D179. The slot simulator and its chain-blind fit** (step 3; `bench.Spec` v4, `itibar.wording2.worlds2`,
+`out/wording2/worlds/`). Round 1's worlds spread changes evenly over a text's words and made almost every one
+unique, so no world reproduced the corpus (round 1's predictive check failed at distance 10.0). Round 2's world is
+round 1's (each sampled report's real chain tree and books, a seed text from the cluster's largest family) with
+slots: a seed word with no stock alternative in the corpus lexicon never switches, nor does a share `invariant` of
+the rest; the others switch at rates drawn from a lognormal of sigma `tail` (mean 1), among `alts` forms (the word's
+own and its most frequent stock alternatives, drawn by how often they occur), at `stock_rate` per word and edge times
+the student's carefulness, and can switch back. Round 1's other changes (word classes, passage moves, retellings) run
+at `telling` x their measured rates, whole retellings at `retell` x round 1's rate; a book after 200 AH sets a
+switched word back to the seed's form with chance `pull` per century. Round 1's recurrent places are off (the slots
+carry the homoplasy). The fit reads only chain-blind summaries (D178's measurements on the simulated texts:
+disagreement, singletons, own-family readings, the share of words that vary, slots, places with three readings, the
+top decile's share, the stock share, conflict, the pull), on the development half's 1,000 sampled reports
+(structure-only sample, seed 20261209), in worlds with no borrowing and no contamination.
+- *Fit.* A Latin hypercube of 64 worlds over the box (coarse), a quadratic emulator of each summary (ridge regression
+  on the fit's scale: each summary's robust spread over the worlds), 64 worlds in the box around its best point
+  (refine, ±0.25 of the box per parameter), and a second refine set of 64 (below). The posterior is the emulator's
+  synthetic likelihood over the box: 200,000 points of a Latin hypercube (the uniform prior), each weighed by
+  exp(−½ Σ z²/v), z the emulator's predicted difference from the development sample in each summary and v its
+  residual variance there (world-to-world noise and the emulator's own error); 1,000 points resampled by weight, the
+  first 50 the check's draws. Two faults were found after the refine set ran, both on chain-blind summaries only:
+  (1) a world's row held both the `pull` parameter and the `pull` summary, and the summary overwrote the parameter,
+  so the coarse emulator (and the refine box it centred) read the measured slope as the parameter; theta is now read
+  from the committed draws; (2) the planned rejection ABC (the nearest 20 worlds, local-linear adjusted on 11
+  summaries) is nearly saturated and pinned every parameter to an edge of the box, round 1's failure again; it was
+  replaced by the emulator posterior above. Because the first refine box had been centred by the faulty emulator, a
+  second refine set was drawn around the corrected emulator's best point (committed before it ran, f089869).
+  Over the 192 worlds the emulator explains 86-93% of each summary's variance. The posterior (about five effective
+  points of the 200,000) puts invariant at 0.89 [0.67, 0.91], tail 2.68 [2.43, 2.94], stock rate 0.071 [0.031,
+  0.099], telling 0.49 [0.23, 0.52], pull 0.30 [0.22, 0.30], retelling 0.30 [0.25, 1.17] and three forms [2, 4]: pull
+  and retelling at an edge of the box, tail and stock rate near one. The nearest of the 192 worlds is 4.4 from the
+  development sample in the fit's scale, the emulator's best point 3.7.
+- *Check.* 50 worlds drawn from the posterior (18 distinct settings, committed before they ran, 49ed7e6), scored by
+  round 1's rule (every summary inside the check worlds' central 98%, and the distance to their mean inside their
+  95th percentile): **failed**. Nine of the eleven summaries lie outside (only the places with three readings and the
+  share of sites in any conflict lie inside), and the distance is 4.8 against a 95th percentile of 1.3. Against the
+  corpus, the simulated texts disagree less (0.066-0.104 against 0.126), keep far fewer readings to one family
+  (0.006-0.017 against 0.067), vary at more places and slots, have a larger stock share (0.81-0.83 against 0.78), less
+  conflict between places (0.25-0.31 against 0.33) and no pull to the common form (-0.007 to -0.002 against +0.004 a
+  century). No world of the 192 comes near on all of them at once: the corpus has more variation that is shared within
+  a family and that conflicts with other places than the slot model makes. By the brief and §7 of the plan, no
+  chain-aware world is run (no development worlds; no held-out main worlds, anchors, predictive check or variants),
+  and every comparison with worlds (RC in Q1, V_R in Q2, Q3's rate) is scored unclear. The bench (D182) is still
+  written at the posterior's medians: its gates ask whether the instrument works on texts like these, not whether a
+  world matches the corpus. The record: reports/wording2/chain_blind_check.json.
+*Alternatives:* local-linear ABC on the nearest worlds (the first choice, c051a6d; saturated with 11 summaries and 20
+worlds, it extrapolated to the box's edges); fewer summaries for the fit (each was chosen for a separate feature of
+the variation, and dropping one to make the fit pass would be choosing by the result); widening the box where the
+posterior meets its edge (the box is the prior, fixed with the draws before any world ran); fit by rejection over the
+prior box alone (seven parameters; 192 worlds leave the nearest few far apart); fit the slot parameters to chain-aware
+summaries (the brief forbids it: the instrument would be tuned to the answer); keep round 1's recurrent places as well
+as the slots (two mechanisms for one pattern, not identifiable from chain-blind summaries).
+
+**D180. Readings that tell** (step 4; `itibar.wording2.instrument`, `itibar.wording.core` with `Inputs.tell`). Round 1
+weighed a character by its class's reliability on the bench (D160). Round 2 multiplies that by its reading's
+tellingness multiplier, read from the texts alone (`telling.parquet`, D178): `(1 + ln r)^-alpha x (1 - c)^beta x ((0.5
++ m) / 0.5)^gamma`, normalised to mean 1 over the table, with r the alternation's recurrence (meaning groups), c its
+site's four-gamete conflict share (no factor where untested) and m its change rate. A character set against the site's
+reading 0 takes the largest multiplier among the readings it is set against. The exponents were chosen on the round-2
+bench before any chain-aware run on the corpus (D182): α = 0.5, β = 1, γ = 1 (power 49.3% against 47.8% unweighted).
+Every one of the 24 settings passed gates 1 and 8, and power ranged only from 47.1% to 49.3%: on the bench a slot
+switch is inherited down the lines as a telling change is, so weighing it down costs as much signal as it removes
+noise (bench/wording2/choose.json). With all three at 0 the test is round 1's (the unweighted variant, reported
+beside). Level `pair` sites (D176) join level `cluster` sites wherever round 1 used cross-family characters (Q6's
+similarity, entries on the cluster tree); within a report only family sites are read, as in round 1. *Alternatives:*
+drop stock alternations outright (a hard threshold where recurrence is continuous; and a stock swap that two lines
+share by descent still tells a little); weight by a learnt classifier of "telling" (no labels for tellingness itself,
+only for meaning); per-site weights from the conflict share alone (homoplasy is visible only at sites with enough
+members).
+
+**D181. The strand credit rule** (step 4; `itibar.wording2.credit`; `core._opportunities` and `_entries`). A change
+that enters on a single strand (narrators with one student each) could have entered with any of them; round 1 credited
+it to the narrator at the strand's lower end, where the line branches, and counted opportunities only there. Branching
+narrators are the prolific and mostly trusted ones, so the comparison leaned against the critics' account: the bench
+recovered rho 0.35 with round 1's rule. Round 2 credits each narrator on the strand 1/k of the entry, and counts
+opportunities on the same footing: an opportunity is a strand from a node whose teacher has another student line down
+to where it branches (or a version ends), each narrator holding 1/k of it. An entry's strand stops below a narrator a
+version ends at (its compiler heard him without the change); round 1's entries are unchanged (the stop applies with
+`pair_level` only). The model is round 1's on the shares. On the round-2 bench the strand rule recovers ρ 0.37 over
+226 narrators against round 1's rule's 0.30 over 247 (5,177 opportunities, 1.50 narrators to a strand on average, 69%
+of strands a single narrator): better, and still short of the 0.50 that gate 7 asks, so Q4 is not scored (§6 of the
+plan) and is reported with the score it would have had. *Alternatives:* credit the top of the strand (the narrator who
+first could have changed it; leans the other way); credit by each narrator's prior rate (circular for Q4); count only
+single-narrator strands (most strands have two or more).
+
+**D182. The round-2 bench and its gates** (step 4; `itibar.bench` v4 `wording2`, `itibar.wording2.benchgate2`,
+bench/wording2/). Round 1's traditions (bench/wording/params.json) with the stock table of their seed words from the
+corpus lexicon (bench/wording2/params.json, v4), written with the slot model at the chain-blind posterior's medians
+(bench/wording2/spec.json: invariant 0.89, tail 2.68, stock rate 0.071, telling 0.49, pull 0.30, retelling 0.30, three
+forms), round 1's recurrent places off; its null twin; and gate 8's stock bench, where stock switches are the only
+change and each arises at a leaf on its own. 805 traditions, 16,612 versions. The gates (bench/wording2/gate.json),
+with the formula of D180: 1, null 4.2% [3.1, 5.5], passes; 2, power 49.3% [43.2, 55.4], **fails** (unweighted 47.8%);
+3, depth exact 96.6%, passes; 4, copy_branch 25%, dive 37% and swap_companion 38% pass, mix_teachers 25% against an
+honest 25% fails (as in round 1, D168: not scored), invented strands are flagged no more than honest ones; 5, honest
+versions flagged on the held-out half 5.7%, passes; 6, entry spans 72.7% in the span and 81.8% within one generation,
+**fails** (85% asked); 7, fidelity ρ 0.37, **fails**; 8, stock 2.5% [1.7, 3.5], passes. m3 1.462, m3_mixed 0.384 and
+m6 0.259 (153 sibling pairs) go to config/wording2.yaml `thresholds`. Gate 6 leaves out the vulgate pull's 10,039
+changes on the main bench: a late book setting a word back to the common form is not a change on a narrator's edge. As
+round 1 did, a failed gate is reported with the result it qualifies and the run goes ahead. The bench and its gates
+ran on simulated texts after the chain-blind check and before the plan was committed; the plan's choice rule (§4) and
+levels (§6) were written first and are not changed (its known-facts list says so). Gate 2 qualifies Q1 and Q2 (on the
+bench the test finds a little under half of the nodes whose lines are honest and separate, so a low pass share is
+partly the test's), gate 6 qualifies Q5's placements (more than a generation off in 18% of recovered changes), gate 7
+stops Q4 from being scored. *Alternatives:* a finer grid for the formula (the 24 settings move power by two points;
+finer steps would choose among noise); no gate 8 (a weighting that took stock homoplasy for descent would pass
+unseen); gate 6 on every change, the pull's included (those changes have no edge, so the gate could not be scored)
+
+**D183. The Q7 lists and the gold cases' named lines, from the sources** (step 5; lists/q7.yaml,
+lists/source/q7_attributions.jsonl, q7_sources.md, wording2_gold_quotes.jsonl; config/wording2.yaml `gold`; committed
+with the plan, before any chain-aware run). One collection pass through the Shamela server read every page of
+al-Kifāya's wording chapter (13055/601-611) and its sub-chapters, its meaning chapter (722-759), the matching chapters
+of al-Muḥaddith al-fāṣil (13059) and Jāmiʿ bayān al-ʿilm (22367), and searched the narrators' entries in Ibn Saʿd,
+Tahdhīb al-kamāl, Siyar, Tahdhīb al-tahdhīb, al-Jarḥ wa-l-taʿdīl and Taʾrīkh Baghdād: 209 attributions, each a quote
+sliced from the page text and checked to be a substring of it (250 quotes with the gold cases', all found again on
+their pages before commit). An attribution is `practice` (how the man transmitted) or `opinion` (what is allowed). A
+narrator is on a list when at least one attribution on that side is practice and none is on the other side: 21
+wording, 18 meaning. On neither: Mālik and Ibn ʿUyayna, with attributions on both sides (Mālik's care over particles
+against Ibn Bukayr's "his wording differed between morning and evening"; Ibn ʿUyayna keeping al-Aʿmash's forms against
+ʿAlī b. Khashram's "he repeated hadiths in other words"); nine with opinions only, who join their side in a variant;
+one name matching no record. Bare names («الحسن», «إبراهيم», «سفيان») are resolved only where the reporter in the
+chain settles them, the basis in each note. Left out on purpose: Ibn ʿUyayna's «على وجهه» for al-Zuhrī, Yaḥyā
+al-Anṣārī and Ibn Jurayj ("properly", not "word for word"); praise of a man's accuracy; the chapters on correcting
+lahn and on abridging (they concern grammar and length, not wording against meaning). The gold cases: al-Khaṭīb's
+al-Faṣl li-l-waṣl names the lines that put «أسبغوا الوضوء» (Abū Qaṭan and Shabāba, from Shuʿba) and the tashahhud's
+end (Zuhayr b. Muʿāwiya, from al-Ḥasan b. al-Ḥurr) in the Prophet's words; Ibn al-Ṣalāḥ names Abū Mālik for «تربتها»,
+and Ibn Ḥajar's objection (the whole saying is a single strand Ḥudhayfa → Ribʿī → Abū Mālik, and the word is also in
+ʿAlī's report) is recorded beside it. *Alternatives:* lists from one source only (al-Kifāya alone gives 17 and 14 of
+these names); a narrator on the side with more attributions (Mālik and Ibn ʿUyayna would go to wording on counts that
+reflect what was collected, not what they did); the biographical dictionaries' general praise of precision («ثبت»,
+«متقن») as a wording list (that is accuracy of chains and texts, not a stated practice of keeping the words).
+
+**D184. The frozen code and the plain-words examples, chosen by rule before the held-out run** (step 6;
+`itibar.wording2.analysis2.telling_case`, `readings_319`; `itibar.wording2.report2`). The code that scores and
+reports the held-out half was frozen in commit 6, after the development half's run (7f82981) and before the
+held-out half was run. On the development half four faults were found and fixed first, none of them a change to a
+rule: versions with no aligned span (1,145 of 399,411) are left out of the slot map; a gold case with no quote move in
+the half returns none found (the gold groups are all held out); a chain-aware world set is skipped before its draws
+file is read (none is written when the chain-blind check fails); the robustness runs scored Q4 without gate 7's
+overlay (their rows now read not scored, with the score each would have had). The plain-words section's examples are
+picked by rule, not by hand: the telling case is, among the half's passing testable nodes with at most 16 versions,
+the family-level reading with the highest tellingness multiplier held by every covered version of one or more whole
+student lines (two or more covered versions each, not every line) and by none of the others, ties to the smaller
+report and site; beside it, the reading with the highest recurrence at the same node that crosses the lines. Report
+319 is shown at its node with the most student lines (Yaḥyā b. Saʿīd's), with every varying reading's weight and the
+student lines that hold it. Both are descriptive and not scored. *Alternatives:* choose the telling case by hand
+after the results (it would be picked for how well it reads); the node with the smallest p (often a large report
+whose telling reading sits among dozens of stock ones); show 319's readings only by class (the brief asks for the
+difference in its own words).

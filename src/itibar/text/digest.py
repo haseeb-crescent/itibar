@@ -31,7 +31,8 @@ import pyarrow.parquet as pq
 
 from itibar import paths
 
-OUTPUTS = ("texts.parquet", "morph.parquet", "units.parquet", "sites.parquet", "coverage.parquet")
+OUTPUTS = ("texts.parquet", "morph.parquet", "units.parquet", "sites.parquet", "coverage.parquet",
+           "quote_moves.parquet")
 MODULES = ("versions", "morph", "units", "align")
 UPSTREAM = ("chains.parquet", "network/chains.parquet")
 GOLDEN = paths.FIXTURE_DIR / "text_digest.json"

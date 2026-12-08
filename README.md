@@ -62,8 +62,10 @@ down, separates oral transmission from the copying of books, and tests what thre
 predict about the network ([reports/network.md](reports/network.md)). The predictions were committed first
 ([reports/network_predictions.md](reports/network_predictions.md)). The text layer aligns every report's versions
 ([reports/text.md](reports/text.md)), and 3b sets their wording against the chains, again with the predictions
-committed first ([reports/wording.md](reports/wording.md)). **Next:** the site's wording view per report and pages
-for the corpus findings. The
+committed first ([reports/wording.md](reports/wording.md)); its second round counts only the differences that tell
+and is confirmed once on a held-out half ([reports/wording_round2.md](reports/wording_round2.md)). **Next:** the
+site's wording view per report and pages for the corpus findings, and the move of heavy data to a Hugging Face
+dataset. The
 end products are an open dataset, a paper, and a queryable site.
 
 ## Technical summary
@@ -1171,6 +1173,51 @@ taken after the result finds the notes' words are rarely held by one line alone,
 the compiler named in 87% (D170, post hoc). Of the scored predictions, S has 1 met and 3 not met, R 2 and 3, C none
 and 5; the rest are unclear.
 
+## What the words say about the chains, round 2: only the differences that tell (3b)
+
+[docs/prompts/wording2.md](docs/prompts/wording2.md); the plan, with round 1's predictions unchanged and the new
+items' predictions, [reports/wording2_predictions.md](reports/wording2_predictions.md), was committed (ee0ea2e) before
+any chain-aware run of round 2; DECISIONS D174–D184; findings in [reports/wording_round2.md](reports/wording_round2.md).
+Round 1 ([reports/wording.md](reports/wording.md)) is not edited.
+
+- **The split** (`make wording2-measure`, D174): the meaning groups were split in two by a committed seed before
+  anything else, the gold groups and report 319 in the held-out half. The instrument was built on the development
+  half and the bench, frozen (8a513cc), and run **once** on the held-out half (`make wording2`). Scores come from the
+  held-out half; the development half's are exploratory (`reports/wording2/development.json`).
+- **Readings that tell** (D178, D180). From the texts and the books' dates alone, never the chains: how often an
+  alternation recurs across meaning groups (stock: «قال»/«فقال», «النبي»/«رسول الله»), how often its place
+  conflicts with the rest of the text's history (four-gamete test), and how often it changes the meaning. Each
+  reading's weight is (1 + ln r)^−α (1 − c)^β ((0.5 + m)/0.5)^γ times round 1's class weight; α = 0.5, β = 1, γ = 1
+  were chosen on the bench. The stock lexicon, slots and compatibility tables are in `out/wording2/`.
+- **The slot simulator** (`make wording2-worlds`, D179): words switch among a few stock forms, can switch back, and
+  late books pull them to the common form. Fitted to chain-blind summaries only; its chain-blind check **failed**
+  (9 of 11 summaries outside, distance 4.8 against 1.3), so no chain-aware world was run and every comparison with
+  worlds is unclear.
+- **The strand credit rule** (D181): a change entering on a single strand is credited to every narrator on it in
+  equal shares.
+- **The round-2 bench** (`make wording2-bench`, D182): gates 1, 3, 5 and 8 (stock alternations alone are not taken for
+  descent) pass; 2 (power 49%), 6 (entry spans) and 7 (fidelity ρ 0.37) fail, so Q4 is not scored.
+- **Q7** (D183): narrators the sources say kept the exact wording (21) or transmitted by the meaning (18), from
+  al-Kifāya, al-Muḥaddith al-fāṣil, Jāmiʿ bayān al-ʿilm and the biographical dictionaries, every quote checked
+  against its page; set against their peers' rates of new variation.
+- `make wording2-dev` runs the development half; `make wording2` the confirmation run on the held-out half, its
+  robustness runs and the all-data run for the site (`out/wording2/{nodes,reports,versions,entries,narrators,opps,
+  pairs,lines}.parquet`); `make wording2-report` writes the report and figures 18–21.
+
+**What it finds** (the one held-out run, 8 December 2026; every score in
+[reports/wording_round2.md](reports/wording_round2.md)). Weighing the differences by how much they tell barely moves
+the node test: on the held-out half 51.4% of testable nodes pass at the companion and 36.0% below the common link
+(unweighted 51.6% and 36.3%; round 1 on all data 52.7% and 36.6%), so the stock swaps were not what made nodes pass
+or fail. The weights matter for the versions that sit with another line: 7.8% unweighted, 5.5% weighted, against 5.7%
+for honest versions on the bench. Both Q7 lists vary less than their peers (R 0.84 for the men said to keep the exact
+words, 0.85 for those said to transmit by the meaning) and do not differ from each other, so neither the critics' nor
+the skeptic's prediction is met. Across independent lines the frame of a saying agrees in 96% of positions and the
+slots in 77%, as transmission by meaning predicts (met; 94.9% on the development half). «أسبغوا الوضوء» falls on the
+line al-Khaṭīb named; «تربتها» and the tashahhud's end do not. In report 319 the readings that vary below Yaḥyā b.
+Saʿīd are stock swaps spread across his student lines, and his node does not pass (p = 0.97). The instrument check
+against the compilers' notes fails again (agreement 0.30). Of the scored predictions, S has none met and 4 not met,
+R 2 and 3, C none and 4; the rest are unclear, too few or not scored.
+
 ## Outputs
 
 | file | content |
@@ -1215,9 +1262,13 @@ and 5; the rest are unclear.
 | `reports/verdicts.md`, `reports/verdicts_survey.csv` | the critics' claims: the survey, samples, resolution, and the machinery scored against each claim type (PR 7 §4–5) |
 | `reports/network_predictions.md` | what each account predicts, with margins and scoring rules, committed before any test was run and not edited |
 | `reports/network.md` | the network results: every test with its predictions, result, robustness and limits; every score under every variant; a closing table and a plain-language conclusion |
+| `out/wording2/` | 3b round 2 (D174–D184): `split`, the chain-blind measurements (`lexicon`, `slots`, `compatibility`, `telling`, `vulgate`, `measure.json`), the worlds of the chain-blind fit (`worlds/`), the development and held-out runs (`run_development/`, `run_held_out/`, each with its unweighted twin, `variants/`, `notes/`, `scores.json`, `robustness.json`), and round 1's tables on all data for the site (`nodes`, `reports`, `versions`, `entries`, `narrators`, `opps`, `pairs`, `lines`) |
+| `reports/wording2_predictions.md`, `reports/wording_round2.md`, `reports/wording2/` | round 2's plan (committed before any chain-aware run), its results, and the committed draws, chain-blind check and development and held-out summaries |
+| `bench/wording2/` | the round-2 bench: its parameters and spec, the gates and the tellingness grid |
+| `lists/q7.yaml`, `lists/source/q7_attributions.jsonl`, `q7_sources.md` | Q7's two lists from the sources, every attribution with its quote and page |
 | `tests/gold/network_routes.csv` | the first-written year and join class of every route pinned by the network gold cases |
 | `lists/source/critics_definitions.jsonl` | the classical definitions the claims are scored against, from Shamela with page and URL, checked byte for byte |
-| `figures/` | fig1 (κ by threshold), fig2 (width by Taqrib layer 1–12), fig3 (list bins), fig4 (common-link death years), fig5 (chapter census), fig6 (the residue by layer, primary tag and direction), fig7 (the critics: tafarrud holds/fails per critic by the breaking route's book date; al-Tirmidhī's verdict classes by κ), fig8 (κ growth by threshold), fig9 (join classes by period), fig10 (oral-only common links: death years by class, law against the rest, and the book boundary), fig11 (dives against through routes, and by book), fig12 (ratings against solitude, tadlīs tiers against «عن»), fig13 (early books against random recording order), each with a CSV |
+| `figures/` | fig1 (κ by threshold), fig2 (width by Taqrib layer 1–12), fig3 (list bins), fig4 (common-link death years), fig5 (chapter census), fig6 (the residue by layer, primary tag and direction), fig7 (the critics: tafarrud holds/fails per critic by the breaking route's book date; al-Tirmidhī's verdict classes by κ), fig8 (κ growth by threshold), fig9 (join classes by period), fig10 (oral-only common links: death years by class, law against the rest, and the book boundary), fig11 (dives against through routes, and by book), fig12 (ratings against solitude, tadlīs tiers against «عن»), fig13 (early books against random recording order), fig14–17 (3b: the node test, depth, worlds, fidelity), fig18–21 (3b round 2: the chain-blind check, the node test in both rounds, Q7, the slot map), each with a CSV |
 
 ## Gates and gold set
 

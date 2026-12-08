@@ -1,0 +1,86 @@
+# 3b round 2: count only the differences that tell (docs/prompts/wording2.md; reports/wording2_predictions.md;
+# DECISIONS D174-). Round 1's settings stay in config/wording.yaml and are not changed.
+
+# The split (rule 3 of the brief), committed before anything else: every meaning group of the source goes to the
+# development half or the held-out half by a keyed hash of its id with this seed (blake2b, key = the seed; the first
+# eight bytes as an integer, even = development, odd = held out). The groups of the gold cases go to the held-out
+# half by rule, so no development work can tune to them.
+split_seed: 20261208
+split_forced_held_out:
+  319: "ʿUmar, «إنما الأعمال بالنيات» (report 319, the worked example)"
+  112: "«وجعلت تربتها لنا طهورا» (Abū Mālik al-Ashjaʿī's line)"
+  6898: "«وجعلت تربتها لنا طهورا» (the same saying's second group)"
+  177: "«أسبغوا الوضوء» (Abū Hurayra)"
+  50: "the end of Ibn Masʿūd's tashahhud (Zuhayr b. Muʿāwiya's line)"
+
+# The corrected gold cases (the brief's step 5; reports/wording2_predictions.md §8; DECISIONS D183), scored on the
+# held-out half by `itibar.wording2.analysis2.gold`. Named lines from the classical accounts quoted in
+# lists/source/wording2_gold_quotes.jsonl. A quote move's phrases are the corpus's own forms of the words (comparison
+# forms, read from the texts of the case's meaning group); a move counts where its words lie inside one of them.
+gold:
+- case: turbatuha
+  kind: entry
+  groups:
+  - 112
+  - 6898
+  pattern: تربتها
+  narrator: 3248
+  across: true
+  expectation: '«وجعلت تربتها لنا طهورا» enters with Abū Mālik al-Ashjaʿī''s line (Saʿd b. Ṭāriq, 3248): an accepted entry at a cross-family level (cluster or pair) whose span (the entry narrator and the strand above him) holds Abū Mālik'
+- case: asbighu
+  kind: move
+  groups:
+  - 177
+  phrases:
+  - اسبغوا الوضوء
+  within: 4396
+  narrators:
+  - 6096
+  - 3741
+  expectation: '«أسبغوا الوضوء» is Abū Hurayra''s words: among Abū Hurayra''s (4396) lines, those through Abū Qaṭan (6096) and Shabāba (3741), from Shuʿba, have it inside the Prophet''s words, the others outside (al-Khaṭīb, al-Faṣl)'
+- case: tashahhud
+  kind: move
+  groups:
+  - 50
+  phrases:
+  - اذا فرغت من هذا فقد قضيت صلاتك
+  - اذا فرغت من هذا فقد قضيت صلاتك فان شءت فاقعد
+  - اذا فعلت هذا او قضيت فقد قضيت صلاتك
+  - اذا فعلت هذا او قضيت فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - اذا فعلت هذا او قضيت هذا فقد قضيت صلاتك
+  - اذا فعلت هذا او قضيت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - اذا فعلت هذا او قضيت هذا فقد قضيت صلاتك وان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - اذا فعلت هذا فقد قضيت صلاتك
+  - اذا فعلت هذا فقد قضيت صلاتك وان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - اذا قضيت هذا او فعلت هذا فقد قضيت صلاتك
+  - اذا قضيت هذا او فعلت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تجلس فاجلس
+  - اذا قضيت هذا او فعلت هذا فقد قضيت صلاتك فان شءت ان تقوم فقم وان شءت ان تجلس فاجلس
+  - اذا قلت هذا او قضيت هذا فقد قضيت صلاتك
+  - اذا قلت هذا او قضيت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تجلس فاجلس
+  - اذا قلت هذا او قضيت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - فاذا فعلت هذا او قلت هذا فقد قضيت صلاتك
+  - فاذا فعلت هذا او قلت هذا فقد قضيت صلاتك فان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - فاذا فعلت هذا فقد قضيت صلاتك
+  - فاذا فعلت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  - فاذا فعلت هذا فقد قضيت صلاتك ان شءت ان تقوم قم وان شءت ان تقعد فاقعد
+  - فاذا قلت هذا فقد قضيت صلاتك
+  - فاذا قلت هذا فقد قضيت صلاتك ان شءت ان تقوم فقم وان شءت ان تقعد فاقعد
+  within: 5079
+  narrators:
+  - 3044
+  expectation: 'the end of Ibn Masʿūd''s tashahhud («إذا قلت هذا ... فقد قضيت صلاتك») is his own words: among Ibn Masʿūd''s (5079) lines, those through Zuhayr b. Muʿāwiya (3044) have it inside the Prophet''s words, the others outside (Ibn al-Ṣalāḥ; al-Khaṭīb, al-Faṣl)'
+
+# The tellingness formula (D180), chosen on the round-2 bench before any chain-aware run on the corpus
+# (`python -m itibar.wording2.benchgate2 --choose` -> bench/wording2/choose.json): the highest power among the settings
+# that pass gates 1 and 8, ties to the smaller exponents. Frozen with the code (commit 6).
+telling:
+  alpha: 0.5
+  beta: 1.0
+  gamma: 1.0
+
+# m3, m3_mixed and m6 as the round-2 bench set them (`python -m itibar.wording2.benchgate2` -> bench/wording2/gate.json,
+# `thresholds_exact`; D182): 5% of honest versions flagged, 10% of independent formulations called nested.
+thresholds:
+  m3: 1.462496372129555
+  m3_mixed: 0.38396720447513794
+  m6: 0.2591821361787086

@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 from bisect import bisect_left
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -62,7 +63,9 @@ def holds(words: list[str], pos: dict[str, list[int]]) -> bool:
     return bool(words) and lcs(words, pos) * 3 >= 2 * len(words)
 
 
-def build() -> dict:
+def build(reports: set | None = None, out_dir: Path | None = None) -> dict:
+    """`reports`: only notes on versions of these reports (round 2 runs the check on one half; D175); `out_dir`: where
+    to write (round 1's folder by default)."""
     t = pq.read_table(paths.OUT_DIR / "texts.parquet", columns=[
         "version_id", "kind", "notes", "chains", "attrib_chains", "ref_target", "ref_resolved", "compiler",
         "book_id", "tok_cmp"]).to_pandas()
@@ -96,6 +99,8 @@ def build() -> dict:
     for v, notes, chs, tgt, res in zip(nt["version_id"], nt["notes"], nt["chains"], nt["ref_target"],
                                        nt["ref_resolved"]):
         rep = rep_of.get(v)
+        if reports is not None and rep not in reports:
+            continue
         for k, note in enumerate(json.loads(notes)):
             if note["type"] not in TYPES:
                 continue
@@ -163,8 +168,9 @@ def build() -> dict:
             rows.append({**row, "testable": True, "share_described": sd, "share_other": so, "agree": bool(agree),
                          "agree_swapped": bool(swapped)})
     df = pd.DataFrame(rows)
-    OUT.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(OUT / "notes.parquet", index=False)
+    out = Path(out_dir) if out_dir is not None else OUT
+    out.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(out / "notes.parquet", index=False)
     te = df[df["testable"]] if len(df) else df
     from itibar.wording import stats
     summary = {"notes": considered, "left_out": dict(why), "testable": int(len(te))}
@@ -179,7 +185,7 @@ def build() -> dict:
                                        swapped=("agree_swapped", "mean"))
         summary["by_book"] = {int(b): {"testable": int(r.n), "agreement": float(r.agreement),
                                        "swapped": float(r.swapped)} for b, r in bk[bk["n"] >= 30].iterrows()}
-    (OUT / "notes.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (out / "notes.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return summary
 
 

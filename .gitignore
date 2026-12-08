@@ -15,3 +15,6 @@ labels/pending/
 bench/out/
 bench/wording/main/
 bench/wording/null/
+bench/wording2/main/
+bench/wording2/null/
+bench/wording2/stock/

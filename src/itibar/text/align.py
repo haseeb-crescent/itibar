@@ -75,6 +75,9 @@ PEEL_ROUNDS = 2
 HIT_MIN = 4.0                   # a passage two families share scores at least this (two content words)
 HIT_MAX = 8
 HIT_IDF_REF = 4.0
+PAIR_FAMILIES = 8               # level `pair` (D176): the largest non-anchor families of two or more members,
+PAIR_MIN_MEMBERS = 2            # compared two by two on the passages the anchor lacks
+PAIR_MIN_WORDS = 3
 CLIPPED = -2                    # (i, CLIPPED): member word i was clipped (left out of the alignment)
 NEG = -1e9
 
@@ -889,7 +892,7 @@ def _site_rows(cid, label, site_no0, seqs, cons, maps, asserted, idf, fam_of, le
     sites = merged
 
     vid_of = [s.vid for s in seqs]
-    if level == "cluster":
+    if level in ("cluster", "pair"):
         sites = [cols for cols in sites if _between_families(cols, col_cover, col_reading, fam_of)]
     srows = []
     for si, cols in enumerate(sites):
@@ -935,7 +938,7 @@ def _site_rows(cid, label, site_no0, seqs, cons, maps, asserted, idf, fam_of, le
                 kinds = [uncovered_kind(k, c) if not covers(k, c) else gap_kind(k, c)
                          for c in sorted({vcols[v][0] for v in cols})]
                 cov = next((x for x in ("cut", "lacuna", "divergent") if x in kinds), "fragment")
-                if level == "cluster" and cov == "fragment":
+                if level in ("cluster", "pair") and cov == "fragment":
                     continue            # outside the passages its family shares with the anchor: no row
                 srows.append((site_id, cid, site_no0 + si, vid_of[k], cov, None, None, None, None, None, None, None,
                               None, None, cfrom, cto, len(order), fam_of[k], level))
@@ -961,7 +964,7 @@ def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
     differently (D157)."""
     cid, seqs, asserted, idf = args
     if len(seqs) < 2:
-        return [], []
+        return [], [], []
     fams = _peeled_families(seqs, idf)
     rows, cov_rows = [], []
     site_no = 0
@@ -976,6 +979,7 @@ def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
         site_no += nsites
         fam_al.append((members, sub, b, cons, maps, spans, div, nsites))
     x_aligned: dict[int, int] = {}
+    fam_hits: dict[int, list] = {}
     if len(fams) > 1:
         members0, sub0, b0, anchor, maps0, *_ = fam_al[0]
         La = len(anchor)
@@ -985,6 +989,7 @@ def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
                 carried, rng = maps, [None] * len(maps)
             else:
                 hits = _hits(cons, anchor, idf)
+                fam_hits[f] = hits
                 pos_q, slot_q = _hit_mapping(hits, La)
                 carried = [_compose(m, (pos_q, slot_q, set()), La) for m in maps]
                 # a member covers, in each passage, the anchor positions between its first and last word there
@@ -1006,6 +1011,11 @@ def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
                                          "cluster", all_rng)
         rows.extend(srows)
         site_no += nsites
+        srows, nsites = _pairs_level(cid, site_no, fam_al, fam_hits, idf)
+        rows.extend(srows)
+        site_no += nsites
+    fam_of_vid = {s.vid: f for f, (_, sub, *_r) in enumerate(fam_al) for s in sub}
+    qrows = _quote_moves(cid, seqs, [fam_of_vid.get(s.vid, -1) for s in seqs])
     for f, (members, sub, b, cons, maps, spans, div, nsites) in enumerate(fam_al):
         L = len(cons)
         for k, s in enumerate(sub):
@@ -1015,7 +1025,172 @@ def align_cluster(args) -> tuple[list[tuple], list[tuple]]:
                              aligned, round((sp[1] - sp[0] + 1) / L, 4) if sp and L else 0.0, s.cut_end,
                              len(s.cut_after), sum(1 for c in div[k] if c % 2 == 1), nsites, f, len(sub), len(fams),
                              x_aligned.get(s.vid)))
-    return rows, cov_rows
+    return rows, cov_rows, qrows
+
+
+def _split_free(hits, free: set[int]) -> list[list[tuple[int, int]]]:
+    """Each passage cut into the runs of its pairs whose second position is in `free` (two pairs at least)."""
+    out = []
+    for pairs in hits:
+        run: list[tuple[int, int]] = []
+        for i, j in pairs:
+            if j in free:
+                run.append((i, j))
+            else:
+                if len(run) >= 2:
+                    out.append(run)
+                run = []
+        if len(run) >= 2:
+            out.append(run)
+    return out
+
+
+def _pairs_level(cid, site_no0, fam_al, fam_hits, idf):
+    """Level `pair` (D176): two non-anchor families compared on the passages they share that the anchor lacks, so
+    that two companions' versions are compared on all the words they have in common and not only on the anchor's.
+    The PAIR_FAMILIES largest families of PAIR_MIN_MEMBERS or more; the larger one of each pair is the reference.
+    Sites are kept where the two families read differently, as at level `cluster`."""
+    big = sorted((f for f in range(1, len(fam_al)) if len(fam_al[f][1]) >= PAIR_MIN_MEMBERS),
+                 key=lambda f: (-len(fam_al[f][1]), f))[:PAIR_FAMILIES]
+    big.sort()
+    rows, site_no = [], site_no0
+    for a_i, f in enumerate(big):
+        _, sub_f, _, cons_f, maps_f, *_ = fam_al[f]
+        seen = set()
+        for pairs in fam_hits.get(f, ()):
+            seen.update(range(pairs[0][0], pairs[-1][0] + 1))
+        free = set(range(len(cons_f))) - seen
+        if len(free) < PAIR_MIN_WORDS:
+            continue
+        for g in big[a_i + 1:]:
+            _, sub_g, _, cons_g, maps_g, *_ = fam_al[g]
+            hits = [p for p in _split_free(_hits(cons_g, cons_f, idf), free) if len(p) >= PAIR_MIN_WORDS]
+            if not hits:
+                continue
+            pos_q, slot_q = _hit_mapping(hits, len(cons_f))
+            carried = [_compose(m, (pos_q, slot_q, set()), len(cons_f)) for m in maps_g]
+
+            def rng(m):
+                rr = []
+                for pairs in hits:
+                    got = [j for _, j in pairs if m[0][j] >= 0]
+                    if got:
+                        rr.append((got[0], got[-1]))
+                return rr
+            seqs = list(sub_f) + list(sub_g)
+            maps = list(maps_f) + carried
+            ranges = [rng(m) for m in maps]
+            fam_of = [f] * len(sub_f) + [g] * len(sub_g)
+            label = f"p{f}-{g}"
+            srows, nsites, _, _ = _site_rows(cid, label, site_no, seqs, cons_f, maps, [], idf, fam_of, "pair",
+                                             ranges)
+            rows.extend(srows)
+            site_no += nsites
+    return rows, site_no - site_no0
+
+
+QUOTE_IN, QUOTE_OUT = ("quoted",), ("frame", "insertion")
+QUOTE_NEAR = 8          # an outside member's quoted words lie within this many of its words of the move
+QUOTE_AGREE = 0.9       # two word pairs join one move while this share of the members having both split the same way
+_SPEECH = {N.normalize_text(w) for w in ("قال", "فقال", "وقال", "يقول", "فيقول", "ويقول", "قالت", "فقالت")}
+
+
+def _quote_moves(cid, seqs, fam_of) -> list[tuple]:
+    """Narrator insertions moved into the quote (D177), over all text members of a cluster: words that some members
+    have inside the Prophet's words (segment `quoted`) and others outside them (`frame`, `insertion`). Read on each
+    member's own words, not on an alignment, so that words a family's consensus lacks or a member's clipped end
+    still count. The unit is a pair of adjacent words that once in each member that has it, with a content word
+    and no title of the Prophet nor speech verb (those are the quote's frame, not its content); a member's side on
+    it is `in` when both words are quoted, `out` when both are outside. Pairs that sit next to each other in some
+    member and split the members the same way, with the same members outside (QUOTE_AGREE), form one move. A member is `out` only when its own
+    quoted words lie next to the move (QUOTE_NEAR words): the boundary of its quote falls there; a member with no
+    quote nearby was not read as quoting at all. Kept when both sides have members. One row per member: its side
+    (majority over the move's pairs), its token span, the move's words."""
+    def side_of(g):
+        return 1 if g in QUOTE_IN else 0 if g in QUOTE_OUT else None
+
+    where: dict[tuple[str, str], dict[int, int]] = defaultdict(dict)     # pair -> member -> first token
+    twice: set = set()
+    for k, sq in enumerate(seqs):
+        seen = set()
+        for i in range(len(sq.cmp) - 1):
+            a, b = sq.cmp[i], sq.cmp[i + 1]
+            if a in TITLE_WORDS or b in TITLE_WORDS or a in _SPEECH or b in _SPEECH or a == "الله" or b == "الله":
+                continue
+            if not any(w not in N.FUNCTION_WORDS and len(w) >= 3 for w in (a, b)):
+                continue
+            key = (a, b)
+            if key in seen:
+                twice.add((key, k))
+                continue
+            seen.add(key)
+            where[key][k] = i
+    side: dict[tuple[str, str], dict[int, int]] = {}
+    for key, ks in where.items():
+        if len(ks) < 2:
+            continue
+        d = {}
+        for k, i in ks.items():
+            if (key, k) in twice:
+                continue
+            x, y = side_of(seqs[k].seg[i]), side_of(seqs[k].seg[i + 1])
+            if x is not None and x == y:
+                d[k] = x
+        if d and 0 < sum(d.values()) < len(d):
+            side[key] = d
+    if not side:
+        return []
+    keys = sorted(side)
+    idx = {key: n for n, key in enumerate(keys)}
+    parent = list(range(len(keys)))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for k, sq in enumerate(seqs):
+        for i in range(len(sq.cmp) - 2):
+            k1, k2 = (sq.cmp[i], sq.cmp[i + 1]), (sq.cmp[i + 1], sq.cmp[i + 2])
+            if k1 in side and k2 in side and k in side[k1] and k in side[k2]:
+                d1, d2 = side[k1], side[k2]
+                both = set(d1) & set(d2)
+                out1 = {m for m, x in d1.items() if not x}
+                out2 = {m for m, x in d2.items() if not x}
+                # the same split, and the members outside on one are outside on the other too (an outside minority
+                # that the next words lack is a move of its own: «أسبغوا الوضوء» beside «ويل للأعقاب»)
+                if sum(d1[m] == d2[m] for m in both) >= QUOTE_AGREE * len(both) and \
+                        len(out1 ^ out2) <= (1 - QUOTE_AGREE) * max(len(out1), len(out2)):
+                    parent[find(idx[k1])] = find(idx[k2])
+    comps: dict[int, list[tuple[str, str]]] = defaultdict(list)
+    for key in keys:
+        comps[find(idx[key])].append(key)
+    out = []
+    for n, (_, ks) in enumerate(sorted(comps.items(), key=lambda kv: min(kv[1]))):
+        votes: dict[int, list[int]] = defaultdict(list)
+        span: dict[int, list[int]] = defaultdict(list)
+        for key in ks:
+            for m, x in side[key].items():
+                votes[m].append(x)
+                span[m] += [where[key][m], where[key][m] + 1]
+        sides = {}
+        for m, v in votes.items():
+            x = int(2 * sum(v) > len(v))
+            lo, hi = min(span[m]), max(span[m])
+            seg = seqs[m].seg
+            if x or any(seg[t] in QUOTE_IN for t in range(max(0, lo - QUOTE_NEAR), min(len(seg), hi + 1 + QUOTE_NEAR))
+                        if t < lo or t > hi):
+                sides[m] = x
+        n_in = sum(sides.values())
+        if not (0 < n_in < len(sides)):
+            continue
+        ref = max(sides, key=lambda m: (max(span[m]) - min(span[m]), -seqs[m].vid))
+        words = " ".join(seqs[ref].cmp[min(span[ref]):max(span[ref]) + 1])
+        qid = f"{cid}:q{n}"
+        for m in sorted(sides, key=lambda m: seqs[m].vid):
+            out.append((qid, cid, seqs[m].vid, "in" if sides[m] else "out", words, min(span[m]), max(span[m]),
+                        fam_of[m], n_in, len(sides) - n_in))
+    return out
 
 
 SITE_SCHEMA = pa.schema([
@@ -1024,6 +1199,11 @@ SITE_SCHEMA = pa.schema([
     ("cls", pa.string()), ("size", pa.int16()), ("weight", pa.float32()), ("edge", pa.bool_()),
     ("tok_from", pa.int32()), ("tok_to", pa.int32()), ("col_from", pa.int32()), ("col_to", pa.int32()),
     ("n_readings", pa.int16()), ("family", pa.int16()), ("level", pa.string()),
+])
+QUOTE_SCHEMA = pa.schema([
+    ("move_id", pa.string()), ("cluster_id", pa.string()), ("version_id", pa.int64()), ("side", pa.string()),
+    ("words", pa.string()), ("tok_from", pa.int32()), ("tok_to", pa.int32()), ("family", pa.int16()),
+    ("n_in", pa.int32()), ("n_out", pa.int32()),
 ])
 COV_SCHEMA = pa.schema([
     ("version_id", pa.int64()), ("cluster_id", pa.string()), ("base_version", pa.int64()),
@@ -1114,14 +1294,15 @@ def idf_words() -> dict[str, float]:
     return {w: round(math.log((n + 1) / (c + 0.5)), 3) for w, c in df.items()}
 
 
-def _tables(rows, cov_rows) -> tuple[pa.Table, pa.Table]:
+def _tables(rows, cov_rows, qrows=()) -> tuple[pa.Table, pa.Table, pa.Table]:
     rows = sorted(rows, key=lambda r: (r[2], r[3]))
     st = pa.table({n: [r[i] for r in rows] for i, n in enumerate(SITE_SCHEMA.names)}, schema=SITE_SCHEMA)
     ct = pa.table({n: [r[i] for r in cov_rows] for i, n in enumerate(COV_SCHEMA.names)}, schema=COV_SCHEMA)
-    return st, ct
+    qt = pa.table({n: [r[i] for r in qrows] for i, n in enumerate(QUOTE_SCHEMA.names)}, schema=QUOTE_SCHEMA)
+    return st, ct, qt
 
 
-def _job(args) -> tuple[pa.Table, pa.Table]:
+def _job(args) -> tuple[pa.Table, pa.Table, pa.Table]:
     return _tables(*align_cluster(args))
 
 
@@ -1137,15 +1318,17 @@ def build(workers: int | None = None) -> dict:
     workers = workers or min(8, os.cpu_count() or 2)
     paths.OUT_DIR.mkdir(parents=True, exist_ok=True)
     sw = pq.ParquetWriter(paths.OUT_DIR / "sites.parquet", SITE_SCHEMA, compression="zstd")
-    cov_parts = []
+    cov_parts, q_parts = [], []
     cov: Counter = Counter()
     cls: Counter = Counter()
     n_rows = n_sites = 0
     buf: list[pa.Table] = []
     buf_rows = 0
 
-    def take(st: pa.Table, ct: pa.Table):
+    def take(st: pa.Table, ct: pa.Table, qt: pa.Table):
         nonlocal n_rows, n_sites, buf_rows
+        if qt.num_rows:
+            q_parts.append(qt)
         if st.num_rows:
             buf.append(st)
             buf_rows += st.num_rows
@@ -1167,8 +1350,8 @@ def build(workers: int | None = None) -> dict:
     try:
         if workers > 1 and len(jobs) > 20:
             with ProcessPoolExecutor(workers) as ex:
-                for st, ct in ex.map(_job, jobs, chunksize=8):
-                    take(st, ct)
+                for st, ct, qt in ex.map(_job, jobs, chunksize=8):
+                    take(st, ct, qt)
         else:
             for j in jobs:
                 take(*_job(j))
@@ -1178,7 +1361,10 @@ def build(workers: int | None = None) -> dict:
     ct = pa.concat_tables(cov_parts) if cov_parts else COV_SCHEMA.empty_table()
     ct = ct.sort_by([("version_id", "ascending")])
     pq.write_table(ct, paths.OUT_DIR / "coverage.parquet", compression="zstd")
+    qt = pa.concat_tables(q_parts) if q_parts else QUOTE_SCHEMA.empty_table()
+    pq.write_table(qt, paths.OUT_DIR / "quote_moves.parquet", compression="zstd")
     stats = {"clusters_aligned": len(jobs), "versions_aligned": ct.num_rows, "sites": n_sites, "rows": n_rows,
+             "quote_moves": len(set(qt.column("move_id").to_pylist())),
              "coverage": dict(cov), "classes": dict(cls), "seconds": round(time.time() - t0, 1),
              "version": VERSION}
     print(stats)

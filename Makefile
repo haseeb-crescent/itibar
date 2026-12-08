@@ -14,6 +14,7 @@ CI_OUT  ?= .ci-out
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
 .PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
+.PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
 
 all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
 
@@ -165,6 +166,10 @@ ci:
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.align
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording.run
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording.analysis
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.split
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.measure
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.run2 --half development
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.analysis2 --half development
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PYTEST) -q
 
 ## The text layer (3a, DECISIONS D124-D158): versions tied to chains, text clusters and reports, the sites where
@@ -237,6 +242,81 @@ wording:
 ## make wording-report: reports/wording.md and figures/fig14-fig17
 wording-report:
 	$(PY) -m itibar.wording.report
+
+## 3b round 2: count only the differences that tell (reports/wording2_predictions.md, DECISIONS D174-). Long jobs
+## run under caffeinate where it exists, so a Mac does not sleep mid-run.
+CAFF := $(shell command -v caffeinate >/dev/null 2>&1 && echo caffeinate -i)
+## make wording2-measure: the split and the chain-blind measurements (D174, D178) -> out/wording2/ (split, measure.json,
+##   lexicon, compatibility, telling, vulgate); texts, book dates and meaning labels only
+wording2-measure:
+	$(PY) -m itibar.wording2.split
+	$(PY) -m itibar.wording2.measure
+
+## make wording2-worlds: the slot simulator's chain-blind fit and check on the development half (D179), from the
+##   committed draws in reports/wording2/draws/ -> out/wording2/worlds/ (~2.5 h on 18 cores)
+wording2-worlds:
+	$(PY) -m itibar.wording2.worlds2 sample
+	$(PY) -m itibar.wording2.worlds2 params
+	$(PY) -m itibar.wording2.worlds2 real
+	$(CAFF) $(PY) -m itibar.wording2.worlds2 run --set coarse --parallel 6 --workers 3
+	$(PY) -m itibar.wording2.worlds2 fit --stage coarse
+	$(CAFF) $(PY) -m itibar.wording2.worlds2 run --set refine --parallel 6 --workers 3
+	$(PY) -m itibar.wording2.worlds2 fit
+	$(CAFF) $(PY) -m itibar.wording2.worlds2 run --set refine2 --parallel 6 --workers 3
+	$(PY) -m itibar.wording2.worlds2 fit
+	$(CAFF) $(PY) -m itibar.wording2.worlds2 run --set check --parallel 6 --workers 3
+	$(PY) -m itibar.wording2.worlds2 check
+
+## make wording2-bench: the round-2 bench (v4 at the fit's values, its null twin, gate 8's stock bench) and its gates
+##   (D182) -> bench/wording2/{params.json, spec.json, gate.json, choose.json}; `benchgate2 --choose` set the
+##   tellingness formula once (config/wording2.yaml `telling`), and the gates set m3, m3_mixed and m6 (`thresholds`)
+wording2-bench:
+	$(PY) -m itibar.bench wording2-params
+	$(CAFF) $(PY) -m itibar.bench wording2
+	$(CAFF) $(PY) -m itibar.wording2.benchgate2
+
+## make wording2-dev: the development half (step 5, exploratory): the round-2 instrument, 100 chain-aware worlds (only
+##   if the chain-blind check passed; draws committed in reports/wording2/draws/dev.json), scores and the notes check,
+##   the unweighted variant and the robustness runs
+wording2-dev:
+	$(CAFF) $(PY) -m itibar.wording2.run2 --half development
+	$(CAFF) $(PY) -m itibar.wording2.worlds2 run --set dev --parallel 6 --workers 3
+	$(PY) -m itibar.wording2.worlds2 infer --half development
+	$(PY) -m itibar.wording2.analysis2 --half development
+	$(PY) -m itibar.wording2.analysis2 --half development --notes
+	$(CAFF) $(PY) -m itibar.wording2.run2 --half development --variant unweighted
+	$(PY) -m itibar.wording2.analysis2 --half development --variant unweighted
+	$(CAFF) $(PY) -m itibar.wording2.run2 --half development --robustness
+	$(PY) -m itibar.wording2.analysis2 --half development --robustness
+
+## make wording2: the confirmation run on the held-out half (step 7; once), then all data for the site. The anchors'
+##   and main worlds' draws are committed before it; the predictive check's draws come from the main posterior and
+##   are committed before they run; the simulator variants run only if that check passes (§7 of the plan). The
+##   chain-blind check of step 3 failed (D179), so every chain-aware world step prints that it is skipped
+wording2:
+	$(PY) -m itibar.wording2.worlds2 sample --half held_out --confirm
+	$(PY) -m itibar.wording2.worlds2 params --half held_out --confirm
+	$(PY) -m itibar.wording2.worlds2 real --half held_out --confirm
+	$(CAFF) $(PY) -m itibar.wording2.run2 --half held_out --confirm
+	$(CAFF) $(PY) -m itibar.wording2.run2 --half held_out --confirm --variant unweighted
+	$(CAFF) $(PY) -m itibar.wording2.worlds2 run --set anchors --confirm --parallel 6 --workers 3
+	$(CAFF) $(PY) -m itibar.wording2.worlds2 run --set main --confirm --parallel 6 --workers 3
+	$(PY) -m itibar.wording2.worlds2 infer --half held_out --confirm
+	$(PY) -m itibar.wording2.worlds2 draws --set ppc
+	$(CAFF) $(PY) -m itibar.wording2.worlds2 run --set ppc --confirm --parallel 6 --workers 3
+	$(PY) -m itibar.wording2.worlds2 infer --half held_out --confirm
+	$(CAFF) $(PY) -m itibar.wording2.worlds2 run --set variants --confirm --parallel 6 --workers 3
+	$(PY) -m itibar.wording2.worlds2 infer --half held_out --confirm
+	$(CAFF) $(PY) -m itibar.wording2.run2 --half held_out --confirm --robustness
+	$(PY) -m itibar.wording2.analysis2 --half held_out --confirm
+	$(PY) -m itibar.wording2.analysis2 --half held_out --confirm --variant unweighted
+	$(PY) -m itibar.wording2.analysis2 --half held_out --confirm --notes
+	$(PY) -m itibar.wording2.analysis2 --half held_out --confirm --robustness
+	$(CAFF) $(PY) -m itibar.wording2.run2 --half all --confirm
+
+## make wording2-report: reports/wording_round2.md and out/wording2/ tables
+wording2-report:
+	$(PY) -m itibar.wording2.report2
 
 ## The meaning labels (DECISIONS D141-D144): labels/meaning.jsonl is the contract; any producer writes it through
 ## `import`, which checks every row against the current outputs.
