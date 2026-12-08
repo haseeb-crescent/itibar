@@ -74,13 +74,19 @@ def items_of(words: list[str]) -> set[str]:
     return out
 
 
+IDF_GRID = 2 ** 20      # idf values are multiples of 1/IDF_GRID (D158)
+
+
 def idf_table(docs: list[set[str]]) -> dict[str, float]:
+    """idf on a binary grid: every value is a multiple of 2^-20, so any sum of them is exact in floating point and
+    the same in every order (a set of strings is iterated in an order that changes with Python's per-process hash
+    seed; plain float sums over it differed in the last bit between runs and moved clusters, D158)."""
     df: dict[str, int] = defaultdict(int)
     for d in docs:
         for t in d:
             df[t] += 1
     n = max(1, len(docs))
-    return {t: math.log((n + 1) / (c + 0.5)) for t, c in df.items()}
+    return {t: round(math.log((n + 1) / (c + 0.5)) * IDF_GRID) / IDF_GRID for t, c in df.items()}
 
 
 def score(a: set[str], b: set[str], wa: float, wb: float, ma: int, mb: int, idf: dict[str, float], k: float) -> float:
@@ -124,16 +130,22 @@ def cluster_group(args) -> list[tuple[int, int, float]]:
                 cand[u] = cand.get(u, 0) + 1
         best_c, best_s = None, 0.0
         strong = set()
-        for u in cand:
+        scored = []
+        for u in sorted(cand):
             nu, iu = info[u]
             s = score(it, iu, weight[vid], weight[u], n, nu, idf, k)
             c = of[u]
+            scored.append((u, c, s, iu))
             if s > best_s or (s == best_s and best_c is not None and c < best_c):
                 best_c, best_s = c, s
-            if merge is not None and s >= merge and c != best_c:
-                inter = sum(idf.get(x, 0.0) for x in (it if len(it) <= len(iu) else iu) if x in (iu if len(it) <= len(iu) else it))
-                if 2 * inter / (weight[vid] + weight[u]) >= merge:
-                    strong.add(c)
+        # merge links are judged against the final best cluster, not the best so far (which depended on the order
+        # the candidates were visited, D158)
+        if merge is not None:
+            for u, c, s, iu in scored:
+                if s >= merge and c != best_c:
+                    inter = sum(idf.get(x, 0.0) for x in (it if len(it) <= len(iu) else iu) if x in (iu if len(it) <= len(iu) else it))
+                    if 2 * inter / (weight[vid] + weight[u]) >= merge:
+                        strong.add(c)
         if best_c is not None and best_s >= theta:
             clusters[best_c].append(vid)
             of[vid] = best_c

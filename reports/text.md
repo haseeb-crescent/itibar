@@ -85,7 +85,7 @@ By the source's own classification of books (`tasnif`). *With text*: a version w
 | مسانيد | 33 | 86,537 | 92,892 | 96.5% | 86.8% | 84.1% |
 | مصنفات وجوامع | 4 | 58,355 | 58,921 | 99.3% | 23.4% | 21.8% |
 | معاجم ومشيخات | 20 | 42,553 | 44,039 | 97.7% | 84.2% | 80.7% |
-| أجزاء وفوائد | 47 | 11,444 | 11,848 | 97.8% | 82.6% | 79.5% |
+| أجزاء وفوائد | 47 | 11,444 | 11,848 | 97.8% | 82.6% | 79.6% |
 | أمالي | 9 | 6,052 | 6,139 | 99.2% | 81.6% | 79.0% |
 | علوم الحديث | 27 | 19,362 | 20,352 | 96.9% | 53.0% | 48.8% |
 | عقيدة | 34 | 33,282 | 35,117 | 97.4% | 55.1% | 52.6% |
@@ -110,7 +110,7 @@ The fifteen largest books:
 | مسند أحمد بن حنبل | 28,580 | 97.9% | 94.9% | 92.9% | 2.6% |
 | المعجم الكبير للطبراني | 22,211 | 97.0% | 80.4% | 77.4% | 16.5% |
 | السنن الكبرى للبيهقي | 21,718 | 96.5% | 66.6% | 63.8% | 30.6% |
-| مصنف عبد الرزاق | 19,066 | 98.9% | 22.4% | 20.2% | 76.5% |
+| مصنف عبد الرزاق | 19,066 | 98.9% | 22.4% | 20.1% | 76.5% |
 | تفسير ابن أبي حاتم | 17,218 | 99.9% | 7.4% | 6.9% | 92.5% |
 | حلية الأولياء لأبي نعيم | 16,165 | 99.4% | 29.1% | 27.7% | 70.3% |
 | السنن الكبرى للنسائي | 11,828 | 98.5% | 91.7% | 90.3% | 6.2% |
@@ -128,16 +128,16 @@ Every word type of the comparison layer was analysed with camel-tools 1.6.0, mor
 
 Inside each meaning group of the source, versions are clustered by their words alone (D134): no chain, no book, no narrator. A *report* is a cluster under one companion (D136): the same saying as one companion's report. A version without text joins the cluster of the text its reference points to (`how = ref`).
 
-Of 748,848 versions, 437,737 are in a meaning group; 436,070 are in a cluster, 416,722 by their own words and 19,348 through their reference. 43,243 clusters (17,311 with one text member) make 76,091 reports; 5,717 versions have chains reaching more than one companion and sit in each of those reports with weight 1/k.
+Of 748,848 versions, 437,737 are in a meaning group; 436,070 are in a cluster, 416,722 by their own words and 19,348 through their reference. 43,119 clusters (17,311 with one text member) make 75,664 reports; 5,717 versions have chains reaching more than one companion and sit in each of those reports with weight 1/k.
 
 | cluster size (versions) | clusters | versions |
 |---|---|---|
 | 1 | 16,953 | 16,953 |
-| 2-4 | 11,228 | 30,207 |
-| 5-19 | 9,855 | 94,787 |
-| 20-99 | 4,589 | 187,229 |
-| 100-499 | 611 | 102,163 |
-| 500+ | 7 | 4,731 |
+| 2-4 | 11,225 | 30,198 |
+| 5-19 | 9,813 | 94,359 |
+| 20-99 | 4,498 | 183,274 |
+| 100-499 | 621 | 105,057 |
+| 500+ | 9 | 6,229 |
 
 **Calibration** (D135). 800 candidate pairs of versions, stratified by how alike their words are, were labelled "same saying" or not by Sonnet subagents (718 same, 61 different, 21 unsure), 151 of them checked by the session (38 changed). At θ = 0.15, weighted by each stratum's share of all candidate pairs: precision **97.7%** (95% 96.2%–98.9%), recall **85.6%** (82.2%–88.9%), on 778 pairs.
 
@@ -164,84 +164,84 @@ Each cluster of two or more text members is split into text families from words 
 
 | cluster size | clusters | members | with one family | median families | most families |
 |---|---|---|---|---|---|
-| 2-9 | 16,734 | 67,056 | 8,883 | 1 | 7 |
-| 10-49 | 7,465 | 157,065 | 775 | 4 | 20 |
-| 50-199 | 1,602 | 137,473 | 2 | 11 | 51 |
-| 200+ | 131 | 37,817 | 0 | 33 | 173 |
+| 2-9 | 16,710 | 66,903 | 8,877 | 1 | 7 |
+| 10-49 | 7,376 | 154,664 | 773 | 4 | 20 |
+| 50-199 | 1,583 | 136,533 | 2 | 11 | 51 |
+| 200+ | 139 | 41,311 | 0 | 34 | 224 |
 
-714,470 sites in 22,801 clusters, 14,528,043 rows.
+714,309 sites in 22,677 clusters, 14,701,735 rows.
 
 | coverage | rows | share | what it means |
 |---|---|---|---|
-| covered | 8,813,952 | 60.7% | the member has a reading at the site (possibly empty: an omission) |
-| asserted | 823,296 | 5.7% | the member has no text of its own: «مثله»/«نحوه» asserts the reading of the text it points to |
-| fragment | 4,373,985 | 30.1% | the site is outside the stretch of the cluster's text this member gives |
-| divergent | 363,809 | 2.5% | inside the member's stretch, but the wording there is rewritten too much for a word-level reading |
-| cut | 152,507 | 1.0% | past the place where the compiler cut the text |
-| lacuna | 494 | 0.0% | a gap in the edition's text |
+| covered | 8,881,946 | 60.4% | the member has a reading at the site (possibly empty: an omission) |
+| asserted | 831,934 | 5.7% | the member has no text of its own: «مثله»/«نحوه» asserts the reading of the text it points to |
+| fragment | 4,468,083 | 30.4% | the site is outside the stretch of the cluster's text this member gives |
+| divergent | 366,614 | 2.5% | inside the member's stretch, but the wording there is rewritten too much for a word-level reading |
+| cut | 152,669 | 1.0% | past the place where the compiler cut the text |
+| lacuna | 489 | 0.0% | a gap in the edition's text |
 
 Classes of covered readings (`same` is reading 0's own class or a reading identical in the comparison layer):
 
 | class | rows | sites |
 |---|---|---|
-| same | 6,919,026 | 714,470 |
-| addition | 654,293 | 261,059 |
-| omission | 482,136 | 196,531 |
-| substitution | 321,676 | 166,630 |
-| function_word | 247,369 | 114,698 |
-| same_root | 130,410 | 63,567 |
-| spelling | 44,970 | 24,632 |
-| prophet_title | 12,086 | 7,290 |
-| order | 1,557 | 1,279 |
+| same | 6,983,969 | 714,309 |
+| addition | 655,548 | 261,313 |
+| omission | 483,234 | 196,395 |
+| substitution | 322,046 | 166,446 |
+| function_word | 247,499 | 114,605 |
+| same_root | 130,669 | 63,564 |
+| spelling | 44,935 | 24,611 |
+| prophet_title | 12,062 | 7,272 |
+| order | 1,555 | 1,277 |
 | segment | 429 | 329 |
 
-**Partial alignment.** 398,323 of 399,411 text members got readings. Of the 360,680 members in a family of two or more, 3,791 (1.1%) align under half their words to their family's consensus (3a's first alignment, one base per cluster, left 30.3% of all members so). 38,731 members are a family of their own: no other member of their cluster shares enough of their words, so they have no family-level sites and meet the others only across families (33,249 of them share at least one passage with their cluster's anchor family there). Counting them as unaligned, 42,522 of 399,411 (10.6%).
+**Partial alignment.** 398,266 of 399,411 text members got readings. Of the 360,691 members in a family of two or more, 3,934 (1.1%) align under half their words to their family's consensus (3a's first alignment, one base per cluster, left 30.3% of all members so). 38,720 members are a family of their own: no other member of their cluster shares enough of their words, so they have no family-level sites and meet the others only across families (33,217 of them share at least one passage with their cluster's anchor family there). Counting them as unaligned, 42,654 of 399,411 (10.7%).
 
 | cluster size | clusters | members | in a family of 2+ | under half aligned | median share aligned | a family of their own | either | with a divergent stretch |
 |---|---|---|---|---|---|---|---|---|
-| 2-9 | 16,734 | 67,056 | 56,183 | 237 (0.4%) | 100.0% | 10,873 | 11,110 (16.6%) | 2,524 |
-| 10-49 | 7,465 | 157,065 | 142,438 | 465 (0.3%) | 97.7% | 14,627 | 15,092 (9.6%) | 12,389 |
-| 50-199 | 1,602 | 137,473 | 127,020 | 1,478 (1.2%) | 94.0% | 10,453 | 11,931 (8.7%) | 14,045 |
-| 200+ | 131 | 37,817 | 35,039 | 1,611 (4.6%) | 90.0% | 2,778 | 4,389 (11.6%) | 4,008 |
+| 2-9 | 16,710 | 66,903 | 56,062 | 234 (0.4%) | 100.0% | 10,841 | 11,075 (16.6%) | 2,520 |
+| 10-49 | 7,376 | 154,664 | 140,301 | 455 (0.3%) | 97.6% | 14,363 | 14,818 (9.6%) | 12,294 |
+| 50-199 | 1,583 | 136,533 | 126,100 | 1,511 (1.2%) | 93.9% | 10,433 | 11,944 (8.7%) | 13,996 |
+| 200+ | 139 | 41,311 | 38,228 | 1,734 (4.5%) | 90.0% | 3,083 | 4,817 (11.7%) | 4,178 |
 
-**Across families** (level `cluster`). In the 16,272 clusters with two or more families, the largest family's consensus is the anchor; every other family's consensus is compared with it passage by passage (repeated local alignments anchored on shared content words, so the same things listed in another order are still met), and its members are carried onto the anchor through their own family's alignment. 112,710 of the 136,154 members outside the anchor family share at least one passage with it. 206,729 sites where families read differently, in 14,350 clusters, 6,528,933 rows (a carried member has rows only inside the passages its family shares). This is where 3b compares different companions' versions of one saying; the gold set's «تربتها» is one such site (section 10a).
+**Across families** (level `cluster`). In the 16,156 clusters with two or more families, the largest family's consensus is the anchor; every other family's consensus is compared with it passage by passage (repeated local alignments anchored on shared content words, so the same things listed in another order are still met), and its members are carried onto the anchor through their own family's alignment. 113,507 of the 137,217 members outside the anchor family share at least one passage with it. 205,973 sites where families read differently, in 14,247 clusters, 6,623,136 rows (a carried member has rows only inside the passages its family shares). This is where 3b compares different companions' versions of one saying; the gold set's «تربتها» is one such site (section 10a).
 
 | class across families | rows | sites |
 |---|---|---|
-| addition | 423,205 | 88,851 |
-| omission | 356,815 | 79,510 |
-| function_word | 143,319 | 36,319 |
-| substitution | 127,431 | 41,743 |
-| same_root | 71,232 | 18,737 |
-| spelling | 25,190 | 7,288 |
+| addition | 425,087 | 88,711 |
+| omission | 357,099 | 79,064 |
+| function_word | 143,352 | 36,170 |
+| substitution | 127,723 | 41,586 |
+| same_root | 71,761 | 18,650 |
+| spelling | 25,125 | 7,251 |
 
 ## 9. Material for 3b: texts on separate branches
 
-3b compares the wording that reaches a narrator's different students. This counts how much of that there is, and compares nothing: for each report and each narrator in a chain that owns a full text, the number of distinct students (the next narrator toward the compiler) through whom a full text of that report arrives. 63,641 reports have at least one full text tied to its chain.
+3b compares the wording that reaches a narrator's different students. This counts how much of that there is, and compares nothing: for each report and each narrator in a chain that owns a full text, the number of distinct students (the next narrator toward the compiler) through whom a full text of that report arrives. 63,285 reports have at least one full text tied to its chain.
 
 | ṭabaqa | narrators | with 2+ branches in a report | (report, narrator) with 2+ | reports | (report, narrator) with 3+ |
 |---|---|---|---|---|---|
-| not given | 6,592 | 630 | 4,177 | 3,972 | 1,121 |
-| 1 | 2,232 | 878 | 12,508 | 12,133 | 4,674 |
-| 2 | 658 | 260 | 1,473 | 1,388 | 406 |
-| 3 | 2,741 | 820 | 7,729 | 6,606 | 2,604 |
-| 4 | 1,139 | 390 | 5,228 | 4,741 | 2,333 |
-| 5 | 1,135 | 376 | 7,720 | 6,481 | 3,764 |
-| 6 | 2,382 | 821 | 6,943 | 5,866 | 2,896 |
-| 7 | 2,037 | 779 | 15,308 | 10,847 | 7,427 |
-| 8 | 1,590 | 582 | 13,219 | 9,782 | 5,977 |
-| 9 | 1,733 | 707 | 21,270 | 12,881 | 8,152 |
-| 10 | 2,765 | 961 | 16,364 | 10,897 | 4,417 |
-| 11 | 2,049 | 491 | 3,634 | 3,127 | 580 |
-| 12 | 2,467 | 403 | 3,242 | 2,843 | 426 |
-| 13 | 2,191 | 249 | 2,050 | 1,826 | 252 |
-| 14 | 1,274 | 123 | 1,359 | 1,233 | 121 |
-| 15 | 1,156 | 107 | 874 | 823 | 54 |
-| 16 | 842 | 76 | 379 | 367 | 24 |
-| 17 | 820 | 74 | 612 | 585 | 27 |
-| 18 | 642 | 49 | 205 | 200 | 8 |
-| 19 | 470 | 42 | 152 | 151 | 3 |
-| 20 and above | 1,551 | 83 | 209 | 208 | 2 |
+| not given | 6,592 | 630 | 4,185 | 3,977 | 1,129 |
+| 1 | 2,232 | 880 | 12,431 | 12,057 | 4,653 |
+| 2 | 658 | 260 | 1,467 | 1,380 | 404 |
+| 3 | 2,741 | 822 | 7,715 | 6,583 | 2,593 |
+| 4 | 1,139 | 390 | 5,215 | 4,716 | 2,330 |
+| 5 | 1,135 | 376 | 7,700 | 6,451 | 3,763 |
+| 6 | 2,382 | 822 | 6,931 | 5,835 | 2,899 |
+| 7 | 2,037 | 779 | 15,302 | 10,788 | 7,433 |
+| 8 | 1,590 | 583 | 13,221 | 9,738 | 5,983 |
+| 9 | 1,733 | 708 | 21,294 | 12,827 | 8,175 |
+| 10 | 2,765 | 962 | 16,390 | 10,865 | 4,438 |
+| 11 | 2,049 | 493 | 3,643 | 3,127 | 580 |
+| 12 | 2,467 | 404 | 3,258 | 2,843 | 431 |
+| 13 | 2,191 | 249 | 2,055 | 1,827 | 254 |
+| 14 | 1,274 | 124 | 1,372 | 1,241 | 123 |
+| 15 | 1,156 | 107 | 881 | 826 | 54 |
+| 16 | 842 | 76 | 381 | 369 | 24 |
+| 17 | 820 | 74 | 612 | 583 | 27 |
+| 18 | 642 | 49 | 206 | 201 | 8 |
+| 19 | 470 | 42 | 153 | 152 | 3 |
+| 20 and above | 1,551 | 83 | 212 | 211 | 2 |
 
 ṭabaqa is the source's generation number (1 the companions); "not given" is the source's 0.
 
@@ -343,7 +343,7 @@ How hard the bench is against the corpus: the share of members a family of their
 | 2-9 | 1,558 | 8.9% | 16.6% |
 | 10-49 | 9,678 | 8.1% | 9.6% |
 | 50-199 | 886 | 6.5% | 8.7% |
-| 200+ | 944 | 10.1% | 11.6% |
+| 200+ | 944 | 10.1% | 11.7% |
 
 Planted readings: a reading planted on one edge must be shared by exactly the versions below that edge. *Recovered*: those versions hold one reading at the site; *clean*: no version outside them holds it; *untestable*: the planted change was overwritten below or fell in a stretch no two versions share.
 
@@ -360,30 +360,30 @@ All planted readings recovered: 90.8% (big reports 90.4% of 727, the others 90.8
 
 ## 11. Meaning labels
 
-Does a reading say something different from reading 0, in context? `changed`, `same` or `unsure` (D141). The sample is 2,997 items stratified by class, size and place (D142); 2,997 are labelled (changed 387, same 2,102, unsure 508). Labels per pass: Sonnet subagents 2,997, the session 131, codex 2,997. Sonnet subagents labelled every batch blind to the class; the session checked a sample of each batch, and a check overrides the subagent's label (D143). The contract is open to another family: `docs/prompts/labels-codex.md` (D144).
+Does a reading say something different from reading 0, in context? `changed`, `same` or `unsure` (D141). The sample is 2,997 items stratified by class, size and place (D142); 2,997 are labelled (changed 384, same 2,104, unsure 509). Labels per pass: Sonnet subagents 2,997, the session 140, codex 2,987. Sonnet subagents labelled every batch blind to the class; the session checked a sample of each batch, and a check overrides the subagent's label (D143). The contract is open to another family: `docs/prompts/labels-codex.md` (D144).
 
 | passes compared | items | agree | κ |
 |---|---|---|---|
-| A vs check | 131 | 93.1% | 0.76 |
-| A vs codex | 2,997 | 86.4% | 0.65 |
+| A vs check | 140 | 91.4% | 0.72 |
+| A vs codex | 2,987 | 86.4% | 0.65 |
 | check vs codex | 131 | 88.5% | 0.59 |
-| claude vs codex | 2,997 | 86.5% | 0.65 |
+| claude vs codex | 2,987 | 86.4% | 0.65 |
 
 How well each class predicts `changed` (sample, with a Wilson 95% interval, and weighted to the population of all readings):
 
 | class | labelled | same | changed | unsure | P(changed) | 95% | population P(changed) |
 |---|---|---|---|---|---|---|---|
 | spelling | 333 | 284 | 21 | 28 | 6.9% | 4%–10% | 6.7% |
-| order | 333 | 317 | 7 | 9 | 2.2% | 1%–4% | 2.2% |
-| addition | 333 | 180 | 75 | 78 | 29.4% | 24%–35% | 29.3% |
-| omission | 333 | 149 | 85 | 99 | 36.3% | 30%–43% | 35.7% |
+| order | 333 | 318 | 6 | 9 | 1.9% | 1%–4% | 1.9% |
+| addition | 333 | 181 | 75 | 77 | 29.3% | 24%–35% | 29.2% |
+| omission | 333 | 149 | 84 | 100 | 36.1% | 30%–42% | 35.7% |
 | prophet_title | 333 | 331 | 0 | 2 | 0.0% | 0%–1% | 0.0% |
 | function_word | 333 | 274 | 14 | 45 | 4.9% | 3%–8% | 4.3% |
 | segment | 333 | 187 | 58 | 88 | 23.7% | 19%–29% | 23.6% |
-| same_root | 333 | 241 | 42 | 50 | 14.8% | 11%–20% | 13.9% |
-| substitution | 333 | 139 | 85 | 109 | 37.9% | 32%–44% | 37.9% |
+| same_root | 333 | 241 | 42 | 50 | 14.8% | 11%–20% | 14.0% |
+| substitution | 333 | 139 | 84 | 110 | 37.7% | 32%–44% | 37.6% |
 
-A two-way rule, "function_word, order, prophet_title, same_root, segment, spelling keep the sense; the rest change it": precision 33.3%, recall 92.0%, accuracy 50.1% for `changed`, population-weighted. The classes rank well (a title or a word order almost never changes the sense; a substitution, addition or omission does about two times in five), but no class is a change of sense by itself: 3b should weigh classes by these rates rather than treat any as a change.
+A two-way rule, "function_word, order, prophet_title, same_root, segment, spelling keep the sense; the rest change it": precision 33.1%, recall 91.9%, accuracy 50.0% for `changed`, population-weighted. The classes rank well (a title or a word order almost never changes the sense; a substitution, addition or omission does about two times in five), but no class is a change of sense by itself: 3b should weigh classes by these rates rather than treat any as a change.
 
 ## 12. Known limits
 

@@ -10,9 +10,10 @@ FIXTURE_PARQUET := tests/fixture/parquet
 CI_OUT  ?= .ci-out
 
 
-.PHONY: text text-report bench bench-params labels-pending labels-import labels-report
+.PHONY: text text-report text-repro bench bench-params labels-pending labels-import labels-report
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
 .PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
+.PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
 
 all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
 
@@ -162,9 +163,11 @@ ci:
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.morph
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.units
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.align
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording.run
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording.analysis
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PYTEST) -q
 
-## The text layer (3a, DECISIONS D124-D156): versions tied to chains, text clusters and reports, the sites where
+## The text layer (3a, DECISIONS D124-D158): versions tied to chains, text clusters and reports, the sites where
 ## versions differ, their classes, and the meaning labels -> out/texts.parquet, out/units.parquet, out/sites.parquet,
 ## reports/text.md (~4 min on the corpus; morph needs data/camel, fetched on first use)
 text:
@@ -177,6 +180,11 @@ text:
 text-report:
 	$(PY) -m itibar.text.report
 
+## make text-repro: build the text layer twice from the current outputs' inputs (out/repro/a: one worker, hash seed 1;
+##   out/repro/b: every core, hash seed 271828) and compare every output byte for byte (D158; ~15 min on the corpus)
+text-repro:
+	$(PY) -m itibar.text.digest twice out/repro
+
 ## make bench: the synthetic test bench from the committed bench/params.json -> bench/parquet (source schema),
 ##   bench/truth, the text layer on it (bench/out, not committed) and bench/result.json
 bench:
@@ -185,6 +193,50 @@ bench:
 ## make bench-params: re-derive bench/params.json from the corpus outputs (change rates and pairs; needs make text)
 bench-params:
 	$(PY) -m itibar.bench params
+
+## What the words say about the chains (3b; reports/wording_predictions.md, DECISIONS D158-)
+## make wording-bench: the 3b bench (v3, D159) from bench/wording/params.json -> bench/wording/main and null (not
+##   committed; they regenerate), then the bench gate -> bench/wording/gate.json (~2 min)
+wording-bench:
+	$(PY) -m itibar.bench wording
+	$(PY) -m itibar.wording.benchgate
+
+## make wording-bench-params: re-derive bench/wording/params.json from the corpus outputs (120 siblings)
+wording-bench-params:
+	$(PY) -m itibar.bench wording-params
+
+## make wording-notes: the instrument check on the compilers' notes (§7, D170) -> out/wording/notes.{parquet,json}
+wording-notes:
+	$(PY) -m itibar.wording.notes
+
+## make wording-worlds: the simulated worlds (§3.7, D169) -> out/wording/worlds/: the 1,000 sampled reports (from
+##   chains and books only), their trees, the drift and retelling factors, the anchors, the 600 main worlds and the
+##   simulator variants (~11 h on 18 cores; a stopped run resumes). The predictive check's worlds need the corpus's
+##   summaries, so they run in `make wording`.
+wording-worlds:
+	$(PY) -m itibar.wording.worlds sample
+	$(PY) -m itibar.wording.worlds params
+	$(PY) -m itibar.wording.worlds factors
+	$(PY) -m itibar.wording.worlds run --set anchors
+	$(PY) -m itibar.wording.worlds run --set main
+	$(PY) -m itibar.wording.worlds run --set variants
+
+## make wording: the real run and its variants (§2-§3, §9) -> out/wording/{nodes,reports,versions,entries,narrators,
+##   ...}.parquet; the posterior, the predictive check's worlds, the posterior again; the scores and robustness;
+##   then the post hoc work (D173): 20 honest worlds that record the pass share by depth, and posthoc.json
+wording:
+	$(PY) -m itibar.wording.run --variants
+	$(PY) -m itibar.wording.worlds infer
+	$(PY) -m itibar.wording.worlds run --set ppc
+	$(PY) -m itibar.wording.worlds infer
+	$(PY) -m itibar.wording.analysis
+	$(PY) -m itibar.wording.analysis --robustness
+	$(PY) -m itibar.wording.worlds run --set posthoc_r
+	$(PY) -m itibar.wording.analysis --post-hoc
+
+## make wording-report: reports/wording.md and figures/fig14-fig17
+wording-report:
+	$(PY) -m itibar.wording.report
 
 ## The meaning labels (DECISIONS D141-D144): labels/meaning.jsonl is the contract; any producer writes it through
 ## `import`, which checks every row against the current outputs.

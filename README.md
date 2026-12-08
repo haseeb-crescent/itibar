@@ -60,7 +60,10 @@ machinery against the classical critics' own claims in the texts: al-Ṭabarān�
 Shaykhs» ([reports/verdicts.md](reports/verdicts.md)). The network PR dates every chain by the book that first wrote it
 down, separates oral transmission from the copying of books, and tests what three accounts of hadith transmission
 predict about the network ([reports/network.md](reports/network.md)). The predictions were committed first
-([reports/network_predictions.md](reports/network_predictions.md)). **Next:** aligning each report's text variants against its chains. The
+([reports/network_predictions.md](reports/network_predictions.md)). The text layer aligns every report's versions
+([reports/text.md](reports/text.md)), and 3b sets their wording against the chains, again with the predictions
+committed first ([reports/wording.md](reports/wording.md)). **Next:** the site's wording view per report and pages
+for the corpus findings. The
 end products are an open dataset, a paper, and a queryable site.
 
 ## Technical summary
@@ -1086,7 +1089,7 @@ The variants are in `config/structure.yaml: network.variants`. `strict` combines
 ## The text layer
 
 `make text` (about five minutes on the corpus; [docs/prompts/text-layer.md](docs/prompts/text-layer.md), DECISIONS
-D124–D157) turns every recorded text into a *version* tied to the chain that carries it, groups versions that are one
+D124–D158) turns every recorded text into a *version* tied to the chain that carries it, groups versions that are one
 saying from their words alone, and lines them up so that every difference is one row holding every version's reading.
 The findings are in [reports/text.md](reports/text.md).
 
@@ -1109,15 +1112,64 @@ The findings are in [reports/text.md](reports/text.md).
   (spelling, order, addition, omission, prophet_title, function_word, segment, same_root, substitution). 1.1% of the
   members of a family of two or more align on under half their words (30.3% with one alignment per cluster).
 - **Meaning labels** (`labels/`): does a reading change what the text says? 2,997 stratified items labelled by Sonnet
-  subagents and checked by the session (93.1% agreement on 131 items); the contract takes other producers
+  subagents and checked by the session (91.4% agreement on 140 items) and by Codex (86.4% agreement with Claude on
+  2,987, κ 0.65); the contract takes other producers
   ([docs/prompts/labels-codex.md](docs/prompts/labels-codex.md): `make labels-pending ROLE=codex`, then
   `make labels-import`), and `make text` then reports the agreement between the two families.
+- **Reproducible**: the layer rebuilds byte for byte under any hash seed and worker count, and its content is the
+  same on another machine (D158). `make text-repro` builds it twice and compares every output;
+  `tests/test_reproducible.py` does the same for the fixture in CI and checks it against a digest committed from
+  another machine (`tests/fixture/text_digest.json`).
 - **Gold and bench**: 49 hand-collated entries (`tests/gold/text_gold.yaml`, 233 of 233 checks pass) and a synthetic
   bench in the source's own schema with its truth shipped (`make bench`; `bench/result.json`): 725 traditions with
   big reports of 200+ versions, meaning groups of several related sayings, siblings and composites, and 120 planted
   forgeries of each of five types for 3b. On it, grouping by saying scores precision 96.8% and recall 85.1%.
 
-Nothing on real data compares wording with chains; that is 3b's question. The site does not change.
+3b sets the wording against the chains; the site does not change.
+
+## What the words say about the chains (3b)
+
+[docs/prompts/wording.md](docs/prompts/wording.md); the predictions and analysis plan,
+[reports/wording_predictions.md](reports/wording_predictions.md), were committed (f5628a1) before any code that sets
+wording against chains ran on the corpus; DECISIONS D158–D173; findings in [reports/wording.md](reports/wording.md).
+Six questions, each scored against the skeptic's account (S), real transmission progressively recorded (R) and the
+classical critics' (C):
+
+- **The node test (Q1).** At a narrator with two or more student lines, are the versions from different books nearer
+  to versions on their own line than chance gives (999 permutations within books)? Testable where the material can
+  reach p = 0.02. **Depth (Q2):** a report's highest testable node, and the highest declared one with no reversed
+  node below it. **Mismatch (Q3):** a version whose readings sit with another line's own diagnostic readings, at the
+  bench's 5% threshold for honest versions. **Fidelity (Q4):** changes entering at each narrator per opportunity, in
+  a Poisson model with empirical-Bayes shrinkage, against the Taqrīb levels. **Entries (Q5):** where each shared
+  reading entered (a span: the words cannot say which man on a single strand made a change, D166). **Companions
+  (Q6):** is one companion's line nested in another's?
+- **The bench gate** (`make wording-bench`, `bench/wording/gate.json`): every test on a simulated corpus with known
+  history before the real run; all gates pass except teacher mixing, which is therefore not scored (D168).
+- **Simulated worlds** (`make wording-worlds`, D169): texts written down 1,000 of the corpus's own chain trees with
+  known borrowing rates, analysed exactly as the corpus, and matched to its summaries (rejection ABC with regression
+  adjustment, a posterior predictive check, five simulator variants). This is the headline estimate for Q3.
+- **The instrument check** (`make wording-notes`, D170): the compilers' own notes on how lines differ, against what
+  the other books' versions on those lines say.
+- `make wording` runs the real analysis and its robustness variants, the inference and the scores
+  (`out/wording/{nodes,reports,versions,entries,narrators,opps,pairs,lines}.parquet`, `scores.json`,
+  `robustness.json`, `worlds/`); `make wording-report` writes the report and figures 14–17.
+
+Neutral words throughout: "the wording of this version sits with another branch", never "forged"; "the words confirm
+separate transmission back to X", never "authentic".
+
+**What it finds** (the one real run, 7 December 2026; every score in [reports/wording.md](reports/wording.md)). The
+words follow the chains far more often than chance: of 16,702 testable nodes in 8,446 reports, 53% pass at the
+companion and 37% below the common link, against 5% if wording and chains were unrelated; in 37% of the reports
+testable at the companion the words confirm separate transmission back to him. How far this falls short of honest
+transmission is not measured: no simulated world reproduces the corpus (the predictive check fails; its versions sort
+by line less well than in honest worlds but sit with another line no more often), so no borrowing rate is claimed.
+5.2% of versions sit with another branch, against 4.5% for honest versions on the bench. The critics' levels do not
+line up with how often a narrator's line changes the text (Spearman ρ −0.07). Additions that change the meaning enter
+at common links about half as often as below them. In 16% of companion pairs one line's wording sits inside
+another's. The instrument check against the compilers' own notes fails (agreement 0.29; 0.70 was needed); a look
+taken after the result finds the notes' words are rarely held by one line alone, and where they are, it is the line
+the compiler named in 87% (D170, post hoc). Of the scored predictions, S has 1 met and 3 not met, R 2 and 3, C none
+and 5; the rest are unclear.
 
 ## Outputs
 

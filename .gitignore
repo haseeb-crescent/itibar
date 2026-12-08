@@ -13,3 +13,5 @@ figures/bundles/
 *.parquet.tmp
 labels/pending/
 bench/out/
+bench/wording/main/
+bench/wording/null/
