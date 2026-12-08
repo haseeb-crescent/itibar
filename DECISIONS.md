@@ -2120,3 +2120,56 @@ reads the text layer's sites, book dates and the meaning labels, and no chain; t
 occurrences rather than a count of groups (frequent words would never be stock: the corpus's commonest alternations
 are of its commonest words); compatibility on all readings rather than majority against the rest (more pairs, but the
 four-gamete test is for binary characters).
+
+**D179. The slot simulator and its chain-blind fit** (step 3; `bench.Spec` v4, `itibar.wording2.worlds2`,
+`out/wording2/worlds/`). Round 1's worlds spread changes evenly over a text's words and made almost every one
+unique, so no world reproduced the corpus (round 1's predictive check failed at distance 10.0). Round 2's world is
+round 1's (each sampled report's real chain tree and books, a seed text from the cluster's largest family) with
+slots: a seed word with no stock alternative in the corpus lexicon never switches, nor does a share `invariant` of
+the rest; the others switch at rates drawn from a lognormal of sigma `tail` (mean 1), among `alts` forms (the word's
+own and its most frequent stock alternatives, drawn by how often they occur), at `stock_rate` per word and edge times
+the student's carefulness, and can switch back. Round 1's other changes (word classes, passage moves, retellings) run
+at `telling` x their measured rates, whole retellings at `retell` x round 1's rate; a book after 200 AH sets a
+switched word back to the seed's form with chance `pull` per century. Round 1's recurrent places are off (the slots
+carry the homoplasy). The fit reads only chain-blind summaries (D178's measurements on the simulated texts:
+disagreement, singletons, own-family readings, the share of words that vary, slots, places with three readings, the
+top decile's share, the stock share, conflict, the pull), on the development half's 1,000 sampled reports
+(structure-only sample, seed 20261209), in worlds with no borrowing and no contamination.
+- *Fit.* A Latin hypercube of 64 worlds over the box (coarse), a quadratic emulator of each summary (ridge regression
+  on the fit's scale: each summary's robust spread over the worlds), 64 worlds in the box around its best point
+  (refine, ±0.25 of the box per parameter), and a second refine set of 64 (below). The posterior is the emulator's
+  synthetic likelihood over the box: 200,000 points of a Latin hypercube (the uniform prior), each weighed by
+  exp(−½ Σ z²/v), z the emulator's predicted difference from the development sample in each summary and v its
+  residual variance there (world-to-world noise and the emulator's own error); 1,000 points resampled by weight, the
+  first 50 the check's draws. Two faults were found after the refine set ran, both on chain-blind summaries only:
+  (1) a world's row held both the `pull` parameter and the `pull` summary, and the summary overwrote the parameter,
+  so the coarse emulator (and the refine box it centred) read the measured slope as the parameter; theta is now read
+  from the committed draws; (2) the planned rejection ABC (the nearest 20 worlds, local-linear adjusted on 11
+  summaries) is nearly saturated and pinned every parameter to an edge of the box, round 1's failure again; it was
+  replaced by the emulator posterior above. Because the first refine box had been centred by the faulty emulator, a
+  second refine set was drawn around the corrected emulator's best point (committed before it ran, f089869).
+  Over the 192 worlds the emulator explains 86-93% of each summary's variance. The posterior (about five effective
+  points of the 200,000) puts invariant at 0.89 [0.67, 0.91], tail 2.68 [2.43, 2.94], stock rate 0.071 [0.031,
+  0.099], telling 0.49 [0.23, 0.52], pull 0.30 [0.22, 0.30], retelling 0.30 [0.25, 1.17] and three forms [2, 4]: pull
+  and retelling at an edge of the box, tail and stock rate near one. The nearest of the 192 worlds is 4.4 from the
+  development sample in the fit's scale, the emulator's best point 3.7.
+- *Check.* 50 worlds drawn from the posterior (18 distinct settings, committed before they ran, 49ed7e6), scored by
+  round 1's rule (every summary inside the check worlds' central 98%, and the distance to their mean inside their
+  95th percentile): **failed**. Nine of the eleven summaries lie outside (only the places with three readings and the
+  share of sites in any conflict lie inside), and the distance is 4.8 against a 95th percentile of 1.3. Against the
+  corpus, the simulated texts disagree less (0.066-0.104 against 0.126), keep far fewer readings to one family
+  (0.006-0.017 against 0.067), vary at more places and slots, have a larger stock share (0.81-0.83 against 0.78), less
+  conflict between places (0.25-0.31 against 0.33) and no pull to the common form (-0.007 to -0.002 against +0.004 a
+  century). No world of the 192 comes near on all of them at once: the corpus has more variation that is shared within
+  a family and that conflicts with other places than the slot model makes. By the brief and §7 of the plan, no
+  chain-aware world is run (no development worlds; no held-out main worlds, anchors, predictive check or variants),
+  and every comparison with worlds (RC in Q1, V_R in Q2, Q3's rate) is scored unclear. The bench (D182) is still
+  written at the posterior's medians: its gates ask whether the instrument works on texts like these, not whether a
+  world matches the corpus. The record: reports/wording2/chain_blind_check.json.
+*Alternatives:* local-linear ABC on the nearest worlds (the first choice, c051a6d; saturated with 11 summaries and 20
+worlds, it extrapolated to the box's edges); fewer summaries for the fit (each was chosen for a separate feature of
+the variation, and dropping one to make the fit pass would be choosing by the result); widening the box where the
+posterior meets its edge (the box is the prior, fixed with the draws before any world ran); fit by rejection over the
+prior box alone (seven parameters; 192 worlds leave the nearest few far apart); fit the slot parameters to chain-aware
+summaries (the brief forbids it: the instrument would be tuned to the answer); keep round 1's recurrent places as well
+as the slots (two mechanisms for one pattern, not identifiable from chain-blind summaries).

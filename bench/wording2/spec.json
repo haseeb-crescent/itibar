@@ -1,0 +1,12 @@
+{
+ "slots": {
+  "invariant": 0.889136,
+  "tail": 2.682679,
+  "stock_rate": 0.071171,
+  "telling": 0.490918,
+  "pull": 0.297262,
+  "retell": 0.302944,
+  "alts": 3
+ },
+ "from": "the chain-blind posterior medians (out/wording2/worlds/fit.json, emulator posterior over 192 worlds; D179)"
+}

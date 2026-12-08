@@ -507,6 +507,15 @@ def check() -> dict:
     out = W1.ppc(pred, real_, cols, f["scale"])
     out["worlds"] = int(len(pred))
     (DIR / "check.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8")
+    # the record committed with the plan (reports/wording2/chain_blind_check.json): the fit's summary and the check
+    rec = {"fit": {k: f[k] for k in ("worlds", "summaries", "real", "scale", "emulator_r2", "emulator_resid_sd", "best",
+                                     "best_predicted_distance", "nearest_world", "posterior_method",
+                                     "effective_candidates", "estimates", "posterior_predicted_mean") if k in f},
+           "check": out,
+           "check_worlds": {c: {"min": float(pred[c].min()), "median": float(pred[c].median()),
+                                "max": float(pred[c].max())} for c in cols}}
+    (DRAWS.parent / "chain_blind_check.json").write_text(json.dumps(rec, indent=1, default=float) + "\n",
+                                                         encoding="utf-8")
     return out
 
 
