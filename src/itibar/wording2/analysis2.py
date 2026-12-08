@@ -287,6 +287,62 @@ def telling_case(c: A.Ctx, f: dict | None = None, max_versions: int = 16) -> dic
     return out
 
 
+def readings_319(c: A.Ctx, f: dict | None = None, top: int = 10, group: int = 319,
+                 companion: int | None = None) -> dict:
+    """Report 319 (ʿUmar's «إنما الأعمال بالنيات»), for the plain-words section (descriptive, not scored): at its node
+    with the most student lines (Yaḥyā b. Saʿīd's), every family-level reading other than a site's reading 0 that some
+    covered versions below the node hold, with its tellingness, the student lines holding it, and the lines with two
+    or more covered versions where every one holds it; the `top` held by the most versions."""
+    from itibar.wording2 import instrument
+    rep = c.t["reports"]
+    comp = A.GOLD["umar"] if companion is None else companion
+    r = rep[(rep["group_id"] == group) & (rep["companion"] == comp)].sort_values("n_versions", ascending=False)
+    if not len(r):
+        return {}
+    rid = r.iloc[0]["report_id"]
+    n = c.t["nodes"]
+    n = n[n["report_id"] == rid]
+    if not len(n):
+        return {}
+    nd = n.sort_values(["branches", "n"], ascending=False).iloc[0]
+    f = f or instrument.formula()
+    t = instrument.read_table()
+    t = t.assign(mult=instrument.multipliers(t, float(f["alpha"]), float(f["beta"]), float(f["gamma"])))
+    tel = {(s_, int(r_)): (m, rc) for s_, r_, m, rc in zip(t["site_id"], t["reading_id"], t["mult"], t["recurrence"])}
+    v = c.t["versions"]
+    vv = v[v["report_id"] == rid]
+    br = {int(x): b for x, p in zip(vv["version_id"], vv["path"])
+          if (b := _branch_of(p, nd["node"], int(nd["depth"]))) is not None}
+    s = pq.read_table(paths.OUT_DIR / "sites.parquet",
+                      columns=["site_id", "version_id", "coverage", "reading_id", "reading_raw"],
+                      filters=[("cluster_id", "=", nd["cluster_id"]), ("level", "=", "family")]).to_pandas()
+    s = s[s["version_id"].isin(br) & (s["coverage"] == "covered") & s["reading_id"].notna()]
+    s["branch"] = s["version_id"].map(br)
+    rows = []
+    for sid, g in s.groupby("site_id", sort=True):
+        per = g.groupby("branch")["version_id"].nunique()
+        base = g.loc[g["reading_id"] == 0, "reading_raw"].fillna("")
+        for r_, h in g.groupby("reading_id"):
+            if int(r_) == 0 or (sid, int(r_)) not in tel:
+                continue
+            held = h.groupby("branch")["version_id"].nunique()
+            m, rc = tel[(sid, int(r_))]
+            raw = h["reading_raw"].fillna("")
+            rows.append({"site_id": sid, "reading_id": int(r_), "reading": raw.mode().iloc[0] if len(raw) else "",
+                         "instead_of": base.mode().iloc[0] if len(base) else "", "versions": int(h["version_id"].nunique()),
+                         "covered": int(g["version_id"].nunique()), "lines": int(len(held)),
+                         "lines_whole": int(sum(held[b] == per[b] >= 2 for b in held.index)),
+                         "lines_covered": int(len(per)), "lines_two": int((per >= 2).sum()),
+                         "multiplier": float(m), "recurrence": float(rc)})
+    rows.sort(key=lambda x: (-x["versions"], x["site_id"], x["reading_id"]))
+    nk = pq.read_table(paths.PARQUET_DIR / "rawis.parquet", columns=["id", "nickname"]).to_pandas()
+    names = dict(zip(nk["id"].astype(int), nk["nickname"]))
+    return {"report_id": rid, "node": nd["node"], "narrator": int(nd["narrator"]),
+            "name": names.get(int(nd["narrator"]), ""), "versions": int(nd["n"]), "branches": int(nd["branches"]),
+            "p": float(nd["p"]) if np.isfinite(nd["p"]) else None, "passed": bool(nd["passed"]),
+            "readings": len(rows), "rows": rows[:top]}
+
+
 # ---------------------------------------------------------------- the whole
 
 def score(half: str, variant: str | None = None) -> dict:
@@ -305,6 +361,7 @@ def score(half: str, variant: str | None = None) -> dict:
     s.pop("gold", None)
     s["gold"] = gold(c)
     s["example_319"] = A.report_319(c)
+    s["readings_319"] = readings_319(c)
     s["telling_case"] = telling_case(c)
     s["half"], s["variant"] = half, variant
     return s
@@ -336,6 +393,7 @@ def robustness(half: str) -> dict:
         for d in sorted(p for p in vd.iterdir() if (p / "nodes.parquet").exists()):
             runs[d.name] = (d, 3, False, None)
     out = {}
+    g7 = gate7()
     with round2():
         sh_ = A.shared_inputs()
         for name, (d, tm, strict, nar) in runs.items():
@@ -346,6 +404,9 @@ def robustness(half: str) -> dict:
             s = A.score_all(c, labels if name in ("primary", "trusted_4", "strict_depth", "credit_round1",
                                                   "unweighted") else None, secondary=False)
             preds = s["predictions"]
+            if not g7.get("ok", False):         # as in the scored run: Q4 is not scored, its would-be score kept
+                preds = [{**p, "score": f"not scored (gate 7; would be {p['score']})"} if p["question"] == "Q4"
+                         else p for p in preds]
             if name in ("primary", "credit_round1", "unweighted"):
                 q = q7(c, labels, variants=False) if name != "credit_round1" else \
                     q7(c, labels)["variants"]["credit_round1"]

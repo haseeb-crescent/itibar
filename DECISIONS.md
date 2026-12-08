@@ -2251,3 +2251,21 @@ and Ibn Ḥajar's objection (the whole saying is a single strand Ḥudhayfa → 
 these names); a narrator on the side with more attributions (Mālik and Ibn ʿUyayna would go to wording on counts that
 reflect what was collected, not what they did); the biographical dictionaries' general praise of precision («ثبت»,
 «متقن») as a wording list (that is accuracy of chains and texts, not a stated practice of keeping the words).
+
+**D184. The frozen code and the plain-words examples, chosen by rule before the held-out run** (step 6;
+`itibar.wording2.analysis2.telling_case`, `readings_319`; `itibar.wording2.report2`). The code that scores and
+reports the held-out half was frozen in commit 6, after the development half's run (7f82981) and before the
+held-out half was run. On the development half four faults were found and fixed first, none of them a change to a
+rule: versions with no aligned span (1,145 of 399,411) are left out of the slot map; a gold case with no quote move in
+the half returns none found (the gold groups are all held out); a chain-aware world set is skipped before its draws
+file is read (none is written when the chain-blind check fails); the robustness runs scored Q4 without gate 7's
+overlay (their rows now read not scored, with the score each would have had). The plain-words section's examples are
+picked by rule, not by hand: the telling case is, among the half's passing testable nodes with at most 16 versions,
+the family-level reading with the highest tellingness multiplier held by every covered version of one or more whole
+student lines (two or more covered versions each, not every line) and by none of the others, ties to the smaller
+report and site; beside it, the reading with the highest recurrence at the same node that crosses the lines. Report
+319 is shown at its node with the most student lines (Yaḥyā b. Saʿīd's), with every varying reading's weight and the
+student lines that hold it. Both are descriptive and not scored. *Alternatives:* choose the telling case by hand
+after the results (it would be picked for how well it reads); the node with the smallest p (often a large report
+whose telling reading sits among dozens of stock ones); show 319's readings only by class (the brief asks for the
+difference in its own words).

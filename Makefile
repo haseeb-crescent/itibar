@@ -272,17 +272,23 @@ wording2-bench:
 	$(CAFF) $(PY) -m itibar.wording2.benchgate2
 
 ## make wording2-dev: the development half (step 5, exploratory): the round-2 instrument, 100 chain-aware worlds (only
-##   if the chain-blind check passed; draws committed in reports/wording2/draws/dev.json), scores and the notes check
+##   if the chain-blind check passed; draws committed in reports/wording2/draws/dev.json), scores and the notes check,
+##   the unweighted variant and the robustness runs
 wording2-dev:
 	$(CAFF) $(PY) -m itibar.wording2.run2 --half development
 	$(CAFF) $(PY) -m itibar.wording2.worlds2 run --set dev --parallel 6 --workers 3
 	$(PY) -m itibar.wording2.worlds2 infer --half development
 	$(PY) -m itibar.wording2.analysis2 --half development
 	$(PY) -m itibar.wording2.analysis2 --half development --notes
+	$(CAFF) $(PY) -m itibar.wording2.run2 --half development --variant unweighted
+	$(PY) -m itibar.wording2.analysis2 --half development --variant unweighted
+	$(CAFF) $(PY) -m itibar.wording2.run2 --half development --robustness
+	$(PY) -m itibar.wording2.analysis2 --half development --robustness
 
 ## make wording2: the confirmation run on the held-out half (step 7; once), then all data for the site. The anchors'
 ##   and main worlds' draws are committed before it; the predictive check's draws come from the main posterior and
-##   are committed before they run; the simulator variants run only if that check passes (§7 of the plan)
+##   are committed before they run; the simulator variants run only if that check passes (§7 of the plan). The
+##   chain-blind check of step 3 failed (D179), so every chain-aware world step prints that it is skipped
 wording2:
 	$(PY) -m itibar.wording2.worlds2 sample --half held_out --confirm
 	$(PY) -m itibar.wording2.worlds2 params --half held_out --confirm
@@ -299,6 +305,7 @@ wording2:
 	$(PY) -m itibar.wording2.worlds2 infer --half held_out --confirm
 	$(CAFF) $(PY) -m itibar.wording2.run2 --half held_out --confirm --robustness
 	$(PY) -m itibar.wording2.analysis2 --half held_out --confirm
+	$(PY) -m itibar.wording2.analysis2 --half held_out --confirm --variant unweighted
 	$(PY) -m itibar.wording2.analysis2 --half held_out --confirm --notes
 	$(PY) -m itibar.wording2.analysis2 --half held_out --confirm --robustness
 	$(CAFF) $(PY) -m itibar.wording2.run2 --half all --confirm
