@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "6",
+      "citation": "",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "مقبول",
+      "match": "",
+      "narrator": "عمر بن عبد الرحمن الأسلمي",
+      "observable": "True",
+      "quote": "",
+      "rawi_id": "25233",
+      "region": "",
+      "rule_id": "25233:ikhtilat_after:1",
+      "seed": "has_ikhtilat",
+      "source_book": "",
+      "stated_in_entry": "",
+      "why_review": "no ikhtilat in the Taqrib/Tahrir entry; no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "",
+    "region": "",
+    "source_book": ""
+  },
+  "item_id": "25233:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "عمر بن عبد الرحمن الأسلمي",
+    "note": "no ikhtilat in the Taqrib/Tahrir entry; no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "",
+    "rawi_id": "25233",
+    "region": "",
+    "rule_id": "25233:ikhtilat_after:1",
+    "source_book": "",
+    "status": "needs_review"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "5",
+      "citation": "[تقريب التهذيب (ص ٢٦٦)](https://shamela.ws/book/8609/192)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "صدوق سيء الحفظ يخطئ كثيرا",
+      "match": "",
+      "narrator": "شريك بن عبد الله القاضي",
+      "observable": "True",
+      "quote": "٢٧٨٧- شريك ابن عبد الله النخعي الكوفي القاضي بواسط ثم الكوفة أبو عبد الله صدوق يخطىء كثيرا تغير حفظه منذ ولي القضاء بالكوفة وكان عادلا فاضلا عابدا شديدا على أهل البدع من الثامنة مات سنة سبع أو ثمان وسبعين خت م ٤",
+      "rawi_id": "3792",
+      "region": "",
+      "rule_id": "3792:ikhtilat_after:1",
+      "seed": "has_ikhtilat ibn_rajab ightibat kawakib",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٢٧٨٧- شريك ابن عبد الله النخعي الكوفي القاضي بواسط ثم الكوفة أبو عبد الله صدوق يخطىء كثيرا تغير حفظه منذ ولي القضاء بالكوفة وكان عادلا فاضلا عابدا شديدا على أهل البدع من الثامنة مات سنة سبع أو ثمان وسبعين خت م ٤",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٢٦٦)](https://shamela.ws/book/8609/192)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "٢٧٨٧- شريك ابن عبد الله النخعي الكوفي القاضي بواسط ثم الكوفة أبو عبد الله صدوق يخطىء كثيرا تغير حفظه منذ ولي القضاء بالكوفة وكان عادلا فاضلا عابدا شديدا على أهل البدع من الثامنة مات سنة سبع أو ثمان وسبعين خت م ٤",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "3792:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٢٦٦)](https://shamela.ws/book/8609/192)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "شريك بن عبد الله القاضي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٢٧٨٧- شريك ابن عبد الله النخعي الكوفي القاضي بواسط ثم الكوفة أبو عبد الله صدوق يخطىء كثيرا تغير حفظه منذ ولي القضاء بالكوفة وكان عادلا فاضلا عابدا شديدا على أهل البدع من الثامنة مات سنة سبع أو ثمان وسبعين خت م ٤",
+    "rawi_id": "3792",
+    "region": "",
+    "rule_id": "3792:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ١٣٨)](https://shamela.ws/book/8609/64)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ثقة",
+      "match": "",
+      "narrator": "جرير بن حازم الأزدي",
+      "observable": "True",
+      "quote": "٩١١- جرير ابن حازم ابن زيد ابن عبد الله الأزدي أبو النضر البصري والد وهب ثقة لكن في حديثه عن قتادة ضعف وله أوهام إذا حدث من حفظه وهو من السادسة مات سنة سبعين بعد ما اختلط لكن لم يحدث في حال اختلاطه ع",
+      "rawi_id": "2119",
+      "region": "",
+      "rule_id": "2119:ikhtilat_before:1",
+      "seed": "alai brief has_ikhtilat ibn_rajab ightibat kawakib",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٩١١- جرير ابن حازم ابن زيد ابن عبد الله الأزدي أبو النضر البصري والد وهب ثقة لكن في حديثه عن قتادة ضعف وله أوهام إذا حدث من حفظه وهو من السادسة مات سنة سبعين بعد ما اختلط لكن لم يحدث في حال اختلاطه ع",
+      "why_review": "no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ١٣٨)](https://shamela.ws/book/8609/64)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٩١١- جرير ابن حازم ابن زيد ابن عبد الله الأزدي أبو النضر البصري والد وهب ثقة لكن في حديثه عن قتادة ضعف وله أوهام إذا حدث من حفظه وهو من السادسة مات سنة سبعين بعد ما اختلط لكن لم يحدث في حال اختلاطه ع",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "2119:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ١٣٨)](https://shamela.ws/book/8609/64)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "جرير بن حازم الأزدي",
+    "note": "no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)",
+    "observable": "True",
+    "quote": "٩١١- جرير ابن حازم ابن زيد ابن عبد الله الأزدي أبو النضر البصري والد وهب ثقة لكن في حديثه عن قتادة ضعف وله أوهام إذا حدث من حفظه وهو من السادسة مات سنة سبعين بعد ما اختلط لكن لم يحدث في حال اختلاطه ع",
+    "rawi_id": "2119",
+    "region": "",
+    "rule_id": "2119:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

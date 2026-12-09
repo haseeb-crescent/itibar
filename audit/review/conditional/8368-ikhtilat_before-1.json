@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "8",
+      "citation": "[تقريب التهذيب (ص ٦٠١)](https://shamela.ws/book/8609/527)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ضعيف الحديث",
+      "match": "",
+      "narrator": "يزيد بن أبي زياد الهاشمي",
+      "observable": "True",
+      "quote": "٧٧١٧- يزيد ابن أبي زياد الهاشمي مولاهم الكوفي ضعيف كبر فتغير وصار يتلقن وكان شيعيا من الخامسة مات سنة ست وثلاثين خت م ٤",
+      "rawi_id": "8368",
+      "region": "",
+      "rule_id": "8368:ikhtilat_before:1",
+      "seed": "has_ikhtilat",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٧٧١٧- يزيد ابن أبي زياد الهاشمي مولاهم الكوفي ضعيف كبر فتغير وصار يتلقن وكان شيعيا من الخامسة مات سنة ست وثلاثين خت م ٤",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٦٠١)](https://shamela.ws/book/8609/527)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٧٧١٧- يزيد ابن أبي زياد الهاشمي مولاهم الكوفي ضعيف كبر فتغير وصار يتلقن وكان شيعيا من الخامسة مات سنة ست وثلاثين خت م ٤",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "8368:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٦٠١)](https://shamela.ws/book/8609/527)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "يزيد بن أبي زياد الهاشمي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٧٧١٧- يزيد ابن أبي زياد الهاشمي مولاهم الكوفي ضعيف كبر فتغير وصار يتلقن وكان شيعيا من الخامسة مات سنة ست وثلاثين خت م ٤",
+    "rawi_id": "8368",
+    "region": "",
+    "rule_id": "8368:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

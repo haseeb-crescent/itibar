@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ٩٠)](https://shamela.ws/book/8609/16)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "ثقة",
+      "match": "",
+      "narrator": "إبراهيم بن العباس السامري",
+      "observable": "True",
+      "quote": "١٩١- إبراهيم ابن أبي العباس السامري بفتح الميم وتشديد الراء ثقة تغير بأخرة فلم يحدث من العاشرة س",
+      "rawi_id": "781",
+      "region": "",
+      "rule_id": "781:ikhtilat_after:1",
+      "seed": "alai has_ikhtilat ightibat kawakib",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "١٩١- إبراهيم ابن أبي العباس السامري بفتح الميم وتشديد الراء ثقة تغير بأخرة فلم يحدث من العاشرة س",
+      "why_review": "minor change («قليلا», «لم يفحش», «فلم يحدث» …); no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٩٠)](https://shamela.ws/book/8609/16)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "١٩١- إبراهيم ابن أبي العباس السامري بفتح الميم وتشديد الراء ثقة تغير بأخرة فلم يحدث من العاشرة س",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "781:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٩٠)](https://shamela.ws/book/8609/16)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "إبراهيم بن العباس السامري",
+    "note": "minor change («قليلا», «لم يفحش», «فلم يحدث» …); no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)",
+    "observable": "True",
+    "quote": "١٩١- إبراهيم ابن أبي العباس السامري بفتح الميم وتشديد الراء ثقة تغير بأخرة فلم يحدث من العاشرة س",
+    "rawi_id": "781",
+    "region": "",
+    "rule_id": "781:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

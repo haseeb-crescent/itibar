@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "4",
+      "citation": "[تقريب التهذيب (ص ٤٥١)](https://shamela.ws/book/8609/377)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "صدوق تغير",
+      "match": "",
+      "narrator": "القاسم بن عيسى الطائي",
+      "observable": "True",
+      "quote": "٥٤٧٦- القاسم ابن عيسى ابن إبراهيم الطائي الواسطي صدوق تغير من العاشرة مات سنة أربعين مد",
+      "rawi_id": "26667",
+      "region": "",
+      "rule_id": "26667:ikhtilat_before:1",
+      "seed": "has_ikhtilat label",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٥٤٧٦- القاسم ابن عيسى ابن إبراهيم الطائي الواسطي صدوق تغير من العاشرة مات سنة أربعين مد",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٤٥١)](https://shamela.ws/book/8609/377)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٥٤٧٦- القاسم ابن عيسى ابن إبراهيم الطائي الواسطي صدوق تغير من العاشرة مات سنة أربعين مد",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "26667:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٤٥١)](https://shamela.ws/book/8609/377)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "القاسم بن عيسى الطائي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٥٤٧٦- القاسم ابن عيسى ابن إبراهيم الطائي الواسطي صدوق تغير من العاشرة مات سنة أربعين مد",
+    "rawi_id": "26667",
+    "region": "",
+    "rule_id": "26667:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

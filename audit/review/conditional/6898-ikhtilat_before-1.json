@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "8",
+      "citation": "[تقريب التهذيب (ص ٤٧١)](https://shamela.ws/book/8609/397)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ضعيف الحديث",
+      "match": "",
+      "narrator": "محمد بن جابر السحيمي",
+      "observable": "True",
+      "quote": "٥٧٧٧- محمد ابن جابر ابن سيار ابن طارق الحنفي اليمامي أبو عبد الله أصله من الكوفة صدوق ذهبت كتبه فساء حفظه وخلط كثيرا وعمي فصار يلقن ورجحه أبو حاتم على ابن لهيعة من السابعة مات بعد السبعين د [ت] ق",
+      "rawi_id": "6898",
+      "region": "",
+      "rule_id": "6898:ikhtilat_before:1",
+      "seed": "alai has_ikhtilat ightibat",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٥٧٧٧- محمد ابن جابر ابن سيار ابن طارق الحنفي اليمامي أبو عبد الله أصله من الكوفة صدوق ذهبت كتبه فساء حفظه وخلط كثيرا وعمي فصار يلقن ورجحه أبو حاتم على ابن لهيعة من السابعة مات بعد السبعين د [ت] ق",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٤٧١)](https://shamela.ws/book/8609/397)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٥٧٧٧- محمد ابن جابر ابن سيار ابن طارق الحنفي اليمامي أبو عبد الله أصله من الكوفة صدوق ذهبت كتبه فساء حفظه وخلط كثيرا وعمي فصار يلقن ورجحه أبو حاتم على ابن لهيعة من السابعة مات بعد السبعين د [ت] ق",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "6898:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٤٧١)](https://shamela.ws/book/8609/397)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "محمد بن جابر السحيمي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٥٧٧٧- محمد ابن جابر ابن سيار ابن طارق الحنفي اليمامي أبو عبد الله أصله من الكوفة صدوق ذهبت كتبه فساء حفظه وخلط كثيرا وعمي فصار يلقن ورجحه أبو حاتم على ابن لهيعة من السابعة مات بعد السبعين د [ت] ق",
+    "rawi_id": "6898",
+    "region": "",
+    "rule_id": "6898:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

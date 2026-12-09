@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "ثقة اختلط قبل موته",
+      "match": "",
+      "narrator": "سعد بن إياس الشيباني",
+      "observable": "True",
+      "quote": "",
+      "rawi_id": "3238",
+      "region": "",
+      "rule_id": "3238:ikhtilat_after:1",
+      "seed": "has_ikhtilat label",
+      "source_book": "",
+      "stated_in_entry": "",
+      "why_review": "no ikhtilat in the Taqrib/Tahrir entry; no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "",
+    "region": "",
+    "source_book": ""
+  },
+  "item_id": "3238:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "سعد بن إياس الشيباني",
+    "note": "no ikhtilat in the Taqrib/Tahrir entry; no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "",
+    "rawi_id": "3238",
+    "region": "",
+    "rule_id": "3238:ikhtilat_after:1",
+    "source_book": "",
+    "status": "needs_review"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ١٧٨)](https://shamela.ws/book/8609/104)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ثقة عابد ، تغير حفظه قليلا بآخره",
+      "match": "",
+      "narrator": "حماد بن سلمة البصري",
+      "observable": "True",
+      "quote": "١٤٩٩- حماد ابن سلمة ابن دينار البصري أبو سلمة ثقه عابد أثبت الناس في ثابت وتغير حفظه بأخرة من كبار الثامنة مات سنة سبع وستين خت م ٤",
+      "rawi_id": "2492",
+      "region": "",
+      "rule_id": "2492:ikhtilat_before:1",
+      "seed": "brief has_ikhtilat ibn_rajab ightibat label",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "١٤٩٩- حماد ابن سلمة ابن دينار البصري أبو سلمة ثقه عابد أثبت الناس في ثابت وتغير حفظه بأخرة من كبار الثامنة مات سنة سبع وستين خت م ٤",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ١٧٨)](https://shamela.ws/book/8609/104)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "١٤٩٩- حماد ابن سلمة ابن دينار البصري أبو سلمة ثقه عابد أثبت الناس في ثابت وتغير حفظه بأخرة من كبار الثامنة مات سنة سبع وستين خت م ٤",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "2492:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ١٧٨)](https://shamela.ws/book/8609/104)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "حماد بن سلمة البصري",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "١٤٩٩- حماد ابن سلمة ابن دينار البصري أبو سلمة ثقه عابد أثبت الناس في ثابت وتغير حفظه بأخرة من كبار الثامنة مات سنة سبع وستين خت م ٤",
+    "rawi_id": "2492",
+    "region": "",
+    "rule_id": "2492:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

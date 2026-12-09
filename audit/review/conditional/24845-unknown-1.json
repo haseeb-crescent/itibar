@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "5",
+      "citation": "",
+      "condition": "صدوق تغير بآخره",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "unknown",
+      "label": "صدوق تغير بآخره",
+      "match": "",
+      "narrator": "علي بن المظفر الأصبهاني",
+      "observable": "True",
+      "quote": "",
+      "rawi_id": "24845",
+      "region": "",
+      "rule_id": "24845:unknown:1",
+      "seed": "label",
+      "source_book": "",
+      "stated_in_entry": "",
+      "why_review": "the label carries a condition; no Taqrib/Tahrir entry identified"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "",
+    "condition": "صدوق تغير بآخره",
+    "condition_ids": "",
+    "quote": "",
+    "region": "",
+    "source_book": ""
+  },
+  "item_id": "24845:unknown:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "",
+    "condition": "صدوق تغير بآخره",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "unknown",
+    "narrator": "علي بن المظفر الأصبهاني",
+    "note": "the label carries a condition; no Taqrib/Tahrir entry identified",
+    "observable": "True",
+    "quote": "",
+    "rawi_id": "24845",
+    "region": "",
+    "rule_id": "24845:unknown:1",
+    "source_book": "",
+    "status": "needs_review"
+  }
+}

@@ -2269,3 +2269,100 @@ student lines that hold it. Both are descriptive and not scored. *Alternatives:*
 after the results (it would be picked for how well it reads); the node with the smallest p (often a large report
 whose telling reading sits among dozens of stock ones); show 319's readings only by class (the brief asks for the
 difference in its own words).
+
+**D185. External chain audit and supplemental parser validation, registered before measurement.**
+The six-book comparison estimates agreement conditional on an independently supported correspondence.
+Count every in-scope entry occurrence and corpus record in the respective coverage denominators.
+Keep unmatched, ambiguous and out-of-scope material identifiable. Use the edition's full headings
+and explicit expansions to corroborate identity. A compatible short name without independent
+disambiguation stays unconfirmed. Compare positions in compiler-to-speaker order and preserve
+variant routes. Report strict agreement, with unknowns in the denominator, alongside agreement
+among adjudicable links and chains. Treat mapping as provisional unless a deterministic sample of
+up to 30 accepted occurrences per book reaches 95% manually supported matches and coverage
+reaches 70% in both directions. Report the sample and coverage even if a bar fails.
+*Alternatives:* count compatible short names as agreement (can hide shared identities), or choose
+the matching record by exact agreement with corpus narrator IDs (conditions accuracy on success).
+
+For the supplemental parser, hold out up to 512 records per collection kind by the lowest
+salted SHA-256 of the record ID. Exclude their complete source-chain rows from all learned priors
+and exclude same-meaning-group records from those priors where a group is known. Decode from the
+raw text, with the same segmentation eligibility as records without source chains. Score named
+links with sequence alignment, reported as precision and recall, and whole records as exact only if
+the multiset of whole ordered chains agrees. Report sample counts and intervals by confidence and
+collection kind. High confidence requires a best-path margin of at least 3 score units at the link
+and at least 95% observed held-out precision with a one-sided 95% record-cluster lower bound
+of at least 90% and at least 100 records with high-confidence predictions. Medium confidence
+starts at a margin of 1.5. Below that, retain the Arabic mention and abstain. Keep the results
+and report a failed bar if it fails. Variation across books and agreement with al-Mizzī are
+reported separately, since held-out source labels measure agreement with the source and may be
+wrong. Use record-level resampling for parser metrics and report-group resampling for the
+external comparison when a group exists, grouping unbundled records by record ID.
+*Alternatives:* a chain-row split (other chains of the same record leak into training);
+score only complete chains (hides abstention and missing links); tune against the held-out results.
+
+The 300 end-to-end traces use a salted deterministic sample across collection kind, bundle size
+and era. *Alternative:* choose familiar reports, which can overrepresent well-attested cases.
+
+**D186. The Shamela witness and source scope.** Use Shamela 11385, the second edition
+edited by ʿAbd al-Ṣamad Sharaf al-Dīn (al-Maktab al-Islāmī and al-Dār al-Qayyima,
+1403 AH / 1983). Scoped MCP title and edition searches only returned this copy.
+Commit the body with edition page and Shamela navigation from the public MCP.
+Require a contiguous traversal through the colophon and retain the exact Arabic
+page text. Use the musnad and transmitter headings to expand names and record the
+pages that supplied the expansion. Keep corrections of another index, explicit
+additions and references visible. Al-Mizzī's «ومن الأوهام» reports what another
+index got wrong, so it is not his chain for a comparison (for example, entry 960
+points to 1247). *Alternatives:* obtain another edition outside Shamela, which the
+brief excludes for this fetch, or count a route al-Mizzī explicitly rejects as his.
+
+**D187. Match occurrences by text before comparing chains.** Search only the named
+book. Rank the incipit against raw record wording, then use the written names and
+compatible topic title as supporting evidence. Preserve the location printed by
+al-Mizzī. The upstream table has no direct mapping to his chapter numbering, so
+subject headings alone cannot establish a correspondence. Leave tied matches
+unmapped, and retain every in-scope occurrence and record for the coverage
+denominators. A matched report may have more than one possible route. Compare in
+the compiler-to-speaker order and retain the candidates and source receipts for
+review. Scratch corrections require a cited occurrence and a replacement route.
+*Alternatives:* use the corpus's narrator IDs to select the record, or equate its
+record number with the classical chapter number.
+
+**D188. Supplemental chains are isolated from the corpus network.** Read raw
+transmission formulas, using the source's text boundaries where available.
+Keep the Arabic span of every mention. Score ordered narrator candidates using the
+source's observed adjacencies, compiler teachers, chronology, generations and
+regions. Decode the best whole-route score and retain the best alternative at each
+position to measure the margin. Empty or unresolved chains still have a row and
+an explicit reason. Use negative supplemental sanad IDs so source IDs and the
+new layer can coexist. D132 uses the inferred routes and ignores unresolved
+positions as possible meeting narrators. *Alternatives:* pick the most frequent
+narrator independently in every position, silently substitute unverified IDs,
+or feed inferred routes into the committed analysis.
+
+**D189. Review provenance.** A `two_family` row passes through the existing
+confirmed-row readers and survives list regeneration. Only adjudication after
+both independent runs can write that status. Preserve `human` for human review.
+The Codex pass uses direct Arabic comparisons and evidence checks of the graphs,
+text spans and node calculations. An evidence gap stays `unclear`. It is not an
+adjudicated row. *Alternatives:* let artificial consensus masquerade as human
+confirmation, or let one family's judgment change the measured corpus.
+
+**D190. Verify heading boundaries and distinguish a lineage from a short exact alias.**
+The development comparison inherited ʿAmr b. Murra's section across the bare heading
+«عمران بن حصين الخزاعي عن النبي» and inherited Thaʿlaba's section where Thawbān's
+heading uses «مولى رسول الله … عنه». Accept both kinds of heading as boundaries.
+The name comparator originally blocked the patronymic particle «بن», then preferred
+an exact short alias even where another corpus row shared a fuller lineage. Match
+complete paternal names, preferring the longest independent support and leaving
+competing rows unresolved. The published network and 3b inputs do not use this
+comparison. *Alternatives:* infer companion changes from the corpus IDs (biases the
+audit toward agreement), or choose among shared aliases by frequency alone.
+
+**D191. A separate corroboration of earlier homonym findings.** Ten routes from
+three earlier source-audit cases are confirmed by al-Mizzī's named route or heading.
+They are outside the six-book corpus-record coverage denominators. Compute
+their bundle impact using copies of exactly the pinned sanad rows and validate
+the quoted edition page. Include the verified examples of missing structured
+chains among ungrouped records in the maintainer report. *Alternatives:* count
+out-of-scope records toward the main agreement rates, or inject those records
+and corrected identities into the committed graph.

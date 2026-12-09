@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "6",
+      "citation": "[تقريب التهذيب (ص ٤٧٧)](https://shamela.ws/book/8609/403)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "مقبول",
+      "match": "",
+      "narrator": "محمد بن دينار الأزدي",
+      "observable": "True",
+      "quote": "٥٨٧٠- محمد ابن دينار الأزدي ثم الطاحي بمهملتين أبو بكر ابن أبي الفرات البصري صدوق سيء الحفظ ورمي بالقدر وتغير قبل موته من الثامنة د ت",
+      "rawi_id": "6958",
+      "region": "",
+      "rule_id": "6958:ikhtilat_after:1",
+      "seed": "has_ikhtilat",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٥٨٧٠- محمد ابن دينار الأزدي ثم الطاحي بمهملتين أبو بكر ابن أبي الفرات البصري صدوق سيء الحفظ ورمي بالقدر وتغير قبل موته من الثامنة د ت",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٤٧٧)](https://shamela.ws/book/8609/403)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "٥٨٧٠- محمد ابن دينار الأزدي ثم الطاحي بمهملتين أبو بكر ابن أبي الفرات البصري صدوق سيء الحفظ ورمي بالقدر وتغير قبل موته من الثامنة د ت",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "6958:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٤٧٧)](https://shamela.ws/book/8609/403)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "محمد بن دينار الأزدي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٥٨٧٠- محمد ابن دينار الأزدي ثم الطاحي بمهملتين أبو بكر ابن أبي الفرات البصري صدوق سيء الحفظ ورمي بالقدر وتغير قبل موته من الثامنة د ت",
+    "rawi_id": "6958",
+    "region": "",
+    "rule_id": "6958:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "bundle": {
+    "edges": [
+      {
+        "book_ids": [
+          258
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 20169,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          434929
+        ],
+        "threshold_mask": 1,
+        "u": "c135",
+        "v": "b258",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          258
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 20169,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          434929
+        ],
+        "threshold_mask": 1,
+        "u": "m2514|END",
+        "v": "r2514",
+        "word_classes": [
+          "samitu"
+        ],
+        "words": [
+          "سمعت"
+        ],
+        "words_raw": [
+          "قَالَ سَمِعْتُ"
+        ]
+      },
+      {
+        "book_ids": [
+          258
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 20169,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          434929
+        ],
+        "threshold_mask": 1,
+        "u": "r24269",
+        "v": "r2442",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثني"
+        ],
+        "words_raw": [
+          "حَدَّثَنِي"
+        ]
+      },
+      {
+        "book_ids": [
+          258
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 20169,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          434929
+        ],
+        "threshold_mask": 1,
+        "u": "r2442",
+        "v": "c135",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          258
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 20169,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          434929
+        ],
+        "threshold_mask": 1,
+        "u": "r2514",
+        "v": "r24269",
+        "word_classes": [
+          "anbaana"
+        ],
+        "words": [
+          "أنبأ"
+        ],
+        "words_raw": [
+          "أَنْبَأَ"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20169,
+        "in_bypass": false,
+        "kind": "prophet",
+        "layer": 0,
+        "layer_source": "fixed",
+        "narrator_role": false,
+        "node": "P",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 258,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20169,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 12,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b258",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 135,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 20169,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 11,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c135",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20169,
+        "in_bypass": false,
+        "kind": "mubham",
+        "layer": 1,
+        "layer_source": "fallback_missing",
+        "narrator_role": false,
+        "node": "m2514|END",
+        "on_path": false,
+        "ordinal": 0,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 1131,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20169,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 8,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r24269",
+        "on_path": false,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 24269,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 20169,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 10,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r2442",
+        "on_path": false,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 2442,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20169,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 7,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r2514",
+        "on_path": false,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 2514,
+        "single_strand": false
+      }
+    ]
+  },
+  "chains": [
+    {
+      "book_id": 258,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": false,
+      "hadith_id": 492559,
+      "rawis": [
+        2442,
+        24269,
+        2514,
+        1131
+      ],
+      "sanad_id": 434929,
+      "unnamed_companion": false
+    }
+  ],
+  "item_id": "20169",
+  "kind": "trace",
+  "narrator_mentions": [
+    {
+      "name": "علي بن حمزة بن عبد الله بن بهمن بن فيروز",
+      "nickname": "علي بن حمزة الكسائي",
+      "rawi_id": 24269,
+      "seq": 0,
+      "start": 11,
+      "stop": 24,
+      "text": "الْكِسَائِيُّ"
+    },
+    {
+      "name": "حمزة بن حبيب بن عمارة",
+      "nickname": "حمزة بن حبيب الزيات",
+      "rawi_id": 2514,
+      "seq": 1,
+      "start": 36,
+      "stop": 56,
+      "text": "حَمْزَةُ الزَّيَّاتُ"
+    },
+    {
+      "name": "اسم مبهم",
+      "nickname": "اسم مبهم",
+      "rawi_id": 1131,
+      "seq": 2,
+      "start": 76,
+      "stop": 86,
+      "text": "أَشْيَاخًا"
+    }
+  ],
+  "network_measures": {
+    "common_links": [],
+    "cut_set_all": [],
+    "cut_vertices": [],
+    "disjoint_routes_all": "[]",
+    "group_id": 20169,
+    "kappa_above_matruk": 0,
+    "kappa_all": 0,
+    "kappa_saduq_up": 0,
+    "kappa_thiqa_up": 0,
+    "n_chains": 1,
+    "n_edges": 5,
+    "n_nodes": 7
+  },
+  "node_verdict": null,
+  "provenance": {
+    "attribution": "out/texts.parquet",
+    "chains": "sanads/sanad_rawis",
+    "graph": "out/bundles",
+    "mentions": "hadith_rawis/rawis",
+    "node_verdict": "out/wording2",
+    "record": "hadiths",
+    "statistics": "out/records.parquet"
+  },
+  "raw_record": {
+    "author_death_year": 246,
+    "author_name": "حفص بن عمر الدوري",
+    "book_id": 258,
+    "book_title": "قراءة النبي للدوري",
+    "group_id": 20169,
+    "id": 492559,
+    "matn": "حسن",
+    "matn_end": 275,
+    "matn_no": 1,
+    "matn_start": 121,
+    "nass": "حَدَّثَنِي الْكِسَائِيُّ ، أَنْبَأَ حَمْزَةُ الزَّيَّاتُ ، قَالَ : سَمِعْتُ أَشْيَاخًا مِنْ أَهْلِ قُبَاءٍ يَقْرَءُونَ : قَالُوا سَلامًا قَالَ سَلَمَ ، قَالَ : قُلْتُ : مَا هَذِهِ الْقِرَاءَةُ ؟ ، قَالُوا : هَكَذَا أَخْبَرُونَا أَشْيَاخُنَا أَنَّ رَسُولَ اللَّهِ أَقْرَأَهُمْ",
+    "no_inbook": 64,
+    "page_no": 14,
+    "takhrij": 34985511,
+    "taraf_nass": "قالوا سلاما قال سلم قال قلت ما هذه القراءة قالوا هكذا أخبرونا أشياخنا أن رسول الله أقرأهم",
+    "type": "مرفوع",
+    "type_no": 1
+  },
+  "stratum": {
+    "collection_kind": "علوم قرآن",
+    "era": "through_250",
+    "size": "one"
+  },
+  "text_attribution": [
+    {
+      "attrib_basis": "single",
+      "attrib_chains": [
+        434929
+      ],
+      "chains": [
+        434929
+      ],
+      "chains_aligned": [
+        true
+      ],
+      "designated_rawi": null,
+      "designation": null,
+      "kind": "full",
+      "meeting_rawi": null,
+      "raw": " مِنْ أَهْلِ قُبَاءٍ يَقْرَءُونَ : قَالُوا سَلامًا قَالَ سَلَمَ ، قَالَ : قُلْتُ : مَا هَذِهِ الْقِرَاءَةُ ؟ ، قَالُوا : هَكَذَا أَخْبَرُونَا أَشْيَاخُنَا أَنَّ رَسُولَ اللَّهِ أَقْرَأَهُمْ",
+      "ref_target": null,
+      "seg_end": 275,
+      "seg_start": 86,
+      "segments": "[[\"frame\", 87, 192], [\"frame\", 197, 275]]",
+      "version_id": 49255900
+    }
+  ]
+}

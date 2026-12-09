@@ -161,6 +161,7 @@ ci:
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.critics score
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.network
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.versions
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.chains_extra --serial
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.morph
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.units
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.align
@@ -381,3 +382,25 @@ render-gold:
 
 clean:
 	rm -rf out $(CI_OUT) .pytest_cache bench/out
+
+.PHONY: mizzi-fetch
+## make mizzi-fetch: download the cited Shamela edition via its public MCP server
+mizzi-fetch:
+	$(PY) -m itibar.mizzi_fetch
+
+.PHONY: chains-extra
+## make chains-extra: validate held-out records, then build separate chain and version outputs
+chains-extra:
+	$(PY) -m itibar.chains_extra validate
+	$(PY) -m itibar.chains_extra
+
+.PHONY: audit-external
+## make audit-external: parse and compare the committed Tuḥfa witness without editing the source corpus
+audit-external:
+	$(PY) -m itibar.audit_external
+	$(PY) -m itibar.audit_report
+
+.PHONY: review-packets
+## make review-packets: build one review packet per pending item and sampled report
+review-packets:
+	$(PY) -m itibar.review_packets

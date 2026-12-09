@@ -1476,3 +1476,27 @@ not be scored: 89 reports are matched, and the floor is 100.
     reports/         audit.md, gold.md, lists.md, common_links.md, chapters.md, residue.md, source_grade.md, verdicts.md,
                      shahid_inspection.md, network_predictions.md, network.md, pools/
     figures/         fig1 – fig13
+
+### External chain audit and supplemental chains
+
+The [external audit](reports/audit_external.md) compares the six books with
+al-Mizzī's *Tuḥfat al-ashrāf* and reports how much of each witness could be
+matched. The [maintainer report](reports/audit_upstream.md) gives the evidence
+for any confirmed source differences. See D185–D189 for the accuracy bars,
+denominators and review rules.
+
+- `make mizzi-fetch` retrieves the cited edition via Shamela's public MCP into
+  `audit/source/`. A completed local witness is validated and reused.
+- `make audit-external` parses the witness and writes the occurrence map,
+  comparisons and scratch bundle recomputations under `out/audit_external/`.
+- `make chains-extra` validates against a record holdout, then writes
+  `out/chains_extra.parquet` and `out/versions_extra.parquet`. Run `make data`
+  and `make text` first in a new checkout. Supplemental sanad IDs are negative.
+  The chain file includes ordered `rawis` with nulls at unresolved positions and
+  `links` with raw offsets, confidence and Arabic. A zero-length row records a
+  record for which no chain could be recovered. The version file uses D132.
+  The network and 3b read the original files.
+- `make review-packets` prepares one packet per queued item or sampled report.
+  It reads the baseline bundle, text and 3b outputs. Run the two prompts in
+  [the review instructions](reports/audit_external.md#two-family-review) after
+  the Codex pass. The adjudicated status is `two_family`.

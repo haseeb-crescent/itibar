@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "",
+      "condition": "ثقة إلا في حديثه عن زائدة",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "unknown",
+      "label": "ثقة إلا في حديثه عن زائدة",
+      "match": "",
+      "narrator": "بدل بن المحبر التميمي",
+      "observable": "True",
+      "quote": "",
+      "rawi_id": "1831",
+      "region": "",
+      "rule_id": "1831:unknown:1",
+      "seed": "label",
+      "source_book": "",
+      "stated_in_entry": "",
+      "why_review": "the label carries a condition; no Taqrib/Tahrir entry identified"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "",
+    "condition": "ثقة إلا في حديثه عن زائدة",
+    "condition_ids": "",
+    "quote": "",
+    "region": "",
+    "source_book": ""
+  },
+  "item_id": "1831:unknown:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "",
+    "condition": "ثقة إلا في حديثه عن زائدة",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "unknown",
+    "narrator": "بدل بن المحبر التميمي",
+    "note": "the label carries a condition; no Taqrib/Tahrir entry identified",
+    "observable": "True",
+    "quote": "",
+    "rawi_id": "1831",
+    "region": "",
+    "rule_id": "1831:unknown:1",
+    "source_book": "",
+    "status": "needs_review"
+  }
+}

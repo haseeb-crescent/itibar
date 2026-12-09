@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "2",
+      "citation": "[تقريب التهذيب (ص ١٥٣)](https://shamela.ws/book/8609/79)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ثقة ثبت",
+      "match": "",
+      "narrator": "الحجاج بن محمد المصيصي",
+      "observable": "True",
+      "quote": "١١٣٥- حجاج ابن محمد المصيصي الأعور أبو محمد ترمذي الأصل نزل بغداد ثم المصيصة ثقة ثبت لكنه اختلط في آخر عمره لما قدم بغداد قبل موته من التاسعة مات ببغداد سنة ست ومائتين ع",
+      "rawi_id": "2304",
+      "region": "",
+      "rule_id": "2304:ikhtilat_before:1",
+      "seed": "alai has_ikhtilat ightibat",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "١١٣٥- حجاج ابن محمد المصيصي الأعور أبو محمد ترمذي الأصل نزل بغداد ثم المصيصة ثقة ثبت لكنه اختلط في آخر عمره لما قدم بغداد قبل موته من التاسعة مات ببغداد سنة ست ومائتين ع",
+      "why_review": "no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ١٥٣)](https://shamela.ws/book/8609/79)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "١١٣٥- حجاج ابن محمد المصيصي الأعور أبو محمد ترمذي الأصل نزل بغداد ثم المصيصة ثقة ثبت لكنه اختلط في آخر عمره لما قدم بغداد قبل موته من التاسعة مات ببغداد سنة ست ومائتين ع",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "2304:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ١٥٣)](https://shamela.ws/book/8609/79)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "الحجاج بن محمد المصيصي",
+    "note": "no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)",
+    "observable": "True",
+    "quote": "١١٣٥- حجاج ابن محمد المصيصي الأعور أبو محمد ترمذي الأصل نزل بغداد ثم المصيصة ثقة ثبت لكنه اختلط في آخر عمره لما قدم بغداد قبل موته من التاسعة مات ببغداد سنة ست ومائتين ع",
+    "rawi_id": "2304",
+    "region": "",
+    "rule_id": "2304:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}
