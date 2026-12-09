@@ -57,6 +57,9 @@ def test_jarh_preserves_critical_quotes_and_lists():
     rows = dictionary_fixture(EDITIONS[1])
     margin = next(row for row in rows if row.entry_number == 18)
     assert margin.full_name == "أحمد بن برد الأنطاكي" and margin.page == 448
+    volume_eight = [row for row in rows if row.entry_id.startswith("jarh:8:")]
+    assert volume_eight[0].page == 3248 and volume_eight[0].entry_number == 1
+    assert volume_eight[0].full_name == "محمد بن عبيد الله"
     salih = next(row for row in rows if row.entry_number == 1779)
     assert salih.full_name == "صالح بن صالح بن مسلم بن حي"
     assert salih.page == 1990 and "الجرح والتعديل" in salih.citation
@@ -134,3 +137,42 @@ def test_lineage_keeps_grandfather_alias_separate_from_collateral_kin():
     short = name_key("ابن أبي ذئب")
     assert short in dict(identity.name_forms(direct))
     assert short not in dict(identity.name_forms(uncle))
+
+
+def test_hearing_lists_keep_names_with_the_timing_that_governs_them():
+    from itibar.identity_review import hearing_lists
+
+    quote = ("فقد ميز الأئمة بعض من سمع منه في صحته ممن سمع منه بعد اختلاطه "
+             "فممن سمع منه قديما محمد بن عبد الرحمن بن أبي ذئب قال علي، "
+             "وممن سمع منه بعد الاختلاط مالك بن أنس والسفيانان انتهى")
+    lists_by_side = list(hearing_lists(quote))
+    assert ("before", "محمد بن عبد الرحمن بن ابي ذيب") in lists_by_side
+    assert ("after", "مالك بن انس والسفيانان انتهي") in lists_by_side
+    assert all("ذيب" not in names for side, names in lists_by_side if side == "after")
+
+
+def test_source_route_keeps_compiler_teacher_when_header_is_absent():
+    from types import SimpleNamespace
+    from itibar.audit_external import source_route_offset
+
+    books = SimpleNamespace(transmitter_rawi={1: 17}, compiler_rawi={1: 23})
+    assert source_route_offset([17, 23, 31], 1, books) == 2
+    assert source_route_offset([23, 31], 1, books) == 1
+    assert source_route_offset([31, 47], 1, books) == 0
+
+
+def test_rajab_continuation_stays_with_its_subject():
+    from itibar.identity_review import rajab_sections
+
+    pages = {
+        689: {"citation": "689", "text": '"صالح مولى التوأمة"\nومنهم صالح بن نبهان مولى التوأمة اختلط بأخرة.'},
+        690: {"citation": "690", "text": 'ومن سمع منه قديماً ابن أبي ذئب، قاله ابن معين.\n'
+              '"أبان بن صمعة"\nومنهم أبان بن صمعة:\nذكر يحيى أنه اختلط بأخرة.\n'
+              '"محمد بن الفضل السدوسي"\nومنهم محمد بن الفضل السدوسي اختلط في آخر عمره.'},
+    }
+    names = [("صالح بن نبهان مولى التوأمة", 689, "time"), ("أبان بن صمعة", 690, "time"),
+             ("محمد بن الفضل السدوسي", 690, "time")]
+    sections = {(subject, cite): text for subject, cite, text in rajab_sections(pages, names)}
+    assert "ابن أبي ذئب" in sections[names[0][0], "690"]
+    assert "ابن أبي ذئب" not in sections[names[1][0], "690"]
+    assert "محمد بن الفضل" not in sections[names[1][0], "690"]

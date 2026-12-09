@@ -32,6 +32,58 @@ def topic_key(text):
     return re.sub(r"^(?:حديث|باب|ذكر) ", "", value).strip()
 
 
+def hearing_lists(text):
+    """Read explicit lists that put the timing before the named students."""
+    normalized = conditional._n_keep(text)
+    # The existing names-first patterns also accept ordinary prose before
+    # «ممن سمع منه». Keep those passages for a reader without labeling them.
+    for side, pattern in conditional.LIST_PATTERNS[:2]:
+        for match in pattern.finditer(normalized):
+            names = match["names"].strip()
+            if (re.match(r"(?:وممن|ممن|فممن|من|فسماعه|فحديثه|فهو|فليس|فلا|فانه|فان|قال)\b", names)
+                    or re.match(r"\s*(?:ممن|فممن) ", normalized[match.end():])):
+                continue
+            yield side, names
+
+
+def rajab_sections(pages, headings):
+    aliases = {"صالح بن نبهان مولى التوأمة": "صالح مولى التوأمة",
+               "عبد العزيز بن محمد الدراوردي": "عبد العزيز الدراوردي",
+               "أيوب بن عتبة اليمامي": "أيوب بن عتبة",
+               "أبو معشر نجيح السندي": "أبو معشر",
+               "محمد بن خازم أبو معاوية الضرير": "أبو معاوية الضرير محمد بن خازم"}
+    # These two names appear in the list of students within Ibn Abī ʿArūba's entry.
+    students = {"الفضل بن دكين", "ابن أبي عدي"}
+    boundaries = defaultdict(dict)
+    for name, page, _ in headings:
+        if name in students or page not in pages:
+            continue
+        forms = {name_key(name), name_key(aliases.get(name, name))}
+        for i, line in enumerate(pages[page]["text"].splitlines()):
+            heading = line.strip().lstrip("(")
+            tokens = name_key(heading)
+            if tokens[:1] in {("ومنهم",), ("فمنهم",)}:
+                tokens = tokens[1:]
+            elif not heading.startswith('"') and (i or page != 674):
+                continue
+            if any(tokens[:len(form)] == form for form in forms):
+                boundaries[page][i] = name
+                break
+    subject = None
+    for page, witness in sorted(pages.items()):
+        paragraph = []
+        for i, line in enumerate(witness["text"].splitlines()):
+            if i in boundaries[page] or line.startswith(("النوع ", "الضرب ", "من يلتحق ", "ذكر من ضعف ")):
+                if subject and paragraph:
+                    yield subject, witness["citation"], "\n".join(paragraph)
+                paragraph = []
+                subject = boundaries[page].get(i)
+            if subject:
+                paragraph.append(line)
+        if subject and paragraph:
+            yield subject, witness["citation"], "\n".join(paragraph)
+
+
 class PacketEvidence:
     def __init__(self, con, directory):
         self.classical = identity_evidence.ClassicalEvidence(directory)
@@ -61,15 +113,10 @@ class PacketEvidence:
                 for rid in candidates:
                     self.conditional_sources[rid].append((cit, entry["text"], sorted(candidates)))
         rajab_pages = {p["page_id"]: p for p in conditional.kawakib_pages(conditional.SRC_RAJAB)}
-        headings = conditional.IBN_RAJAB_NAMES
-        for i, (name, page, _) in enumerate(headings):
+        for name, citation, quote in rajab_sections(rajab_pages, conditional.IBN_RAJAB_NAMES):
             candidates = self.heading(name)
-            end = min(headings[i + 1][1], page + 6) if i + 1 < len(headings) else page
-            for n in range(page, end + 1):
-                witness = rajab_pages.get(n)
-                if witness:
-                    for rid in candidates:
-                        self.conditional_sources[rid].append((witness["citation"], witness["text"], sorted(candidates)))
+            for rid in candidates:
+                self.conditional_sources[rid].append((citation, quote, sorted(candidates)))
 
     def heading(self, written):
         key = name_key(written)
@@ -129,12 +176,11 @@ class PacketEvidence:
                 if not re.search(r"اختلط|اختلاط|تغير|سماع|سمع منه|سمعوا منه", normalized):
                     continue
                 findings = []
-                for side, pattern in conditional.LIST_PATTERNS:
-                    for match in pattern.finditer(normalized):
-                        named = self.candidate_spans(match["names"], students)
-                        for item in named:
-                            evidence_ids.update(item["candidates"])
-                        findings.append({"hearing": side, "names": named, "written_names": match["names"]})
+                for side, written_names in hearing_lists(quote):
+                    named = self.candidate_spans(written_names, students)
+                    for item in named:
+                        evidence_ids.update(item["candidates"])
+                    findings.append({"hearing": side, "names": named, "written_names": written_names})
                 receipts.append({"citation": citation, "quote": quote.strip(), "subject_candidates": candidates,
                                  "named_students": findings})
         return receipts, evidence_ids

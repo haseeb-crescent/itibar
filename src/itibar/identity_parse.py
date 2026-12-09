@@ -32,7 +32,7 @@ _JARH_START = re.compile(
 _CITATION_VOLUME = re.compile(r"\(\s*(\d+)\s*/")
 _NOTE = re.compile(rf"\(\s*{NUM}+(?:\s+[مك](?:\s+{NUM}+)?)?\s*\)|\s*[-–]\s*{NUM}+\s*\]")
 _LEADING_CODES = re.compile(r"^([^:\n]{1,35}):\s*")
-_SECTION = re.compile(r"^(?:\[)?((?:كتاب|باب|فصل)(?: آخر)? (?:الكنى|النساء|الالقاب|الألقاب|النسب|الانساب|الأنساب|المبهمات|من اشتهر|فيمن اشتهر|من يعرف|في الألقاب|في الأنساب|في الكنى|في النساء)[^\n.]{0,150})", re.MULTILINE)
+_SECTION = re.compile(r"^(?:\[)?((?:كتاب|باب|فصل)(?: آخر)? (?:الكنى|النساء|الالقاب|الألقاب|النسب|الانساب|الأنساب|المبهمات|من اشتهر|فيمن اشتهر|من يعرف|في الألقاب|في الأنساب|في الكنى|في النساء|تسمية من تعرف من النساء|الافراد من الكنى|الأفراد من الكنى)[^\n.]{0,150})", re.MULTILINE)
 _RELATION = re.compile(r"(?:\bو?(?:رو[ىيت]|يروي|تروي) +عن(?:ه|ها)?\b|^(?:و?عنه?|وعنها):)", re.MULTILINE)
 _CITATION_FORMULA = re.compile(r"(?m)(?:^|(?<=[.\n]))[ \t]*(?:و?(?:قال(?:ت|وا)?|قيل|ذكره|ذكرها|ذكر|سمعت|سئل|سألت|حدثنا|حدثني|ثنا|نا|أخبرنا|أخبرني|أنبأنا|كتب إلي)\b[^\n]*)")
 _TAHDHIB_RELATION_END = re.compile(r"(?m)^\s*(?:و?(?:قال|قيل|كانت?|ذكر|قَال|مات|توفي|أخبرنا|أنبأنا|كتب|سئل|سمعت|روى ل[هه]|روى له|روى لها)).*")
@@ -359,6 +359,8 @@ def _parse(edition: Edition, pages):
         if edition.key == "jarh" and vol < 2:
             continue  # Volume 1 is Taqdima, the author's methodological introduction.
         text = page["text"]
+        if edition.key == "jarh" and text.startswith(("كتاب الجرح والتعديل\nتأليف", "كتاب الجرح والتعديل\nتصنيف")):
+            continue  # Printed title pages contain dates that resemble unpunctuated entry numbers.
         if previous_page is not None and page["page_id"] != previous_page + 1 and block:
             if block.parts:
                 yield block.read()
@@ -382,7 +384,7 @@ def _parse(edition: Edition, pages):
         for m in start.finditer(text):
             if edition.key == "jarh" and m["separator"] is None:
                 start_of_line = text.rfind("\n", 0, m.start()) + 1
-                if text[start_of_line:m.start()].strip() or re.match(r"(?:عن|قال|في|سنة|قبل|بعد)\b", text[m.end():]):
+                if text[start_of_line:m.start()].strip() or re.match(r"(?:عن|قال|في|سنة|قبل|بعد|هـ?|م|ك)\b", text[m.end():]):
                     continue
             if m["number"]:
                 number = int(m["number"])

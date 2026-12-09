@@ -251,6 +251,14 @@ def _dump(path: Path, rows):
     temp.replace(path)
 
 
+def source_route_offset(rawis, bid, books):
+    """Strip collection header IDs only when those rows are present."""
+    offset = int(bool(rawis and rawis[0] == books.transmitter_rawi.get(bid)))
+    if offset < len(rawis) and rawis[offset] == books.compiler_rawi.get(bid):
+        offset += 1
+    return offset
+
+
 def chain_comparisons(con, match_rows, ids, candidate_field="source", classical=None):
     store = defaultdict(list)
     books = load.books(con)
@@ -261,8 +269,7 @@ def chain_comparisons(con, match_rows, ids, candidate_field="source", classical=
            WHERE h.book_id BETWEEN 1 AND 6 GROUP BY h.id, h.book_id, s.id ORDER BY h.id, s.id
         """).fetchall()
         for hid, bid, sid, rawis in chains:
-            offset = 2 if len(rawis) > 1 and rawis[0] == books.transmitter_rawi.get(bid) and rawis[
-                1] == books.compiler_rawi.get(bid) else 1
+            offset = source_route_offset(rawis, bid, books)
             store[hid].append((sid, tuple(rawis[offset:]), offset))
     else:
         suffix = "_strict" if classical else ""
@@ -273,6 +280,8 @@ def chain_comparisons(con, match_rows, ids, candidate_field="source", classical=
     for e, ix, occ, matched in match_rows:
         rec = matched.record
         actual = store[rec.hid]
+        encoded = {rid for _, chain, _ in actual for rid in chain}
+        prefix = name_key(rec.prefix)
         for route_ix, route in enumerate(occ.routes):
             complete = occ.complete or bool(e.heading and route and route[-1].expanded == e.heading[0])
             if candidate_field != "source" and not actual:
@@ -307,9 +316,10 @@ def chain_comparisons(con, match_rows, ids, candidate_field="source", classical=
                     "category": category, "generation": facts[1], "occurrences": facts[2],
                     "role": position(i, len(route)),
                     "classical": resolved[i] if n and resolved is not None else {},
-                    "confirmed_absence": bool(category == "missing_in_corpus" and confirmed_id and
-                                              any(_has(key, name_key(rec.prefix)) for key in ids.names[confirmed_id]
-                                                  if len(key) >= 3) and sid),
+                    "confirmed_absence": bool(candidate_field == "source" and category == "missing_in_corpus"
+                                              and confirmed_id and confirmed_id not in encoded and sid
+                                              and any(_has(key, prefix) for key in ids.names[confirmed_id]
+                                                      if len(key) >= 3)),
                 })
             comparisons.append({
                 "entry": e.number, "page": e.page, "citation": e.citation, "occurrence": ix,
