@@ -135,6 +135,31 @@ def test_headings_are_not_case_text():
     assert "المجلد" not in skel(dq["dq:2892"]["text"])[-40:]
 
 
+def test_part_breaks_and_the_arrangers_lines_are_not_case_text():
+    """D190: the end of a manuscript part, and al-Tirmidhī's arranger's lines, are cut from the cases."""
+    def lines(work):
+        return [(c["case_id"], skel(ln)) for c in segment.read_cases(work) for ln in c["text"].split("\n")[1:]]
+    opens = ("تم الجزء", "اخر الجزء", "يتلوه", "ويتلوه")
+    for w in ("ibn_abi_hatim", "daraqutni_ilal"):
+        assert not [x for x in lines(w) if x[1].startswith(opens)], w
+    assert not [x for x in lines("tirmidhi_kabir") if x[1].startswith("ابواب")]
+    dq = {c["case_id"]: c for c in segment.read_cases("daraqutni_ilal")}
+    # a break in the middle of a case: the colophon, the doxology, the basmala and the next part's title are cut,
+    # and the case resumes with its chain
+    s = skel(dq["dq:0494"]["text"])
+    assert "فيه بقيه مسند علي" not in s and "بسم الله الرحمن الرحيم" not in s
+    assert "حدثنا ابن مخلد قال حدثنا الرمادي حدثنا ابو حذيفه حدثنا سفيان" in s
+    # a catchword on its own line, and one repeated after the break, are cut
+    assert skel(dq["dq:0159"]["text"]).endswith("وقال مره عن عمر رضي الله عنه")
+    assert skel(dq["dq:1556"]["text"]).count("وخالفه جميل بن الحسن") == 1
+    # after «آخر الإجازة» nothing is the case's text
+    assert "قال لنا ابو الحسن الدارقطني" not in skel(dq["dq:0958"]["text"])
+    tk = {c["case_id"]: c for c in segment.read_cases("tirmidhi_kabir")}
+    assert tk["tk:0260"]["chapter"] == "مَا جَاءَ فِي الشُّهَدَاءِ مَنْ هُمْ؟"
+    # al-Tirmidhī's own text led by a chapter title, with a verb, stays in its case
+    assert "باب في صلاه الكسوف قال ابو عيسي قال محمد" in skel(tk["tk:0162"]["text"])
+
+
 # ---------------------------------------------------------------- verdict words (D187)
 
 @pytest.mark.parametrize("phrase,cls", [

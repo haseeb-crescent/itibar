@@ -25,11 +25,22 @@ segment:
         first_page: 375
         last_page: 4011
         stop: "اخر كتاب"           # «آخِرُ "كِتَابِ الْعِلَلِ" بِحَمْدِ اللهِ …»
+    # The end of a manuscript part, printed in the running text (D190): the copyist's colophon («تمَّ الجزء الثاني،
+    # يتلوه في الجزء الثالث: …») and the doxology or basmala after it are not the case's text. Every phrase here and
+    # below is a prefix of a line, matched on the skeleton.
+    part_break:
+      first: ["تم الجزء"]
+      then: ["والحمد لله", "الحمد لله", "بسم الله"]
   tirmidhi_kabir:
     prefix: tk
     sections:
       # pages 944-958 are Abū Ṭālib's closing chapter of narrator remarks (بَابٌ جَامِعٌ فِي ذِكْرِ الرِّجَالِ): no hadith
       - {name: main, first_page: 1, last_page: 943}
+    # Abū Ṭālib al-Qāḍī's own lines as arranger (D190): book titles run together with a basmala («أبواب الزكاة عن
+    # رسول الله ﷺ، بسم الله …»), chapter titles and cross-references («فصل حديث البراء … قد تقدم …»). A line opening
+    # with one of these is a heading, whatever its length, when only headings or blank lines follow it before the
+    # next case, unless it has a transmission or question verb (then it is al-Tirmidhī's own text).
+    arranger: ["ابواب", "باب", "ما جاء", "فصل"]
   daraqutni_ilal:
     prefix: dq
     sections:
@@ -48,6 +59,28 @@ segment:
                      "الشيوخ عن", "اخر الجزء", "المجلد", "بسم الله", "وبه نستعين", "الله عوني"]
     heading_skip: ["بسم الله", "اخر الجزء", "المجلد", "وبه نستعين", "الله عوني"]
     heading_max_words: 26          # «ومن حديث أبي طلحة، واسمه زيد بن سهل الأنصاري، عن النبي صلى الله عليه وسلم»
+    # The end of a manuscript part (D190). `first`: the colophon or catchword that opens the break («آخر الجزء
+    # الخامس», «يتلوه في الجزء الذي يليه: وسئل عن حديث …»); `first_short`: openers that count only on a short line
+    # (a bare basmala, «الجزء السادس من العلل»). After an opener these lines are cut while the next part's opening
+    # lasts: blank lines, lines opening with `then` (doxologies, «رب يسر», «فيه بقية مسند علي …», the copyist's notes
+    # on his exemplar), the one line after an opener ending in «:» (the catchword on its own line), lines of at most
+    # `title_words` words (the part's title, a reading note) unless they open with `resume` or a numbered chain, and,
+    # with `catchwords`, a line whose first six words come again later in the case or the next one (a catchword
+    # repeated where the case resumes). The case resumes at any other line. After `end` («آخر الإجازة»: the
+    # transmitters' stories that follow, dq:0958) nothing is the case's text.
+    part_break:
+      first: ["آخر الجزء", "آخر الأول", "آخر الثاني", "آخر الثالث", "آخر الرابع", "آخر الخامس", "آخر السادس",
+              "آخر السابع", "آخر الثامن", "آخر التاسع", "آخر العاشر", "آخر الحادي", "آخر العشرين", "آخر الثلاثين",
+              "آخر الأربعين", "آخر ما سئل", "آخر سؤاله", "يتلوه", "ويتلوه", "تم الجزء"]
+      first_short: ["بسم الله الرحمن الرحيم", "الجزء", "المجلد"]
+      then: ["والحمد لله", "الحمد لله", "وحسبنا الله", "حسبنا الله", "وصلى الله", "صلى الله", "وصلواته", "وصلاته",
+             "بحمد الله", "رب يسر", "وبه نستعين", "وبه أستعين", "غفر الله", "وكان الفراغ", "فرغ", "وهي نسخة",
+             "وقال في آخر النسخة", "فيه", "بقية", "وأول", "وأوله", "رضي الله عنه"]
+      end: ["آخر الإجازة"]
+      title_words: 14
+      resume: ["حدثنا", "وحدثنا", "حدثناه", "وحدثناه", "حدثني", "وحدثني", "أخبرنا", "وأخبرنا", "أنبأنا", "ثنا", "نا",
+               "قال", "وقال", "فقال", "ورواه", "رواه"]
+      catchwords: true
   daraqutni_tatabbu:
     prefix: dt
     sections:

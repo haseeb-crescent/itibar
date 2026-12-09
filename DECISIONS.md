@@ -2292,7 +2292,8 @@ with the sources, before any case is read or linked. *Alternatives:*
 - one edition of al-Dāraquṭnī's ʿIlal throughout: no single edition covers the whole work;
 - case texts with their footnotes: they would carry later evidence into the labels.
 
-**D186. Cutting the works into cases** (step 1; `itibar.ilal.segment`, `ilal/cases/`). A case is one of the editors'
+**D186. Cutting the works into cases** (step 1; `itibar.ilal.segment`, `ilal/cases/`; *amended by D190: the end of a
+manuscript part and al-Tirmidhī's arranger's lines are not case text*). A case is one of the editors'
 numbered entries. The case numbers are the longest chain of line-initial numbers that continue the running
 sequence. Ranges («٨٨- ٩١») count as one case, and a printed misnumber is corrected in the config where the text
 shows it (Tatabbuʿ «١٩٥» between 158 and 160 is case 159). A case runs from its number to the next number or chapter
@@ -2404,3 +2405,46 @@ spot-check (`labels/ilal/gold_haseeb.md`). The prompts live in `docs/prompts/`, 
 Codex prompts, not in a top-level `prompts/` as the brief wrote. *Alternatives:*
 - gold chosen after labelling: it could follow where the labellers disagree;
 - one family only: no measure of how far the reading is the model's.
+
+**D190. What the editions run into a case that is not its text** (step 1; `itibar.ilal.segment` v2, `config/ilal.yaml`
+`segment.<work>.part_break` and `arranger`; amends D186). Reading the cases while labelling showed two kinds of
+text that D186 left inside cases. Both name narrators who belong to another case, so a label or the later linking
+could take them for this one's.
+- The end of a manuscript part, where the edition prints it in the middle of the running text. The copyist's
+  colophon («آخر الجزء الخامس», «تمَّ الجزء الثاني …») and catchword («يتلوه في الجزء الذي يليه: وسئل عن حديث …»)
+  quote the first words of the next part. What follows them before the case resumes is the next part's opening:
+  doxologies, the basmala with «وبه نستعين» or «رب يسر», the part's title («الثالث من حديث علي», «فيه بقية مسند
+  علي …»), a reading note («قرئ على الشيخ أبي الحسن …») and the copyist's notes on his exemplar. In Ibn Abī Ḥātim
+  only the colophon and its doxology occur (16 cases, 37 lines). In al-Dāraquṭnī's ʿIlal the full run occurs (44
+  cases, 123 lines). Sometimes it falls in the middle of a case, which then resumes with «حدثنا …», «قال الشيخ أبو
+  الحسن …» or a numbered chain. A catchword repeated after the break is cut where it stands before the break: on a
+  line of its own after «ويتلوه في الجزء الثالث:», or as a line whose opening words come again in the case or in the
+  next one. After «آخر الإجازة» nothing is the case's text: the transmitters' stories that follow belong to no case
+  (dq:0958).
+- In al-Tirmidhī's ʿIlal as Abū Ṭālib al-Qāḍī arranged it, the arranger's own lines: book titles run together with a
+  basmala («أبواب الزكاة عن رسول الله ﷺ، بسم الله …»), chapter titles and cross-references («فصل حديث البراء …
+  قد تقدم …»). Such a line is a heading, whatever its length, when only blank lines or other headings follow it
+  before the next case (32 cases lose one, 33 headings). It names the chapter when it is short enough for one
+  (tk:0260 is now under «ما جاء في الشهداء من هم؟»). A line with a transmission or question verb («باب في صلاة
+  الكسوف قال أبو عيسى: قال محمد …») is al-Tirmidhī's own text and stays.
+
+The rules are prefixes matched on the skeleton, set per work in the config. No case gains or loses a number, a page
+or its start; only the texts of the 92 cases above change. The Claude labels already written for them were checked
+again against the new texts: all 92 pass the gate unchanged and take the new `source_sha`, so none was labelled
+again and no label had quoted a line that was cut.
+
+Left as they are:
+- the part-break headings cut in dq:1418, dq:2267 and dq:3575 do not rename the chapter, so dq:1419, dq:2268 and
+  dq:3576 keep the chapter before the break (dq:2268, the first case of Abū Saʿīd's musnad, is filed under Abū
+  Hurayra's);
+- dq:0160 opens with the next part's heading («سئل الشيخ الجليل الإمام أبو الحسن …»), since it carries the
+  question;
+- in al-Tirmidhī, a long «باب جامع …» note does not rename the chapter (tk:0704–0717 stay under «في فضل
+  المدينة»), and heading-led text with a verb stays in its case (tk:0162, tk:0231, tk:0250, tk:0618, tk:0625).
+
+*Alternatives:*
+- cutting every unnumbered line between «آخر الجزء» and the next number: it would cut the case where it resumes
+  after the break;
+- leaving the breaks and telling the labellers to ignore them: the names in a catchword would still reach the
+  linking step (step 4);
+- a list of the 92 cases by hand: the rule is checked on every case, and a new edition would need a new list.
