@@ -1527,9 +1527,10 @@ denominators and review rules.
 
 - `make mizzi-fetch` retrieves the cited edition via Shamela's public MCP into
   `audit/source/`. A completed local witness is validated and reused.
-- `make audit-external` parses the witness and writes the occurrence map,
-  comparisons and scratch bundle recomputations under `out/audit_external/`.
-- `make chains-extra` validates against a record holdout, then writes
+- PR 19's archived run wrote the occurrence map, comparisons and scratch bundle
+  recomputations under `out/audit_external/`. The current targets are described
+  in the classical identity section below.
+- `make chains-extra` validates against both holdouts, then writes
   `out/chains_extra.parquet` and `out/versions_extra.parquet`. Run `make data`
   and `make text` first in a new checkout. Supplemental sanad IDs are negative.
   The chain file includes ordered `rawis` with nulls at unresolved positions and
@@ -1538,7 +1539,7 @@ denominators and review rules.
   The network and 3b read the original files.
 - `make review-packets` prepares one packet per queued item or sampled report.
   It reads the baseline bundle, text and 3b outputs. Run the two prompts in
-  [the review instructions](reports/audit_external.md#two-family-review) after
+  [the review instructions](prompts/review_claude.md) after
   the Codex pass. The adjudicated status is `two_family`.
 
 ### Classical narrator identities

@@ -82,6 +82,9 @@ def write():
                 f"teacher–student edges and {dictionary['redirects_resolved']:,} of {dictionary['redirects_seen']:,} "
                 "index redirects.",
                 f"  List mention outcomes are {dictionary['relationship_mentions']}.",
+                f"  The numbering scan flags {sum(len(v['gaps']) for v in dictionary.get('numbering', {}).values())} gaps "
+                f"and {sum(len(v['repeats']) for v in dictionary.get('numbering', {}).values())} repeated numbers. "
+                "The individual numbers are in `out/identity/coverage.json`.",
             ])
         report.extend(["", table(["Source generation", "High-confidence IDs", "High-confidence chain positions",
                                   "Medium IDs", "Unresolved IDs"], [
@@ -191,8 +194,12 @@ def write():
                        f"**{'passed' if targets['link_bar'] else 'failed'}**. The speaker bar "
                        f"**{'passed' if targets['speaker_bar'] else 'failed'}**.", ""])
     else:
+        transcription = Counter(r["eligibility"] for r in rows(LABELS / "target_transcribed_codex.jsonl"))
         report.extend(["The D199 blind frame is reproducible with `make identity-target`. "
-                       "The 300-record target and its 95% link and 97% speaker bars remain unmeasured.", ""])
+                       f"The Codex working ledger transcribes {transcription['target']} candidate records and records "
+                       f"{transcription['prophetic_only']} Prophetic-only exclusions. "
+                       "The transcripts await full identity judgments and independent adjudication. "
+                       "The 95% target link and 97% target speaker bars remain unmeasured.", ""])
     manifest = Counter(r["kind"] for r in rows(REVIEW / "manifest.jsonl"))
     review = summarize_judgments(REVIEW / "judgments_codex.jsonl")
     outcomes = Counter(r["outcome"] for r in rows(REVIEW.parent / "topic_outcomes.jsonl"))
@@ -206,7 +213,10 @@ def write():
     if review:
         report.extend([table(["Packet or step", "Verdict", "Count"], [(a, b, n) for (a, b), n in sorted(review.items())]), ""])
     else:
-        report.extend(["The new Codex packet judgments are pending.", ""])
+        examples = Counter(r["kind"] for r in rows(LABELS / "review_examples_codex.jsonl"))
+        report.extend([f"The [Codex examples](../identity/judgments/review_examples_codex.jsonl) include "
+                       f"{examples['list']} wording judgments and {examples['trace_position']} trace position judgment. "
+                       "The full revised Codex packet pass is pending.", ""])
     report.extend(["## What the results support", "",
                    "PR 19's 97.8% same-person agreement applies to positions where its mapped witnesses "
                    "both identified a person. Coverage, mapping quality, and the much larger unresolved "

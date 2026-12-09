@@ -216,26 +216,19 @@ class Dictionary:
         return cleaned, list(dict.fromkeys(code_symbols)), len(value) - len(value.lstrip())
 
 
-def book_codes(con):
-    return {rawi: set(bids) for rawi, bids in con.sql("""
-        SELECT sr.rawi_id, list(DISTINCT h.book_id ORDER BY h.book_id)
-        FROM sanad_rawis sr JOIN sanads s ON s.id=sr.sanad_id JOIN hadiths h ON h.id=s.hadith_id
-        WHERE h.book_id BETWEEN 1 AND 6 GROUP BY sr.rawi_id
-    """).fetchall()}
-
-
 def link_entries(con, dictionaries):
     scale = grades.load()
     profiles = {}
     postings = defaultdict(dict)
-    memberships = book_codes(con)
-    for rid, name, alias, tabaka, rank_no, rank, death, city, death_place in con.sql("""
-        SELECT id, name, nickname, tabaka, rank_no, rank, death_year, iqama, death_place FROM rawis ORDER BY id
+    for rid, name, alias, tabaka, rank_no, rank, death, city, death_place, bukhari, muslim in con.sql("""
+        SELECT id, name, nickname, tabaka, rank_no, rank, death_year, iqama, death_place, is_bukhari, is_muslim
+        FROM rawis ORDER BY id
     """).fetchall():
         if rid in scale.placeholders:
             continue
+        flags = {book for book, present in ((1, bukhari), (2, muslim)) if present}
         profiles[rid] = (name or "", alias or "", tabaka, death, region_tokens(city) | region_tokens(death_place),
-                         scale.is_companion(rank_no, rank or ""))
+                         scale.is_companion(rank_no, rank or ""), flags)
         for form in (name or "", alias or ""):
             for key, mode in name_forms(form):
                 if specific(key):
@@ -264,21 +257,22 @@ def link_entries(con, dictionaries):
                         viable[rid] = (name_strength, key, direct and corpus_weight == 4)
             scores = []
             for rid, (strength, key, exact) in viable.items():
-                name, alias, gen, death, city, companion = profiles[rid]
+                name, alias, gen, death, city, companion, flags = profiles[rid]
                 yr_match = bool(death and death in entry.death_years)
                 yr_conflict = bool(death and entry.death_years and len(entry.death_years) <= 3
                                    and min(abs(death - y) for y in entry.death_years) > 4)
                 gen_conflict = (entry.generation == "companion" and not companion or
                                 entry.generation == "successor" and companion)
                 city_match = sorted(locations & city)
-                book_match = sorted(cited_books & memberships.get(rid, set()))
+                book_match = sorted(cited_books & flags)
                 score = strength + 5 * yr_match + 2 * bool(city_match) + bool(book_match)
                 score -= 7 * yr_conflict + 7 * gen_conflict
                 evidence = {
                     "name_key": " ".join(key), "exact_form": exact, "corpus_name": name, "corpus_nickname": alias,
+                    "dictionary_name_candidates": len(dictionary.lookup(key)),
                     "corpus_generation": gen, "classical_generation": entry.generation, "generation_conflict": gen_conflict,
                     "corpus_death": death, "classical_deaths": entry.death_years, "death_match": yr_match,
-                    "death_conflict": yr_conflict, "places_in_common": city_match, "corpus_books_in_common": book_match,
+                    "death_conflict": yr_conflict, "places_in_common": city_match, "corpus_book_flags_in_common": book_match,
                 }
                 scores.append((score, rid, strength, evidence))
             scores.sort(key=lambda row: (-row[0], row[1]))
@@ -286,7 +280,9 @@ def link_entries(con, dictionaries):
                 continue
             score, rid, strength, evidence = scores[0]
             margin = score - scores[1][0] if len(scores) > 1 else None
-            decisive = (evidence["exact_form"] or strength >= 11 or evidence["death_match"] and strength >= 8)
+            distinct = evidence["dictionary_name_candidates"] == 1
+            decisive = (distinct and (evidence["exact_form"] or strength >= 11) or
+                        evidence["death_match"] and strength >= 8)
             confidence = "high" if (decisive and score >= 12 and not (
                 evidence["death_conflict"] or evidence["generation_conflict"]) and (
                 margin is None or margin >= 4)) else "medium" if score >= 8 and margin != 0 else "unresolved"
@@ -328,6 +324,7 @@ def make_cards(entries, dictionary_edges, links, corpus):
                          for (other, role), citations in sorted(relations.get(eid, {}).items())]
             variants.append({"entry_id": eid, "dictionary": entry.dictionary, "full_name": entry.full_name,
                              "death_years": entry.death_years, "locations": entry.locations,
+                             "kunyas": entry.kunyas, "nisbas": entry.nisbas, "nicknames": entry.nicknames,
                              "classical_generation": entry.generation, "corpus_generation": row["evidence"]["corpus_generation"],
                              "book_codes": entry.book_codes, "confidence": row["confidence"],
                              "page": entry.page, "citation": entry.citation, "relationships": neighbors})
@@ -387,7 +384,16 @@ def build(source=SOURCE, out=OUT):
     """).fetchall() if row[0] not in placeholders]
     for dictionary in dictionaries:
         key = next(iter(dictionary.entries.values())).dictionary
+        numbering = defaultdict(Counter)
+        for entry in dictionary.entries.values():
+            if entry.entry_number is not None:
+                volume = "all" if key == "tahdhib" else entry.entry_id.split(":")[1]
+                numbering[volume][entry.entry_number] += 1
         report["dictionaries"][key] = {
+            "numbering": {vol: {"last": max(numbers),
+                                "gaps": sorted(set(range(1, max(numbers) + 1)) - numbers.keys()),
+                                "repeats": sorted(n for n, count in numbers.items() if count > 1)}
+                          for vol, numbers in numbering.items()},
             "entries_by_section": dict(Counter(entry.section for entry in dictionary.entries.values())),
             "relationship_mentions": dict(Counter(r["resolution"] for r in relationships if r["dictionary"] == key)),
             "resolved_distinct_edges": len(dictionary.edges),

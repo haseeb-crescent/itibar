@@ -3,12 +3,13 @@
 from collections import Counter, defaultdict
 from dataclasses import replace
 from functools import lru_cache
+import re
 
 import pyarrow.parquet as pq
 
 from itibar import bundle, load, paths, structure
 from itibar.chain_decode import name_key
-from itibar.mizzi import _SWITCH
+from itibar.mizzi import Name, _SWITCH
 
 
 class MizziEvidence:
@@ -84,6 +85,28 @@ class MizziEvidence:
                                    rawi_id=rid, reason=reason if rid else "no_high_corpus_link")
             out.append(receipt)
         return tuple(out)
+
+    def close(self, occurrence, heading):
+        if occurrence.complete or not occurrence.routes or not heading:
+            return occurrence
+        if not re.search(r"\b(?:به|بهذا|نحوه|مثله|بإسناده)\b", occurrence.raw):
+            return occurrence
+        headed = tuple(Name(n, n, "heading") for n in reversed(heading))
+        header_ids = [r.get("entry_id") for r in self.resolve(headed)]
+        closed = []
+        all_closed = True
+        for route in occurrence.routes:
+            if route[-1].expanded == heading[0]:
+                closed.append(route)
+                continue
+            terminal = self.resolve(route)[-1].get("entry_id")
+            if terminal and header_ids.count(terminal) == 1:
+                offset = header_ids.index(terminal)
+                closed.append((*route, *headed[offset + 1:]))
+            else:
+                closed.append(route)
+                all_closed = False
+        return replace(occurrence, routes=tuple(dict.fromkeys(closed)), complete=all_closed)
 
 
 def position(i, length):

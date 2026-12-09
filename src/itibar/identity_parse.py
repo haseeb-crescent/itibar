@@ -14,15 +14,17 @@ from itibar.identity_fetch import Edition, SOURCE
 
 NUM = r"[0-9٠-٩۰-۹]"
 CODES = frozenset("ع ٤ خ خت ز ي بخ عخ م مق د مد قد خد ف صد ل كد ت تم س سي ص عس كن ق فق دفق دت دس تق سق خت مق تم سي تمي ص مكد".split())
-_NUMBER = rf"(?P<number>{NUM}{{1,5}})\)?\s*[-–—]\s*"
+_NUMBER = rf"(?P<number>{NUM}{{1,5}})(?!{NUM})"
 _TAHDHIB_CODE = "|".join(sorted(CODES, key=lambda s: (-len(s), s)))
 _TAHDHIB_START = re.compile(
-    rf"(?m)^[ \t]*(?:\(?(?P<number>{NUM}{{1,5}})\)?(?:[ \t]*[-–—:][ \t]*|"
-    rf"[ \t]+(?=(?:تمييز|و?من الأ[َ]?وهام|(?:{_TAHDHIB_CODE})(?: |:))))|(?P<bullet>•)[ \t]*-?[ \t]*)(?=[^\n])"
+    rf"(?m)^[ \t]*(?:\(?{_NUMBER}\)?"
+    rf"(?:[ \t]*(?:\({NUM}+\)[ \t]*)?[-–—:،][ \t]*|"
+    rf"[ \t]*(?=(?:\(?تمييز|و?من الأ[َ]?وهام|\(?(?:{_TAHDHIB_CODE}))(?: |:|\)))|"
+    rf"[ \t]+(?=[؀-ۿ]{{2}}))|(?P<bullet>•)[ \t]*-?[ \t]*)(?=[^\n])"
 )
-_DISTINCTION = re.compile(r"^(?:تمييز(?: +وأما)?)[ :–-]*|^وأما[ :–-]+")
+_DISTINCTION = re.compile(r"^\(?(?:تمييز(?: +وأما)?)\)?[ :–-]*|^وأما[ :–-]+")
 _OMISSION = re.compile(r"^(?:و?من الأوهام|وهم)[ :–-]*")
-_JARH_START = re.compile(rf"(?m)(?:^[ \t]*|\][ \t]+){_NUMBER}(?=[\u0600-\u06ff.\[])")
+_JARH_START = re.compile(rf"(?<!\S){_NUMBER}\)?[ \t]*[-–—:][ \t]*(?=[؀-ۿ.\[\n])")
 _CITATION_VOLUME = re.compile(r"\(\s*(\d+)\s*/")
 _NOTE = re.compile(rf"\(\s*{NUM}+(?:\s+[مك](?:\s+{NUM}+)?)?\s*\)|\s*[-–]\s*{NUM}+\s*\]")
 _LEADING_CODES = re.compile(r"^([^:\n]{1,35}):\s*")
@@ -56,7 +58,7 @@ _CITY_NISBAS = {
     "النيسابوري": "نيسابور", "المروزي": "مرو", "الحلبي": "حلب", "الفارسي": "فارس",
     "القرطبي": "قرطبة", "الإسكندراني": "الإسكندرية", "الصنعاني": "صنعاء", "اليماني": "اليمن",
 }
-_LOCATION = re.compile(r"\b(?:سكن(?:ت)?|نزل(?:ت)?|أقام(?:ت)?|من أهل)\s+(?:بـ?)?(" +
+_LOCATION = re.compile(r"\b(?:سكن(?:ت)?|نزل(?:ت)?|نزيل|أقام(?:ت)?|من أهل)\s+(?:بـ?)?(" +
                        "|".join(sorted(set(_CITY_NISBAS.values()), key=lambda s: (-len(s), s))) + r")\b")
 _NAME_NISBA = re.compile(r"\bال[^ ]+ي(?:ة|ه)?\b")
 
@@ -130,6 +132,9 @@ class Biography:
     heading: str
     book_codes: list[str]
     name_forms: list[tuple[str, str]]
+    kunyas: list[str]
+    nisbas: list[str]
+    nicknames: list[str]
     locations: list[str]
     generation: str | None
     death_years: list[int]
@@ -201,6 +206,11 @@ class EntryBlock:
             if proposed and all(code in CODES for code in proposed):
                 codes = proposed
                 name_text = name_text[match.end():]
+        if self.edition.key == "tahdhib" and not codes:
+            coded = re.match(r"^\(([^)]+)\)\s*", name_text)
+            if coded and all(code in CODES for code in coded[1].split()):
+                codes = coded[1].split()
+                name_text = name_text[coded.end():]
         label = name_text.split(":", 1)[0] if self.section in {"nickname", "nisba"} and self.number is None else name_text
         full = first_name(label)
         aliases: list[tuple[str, str]] = [(full, "heading")] if full else []
@@ -217,7 +227,10 @@ class EntryBlock:
             for match in _ALIAS.finditer(clause):
                 form = first_name(clause[match.end():])
                 if form and not _XREF.fullmatch(form):
-                    aliases.append((form, "stated_variant"))
+                    marker = match[0].strip(" :")
+                    kind = ("kunya" if marker in {"كنيته", "كنيتها"} else
+                            "nickname" if marker in {"لقبه", "لقبها", "المعروف ب"} else "stated_variant")
+                    aliases.append((form, kind))
                     if self.number is None:
                         targets.append(form)
         if label != name_text:
@@ -227,7 +240,16 @@ class EntryBlock:
             stripped_name = re.sub(r"\s+وقد تقدم.*", "", name_text)
             if _XREF.search(name_text) and first_name(stripped_name) != full:
                 targets.append(first_name(stripped_name))
-        locations = set(_LOCATION.findall(clean))
+        kunyas = list(dict.fromkeys(value for value, kind in aliases if kind == "kunya"))
+        if _KUNYA.match(full) and not kunyas:
+            identity_kunya = re.match(r"^(?:أبو|أبي|أبا|أم|ابو|ام) ?(?:عبد \S+|[^ ,.:]+)", full)
+            if identity_kunya:
+                kunyas.append(identity_kunya[0])
+        nisbas = list(dict.fromkeys(n for n in _NAME_NISBA.findall(words(name_text)) if len(n) > 4))
+        nicknames = list(dict.fromkeys(value for value, kind in aliases if kind == "nickname"))
+        if indexed and self.section == "nickname" and full:
+            nicknames.append(full)
+        locations = set(_LOCATION.findall(clean[:heading_end + 160]))
         locations.update(_CITY_NISBAS[n] for n in words(name_text).split() if n in _CITY_NISBAS)
         generation = ("companion" if re.search(r"\b(?:له|لها) صحبة\b", clean[:heading_end + 200]) else
                       "successor" if re.search(r"\b(?:تابعي|تابعية|من التابعين)\b", heading) else None)
@@ -262,14 +284,20 @@ class EntryBlock:
             r"(?m)^(?:روى له|روى لها|أخبرنا|أنبأنا|أخبرني|هذا آخر)", clean[heading_end:]
         )
         death_end = heading_end + biographical_end.start() if biographical_end else len(clean)
-        deaths = [passage(m.start(), m.end()) for m in _DEATH.finditer(clean, 0, death_end)]
+        deaths = [passage(m.start(), m.end()) for m in _DEATH.finditer(clean)]
         years = []
         for quote in deaths:
-            sentence = re.split(r"[:؛]|\b(?:و?مولده|و?ولد|و?بلغ|و?عم[رر]ه)\b", words(quote.text))[0]
-            dates = [year for match in _DATE_START.finditer(sentence)
-                     if (year := date_value(sentence[match.end():]))]
-            implied = next((year // 100 for year in reversed(dates) if year > 100), 0)
-            years.extend(year + implied * 100 if year < 20 and implied else year for year in dates)
+            sentence = re.split(r"[:؛]|\b(?:و?مولده|و?ولد|و?بلغ|و?عم[رر]ه|وهو ابن)\b", words(quote.text))[0]
+            dates = []
+            for match in _DATE_START.finditer(sentence):
+                phrase = re.split(r"[,،.]|\b(?:و?قيل|وقائل|منها)\b", sentence[match.end():], maxsplit=1)[0]
+                variants = re.split(r"\s+أو\s+", phrase, maxsplit=1)
+                values = [date_value(part) for part in variants]
+                if len(values) == 2 and values[0] and values[1] and 0 < values[0] < 10 < values[1]:
+                    values[0] += values[1] // 10 * 10
+                dates.extend(y for y in values if y is not None)
+            implied = next((year // 100 for year in reversed(dates) if year >= 100), 0)
+            years.extend(year + implied * 100 if year < 100 and implied else year for year in dates)
         critics = []
         for match in re.finditer(r"[^\n]+", clean[heading_end:death_end]):
             line = match[0].strip()
@@ -282,7 +310,7 @@ class EntryBlock:
                     f"{self.edition.key}:ref:{root['page_id']}:{root.get('_reference', 0)}")
         return Biography(entry_id, self.edition.key, self.number, root["page_id"], root["citation"],
                          "errata" if erroneous else self.section, full, passage(0, heading_end).text, codes,
-                         list(dict.fromkeys(aliases)), sorted(locations), generation,
+                         list(dict.fromkeys(aliases)), kunyas, nisbas, nicknames, sorted(locations), generation,
                          sorted(set(years)), deaths, critics, relations, list(dict.fromkeys(filter(None, targets))),
                          indexed or erroneous, raw, page_numbers,
                          list(dict.fromkeys(p["page_id"] for p in pages if p.get("footnotes"))))
@@ -303,6 +331,8 @@ def parse(edition: Edition, pages):
     section = "names"
     previous_text = None
     previous_page = None
+    last_number = None
+    number_volume = None
     for page in pages:
         vol = volume(page)
         if edition.key == "tahdhib" and page["page_id"] < 190:
@@ -314,6 +344,11 @@ def parse(edition: Edition, pages):
             if block.parts:
                 yield block.read()
             block = None
+        if edition.key == "jarh" and vol != number_volume:
+            last_number = None
+            number_volume = vol
+        if previous_page is not None and page["page_id"] != previous_page + 1:
+            last_number = None
         previous_page = page["page_id"]
         if text == previous_text:
             continue
@@ -324,7 +359,16 @@ def parse(edition: Edition, pages):
         cursor = 0
         reference = 0
         origin = page
-        events = [(m.start(), m.end(), m, False) for m in start.finditer(text)]
+        events = []
+        for m in start.finditer(text):
+            if m["number"]:
+                number = int(m["number"])
+                if not number or (edition.key == "tahdhib" and number > 8045):
+                    continue
+                if last_number is not None and not last_number - 80 <= number <= last_number + 100:
+                    continue
+                last_number = max(number, last_number or 0)
+            events.append((m.start(), m.end(), m, False))
         events.extend((m.start(), m.end(), m, True) for m in _SECTION.finditer(text))
         for begin, end, match, heading in sorted(events, key=lambda event: event[0]):
             if block and begin > cursor:

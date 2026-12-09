@@ -2601,7 +2601,9 @@ the printed name and redirect to a numbered biography if the dictionary supplies
 unambiguous target. Keep unresolved redirects and printed errata. A graph claim gives its
 dictionary entry, list direction, written mention, book codes, and Shamela page. Resolve names
 within that edition, with reciprocal classical lists available to distinguish homonyms. Join
-to corpus IDs afterwards. *Alternatives:* trust the printed number alone (repeated in the
+to corpus IDs afterwards. Link scoring uses the stored Bukhārī and Muslim narrator flags for book evidence.
+Those flags are available without consulting any chain occurrence from either holdout. The other
+classical book codes remain on the biography. *Alternatives:* trust the printed number alone (repeated in the
 editions), collapse conflicting deaths to a single date, or let corpus edges determine the
 dictionary graph (circular).
 

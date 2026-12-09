@@ -2,9 +2,9 @@
 
 from collections import Counter, defaultdict
 from hashlib import sha256
+import argparse
 import json
 from pathlib import Path
-import sys
 
 import pyarrow.parquet as pq
 
@@ -101,16 +101,24 @@ def score(candidate_path=ROOT / "target_candidates.jsonl", label_path=LABELS / "
     label_counts = Counter()
     for label in chosen:
         gold = []
+        if "routes" not in label or not label.get("reason"):
+            raise ValueError(f"Target record {label['id']} needs a completed judgment and reason")
         for route in label["routes"]:
             expected = []
             for position in route:
-                label_counts[position["status"]] += 1
-                # A null gold position is reserved in the alignment and counted as ungradable below.
-                expected.append(position["rawi_id"] if position["status"] == "settled" else None)
+                state = position["status"]
+                rid = position["rawi_id"]
+                if (state not in {"settled", "classical_only", "ambiguous", "ungradable"} or
+                        (state == "settled") != isinstance(rid, int) or
+                        not position.get("written") or not position.get("reason") or
+                        state in {"settled", "classical_only"} and not position.get("citation")):
+                    raise ValueError(f"Incomplete identity judgment on target record {label['id']}")
+                label_counts[state] += 1
+                expected.append(rid if state == "settled" else None)
             if expected:
                 gold.append(tuple(expected))
         scores.append(comparison(predictions[label["id"]] or [{"confidence": "unresolved", "links": []}],
-                                 gold, set()))
+                                 gold, {None}))
     positions = summarize_positions(scores)
     high = sum(row["high_named"] for row in scores)
     correct = sum(row["high_matched"] for row in scores)
@@ -119,12 +127,20 @@ def score(candidate_path=ROOT / "target_candidates.jsonl", label_path=LABELS / "
               "high_precision": correct / high if high else None, "high_predictions": high,
               "positions": positions, "link_bar": bool(high and correct / high >= 0.95),
               "speaker_bar": bool(speaker["total"] and speaker["est"] >= 0.97)}
-    print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
     return result
 
 
 if __name__ == "__main__":
-    if "score" in sys.argv[1:]:
-        score()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", nargs="?", default="prepare", choices=["prepare", "score"])
+    parser.add_argument("--labels", type=Path, default=LABELS / "target_codex.jsonl")
+    parser.add_argument("--chains", type=Path, default=paths.OUT_DIR / "chains_extra.parquet")
+    parser.add_argument("--output", type=Path, default=ROOT / "target_score.json")
+    args = parser.parse_args()
+    if args.action == "score":
+        result = score(label_path=args.labels, chain_path=args.chains)
+        text = json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+        args.output.write_text(text, encoding="utf-8")
+        print(text, end="")
     else:
         prepare()

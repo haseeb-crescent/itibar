@@ -102,10 +102,11 @@ class Reader:
         self.chapters = chapters
         self.chapter_ranges = {}
 
-    def match(self, bid: int, opening: str, chapter: str, routes):
+    @lru_cache(maxsize=45000)
+    def rank(self, bid: int, opening: str, chapter: str, routes):
         search = _text(re.split(r"(?:\.{2,}|…+|في ترجمة|الحديث الذي)", opening, maxsplit=1)[0])[:50]
         if len(search) < 3:
-            return None, "insufficient_opening"
+            return (), "insufficient_opening"
         votes = Counter()
         for width in (3, 2):
             for gram in sorted(_grams(search, width)):
@@ -113,7 +114,7 @@ class Reader:
                 if len(hits) <= (250 if width == 3 else 95):
                     votes.update(hits)
         if not votes:
-            return None, "opening_not_found"
+            return (), "opening_not_found"
         chapter_key = name_key(chapter)
         anchors = {name_key(n.expanded) for route in routes for n in route}
         anchors = {a for a in anchors if len(a) >= 2 and not set(a) & _NON_NAMES}
@@ -130,15 +131,21 @@ class Reader:
             names = sum(any(_has(alias, written) for alias in _variants(key) if len(alias) >= 2)
                         for key in anchors)
             ch = int(bool(chapter_key and any(_has(chapter_key, c) for c in self.chapters.get(rec.group, ()))))
-            bounds = self.chapter_ranges.get((bid, chapter_key))
-            if bounds and bounds[0] <= rec.no <= bounds[1]:
-                ch += 3
             # Titles in the corpus are subject headings, so only use them as a weak tie-breaker.
             score = min(20, wording) * 4 + min(7, names) * 3 + ch
             ranked.append((score, hid, wording, names, ch, tuple(search[text_match.a:text_match.a + wording])))
-        ranked.sort(key=lambda row: (-row[0], row[1]))
+        return tuple(ranked), "opening_not_found"
+
+    def match(self, bid: int, opening: str, chapter: str, routes):
+        ranked, status = self.rank(bid, opening, chapter, routes)
         if not ranked:
-            return None, "opening_not_found"
+            return None, status
+        bounds = self.chapter_ranges.get((bid, name_key(chapter)))
+        if bounds:
+            ranked = [(score + bonus, hid, wording, names, topic + bonus, quote)
+                      for score, hid, wording, names, topic, quote in ranked
+                      for bonus in (3 * (bounds[0] <= self.records[hid].no <= bounds[1]),)]
+        ranked = sorted(ranked, key=lambda row: (-row[0], row[1]))
         score, hid, wording, names, ch, quote = ranked[0]
         margin = score - ranked[1][0] if len(ranked) > 1 else score
         if wording < 7 and names < 1:
@@ -258,7 +265,8 @@ def chain_comparisons(con, match_rows, ids, candidate_field="source", classical=
                 1] == books.compiler_rawi.get(bid) else 1
             store[hid].append((sid, tuple(rawis[offset:]), offset))
     else:
-        for row in pq.read_table(paths.OUT_DIR / "chains_extra_holdout.parquet",
+        suffix = "_strict" if classical else ""
+        for row in pq.read_table(paths.OUT_DIR / f"chains_extra_holdout{suffix}.parquet",
                                  columns=["hadith_id", "sanad_id", "rawis"]).to_pylist():
             store[row["hadith_id"]].append((row["sanad_id"], tuple(row["rawis"][1:]), 1))
     comparisons = []
@@ -266,14 +274,15 @@ def chain_comparisons(con, match_rows, ids, candidate_field="source", classical=
         rec = matched.record
         actual = store[rec.hid]
         for route_ix, route in enumerate(occ.routes):
+            complete = occ.complete or bool(e.heading and route and route[-1].expanded == e.heading[0])
             if candidate_field != "source" and not actual:
                 continue
             resolved = classical.resolve(route) if classical else None
             wanted = [link.get("rawi_id") for link in resolved] if resolved is not None else None
-            options = [(alignment(route, a, ids, occ.complete, wanted), sid, a, offset)
+            options = [(alignment(route, a, ids, complete, wanted), sid, a, offset)
                        for sid, a, offset in actual]
             if not options:
-                options = [(alignment(route, (), ids, occ.complete, wanted), None, (), 0)]
+                options = [(alignment(route, (), ids, complete, wanted), None, (), 0)]
             # Route pairing only after text-to-record matching. Leave indistinguishable
             # variants visible instead of pretending the closest source route is unique.
             def score(option):
@@ -288,7 +297,7 @@ def chain_comparisons(con, match_rows, ids, candidate_field="source", classical=
                 n = route[i] if i is not None else None
                 rid = a[j] if j is not None else None
                 confirmed_id = (wanted[i] if wanted is not None else ids.lookup(n)) if n else None
-                if (not occ.complete or tied) and category != "same_person":
+                if (not complete or tied) and category != "same_person":
                     category = "compatible_unconfirmed"
                 facts = ids.metadata.get(confirmed_id or rid, ("", 0, 0))
                 links.append({
@@ -305,8 +314,8 @@ def chain_comparisons(con, match_rows, ids, candidate_field="source", classical=
             comparisons.append({
                 "entry": e.number, "page": e.page, "citation": e.citation, "occurrence": ix,
                 "route": route_ix, "book_id": rec.book, "hadith_id": rec.hid, "group_id": rec.group,
-                "sanad_id": sid, "complete": occ.complete, "route_tie": tied, "chapter": occ.chapter,
-                "exact": bool(occ.complete and links and all(l["category"] == "same_person" for l in links)),
+                "sanad_id": sid, "complete": complete, "route_tie": tied, "chapter": occ.chapter,
+                "exact": bool(complete and links and all(l["category"] == "same_person" for l in links)),
                 "link_rows": links, "wording": " ".join(matched.matched_words), "raw_occurrence": occ.raw,
                 "heading_pages": e.heading_pages,
             })
@@ -423,7 +432,10 @@ def run(source=SOURCE, out=OUT, identity_dir=None, previous=None):
     entry_ids = set()
     mapped_entries = set()
     all_entries = list(entries(source))
-    if identity_dir:
+    classical = MizziEvidence(identity_dir) if identity_dir else None
+    if classical:
+        for entry in all_entries:
+            entry.occurrences = [classical.close(occ, entry.heading) for occ in entry.occurrences]
         anchors = defaultdict(set)
         for entry in all_entries:
             for occ in entry.occurrences:
@@ -466,11 +478,12 @@ def run(source=SOURCE, out=OUT, identity_dir=None, previous=None):
     for rec in reader.records.values():
         coverage[rec.book]["corpus_records"] += 1
         coverage[rec.book]["mapped_records"] += int(rec.hid in matched_ids)
+    reader.rank.cache_clear()
     ids = Identities(con)
-    classical = MizziEvidence(identity_dir) if identity_dir else None
     comparisons = chain_comparisons(con, matched, ids, classical=classical)
     parser_cmp = []
-    if (paths.OUT_DIR / "chains_extra_holdout.parquet").is_file():
+    validation_suffix = "_strict" if classical else ""
+    if (paths.OUT_DIR / f"chains_extra_holdout{validation_suffix}.parquet").is_file():
         parser_cmp = chain_comparisons(con, matched, ids, candidate_field="parser", classical=classical)
     transitions, missing = [], []
     without_identity = None
