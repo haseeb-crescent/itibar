@@ -1,12 +1,19 @@
 """Render the classical identity audit from generated evidence and separate judgments."""
 
-from collections import Counter
+from collections import Counter, defaultdict
+import gzip
+from hashlib import sha256
+import json
+
+import duckdb
+import pyarrow.parquet as pq
 
 from itibar import paths
 from itibar.audit_external import BOOKS
 from itibar.audit_report import coverage, read, rows, table
 from itibar.identity import OUT
 from itibar.identity_gold import LABELS
+from itibar.text.normalize import strip_marks
 
 
 AUDIT = paths.OUT_DIR / "identity_audit"
@@ -46,7 +53,9 @@ def mapping_sample(summary):
         judgment = explicit.get(key)
         if not judgment:
             previous = reference.get((row["entry"], row["page"], row["book_id"], row["hadith_id"]))
-            if previous and previous["chapter"] == row["chapter"] and previous["index_quote"] in row["raw_index"]:
+            compact = lambda value: " ".join(strip_marks(value).split())
+            if (previous and previous["chapter"] == row["chapter"] and
+                    compact(previous["index_quote"]) in compact(row["raw_index"])):
                 judgment = {**previous, "judgment_source": "PR 19"}
         verdict = judgment["verdict"] if judgment else "pending"
         verdicts[verdict] += 1
@@ -63,7 +72,80 @@ def mapping_sample(summary):
     cover_pass = bool(index and records and mapped_index / index >= 0.70 and mapped_records / records >= 0.70)
     precision = coverage(verdicts["correct"], total - verdicts["pending"]) if total else "—"
     precision_pass = bool(total and not verdicts["pending"] and verdicts["correct"] / total >= 0.95)
-    return verdicts, precision, precision_pass, cover_pass
+    precision_possible = bool(total and (verdicts["correct"] + verdicts["pending"]) / total >= 0.95)
+    return verdicts, precision, precision_pass, precision_possible, cover_pass
+
+def packet_coverage():
+    counts = Counter()
+    for receipt in rows(REVIEW / "manifest.jsonl"):
+        kind = receipt["kind"]
+        packet = read(REVIEW / receipt["path"], {})
+        cards = packet.get("identity_cards", [])
+        counts[kind, "packets"] += 1
+        counts[kind, "with biography"] += any(card["classical_biographies"] for card in cards)
+        counts[kind, "hearing passage"] += bool(packet.get("classical_hearing_passages"))
+        counts[kind, "named hearing students"] += any(
+            any(name.get("rawi_id") for name in list_item["names"])
+            for passage in packet.get("classical_hearing_passages", ())
+            for list_item in passage["named_students"])
+    return counts
+
+
+def missing_examples():
+    picked = {}
+    for row in rows(AUDIT / "pr19_position_outcomes.jsonl"):
+        if row["previous"] == "missing_in_corpus":
+            picked.setdefault(row["outcome"], row)
+    return [(category.replace("_", " "), row["entry"], row["name"] or "—", row["hadith_id"], row["citation"])
+            for category, row in sorted(picked.items())]
+
+
+def partial_routes():
+    by_witness = defaultdict(set)
+    for row in rows(AUDIT / "link_comparisons.jsonl"):
+        witness = sha256(row["raw_occurrence"].encode()).hexdigest()
+        names = tuple(link["mizzi_name"]["written"] for link in sorted(
+            (link for link in row["link_rows"] if link["mizzi_name"]),
+            key=lambda link: link["mizzi_pos"],
+        ))
+        key = (row["entry"], row["page"], row["book_id"], row["hadith_id"], witness)
+        by_witness[key].add((names, row["complete"]))
+    counts = Counter()
+    with gzip.open(paths.ROOT / "identity" / "pr19_partial_routes.jsonl.gz", "rt", encoding="utf-8") as source:
+        for line in source:
+            *key, names = json.loads(line)
+            states = {complete for current, complete in by_witness[tuple(key)]
+                      if names and current[:len(names)] == tuple(names)}
+            status = "complete" if states == {True} else "still partial" if states == {False} else "not paired"
+            counts[status] += 1
+    return counts
+
+
+def supplemental_outputs():
+    chains = paths.OUT_DIR / "chains_extra.parquet"
+    versions = paths.OUT_DIR / "versions_extra.parquet"
+    if not chains.is_file() or not versions.is_file():
+        return []
+    with duckdb.connect() as con:
+        route_rows, records, marked, high, complete = con.execute("""
+            SELECT count(*), count(DISTINCT hadith_id), sum(len(links)),
+                sum(len(list_filter(links, lambda link: link.confidence = 'high'))),
+                count(*) FILTER (WHERE parse_status = 'resolved')
+            FROM read_parquet(?)
+        """, [str(chains)]).fetchone()
+        forms = dict(con.execute("""
+            SELECT form, count(*) FROM read_parquet(?) GROUP BY form
+        """, [str(chains)]).fetchall())
+    return [
+        f"The rebuilt Parquets cover {records:,} records, with {route_rows:,} chain rows "
+        f"and {pq.ParquetFile(versions).metadata.num_rows:,} version rows. PR 19 had "
+        "390,249 chain rows and 357,252 version rows on the same 315,778 records.",
+        f"The decoder assigned an identity at every position in {complete:,} routes, compared with "
+        f"98,601 in PR 19. This count includes medium-confidence assignments. {high:,} of {marked:,} "
+        "written positions are high confidence.",
+        f"The build labels {forms.get('speaker_unconfirmed', 0):,} routes speaker unconfirmed and "
+        f"{forms.get('disconnected', 0):,} with a written break.",
+    ]
 
 
 def write():
@@ -110,7 +192,10 @@ def write():
     report.extend(["", "Hand-checked segmentation and page fixtures cover Tahdhīb names, kunyas, nisbas, "
                    "nicknames, women's kunyas and errata, and Jarḥ transmission lists and critical quotations. "
                    "These are regression checks. The coverage denominators include linked and unlinked corpus "
-                   "narrators, with the explicit placeholder IDs excluded.", "",
+                   "narrators, with the explicit placeholder IDs excluded. Gaps include genuine parser omissions. "
+                   "For example, the Jarḥ body prints entry 1754 with a three-part marginal reference that this "
+                   "build skips. Shamela's separate footnote field is preserved. Inline editorial margins in "
+                   "Shamela's body still need a pass. [Jarḥ, 2/440](https://shamela.ws/book/2170/845).", "",
                    "## The Tuḥfa check", "",
                    "Shamela 11385 is the witness used in PR 19. The publisher of *Itqān al-ḥirfa bi-ikmāl al-tuḥfa* "
                    "documents links to its editions of the six books. Shamela catalogue searches for the "
@@ -124,8 +209,11 @@ def write():
         a = audit["agreement"]["strata"].get("all", {})
         base = (audit.get("agreement_without_identity") or {}).get("strata", {}).get("all", {})
         cat = audit["agreement"]["categories"]
-        mp, precision, precision_pass, cover_pass = mapping_sample(audit)
+        mp, precision, precision_pass, precision_possible, cover_pass = mapping_sample(audit)
         old = audit["pr19_position_outcomes"]
+        old_unconfirmed = old.get("compatible_unconfirmed", {})
+        checkable = old_unconfirmed.get("same_person", 0) + old_unconfirmed.get("different_person", 0)
+        prior_routes = partial_routes()
         report.extend([table(["Measure", "PR 19", "Classical identity rerun"], [
             ("Mapped index occurrences", "18,964 / 29,683 (63.9%)", coverage(totals["mapped_occurrences"], totals["index_occurrences"])),
             ("Mapped corpus records", "16,764 / 30,945 (54.2%)", coverage(totals["mapped_records"], totals["corpus_records"])),
@@ -140,32 +228,40 @@ def write():
         f"Using the new route parser and map with the corpus resolver alone gives {ratio(base.get('link_strict'))} "
         f"strict, {ratio(base.get('link_adjudicable'))} adjudicable, and {ratio(base.get('exact'))} exact agreement.", "",
         f"The 70% coverage bar in both directions **{'passed' if cover_pass else 'failed'}**. "
-        f"The 95% precision bar **{'passed' if precision_pass else 'is unmeasured' if mp['pending'] else 'failed'}**. "
-        f"The revised mapping sample has {mp['pending']} pending judgments. The chapter-order pass "
-        f"learned {audit['chapter_ranges']:,} ranges.", "",
+        f"The 95% precision bar **{'passed' if precision_pass else 'is unmeasured' if precision_possible else 'failed'}**. "
+        f"The revised mapping sample has {mp['pending']} pending judgments and {mp['incorrect']} incorrect maps. "
+        f"The chapter-order pass learned {audit['chapter_ranges']:,} ranges.", "",
+        f"Of PR 19's 10,403 partial routes, {prior_routes['complete']:,} now read as complete, "
+        f"{prior_routes['still partial']:,} are still partial and {prior_routes['not paired']:,} "
+        "could not be paired by the same witness, mapped record and written route prefix. The new "
+        "parser also brings more occurrences into scope than PR 19.", "",
         table(["Stratum", "Same / different", "Agreement where both identities are settled"], [
             (key.replace("book:" + str(int(key.split(":")[1])), BOOKS.get(int(key.split(":")[1]), key))
              if key.startswith("book:") else key, *fractions_agreement(categories))
             for key, categories in audit["name_agreement"].items()
         ]), "",
-        "PR 19 unconfirmed-position outcomes are below. The join requires the same book, mapped "
+        f"{checkable:,} of PR 19's 86,894 unconfirmed positions are now comparable as same or different. "
+        "The join requires the same book, mapped "
         "record, written name and position. Changed routes and mappings often remove that comparison.", "",
         table(["Rerun outcome", "PR 19 unconfirmed positions"], [
-            (name.replace("_", " "), f"{n:,}") for name, n in old.get("compatible_unconfirmed", {}).items()
+            (name.replace("_", " "), f"{n:,}") for name, n in old_unconfirmed.items()
         ]), "", "### PR 19 missing names and scratch impact", "",
         table(["Outcome", "PR 19 missing positions", "New missing positions"], [
             (k.replace("_", " "), old.get("missing_in_corpus", {}).get(k, 0), audit["missing_classifications"].get(k, 0))
             for k in ("parsing_artifact", "route_switch", "narrator_missing_from_corpus", "other")
         ]), "",
-        "A position marked genuinely missing has a written name in the mapped corpus passage and "
-        "no aligned corpus narrator row. The source receipts and open cases are in "
+        "An omission requires that the mapped passage names the narrator and that the ID is absent from "
+        "every encoded route for the record. The comparison found no position meeting that requirement. "
+        "The source receipts and open cases are in "
         "`out/identity_audit/pr19_position_outcomes.jsonl` and `missing_classification.jsonl`.", "",
-        f"{audit['confirmed_corrections']:,} mapped position differences were eligible for the scratch "
+        table(["PR 19 missing-name example", "Tuḥfa entry", "Printed name", "Record", "Page"], missing_examples()), "",
+        f"{audit['confirmed_corrections']:,} differences among settled names were eligible for the scratch "
         f"comparison. It recalculated {audit['reports_recomputed']:,} report bundles.", "",
         table(["Quantity", "Reports changed"], [(key.replace("_", " "), n) for key, n in audit["impact"].items()]),
         "", "The bundle-by-bundle receipts in `out/identity_audit/impact.jsonl` include the two edge lists, "
         "independent-line counts, cut vertices and common links. Incompatible proposals at a position are "
-        "listed as conflicts. These calculations are conditional on the report mapping.", ""])
+        "listed as conflicts. These calculations are conditional on the report mapping. "
+        "The observed mapping error leaves the underlying source corrections provisional.", ""])
     else:
         report.extend(["The revised Tuḥfa comparison awaits the full identity layer.", ""])
     report.extend(["## Supplemental chain decoder", "",
@@ -188,6 +284,7 @@ def write():
     if realistic:
         report.extend([f"The realistic 95% high-confidence link precision bar "
                        f"**{'passed' if realistic['d199_link_bar'] else 'failed'}**.", ""])
+    report.extend(line for paragraph in supplemental_outputs() for line in (paragraph, ""))
     targets = read(OUT / "target_score.json", {})
     if targets:
         report.extend([f"Target link precision was {targets['high_precision']:.1%} and the link bar "
@@ -195,10 +292,14 @@ def write():
                        f"**{'passed' if targets['speaker_bar'] else 'failed'}**.", ""])
     else:
         transcription = Counter(r["eligibility"] for r in rows(LABELS / "target_transcribed_codex.jsonl"))
+        examples = list(rows(LABELS / "target_codex_examples.jsonl"))
+        positions = sum(len(route) for r in examples for route in r["routes"])
         report.extend(["The D199 blind frame is reproducible with `make identity-target`. "
                        f"The Codex working ledger transcribes {transcription['target']} candidate records and records "
                        f"{transcription['prophetic_only']} Prophetic-only exclusions. "
-                       "The transcripts await full identity judgments and independent adjudication. "
+                       f"The [judged examples](../identity/judgments/target_codex_examples.jsonl) "
+                       f"cover {positions} cited positions in {len(examples)} records. "
+                       "The full set awaits identity judgments and independent adjudication. "
                        "The 95% target link and 97% target speaker bars remain unmeasured.", ""])
     manifest = Counter(r["kind"] for r in rows(REVIEW / "manifest.jsonl"))
     review = summarize_judgments(REVIEW / "judgments_codex.jsonl")
@@ -208,22 +309,34 @@ def write():
                    "and 353 of 353 conditional rulings. The revised wording, narrator and hearing packets "
                    "use the written source and cited biographies. The Claude prompts are in `prompts/`.", ""])
     if manifest:
-        report.extend([table(["Packet kind", "Count"], [(kind, n) for kind, n in sorted(manifest.items())]), "",
-                       table(["Topic ledger outcome", "Count"], sorted(outcomes.items())), ""])
+        receipts = packet_coverage()
+        report.extend([table(["Packet kind", "Count", "At least one biography", "Hearing passage",
+                              "Resolved student named in a hearing passage"], [
+                          (kind, n, receipts[kind, "with biography"], receipts[kind, "hearing passage"],
+                           receipts[kind, "named hearing students"]) for kind, n in sorted(manifest.items())
+                       ]), "", table(["Topic ledger outcome", "Count"], sorted(outcomes.items())), ""])
     if review:
         report.extend([table(["Packet or step", "Verdict", "Count"], [(a, b, n) for (a, b), n in sorted(review.items())]), ""])
     else:
         examples = Counter(r["kind"] for r in rows(LABELS / "review_examples_codex.jsonl"))
+        mudallis = Counter(r["verdict"] for r in rows(LABELS / "review_mudallis_codex.jsonl"))
+        if mudallis:
+            report.extend(["Codex reviewed all 60 mudallis packets against their printed tiers and identity evidence. "
+                           "The verdict is relative to the original leading candidate. "
+                           "[Cited judgment ledger](../identity/judgments/review_mudallis_codex.jsonl).", "",
+                           table(["Verdict", "Packets"], sorted(mudallis.items())), ""])
         report.extend([f"The [Codex examples](../identity/judgments/review_examples_codex.jsonl) include "
-                       f"{examples['list']} wording judgments and {examples['trace_position']} trace position judgment. "
+                       f"{examples['list']} wording judgments, {examples['trace_position']} trace position judgment "
+                       f"and {examples['conditional']} conditional ruling judgments. "
                        "The full revised Codex packet pass is pending.", ""])
     report.extend(["## What the results support", "",
                    "PR 19's 97.8% same-person agreement applies to positions where its mapped witnesses "
                    "both identified a person. Coverage, mapping quality, and the much larger unresolved "
                    "set limit what that rate says about the corpus as a whole. The present audit uses "
-                   "classical relationship evidence to extend the portion that can be compared. Decoder "
-                   "holdouts measure recovery of already-encoded routes. The target gold is needed to "
-                   "measure identity accuracy on companion and successor sayings without encoded routes.", "",
+                   "classical relationship evidence to compare previously unconfirmed positions. Its "
+                   "98.5% dictionary link check applies to high-confidence links only. The decoder's realistic "
+                   "holdout falls below its 95% bar, and the target accuracy is unmeasured. "
+                   "Use the graph and its citations to investigate individual identifications.", "",
                    "Use the usage rule in D200 for every result that depends on supplemental identities.", ""])
     (paths.REPORTS_DIR / "identity.md").write_text("\n".join(report), encoding="utf-8")
 

@@ -94,3 +94,75 @@ These generated flags do not support swapping the IDs. The occurrence and
 link comparison receipts are reproducible with the audit-external target.
 [*Tahdhīb al-kamāl*, entry 3613](https://www.islamweb.net/ar/library/content/1001/4610/),
 [entry 3614](https://www.islamweb.net/ar/library/content/1001/4611/).
+
+## Classical identity review
+
+### ʿUbayd Allāh b. ʿUmar in reports 38 and 1237
+
+The identity audit sampled a wrong dictionary link to r54079. Ibn Abī Ḥātim
+gives the lineage through Ḥafṣ and ʿĀṣim. That is r5421. Corpus row r54079
+instead has a lineage through two ʿAbd Allāhs. The dictionary identifies
+al-Qāsim b. Muḥammad and Nāfiʿ as teachers and names Zuhayr, al-Darāwardī
+and Yaḥyā al-Qaṭṭān among the students. Those pairings identify r5421 in
+seven encoded chains now assigned to r54079. Five link to al-Qāsim and
+two link to Nāfiʿ. The shared short name explains the substitution.
+[Al-Jarḥ wa-l-taʿdīl, 5/326](https://shamela.ws/book/2170/2415).
+
+| Report | Records | Source sanad IDs | Scratch bundle edges | Independent lines (all) |
+| --- | --- | --- | --- | --- |
+| 38 | 308805, 308806 | 316144–316148 | 1,844 → 1,841 | 11 → 11 |
+| 1237 | 308855 | 316308, 316309 | 454 → 452 | 6 → 6 |
+
+The simulations give the same cut vertices and common links in each report.
+The exact position and neighbor receipts are in
+`out/identity/link_review_differences.jsonl`. The bundle receipts are in
+`out/identity/link_review_impact.jsonl`.
+
+### Unresolved link sample cases
+
+The link between Saʿd b. Masʿūd al-Qaysī and r17738 has a shared nickname
+and one recorded teacher in common. The corpus main name is Saʿd b. ʿAtīq
+and neither recorded student establishes the link. For Muʿādh b. Muslim
+and r31791, the short name agrees. The four corpus occurrences have
+different named neighbors from the teacher and student in Ibn Abī Ḥātim's
+entry. Both links remain unconfirmed. [Saʿd b. Masʿūd](https://shamela.ws/book/2170/1678),
+[Muʿādh b. Muslim](https://shamela.ws/book/2170/3495).
+
+### Apparent omissions
+
+Of PR 19's 4,930 missing-name flags, 108 align to the same person after
+the parser and alignment corrections. The remaining 4,822 are other or
+open. The rerun found no name that could be verified as missing across
+all stored routes for the matched record. It found no PR 19 missing-name
+flag attributable to a written Tuḥfa route switch. For an example of a
+switch in the corpus source, Tirmidhī record 15832 writes one route via
+Sahl b. Yūsuf and, after «ح», another via Khālid b. al-Ḥārith. The revised
+comparison pairs Sahl with the first route. [*Tuḥfa* 393](https://shamela.ws/book/11385/539).
+
+Three early candidates illustrate two checks on the comparison. In Bukhārī
+1869, ʿAbd Allāh b. Yūsuf is the first encoded narrator. Ādam is likewise the
+first encoded narrator in Bukhārī 6762. The comparison now removes the compiler
+and collection transmitter only when those IDs appear at the beginning of
+the stored chain. In Bukhārī 7030, the encoded route already has Ibn Sīrīn
+between Mahdī b. Maymūn and Maʿbad b. Sīrīn. A position aligned to a gap calls
+for checking all of the record's encoded routes before counting an omission.
+[*Tuḥfa* 6918](https://shamela.ws/book/11385/10002),
+[*Tuḥfa* 9551](https://shamela.ws/book/11385/13495),
+[*Tuḥfa* 4304](https://shamela.ws/book/11385/6130).
+
+The Tuḥfa rerun found 519 different names among settled identities on mapped
+routes, with scratch effects in 304 bundles. Since the 180-item mapping check
+found 29 wrong maps, the generated differences still need source review before
+adoption. The full receipts are in `out/identity_audit/classical_differences.jsonl`.
+The scratch simulation changed the edges of 281 reports, independent-line
+counts in 13, cut vertices in 13 and common links in 16.
+
+### Target records without encoded routes
+
+The working target ledger transcribes 300 records. In Ibn Saʿd record 529196,
+the printed Ibn ʿAwn is ʿAbd Allāh b. ʿAwn b. Arṭabān (r4997). His biography
+names Ḥammād b. Zayd among his students and Muḥammad b. Sīrīn among his
+teachers. The two neighboring names distinguish him from r4996, the other
+ʿAbd Allāh b. ʿAwn. The record can anchor future encoding of this route.
+The set needs full adjudication before it supports a rate or further source
+corrections. [*Tahdhīb*, 15/396](https://shamela.ws/book/3722/7881).

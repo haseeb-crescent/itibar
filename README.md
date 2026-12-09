@@ -1563,7 +1563,10 @@ analysis (3b) are the baseline. See [D200](DECISIONS.md) for adoption of correct
   holdouts with and without the classical evidence. The files carry confidence
   for each position. `speaker_unconfirmed` marks a missing identification or
   continuity judgment. `disconnected` requires a written break.
-- `make identity-target` writes the prediction-blind target sample frame.
+- `make identity-target` writes the prediction-blind target sample frame. When
+  the identity tables are available, it also writes cited candidate biographies
+  and neighbor evidence for the Codex transcription. An independent review
+  starts from the candidate frame and reads the original source.
 - `make review-packets` writes the review packets and their topic outcomes under
   `out/`. The independent reading and adjudication prompts are under
   [`prompts/`](prompts/).

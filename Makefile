@@ -432,6 +432,7 @@ identity:
 ## make identity-target: write the prediction-blind, stratified D199 candidate frame
 identity-target:
 	$(PY) -m itibar.identity_gold
+	if test -f "$(IDENTITY_DIR)/cards.parquet"; then $(PY) -m itibar.identity_gold packets; fi
 
 ## make chains-extra: score both holdouts with and without the classical evidence and rebuild supplemental outputs
 chains-extra: identity

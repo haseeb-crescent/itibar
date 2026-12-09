@@ -81,6 +81,17 @@ def test_identity_tables_and_cards_use_fixture_data(tmp_path, monkeypatch):
     written = {p.stem for p in out.glob("*.parquet")}
     assert written == {"entries", "names", "teachers_students", "links", "cards"}
     assert pq.read_table(out / "cards.parquet").num_rows > 0
+    from itibar import identity_gold
+
+    monkeypatch.setattr(identity_gold, "STRATA", ("fixture",))
+    monkeypatch.setattr(identity_gold, "COUNT", 1)
+    candidates = [{"id": 1, "stratum": "fixture", "compiler": ""}]
+    transcript = [{"id": 1, "eligibility": "target",
+                   "normalized_written_routes": [["أحمد بن إبراهيم بن خالد"]]}]
+    packet = next(identity_gold.target_identity_packets(out, candidates, transcript))
+    mentions = packet["routes"][0]
+    assert mentions[0]["candidates"][0]["full_name"] == "أحمد بن إبراهيم بن خالد الموصلي"
+    assert mentions[0]["candidates"][0]["citation"].endswith("/3722/204)")
 
 
 def test_two_classical_neighbors_resolve_a_homonym():

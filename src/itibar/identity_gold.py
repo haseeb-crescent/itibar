@@ -10,6 +10,7 @@ import pyarrow.parquet as pq
 
 from itibar import data, paths
 from itibar.chains_extra import comparison, summarize_positions
+from itibar.chain_decode import name_key
 from itibar.identity import write_jsonl
 
 
@@ -81,6 +82,63 @@ def checked_cohort(candidates, labels):
     return accepted, excluded
 
 
+def target_identity_packets(directory, candidates, transcriptions):
+    """Attach classical candidates to the blind transcription before scoring predictions."""
+    records = {row["id"]: row for row in candidates}
+    chosen, _ = checked_cohort(records.values(), {row["id"]: row for row in transcriptions})
+    names = {name_key(span) for row in chosen for route in row["normalized_written_routes"] for span in route}
+    names.update(name_key(records[row["id"]]["compiler"] or "") for row in chosen)
+    names.discard(())
+    forms = defaultdict(dict)
+    for row in pq.read_table(directory / "names.parquet", columns=["entry_id", "key", "kind"]).to_pylist():
+        key = tuple(row["key"].split())
+        if key in names:
+            eid = row["entry_id"]
+            explicit = row["kind"] not in {"prefix", "patronymic", "nisba"}
+            forms[key][eid] = max(explicit, forms[key].get(eid, False))
+    cols = ["entry_id", "full_name", "citation", "death_years", "locations", "generation", "book_codes", "nisbas"]
+    biographies = {row["entry_id"]: row for row in pq.read_table(
+        directory / "entries.parquet", columns=cols,
+    ).to_pylist()}
+    for eid, biography in biographies.items():
+        for form in biography["nisbas"]:
+            key = name_key(form)
+            if key in names:
+                forms[key].setdefault(eid, False)
+    projections = defaultdict(list)
+    for row in pq.read_table(directory / "links.parquet", columns=["entry_id", "rawi_id", "confidence"]).to_pylist():
+        if row["rawi_id"] is not None:
+            projections[row["entry_id"]].append({"rawi_id": row["rawi_id"], "confidence": row["confidence"]})
+    up, down = defaultdict(lambda: defaultdict(list)), defaultdict(lambda: defaultdict(list))
+    cols = ["student", "teacher", "source_entry", "written", "citation"]
+    for row in pq.read_table(directory / "teachers_students.parquet", columns=cols).to_pylist():
+        student, teacher = row["student"], row["teacher"]
+        if student and teacher:
+            claim = {key: row[key] for key in cols[2:]}
+            up[student][teacher].append(claim)
+            down[teacher][student].append(claim)
+
+    def position(written, lower, upper):
+        options = []
+        for eid, explicit in forms[name_key(written)].items():
+            students = [r for neighbor in sorted(down[eid].keys() & lower) for r in down[eid][neighbor]]
+            teachers = [r for neighbor in sorted(up[eid].keys() & upper) for r in up[eid][neighbor]]
+            options.append({**biographies[eid], "name_form_attested": explicit, "proposed_corpus_links": projections[eid],
+                            "student_evidence": students, "teacher_evidence": teachers})
+        options.sort(key=lambda row: (-bool(row["student_evidence"]) - bool(row["teacher_evidence"]),
+                                      not row["name_form_attested"], row["entry_id"]))
+        return {"written": written, "candidates": options[:12], "candidate_count": len(options)}
+
+    for row in chosen:
+        record = records[row["id"]]
+        routes = []
+        for route in row["normalized_written_routes"]:
+            sequence = [record["compiler"] or "", *route, ""]
+            keys = [forms[name_key(written)].keys() for written in sequence]
+            routes.append([position(written, keys[i], keys[i + 2]) for i, written in enumerate(route)])
+        yield {**record, "routes": routes}
+
+
 def score(candidate_path=ROOT / "target_candidates.jsonl", label_path=LABELS / "target_codex.jsonl",
           chain_path=paths.OUT_DIR / "chains_extra.parquet"):
     with label_path.open(encoding="utf-8") as source:
@@ -132,7 +190,7 @@ def score(candidate_path=ROOT / "target_candidates.jsonl", label_path=LABELS / "
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", nargs="?", default="prepare", choices=["prepare", "score"])
+    parser.add_argument("action", nargs="?", default="prepare", choices=["prepare", "packets", "score"])
     parser.add_argument("--labels", type=Path, default=LABELS / "target_codex.jsonl")
     parser.add_argument("--chains", type=Path, default=paths.OUT_DIR / "chains_extra.parquet")
     parser.add_argument("--output", type=Path, default=ROOT / "target_score.json")
@@ -142,5 +200,11 @@ if __name__ == "__main__":
         text = json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
         args.output.write_text(text, encoding="utf-8")
         print(text, end="")
+    elif args.action == "packets":
+        with (ROOT / "target_candidates.jsonl").open(encoding="utf-8") as candidates, (
+            LABELS / "target_transcribed_codex.jsonl"
+        ).open(encoding="utf-8") as transcriptions:
+            write_jsonl(ROOT / "target_identity_packets.jsonl",
+                        target_identity_packets(ROOT, map(json.loads, candidates), map(json.loads, transcriptions)))
     else:
         prepare()

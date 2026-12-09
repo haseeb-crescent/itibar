@@ -2627,3 +2627,14 @@ from the wording review. A person is settled from name, teachers, students, era 
 Reserve `unclear` for multiple surviving readings and mark absent evidence `ungradable`.
 Two-family adjudication follows D189. *Alternatives:* select one report for a whole topic
 (discards relevant transmission), or use corpus rarity to break an identity tie (circular).
+
+**D204. Preserve the boundaries of the written evidence.** Compare a mapped sample item at
+its stated locus. The same wording at a second location fails that map unless the mapped
+record also contains the stated transmission. Omit a compiler or collection transmitter
+from comparison only if that ID appears as a header in the encoded route. Confirm a missing
+narrator only if the written source supports the name and no encoded route in the record
+contains the ID. Cut Ibn Rajab's passages at the printed subjects, including when one page
+continues one subject and introduces another. Retain the complete quotations so a reviewer
+can read the timing and the named students together. *Alternatives:* attribute all text on
+shared pages to both subjects, or infer missing identities from individual alignments
+(both can produce false corrections).
