@@ -2269,3 +2269,36 @@ student lines that hold it. Both are descriptive and not scored. *Alternatives:*
 after the results (it would be picked for how well it reads); the node with the smallest p (often a large report
 whose telling reading sits among dozens of stock ones); show 319's readings only by class (the brief asks for the
 difference in its own words).
+
+**D185. External chain audit and supplemental parser validation, registered before measurement.**
+The six-book comparison estimates agreement conditional on an independently supported correspondence.
+Count every in-scope entry occurrence and corpus record in the respective coverage denominators.
+Keep unmatched, ambiguous and out-of-scope material identifiable. Use the edition's full headings
+and explicit expansions to corroborate identity. A compatible short name without independent
+disambiguation stays unconfirmed. Compare positions in compiler-to-speaker order and preserve
+variant routes. Report strict agreement, with unknowns in the denominator, alongside agreement
+among adjudicable links and chains. Treat mapping as provisional unless a deterministic sample of
+up to 30 accepted occurrences per book reaches 95% manually supported matches and coverage
+reaches 70% in both directions. Report the sample and coverage even if a bar fails.
+*Alternatives:* count compatible short names as agreement (can hide shared identities), or choose
+the matching record by exact agreement with corpus narrator IDs (conditions accuracy on success).
+
+For the supplemental parser, hold out up to 512 records per collection kind by the lowest
+salted SHA-256 of the record ID. Exclude their complete source-chain rows from all learned priors
+and exclude same-meaning-group records from those priors where a group is known. Decode from the
+raw text, with the same segmentation eligibility as records without source chains. Score named
+links with sequence alignment, reported as precision and recall, and whole records as exact only if
+the multiset of whole ordered chains agrees. Report sample counts and intervals by confidence and
+collection kind. High confidence requires a best-path margin of at least 3 score units at the link
+and at least 95% observed held-out precision with a one-sided 95% record-cluster lower bound
+of at least 90% and at least 100 records with high-confidence predictions. Medium confidence
+starts at a margin of 1.5. Below that, retain the Arabic mention and abstain. Keep the results
+and report a failed bar if it fails. Variation across books and agreement with al-Mizzī are
+reported separately, since held-out source labels measure agreement with the source and may be
+wrong. Use record-level resampling for parser metrics and report-group resampling for the
+external comparison when a group exists, grouping unbundled records by record ID.
+*Alternatives:* a chain-row split (other chains of the same record leak into training);
+score only complete chains (hides abstention and missing links); tune against the held-out results.
+
+The 300 end-to-end traces use a salted deterministic sample across collection kind, bundle size
+and era. *Alternative:* choose familiar reports, which can overrepresent well-attested cases.
