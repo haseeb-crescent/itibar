@@ -2291,3 +2291,67 @@ with the sources, before any case is read or linked. *Alternatives:*
 - OCR of printed PDFs: the Shamela texts are the editors' texts with their page numbers;
 - one edition of al-Dāraquṭnī's ʿIlal throughout: no single edition covers the whole work;
 - case texts with their footnotes: they would carry later evidence into the labels.
+
+**D186. Cutting the works into cases** (step 1; `itibar.ilal.segment`, `ilal/cases/`). A case is one of the editors'
+numbered entries. The case numbers are the longest chain of line-initial numbers that continue the running
+sequence. Ranges («٨٨- ٩١») count as one case, and a printed misnumber is corrected in the config where the text
+shows it (Tatabbuʿ «١٩٥» between 158 and 160 is case 159). A case runs from its number to the next number or chapter
+heading, with its full text and the page it starts on. The opening formulas («وسألت أبي», «سألت محمدا», «وسئل عن
+حديث» …) are a diagnostic, not a cut. A follow-up question inside a numbered case («قلت لأبي زرعة: ما اسم أبي
+مالك؟») stays in it, since the editors number each question the asker put. So do the chains al-Dāraquṭnī numbers
+inside an answer («(١) حدثنا …»).
+
+Chapter headings are short unnumbered lines just before a case. A line with a verdict word (D187) is never a
+heading: «والصحيح قول الليث» closes a case. In al-Dāraquṭnī's ʿIlal a heading must open with one of the editor's
+heading forms («ومن حديث …», «مسند …», «بقية مسند …», or his dash before a sub-heading), since his headings end
+with a full stop like the sentences that close a case. A basmala, or the end of a manuscript part or volume, is cut
+but does not change the chapter. Left out:
+- the editors' studies and manuscript descriptions;
+- the copyists' colophons;
+- the narrator remarks that close al-Tirmidhī's ʿIlal (pp. 944–958, no hadith at issue);
+- the Ilzāmāt (Tatabbuʿ pp. 2–54): reports al-Dāraquṭnī says the two Ṣaḥīḥs should have included, numbered afresh
+  under each narrator, with no version set against another.
+
+The counts, 7,898 cases in all:
+- Ibn Abī Ḥātim: 2,840 (1–2,840, no gaps);
+- al-Tirmidhī: 717 (1–717);
+- al-Dāraquṭnī's ʿIlal: 4,128 (1–4,128, no gaps, across both editions);
+- the Tatabbuʿ: 213 (1–218, with ranges 88–91 and 131–132; case 195 is missing from the Shamela text).
+
+Hand-checked boundaries for every work are in `tests/test_ilal.py`. *Alternatives:*
+- cutting at the formulas: this splits follow-up questions from their case, and the Tatabbuʿ has no formula;
+- counting the Ilzāmāt as cases: they hold no disagreement to label;
+- any short line before a case as a heading: in al-Dāraquṭnī's ʿIlal that cut the critic's closing sentence from
+  his case.
+
+**D187. Verdict words and the confidence class** (steps 1–2; `config/ilal.yaml` `verdict_words`,
+`itibar.ilal.words`). A verdict's confidence class is read again from the words its label quotes. The forms are
+matched on the skeleton as whole words, with an optional proclitic و ف ب ل, longest first, each match masking what
+it covers. The precedence is declines > leaning > firm: a hedge outranks the word it hedges («يشبه أن يكون الصحيح»
+is leaning). The firm list:
+- «الصحيح», «الصواب», «المحفوظ», «خطأ», «وهم», «باطل», «منكر», «إنما هو», «مضطرب», «غير ثابت», «غير محفوظ»;
+- «أصح», «أصحها», «أحسنها», «أثبت», «أصوب»: the critics use the comparative as their plain verdict («أيهما أصح؟
+  قال: حديث الأعمش»), and «القول قول فلان»;
+- «صحيحان», «محفوظان»;
+- the grades of a whole hadith, and «لا أعرفه».
+
+The leaning list:
+- «أشبه», «الأشبه», «يشبه أن يكون», «أقرب», «أولى», «أحب إليّ», «أحسب», «أظن», «أُراه», «أخاف أن يكون», «كأنه»,
+  «لعل»;
+- «يحتمل», «محتمل»: the critic who says it allows a reading («يحتمل أن يكون عنهما جميعا»). It is a hedge, not a
+  refusal.
+
+The declines list is «لا أدري», «ما أدري», «لم يتبين لي». «لا أعلم» is not listed: in all 125 occurrences in these
+works it is «I know of no one who …», a reason of class `number`. Each form's example in the config is its first
+occurrence in a critic's answer, outside a chain and not a man's name. For five forms whose first answer
+occurrence is not a verdict (a Qurʾān verse, a beard's movement, praise), it is the first used as one, by a stated
+pattern (`itibar.ilal.words`). Where the class read from the words and the labeller's class differ, the stored
+verdict keeps both (`confidence_words`, `class_source`). The segmentation uses the same lists to keep a critic's
+closing sentence in his case.
+
+The lists were widened before any labelling: for al-Dāraquṭnī's wording, and after the dry runs (D188), which
+moved «يحتمل» from declines to leaning. *Alternatives:*
+- «أصح» as leaning, since it ranks rather than rejects: but «أيهما أصح» is the question the critics answer with
+  their verdict;
+- «يحتمل» as declining: the critics use it to allow both versions, not to withhold a verdict;
+- the labeller's class alone: it cannot be checked.

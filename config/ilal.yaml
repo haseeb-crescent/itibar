@@ -9,3 +9,158 @@
 # 2's (config/wording2.yaml), which hash the bare group id with the same seed.
 split_seed: 20261208
 split_prefix: "ilal:"
+
+# ---------------------------------------------------------------------------------------------------------------
+# Segmentation (step 1; itibar.ilal.segment). Each work is cut at its editors' case numbers: a number at the start
+# of a line, followed by «-», «–» or «)», that continues the running sequence of its section. Pages outside a
+# section (the editors' studies, indexes, colophons) are not cases. `formulas` are the phrases a case opens with;
+# a case that holds none is listed in the segmentation report, not dropped.
+segment:
+  ibn_abi_hatim:
+    prefix: iah
+    sections:
+      # pages 1-374 are the editors' study and the description of the manuscripts; the cases run from «١ - أخبرنا
+      # أبو محمد …» (p. 375, vol. 1 p. 391) to «٢٨٤٠» (vol. 6), and the copyist's colophon follows the last.
+      - name: main
+        first_page: 375
+        last_page: 4011
+        stop: "اخر كتاب"           # «آخِرُ "كِتَابِ الْعِلَلِ" بِحَمْدِ اللهِ …»
+  tirmidhi_kabir:
+    prefix: tk
+    sections:
+      # pages 944-958 are Abū Ṭālib's closing chapter of narrator remarks (بَابٌ جَامِعٌ فِي ذِكْرِ الرِّجَالِ): no hadith
+      - {name: main, first_page: 1, last_page: 943}
+  daraqutni_ilal:
+    prefix: dq
+    sections:
+      # pages 1-137 are the editor's study, the description of the manuscripts and the title pages; the cases run
+      # from «١- سُئِلَ الشَّيْخُ أَبُو الْحَسَنِ …» (p. 138, vol. 1 p. 153) to «٤١٢٨» (vol. 15), and the copyist's
+      # colophon follows the last. The numbered chains «(١) حدثنا …» inside an answer are al-Dāraquṭnī's own
+      # narrations, not cases (the report's stray numbers).
+      - name: main
+        first_page: 138
+        last_page: 6688
+        stop: "اخر مسند النساء"     # «آخر مسند النساء من كتاب العلل. وهو آخر الكتاب.»
+    # The editor ends his musnad headings with a full stop and marks sub-headings with a dash («- سَلْمَانُ
+    # الْفَارِسِيُّ، عَنْ أَبِي بَكْرٍ»), so a heading here must open with one of these; any other short line before a
+    # case is the case's own closing sentence («وهو رجل واحد اختلفا في نسبه …»).
+    heading_starts: ["-", "بقيه", "اول حديث", "اول مسند", "مسند", "ومن حديث", "ومن مسند", "الرابع من مسند",
+                     "الشيوخ عن", "اخر الجزء", "المجلد", "بسم الله", "وبه نستعين", "الله عوني"]
+    heading_skip: ["بسم الله", "اخر الجزء", "المجلد", "وبه نستعين", "الله عوني"]
+    heading_max_words: 26          # «ومن حديث أبي طلحة، واسمه زيد بن سهل الأنصاري، عن النبي صلى الله عليه وسلم»
+  daraqutni_tatabbu:
+    prefix: dt
+    sections:
+      # pages 2-54 are the Ilzāmāt: reports al-Dāraquṭnī says the two Ṣaḥīḥs should have included, numbered afresh
+      # under each narrator. They set no version against another, so they are counted but are not cases (D186).
+      - name: tatabbu
+        first_page: 55
+        last_page: 302
+        stop: "وقال ابو بكر الخوارزمي"     # the copyist's colophon after case 218
+        renumber:
+          - {page: 239, read: 195, number: 159, note: "printed «١٩٥-» between 158 (p. 238) and 160 (p. 241)"}
+  formulas:
+    - "سالت ابي"
+    - "سالت ابا زرعه"
+    - "سالت محمدا"
+    - "سالت محمد"
+    - "سالت ابا عبد الله"
+    - "سالت"
+    - "قلت له"
+    - "قلت لمحمد"
+    - "وسءل عن حديث"
+    - "سءل عن حديث"
+    - "وسءل"
+    - "سمعت ابي"
+    - "سمعت ابا زرعه"
+    - "قال ابو الحسن"
+    - "اخرج"
+    - "واخرج"
+    - "اخرجا"
+  heading_max_words: 14
+
+# ---------------------------------------------------------------------------------------------------------------
+# The verdict words and their confidence classes (step 2). Forms are written in the skeleton (itibar.ilal.text:
+# no vowels, unified alef/hamza/ta marbuta, no punctuation) and matched on whole words in a case's skeleton; a form
+# may carry a proclitic و, ف, ب or ل. Longer forms are matched first and mask what they cover, so «لا يشبه»
+# (firm) is not also read as «يشبه» (leaning). `example` is the form's first occurrence in the cases ({case, quote}),
+# filled by `python -m itibar.ilal.words examples` from the segmented cases and checked by tests to be an exact
+# substring. «يحتمل» is a hedge (leaning), not a refusal: the critic who says it allows the reading (D187). «لا أعلم»
+# is not listed: in these works it is always «I know of no one who …», a reason of class `number`, never a refusal.
+#
+# A verdict's class is read from the words its label quotes: declines if any declining form is in them, else
+# leaning if any leaning form is, else firm if any firm form is (a hedge outranks the word it hedges: «يشبه أن
+# يكون الصحيح» is leaning). Words with none of the forms keep the labeller's class, marked `class_source: label`.
+verdict_words:
+  firm:
+    - {form: "الصحيح", gloss: "the sound one", example: {case: "iah:0004", quote: "زُرْعَةَ: هَذَا خطأٌ؛ وَإنَّمَا الصَّحيحُ: سَلَمَةُ (٤) والحكَمُ، عَنْ"}}
+    - {form: "الصواب", gloss: "the right one", example: {case: "iah:0143", quote: "وَهِمَ فِيهِ الفِرْيابي (١) ؛ الصَّوابُ ما قَالَ وكيع. وسألتُ أَبِي"}}
+    - {form: "المحفوظ", gloss: "the preserved one", example: {case: "iah:0465", quote: "لَيْسَ هَذِهِ الكلمةُ (٥) بِالْمَحْفُوظِ، وَهُوَ مِنْ تخاليطِ ابْنِ"}}
+    - {form: "الثابت", gloss: "the established one", example: {case: "dq:1275", quote: "عُبَيْدٍ، عَنِ الْحَسَنِ، وَهُوَ الثَّابِتُ."}}
+    - {form: "اصح", gloss: "sounder (comparative); class firm, see D187", example: {case: "iah:0009", quote: "أَبِي وائِلٍ، عَن حذيفة، أصحُّ، أو حديثُ عَاصِم، عَنْ أَبِي"}}
+    - {form: "اثبت", gloss: "better established (comparative)", example: {case: "iah:0047", quote: "، وحمَّادُ بْن زيد أحفظُ وأثبتُ من حمَّاد بْن سَلَمَةَ، وسِنانُ"}}
+    - {form: "خطا", gloss: "an error", example: {case: "iah:0001", quote: "بَشَرَتَكَ؟ قَالَ أَبُو زُرْعَةَ: هَذَا خطأٌ، أَخْطَأَ فِيهِ قَبِيصةُ"}}
+    - {form: "الخطا", gloss: "the error", example: {case: "iah:0006", quote: "حمَّاد (٣) . وَقَالَ أَبِي: الْخَطَأُ مِنْ حمَّاد، أو مِنِ (١)"}}
+    - {form: "اخطا", gloss: "he erred", example: {case: "iah:0001", quote: "أَبُو زُرْعَةَ: هَذَا خطأٌ، أَخْطَأَ فِيهِ قَبِيصةُ (٨) ؛ إِنَّمَا"}}
+    - {form: "غلط", gloss: "a mistake / he made a mistake", example: {case: "iah:0244", quote: "طَلَعَتِ الشَّمْسُ؟ قَالَ أَبِي: غَلِطَ مَرْوَانُ فِي اختِصَارِهِ؛"}}
+    - {form: "وهم", gloss: "a slip / he slipped", example: {case: "iah:0009", quote: "حذيفة، عَنِ النبيِّ (ص) ؛ وَهِمَ فِي هَذَا الحديث أَبُو بَكْرُ"}}
+    - {form: "الوهم", gloss: "the slip", example: {case: "iah:0003", quote: "حمَّاد بن الجَعْد (١) . قلتُ: فالوَهَمُ مِن ابنِ أبي شيبة؟ قال أبو"}}
+    - {form: "الغلط", gloss: "the mistake", example: {case: "iah:0379", quote: "حَبِيبَةَ: الَّذِي عِنْدِي أنَّ الغلَطَ لعلَّه مِنَ الأَعْمَشِ (٢)"}}
+    - {form: "باطل", gloss: "void", example: {case: "iah:0102", quote: "الجَبائِر؟ فَقَالَ أَبِي: هَذَا حديثٌ باطِلٌ لا أَصْلَ لَهُ، وعمرو بْن"}}
+    - {form: "منكر", gloss: "objectionable", example: {case: "iah:0053", quote: "البَشَرَ؟ قَالَ أَبِي: هَذَا حديثٌ مُنكَرٌ، والحارثُ ضعيفُ الحديث (١)"}}
+    - {form: "لا يصح", gloss: "is not sound", example: {case: "iah:0094", quote: "أَبْلُغُ. فَقَالَ أَبِي: لا يصِحُّ هَذَا الحديثُ، ولا يصِحُّ"}}
+    - {form: "ليس بصحيح", gloss: "is not sound", example: {case: "iah:0014", quote: ": حديثُ أَبِي فَزارة (٢) لَيْسَ بصحيح، وَأَبُو زيد (٣) مجهول. يعني:"}}
+    - {form: "لا يثبت", gloss: "is not established", example: {case: "iah:1296", quote: "وَلا يصحُّ هَذَا الحديثُ، وَلا يَثبُتُ إِسْنَادُهُ."}}
+    - {form: "انما هو", gloss: "it is only (the correction)", example: {case: "iah:0001", quote: "أَخْطَأَ فِيهِ قَبِيصةُ (٨) ؛ إِنَّمَا هُوَ: أبو قِلابة (١) ، عن عَمْرو"}}
+    - {form: "مضطرب", gloss: "confused (iḍṭirāb): a firm verdict that the versions cannot be ranked", example: {case: "iah:0011", quote: "عُمَر. فأيُّهما الصَّحيحُ؟ قَالا: عاصمٌ مضطربُ الحديث، والحَسَنُ ابن صالِح"}}
+    - {form: "اضطرب", gloss: "he was confused in it", example: {case: "iah:2200", quote: "؟ قَالَ أَبِي: هَذَا خطأٌ؛ اضْطَرَبَ فِيهِ حمَّاد؛ إِنَّمَا هُوَ:"}}
+    - {form: "يضطرب", gloss: "he is confused in it", example: {case: "iah:0012", quote: "بْن أَبِي سُلَيْمٍ يحدِّث فيضطرب: يحدِّثُ (٣) عَنْهُ يَحْيَى"}}
+    - {form: "غير ثابت", gloss: "not established", example: {case: "iah:1285", quote: "واهٍي (٦) ، ضعيفٌ، باطلٌ، غيرُ ثَابِتٍ وَلا صَحيحٍ، وَلا أعلمُ بَيْنَ"}}
+    - {form: "لم يثبت", gloss: "it is not established", example: {case: "iah:2011", quote: "(٦) شُعَيبٌ ذلك الكتابَ، ولم يَثبتْ روايةُ شُعَيبٍ تلك (٧) الأحاديثَ"}}
+    - {form: "غير محفوظ", gloss: "not preserved", example: {case: "iah:0084", quote: "وَجَلَّ؟ فَقَالَ أَبِي: هَذَا غيرُ مَحفوظ؛ وحدَّثنا (١) أحمدُ (٢) بن"}}
+    - {form: "ليس بمحفوظ", gloss: "not preserved", example: {case: "iah:0070", quote: "الفَرْوي. فَقَالَ أَبِي: لَيْسَ بمَحْفُوظ؛ حدَّثنا بِهِ حَرْمَلة (٧)"}}
+    - {form: "غير صحيح", gloss: "not sound", example: {case: "tk:0661", quote: "الْوَلِيدِ بْنِ مُسْلِمٍ غَيْرُ صَحِيحٍ. وَالْحَدِيثُ الصَّحِيحُ"}}
+    - {form: "اصوب", gloss: "more correct", example: {case: "dq:0373", quote: "هِشَامِ مُرْسَلًا. وَهُوَ أَصْوَبُ."}}
+    - {form: "الاصح", gloss: "the sounder", example: {case: "iah:0192", quote: "وَاللَّهُ أَعْلَمُ -: أَنَّ الأصحَّ عَلَى (٣) مَا رَوَاهُ ابْنُ"}}
+    - {form: "اصحها", gloss: "the soundest of them", example: {case: "dq:0008", quote: "هُرَيْرَةَ. وَأَحْسَنُهَا إِسْنَادًا وَأَصَحُّهَا مَا رَوَاهُ الثَّوْرِيُّ،"}}
+    - {form: "الاثبت", gloss: "the better established"}
+    - {form: "احسنها", gloss: "the best of them («أحسنها إسنادا»)", example: {case: "dq:0008", quote: "فِيهِ أَبَا هُرَيْرَةَ. وَأَحْسَنُهَا إِسْنَادًا وَأَصَحُّهَا مَا"}}
+    - {form: "القول قول", gloss: "the right account is so-and-so's («والقول قول جرير»)", example: {case: "dq:0052", quote: "مَالِكٍ، عَنْ أَبِي عُبَيْدٍ. وَالْقَوْلُ قَوْلُ مَالِكٍ وَمَنْ تَابَعَهُ. وَرَوَى"}}
+    - {form: "صحيحان", gloss: "both sound", example: {case: "tk:0210", quote: "بْنِ أَوْسٍ , وَثَوْبَانَ صَحِيحَانِ , ⦗١٢٣⦘"}}
+    - {form: "صحيحين", gloss: "both sound", example: {case: "iah:0025", quote: "(ص) ؟ فقال أبي (٢) : جميعًا صَحِيحَين ِ (٣) ؛ حدَّثنا إِبْرَاهِيمُ"}}
+    - {form: "محفوظان", gloss: "both preserved", example: {case: "dq:0060", quote: "سَلَمَةَ مُرْسَلًا، وَكِلَاهُمَا مَحْفُوظَانِ."}}
+    - {form: "محفوظين", gloss: "both preserved", example: {case: "tk:0639", quote: "رَأَى الْحَدِيثَيْنِ جَمِيعًا مَحْفُوظَيْنِ"}}
+    - {form: "لا يشبه", gloss: "does not resemble (a firm negative; matched before «يشبه»)", example: {case: "iah:0306", quote: "لَقِيتَهُ الحَكَمَ. قَالَ أَبِي: ولا يشبهُ هَذَا الحديثُ حديثَ الحَكَمِ"}}
+    - {form: "اضطراب", gloss: "confusion (iḍṭirāb), «فيه اضطراب»", example: {case: "iah:1879", quote: "جُنْديًّ (٢) ، وفي حديثِه اضطرابٌ. أَخْبَرَنَا أَبُو محمد عبد"}}
+    - {form: "صحيح", gloss: "sound (a grade of the whole hadith)", example: {case: "iah:0060", quote: "أَبِي عَروبة (١) . قلتُ: هُوَ صَحيحٌ؟ قَالَ: لو كَانَ صَحيحًا،"}}
+    - {form: "حسن", gloss: "fair (a grade of the whole hadith)", example: {case: "iah:1001", quote: "أَجْنَادًا؟ قَالَ: هُوَ صحيحٌ حسنٌ غريبٌ (٦) ."}}
+    - {form: "ضعيف", gloss: "weak", example: {case: "iah:0013", quote: "» (٣) . قَالَ: وإسماعيلُ ضعيفٌ، فأرى أن يُقال: «الرِّجْسِ"}}
+    - {form: "لم يقو", gloss: "did not hold it strong", example: {case: "iah:0123", quote: "الحَيْضِ (١) ؟ فوهَّنَهُ، ولم يُقَوِّ (٢) إسناده (٣) ."}}
+    - {form: "لا اصل له", gloss: "has no basis", example: {case: "iah:0102", quote: "أَبِي: هَذَا حديثٌ باطِلٌ لا أَصْلَ لَهُ، وعمرو بْن خالد مَتروكُ الحديث"}}
+    - {form: "موضوع", gloss: "forged", example: {case: "iah:0180", quote: "لِحْيَتَهُ؟ فَقَالَ: هَذَا حديثٌ موضوعٌ، وَأَبُو سُفْيان الأنماريُّ"}}
+    - {form: "لا اعرفه", gloss: "I do not know it (a denial of the route: «لا أعرفه من حديث فلان»)", example: {case: "iah:0056", quote: "عبد الرحمن هَذَا؟ قَالَ: لا أعرفُهُ، ولا أعرفُ أحدًا يُقالُ لَهُ:"}}
+  leaning:
+    - {form: "اشبه", gloss: "more likely", example: {case: "iah:0002", quote: "زُرْعَةَ: حديثُ شُعْبة (٤) أشبهُ (٥) . قلتُ لأَبِي زُرْعَةَ:"}}
+    - {form: "يشبه ان يكون", gloss: "it seems to be", example: {case: "iah:0541", quote: "أَبِي: هَذَا حديثٌ مُنكَرٌ؛ يشبهُ أَنْ يكونَ مِنْ حَدِيثِ عَبَّاد بْنِ"}}
+    - {form: "يشبه", gloss: "it seems", example: {case: "iah:0975", quote: "هَذَا شِبهُ (٦) الْمَوْضُوعِ، يُشْبِهُ حديثَ مُحَمَّدِ بْنِ سعيد الأَزْدي"}}
+    - {form: "اقرب", gloss: "closer", example: {case: "tk:0671", quote: "كَأَنَّ حَدِيثَ إِسْرَائِيلَ أَقْرَبُ الرِّوَايَاتِ إِلَى الصَّوَابِ"}}
+    - {form: "اولي", gloss: "more fitting", example: {case: "dq:0146", quote: "عَنْ عُمَرَ. وَالْمُرْسَلُ أَوْلَى بِالصَّوَابِ. وَرَوَاهُ إِبْرَاهِيمُ"}}
+    - {form: "احسب", gloss: "I reckon", example: {case: "iah:0228", quote: "مِثلَهُ. قَالَ أَبِي (١) : أَحْسَبُ الثلاثةَ كلُّها صِحاحٌ (٢)"}}
+    - {form: "احسبه", gloss: "I reckon it", example: {case: "iah:0922", quote: "رَبِيعَةَ والحِمَّانيِّ، وَلا أحسَبُه مِنْ حَدِيثِ أَبِي عَوانة؛"}}
+    - {form: "اظن", gloss: "I think", example: {case: "iah:0411", quote: "(٥) ؟ فَقَالَ أَبِي: كنتُ أظنُّ أنَّ هَذَا حديثٌ غريبٌ، حَتَّى"}}
+    - {form: "اظنه", gloss: "I think it", example: {case: "iah:0346", quote: "يَرْوِه غيرُ مُعَاوِيَةَ، وأظنُّهُ مِنْ حَدِيثِ مُحَمَّدِ بْنِ"}}
+    - {form: "اخاف ان يكون", gloss: "I fear it may be", example: {case: "iah:0267", quote: "أَبِي: هَذَا حديثٌ مُنكَرٌ؛ أَخَافُ أَنْ يكونَ أَخْطَأَ فِيهِ أَبُو أسامة."}}
+    - {form: "اخشي ان يكون", gloss: "I fear it may be", example: {case: "iah:0354", quote: "الْحَدِيثِ. وَقَالَ أَبِي: أَخْشَى أَنْ يَكُونَ وَهِمَ فِيهِ عُبَيْس. فقلتُ"}}
+    - {form: "كانه", gloss: "as though", example: {case: "iah:0350", quote: "السَّائب بْن أَبِي السَّائب، فكأنه أَرَادَ: والدَ عبد الله بْن"}}
+    - {form: "لعل", gloss: "perhaps", example: {case: "iah:0753", quote: "السَّماعُ مِنْ أبي الزُّبَير، ولعلَّ بينهُما رجلً ضَعِيفٌ (٥)"}}
+    - {form: "اراه", gloss: "I think it is («أُراه»)", example: {case: "iah:0886", quote: "أَيْمَنَ إِلا قُرَّانٌ، وَلا أَرَاهُ مَحْفُوظًا، أَيْنَ كَانَ"}}
+    - {form: "الاشبه", gloss: "the more likely", example: {case: "dq:0071", quote: "بَكْرٍ. وَالْقَوْلُ الْأَوَّلُ الْأَشْبَهُ بِالصَّوَابِ. وَقَالَ أَهْلُ"}}
+    - {form: "اشبهها", gloss: "the likeliest of them", example: {case: "iah:1347", quote: "يُونُسُ بْنُ عُبَيد، وَهُوَ أشبهُها، وَلَيْسَ لأَبِي البَخْتَريِّ"}}
+    - {form: "احب الي", gloss: "dearer to me (a preference)", example: {case: "iah:0206", quote: "الْقَاسِمِ، عَنْ عائِشَة: أحبُّ إليَّ؛ وَذَلِكَ أنَّ البَهِيَّ"}}
+    - {form: "يحتمل", gloss: "it may be: a hedge that allows a reading («يحتمل أن يكون عنهما جميعا»), not a refusal", example: {case: "iah:0003", quote: "«مُحَمَّد بْن الجَعْد» ؛ فَيَحْتمِلُ أن يكونَ اسمَهُ: «محمدٌ»"}}
+    - {form: "محتمل", gloss: "possible"}
+  declines:
+    - {form: "لا ادري", gloss: "I do not know", example: {case: "iah:0188", quote: "الخطأُ مِمَّن هو؟ قَالَ: لا أدري؛ مِنْ أَبِي داود، أو من شُعْبَة"}}
+    - {form: "ما ادري", gloss: "I do not know", example: {case: "iah:0019", quote: "قَتَادَةَ، عَن أنس؟ قَالَ: ما أدري ما هَذَا! ما أعرفُ مِنْ حديثِ"}}
+    - {form: "لم يتبين لي", gloss: "it is not clear to me"}
+  precedence: [declines, leaning, firm]
