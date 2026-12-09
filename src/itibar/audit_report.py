@@ -79,16 +79,19 @@ def external(report, summary):
         "and location. Additions and the erroneous routes he quotes are outside the coverage denominators.",
         "",
         f"The mapping bar **{'passed' if ok else 'did not pass'}**. "
-        f"The accepted-occurrence sample contains {reviewed:,} judgments, {judged['correct']:,} supported. "
+        f"The accepted-occurrence sample supports {coverage(judged['correct'], reviewed)} matches. "
+        f"{judged['incorrect']:,} were wrong and {judged['unclear']:,} unclear. "
         f"The map covers {coverage(totals['mapped_occurrences'], totals['index_occurrences'])} of index occurrences "
         f"and {coverage(totals['mapped_records'], totals['corpus_records'])} of corpus records. "
-        "The agreement figures apply to the mapped routes.",
+        "The agreement figures apply to the mapped routes. "
+        "See [the occurrence judgments](../audit/mizzi_mapping_review.jsonl) for the individual evidence.",
         "",
         "### Link and chain agreement",
         "",
         f"Among {summary['compared_routes']:,} candidate routes, {summary['incomplete_routes']:,} "
         f"came from incompletely parsed occurrences. Another {summary['matches_without_parsed_routes']:,} "
-        "mapped occurrences yielded no parsed route.",
+        "mapped occurrences yielded no parsed route. The categories below are produced by the comparator. "
+        "Only the cited cases in the maintainer report have been verified as source errors.",
         "",
         "Strict agreement includes unconfirmed positions in the denominator. Adjudicable agreement excludes those "
         "positions. Exact agreement requires a complete route and agreement at every position. A route appears in "
@@ -98,7 +101,11 @@ def external(report, summary):
         "",
     ])
     grouped = []
-    for name, stats in summary["agreement"]["strata"].items():
+    strata = summary["agreement"]["strata"]
+    for name in sorted(strata, key=lambda key: (
+        key.split(":")[0], int(key.split(":")[1]) if key.startswith(("book:", "generation:")) else key
+    )):
+        stats = strata[name]
         if name.startswith("book:"):
             name = BOOKS[int(name.split(":")[1])]
         elif name.startswith("generation:"):
@@ -112,10 +119,13 @@ def external(report, summary):
     report.extend([
         table(["Stratum", "Strict links", "Adjudicable links", "Exact routes"], grouped),
         "",
-        table(["Link classification", "Positions"], [
+        table(["Provisional link classification", "Positions"], [
             (kind.replace("_", " "), f"{count:,}")
             for kind, count in sorted(summary["agreement"]["categories"].items())
         ]),
+        "",
+        "The heading and lineage fixes changed the development comparison on this same source. "
+        "The [before/after table](audit_comparison_before_after.csv) records the affected counts, rates and intervals.",
         "",
         "### Repeated differences and bundle impact",
         "",
@@ -123,7 +133,10 @@ def external(report, summary):
         "[maintainer report](audit_upstream.md). The occurrences and proposed identities need separate checking.",
         "",
         f"The scratch run included {summary['reports_recomputed']:,} report bundles with "
-        f"{summary['confirmed_corrections']:,} documented chain replacements.",
+        f"{summary['confirmed_corrections']:,} documented chain replacements. "
+        f"{summary.get('corroborated_outside_six', 0):,} replacements independently corroborate earlier "
+        "homonym findings in supplemental collections. The five documented omissions in the maintainer "
+        "report have no source meaning-group ID or existing bundle to recompute.",
         "",
         table(["Result", "Reports that changed"], [
             (label, f"{summary['impact'][field]:,}") for field, label in (
@@ -196,10 +209,10 @@ def supplement(report, summary, validation):
         by_scope = con.sql("""
             WITH by_record AS (
                 SELECT source_scope, hadith_id, bool_or(length>0) parsed,
-                       bool_or(parse_status='resolved') whole, bool_or(parse_status IN ('resolved','partial')) some
+                       bool_or(parse_status='resolved') whole, bool_or(parse_status IN ('resolved','partial')) has_identity
                 FROM supplement_chains GROUP BY 1, 2
             )
-            SELECT source_scope, count(*), count(*) FILTER (WHERE parsed), count(*) FILTER (WHERE some),
+            SELECT source_scope, count(*), count(*) FILTER (WHERE parsed), count(*) FILTER (WHERE has_identity),
                    count(*) FILTER (WHERE whole)
             FROM by_record GROUP BY 1 ORDER BY 1
         """).fetchall()
@@ -247,7 +260,8 @@ def review(report):
     report.extend([
         "## Two-family review",
         "",
-        "The Codex pass combines direct readings of Arabic examples with reproducible checks of provenance, "
+        "The trace sample cycles across collection kind, bundle size (records with structured chains) and "
+        "the earliest attestation's compiler era. The Codex pass combines direct readings of Arabic examples with reproducible checks of provenance, "
         "flow, cut vertices, attribution and 3b node calculations. Unclear means the evidence did not settle "
         "the step. A trace without a testable 3b node cannot establish a statistical declaration.",
         "",
@@ -289,9 +303,11 @@ def write():
         "## What this means for the project's numbers",
         "",
         "The six-book comparison tells us about the occurrences the audit could locate in both witnesses. "
-        "Missing matches and ambiguous names limit any inference about the accuracy of the whole corpus "
-        "or the sensitivity of the published network measures. The new layer preserves the chain text for "
-        "unparsed material. Its measured error rate is too high to treat the inferred identities as settled.",
+        "Coverage and manually checked mapping precision both fell below the registered bars. Most mapped links "
+        "were also unresolved by the independent name check. A wrong occurrence, parallel book route or unresolved "
+        "name can lower apparent agreement. The exact-route rate measures how much the audit can establish, "
+        "rather than estimating the corpus's overall error rate. The new layer preserves the chain text for "
+        "unparsed material. Its measured error rate is too high to treat inferred identities as settled.",
         "",
     ])
     (paths.REPORTS_DIR / "audit_external.md").write_text("\n".join(report), encoding="utf-8")

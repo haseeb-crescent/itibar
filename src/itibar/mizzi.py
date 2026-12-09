@@ -17,7 +17,8 @@ _ENTRY = re.compile(fr"(?m)^\s*([{_DIGITS}]+)\s*[-–—]\s*")
 _ED_PAGES = re.compile(r"⦗[^⦘]*⦘")
 _CODES = r"خت|مق|مد|تم|سي|تع|سق|خ|م|ت|د|س|ق|ع|ص"
 _ADVERTISED = re.compile(fr"^\[?((?:(?:{_CODES})[ ،]+)*(?:{_CODES}))(?:\s*\]|\s+(?=حديث))")
-_ROOT = re.compile(r"^(?:(?:و?من )?مسند|حديث)\s+(.+?)\s+عن\s+النبي\b")
+_ROOT = re.compile(r"^(?:(?:و?من )?مسند\s+)?(.+?)\s+عن\s+(?:النبي|رسول الله)\b")
+_MUSNAD = re.compile(r"^(?:و?من )?مسند\s+(.+)$")
 _NARRATOR_SPLIT = re.compile(r"\s*[،,]?\s+عن\s+")
 _REMARK = re.compile(r"(?:^|[،.\n ]+)(?:\(?ز\)?\s+(?=رواه)|\)?\s*وقال\b|"
                      r"\)?\s*قال (?:خ|م|ت|د|س|ق)\b|\s+لم يذكره\b|\s+وسيأتي\b|\s+وذكره\b|"
@@ -94,8 +95,13 @@ def _alias(a: str, b: str) -> bool:
 
 def headings(text: str, active: tuple[str, ...], pages: tuple[int, ...], page: int):
     root = _ROOT.match(text)
-    if root:
+    musnad = _MUSNAD.match(text)
+    if root and len(text) < 300 and (musnad or (not text.startswith(("حديث", "قال", "رواه", "وذكر", "("))
+                                                and not _LOCATION.search(text)
+                                                and " عن " not in root[1])):
         return (root[1].strip(_TRIM),), (page,)
+    if musnad and len(text) < 280:
+        return (musnad[1].strip(_TRIM),), (page,)
     if text.startswith(("حرف ", "فصل في", "ومن مبهمات", "فصل:")):
         return (), ()
     if len(text) > 305 or not active or " عن " not in text:

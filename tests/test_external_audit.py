@@ -3,9 +3,10 @@ from pathlib import Path
 import numpy as np
 
 from itibar import conditional, config, lists, mudallisin
+from itibar.audit_external import Identities
 from itibar.chain_decode import Decoder, NarratorIndex, extract, name_key
 from itibar.chains_extra import comparison, holdout
-from itibar.mizzi import entries
+from itibar.mizzi import Name, entries
 from itibar.mizzi_fetch import validate_page
 
 
@@ -116,3 +117,18 @@ def test_two_family_rows_enter_readers_without_becoming_human(tmp_path, monkeypa
     assert lists.confirmed() == {("kattani", "1"): [319]}
     assert mudallisin.confirmed_tiers(tier_path) == {42: 2}
     assert conditional.load_rulings(rules)[42][0].status == "two_family"
+
+
+def test_full_external_name_keeps_patronymic_and_short_form_stays_ambiguous(con):
+    identities = Identities(con)
+    assert identities.lookup(Name("أنس بن مالك", "أنس بن مالك بن النضر بن ضمضم بن زيد بن حرام", "heading")) == 720
+    assert identities.lookup(Name("حميد الأعرج", "حميد الأعرج", "printed")) is None
+
+
+def test_mizzi_changes_companion_without_standard_musnad_formula():
+    witness = Path(__file__).parent / "fixture" / "audit" / "mizzi_pages.jsonl"
+    parsed = {entry.number: entry for entry in entries(witness)}
+    assert parsed[2081].heading[0].startswith("ثوبان مولى رسول الله")
+    assert parsed[2081].heading[-1].startswith("راشد بن سعد")
+    assert parsed[10793].heading[0].startswith("عمران بن حصين")
+    assert parsed[10793].heading[-1].startswith("حميد الطويل")

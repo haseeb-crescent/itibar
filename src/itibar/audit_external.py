@@ -25,7 +25,7 @@ BOOKS = {bid: x for bid, x in enumerate(
 OUT = paths.OUT_DIR / "audit_external"
 _ABBREVIATED = {"ابيه", "امه", "اخيه", "عمه", "جده", "رجل", "امراه", "احدهما", "فلان"}
 _NON_NAMES = {"كان", "نحوه", "مثله", "اسناده", "رسول", "النبي", "وقال", "قال", "جميعا",
-              "فيه", "من", "ابن", "بن", "عن", "قراءه", "باسناد"}
+              "فيه", "من", "عن", "قراءه", "باسناد"}
 
 
 @dataclass(frozen=True)
@@ -141,6 +141,13 @@ class Reader:
         return Match(self.records[hid], wording, names, ch, margin, quote), "mapped"
 
 
+def lineage_key(value):
+    key = name_key(value)
+    if key and key[0].startswith("ال") and len(key[0]) > 3:
+        return (key[0][2:], *key[1:])
+    return key
+
+
 class Identities:
     def __init__(self, con):
         self.names = {}
@@ -150,33 +157,35 @@ class Identities:
         for rid, name, alias, tabaka, count in con.sql(
             "SELECT id, name, nickname, tabaka, riwaya_qty FROM rawis ORDER BY id"
         ).fetchall():
-            keys = tuple(k for k in {name_key(name), name_key(alias)} if k)
+            keys = tuple(k for k in {lineage_key(name), lineage_key(alias)} if k)
             self.names[rid] = keys
             self.metadata[rid] = (name or alias or "", tabaka or 0, count or 0)
             if rid not in self.placeholders:
                 for key in keys:
                     self.index[key].add(rid)
-                    if len(key) >= 3 and key[1] == "بن":
-                        self.index[key[:3]].add(rid)
+                    for length in range(3, len(key)):
+                        if "بن" in key[1:length] and key[length - 1] not in {"بن", "ابو", "عبد", "ام"}:
+                            self.index[key[:length]].add(rid)
 
     @lru_cache(maxsize=50000)
     def lookup(self, name: Name):
-        key = name_key(name.expanded)
+        key = lineage_key(name.expanded)
         if not key or key[0] in _ABBREVIATED or set(key) & _NON_NAMES:
             return None
-        # Evidence starts with al-Mizzī's independently written name or heading.
-        # A match supported solely by the corpus aliases of a short form stays uncertain.
-        candidates = self.index.get(key, frozenset())
-        if not candidates and len(key) >= 3 and key[1] == "بن":
-            candidates = self.index.get(key[:3], frozenset())
-            candidates = {r for r in candidates if any(
-                _has(k, key) and len(k) >= 3 for k in self.names[r]
-            )}
-        informative = len(key) >= 3 or (len(key) == 2 and key[0] not in {"ابو", "ام", "بن", "عبد"})
-        return next(iter(candidates)) if informative and len(candidates) == 1 else None
+        # Distinguish an exact short alias on one row from a short form shared
+        # with a longer lineage on another row. Trust a unique supported
+        # lineage only when it includes a complete paternal name.
+        for length in range(len(key), 2, -1):
+            prefix = key[:length]
+            if "بن" not in prefix[1:] or prefix[-1] in {"بن", "ابو", "ام", "عبد"}:
+                continue
+            candidates = self.index.get(prefix, ())
+            if candidates:
+                return next(iter(candidates)) if len(candidates) == 1 else None
+        return None
 
     def compatible(self, name: Name, rid: int):
-        key = name_key(name.written)
+        key = lineage_key(name.written)
         return any(_has(key, k) or _has(k, key) for k in self.names.get(rid, ()))
 
 
@@ -321,18 +330,36 @@ def metrics(comparisons, cfg):
     return {"strata": table, "categories": dict(categories)}
 
 
-def impact(con, comparisons, path=paths.ROOT / "audit" / "mizzi_confirmed.jsonl"):
+def impact(con, comparisons, path=paths.ROOT / "audit" / "mizzi_confirmed.jsonl", source=SOURCE):
     receipts = []
     if path.exists():
         receipts = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     confirmed = defaultdict(dict)
+    receipt_pages = {r["page"] for r in receipts}
+    page_text = {}
+    if receipt_pages:
+        with source.open(encoding="utf-8") as file:
+            for line in file:
+                page = json.loads(line)
+                if page["page_id"] in receipt_pages:
+                    page_text[page["page_id"]] = page["text"]
     witnesses = {(c["page"], c["occurrence"], c["route"], c["sanad_id"]): c for c in comparisons}
     for row in receipts:
-        fingerprint = (row["page"], row["occurrence"], row["route"], row["sanad_id"])
-        item = witnesses[fingerprint]
-        if not row["evidence"].strip() or item["group_id"] is None:
-            raise ValueError(f"Correction requires a quoted source and a report bundle: {fingerprint}")
-        current = confirmed[item["group_id"]]
+        sid = row["sanad_id"]
+        if not row["quote"] or row["quote"] not in page_text[row["page"]]:
+            raise ValueError(f"Correction has no exact source quote for sanad {sid}")
+        if row.get("scope") == "corroborated_outside_six":
+            key = con.sql("""
+                SELECT h.group_id FROM sanads s JOIN hadiths h ON h.id=s.hadith_id
+                WHERE s.id=? AND h.id=? AND h.book_id NOT BETWEEN 1 AND 6
+            """, params=[sid, row["hadith_id"]]).fetchall()
+            gid = key[0][0] if key else None
+        else:
+            fingerprint = (row["page"], row["occurrence"], row["route"], sid)
+            gid = witnesses[fingerprint]["group_id"]
+        if not row["evidence"].strip() or gid is None:
+            raise ValueError(f"Correction requires a quoted source and a report bundle: {sid}")
+        current = confirmed[gid]
         if row["sanad_id"] in current and current[row["sanad_id"]]["rawis"] != row["rawis"]:
             raise ValueError(f"Conflicting corrections for sanad {row['sanad_id']}")
         current[row["sanad_id"]] = row
@@ -347,7 +374,10 @@ def impact(con, comparisons, path=paths.ROOT / "audit" / "mizzi_confirmed.jsonl"
             if chain.sanad_id not in corrections:
                 revision.append(chain)
                 continue
-            rawis = tuple(corrections[chain.sanad_id]["rawis"])
+            receipt = corrections[chain.sanad_id]
+            if tuple(receipt["old_rawis"]) != chain.rawis:
+                raise ValueError(f"Correction does not match the pinned source sanad {chain.sanad_id}")
+            rawis = tuple(receipt["rawis"])
             revised_words = {p: value for p, value in chain.words.items()
                              if p < len(rawis) and rawis[max(0, p - 1):p + 1] == chain.rawis[max(0, p - 1):p + 1]}
             revision.append(replace(chain, rawis=rawis, words=revised_words,
@@ -406,7 +436,7 @@ def run(source=SOURCE, out=OUT):
     parser_cmp = []
     if (paths.OUT_DIR / "chains_extra_holdout.parquet").is_file():
         parser_cmp = chain_comparisons(con, matched, ids, candidate_field="parser")
-    changes, receipts = impact(con, comparisons)
+    changes, receipts = impact(con, comparisons, source=source)
     audit_sample = []
     entries_by_key = {(e.page, e.number): e for e, _, _, _ in matched}
     for bid in sorted(BOOKS):
@@ -430,6 +460,7 @@ def run(source=SOURCE, out=OUT):
         "incomplete_routes": sum(not c["complete"] for c in comparisons), "compared_routes": len(comparisons),
         "agreement": metrics(comparisons, cfg), "holdout_mizzi": metrics(parser_cmp, cfg),
         "confirmed_corrections": len(receipts), "reports_recomputed": len(changes),
+        "corroborated_outside_six": sum(r.get("scope") == "corroborated_outside_six" for r in receipts),
         "impact": {field: sum(r["before"][field] != r["after"][field] for r in changes)
                    for field in ("edges", "kappa", "cut_vertices", "common_links")},
     }

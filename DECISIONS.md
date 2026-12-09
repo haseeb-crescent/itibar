@@ -2346,3 +2346,23 @@ The Codex pass uses direct Arabic comparisons and evidence checks of the graphs,
 text spans and node calculations. An evidence gap stays `unclear`. It is not an
 adjudicated row. *Alternatives:* let artificial consensus masquerade as human
 confirmation, or let one family's judgment change the measured corpus.
+
+**D190. Verify heading boundaries and distinguish a lineage from a short exact alias.**
+The development comparison inherited ʿAmr b. Murra's section across the bare heading
+«عمران بن حصين الخزاعي عن النبي» and inherited Thaʿlaba's section where Thawbān's
+heading uses «مولى رسول الله … عنه». Accept both kinds of heading as boundaries.
+The name comparator originally blocked the patronymic particle «بن», then preferred
+an exact short alias even where another corpus row shared a fuller lineage. Match
+complete paternal names, preferring the longest independent support and leaving
+competing rows unresolved. The published network and 3b inputs do not use this
+comparison. *Alternatives:* infer companion changes from the corpus IDs (biases the
+audit toward agreement), or choose among shared aliases by frequency alone.
+
+**D191. A separate corroboration of earlier homonym findings.** Ten routes from
+three earlier source-audit cases are confirmed by al-Mizzī's named route or heading.
+They are outside the six-book corpus-record coverage denominators. Compute
+their bundle impact using copies of exactly the pinned sanad rows and validate
+the quoted edition page. Include the verified examples of missing structured
+chains among ungrouped records in the maintainer report. *Alternatives:* count
+out-of-scope records toward the main agreement rates, or inject those records
+and corrected identities into the committed graph.

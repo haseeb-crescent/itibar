@@ -398,6 +398,7 @@ chains-extra:
 ## make audit-external: parse and compare the committed Tuḥfa witness without editing the source corpus
 audit-external:
 	$(PY) -m itibar.audit_external
+	$(PY) -m itibar.audit_report
 
 .PHONY: review-packets
 ## make review-packets: build one review packet per pending item and sampled report

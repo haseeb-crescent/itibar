@@ -239,7 +239,7 @@ def trace_packets(con, count):
                             params=[gid]).to_arrow_table().to_pylist()
         row = con.sql("""
             SELECT group_id, n_chains, n_nodes, n_edges, cut_vertices, common_links, kappa_all,
-                   kappa_above_matruk, kappa_saduq_up, kappa_thiqa_up, cut_set_all, disjoint_routes_all 
+                   kappa_above_matruk, kappa_saduq_up, kappa_thiqa_up, cut_set_all, disjoint_routes_all
             FROM review_records WHERE group_id=?
         """, params=[gid]).to_arrow_table().to_pylist()[0]
         text = con.sql("""
