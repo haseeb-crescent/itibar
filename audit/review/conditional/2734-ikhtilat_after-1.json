@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "4",
+      "citation": "[تقريب التهذيب (ص ١٩٤)](https://shamela.ws/book/8609/120)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "صدوق حسن الحديث",
+      "match": "",
+      "narrator": "خلف بن خليفة الأشجعي",
+      "observable": "True",
+      "quote": "١٧٣١- خلف ابن خليفة ابن صاعد الأشجعي مولاهم أبو أحمد الكوفي نزل واسط ثم بغداد صدوق اختلط في الآخر وادعى أنه رأى عمرو ابن حريث الصحابي فأنكر عليه ذلك ابن عيينة وأحمد من الثامنة مات سنة إحدى وثمانين على الصحيح بخ م ٤",
+      "rawi_id": "2734",
+      "region": "",
+      "rule_id": "2734:ikhtilat_after:1",
+      "seed": "has_ikhtilat ightibat kawakib",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "١٧٣١- خلف ابن خليفة ابن صاعد الأشجعي مولاهم أبو أحمد الكوفي نزل واسط ثم بغداد صدوق اختلط في الآخر وادعى أنه رأى عمرو ابن حريث الصحابي فأنكر عليه ذلك ابن عيينة وأحمد من الثامنة مات سنة إحدى وثمانين على الصحيح بخ م ٤",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ١٩٤)](https://shamela.ws/book/8609/120)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "١٧٣١- خلف ابن خليفة ابن صاعد الأشجعي مولاهم أبو أحمد الكوفي نزل واسط ثم بغداد صدوق اختلط في الآخر وادعى أنه رأى عمرو ابن حريث الصحابي فأنكر عليه ذلك ابن عيينة وأحمد من الثامنة مات سنة إحدى وثمانين على الصحيح بخ م ٤",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "2734:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ١٩٤)](https://shamela.ws/book/8609/120)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "خلف بن خليفة الأشجعي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "١٧٣١- خلف ابن خليفة ابن صاعد الأشجعي مولاهم أبو أحمد الكوفي نزل واسط ثم بغداد صدوق اختلط في الآخر وادعى أنه رأى عمرو ابن حريث الصحابي فأنكر عليه ذلك ابن عيينة وأحمد من الثامنة مات سنة إحدى وثمانين على الصحيح بخ م ٤",
+    "rawi_id": "2734",
+    "region": "",
+    "rule_id": "2734:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

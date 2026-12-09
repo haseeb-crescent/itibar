@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "4",
+      "citation": "[تقريب التهذيب (ص ١٢٠)](https://shamela.ws/book/8609/46)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "صدوق اختلط بآخره",
+      "match": "",
+      "narrator": "بحر بن مرار الثقفي",
+      "observable": "True",
+      "quote": "٦٣٨- بحر ابن مرار بفتح الميم وتشديد الراء ابن عبد الرحمن ابن أبي بكرة الثقفي أبو معاذ البصري صدوق اختلط بأخرة من السادسة ق",
+      "rawi_id": "1827",
+      "region": "",
+      "rule_id": "1827:ikhtilat_after:1",
+      "seed": "has_ikhtilat ightibat kawakib label",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٦٣٨- بحر ابن مرار بفتح الميم وتشديد الراء ابن عبد الرحمن ابن أبي بكرة الثقفي أبو معاذ البصري صدوق اختلط بأخرة من السادسة ق",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ١٢٠)](https://shamela.ws/book/8609/46)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "٦٣٨- بحر ابن مرار بفتح الميم وتشديد الراء ابن عبد الرحمن ابن أبي بكرة الثقفي أبو معاذ البصري صدوق اختلط بأخرة من السادسة ق",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "1827:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ١٢٠)](https://shamela.ws/book/8609/46)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "بحر بن مرار الثقفي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٦٣٨- بحر ابن مرار بفتح الميم وتشديد الراء ابن عبد الرحمن ابن أبي بكرة الثقفي أبو معاذ البصري صدوق اختلط بأخرة من السادسة ق",
+    "rawi_id": "1827",
+    "region": "",
+    "rule_id": "1827:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

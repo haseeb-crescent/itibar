@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ٤٢٥)](https://shamela.ws/book/8609/351)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "ثقة",
+      "match": "",
+      "narrator": "عمرو بن عيسى العدوي",
+      "observable": "True",
+      "quote": "٥٠٨٩- عمرو ابن عيسى ابن سويد ابن هبيرة العدوي أبو نعامة البصري صدوق اختلط من السابعة م قد تم ق",
+      "rawi_id": "6179",
+      "region": "",
+      "rule_id": "6179:ikhtilat_after:1",
+      "seed": "kawakib",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٥٠٨٩- عمرو ابن عيسى ابن سويد ابن هبيرة العدوي أبو نعامة البصري صدوق اختلط من السابعة م قد تم ق",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٤٢٥)](https://shamela.ws/book/8609/351)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "٥٠٨٩- عمرو ابن عيسى ابن سويد ابن هبيرة العدوي أبو نعامة البصري صدوق اختلط من السابعة م قد تم ق",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "6179:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٤٢٥)](https://shamela.ws/book/8609/351)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "عمرو بن عيسى العدوي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٥٠٨٩- عمرو ابن عيسى ابن سويد ابن هبيرة العدوي أبو نعامة البصري صدوق اختلط من السابعة م قد تم ق",
+    "rawi_id": "6179",
+    "region": "",
+    "rule_id": "6179:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

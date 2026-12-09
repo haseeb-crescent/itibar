@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "4",
+      "citation": "[تقريب التهذيب (ص ٣٦٥)](https://shamela.ws/book/8609/291)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "صدوق حسن الحديث",
+      "match": "",
+      "narrator": "عبد الملك بن محمد الرقاشي",
+      "observable": "True",
+      "quote": "٤٢١٠- عبد الملك ابن محمد ابن عبد الله ابن محمد ابن عبد الملك الرقاشي بفتح الراء وتخفيف القاف ثم معجمة أبو قلابة البصري يكنى أبا محمد وأبو قلابة لقب صدوق يخطىء تغير حفظه لما سكن بغداد من الحادية عشرة مات سنة ست وسبعين ومائتين وله ست وثمانون سنة ق",
+      "rawi_id": "5241",
+      "region": "",
+      "rule_id": "5241:ikhtilat_after:1",
+      "seed": "alai has_ikhtilat ightibat",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٤٢١٠- عبد الملك ابن محمد ابن عبد الله ابن محمد ابن عبد الملك الرقاشي بفتح الراء وتخفيف القاف ثم معجمة أبو قلابة البصري يكنى أبا محمد وأبو قلابة لقب صدوق يخطىء تغير حفظه لما سكن بغداد من الحادية عشرة مات سنة ست وسبعين ومائتين وله ست وثمانون سنة ق",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٣٦٥)](https://shamela.ws/book/8609/291)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "٤٢١٠- عبد الملك ابن محمد ابن عبد الله ابن محمد ابن عبد الملك الرقاشي بفتح الراء وتخفيف القاف ثم معجمة أبو قلابة البصري يكنى أبا محمد وأبو قلابة لقب صدوق يخطىء تغير حفظه لما سكن بغداد من الحادية عشرة مات سنة ست وسبعين ومائتين وله ست وثمانون سنة ق",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "5241:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٣٦٥)](https://shamela.ws/book/8609/291)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "عبد الملك بن محمد الرقاشي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٤٢١٠- عبد الملك ابن محمد ابن عبد الله ابن محمد ابن عبد الملك الرقاشي بفتح الراء وتخفيف القاف ثم معجمة أبو قلابة البصري يكنى أبا محمد وأبو قلابة لقب صدوق يخطىء تغير حفظه لما سكن بغداد من الحادية عشرة مات سنة ست وسبعين ومائتين وله ست وثمانون سنة ق",
+    "rawi_id": "5241",
+    "region": "",
+    "rule_id": "5241:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

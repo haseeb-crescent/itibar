@@ -1,0 +1,343 @@
+{
+  "bundle": {
+    "edges": [
+      {
+        "book_ids": [
+          61
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 18113,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          256036
+        ],
+        "threshold_mask": 1,
+        "u": "c149",
+        "v": "b61",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          61
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 18113,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          256036
+        ],
+        "threshold_mask": 0,
+        "u": "g256036.2",
+        "v": "r7272",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          61
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 18113,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          256036
+        ],
+        "threshold_mask": 1,
+        "u": "r7272",
+        "v": "r7633",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنِ"
+        ]
+      },
+      {
+        "book_ids": [
+          61
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 18113,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          256036
+        ],
+        "threshold_mask": 1,
+        "u": "r7633",
+        "v": "c149",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 18113,
+        "in_bypass": false,
+        "kind": "prophet",
+        "layer": 0,
+        "layer_source": "fixed",
+        "narrator_role": false,
+        "node": "P",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 61,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 18113,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 9,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b61",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 149,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 18113,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 8,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c149",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 18113,
+        "in_bypass": false,
+        "kind": "gap",
+        "layer": 1,
+        "layer_source": "gap",
+        "narrator_role": false,
+        "node": "g256036.2",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30002,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 18113,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 4,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r7272",
+        "on_path": false,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 7272,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 18113,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 7,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r7633",
+        "on_path": false,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 7633,
+        "single_strand": false
+      }
+    ]
+  },
+  "chains": [
+    {
+      "book_id": 61,
+      "book_role_positions": [],
+      "ends_companion": false,
+      "hadith_id": 215256,
+      "rawis": [
+        7633,
+        7272,
+        30002
+      ],
+      "sanad_id": 256036,
+      "unnamed_companion": false
+    }
+  ],
+  "item_id": "18113",
+  "kind": "trace",
+  "narrator_mentions": [
+    {
+      "name": "معمر بن راشد",
+      "nickname": "معمر بن أبي عمرو الأزدي",
+      "rawi_id": 7633,
+      "seq": 0,
+      "start": 5,
+      "stop": 13,
+      "text": "مَعْمَرٍ"
+    },
+    {
+      "name": "محمد بن مسلم بن عبيد الله بن عبد الله بن شهاب بن عبد الله بن الحارث بن زهرة بن كلاب",
+      "nickname": "محمد بن شهاب الزهري",
+      "rawi_id": 7272,
+      "seq": 1,
+      "start": 21,
+      "stop": 33,
+      "text": "الزُّهْرِيِّ"
+    }
+  ],
+  "network_measures": {
+    "common_links": [],
+    "cut_set_all": [],
+    "cut_vertices": [],
+    "disjoint_routes_all": "[]",
+    "group_id": 18113,
+    "kappa_above_matruk": 0,
+    "kappa_all": 0,
+    "kappa_saduq_up": 0,
+    "kappa_thiqa_up": 0,
+    "n_chains": 1,
+    "n_edges": 4,
+    "n_nodes": 5
+  },
+  "node_verdict": null,
+  "provenance": {
+    "attribution": "out/texts.parquet",
+    "chains": "sanads/sanad_rawis",
+    "graph": "out/bundles",
+    "mentions": "hadith_rawis/rawis",
+    "node_verdict": "out/wording2",
+    "record": "hadiths",
+    "statistics": "out/records.parquet"
+  },
+  "raw_record": {
+    "author_death_year": 211,
+    "author_name": "عبد الرزاق الصنعاني",
+    "book_id": 61,
+    "book_title": "مصنف عبد الرزاق",
+    "group_id": 18113,
+    "id": 215256,
+    "matn": "ضعيف",
+    "matn_end": 390,
+    "matn_no": 2,
+    "matn_start": 110,
+    "nass": "عَنْ مَعْمَرٍ ، عَنِ الزُّهْرِيِّ ، أَنَّ رَجُلا جَاءَ إِلَى النَّبِيِّ ﷺ حِينَ أَصْبَحَ ، فَقَالَ : إِنَّهَا كَانَتْ مَعِي سُورَةٌ ، فَذَهَبْتُ لأَقْرَأَهَا فَمَا أَقْدِرُ عَلَيْهَا ، فَقَالَ لَهُ آخَرُ : وَأَنَا أَيْضًا كَانَتْ مَعِي فَمَا قَدَرْتُ عَلَيْهَا ، قَالَ : مَا أَدْرِي أَرَجُلانِ ، أَمْ ثَلاثَةٌ ، فَدَخَلُوا عَلَى النَّبِيِّ ﷺ ، فَقَالَ : إِنَّهَا رُفِعَتْ فِي قُرْآنٍ رُفِعَ",
+    "no_inbook": 5816,
+    "page_no": 1019,
+    "takhrij": 36302809,
+    "taraf_nass": "كانت معي سورة فذهبت لأقرأها فما أقدر عليها فقال له آخر وأنا أيضا كانت معي فما قدرت عليها قال ما أدري أرجلان أم ثلاثة فدخلوا على النبي صلى الله عليه وسلم فقال إنها رفعت في قرآن رفع",
+    "type": "مرفوع",
+    "type_no": 1
+  },
+  "stratum": {
+    "collection_kind": "مصنفات وجوامع",
+    "era": "through_250",
+    "size": "one"
+  },
+  "text_attribution": [
+    {
+      "attrib_basis": "single",
+      "attrib_chains": [
+        256036
+      ],
+      "chains": [
+        256036
+      ],
+      "chains_aligned": [
+        true
+      ],
+      "designated_rawi": null,
+      "designation": null,
+      "kind": "full",
+      "meeting_rawi": null,
+      "raw": " ، أَنَّ رَجُلا جَاءَ إِلَى النَّبِيِّ ﷺ حِينَ أَصْبَحَ ، فَقَالَ : إِنَّهَا كَانَتْ مَعِي سُورَةٌ ، فَذَهَبْتُ لأَقْرَأَهَا فَمَا أَقْدِرُ عَلَيْهَا ، فَقَالَ لَهُ آخَرُ : وَأَنَا أَيْضًا كَانَتْ مَعِي فَمَا قَدَرْتُ عَلَيْهَا ، قَالَ : مَا أَدْرِي أَرَجُلانِ ، أَمْ ثَلاثَةٌ ، فَدَخَلُوا عَلَى النَّبِيِّ ﷺ ، فَقَالَ : إِنَّهَا رُفِعَتْ فِي قُرْآنٍ رُفِعَ",
+      "ref_target": null,
+      "seg_end": 390,
+      "seg_start": 33,
+      "segments": "[[\"formula\", 36, 41], [\"frame\", 42, 71], [\"blessing\", 72, 73], [\"frame\", 74, 339], [\"blessing\", 340, 341], [\"frame\", 344, 351], [\"quoted\", 354, 390]]",
+      "version_id": 21525600
+    }
+  ]
+}

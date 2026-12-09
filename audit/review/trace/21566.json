@@ -1,0 +1,441 @@
+{
+  "bundle": {
+    "edges": [
+      {
+        "book_ids": [
+          36
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 21566,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          207287
+        ],
+        "threshold_mask": 15,
+        "u": "P",
+        "v": "r720",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          36
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 21566,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          207287
+        ],
+        "threshold_mask": 15,
+        "u": "c98",
+        "v": "b36",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          36
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 21566,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          207287
+        ],
+        "threshold_mask": 15,
+        "u": "r1003",
+        "v": "r6652",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "نا"
+        ],
+        "words_raw": [
+          "نَا"
+        ]
+      },
+      {
+        "book_ids": [
+          36
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 21566,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          207287
+        ],
+        "threshold_mask": 15,
+        "u": "r4574",
+        "v": "r1003",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ"
+        ]
+      },
+      {
+        "book_ids": [
+          36
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 21566,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          207287
+        ],
+        "threshold_mask": 15,
+        "u": "r6652",
+        "v": "c98",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          36
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 21566,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          207287
+        ],
+        "threshold_mask": 15,
+        "u": "r720",
+        "v": "r4574",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 21566,
+        "in_bypass": false,
+        "kind": "prophet",
+        "layer": 0,
+        "layer_source": "fixed",
+        "narrator_role": false,
+        "node": "P",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 36,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 21566,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 12,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b36",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 98,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": true,
+        "group_id": 21566,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 11,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c98",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": true,
+        "group_id": 21566,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 8,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r1003",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 1003,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": true,
+        "group_id": 21566,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 4,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r4574",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 4574,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": true,
+        "group_id": 21566,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 10,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r6652",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 6652,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": true,
+        "group_id": 21566,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 1,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r720",
+        "on_path": true,
+        "ordinal": 12,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 720,
+        "single_strand": true
+      }
+    ]
+  },
+  "chains": [
+    {
+      "book_id": 36,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 167302,
+      "rawis": [
+        6652,
+        1003,
+        4574,
+        720
+      ],
+      "sanad_id": 207287,
+      "unnamed_companion": false
+    }
+  ],
+  "item_id": "21566",
+  "kind": "trace",
+  "narrator_mentions": [
+    {
+      "name": "مؤمل بن هشام",
+      "nickname": "مؤمل بن هشام اليشكري",
+      "rawi_id": 6652,
+      "seq": 0,
+      "start": 11,
+      "stop": 20,
+      "text": "مُؤَمَّلٌ"
+    },
+    {
+      "name": "إسماعيل بن إبراهيم بن مقسم",
+      "nickname": "إسماعيل بن علية الأسدي",
+      "rawi_id": 1003,
+      "seq": 1,
+      "start": 27,
+      "stop": 39,
+      "text": "إِسْمَاعِيلُ"
+    },
+    {
+      "name": "عبد العزيز بن صهيب",
+      "nickname": "عبد العزيز بن صهيب البناني",
+      "rawi_id": 4574,
+      "seq": 2,
+      "start": 47,
+      "stop": 78,
+      "text": "عَبْدِ الْعَزِيزِ بْنِ صُهَيْبٍ"
+    },
+    {
+      "name": "أنس بن مالك بن النضر بن ضمضم بن زيد بن حرام",
+      "nickname": "أنس بن مالك الأنصاري",
+      "rawi_id": 720,
+      "seq": 3,
+      "start": 86,
+      "stop": 105,
+      "text": "أَنَسِ بْنِ مَالِكٍ"
+    }
+  ],
+  "network_measures": {
+    "common_links": [],
+    "cut_set_all": [
+      "r720"
+    ],
+    "cut_vertices": [
+      "r720",
+      "r4574",
+      "r1003",
+      "r6652",
+      "c98"
+    ],
+    "disjoint_routes_all": "[[\"P\", \"r720\", \"r4574\", \"r1003\", \"r6652\", \"c98\", \"b36\"]]",
+    "group_id": 21566,
+    "kappa_above_matruk": 1,
+    "kappa_all": 1,
+    "kappa_saduq_up": 1,
+    "kappa_thiqa_up": 1,
+    "n_chains": 1,
+    "n_edges": 6,
+    "n_nodes": 7
+  },
+  "node_verdict": null,
+  "provenance": {
+    "attribution": "out/texts.parquet",
+    "chains": "sanads/sanad_rawis",
+    "graph": "out/bundles",
+    "mentions": "hadith_rawis/rawis",
+    "node_verdict": "out/wording2",
+    "record": "hadiths",
+    "statistics": "out/records.parquet"
+  },
+  "raw_record": {
+    "author_death_year": 292,
+    "author_name": "أبو بكر البزار",
+    "book_id": 36,
+    "book_title": "البحر الزخار بمسند البزار 10-13",
+    "group_id": 21566,
+    "id": 167302,
+    "matn": "صحيح",
+    "matn_end": 173,
+    "matn_no": 0,
+    "matn_start": 140,
+    "nass": "حَدَّثَنَا مُؤَمَّلٌ ، نَا إِسْمَاعِيلُ ، عَنْ عَبْدِ الْعَزِيزِ بْنِ صُهَيْبٍ ، عَنْ أَنَسِ بْنِ مَالِكٍ ، قَالَ : كَانَ رَسُولُ اللَّهِ ﷺ يُؤَخِّرُ الصَّلاةَ وَيُكْمِلُهَا",
+    "no_inbook": 1917,
+    "page_no": 587,
+    "takhrij": 55869011,
+    "taraf_nass": "يؤخر الصلاة ويكملها",
+    "type": "مرفوع",
+    "type_no": 1
+  },
+  "stratum": {
+    "collection_kind": "مسانيد",
+    "era": "251_to_350",
+    "size": "one"
+  },
+  "text_attribution": [
+    {
+      "attrib_basis": "single",
+      "attrib_chains": [
+        207287
+      ],
+      "chains": [
+        207287
+      ],
+      "chains_aligned": [
+        true
+      ],
+      "designated_rawi": null,
+      "designation": null,
+      "kind": "full",
+      "meeting_rawi": null,
+      "raw": " ، قَالَ : كَانَ رَسُولُ اللَّهِ ﷺ يُؤَخِّرُ الصَّلاةَ وَيُكْمِلُهَا",
+      "ref_target": null,
+      "seg_end": 173,
+      "seg_start": 105,
+      "segments": "[[\"formula\", 108, 113], [\"frame\", 116, 137], [\"blessing\", 138, 139], [\"frame\", 140, 173]]",
+      "version_id": 16730200
+    }
+  ]
+}

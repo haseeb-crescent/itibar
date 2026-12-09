@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "8",
+      "citation": "[تقريب التهذيب (ص ٥١٩)](https://shamela.ws/book/8609/445)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ضعيف اختلط بآخرة",
+      "match": "",
+      "narrator": "المثنى بن الصباح",
+      "observable": "True",
+      "quote": "٦٤٧١- المثنى ابن الصباح بالمهملة والموحدة الثقيلة اليماني الأبناوي بفتح الهمزة وسكون الموحدة بعدها نون أبو عبد الله أو أبو يحيى نزيل مكة ضعيف اختلط بأخرة وكان عابدا من كبار السابعة مات سنة تسع وأربعين د ت ق",
+      "rawi_id": "1619",
+      "region": "",
+      "rule_id": "1619:ikhtilat_before:1",
+      "seed": "has_ikhtilat ightibat label",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٦٤٧١- المثنى ابن الصباح بالمهملة والموحدة الثقيلة اليماني الأبناوي بفتح الهمزة وسكون الموحدة بعدها نون أبو عبد الله أو أبو يحيى نزيل مكة ضعيف اختلط بأخرة وكان عابدا من كبار السابعة مات سنة تسع وأربعين د ت ق",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٥١٩)](https://shamela.ws/book/8609/445)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٦٤٧١- المثنى ابن الصباح بالمهملة والموحدة الثقيلة اليماني الأبناوي بفتح الهمزة وسكون الموحدة بعدها نون أبو عبد الله أو أبو يحيى نزيل مكة ضعيف اختلط بأخرة وكان عابدا من كبار السابعة مات سنة تسع وأربعين د ت ق",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "1619:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٥١٩)](https://shamela.ws/book/8609/445)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "المثنى بن الصباح",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٦٤٧١- المثنى ابن الصباح بالمهملة والموحدة الثقيلة اليماني الأبناوي بفتح الهمزة وسكون الموحدة بعدها نون أبو عبد الله أو أبو يحيى نزيل مكة ضعيف اختلط بأخرة وكان عابدا من كبار السابعة مات سنة تسع وأربعين د ت ق",
+    "rawi_id": "1619",
+    "region": "",
+    "rule_id": "1619:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

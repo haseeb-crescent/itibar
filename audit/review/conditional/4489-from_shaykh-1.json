@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ٣٥٠)](https://shamela.ws/book/8609/276)",
+      "condition": "ابيه",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "from_shaykh",
+      "label": "ثقة تكلموا في روايته عن أبيه لصغره",
+      "match": "; unmatched: ابيه",
+      "narrator": "عبد الرحمن بن معقل المزني",
+      "observable": "True",
+      "quote": "٤٠١٢- عبد الرحمن ابن معقل ابن مقرن المزني أبو عاصم الكوفي ثقة تكلموا في روايته عن أبيه لصغره ووهم من ذكره في الصحابة إنما هو من الثالثة د",
+      "rawi_id": "4489",
+      "region": "",
+      "rule_id": "4489:from_shaykh:1",
+      "seed": "label",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "",
+      "why_review": "no name matched"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٣٥٠)](https://shamela.ws/book/8609/276)",
+    "condition": "ابيه",
+    "condition_ids": "",
+    "quote": "٤٠١٢- عبد الرحمن ابن معقل ابن مقرن المزني أبو عاصم الكوفي ثقة تكلموا في روايته عن أبيه لصغره ووهم من ذكره في الصحابة إنما هو من الثالثة د",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "4489:from_shaykh:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٣٥٠)](https://shamela.ws/book/8609/276)",
+    "condition": "ابيه",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "from_shaykh",
+    "narrator": "عبد الرحمن بن معقل المزني",
+    "note": "no name matched",
+    "observable": "True",
+    "quote": "٤٠١٢- عبد الرحمن ابن معقل ابن مقرن المزني أبو عاصم الكوفي ثقة تكلموا في روايته عن أبيه لصغره ووهم من ذكره في الصحابة إنما هو من الثالثة د",
+    "rawi_id": "4489",
+    "region": "",
+    "rule_id": "4489:from_shaykh:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

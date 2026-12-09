@@ -2302,3 +2302,47 @@ score only complete chains (hides abstention and missing links); tune against th
 
 The 300 end-to-end traces use a salted deterministic sample across collection kind, bundle size
 and era. *Alternative:* choose familiar reports, which can overrepresent well-attested cases.
+
+**D186. The Shamela witness and source scope.** Use Shamela 11385, the second edition
+edited by ʿAbd al-Ṣamad Sharaf al-Dīn (al-Maktab al-Islāmī and al-Dār al-Qayyima,
+1403 AH / 1983). Scoped MCP title and edition searches only returned this copy.
+Commit the body with edition page and Shamela navigation from the public MCP.
+Require a contiguous traversal through the colophon and retain the exact Arabic
+page text. Use the musnad and transmitter headings to expand names and record the
+pages that supplied the expansion. Keep corrections of another index, explicit
+additions and references visible. Al-Mizzī's «ومن الأوهام» reports what another
+index got wrong, so it is not his chain for a comparison (for example, entry 960
+points to 1247). *Alternatives:* obtain another edition outside Shamela, which the
+brief excludes for this fetch, or count a route al-Mizzī explicitly rejects as his.
+
+**D187. Match occurrences by text before comparing chains.** Search only the named
+book. Rank the incipit against raw record wording, then use the written names and
+compatible topic title as supporting evidence. Preserve the location printed by
+al-Mizzī. The upstream table has no direct mapping to his chapter numbering, so
+subject headings alone cannot establish a correspondence. Leave tied matches
+unmapped, and retain every in-scope occurrence and record for the coverage
+denominators. A matched report may have more than one possible route. Compare in
+the compiler-to-speaker order and retain the candidates and source receipts for
+review. Scratch corrections require a cited occurrence and a replacement route.
+*Alternatives:* use the corpus's narrator IDs to select the record, or equate its
+record number with the classical chapter number.
+
+**D188. Supplemental chains are isolated from the corpus network.** Read raw
+transmission formulas, using the source's text boundaries where available.
+Keep the Arabic span of every mention. Score ordered narrator candidates using the
+source's observed adjacencies, compiler teachers, chronology, generations and
+regions. Decode the best whole-route score and retain the best alternative at each
+position to measure the margin. Empty or unresolved chains still have a row and
+an explicit reason. Use negative supplemental sanad IDs so source IDs and the
+new layer can coexist. D132 uses the inferred routes and ignores unresolved
+positions as possible meeting narrators. *Alternatives:* pick the most frequent
+narrator independently in every position, silently substitute unverified IDs,
+or feed inferred routes into the committed analysis.
+
+**D189. Review provenance.** A `two_family` row passes through the existing
+confirmed-row readers and survives list regeneration. Only adjudication after
+both independent runs can write that status. Preserve `human` for human review.
+The Codex pass uses direct Arabic comparisons and evidence checks of the graphs,
+text spans and node calculations. An evidence gap stays `unclear`. It is not an
+adjudicated row. *Alternatives:* let artificial consensus masquerade as human
+confirmation, or let one family's judgment change the measured corpus.

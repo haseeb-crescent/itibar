@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "5",
+      "citation": "[تقريب التهذيب (ص ٤٣٤)](https://shamela.ws/book/8609/360)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "صدوق رمي بالقدر",
+      "match": "",
+      "narrator": "العلاء بن الحارث الحضرمي",
+      "observable": "True",
+      "quote": "٥٢٣٠- العلاء ابن الحارث ابن عبد الوارث الحضرمي أبو وهب الدمشقي صدوق فقيه لكن رمي بالقدر وقد اختلط من الخامسة مات سنة ست وثلاثين وهو ابن سبعين سنة م ٤",
+      "rawi_id": "1512",
+      "region": "",
+      "rule_id": "1512:ikhtilat_after:1",
+      "seed": "has_ikhtilat ightibat",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٥٢٣٠- العلاء ابن الحارث ابن عبد الوارث الحضرمي أبو وهب الدمشقي صدوق فقيه لكن رمي بالقدر وقد اختلط من الخامسة مات سنة ست وثلاثين وهو ابن سبعين سنة م ٤",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٤٣٤)](https://shamela.ws/book/8609/360)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "٥٢٣٠- العلاء ابن الحارث ابن عبد الوارث الحضرمي أبو وهب الدمشقي صدوق فقيه لكن رمي بالقدر وقد اختلط من الخامسة مات سنة ست وثلاثين وهو ابن سبعين سنة م ٤",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "1512:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٤٣٤)](https://shamela.ws/book/8609/360)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "العلاء بن الحارث الحضرمي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٥٢٣٠- العلاء ابن الحارث ابن عبد الوارث الحضرمي أبو وهب الدمشقي صدوق فقيه لكن رمي بالقدر وقد اختلط من الخامسة مات سنة ست وثلاثين وهو ابن سبعين سنة م ٤",
+    "rawi_id": "1512",
+    "region": "",
+    "rule_id": "1512:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

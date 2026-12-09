@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ٤٢٣)](https://shamela.ws/book/8609/349)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ثقة مكثر",
+      "match": "",
+      "narrator": "أبو إسحاق السبيعي",
+      "observable": "True",
+      "quote": "٥٠٦٥- عمرو ابن عبد الله ابن عبيد ويقال علي ويقال ابن أبي شعيرة الهمداني أبو إسحاق السبيعي بفتح المهملة وكسر الموحدة ثقة مكثر عابد من الثالثة اختلط بأخرة مات سنة تسع وعشرين ومائة وقيل قبل ذلك ع",
+      "rawi_id": "6155",
+      "region": "",
+      "rule_id": "6155:ikhtilat_before:1",
+      "seed": "alai brief has_ikhtilat ightibat residue_table",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٥٠٦٥- عمرو ابن عبد الله ابن عبيد ويقال علي ويقال ابن أبي شعيرة الهمداني أبو إسحاق السبيعي بفتح المهملة وكسر الموحدة ثقة مكثر عابد من الثالثة اختلط بأخرة مات سنة تسع وعشرين ومائة وقيل قبل ذلك ع",
+      "why_review": "no student documented as hearing before; no student list found; Tahrir disputes the ikhtilat; al-Alai: first category (the confusion did him no harm)"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٤٢٣)](https://shamela.ws/book/8609/349)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٥٠٦٥- عمرو ابن عبد الله ابن عبيد ويقال علي ويقال ابن أبي شعيرة الهمداني أبو إسحاق السبيعي بفتح المهملة وكسر الموحدة ثقة مكثر عابد من الثالثة اختلط بأخرة مات سنة تسع وعشرين ومائة وقيل قبل ذلك ع",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "6155:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٤٢٣)](https://shamela.ws/book/8609/349)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "أبو إسحاق السبيعي",
+    "note": "no student documented as hearing before; no student list found; Tahrir disputes the ikhtilat; al-Alai: first category (the confusion did him no harm)",
+    "observable": "True",
+    "quote": "٥٠٦٥- عمرو ابن عبد الله ابن عبيد ويقال علي ويقال ابن أبي شعيرة الهمداني أبو إسحاق السبيعي بفتح المهملة وكسر الموحدة ثقة مكثر عابد من الثالثة اختلط بأخرة مات سنة تسع وعشرين ومائة وقيل قبل ذلك ع",
+    "rawi_id": "6155",
+    "region": "",
+    "rule_id": "6155:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

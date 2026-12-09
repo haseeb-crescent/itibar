@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "2",
+      "citation": "",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "ثقة ثبت",
+      "match": "",
+      "narrator": "عفان بن مسلم الباهلي",
+      "observable": "True",
+      "quote": "",
+      "rawi_id": "5653",
+      "region": "",
+      "rule_id": "5653:ikhtilat_after:1",
+      "seed": "alai",
+      "source_book": "",
+      "stated_in_entry": "",
+      "why_review": "no ikhtilat in the Taqrib/Tahrir entry; no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "",
+    "region": "",
+    "source_book": ""
+  },
+  "item_id": "5653:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "عفان بن مسلم الباهلي",
+    "note": "no ikhtilat in the Taqrib/Tahrir entry; no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)",
+    "observable": "True",
+    "quote": "",
+    "rawi_id": "5653",
+    "region": "",
+    "rule_id": "5653:ikhtilat_after:1",
+    "source_book": "",
+    "status": "needs_review"
+  }
+}

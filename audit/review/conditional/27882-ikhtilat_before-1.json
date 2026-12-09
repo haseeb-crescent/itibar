@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "4",
+      "citation": "",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "صدوق حسن الحديث",
+      "match": "",
+      "narrator": "محمد بن القاسم العماري",
+      "observable": "True",
+      "quote": "",
+      "rawi_id": "27882",
+      "region": "",
+      "rule_id": "27882:ikhtilat_before:1",
+      "seed": "has_ikhtilat",
+      "source_book": "",
+      "stated_in_entry": "",
+      "why_review": "no ikhtilat in the Taqrib/Tahrir entry (no entry identified); no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "",
+    "region": "",
+    "source_book": ""
+  },
+  "item_id": "27882:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "محمد بن القاسم العماري",
+    "note": "no ikhtilat in the Taqrib/Tahrir entry (no entry identified); no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "",
+    "rawi_id": "27882",
+    "region": "",
+    "rule_id": "27882:ikhtilat_before:1",
+    "source_book": "",
+    "status": "needs_review"
+  }
+}

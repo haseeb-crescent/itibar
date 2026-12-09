@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "2",
+      "citation": "[تقريب التهذيب (ص ٢٣٨)](https://shamela.ws/book/8609/164)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ثقة إمام لكنه اختلط في آخر عمره",
+      "match": "",
+      "narrator": "سعيد بن عبد العزيز التنوخي",
+      "observable": "True",
+      "quote": "٢٣٥٨- سعيد ابن عبد العزيز التنوخي الدمشقي ثقة إمام سواه أحمد بالأوزاعي وقدمه أبو مسهر لكنه اختلط في آخر أمره من السابعة مات سنة سبع وستين وقيل بعدها وله بضع وسبعون بخ م ٤",
+      "rawi_id": "3362",
+      "region": "",
+      "rule_id": "3362:ikhtilat_before:1",
+      "seed": "has_ikhtilat ightibat kawakib label",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٢٣٥٨- سعيد ابن عبد العزيز التنوخي الدمشقي ثقة إمام سواه أحمد بالأوزاعي وقدمه أبو مسهر لكنه اختلط في آخر أمره من السابعة مات سنة سبع وستين وقيل بعدها وله بضع وسبعون بخ م ٤",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٢٣٨)](https://shamela.ws/book/8609/164)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٢٣٥٨- سعيد ابن عبد العزيز التنوخي الدمشقي ثقة إمام سواه أحمد بالأوزاعي وقدمه أبو مسهر لكنه اختلط في آخر أمره من السابعة مات سنة سبع وستين وقيل بعدها وله بضع وسبعون بخ م ٤",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "3362:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٢٣٨)](https://shamela.ws/book/8609/164)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "سعيد بن عبد العزيز التنوخي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٢٣٥٨- سعيد ابن عبد العزيز التنوخي الدمشقي ثقة إمام سواه أحمد بالأوزاعي وقدمه أبو مسهر لكنه اختلط في آخر أمره من السابعة مات سنة سبع وستين وقيل بعدها وله بضع وسبعون بخ م ٤",
+    "rawi_id": "3362",
+    "region": "",
+    "rule_id": "3362:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

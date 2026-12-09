@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "8",
+      "citation": "[تقريب التهذيب (ص ٢٩١)](https://shamela.ws/book/8609/217)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ضعيف الحديث",
+      "match": "",
+      "narrator": "عباد بن منصور الناجي",
+      "observable": "True",
+      "quote": "٣١٤٢- عباد ابن منصور الناجي بالنون والجيم أبو سلمة البصري القاضي بها صدوق رمي بالقدر وكان يدلس وتغير بأخرة من السادسة مات سنة اثنتين وخمسين خت ٤",
+      "rawi_id": "4147",
+      "region": "",
+      "rule_id": "4147:ikhtilat_before:1",
+      "seed": "has_ikhtilat ightibat",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٣١٤٢- عباد ابن منصور الناجي بالنون والجيم أبو سلمة البصري القاضي بها صدوق رمي بالقدر وكان يدلس وتغير بأخرة من السادسة مات سنة اثنتين وخمسين خت ٤",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٢٩١)](https://shamela.ws/book/8609/217)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٣١٤٢- عباد ابن منصور الناجي بالنون والجيم أبو سلمة البصري القاضي بها صدوق رمي بالقدر وكان يدلس وتغير بأخرة من السادسة مات سنة اثنتين وخمسين خت ٤",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "4147:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٢٩١)](https://shamela.ws/book/8609/217)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "عباد بن منصور الناجي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٣١٤٢- عباد ابن منصور الناجي بالنون والجيم أبو سلمة البصري القاضي بها صدوق رمي بالقدر وكان يدلس وتغير بأخرة من السادسة مات سنة اثنتين وخمسين خت ٤",
+    "rawi_id": "4147",
+    "region": "",
+    "rule_id": "4147:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

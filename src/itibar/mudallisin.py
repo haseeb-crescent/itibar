@@ -8,7 +8,7 @@ and joined to rawis.
           names (pages 58-66) is not Ibn Hajar's and is left out
   match   deterministic name matching to rawis -> lists/mudallisin_candidates.csv (top 5
           per entry with every score feature) and lists/mudallisin_confirmed.csv (auto
-          rows rewritten; human rows kept exactly as the user left them)
+          rows rewritten; human and two-family rows preserved)
 
 The tiers, in Ibn Hajar's words (introduction, printed pp. 13-14):
   1  من لم يوصف بذلك الا نادرا
@@ -308,12 +308,12 @@ def write_match(cands: list[dict]) -> tuple[Path, Path]:
         w = csv.DictWriter(f, fieldnames=CAND_FIELDS)
         w.writeheader()
         w.writerows(cands)
-    human: list[dict] = []
+    reviewed: list[dict] = []
     if CONF_PATH.exists():
         with open(CONF_PATH, encoding="utf-8") as f:
-            human = [r for r in csv.DictReader(f) if r.get("confirmed_by") == "human"]
-    hk = {int(r["number"]) for r in human}
-    rows = [r for r in auto_rows(cands) if int(r["number"]) not in hk] + human
+            reviewed = [r for r in csv.DictReader(f) if r.get("confirmed_by") in ("human", "two_family")]
+    hk = {int(r["number"]) for r in reviewed}
+    rows = [r for r in auto_rows(cands) if int(r["number"]) not in hk] + reviewed
     rows.sort(key=lambda r: (int(r["number"]), str(r["rawi_id"])))
     with open(CONF_PATH, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=CONF_FIELDS)
@@ -332,7 +332,7 @@ def confirmed_tiers(path: Path | None = None) -> dict[int, int]:
         return out
     with open(path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r.get("status") not in ("auto", "human") and r.get("confirmed_by") not in ("auto", "human"):
+            if r.get("status") not in ("auto", "human", "two_family") and r.get("confirmed_by") not in ("auto", "human", "two_family"):
                 continue
             if not r.get("rawi_id"):
                 continue

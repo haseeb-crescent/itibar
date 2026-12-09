@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "5",
+      "citation": "[تقريب التهذيب (ص ٣٣٧)](https://shamela.ws/book/8609/263)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "level:4",
+      "kind": "ikhtilat_before",
+      "label": "صدوق يخطئ اختلط ورمي بالقدر",
+      "match": "",
+      "narrator": "عبد الرحمن بن ثابت العنسي",
+      "observable": "True",
+      "quote": "٣٨٢٠- عبد الرحمن ابن ثابت ابن ثوبان العنسي بالنون الدمشقي الزاهد صدوق يخطىء ورمي بالقدر وتغير بأخرة من السابعة مات سنة خمس وستين وهو ابن تسعين سنة بخ ٤",
+      "rawi_id": "4327",
+      "region": "",
+      "rule_id": "4327:ikhtilat_before:1",
+      "seed": "has_ikhtilat label",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٣٨٢٠- عبد الرحمن ابن ثابت ابن ثوبان العنسي بالنون الدمشقي الزاهد صدوق يخطىء ورمي بالقدر وتغير بأخرة من السابعة مات سنة خمس وستين وهو ابن تسعين سنة بخ ٤",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٣٣٧)](https://shamela.ws/book/8609/263)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٣٨٢٠- عبد الرحمن ابن ثابت ابن ثوبان العنسي بالنون الدمشقي الزاهد صدوق يخطىء ورمي بالقدر وتغير بأخرة من السابعة مات سنة خمس وستين وهو ابن تسعين سنة بخ ٤",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "4327:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٣٣٧)](https://shamela.ws/book/8609/263)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "level:4",
+    "kind": "ikhtilat_before",
+    "narrator": "عبد الرحمن بن ثابت العنسي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٣٨٢٠- عبد الرحمن ابن ثابت ابن ثوبان العنسي بالنون الدمشقي الزاهد صدوق يخطىء ورمي بالقدر وتغير بأخرة من السابعة مات سنة خمس وستين وهو ابن تسعين سنة بخ ٤",
+    "rawi_id": "4327",
+    "region": "",
+    "rule_id": "4327:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}
