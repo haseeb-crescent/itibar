@@ -55,6 +55,8 @@ def test_tahdhib_kunya_nisba_nickname_and_women():
 
 def test_jarh_preserves_critical_quotes_and_lists():
     rows = dictionary_fixture(EDITIONS[1])
+    margin = next(row for row in rows if row.entry_number == 18)
+    assert margin.full_name == "أحمد بن برد الأنطاكي" and margin.page == 448
     salih = next(row for row in rows if row.entry_number == 1779)
     assert salih.full_name == "صالح بن صالح بن مسلم بن حي"
     assert salih.page == 1990 and "الجرح والتعديل" in salih.citation

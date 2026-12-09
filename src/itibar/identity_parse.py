@@ -24,7 +24,10 @@ _TAHDHIB_START = re.compile(
 )
 _DISTINCTION = re.compile(r"^\(?(?:تمييز(?: +وأما)?)\)?[ :–-]*|^وأما[ :–-]+")
 _OMISSION = re.compile(r"^(?:و?من الأوهام|وهم)[ :–-]*")
-_JARH_START = re.compile(rf"(?<!\S){_NUMBER}\)?[ \t]*[-–—:][ \t]*(?=[؀-ۿ.\[\n])")
+_JARH_START = re.compile(
+    rf"(?<!\S){_NUMBER}\)?(?:[ \t]*(?P<separator>[-–—:])[ \t]*|[ \t]+)"
+    rf"(?:\({NUM}+(?:[ \t]+[مك])?\)[ \t]*)*(?=[\u0600-\u06ff.\[\n])"
+)
 _CITATION_VOLUME = re.compile(r"\(\s*(\d+)\s*/")
 _NOTE = re.compile(rf"\(\s*{NUM}+(?:\s+[مك](?:\s+{NUM}+)?)?\s*\)|\s*[-–]\s*{NUM}+\s*\]")
 _LEADING_CODES = re.compile(r"^([^:\n]{1,35}):\s*")
@@ -361,6 +364,10 @@ def parse(edition: Edition, pages):
         origin = page
         events = []
         for m in start.finditer(text):
+            if edition.key == "jarh" and m["separator"] is None:
+                start_of_line = text.rfind("\n", 0, m.start()) + 1
+                if text[start_of_line:m.start()].strip() or re.match(r"(?:عن|قال|في|سنة|قبل|بعد)\b", text[m.end():]):
+                    continue
             if m["number"]:
                 number = int(m["number"])
                 if not number or (edition.key == "tahdhib" and number > 8045):
