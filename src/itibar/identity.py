@@ -52,11 +52,14 @@ def name_forms(name: str, variants: bool = True):
     for token in key[root:]:
         if token.startswith("ال") and len(token) >= 4:
             yield (*key[:root], token), "nisba"
-    if "بن" in key[1:]:
-        start = key.index("بن", 1) + 1
-        length = (2 if key[start] in _HEAD else 1) if start < len(key) else 0
-        if length:
-            yield ("بن", *key[start:start + length]), "patronymic"
+    lineage = key[root:] if key[:1] not in {("بن",), ("بنت",)} else key
+    for i, token in enumerate(lineage[:-1]):
+        if token not in {"بن", "بنت"}:
+            continue
+        end = i + (3 if lineage[i + 1] in {"ابو", "ام", "عبد"} else 2)
+        if end <= len(lineage):
+            yield lineage[i:end], "patronymic"
+
 
 
 class Dictionary:

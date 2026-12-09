@@ -123,3 +123,14 @@ def test_realistic_exclusion_keeps_other_group_members(tmp_path):
         pq.write_table(pa.table({"version_id": [1, 2, 3, 4, 5], "hadith_id": [1, 2, 3, 4, 5],
                                  "copy_of": [None, None, 1, 3, None]}), versions)
         assert realistic_exclusion(con, {1}, versions) == {1, 2, 3, 4}
+
+
+def test_lineage_keeps_grandfather_alias_separate_from_collateral_kin():
+    from itibar.chain_decode import name_key
+    from itibar.identity_parse import first_name
+
+    direct = "محمد بن عبد الرحمن بن المغيرة بن الحارث بن أبي ذئب"
+    uncle = first_name("أبو عبد الرحمن المدني خال ابن أبي ذئب")
+    short = name_key("ابن أبي ذئب")
+    assert short in dict(identity.name_forms(direct))
+    assert short not in dict(identity.name_forms(uncle))

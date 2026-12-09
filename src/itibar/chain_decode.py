@@ -30,6 +30,7 @@ COORD = re.compile(r"[,،]")
 def name_key(text: str) -> tuple[str, ...]:
     value = N.normalize_text(text)
     value = re.sub(r"\b(عبد(?=\S)|(?:ابو|ابي|ابا)(?=ال\S))", r"\1 ", value)
+    value = re.sub(r"(?<=[ء-ي]{2})(بنت?)(?=\s)", r" \1", value)
     canon = {"ابا": "ابو", "ابي": "ابو", "ابن": "بن"}
     return tuple(canon.get(word, word) for word in value.split())
 

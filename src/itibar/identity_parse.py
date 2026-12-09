@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from bisect import bisect_right
+from collections import Counter
 from dataclasses import dataclass, field
 import gzip
 import json
@@ -50,9 +51,10 @@ _TENS = {**{word: (i + 1) * 10 for i, word in enumerate(_TENS)},
 _HUNDREDS = {"مائة": 100, "مائه": 100, "مئة": 100, "مئه": 100, "ماية": 100, "مايه": 100,
              "مائتين": 200, "مئتين": 200, "مئتان": 200, "مائتان": 200, "مايتين": 200}
 _DATE_START = re.compile(r"\b(?:سنة|عام) +")
-_NAME_END = re.compile(r"[،,؛;.]|\s+(?=مولى|له صحبة|لها صحبة|من أهل|يقال|ويقال|وهو|وهي|كان|وكان|روى|روت|يروي|سمع|مات|توفي|حدث|قال|ذكر|لقي|أدرك|سكن|نزل|روى)\b")
+_NAME_END = re.compile(r"[،,؛;.]|\s+(?=(?:مولى|له صحبة|لها صحبة|من أهل|يقال|ويقال|وهو|وهي|كان|وكان|روى|روت|يروي|سمع|مات|توفي|حدث|قال|ذكر|لقي|أدرك|سكن|نزل|خال|خاله|أخو|أخوه|أخت|أخته|والد|صاحب)\b)")
 _KUNYA = re.compile(r"\b(?:أبو|أبي|أبا|ابو|ابى|ابي|أم|ام)\s+\S+(?:\s+\S+)?")
-_ALIAS = re.compile(r"\b(?:ويقال له|ويقال لها|يقال له|يقال لها|اسمه|اسمها|كنيته|كنيتها|لقبه|لقبها|المعروف ب|هو|هي)\b\s*[:：]?\s*")
+_ALIAS = re.compile(r"\b(?:(?:ويقال له|ويقال لها|يقال له|يقال لها|اسمه|اسمها|كنيته|كنيتها|لقبه|لقبها)\b|"
+                    r"(?:المعروف|الملقب|ويعرف) ب)\s*[:：]?\s*")
 _XREF = re.compile(r"\b(?:تقدم(?:ت|وا)?|سيأتي|يأتي|تأتي|تقدمت)\b")
 _CITY_NISBAS = {
     "المكي": "مكة", "المدني": "المدينة", "المديني": "المدينة", "الكوفي": "الكوفة",
@@ -236,6 +238,11 @@ class EntryBlock:
                     aliases.append((form, kind))
                     if self.number is None:
                         targets.append(form)
+        if self.number is None:
+            for clause in re.split(r"[.،]", name_text):
+                reference = re.search(r"\b(?:هو|هي)\s*:?\s*(.+)", clause)
+                if reference:
+                    targets.append(first_name(reference[1]))
         if label != name_text:
             targets.append(first_name(name_text.split(":", 1)[1]))
         indexed = self.number is None
@@ -330,6 +337,15 @@ def read_source(edition: Edition, directory=SOURCE):
 
 
 def parse(edition: Edition, pages):
+    repeats = Counter()
+    for entry in _parse(edition, pages):
+        repeats[entry.entry_id] += 1
+        if (repeat := repeats[entry.entry_id]) > 1:
+            entry.entry_id += f":r{repeat}"
+        yield entry
+
+
+def _parse(edition: Edition, pages):
     block = None
     section = "names"
     previous_text = None
