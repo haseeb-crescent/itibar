@@ -1,7 +1,7 @@
 # ʿIlal labels: the Claude pass
 
 This is the record of how the Claude family labelled the critics' case files (docs/prompts/ilal.md, step 2;
-DECISIONS D189). The session exported the cases in batches, gave each batch to a Sonnet subagent with the prompt
+DECISIONS D196). The session exported the cases in batches, gave each batch to a Sonnet subagent with the prompt
 below, imported what passed the gate, and read a sample of every batch. The Codex pass
 (docs/prompts/ilal_labels_codex.md) uses the same contract and the same export; it does not see these labels.
 
@@ -68,9 +68,9 @@ other's:
 - **The session's reading.** For every batch the session read one case, drawn at random, with its label: the case's
   closing lines against the label's disputes and verdicts. No sampled label contradicted its case. Where a subagent
   reported a hard case that looked like a fault of the text rather than of the label, the session read the case
-  itself. Reading the cases during the run is how the part breaks and the arranger's lines that D190 cuts were
+  itself. Reading the cases during the run is how the part breaks and the arranger's lines that D197 cuts were
   found.
-- **Re-keyed labels (D190).** After the run, the segmentation fix changed the texts of 92 cases. Their labels were
+- **Re-keyed labels (D197).** After the run, the segmentation fix changed the texts of 92 cases. Their labels were
   checked again against the new texts; all 92 passed the gate unchanged and took the new `source_sha`. No label was
   rewritten.
 - **Helper scripts.** Many subagents typed their labels as Python literals and used a small serialiser that copied

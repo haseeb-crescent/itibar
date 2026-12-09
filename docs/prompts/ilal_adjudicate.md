@@ -7,7 +7,7 @@ Two model families have labelled the 7,898 cases of the critics' case files unde
 
 A fresh Claude session, which saw neither labelling, reconciles them into the final labels
 (`labels/ilal/final/`). It checks the 60 gold cases field by field and reports the agreement (docs/prompts/ilal.md,
-step 2; DECISIONS D189).
+step 2; DECISIONS D196).
 
 Start it in a new Claude Code session, in a fresh worktree from main, once both label sets are on main. Paste
 everything below the line.

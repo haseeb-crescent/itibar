@@ -1,4 +1,4 @@
-"""Step 1: cut each work into cases, deterministically (DECISIONS D186).
+"""Step 1: cut each work into cases, deterministically (DECISIONS D193).
 
 A work's committed pages (ilal/source/<work>.jsonl) are read in order and split into lines. Within each section
 of the work (config/ilal.yaml `segment.<work>.sections`: a page range and how its cases are numbered), a case
@@ -16,7 +16,7 @@ next case or heading, across pages; its page is the Shamela page it starts on, w
 from the page's citation and, where the edition marks a printed page break inside the page («⦗٢٣⦘»), the last
 marker before the case.
 
-Two things the editions run into a case are not its text (DECISIONS D190). The end of a manuscript part (config
+Two things the editions run into a case are not its text (DECISIONS D197). The end of a manuscript part (config
 `part_break`): the copyist's colophon («تمَّ الجُزْءُ الثَّاني، يتلوه في الجزء الثالث: …», which quotes the opening
 of the next part), and the lines after it while they open the next part (a doxology, the basmala, the part's
 title); the colophon names the next case's narrators, so it must not be read as this case's. And, in al-Tirmidhī's
@@ -47,7 +47,7 @@ from itibar.ilal.text import NOTE_MARK, PAGE_MARK, ar_int, nfc, skel, skeleton
 
 CONFIG = paths.CONFIG_DIR / "ilal.yaml"
 CASES_DIR = paths.ROOT / "ilal" / "cases"
-VERSION = 2   # 2: part breaks and the arranger's lines are not case text (D190)
+VERSION = 2   # 2: part breaks and the arranger's lines are not case text (D197)
 
 _NUM = re.compile(r"^\s*\(?\s*([٠-٩0-9]{1,4})\s*(?:[-–]\s*([٠-٩0-9]{1,4})\s*[-–ـ_)]?|[-–ـ_)])\s*")
 _CITE = re.compile(r"\((?:(?P<vol>[٠-٩]+)\s*/\s*)?(?:ص\s*)?(?P<page>[٠-٩]+)\)\]")
@@ -176,7 +176,7 @@ def _opens(sk: str, prefixes: tuple[str, ...]) -> bool:
 
 
 def _is_arranger(text: str, prefixes: tuple[str, ...]) -> bool:
-    """An arranger's line (al-Tirmidhī's ʿIlal; D190): it opens with one of his heading words and has no
+    """An arranger's line (al-Tirmidhī's ʿIlal; D197): it opens with one of his heading words and has no
     transmission or question verb."""
     sk = skel(text)
     return bool(prefixes) and _opens(sk, prefixes) and not _NOT_HEADING.search(sk)
@@ -186,7 +186,7 @@ def _heading_lines(lines: list[Line], starts: set[int], max_words: int,
                    heading_starts: tuple[str, ...] = (), arranger: tuple[str, ...] = ()) -> set[int]:
     """Chapter headings: heading-like lines whose next non-blank line (on this page or the next) is a case start or
     another heading. Scanned bottom-up so a run of heading lines (a book title over a chapter title) is caught.
-    An arranger's line (D190) need not be short or unpunctuated, and a line with no letters (a printed page mark)
+    An arranger's line (D197) need not be short or unpunctuated, and a line with no letters (a printed page mark)
     after it counts as blank."""
     out: set[int] = set()
     for i in range(len(lines) - 1, -1, -1):
@@ -205,7 +205,7 @@ def _heading_lines(lines: list[Line], starts: set[int], max_words: int,
 
 @dataclass(frozen=True)
 class PartBreak:
-    """How a work's manuscript parts end (config `part_break`, D190); every prefix is matched on the skeleton."""
+    """How a work's manuscript parts end (config `part_break`, D197); every prefix is matched on the skeleton."""
     first: tuple[str, ...] = ()        # a line opening the end of a part (colophon, catchword)
     first_short: tuple[str, ...] = ()  # the same, but only on a line of at most `title_words` words
     then: tuple[str, ...] = ()         # lines after it that still belong to the break (doxology, basmala, title)
@@ -224,7 +224,7 @@ class PartBreak:
 
 
 def _drop_part_breaks(body: list[Line], pb: PartBreak, after: str = "") -> tuple[list[Line], int]:
-    """A case's lines without the end of a manuscript part (D190). A break opens at a line that opens with one of
+    """A case's lines without the end of a manuscript part (D197). A break opens at a line that opens with one of
     `first` (or `first_short`, on a short line): the colophon («آخر الجزء …», «تم الجزء …») or the catchword
     («يتلوه في الجزء الذي يليه: …», which quotes the opening of the next part). It runs on over the lines that
     have no letters or open with one of `then` (a doxology, the basmala, the copyist's note), the next part's

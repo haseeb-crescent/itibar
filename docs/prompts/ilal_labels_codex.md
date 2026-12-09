@@ -3,7 +3,7 @@
 The critics' case files (docs/prompts/ilal.md) turn four classical books of hadith criticism into an answer key:
 Ibn Abī Ḥātim's ʿIlal, al-Tirmidhī's al-ʿIlal al-kabīr, al-Dāraquṭnī's ʿIlal, and his Tatabbuʿ. The books are
 fetched from Shamela and cut into 7,898 cases (`ilal/cases/`). Each case is labelled by two model families
-under one contract (`labels/ilal/contract.md`, DECISIONS D187-D189). The label records:
+under one contract (`labels/ilal/contract.md`, DECISIONS D194-D196). The label records:
 - who asks and who answers;
 - the hadith;
 - the narrator whose students disagree (the pivot);

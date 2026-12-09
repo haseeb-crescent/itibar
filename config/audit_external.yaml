@@ -1,0 +1,21 @@
+# Registered before decoding the holdout or comparing corpus chains to al-Mizzī.
+holdout:
+  salt: itibar-chains-extra-v1
+  records_per_collection_kind: 512
+  high_confidence_link_precision_min: 0.95
+  high_confidence_link_precision_lower_95_min: 0.90
+  high_confidence_record_min: 100
+confidence:
+  high_margin_min: 3.0
+  medium_margin_min: 1.5
+  unresolved_margin_min: 1.5
+external:
+  mapping_review_salt: itibar-mizzi-map-v1
+  mapping_review_per_book: 30
+  mapping_precision_min: 0.95
+  mapping_coverage_min: 0.70
+  frequent_narrator_min: 1000
+  uncommon_narrator_max: 99
+review:
+  trace_salt: itibar-two-family-trace-v1
+  traces: 300

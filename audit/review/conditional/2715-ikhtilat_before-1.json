@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "5",
+      "citation": "[تحرير تقريب التهذيب (١/ ٣٦٠)](https://shamela.ws/book/127715/354)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "level:4",
+      "kind": "ikhtilat_before",
+      "label": "صدوق سيء الحفظ خلط بآخره ورمي بالإرجاء",
+      "match": "",
+      "narrator": "خصيف بن عبد الرحمن الجزري",
+      "observable": "True",
+      "quote": "١٧١٨ - خُصَيف، بالصّاد المهملة، مصغر، ابن عبد الرحمن الجزري، أبو عون: صدوق سيئ الحفظ، خلط بأخرة ورُمي بالإرجاء، من الخامسة مات سنة سبع وثلاثين، وقيل غير ذلك. ٤.",
+      "rawi_id": "2715",
+      "region": "",
+      "rule_id": "2715:ikhtilat_before:1",
+      "seed": "has_ikhtilat ightibat label",
+      "source_book": "تحرير تقريب التهذيب",
+      "stated_in_entry": "١٧١٨ - خُصَيف، بالصّاد المهملة، مصغر، ابن عبد الرحمن الجزري، أبو عون: صدوق سيئ الحفظ، خلط بأخرة ورُمي بالإرجاء، من الخامسة مات سنة سبع وثلاثين، وقيل غير ذلك. ٤.",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تحرير تقريب التهذيب (١/ ٣٦٠)](https://shamela.ws/book/127715/354)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "١٧١٨ - خُصَيف، بالصّاد المهملة، مصغر، ابن عبد الرحمن الجزري، أبو عون: صدوق سيئ الحفظ، خلط بأخرة ورُمي بالإرجاء، من الخامسة مات سنة سبع وثلاثين، وقيل غير ذلك. ٤.",
+    "region": "",
+    "source_book": "تحرير تقريب التهذيب"
+  },
+  "item_id": "2715:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تحرير تقريب التهذيب (١/ ٣٦٠)](https://shamela.ws/book/127715/354)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "level:4",
+    "kind": "ikhtilat_before",
+    "narrator": "خصيف بن عبد الرحمن الجزري",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "١٧١٨ - خُصَيف، بالصّاد المهملة، مصغر، ابن عبد الرحمن الجزري، أبو عون: صدوق سيئ الحفظ، خلط بأخرة ورُمي بالإرجاء، من الخامسة مات سنة سبع وثلاثين، وقيل غير ذلك. ٤.",
+    "rawi_id": "2715",
+    "region": "",
+    "rule_id": "2715:ikhtilat_before:1",
+    "source_book": "تحرير تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

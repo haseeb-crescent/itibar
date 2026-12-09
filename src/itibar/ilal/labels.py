@@ -1,4 +1,4 @@
-"""The ʿilal labels: pending exports, the gate, imports and agreement (step 2; DECISIONS D187-D189).
+"""The ʿilal labels: pending exports, the gate, imports and agreement (step 2; DECISIONS D194-D196).
 
 The contract is labels/ilal/contract.md. Label files:
 
@@ -375,7 +375,7 @@ def write_family(family: str, rows: dict[str, dict]) -> None:
 
 
 def labelled_cases() -> list[dict]:
-    """The cases that are labelled: every segmented case (the Ilzāmāt are not segmented; D186)."""
+    """The cases that are labelled: every segmented case (the Ilzāmāt are not segmented; D193)."""
     return segment.read_cases()
 
 

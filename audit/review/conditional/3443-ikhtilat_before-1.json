@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "2",
+      "citation": "[تقريب التهذيب (ص ٢٤٥)](https://shamela.ws/book/8609/171)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ثقة حافظ حجة",
+      "match": "",
+      "narrator": "سفيان بن عيينة الهلالي",
+      "observable": "True",
+      "quote": "٢٤٥١- سفيان ابن عيينة ابن أبي عمران ميمون الهلالي أبو محمد الكوفي ثم المكي ثقة حافظ فقيه إمام حجة إلا أنه تغير حفظه بأخرة وكان ربما دلس لكن عن الثقات من رؤوس الطبقة الثامنة وكان أثبت الناس في عمرو ابن دينار مات في رجب سنة ثمان وتسعين وله إحدى وتسعون سنة ع",
+      "rawi_id": "3443",
+      "region": "",
+      "rule_id": "3443:ikhtilat_before:1",
+      "seed": "alai has_ikhtilat ibn_rajab ightibat kawakib",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٢٤٥١- سفيان ابن عيينة ابن أبي عمران ميمون الهلالي أبو محمد الكوفي ثم المكي ثقة حافظ فقيه إمام حجة إلا أنه تغير حفظه بأخرة وكان ربما دلس لكن عن الثقات من رؤوس الطبقة الثامنة وكان أثبت الناس في عمرو ابن دينار مات في رجب سنة ثمان وتسعين وله إحدى وتسعون سنة ع",
+      "why_review": "no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٢٤٥)](https://shamela.ws/book/8609/171)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٢٤٥١- سفيان ابن عيينة ابن أبي عمران ميمون الهلالي أبو محمد الكوفي ثم المكي ثقة حافظ فقيه إمام حجة إلا أنه تغير حفظه بأخرة وكان ربما دلس لكن عن الثقات من رؤوس الطبقة الثامنة وكان أثبت الناس في عمرو ابن دينار مات في رجب سنة ثمان وتسعين وله إحدى وتسعون سنة ع",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "3443:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٢٤٥)](https://shamela.ws/book/8609/171)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "سفيان بن عيينة الهلالي",
+    "note": "no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)",
+    "observable": "True",
+    "quote": "٢٤٥١- سفيان ابن عيينة ابن أبي عمران ميمون الهلالي أبو محمد الكوفي ثم المكي ثقة حافظ فقيه إمام حجة إلا أنه تغير حفظه بأخرة وكان ربما دلس لكن عن الثقات من رؤوس الطبقة الثامنة وكان أثبت الناس في عمرو ابن دينار مات في رجب سنة ثمان وتسعين وله إحدى وتسعون سنة ع",
+    "rawi_id": "3443",
+    "region": "",
+    "rule_id": "3443:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

@@ -1,0 +1,826 @@
+{
+  "bundle": {
+    "edges": [
+      {
+        "book_ids": [
+          274,
+          274,
+          274
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 20488,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          452150,
+          452151,
+          452152
+        ],
+        "threshold_mask": 1,
+        "u": "c188",
+        "v": "b274",
+        "word_classes": [
+          null,
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          274
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 20488,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          452150
+        ],
+        "threshold_mask": 0,
+        "u": "g452150.4",
+        "v": "r838",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          274
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 20488,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          452151
+        ],
+        "threshold_mask": 0,
+        "u": "g452151.4",
+        "v": "r6796",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          274
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 20488,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          452152
+        ],
+        "threshold_mask": 0,
+        "u": "g452152.4",
+        "v": "r8531",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          274
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 20488,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          452150
+        ],
+        "threshold_mask": 1,
+        "u": "r1490",
+        "v": "r30276",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثني"
+        ],
+        "words_raw": [
+          "حَدَّثَنِي"
+        ]
+      },
+      {
+        "book_ids": [
+          274
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 20488,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          452152
+        ],
+        "threshold_mask": 1,
+        "u": "r23421",
+        "v": "r30276",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "وحدثنا"
+        ],
+        "words_raw": [
+          "قَالَ وَحَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          274,
+          274,
+          274
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 20488,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          452150,
+          452151,
+          452152
+        ],
+        "threshold_mask": 1,
+        "u": "r29199",
+        "v": "c188",
+        "word_classes": [
+          null,
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          274,
+          274,
+          274
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 20488,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          452150,
+          452151,
+          452152
+        ],
+        "threshold_mask": 1,
+        "u": "r30276",
+        "v": "r29199",
+        "word_classes": [
+          "akhbarana",
+          "akhbarana",
+          "akhbarana"
+        ],
+        "words": [
+          "أخبرنا",
+          "أخبرنا",
+          "أخبرنا"
+        ],
+        "words_raw": [
+          "قَالَ أَخْبَرَنَا",
+          "قَالَ أَخْبَرَنَا",
+          "قَالَ أَخْبَرَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          274
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 20488,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          452151
+        ],
+        "threshold_mask": 1,
+        "u": "r6796",
+        "v": "r7768",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ"
+        ]
+      },
+      {
+        "book_ids": [
+          274
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 20488,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          452151
+        ],
+        "threshold_mask": 1,
+        "u": "r7768",
+        "v": "r30276",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "وأخبرنا"
+        ],
+        "words_raw": [
+          "قَالَ وَأَخْبَرَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          274
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 20488,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          452150
+        ],
+        "threshold_mask": 1,
+        "u": "r838",
+        "v": "r1490",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ"
+        ]
+      },
+      {
+        "book_ids": [
+          274
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 20488,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          452152
+        ],
+        "threshold_mask": 1,
+        "u": "r8531",
+        "v": "r23421",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "prophet",
+        "layer": 0,
+        "layer_source": "fixed",
+        "narrator_role": false,
+        "node": "P",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 274,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 12,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b274",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 188,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 11,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c188",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "gap",
+        "layer": 1,
+        "layer_source": "gap",
+        "narrator_role": false,
+        "node": "g452150.4",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30002,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "gap",
+        "layer": 1,
+        "layer_source": "gap",
+        "narrator_role": false,
+        "node": "g452151.4",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30002,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "gap",
+        "layer": 1,
+        "layer_source": "gap",
+        "narrator_role": false,
+        "node": "g452152.4",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30002,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 6,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r1490",
+        "on_path": false,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 1490,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 6,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r23421",
+        "on_path": false,
+        "ordinal": 7,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 23421,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 10,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r29199",
+        "on_path": false,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 29199,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 9,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r30276",
+        "on_path": false,
+        "ordinal": 2,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30276,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 5,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r6796",
+        "on_path": false,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 6796,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 7,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r7768",
+        "on_path": false,
+        "ordinal": 3,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 7768,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 3,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r838",
+        "on_path": false,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 838,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 20488,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 6,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r8531",
+        "on_path": false,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 8531,
+        "single_strand": false
+      }
+    ]
+  },
+  "chains": [
+    {
+      "book_id": 274,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": false,
+      "hadith_id": 520499,
+      "rawis": [
+        29199,
+        30276,
+        1490,
+        838,
+        30002
+      ],
+      "sanad_id": 452150,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 274,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": false,
+      "hadith_id": 520499,
+      "rawis": [
+        29199,
+        30276,
+        7768,
+        6796,
+        30002
+      ],
+      "sanad_id": 452151,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 274,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": false,
+      "hadith_id": 520499,
+      "rawis": [
+        29199,
+        30276,
+        23421,
+        8531,
+        30002
+      ],
+      "sanad_id": 452152,
+      "unnamed_companion": false
+    }
+  ],
+  "item_id": "20488",
+  "kind": "trace",
+  "narrator_mentions": [
+    {
+      "name": "محمد بن عمر بن واقد",
+      "nickname": "محمد بن عمر الواقدي",
+      "rawi_id": 30276,
+      "seq": 0,
+      "start": 20,
+      "stop": 68,
+      "text": "مُحَمَّدُ بْنُ عُمَرَ بْنِ وَاقِدٍ الأَسْلَمِيُّ"
+    },
+    {
+      "name": "ضحاك بن عثمان بن عبد الله بن خالد بن حزام بن خويلد بن أسد",
+      "nickname": "الضحاك بن عثمان الحزامي",
+      "rawi_id": 1490,
+      "seq": 1,
+      "start": 82,
+      "stop": 108,
+      "text": "الضَّحَّاكُ بْنُ عُثْمَانَ"
+    },
+    {
+      "name": "إبراهيم بن عبد الرحمن بن عبد الله بن أبي ربيعة ذي الرمحين",
+      "nickname": "إبراهيم بن عبد الله المخزومي",
+      "rawi_id": 838,
+      "seq": 2,
+      "start": 116,
+      "stop": 193,
+      "text": "إِبْرَاهِيمَ بْنِ عَبْدِ الرَّحْمَنِ بْنِ عَبْدِ اللَّهِ بْنِ أَبِي رَبِيعَةَ"
+    },
+    {
+      "name": "موسى بن محمد بن إبراهيم بن الحارث بن خالد بن صخر بن عامر بن كعب بن سعد بن تيم بن مرة",
+      "nickname": "موسى بن محمد القرشي",
+      "rawi_id": 7768,
+      "seq": 3,
+      "start": 218,
+      "stop": 270,
+      "text": "مُوسَى بْنُ مُحَمَّدِ بْنِ إِبْرَاهِيمَ التَّيْمِيُّ"
+    },
+    {
+      "name": "محمد بن إبراهيم بن الحارث بن خالد بن صخر بن عامر بن كعب بن سعد بن تيم بن مرة",
+      "nickname": "محمد بن إبراهيم القرشي",
+      "rawi_id": 6796,
+      "seq": 4,
+      "start": 278,
+      "stop": 285,
+      "text": "أَبِيهِ"
+    },
+    {
+      "name": "عبد الله بن يزيد بن عبد الله بن قسيط",
+      "nickname": "عبد الله بن يزيد الليثي",
+      "rawi_id": 23421,
+      "seq": 5,
+      "start": 309,
+      "stop": 349,
+      "text": "عَبْدُ اللَّهِ بْنُ يَزِيدَ الْهُذَلِيُّ"
+    },
+    {
+      "name": "يعقوب بن عتبة بن المغيرة بن أبي بن شريق بن عمرو بن وهب",
+      "nickname": "يعقوب بن عتبة الثقفي",
+      "rawi_id": 8531,
+      "seq": 6,
+      "start": 357,
+      "stop": 394,
+      "text": "يَعْقُوبَ بْنِ عُتْبَةَ الأَخْنَسِيِّ"
+    }
+  ],
+  "network_measures": {
+    "common_links": [],
+    "cut_set_all": [],
+    "cut_vertices": [],
+    "disjoint_routes_all": "[]",
+    "group_id": 20488,
+    "kappa_above_matruk": 0,
+    "kappa_all": 0,
+    "kappa_saduq_up": 0,
+    "kappa_thiqa_up": 0,
+    "n_chains": 3,
+    "n_edges": 12,
+    "n_nodes": 11
+  },
+  "node_verdict": null,
+  "provenance": {
+    "attribution": "out/texts.parquet",
+    "chains": "sanads/sanad_rawis",
+    "graph": "out/bundles",
+    "mentions": "hadith_rawis/rawis",
+    "node_verdict": "out/wording2",
+    "record": "hadiths",
+    "statistics": "out/records.parquet"
+  },
+  "raw_record": {
+    "author_death_year": 230,
+    "author_name": "محمد بن سعد الزهري",
+    "book_id": 274,
+    "book_title": "الطبقات الكبرى لابن سعد",
+    "group_id": 20488,
+    "id": 520499,
+    "matn": "متهم بالوضع",
+    "matn_end": 3821,
+    "matn_no": 4,
+    "matn_start": 3721,
+    "nass": "قَالَ : أَخْبَرَنَا مُحَمَّدُ بْنُ عُمَرَ بْنِ وَاقِدٍ الأَسْلَمِيُّ ، حَدَّثَنِي الضَّحَّاكُ بْنُ عُثْمَانَ ، عَنْ إِبْرَاهِيمَ بْنِ عَبْدِ الرَّحْمَنِ بْنِ عَبْدِ اللَّهِ بْنِ أَبِي رَبِيعَةَ ، قَالَ : وَأَخْبَرَنَا مُوسَى بْنُ مُحَمَّدِ بْنِ إِبْرَاهِيمَ التَّيْمِيُّ ، عَنْ أَبِيهِ ، قَالَ : وَحَدَّثَنَا عَبْدُ اللَّهِ بْنُ يَزِيدَ الْهُذَلِيُّ ، عَنْ يَعْقُوبَ بْنِ عُتْبَةَ الأَخْنَسِيِّ ، قَالَ : وَغَيْرَ هَؤُلاءِ أَيْضًا قَدْ حَدَّثَنِي بِبَعْضِ هَذَا الْحَدِيثِ ، قَالُوا : كَانَ سَبَبُ حَرْبِ الْفِجَارِ أَنَّ النُّعْمَانَ بْنَ الْمُنْذِرِ بَعَثَ بَلْطِيمَةً لَهُ إِلَى سُوقِ عُكَاظٍ لِلتِّجَارَةِ وَأَجَارَهَا لَهُ الرَّحَّالُ عُرْوَةُ بْنُ عُتْبَةَ بْنِ جَابِرِ بْنِ كِلابٍ ، فَنَزَلُوا عَلَى مَاءٍ ، يُقَالُ لَهُ : أُوَارَةُ ، فَوَثَبَ الْبَرَّاضُ بْنُ قَيْسٍ أَحَدُ بَنِي بَكْرِ بْنِ عَبْدِ مَنَاةَ بْنِ كِنَانَةَ ، وَكَانَ خَلِيعًا ، عَلَى عُرْوَةَ فَقَتَلَهُ وَهَرَبَ إِلَى خَيْبَرَ ، فَاسْتَخْفَى بِهَا ، وَلَقِيَ بِشْرَ بْنَ أَبِي خَازِمٍ الأَسَدِيَّ الشَّاعِرَ فَأَخْبَرَهُ الْخَبَرَ ، وَأَمَرَهُ أَنْ يُعْلِمَ ذَلِكَ عَبْدَ اللَّهِ بْنَ جُدْعَانَ ، وَهِشَامَ بْنَ الْمُغِيرَةِ ، وَحَرْبَ بْنَ أُمَيَّةَ ، وَنَوْفَلَ بْنَ مُعَاوِيَةَ الدِّيلِيَّ ، وَبَلْعَاءَ بْنَ قَيْسٍ فَوَافَى عُكَاظًا فَأَخْبَرَهُمْ ، فَخَرَجُوا مُوائِلِينَ مُنْكَشِفِينَ إِلَى الْحَرَمِ ، وَبَلَغَ قَيْسًا الْخَبَرُ آخِرَ ذَلِكَ الْيَوْمِ ، فَقَالَ أَبُو بَرَاءٍ : مَا كُنَّا مِنْ قُرَيْشٍ إِلا فِي خَدْعَةٍ ، فَخَرَجُوا فِي آثَارِهِمْ فَأَدْرَكُوهُمْ وَقَدْ دَخَلُوا الْحَرَمَ ، فَنَادَاهُمْ رَجُلٌ مِنْ بَنِي عَامِرٍ ، يُقَالُ لَهُ : الأَدْرَمُ بْنُ شُعَيْبٍ بِأَعْلَى صَوْتِهِ : أَنَّ مِيعَادَ مَا بَيْنَنَا وَبَيْنَكُمْ هَذِهِ اللَّيَالِي مِنْ قَابِلٍ ، وَإِنَّا لا نَأْتَلِي فِي جَمْعٍ ، وَقَالَ : لَقَدْ وَعَدْنَا قُرَيْشًا وَهْيَ كَارِهَةٌ بِأَنْ تَجِيءَ إِلَى ضَرْبٍ رَعَابِيلِ قَالَ : وَلَمْ تَقُمْ تِلْكَ السَّنَةَ سُوقُ عُكَاظٍ ، قَالَ : فَمَكَثَتْ قُرَيْشٌ وَغَيْرُهَا مِنْ كِنَانَةَ وَأَسَدِ بْنِ خُزَيْمَةَ وَمَنْ لَحِقَ بِهِمْ مِنَ الأَحَابِيشِ ، وَهُمُ : الْحَارِثُ بْنُ عَبْدِ مَنَاةَ بْنِ كِنَانَةَ ، وَعَضَلٌ ، وَالْقَارَةُ ، وَدِيشٌ ، وَالْمُصْطَلِقُ مِنْ خُزَاعَةَ لِحَلِفِهِمْ بِالْحَارِثِ بْنِ عَبْدِ مَنَاةَ ، سَنَةً يَتَأَهَّبُونَ لِهَذِهِ الْحَرْبِ ، وَتَأَهَّبَتْ قَيْسُ عَيْلانَ ، ثُمَّ حَضَرُوا مِنْ قَابِلٍ ، وَرُؤَسَاءُ قُرَيْشٍ عَبْدُ اللَّهِ بْنُ جُدْعَانَ ، وَهِشَامُ بْنُ الْمُغِيرَةِ ، وَحَرْبُ بْنُ أُمَيَّةَ ، وَأَبُو أُحَيْحَةَ سَعِيدُ بْنُ الْعَاصِ ، وَعُتْبَةُ بْنُ رَبِيعَةَ ، وَالْعَاصُ بْنُ وَائِلٍ ، وَمَعْمَرُ بْنُ حَبِيبٍ الْجُمَحِيُّ ، وَعِكْرِمَةُ بْنُ عَامِرِ بْنِ هَاشِمِ بْنِ عَبْدِ مَنَافِ بْنِ عَبْدِ الدَّارِ ، وَخَرَجُوا مُتَسَانِدِينَ ، وَيُقَالُ : بَلْ أَمْرُهُمْ إِلَى عَبْدِ اللَّهِ بْنِ جُدْعَانَ ، وَكَانَ فِي قَيْسٍ أَبُو بَرَاءٍ عَامِرُ بْنُ مَالِكِ بْنِ جَعْفَرٍ ، وَسُبَيْعُ بْنُ رَبِيعَةَ بْنِ مُعَاوِيَةَ النَّصْرِيُّ ، وَدُرَيْدُ بْنُ الصِّمَّةِ ، وَمَسْعُودُ بْنُ مُعَتِّبٍ الثَّقَفِيُّ ، وَأَبُو عُرْوَةَ بْنُ مَسْعُودٍ ، وَعَوْفُ بْنُ أَبِي حَارِثَةَ الْمُرِّيُّ ، وَعَبَّاسُ بْنُ رِعْلٍ السُّلَمِيُّ ، فَهَؤُلاءِ الرُّؤَسَاءُ وَالْقَادَةُ ، وَيُقَالُ : بَلْ كَانَ أَمْرُهُمْ جَمِيعًا إِلَى أَبِي بَرَاءٍ وَكَانَتِ الرَّايَةُ بِيَدِهِ وَهُوَ سَوَّى صُفُوفَهُمْ فَالْتَقَوْا ، فَكَانَتِ الدَّبْرَةُ أَوَّلَ النَّهَارِ لِقَيْسٍ عَلَى قُرَيْشٍ وَكِنَانَةَ وَمَنْ ضُوِيَ إِلَيْهِمْ ، ثُمَّ صَارَتِ الدَّبْرَةُ آخِرَ النَّهَارِ لِقُرَيْشٍ وَكِنَانَةَ عَلَى قَيْسٍ فَقَتَلُوهُمْ قَتْلا ذَرِيعًا ، حَتَّى نَادَى عُتْبَةُ بْنُ رَبِيعَةَ يَوْمَئِذٍ ، وَإِنَّهُلَشَابٌّ مَا كَمَلَتْ لَهُ ثَلاثُونَ سَنَةً ، إِلَى الصُّلْحِ ، فَاصْطَلَحُوا عَلَى أَنْ عَدُّوا الْقَتْلَى وَوَدَتْ قُرَيْشٌ لِقَيْسٍ مَا قَتَلَتْ فَضْلا عَنْ قَتْلاهُمْ ، وَوَضَعَتِ الْحَرْبُ أَوْزَارَهَا ، فَانْصَرَفَتْ قُرَيْشٌ وَقَيْسٌ ، قَالَ رَسُولُ اللَّهِ ﷺ وَذَكَرَ الْفِجَارَ ، فَقَالَ : قَدْ حَضَرْتُهُ مَعَ عُمُومَتِي ، وَرَمَيْتُ فِيهِ بَأْسَهُمٍ ، وَمَا أُحِبُّ أَنِّي لَمْ أَكُنْ فَعَلْتُ ، فَكَانَ يَوْمَ حَضَرَ ابْنَ عِشْرِينَ سَنَةً ، وَكَانَ الْفِجَارُ بَعْدَ الْفِيلِ بِعِشْرِينَ سَنَةً",
+    "no_inbook": 281,
+    "page_no": 98,
+    "takhrij": 25723861,
+    "taraf_nass": "حضرته مع عمومتي ورميت فيه بأسهم وما أحب أني لم أكن فعلت فكان يوم حضر ابن عشرين سنة وكان الفجار بعد الفيل بعشرين سنة",
+    "type": "مرفوع",
+    "type_no": 1
+  },
+  "stratum": {
+    "collection_kind": "تراجم وتواريخ",
+    "era": "through_250",
+    "size": "one"
+  },
+  "text_attribution": [
+    {
+      "attrib_basis": "meeting",
+      "attrib_chains": [],
+      "chains": [
+        452150,
+        452151,
+        452152
+      ],
+      "chains_aligned": [
+        true,
+        true,
+        true
+      ],
+      "designated_rawi": null,
+      "designation": null,
+      "kind": "full",
+      "meeting_rawi": 30276,
+      "raw": " ، قَالَ : وَغَيْرَ هَؤُلاءِ أَيْضًا قَدْ حَدَّثَنِي بِبَعْضِ هَذَا الْحَدِيثِ ، قَالُوا : كَانَ سَبَبُ حَرْبِ الْفِجَارِ أَنَّ النُّعْمَانَ بْنَ الْمُنْذِرِ بَعَثَ بَلْطِيمَةً لَهُ إِلَى سُوقِ عُكَاظٍ لِلتِّجَارَةِ وَأَجَارَهَا لَهُ الرَّحَّالُ عُرْوَةُ بْنُ عُتْبَةَ بْنِ جَابِرِ بْنِ كِلابٍ ، فَنَزَلُوا عَلَى مَاءٍ ، يُقَالُ لَهُ : أُوَارَةُ ، فَوَثَبَ الْبَرَّاضُ بْنُ قَيْسٍ أَحَدُ بَنِي بَكْرِ بْنِ عَبْدِ مَنَاةَ بْنِ كِنَانَةَ ، وَكَانَ خَلِيعًا ، عَلَى عُرْوَةَ فَقَتَلَهُ وَهَرَبَ إِلَى خَيْبَرَ ، فَاسْتَخْفَى بِهَا ، وَلَقِيَ بِشْرَ بْنَ أَبِي خَازِمٍ الأَسَدِيَّ الشَّاعِرَ فَأَخْبَرَهُ الْخَبَرَ ، وَأَمَرَهُ أَنْ يُعْلِمَ ذَلِكَ عَبْدَ اللَّهِ بْنَ جُدْعَانَ ، وَهِشَامَ بْنَ الْمُغِيرَةِ ، وَحَرْبَ بْنَ أُمَيَّةَ ، وَنَوْفَلَ بْنَ مُعَاوِيَةَ الدِّيلِيَّ ، وَبَلْعَاءَ بْنَ قَيْسٍ فَوَافَى عُكَاظًا فَأَخْبَرَهُمْ ، فَخَرَجُوا مُوائِلِينَ مُنْكَشِفِينَ إِلَى الْحَرَمِ ، وَبَلَغَ قَيْسًا الْخَبَرُ آخِرَ ذَلِكَ الْيَوْمِ ، فَقَالَ أَبُو بَرَاءٍ : مَا كُنَّا مِنْ قُرَيْشٍ إِلا فِي خَدْعَةٍ ، فَخَرَجُوا فِي آثَارِهِمْ فَأَدْرَكُوهُمْ وَقَدْ دَخَلُوا الْحَرَمَ ، فَنَادَاهُمْ رَجُلٌ مِنْ بَنِي عَامِرٍ ، يُقَالُ لَهُ : الأَدْرَمُ بْنُ شُعَيْبٍ بِأَعْلَى صَوْتِهِ : أَنَّ مِيعَادَ مَا بَيْنَنَا وَبَيْنَكُمْ هَذِهِ اللَّيَالِي مِنْ قَابِلٍ ، وَإِنَّا لا نَأْتَلِي فِي جَمْعٍ ، وَقَالَ : لَقَدْ وَعَدْنَا قُرَيْشًا وَهْيَ كَارِهَةٌ بِأَنْ تَجِيءَ إِلَى ضَرْبٍ رَعَابِيلِ قَالَ : وَلَمْ تَقُمْ تِلْكَ السَّنَةَ سُوقُ عُكَاظٍ ، قَالَ : فَمَكَثَتْ قُرَيْشٌ وَغَيْرُهَا مِنْ كِنَانَةَ وَأَسَدِ بْنِ خُزَيْمَةَ وَمَنْ لَحِقَ بِهِمْ مِنَ الأَحَابِيشِ ، وَهُمُ : الْحَارِثُ بْنُ عَبْدِ مَنَاةَ بْنِ كِنَانَةَ ، وَعَضَلٌ ، وَالْقَارَةُ ، وَدِيشٌ ، وَالْمُصْطَلِقُ مِنْ خُزَاعَةَ لِحَلِفِهِمْ بِالْحَارِثِ بْنِ عَبْدِ مَنَاةَ ، سَنَةً يَتَأَهَّبُونَ لِهَذِهِ الْحَرْبِ ، وَتَأَهَّبَتْ قَيْسُ عَيْلانَ ، ثُمَّ حَضَرُوا مِنْ قَابِلٍ ، وَرُؤَسَاءُ قُرَيْشٍ عَبْدُ اللَّهِ بْنُ جُدْعَانَ ، وَهِشَامُ بْنُ الْمُغِيرَةِ ، وَحَرْبُ بْنُ أُمَيَّةَ ، وَأَبُو أُحَيْحَةَ سَعِيدُ بْنُ الْعَاصِ ، وَعُتْبَةُ بْنُ رَبِيعَةَ ، وَالْعَاصُ بْنُ وَائِلٍ ، وَمَعْمَرُ بْنُ حَبِيبٍ الْجُمَحِيُّ ، وَعِكْرِمَةُ بْنُ عَامِرِ بْنِ هَاشِمِ بْنِ عَبْدِ مَنَافِ بْنِ عَبْدِ الدَّارِ ، وَخَرَجُوا مُتَسَانِدِينَ ، وَيُقَالُ : بَلْ أَمْرُهُمْ إِلَى عَبْدِ اللَّهِ بْنِ جُدْعَانَ ، وَكَانَ فِي قَيْسٍ أَبُو بَرَاءٍ عَامِرُ بْنُ مَالِكِ بْنِ جَعْفَرٍ ، وَسُبَيْعُ بْنُ رَبِيعَةَ بْنِ مُعَاوِيَةَ النَّصْرِيُّ ، وَدُرَيْدُ بْنُ الصِّمَّةِ ، وَمَسْعُودُ بْنُ مُعَتِّبٍ الثَّقَفِيُّ ، وَأَبُو عُرْوَةَ بْنُ مَسْعُودٍ ، وَعَوْفُ بْنُ أَبِي حَارِثَةَ الْمُرِّيُّ ، وَعَبَّاسُ بْنُ رِعْلٍ السُّلَمِيُّ ، فَهَؤُلاءِ الرُّؤَسَاءُ وَالْقَادَةُ ، وَيُقَالُ : بَلْ كَانَ أَمْرُهُمْ جَمِيعًا إِلَى أَبِي بَرَاءٍ وَكَانَتِ الرَّايَةُ بِيَدِهِ وَهُوَ سَوَّى صُفُوفَهُمْ فَالْتَقَوْا ، فَكَانَتِ الدَّبْرَةُ أَوَّلَ النَّهَارِ لِقَيْسٍ عَلَى قُرَيْشٍ وَكِنَانَةَ وَمَنْ ضُوِيَ إِلَيْهِمْ ، ثُمَّ صَارَتِ الدَّبْرَةُ آخِرَ النَّهَارِ لِقُرَيْشٍ وَكِنَانَةَ عَلَى قَيْسٍ فَقَتَلُوهُمْ قَتْلا ذَرِيعًا ، حَتَّى نَادَى عُتْبَةُ بْنُ رَبِيعَةَ يَوْمَئِذٍ ، وَإِنَّهُلَشَابٌّ مَا كَمَلَتْ لَهُ ثَلاثُونَ سَنَةً ، إِلَى الصُّلْحِ ، فَاصْطَلَحُوا عَلَى أَنْ عَدُّوا الْقَتْلَى وَوَدَتْ قُرَيْشٌ لِقَيْسٍ مَا قَتَلَتْ فَضْلا عَنْ قَتْلاهُمْ ، وَوَضَعَتِ الْحَرْبُ أَوْزَارَهَا ، فَانْصَرَفَتْ قُرَيْشٌ وَقَيْسٌ ، قَالَ رَسُولُ اللَّهِ ﷺ وَذَكَرَ الْفِجَارَ ، فَقَالَ : قَدْ حَضَرْتُهُ مَعَ عُمُومَتِي ، وَرَمَيْتُ فِيهِ بَأْسَهُمٍ ، وَمَا أُحِبُّ أَنِّي لَمْ أَكُنْ فَعَلْتُ ، فَكَانَ يَوْمَ حَضَرَ ابْنَ عِشْرِينَ سَنَةً ، وَكَانَ الْفِجَارُ بَعْدَ الْفِيلِ بِعِشْرِينَ سَنَةً",
+      "ref_target": null,
+      "seg_end": 3924,
+      "seg_start": 394,
+      "segments": "[[\"formula\", 397, 402], [\"frame\", 405, 455], [\"remark\", 456, 3681], [\"blessing\", 3682, 3683], [\"remark\", 3684, 3924]]",
+      "version_id": 52049900
+    }
+  ]
+}

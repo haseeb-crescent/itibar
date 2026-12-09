@@ -9,6 +9,9 @@ network findings, `docs/prompts/network.md`, D106–D121, the English for the wh
 settle, with the alternatives.
 Numbers are from the full corpus (`reports/audit.md` has the evidence). Each entry names the config
 key that controls it, where there is one.
+Branches built in parallel: before merging, bring in main and renumber any new entries so they continue
+after main's last entry, with every reference to them (PR 20's entries, first written as D185–D190, became
+D192–D197 this way, after PR 19's D185–D191).
 
 ## Data model
 
@@ -2270,7 +2273,104 @@ after the results (it would be picked for how well it reads); the node with the 
 whose telling reading sits among dozens of stock ones); show 319's readings only by class (the brief asks for the
 difference in its own words).
 
-**D185. The critics' case files: the four works, where they come from, and the split seed** (docs/prompts/ilal.md,
+**D185. External chain audit and supplemental parser validation, registered before measurement.**
+The six-book comparison estimates agreement conditional on an independently supported correspondence.
+Count every in-scope entry occurrence and corpus record in the respective coverage denominators.
+Keep unmatched, ambiguous and out-of-scope material identifiable. Use the edition's full headings
+and explicit expansions to corroborate identity. A compatible short name without independent
+disambiguation stays unconfirmed. Compare positions in compiler-to-speaker order and preserve
+variant routes. Report strict agreement, with unknowns in the denominator, alongside agreement
+among adjudicable links and chains. Treat mapping as provisional unless a deterministic sample of
+up to 30 accepted occurrences per book reaches 95% manually supported matches and coverage
+reaches 70% in both directions. Report the sample and coverage even if a bar fails.
+*Alternatives:* count compatible short names as agreement (can hide shared identities), or choose
+the matching record by exact agreement with corpus narrator IDs (conditions accuracy on success).
+
+For the supplemental parser, hold out up to 512 records per collection kind by the lowest
+salted SHA-256 of the record ID. Exclude their complete source-chain rows from all learned priors
+and exclude same-meaning-group records from those priors where a group is known. Decode from the
+raw text, with the same segmentation eligibility as records without source chains. Score named
+links with sequence alignment, reported as precision and recall, and whole records as exact only if
+the multiset of whole ordered chains agrees. Report sample counts and intervals by confidence and
+collection kind. High confidence requires a best-path margin of at least 3 score units at the link
+and at least 95% observed held-out precision with a one-sided 95% record-cluster lower bound
+of at least 90% and at least 100 records with high-confidence predictions. Medium confidence
+starts at a margin of 1.5. Below that, retain the Arabic mention and abstain. Keep the results
+and report a failed bar if it fails. Variation across books and agreement with al-Mizzī are
+reported separately, since held-out source labels measure agreement with the source and may be
+wrong. Use record-level resampling for parser metrics and report-group resampling for the
+external comparison when a group exists, grouping unbundled records by record ID.
+*Alternatives:* a chain-row split (other chains of the same record leak into training);
+score only complete chains (hides abstention and missing links); tune against the held-out results.
+
+The 300 end-to-end traces use a salted deterministic sample across collection kind, bundle size
+and era. *Alternative:* choose familiar reports, which can overrepresent well-attested cases.
+
+**D186. The Shamela witness and source scope.** Use Shamela 11385, the second edition
+edited by ʿAbd al-Ṣamad Sharaf al-Dīn (al-Maktab al-Islāmī and al-Dār al-Qayyima,
+1403 AH / 1983). Scoped MCP title and edition searches only returned this copy.
+Commit the body with edition page and Shamela navigation from the public MCP.
+Require a contiguous traversal through the colophon and retain the exact Arabic
+page text. Use the musnad and transmitter headings to expand names and record the
+pages that supplied the expansion. Keep corrections of another index, explicit
+additions and references visible. Al-Mizzī's «ومن الأوهام» reports what another
+index got wrong, so it is not his chain for a comparison (for example, entry 960
+points to 1247). *Alternatives:* obtain another edition outside Shamela, which the
+brief excludes for this fetch, or count a route al-Mizzī explicitly rejects as his.
+
+**D187. Match occurrences by text before comparing chains.** Search only the named
+book. Rank the incipit against raw record wording, then use the written names and
+compatible topic title as supporting evidence. Preserve the location printed by
+al-Mizzī. The upstream table has no direct mapping to his chapter numbering, so
+subject headings alone cannot establish a correspondence. Leave tied matches
+unmapped, and retain every in-scope occurrence and record for the coverage
+denominators. A matched report may have more than one possible route. Compare in
+the compiler-to-speaker order and retain the candidates and source receipts for
+review. Scratch corrections require a cited occurrence and a replacement route.
+*Alternatives:* use the corpus's narrator IDs to select the record, or equate its
+record number with the classical chapter number.
+
+**D188. Supplemental chains are isolated from the corpus network.** Read raw
+transmission formulas, using the source's text boundaries where available.
+Keep the Arabic span of every mention. Score ordered narrator candidates using the
+source's observed adjacencies, compiler teachers, chronology, generations and
+regions. Decode the best whole-route score and retain the best alternative at each
+position to measure the margin. Empty or unresolved chains still have a row and
+an explicit reason. Use negative supplemental sanad IDs so source IDs and the
+new layer can coexist. D132 uses the inferred routes and ignores unresolved
+positions as possible meeting narrators. *Alternatives:* pick the most frequent
+narrator independently in every position, silently substitute unverified IDs,
+or feed inferred routes into the committed analysis.
+
+**D189. Review provenance.** A `two_family` row passes through the existing
+confirmed-row readers and survives list regeneration. Only adjudication after
+both independent runs can write that status. Preserve `human` for human review.
+The Codex pass uses direct Arabic comparisons and evidence checks of the graphs,
+text spans and node calculations. An evidence gap stays `unclear`. It is not an
+adjudicated row. *Alternatives:* let artificial consensus masquerade as human
+confirmation, or let one family's judgment change the measured corpus.
+
+**D190. Verify heading boundaries and distinguish a lineage from a short exact alias.**
+The development comparison inherited ʿAmr b. Murra's section across the bare heading
+«عمران بن حصين الخزاعي عن النبي» and inherited Thaʿlaba's section where Thawbān's
+heading uses «مولى رسول الله … عنه». Accept both kinds of heading as boundaries.
+The name comparator originally blocked the patronymic particle «بن», then preferred
+an exact short alias even where another corpus row shared a fuller lineage. Match
+complete paternal names, preferring the longest independent support and leaving
+competing rows unresolved. The published network and 3b inputs do not use this
+comparison. *Alternatives:* infer companion changes from the corpus IDs (biases the
+audit toward agreement), or choose among shared aliases by frequency alone.
+
+**D191. A separate corroboration of earlier homonym findings.** Ten routes from
+three earlier source-audit cases are confirmed by al-Mizzī's named route or heading.
+They are outside the six-book corpus-record coverage denominators. Compute
+their bundle impact using copies of exactly the pinned sanad rows and validate
+the quoted edition page. Include the verified examples of missing structured
+chains among ungrouped records in the maintainer report. *Alternatives:* count
+out-of-scope records toward the main agreement rates, or inject those records
+and corrected identities into the committed graph.
+
+**D192. The critics' case files: the four works, where they come from, and the split seed** (docs/prompts/ilal.md,
 inventory and ground rule 2; `itibar.ilal.sources`, `config/ilal.yaml`). None of the four works is among the corpus's
 27 books with authors' comments: the corpus has al-Tirmidhī's Jāmiʿ and al-Dāraquṭnī's Sunan, but neither critic's
 ʿIlal, nor Ibn Abī Ḥātim's. All four are fetched from Shamela's public MCP server, page by page, and committed under
@@ -2292,7 +2392,7 @@ with the sources, before any case is read or linked. *Alternatives:*
 - one edition of al-Dāraquṭnī's ʿIlal throughout: no single edition covers the whole work;
 - case texts with their footnotes: they would carry later evidence into the labels.
 
-**D186. Cutting the works into cases** (step 1; `itibar.ilal.segment`, `ilal/cases/`; *amended by D190: the end of a
+**D193. Cutting the works into cases** (step 1; `itibar.ilal.segment`, `ilal/cases/`; *amended by D197: the end of a
 manuscript part and al-Tirmidhī's arranger's lines are not case text*). A case is one of the editors'
 numbered entries. The case numbers are the longest chain of line-initial numbers that continue the running
 sequence. Ranges («٨٨- ٩١») count as one case, and a printed misnumber is corrected in the config where the text
@@ -2302,7 +2402,7 @@ heading, with its full text and the page it starts on. The opening formulas («�
 مالك؟») stays in it, since the editors number each question the asker put. So do the chains al-Dāraquṭnī numbers
 inside an answer («(١) حدثنا …»).
 
-Chapter headings are short unnumbered lines just before a case. A line with a verdict word (D187) is never a
+Chapter headings are short unnumbered lines just before a case. A line with a verdict word (D194) is never a
 heading: «والصحيح قول الليث» closes a case. In al-Dāraquṭnī's ʿIlal a heading must open with one of the editor's
 heading forms («ومن حديث …», «مسند …», «بقية مسند …», or his dash before a sub-heading), since his headings end
 with a full stop like the sentences that close a case. A basmala, or the end of a manuscript part or volume, is cut
@@ -2325,7 +2425,7 @@ Hand-checked boundaries for every work are in `tests/test_ilal.py`. *Alternative
 - any short line before a case as a heading: in al-Dāraquṭnī's ʿIlal that cut the critic's closing sentence from
   his case.
 
-**D187. Verdict words and the confidence class** (steps 1–2; `config/ilal.yaml` `verdict_words`,
+**D194. Verdict words and the confidence class** (steps 1–2; `config/ilal.yaml` `verdict_words`,
 `itibar.ilal.words`). A verdict's confidence class is read again from the words its label quotes. The forms are
 matched on the skeleton as whole words, with an optional proclitic و ف ب ل, longest first, each match masking what
 it covers. The precedence is declines > leaning > firm: a hedge outranks the word it hedges («يشبه أن يكون الصحيح»
@@ -2350,14 +2450,14 @@ pattern (`itibar.ilal.words`). Where the class read from the words and the label
 verdict keeps both (`confidence_words`, `class_source`). The segmentation uses the same lists to keep a critic's
 closing sentence in his case.
 
-The lists were widened before any labelling: for al-Dāraquṭnī's wording, and after the dry runs (D188), which
+The lists were widened before any labelling: for al-Dāraquṭnī's wording, and after the dry runs (D195), which
 moved «يحتمل» from declines to leaning. *Alternatives:*
 - «أصح» as leaning, since it ranks rather than rejects: but «أيهما أصح» is the question the critics answer with
   their verdict;
 - «يحتمل» as declining: the critics use it to allow both versions, not to withhold a verdict;
 - the labeller's class alone: it cannot be checked.
 
-**D188. The labelling contract and quotes** (step 2; `labels/ilal/contract.md`, `itibar.ilal.labels`). One contract
+**D195. The labelling contract and quotes** (step 2; `labels/ilal/contract.md`, `itibar.ilal.labels`). One contract
 for every labeller. Every field that names something is a quote from the case: a person, a phrase of the hadith, a
 verdict word, a reason. The gate (`python -m itibar.ilal.labels check`) looks each quote up in the case and rejects
 the whole row if one is missing. The lookup is on a skeleton that drops vowel marks, tatweel, punctuation, the
@@ -2389,7 +2489,7 @@ their labels were discarded. The revisions:
 - exact byte matching: it rejects most correct quotes over vowel marks;
 - showing labellers the footnotes: later evidence.
 
-**D189. The labelling run, the gold set and the prompts** (step 2; docs/prompts/ilal_labels_claude.md,
+**D196. The labelling run, the gold set and the prompts** (step 2; docs/prompts/ilal_labels_claude.md,
 ilal_labels_codex.md, ilal_adjudicate.md; `labels/ilal/gold.json`). Claude labels every case through Sonnet
 subagents. A batch holds at most 25 cases or 24,000 characters. Each subagent reads only the contract and its batch,
 and runs the gate until nothing is rejected. The session imports only what passes and reads a sample of every
@@ -2406,9 +2506,9 @@ Codex prompts, not in a top-level `prompts/` as the brief wrote. *Alternatives:*
 - gold chosen after labelling: it could follow where the labellers disagree;
 - one family only: no measure of how far the reading is the model's.
 
-**D190. What the editions run into a case that is not its text** (step 1; `itibar.ilal.segment` v2, `config/ilal.yaml`
-`segment.<work>.part_break` and `arranger`; amends D186). Reading the cases while labelling showed two kinds of
-text that D186 left inside cases. Both name narrators who belong to another case, so a label or the later linking
+**D197. What the editions run into a case that is not its text** (step 1; `itibar.ilal.segment` v2, `config/ilal.yaml`
+`segment.<work>.part_break` and `arranger`; amends D193). Reading the cases while labelling showed two kinds of
+text that D193 left inside cases. Both name narrators who belong to another case, so a label or the later linking
 could take them for this one's.
 - The end of a manuscript part, where the edition prints it in the middle of the running text. The copyist's
   colophon («آخر الجزء الخامس», «تمَّ الجزء الثاني …») and catchword («يتلوه في الجزء الذي يليه: وسئل عن حديث …»)

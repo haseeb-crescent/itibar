@@ -1,4 +1,4 @@
-"""The critics' case files (the books of ʿilal) as an answer key (DECISIONS D185 onwards).
+"""The critics' case files (the books of ʿilal) as an answer key (DECISIONS D192 onwards).
 
 Modules, in the order of the brief (docs/prompts/ilal.md):
 - `sources`: the four works, their Shamela ids and editions, and the fetcher (`make ilal-fetch`);

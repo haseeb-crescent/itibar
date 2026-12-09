@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ٨٧)](https://shamela.ws/book/8609/13)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ثقة",
+      "match": "",
+      "narrator": "أبان بن صمعة الأنصاري",
+      "observable": "True",
+      "quote": "١٣٨- أبان ابن صمعة بمهملتين مفتوحتين الأنصاري بصري صدوق تغير آخرا من السابعة وحديثه عند مسلم متابعة مات سنة ثلاث وخمسين م س ق",
+      "rawi_id": "14",
+      "region": "",
+      "rule_id": "14:ikhtilat_before:1",
+      "seed": "alai has_ikhtilat ibn_rajab ightibat kawakib",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "١٣٨- أبان ابن صمعة بمهملتين مفتوحتين الأنصاري بصري صدوق تغير آخرا من السابعة وحديثه عند مسلم متابعة مات سنة ثلاث وخمسين م س ق",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٨٧)](https://shamela.ws/book/8609/13)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "١٣٨- أبان ابن صمعة بمهملتين مفتوحتين الأنصاري بصري صدوق تغير آخرا من السابعة وحديثه عند مسلم متابعة مات سنة ثلاث وخمسين م س ق",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "14:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٨٧)](https://shamela.ws/book/8609/13)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "أبان بن صمعة الأنصاري",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "١٣٨- أبان ابن صمعة بمهملتين مفتوحتين الأنصاري بصري صدوق تغير آخرا من السابعة وحديثه عند مسلم متابعة مات سنة ثلاث وخمسين م س ق",
+    "rawi_id": "14",
+    "region": "",
+    "rule_id": "14:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

@@ -1,4 +1,4 @@
-# The critics' case files (docs/prompts/ilal.md; DECISIONS D185-). Read by src/itibar/ilal/.
+# The critics' case files (docs/prompts/ilal.md; DECISIONS D192-). Read by src/itibar/ilal/.
 
 # ---------------------------------------------------------------------------------------------------------------
 # The split (ground rule 2), committed with the fetched sources, before any case is read or linked. Every case goes
@@ -25,7 +25,7 @@ segment:
         first_page: 375
         last_page: 4011
         stop: "اخر كتاب"           # «آخِرُ "كِتَابِ الْعِلَلِ" بِحَمْدِ اللهِ …»
-    # The end of a manuscript part, printed in the running text (D190): the copyist's colophon («تمَّ الجزء الثاني،
+    # The end of a manuscript part, printed in the running text (D197): the copyist's colophon («تمَّ الجزء الثاني،
     # يتلوه في الجزء الثالث: …») and the doxology or basmala after it are not the case's text. Every phrase here and
     # below is a prefix of a line, matched on the skeleton.
     part_break:
@@ -36,7 +36,7 @@ segment:
     sections:
       # pages 944-958 are Abū Ṭālib's closing chapter of narrator remarks (بَابٌ جَامِعٌ فِي ذِكْرِ الرِّجَالِ): no hadith
       - {name: main, first_page: 1, last_page: 943}
-    # Abū Ṭālib al-Qāḍī's own lines as arranger (D190): book titles run together with a basmala («أبواب الزكاة عن
+    # Abū Ṭālib al-Qāḍī's own lines as arranger (D197): book titles run together with a basmala («أبواب الزكاة عن
     # رسول الله ﷺ، بسم الله …»), chapter titles and cross-references («فصل حديث البراء … قد تقدم …»). A line opening
     # with one of these is a heading, whatever its length, when only headings or blank lines follow it before the
     # next case, unless it has a transmission or question verb (then it is al-Tirmidhī's own text).
@@ -59,7 +59,7 @@ segment:
                      "الشيوخ عن", "اخر الجزء", "المجلد", "بسم الله", "وبه نستعين", "الله عوني"]
     heading_skip: ["بسم الله", "اخر الجزء", "المجلد", "وبه نستعين", "الله عوني"]
     heading_max_words: 26          # «ومن حديث أبي طلحة، واسمه زيد بن سهل الأنصاري، عن النبي صلى الله عليه وسلم»
-    # The end of a manuscript part (D190). `first`: the colophon or catchword that opens the break («آخر الجزء
+    # The end of a manuscript part (D197). `first`: the colophon or catchword that opens the break («آخر الجزء
     # الخامس», «يتلوه في الجزء الذي يليه: وسئل عن حديث …»); `first_short`: openers that count only on a short line
     # (a bare basmala, «الجزء السادس من العلل»). After an opener these lines are cut while the next part's opening
     # lasts: blank lines, lines opening with `then` (doxologies, «رب يسر», «فيه بقية مسند علي …», the copyist's notes
@@ -85,7 +85,7 @@ segment:
     prefix: dt
     sections:
       # pages 2-54 are the Ilzāmāt: reports al-Dāraquṭnī says the two Ṣaḥīḥs should have included, numbered afresh
-      # under each narrator. They set no version against another, so they are counted but are not cases (D186).
+      # under each narrator. They set no version against another, so they are counted but are not cases (D193).
       - name: tatabbu
         first_page: 55
         last_page: 302
@@ -118,7 +118,7 @@ segment:
 # may carry a proclitic و, ف, ب or ل. Longer forms are matched first and mask what they cover, so «لا يشبه»
 # (firm) is not also read as «يشبه» (leaning). `example` is the form's first occurrence in the cases ({case, quote}),
 # filled by `python -m itibar.ilal.words examples` from the segmented cases and checked by tests to be an exact
-# substring. «يحتمل» is a hedge (leaning), not a refusal: the critic who says it allows the reading (D187). «لا أعلم»
+# substring. «يحتمل» is a hedge (leaning), not a refusal: the critic who says it allows the reading (D194). «لا أعلم»
 # is not listed: in these works it is always «I know of no one who …», a reason of class `number`, never a refusal.
 #
 # A verdict's class is read from the words its label quotes: declines if any declining form is in them, else
@@ -130,7 +130,7 @@ verdict_words:
     - {form: "الصواب", gloss: "the right one", example: {case: "iah:0143", quote: "وَهِمَ فِيهِ الفِرْيابي (١) ؛ الصَّوابُ ما قَالَ وكيع. وسألتُ أَبِي"}}
     - {form: "المحفوظ", gloss: "the preserved one", example: {case: "iah:0465", quote: "لَيْسَ هَذِهِ الكلمةُ (٥) بِالْمَحْفُوظِ، وَهُوَ مِنْ تخاليطِ ابْنِ"}}
     - {form: "الثابت", gloss: "the established one", example: {case: "dq:1275", quote: "عُبَيْدٍ، عَنِ الْحَسَنِ، وَهُوَ الثَّابِتُ."}}
-    - {form: "اصح", gloss: "sounder (comparative); class firm, see D187", example: {case: "iah:0009", quote: "أَبِي وائِلٍ، عَن حذيفة، أصحُّ، أو حديثُ عَاصِم، عَنْ أَبِي"}}
+    - {form: "اصح", gloss: "sounder (comparative); class firm, see D194", example: {case: "iah:0009", quote: "أَبِي وائِلٍ، عَن حذيفة، أصحُّ، أو حديثُ عَاصِم، عَنْ أَبِي"}}
     - {form: "اثبت", gloss: "better established (comparative)", example: {case: "iah:0047", quote: "، وحمَّادُ بْن زيد أحفظُ وأثبتُ من حمَّاد بْن سَلَمَةَ، وسِنانُ"}}
     - {form: "خطا", gloss: "an error", example: {case: "iah:0001", quote: "بَشَرَتَكَ؟ قَالَ أَبُو زُرْعَةَ: هَذَا خطأٌ، أَخْطَأَ فِيهِ قَبِيصةُ"}}
     - {form: "الخطا", gloss: "the error", example: {case: "iah:0006", quote: "حمَّاد (٣) . وَقَالَ أَبِي: الْخَطَأُ مِنْ حمَّاد، أو مِنِ (١)"}}

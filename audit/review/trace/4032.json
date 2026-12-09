@@ -1,0 +1,5943 @@
+{
+  "bundle": {
+    "edges": [
+      {
+        "book_ids": [
+          3,
+          3,
+          22,
+          65,
+          138,
+          195,
+          298,
+          298,
+          298,
+          298,
+          298,
+          301,
+          303,
+          303,
+          346
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          25459,
+          25460,
+          164394,
+          269645,
+          338314,
+          377516,
+          483222,
+          483223,
+          483224,
+          483225,
+          483226,
+          486749,
+          506202,
+          511031,
+          558444
+        ],
+        "threshold_mask": 7,
+        "u": "P",
+        "v": "r2069",
+        "word_classes": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          67,
+          267
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          294072,
+          440086
+        ],
+        "threshold_mask": 3,
+        "u": "P",
+        "v": "r4883",
+        "word_classes": [
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          301
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          486336
+        ],
+        "threshold_mask": 3,
+        "u": "P",
+        "v": "r5079",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          296
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          473658
+        ],
+        "threshold_mask": 1,
+        "u": "P",
+        "v": "r5913",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          201,
+          327,
+          390
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          380477,
+          554962,
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "P",
+        "v": "r720",
+        "word_classes": [
+          null,
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          346
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          558444
+        ],
+        "threshold_mask": 7,
+        "u": "c10",
+        "v": "b346",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          267
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          440086
+        ],
+        "threshold_mask": 1,
+        "u": "c120",
+        "v": "b267",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          296
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          473658
+        ],
+        "threshold_mask": 1,
+        "u": "c120",
+        "v": "b296",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          298,
+          298,
+          298,
+          298,
+          298
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          483222,
+          483223,
+          483224,
+          483225,
+          483226
+        ],
+        "threshold_mask": 3,
+        "u": "c121",
+        "v": "b298",
+        "word_classes": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          327
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          554962
+        ],
+        "threshold_mask": 1,
+        "u": "c132",
+        "v": "b327",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          65
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          269645
+        ],
+        "threshold_mask": 3,
+        "u": "c145",
+        "v": "b65",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          67
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          294072
+        ],
+        "threshold_mask": 3,
+        "u": "c145",
+        "v": "b67",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          201
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          380477
+        ],
+        "threshold_mask": 1,
+        "u": "c173",
+        "v": "b201",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          390
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "c183",
+        "v": "b390",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          3,
+          3
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          25459,
+          25460
+        ],
+        "threshold_mask": 7,
+        "u": "c192",
+        "v": "b3",
+        "word_classes": [
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          138
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          338314
+        ],
+        "threshold_mask": 7,
+        "u": "c208",
+        "v": "b138",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          303,
+          303
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          506202,
+          511031
+        ],
+        "threshold_mask": 3,
+        "u": "c32",
+        "v": "b303",
+        "word_classes": [
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          195
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          377516
+        ],
+        "threshold_mask": 7,
+        "u": "c39",
+        "v": "b195",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          22
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          164394
+        ],
+        "threshold_mask": 3,
+        "u": "c39",
+        "v": "b22",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          301,
+          301
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          486336,
+          486749
+        ],
+        "threshold_mask": 3,
+        "u": "c49",
+        "v": "b301",
+        "word_classes": [
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          301
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          486749
+        ],
+        "threshold_mask": 3,
+        "u": "r10034",
+        "v": "c49",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          390
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "r1010",
+        "v": "r21058",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          296
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          473658
+        ],
+        "threshold_mask": 1,
+        "u": "r10228",
+        "v": "r28679",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "ثنا"
+        ],
+        "words_raw": [
+          "ثنا"
+        ]
+      },
+      {
+        "book_ids": [
+          65,
+          301
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          269645,
+          486749
+        ],
+        "threshold_mask": 3,
+        "u": "r11703",
+        "v": "r18570",
+        "word_classes": [
+          "haddathana",
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا",
+          "حدثنا"
+        ],
+        "words_raw": [
+          "حَدَّثَنَا",
+          "قَالَ حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          506202
+        ],
+        "threshold_mask": 3,
+        "u": "r14780",
+        "v": "r20750",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "أنا"
+        ],
+        "words_raw": [
+          "أنا جَدِّي"
+        ]
+      },
+      {
+        "book_ids": [
+          298
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          483224
+        ],
+        "threshold_mask": 1,
+        "u": "r14902",
+        "v": "r36490",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "قَالُوا حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          298
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          483226
+        ],
+        "threshold_mask": 1,
+        "u": "r14902",
+        "v": "r36496",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "قَالُوا حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          298
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          483225
+        ],
+        "threshold_mask": 1,
+        "u": "r14902",
+        "v": "r46502",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "قَالُوا حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          298
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          483222
+        ],
+        "threshold_mask": 3,
+        "u": "r15008",
+        "v": "r36496",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          296
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          473658
+        ],
+        "threshold_mask": 1,
+        "u": "r16665",
+        "v": "r52982",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "ثنا"
+        ],
+        "words_raw": [
+          "ثنا"
+        ]
+      },
+      {
+        "book_ids": [
+          267
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          440086
+        ],
+        "threshold_mask": 1,
+        "u": "r17643",
+        "v": "r18570",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          65,
+          67
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          269645,
+          294072
+        ],
+        "threshold_mask": 3,
+        "u": "r18570",
+        "v": "c145",
+        "word_classes": [
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          201
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          380477
+        ],
+        "threshold_mask": 1,
+        "u": "r18570",
+        "v": "r24889",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          301
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          486749
+        ],
+        "threshold_mask": 3,
+        "u": "r18570",
+        "v": "r46312",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "أخبرنا"
+        ],
+        "words_raw": [
+          "قَالَ أَخْبَرَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          267
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          440086
+        ],
+        "threshold_mask": 1,
+        "u": "r18570",
+        "v": "r9927",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          390
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "r1927",
+        "v": "r23594",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          201,
+          327
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          380477,
+          554962
+        ],
+        "threshold_mask": 1,
+        "u": "r1927",
+        "v": "r541",
+        "word_classes": [
+          null,
+          "haddathana"
+        ],
+        "words": [
+          null,
+          "حدثنا"
+        ],
+        "words_raw": [
+          null,
+          "أَسَدٌ حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          201,
+          327,
+          390
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          380477,
+          554962,
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "r19765",
+        "v": "r1927",
+        "word_classes": [
+          null,
+          "an",
+          null
+        ],
+        "words": [
+          null,
+          "عن",
+          null
+        ],
+        "words_raw": [
+          null,
+          "عَنْ",
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          67,
+          267
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "yes",
+        "on_path": true,
+        "sanad_ids": [
+          294072,
+          440086
+        ],
+        "threshold_mask": 3,
+        "u": "r2063",
+        "v": "r6458",
+        "word_classes": [
+          "an",
+          null
+        ],
+        "words": [
+          "عن",
+          null
+        ],
+        "words_raw": [
+          "عَنْ",
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          3,
+          3,
+          22,
+          65,
+          138,
+          195,
+          298,
+          298,
+          298,
+          298,
+          298,
+          301,
+          301,
+          303,
+          303,
+          346
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "yes",
+        "on_path": true,
+        "sanad_ids": [
+          25459,
+          25460,
+          164394,
+          269645,
+          338314,
+          377516,
+          483222,
+          483223,
+          483224,
+          483225,
+          483226,
+          486336,
+          486749,
+          506202,
+          511031,
+          558444
+        ],
+        "threshold_mask": 7,
+        "u": "r2069",
+        "v": "r7270",
+        "word_classes": [
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an"
+        ],
+        "words": [
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ"
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          506202
+        ],
+        "threshold_mask": 3,
+        "u": "r20750",
+        "v": "c32",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          390
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "r21058",
+        "v": "r23014",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          506202
+        ],
+        "threshold_mask": 3,
+        "u": "r22024",
+        "v": "r46413",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "نا"
+        ],
+        "words_raw": [
+          "نا"
+        ]
+      },
+      {
+        "book_ids": [
+          267
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          440086
+        ],
+        "threshold_mask": 1,
+        "u": "r22218",
+        "v": "r17643",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          67
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          294072
+        ],
+        "threshold_mask": 3,
+        "u": "r22218",
+        "v": "r44773",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "ثنا"
+        ],
+        "words_raw": [
+          "ثنا"
+        ]
+      },
+      {
+        "book_ids": [
+          390
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "r23014",
+        "v": "r28022",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          511031
+        ],
+        "threshold_mask": 3,
+        "u": "r23051",
+        "v": "r25069",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "نا"
+        ],
+        "words_raw": [
+          "عَلَيْهِ نا"
+        ]
+      },
+      {
+        "book_ids": [
+          346
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          558444
+        ],
+        "threshold_mask": 7,
+        "u": "r23092",
+        "v": "c10",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          195
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          377516
+        ],
+        "threshold_mask": 7,
+        "u": "r23092",
+        "v": "r29704",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "نا"
+        ],
+        "words_raw": [
+          "نَا"
+        ]
+      },
+      {
+        "book_ids": [
+          390
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "r23594",
+        "v": "r1010",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          301
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          486336
+        ],
+        "threshold_mask": 3,
+        "u": "r24556",
+        "v": "c49",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          138
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          338314
+        ],
+        "threshold_mask": 7,
+        "u": "r24556",
+        "v": "r29885",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "أخبرنا"
+        ],
+        "words_raw": [
+          "قَالَ أَخْبَرَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          201
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          380477
+        ],
+        "threshold_mask": 1,
+        "u": "r24889",
+        "v": "r30560",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          511031
+        ],
+        "threshold_mask": 3,
+        "u": "r25069",
+        "v": "r30181",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "أنا"
+        ],
+        "words_raw": [
+          "أنا"
+        ]
+      },
+      {
+        "book_ids": [
+          301
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          486336
+        ],
+        "threshold_mask": 3,
+        "u": "r25372",
+        "v": "r24556",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "أخبرنا"
+        ],
+        "words_raw": [
+          "قَالَ أَخْبَرَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          296
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          473658
+        ],
+        "threshold_mask": 1,
+        "u": "r25625",
+        "v": "r16665",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "ثنا"
+        ],
+        "words_raw": [
+          "ثنا"
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          511031
+        ],
+        "threshold_mask": 3,
+        "u": "r26499",
+        "v": "r23051",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "نا"
+        ],
+        "words_raw": [
+          "نا"
+        ]
+      },
+      {
+        "book_ids": [
+          298
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          483223
+        ],
+        "threshold_mask": 3,
+        "u": "r26503",
+        "v": "r46502",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          67,
+          267
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          294072,
+          440086
+        ],
+        "threshold_mask": 3,
+        "u": "r27370",
+        "v": "r22218",
+        "word_classes": [
+          "haddathana",
+          null
+        ],
+        "words": [
+          "ثنا",
+          null
+        ],
+        "words_raw": [
+          "ثنا",
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          22
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          164394
+        ],
+        "threshold_mask": 3,
+        "u": "r27707",
+        "v": "r9624",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "أخبرنا"
+        ],
+        "words_raw": [
+          "أَخْبَرَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          390
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "r28022",
+        "v": "c183",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          296
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          473658
+        ],
+        "threshold_mask": 1,
+        "u": "r28679",
+        "v": "c120",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          195
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          377516
+        ],
+        "threshold_mask": 7,
+        "u": "r29704",
+        "v": "r30777",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "أنا"
+        ],
+        "words_raw": [
+          "أَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          138
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          338314
+        ],
+        "threshold_mask": 7,
+        "u": "r29885",
+        "v": "c208",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          511031
+        ],
+        "threshold_mask": 3,
+        "u": "r30181",
+        "v": "r62594",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "نا"
+        ],
+        "words_raw": [
+          "نا"
+        ]
+      },
+      {
+        "book_ids": [
+          3,
+          3
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          25459,
+          25460
+        ],
+        "threshold_mask": 7,
+        "u": "r30371",
+        "v": "c192",
+        "word_classes": [
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          201
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          380477
+        ],
+        "threshold_mask": 1,
+        "u": "r30560",
+        "v": "c173",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          195
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          377516
+        ],
+        "threshold_mask": 7,
+        "u": "r30777",
+        "v": "r9624",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "أخبرنا"
+        ],
+        "words_raw": [
+          "أَخْبَرَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          138
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          338314
+        ],
+        "threshold_mask": 7,
+        "u": "r30895",
+        "v": "r24556",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "قَالَ حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          298
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          483223
+        ],
+        "threshold_mask": 3,
+        "u": "r32466",
+        "v": "r26503",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          22
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          164394
+        ],
+        "threshold_mask": 3,
+        "u": "r32466",
+        "v": "r52500",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "ثنا"
+        ],
+        "words_raw": [
+          "ثنا"
+        ]
+      },
+      {
+        "book_ids": [
+          201
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          380477
+        ],
+        "threshold_mask": 1,
+        "u": "r34407",
+        "v": "r18570",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          3,
+          3,
+          22,
+          65,
+          138,
+          195,
+          298,
+          298,
+          298,
+          298,
+          298,
+          301,
+          301,
+          303,
+          303,
+          346
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          25459,
+          25460,
+          164394,
+          269645,
+          338314,
+          377516,
+          483222,
+          483223,
+          483224,
+          483225,
+          483226,
+          486336,
+          486749,
+          506202,
+          511031,
+          558444
+        ],
+        "threshold_mask": 7,
+        "u": "r3629",
+        "v": "r4490",
+        "word_classes": [
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "an",
+          "haddathana",
+          "an",
+          "haddathana"
+        ],
+        "words": [
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "نا",
+          "حدثنا",
+          "حدثنا",
+          "حدثنا",
+          "حدثنا",
+          "حدثنا",
+          "حدثنا",
+          "عن",
+          "نا",
+          "عن",
+          "حدثنا"
+        ],
+        "words_raw": [
+          "عَنِ",
+          "عَنِ",
+          "عَنِ",
+          "عَنِ",
+          "عَنِ",
+          "نَا",
+          "حَدَّثَنَا",
+          "حَدَّثَنَا",
+          "حَدَّثَنَا",
+          "حَدَّثَنَا",
+          "حَدَّثَنَا",
+          "قَالَ حَدَّثَنَا",
+          "عَنِ",
+          "نا",
+          "عَنِ",
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          298
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          483224
+        ],
+        "threshold_mask": 1,
+        "u": "r36490",
+        "v": "c121",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          298,
+          298
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          483222,
+          483226
+        ],
+        "threshold_mask": 3,
+        "u": "r36496",
+        "v": "c121",
+        "word_classes": [
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          67
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          294072
+        ],
+        "threshold_mask": 3,
+        "u": "r44773",
+        "v": "r18570",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          511031
+        ],
+        "threshold_mask": 3,
+        "u": "r4490",
+        "v": "r26499",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "نا"
+        ],
+        "words_raw": [
+          "نا"
+        ]
+      },
+      {
+        "book_ids": [
+          22,
+          298
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          164394,
+          483223
+        ],
+        "threshold_mask": 3,
+        "u": "r4490",
+        "v": "r32466",
+        "word_classes": [
+          "haddathana",
+          "haddathana"
+        ],
+        "words": [
+          "ثنا",
+          "حدثنا"
+        ],
+        "words_raw": [
+          "ثنا",
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          3,
+          298,
+          298,
+          298
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          25459,
+          483224,
+          483225,
+          483226
+        ],
+        "threshold_mask": 1,
+        "u": "r4490",
+        "v": "r6930",
+        "word_classes": [
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا",
+          "حدثنا",
+          "حدثنا",
+          "حدثنا"
+        ],
+        "words_raw": [
+          "قَالَا حَدَّثَنَا",
+          "حَدَّثَنَا",
+          "حَدَّثَنَا",
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          3,
+          65,
+          138,
+          195,
+          298,
+          301,
+          301,
+          303,
+          346
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          25460,
+          269645,
+          338314,
+          377516,
+          483222,
+          486336,
+          486749,
+          506202,
+          558444
+        ],
+        "threshold_mask": 7,
+        "u": "r4490",
+        "v": "r8592",
+        "word_classes": [
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana",
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا",
+          "حدثنا",
+          "حدثنا",
+          "نا",
+          "حدثنا",
+          "حدثنا",
+          "حدثنا",
+          "نا",
+          "حدثنا"
+        ],
+        "words_raw": [
+          "قَالَا حَدَّثَنَا",
+          "حَدَّثَنَا",
+          "قَالَ حَدَّثَنَا",
+          "نَا",
+          "حَدَّثَنَا",
+          "قَالَ حَدَّثَنَا",
+          "قَالَ حَدَّثَنَا",
+          "نا",
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          301
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          486749
+        ],
+        "threshold_mask": 3,
+        "u": "r46312",
+        "v": "r10034",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "أخبرنا"
+        ],
+        "words_raw": [
+          "أَخْبَرَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          506202
+        ],
+        "threshold_mask": 3,
+        "u": "r46413",
+        "v": "r62370",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "نا"
+        ],
+        "words_raw": [
+          "نا"
+        ]
+      },
+      {
+        "book_ids": [
+          298,
+          298
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          483223,
+          483225
+        ],
+        "threshold_mask": 3,
+        "u": "r46502",
+        "v": "c121",
+        "word_classes": [
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          67,
+          267
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          294072,
+          440086
+        ],
+        "threshold_mask": 3,
+        "u": "r4883",
+        "v": "r2063",
+        "word_classes": [
+          "an",
+          null
+        ],
+        "words": [
+          "عن",
+          null
+        ],
+        "words_raw": [
+          "عَنِ",
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          301
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          486336
+        ],
+        "threshold_mask": 3,
+        "u": "r5079",
+        "v": "r2069",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "L عَنْ"
+        ]
+      },
+      {
+        "book_ids": [
+          22
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          164394
+        ],
+        "threshold_mask": 3,
+        "u": "r52500",
+        "v": "r27707",
+        "word_classes": [
+          "anbaana"
+        ],
+        "words": [
+          "أنبأ"
+        ],
+        "words_raw": [
+          "أنبأ"
+        ]
+      },
+      {
+        "book_ids": [
+          296
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          473658
+        ],
+        "threshold_mask": 1,
+        "u": "r52982",
+        "v": "r10228",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "ثنا"
+        ],
+        "words_raw": [
+          "ثنا"
+        ]
+      },
+      {
+        "book_ids": [
+          327
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          554962
+        ],
+        "threshold_mask": 1,
+        "u": "r541",
+        "v": "c132",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          201
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          380477
+        ],
+        "threshold_mask": 1,
+        "u": "r541",
+        "v": "r34407",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          301
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          486336
+        ],
+        "threshold_mask": 3,
+        "u": "r55390",
+        "v": "r25372",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "قَالَ حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          296
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          473658
+        ],
+        "threshold_mask": 1,
+        "u": "r5913",
+        "v": "r6508",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ"
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          506202
+        ],
+        "threshold_mask": 3,
+        "u": "r62370",
+        "v": "r14780",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "أنا"
+        ],
+        "words_raw": [
+          "أنا"
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          511031
+        ],
+        "threshold_mask": 3,
+        "u": "r62594",
+        "v": "c32",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          67,
+          267
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          294072,
+          440086
+        ],
+        "threshold_mask": 3,
+        "u": "r6458",
+        "v": "r27370",
+        "word_classes": [
+          "an",
+          null
+        ],
+        "words": [
+          "عن",
+          null
+        ],
+        "words_raw": [
+          "عَنْ",
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          296
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          473658
+        ],
+        "threshold_mask": 1,
+        "u": "r6508",
+        "v": "r989",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ"
+        ]
+      },
+      {
+        "book_ids": [
+          298,
+          298,
+          298
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          483224,
+          483225,
+          483226
+        ],
+        "threshold_mask": 1,
+        "u": "r6930",
+        "v": "r14902",
+        "word_classes": [
+          "haddathana",
+          "haddathana",
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا",
+          "حدثنا",
+          "حدثنا"
+        ],
+        "words_raw": [
+          "حَدَّثَنَا",
+          "حَدَّثَنَا",
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          3
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          25459
+        ],
+        "threshold_mask": 1,
+        "u": "r6930",
+        "v": "r30371",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          201,
+          327,
+          390
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          380477,
+          554962,
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "r720",
+        "v": "r8364",
+        "word_classes": [
+          null,
+          "an",
+          null
+        ],
+        "words": [
+          null,
+          "عن",
+          null
+        ],
+        "words_raw": [
+          null,
+          "عَنْ",
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          3,
+          3,
+          22,
+          65,
+          138,
+          195,
+          298,
+          298,
+          298,
+          298,
+          298,
+          301,
+          301,
+          303,
+          303,
+          346
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "yes",
+        "on_path": true,
+        "sanad_ids": [
+          25459,
+          25460,
+          164394,
+          269645,
+          338314,
+          377516,
+          483222,
+          483223,
+          483224,
+          483225,
+          483226,
+          486336,
+          486749,
+          506202,
+          511031,
+          558444
+        ],
+        "threshold_mask": 7,
+        "u": "r7270",
+        "v": "r3629",
+        "word_classes": [
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an",
+          "an"
+        ],
+        "words": [
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن",
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ",
+          "عَنْ"
+        ]
+      },
+      {
+        "book_ids": [
+          201,
+          327,
+          390
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          380477,
+          554962,
+          567714
+        ],
+        "threshold_mask": 1,
+        "u": "r8364",
+        "v": "r19765",
+        "word_classes": [
+          null,
+          "an",
+          null
+        ],
+        "words": [
+          null,
+          "عن",
+          null
+        ],
+        "words_raw": [
+          null,
+          "عَنْ",
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          65,
+          301
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          269645,
+          486749
+        ],
+        "threshold_mask": 3,
+        "u": "r8592",
+        "v": "r11703",
+        "word_classes": [
+          "haddathana",
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا",
+          "حدثنا"
+        ],
+        "words_raw": [
+          "بِمِصْرَ حَدَّثَنَا",
+          "قَالَ حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          298
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          483222
+        ],
+        "threshold_mask": 3,
+        "u": "r8592",
+        "v": "r15008",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          303
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          506202
+        ],
+        "threshold_mask": 3,
+        "u": "r8592",
+        "v": "r22024",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "نا"
+        ],
+        "words_raw": [
+          "نا"
+        ]
+      },
+      {
+        "book_ids": [
+          195,
+          346
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          377516,
+          558444
+        ],
+        "threshold_mask": 7,
+        "u": "r8592",
+        "v": "r23092",
+        "word_classes": [
+          "akhbarana",
+          "haddathana"
+        ],
+        "words": [
+          "أنا",
+          "حدثنا"
+        ],
+        "words_raw": [
+          "أَنَا",
+          "حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          3
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          25460
+        ],
+        "threshold_mask": 7,
+        "u": "r8592",
+        "v": "r30371",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          138
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          338314
+        ],
+        "threshold_mask": 7,
+        "u": "r8592",
+        "v": "r30895",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "قَالَ حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          301
+        ],
+        "continuity": "unknown",
+        "continuity_basis": "unknown",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          486336
+        ],
+        "threshold_mask": 3,
+        "u": "r8592",
+        "v": "r55390",
+        "word_classes": [
+          "haddathana"
+        ],
+        "words": [
+          "حدثنا"
+        ],
+        "words_raw": [
+          "قَالَ حَدَّثَنَا"
+        ]
+      },
+      {
+        "book_ids": [
+          22,
+          195
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          164394,
+          377516
+        ],
+        "threshold_mask": 7,
+        "u": "r9624",
+        "v": "c39",
+        "word_classes": [
+          null,
+          null
+        ],
+        "words": [
+          null,
+          null
+        ],
+        "words_raw": [
+          null,
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          296
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 4032,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": true,
+        "sanad_ids": [
+          473658
+        ],
+        "threshold_mask": 1,
+        "u": "r989",
+        "v": "r25625",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ"
+        ]
+      },
+      {
+        "book_ids": [
+          267
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 4032,
+        "muanan_mudallis": "n/a",
+        "on_path": true,
+        "sanad_ids": [
+          440086
+        ],
+        "threshold_mask": 1,
+        "u": "r9927",
+        "v": "c120",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "prophet",
+        "layer": 0,
+        "layer_source": "fixed",
+        "narrator_role": false,
+        "node": "P",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 138,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 20,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b138",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 195,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 21,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b195",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 201,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 20,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b201",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 22,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 21,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b22",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 267,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 20,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b267",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 296,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 20,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b296",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 298,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 18,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b298",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 3,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 14,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b3",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 301,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 21,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b301",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 303,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 24,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b303",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 327,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 11,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b327",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 346,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 14,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b346",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 390,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 18,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b390",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 65,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 17,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b65",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 67,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 17,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b67",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 10,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 13,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c10",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 120,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 19,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c120",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 121,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 17,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c121",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 132,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 10,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c132",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 145,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 16,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c145",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 173,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 19,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c173",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 183,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 17,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c183",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 192,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 13,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c192",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 208,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 19,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c208",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 32,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 23,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c32",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 39,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 20,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c39",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 49,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 20,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c49",
+        "on_path": true,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 19,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r10034",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 10034,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 10,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r1010",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 1010,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 14,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r10228",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 10228,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 11,
+        "layer_source": "fallback_missing",
+        "narrator_role": true,
+        "node": "r11703",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 11703,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 20,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r14780",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 14780,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 11,
+        "layer_source": "fallback_missing",
+        "narrator_role": true,
+        "node": "r14902",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": true,
+        "pcl_k3": false,
+        "rawi_id": 14902,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 13,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r15008",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 15008,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 4,
+        "layer_source": "fallback_missing",
+        "narrator_role": true,
+        "node": "r16665",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 16665,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 11,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r17643",
+        "on_path": true,
+        "ordinal": 2,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 17643,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 15,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r18570",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": true,
+        "pcl_k3": false,
+        "rawi_id": 18570,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 7,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r1927",
+        "on_path": true,
+        "ordinal": 5,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 1927,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 7,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r19765",
+        "on_path": true,
+        "ordinal": 3,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 19765,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 3,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r2063",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 2063,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 1,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r2069",
+        "on_path": true,
+        "ordinal": 12,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 2069,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 22,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r20750",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 20750,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 12,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r21058",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 21058,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 13,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r22024",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 22024,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": true,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 9,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r22218",
+        "on_path": true,
+        "ordinal": 7,
+        "pcl_k2": true,
+        "pcl_k3": false,
+        "rawi_id": 22218,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 13,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r23014",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 23014,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 13,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r23051",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 23051,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 12,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r23092",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 23092,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 8,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r23594",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 23594,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 16,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r24556",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 24556,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 17,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r24889",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 24889,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 16,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r25069",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 25069,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 15,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r25372",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 25372,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 3,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r25625",
+        "on_path": true,
+        "ordinal": 3,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 25625,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 10,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r26499",
+        "on_path": true,
+        "ordinal": 5,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 26499,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 12,
+        "layer_source": "fallback_missing",
+        "narrator_role": true,
+        "node": "r26503",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 26503,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 6,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r27370",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 27370,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 16,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r27707",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 27707,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 16,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r28022",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 28022,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 16,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r28679",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 28679,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 14,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r29704",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 29704,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 18,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r29885",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 29885,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 19,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r30181",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30181,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 12,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r30371",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30371,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 18,
+        "layer_source": "fallback_missing",
+        "narrator_role": true,
+        "node": "r30560",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30560,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 17,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r30777",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30777,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 13,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r30895",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30895,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 11,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r32466",
+        "on_path": true,
+        "ordinal": 8,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 32466,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 12,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r34407",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 34407,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 5,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r3629",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 3629,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 16,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r36490",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 36490,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 16,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r36496",
+        "on_path": true,
+        "ordinal": 7,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 36496,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 12,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r44773",
+        "on_path": true,
+        "ordinal": 5,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 44773,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": true,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 8,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r4490",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": true,
+        "pcl_k3": true,
+        "rawi_id": 4490,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 17,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r46312",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 46312,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 15,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r46413",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 46413,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 16,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r46502",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 46502,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 1,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r4883",
+        "on_path": true,
+        "ordinal": 12,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 4883,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 1,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r5079",
+        "on_path": true,
+        "ordinal": 12,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 5079,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 14,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r52500",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 52500,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 13,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r52982",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 52982,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": true,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 9,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r541",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": true,
+        "pcl_k3": false,
+        "rawi_id": 541,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 11,
+        "layer_source": "fallback_missing",
+        "narrator_role": true,
+        "node": "r55390",
+        "on_path": true,
+        "ordinal": 6,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 55390,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 1,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r5913",
+        "on_path": true,
+        "ordinal": 12,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 5913,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 17,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r62370",
+        "on_path": true,
+        "ordinal": 5,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 62370,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 21,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r62594",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 62594,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 4,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r6458",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 6458,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 2,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r6508",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 6508,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 10,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r6930",
+        "on_path": true,
+        "ordinal": 3,
+        "pcl_k2": true,
+        "pcl_k3": false,
+        "rawi_id": 6930,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 1,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r720",
+        "on_path": true,
+        "ordinal": 12,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 720,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 4,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r7270",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 7270,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 5,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r8364",
+        "on_path": true,
+        "ordinal": 5,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 8364,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 10,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r8592",
+        "on_path": true,
+        "ordinal": 9,
+        "pcl_k2": true,
+        "pcl_k3": true,
+        "rawi_id": 8592,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 19,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r9624",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 9624,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": true,
+        "kind": "narrator",
+        "layer": 4,
+        "layer_source": "tabaka",
+        "narrator_role": true,
+        "node": "r989",
+        "on_path": true,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 989,
+        "single_strand": true
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 4032,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 18,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r9927",
+        "on_path": true,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 9927,
+        "single_strand": false
+      }
+    ]
+  },
+  "chains": [
+    {
+      "book_id": 3,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 14737,
+      "rawis": [
+        30371,
+        6930,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 25459,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 3,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 14737,
+      "rawis": [
+        30371,
+        8592,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 25460,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 22,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 126448,
+      "rawis": [
+        9624,
+        27707,
+        52500,
+        32466,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 164394,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 65,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 268037,
+      "rawis": [
+        18570,
+        11703,
+        8592,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 269645,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 67,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 291376,
+      "rawis": [
+        18570,
+        44773,
+        22218,
+        27370,
+        6458,
+        2063,
+        4883
+      ],
+      "sanad_id": 294072,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 138,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 326280,
+      "rawis": [
+        29885,
+        24556,
+        30895,
+        8592,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 338314,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 195,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 376554,
+      "rawis": [
+        9624,
+        30777,
+        29704,
+        23092,
+        8592,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 377516,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 201,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 380159,
+      "rawis": [
+        30560,
+        24889,
+        18570,
+        34407,
+        541,
+        1927,
+        19765,
+        8364,
+        720
+      ],
+      "sanad_id": 380477,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 267,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 501109,
+      "rawis": [
+        9927,
+        18570,
+        17643,
+        22218,
+        27370,
+        6458,
+        2063,
+        4883
+      ],
+      "sanad_id": 440086,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 296,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 560655,
+      "rawis": [
+        28679,
+        10228,
+        52982,
+        16665,
+        25625,
+        989,
+        6508,
+        5913
+      ],
+      "sanad_id": 473658,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 298,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 569717,
+      "rawis": [
+        36496,
+        15008,
+        8592,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 483222,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 298,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 569717,
+      "rawis": [
+        46502,
+        26503,
+        32466,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 483223,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 298,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 569717,
+      "rawis": [
+        36490,
+        14902,
+        6930,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 483224,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 298,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 569717,
+      "rawis": [
+        46502,
+        14902,
+        6930,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 483225,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 298,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 569717,
+      "rawis": [
+        36496,
+        14902,
+        6930,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 483226,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 301,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 572465,
+      "rawis": [
+        24556,
+        25372,
+        55390,
+        8592,
+        4490,
+        3629,
+        7270,
+        2069,
+        5079
+      ],
+      "sanad_id": 486336,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 301,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 572833,
+      "rawis": [
+        10034,
+        46312,
+        18570,
+        11703,
+        8592,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 486749,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 303,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 603142,
+      "rawis": [
+        20750,
+        14780,
+        62370,
+        46413,
+        22024,
+        8592,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 506202,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 303,
+      "book_role_positions": [],
+      "ends_companion": true,
+      "hadith_id": 612143,
+      "rawis": [
+        62594,
+        30181,
+        25069,
+        23051,
+        26499,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 511031,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 327,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 672303,
+      "rawis": [
+        541,
+        1927,
+        19765,
+        8364,
+        720
+      ],
+      "sanad_id": 554962,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 346,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 680583,
+      "rawis": [
+        23092,
+        8592,
+        4490,
+        3629,
+        7270,
+        2069
+      ],
+      "sanad_id": 558444,
+      "unnamed_companion": false
+    },
+    {
+      "book_id": 390,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": true,
+      "hadith_id": 700906,
+      "rawis": [
+        28022,
+        23014,
+        21058,
+        1010,
+        23594,
+        1927,
+        19765,
+        8364,
+        720
+      ],
+      "sanad_id": 567714,
+      "unnamed_companion": false
+    }
+  ],
+  "item_id": "4032",
+  "kind": "trace",
+  "narrator_mentions": [
+    {
+      "name": "بكر بن خنيس",
+      "nickname": "بكر بن خنيس الكوفي",
+      "rawi_id": 1927,
+      "seq": 0,
+      "start": 31,
+      "stop": 51,
+      "text": "بَكْرُ بْنُ خُنَيْسٍ"
+    },
+    {
+      "name": "ضرار بن عمرو",
+      "nickname": "ضرار بن عمرو الملطي",
+      "rawi_id": 19765,
+      "seq": 1,
+      "start": 59,
+      "stop": 79,
+      "text": "ضِرَارِ بْنِ عَمْرٍو"
+    },
+    {
+      "name": "يزيد بن أبان",
+      "nickname": "يزيد بن أبان الرقاشي",
+      "rawi_id": 8364,
+      "seq": 2,
+      "start": 87,
+      "stop": 108,
+      "text": "يَزِيدَ الرَّقَاشِيِّ"
+    },
+    {
+      "name": "أنس بن مالك بن النضر بن ضمضم بن زيد بن حرام",
+      "nickname": "أنس بن مالك الأنصاري",
+      "rawi_id": 720,
+      "seq": 3,
+      "start": 116,
+      "stop": 122,
+      "text": "أَنَسٍ"
+    }
+  ],
+  "network_measures": {
+    "common_links": [
+      "r4490",
+      "r22218",
+      "r541"
+    ],
+    "cut_set_all": [
+      "r2069",
+      "r4883",
+      "r5913",
+      "r720"
+    ],
+    "cut_vertices": [],
+    "disjoint_routes_all": "[[\"P\", \"r720\", \"r8364\", \"r19765\", \"r1927\", \"r541\", \"c132\", \"b327\"], [\"P\", \"r5913\", \"r6508\", \"r989\", \"r25625\", \"r16665\", \"r52982\", \"r10228\", \"r28679\", \"c120\", \"b296\"], [\"P\", \"r4883\", \"r2063\", \"r6458\", \"r27370\", \"r22218\", \"r44773\", \"r18570\", \"c145\", \"b67\"], [\"P\", \"r2069\", \"r7270\", \"r3629\", \"r4490\", \"r8592\", \"r30371\", \"c192\", \"b3\"]]",
+    "group_id": 4032,
+    "kappa_above_matruk": 2,
+    "kappa_all": 4,
+    "kappa_saduq_up": 1,
+    "kappa_thiqa_up": 0,
+    "n_chains": 22,
+    "n_edges": 110,
+    "n_nodes": 97
+  },
+  "node_verdict": {
+    "bh_reference": {},
+    "config": "config/wording2.yaml",
+    "fdr_testable_nodes": 8797,
+    "half": "development",
+    "nodes": [
+      {
+        "T": 0.3333333333333333,
+        "T_mean": -0.13620824609730753,
+        "across": true,
+        "arrangements": 8,
+        "branch_tops": [
+          26499,
+          32466,
+          8592
+        ],
+        "branches": 3,
+        "cluster_id": "c4032-1473700",
+        "compiler_branches": 0,
+        "compilers": 5,
+        "declared": false,
+        "depth": 3,
+        "n": 6,
+        "narrator": 4490,
+        "node": "2069/7270/3629/4490",
+        "null_mean": null,
+        "null_sd": null,
+        "p": null,
+        "p_mean": null,
+        "p_rev": null,
+        "passed": false,
+        "position": "at",
+        "q": null,
+        "report_id": "c4032-1473700-2069",
+        "reversed": false,
+        "testable": false,
+        "within": true,
+        "z": null
+      },
+      {
+        "T": null,
+        "T_mean": null,
+        "across": true,
+        "arrangements": 0,
+        "branch_tops": [
+          11703,
+          22024,
+          30895
+        ],
+        "branches": 4,
+        "cluster_id": "c4032-1473700",
+        "compiler_branches": 1,
+        "compilers": 4,
+        "declared": false,
+        "depth": 4,
+        "n": 4,
+        "narrator": 8592,
+        "node": "2069/7270/3629/4490/8592",
+        "null_mean": null,
+        "null_sd": null,
+        "p": null,
+        "p_mean": null,
+        "p_rev": null,
+        "passed": false,
+        "position": "below",
+        "q": null,
+        "report_id": "c4032-1473700-2069",
+        "reversed": false,
+        "testable": false,
+        "within": false,
+        "z": null
+      },
+      {
+        "T": null,
+        "T_mean": null,
+        "across": true,
+        "arrangements": 0,
+        "branch_tops": [
+          17643,
+          44773
+        ],
+        "branches": 2,
+        "cluster_id": "c4032-1473700",
+        "compiler_branches": 0,
+        "compilers": 2,
+        "declared": false,
+        "depth": 4,
+        "n": 2,
+        "narrator": 22218,
+        "node": "4883/2063/6458/27370/22218",
+        "null_mean": null,
+        "null_sd": null,
+        "p": null,
+        "p_mean": null,
+        "p_rev": null,
+        "passed": false,
+        "position": "off",
+        "q": null,
+        "report_id": "c4032-1473700-4883",
+        "reversed": false,
+        "testable": false,
+        "within": false,
+        "z": null
+      }
+    ]
+  },
+  "provenance": {
+    "attribution": "out/texts.parquet",
+    "chains": "sanads/sanad_rawis",
+    "graph": "out/bundles",
+    "mentions": "hadith_rawis/rawis",
+    "node_verdict": "out/wording2",
+    "record": "hadiths",
+    "statistics": "out/records.parquet"
+  },
+  "raw_record": {
+    "author_death_year": 212,
+    "author_name": "أسد بن موسى",
+    "book_id": 327,
+    "book_title": "الزهد لأسد بن موسى",
+    "group_id": 4032,
+    "id": 672303,
+    "matn": "شديد الضعف",
+    "matn_end": 463,
+    "matn_no": 3,
+    "matn_start": 151,
+    "nass": "حَدَّثَنَا أَسَدٌ ، حَدَّثَنَا بَكْرُ بْنُ خُنَيْسٍ ، عَنْ ضِرَارِ بْنِ عَمْرٍو ، عَنْ يَزِيدَ الرَّقَاشِيِّ ، عَنْ أَنَسٍ ، عَنِ النَّبِيِّ ﷺ قَالَ : تُنْصَبُ الْمَوَازِينُ يَوْمَ الْقِيَامَةِ ، فَيُؤْتَى بِأَهْلِ الصَّلاةِ وَأَهْلِ الصِّيَامِ وَأَهْلِ الصَّدَقَةِ ، وَأَهْلِ الْحَجِّ ، فَيُؤْتَوْنَ بِالْمَوَازِينِ ، وَيُؤْتَى بِأَهْلِ الْبَلاءِ فَلا يُنْصَبُ لَهُمْ مِيزَانٌ وَلا يَنْشُرُ لَهُمْ دِيوَانٌ ، وَيُصَبُّ الأَجْرُ عَلَيْهِمْ صَبًّا بِغَيْرِ حِسَابٍ",
+    "no_inbook": 70,
+    "page_no": 20,
+    "takhrij": 24150123,
+    "taraf_nass": "تنصب الموازين يوم القيامة فيؤتى بأهل الصلاة وأهل الصيام وأهل الصدقة وأهل الحج فيؤتون بالموازين ويؤتى بأهل البلاء فلا ينصب لهم ميزان ولا ينشر لهم ديوان ويصب الأجر عليهم صبا بغير حساب",
+    "type": "مرفوع",
+    "type_no": 1
+  },
+  "stratum": {
+    "collection_kind": "زهد ورقائق",
+    "era": "through_250",
+    "size": "15_plus"
+  },
+  "text_attribution": [
+    {
+      "attrib_basis": "single",
+      "attrib_chains": [
+        554962
+      ],
+      "chains": [
+        554962
+      ],
+      "chains_aligned": [
+        true
+      ],
+      "designated_rawi": null,
+      "designation": null,
+      "kind": "full",
+      "meeting_rawi": null,
+      "raw": " ، عَنِ النَّبِيِّ ﷺ قَالَ : تُنْصَبُ الْمَوَازِينُ يَوْمَ الْقِيَامَةِ ، فَيُؤْتَى بِأَهْلِ الصَّلاةِ وَأَهْلِ الصِّيَامِ وَأَهْلِ الصَّدَقَةِ ، وَأَهْلِ الْحَجِّ ، فَيُؤْتَوْنَ بِالْمَوَازِينِ ، وَيُؤْتَى بِأَهْلِ الْبَلاءِ فَلا يُنْصَبُ لَهُمْ مِيزَانٌ وَلا يَنْشُرُ لَهُمْ دِيوَانٌ ، وَيُصَبُّ الأَجْرُ عَلَيْهِمْ صَبًّا بِغَيْرِ حِسَابٍ",
+      "ref_target": null,
+      "seg_end": 463,
+      "seg_start": 122,
+      "segments": "[[\"formula\", 125, 140], [\"blessing\", 141, 142], [\"formula\", 143, 148], [\"quoted\", 151, 463]]",
+      "version_id": 67230300
+    }
+  ]
+}

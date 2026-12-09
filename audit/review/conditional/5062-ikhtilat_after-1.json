@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "6",
+      "citation": "[تقريب التهذيب (ص ٣٢١)](https://shamela.ws/book/8609/247)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "مقبول",
+      "match": "",
+      "narrator": "عبد الله بن عقيل الهاشمي",
+      "observable": "True",
+      "quote": "٣٥٩٢- عبد الله ابن محمد ابن عقيل ابن أبي طالب الهاشمي أبو محمد المدني أمه زينب بنت علي صدوق في حديثه لين ويقال تغير بأخرة من الرابعة مات بعد الأربعين بخ د ت ق",
+      "rawi_id": "5062",
+      "region": "",
+      "rule_id": "5062:ikhtilat_after:1",
+      "seed": "has_ikhtilat",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٣٥٩٢- عبد الله ابن محمد ابن عقيل ابن أبي طالب الهاشمي أبو محمد المدني أمه زينب بنت علي صدوق في حديثه لين ويقال تغير بأخرة من الرابعة مات بعد الأربعين بخ د ت ق",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٣٢١)](https://shamela.ws/book/8609/247)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "٣٥٩٢- عبد الله ابن محمد ابن عقيل ابن أبي طالب الهاشمي أبو محمد المدني أمه زينب بنت علي صدوق في حديثه لين ويقال تغير بأخرة من الرابعة مات بعد الأربعين بخ د ت ق",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "5062:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٣٢١)](https://shamela.ws/book/8609/247)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "عبد الله بن عقيل الهاشمي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٣٥٩٢- عبد الله ابن محمد ابن عقيل ابن أبي طالب الهاشمي أبو محمد المدني أمه زينب بنت علي صدوق في حديثه لين ويقال تغير بأخرة من الرابعة مات بعد الأربعين بخ د ت ق",
+    "rawi_id": "5062",
+    "region": "",
+    "rule_id": "5062:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

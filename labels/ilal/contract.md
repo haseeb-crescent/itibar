@@ -1,6 +1,6 @@
 # Reading an ʿilal case: the label contract
 
-This is the contract for labelling the critics' case files (docs/prompts/ilal.md, step 2; DECISIONS D187-D189).
+This is the contract for labelling the critics' case files (docs/prompts/ilal.md, step 2; DECISIONS D194-D196).
 Every labeller follows it: Claude in one pass, Codex in another, from this same text. A fresh Claude session then
 compares the two and adjudicates. The fixed values live in `config/ilal.yaml` (`enums`, `verdict_words`); the
 gate (`python -m itibar.ilal.labels check`) rejects any row that breaks a rule below.

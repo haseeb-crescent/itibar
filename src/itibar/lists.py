@@ -6,7 +6,7 @@ groups and binned.
   parse   lists/source/*.jsonl -> lists/kattani.yaml, lists/suyuti.yaml
   match   deterministic token-overlap match of every entry to meaning groups ->
           lists/candidates.csv (top 5 per entry) and lists/confirmed.csv (auto rows
-          rewritten; human rows kept exactly as the user left them)
+          rewritten; human and two-family rows preserved)
   report  join confirmed groups, pooled bundles and bins -> reports/lists.md,
           figures/fig3_lists_bins.{png,svg,csv}
 
@@ -498,12 +498,12 @@ def write_match(cands: list[dict]) -> tuple[Path, Path]:
         w.writeheader()
         w.writerows(cands)
     conf = LISTS_DIR / "confirmed.csv"
-    human: list[dict] = []
+    reviewed: list[dict] = []
     if conf.exists():
         with open(conf, encoding="utf-8") as f:
-            human = [r for r in csv.DictReader(f) if r.get("confirmed_by") == "human"]
-    hk = {(r["list"], str(r["entry"])) for r in human}
-    rows = [r for r in auto_rows(cands) if (r["list"], str(r["entry"])) not in hk] + human
+            reviewed = [r for r in csv.DictReader(f) if r.get("confirmed_by") in ("human", "two_family")]
+    hk = {(r["list"], str(r["entry"])) for r in reviewed}
+    rows = [r for r in auto_rows(cands) if (r["list"], str(r["entry"])) not in hk] + reviewed
     rows.sort(key=lambda r: (r["list"], entry_sort_key(r["entry"]), str(r["group_id"])))
     with open(conf, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=CONF_FIELDS)
@@ -519,7 +519,7 @@ def confirmed() -> dict[tuple[str, str], list[int]]:
         return out
     with open(conf, encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r.get("confirmed_by") in ("auto", "human") and r.get("group_id"):
+            if r.get("confirmed_by") in ("auto", "human", "two_family") and r.get("group_id"):
                 out.setdefault((r["list"], str(r["entry"])), []).append(int(r["group_id"]))
     return out
 

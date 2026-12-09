@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ١٧٣)](https://shamela.ws/book/8609/99)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ثقة",
+      "match": "",
+      "narrator": "حفص بن غياث النخعي",
+      "observable": "True",
+      "quote": "١٤٣٠- حفص ابن غياث بمعجمة مكسورة وياء ومثلثة ابن طلق ابن معاوية النخعي أبو عمر الكوفي القاضي ثقة فقيه تغير حفظه قليل في الآخر من الثامنة مات سنة أربع أو خمس وتسعين وقد قارب الثمانين ع",
+      "rawi_id": "2448",
+      "region": "",
+      "rule_id": "2448:ikhtilat_before:1",
+      "seed": "has_ikhtilat ightibat",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "١٤٣٠- حفص ابن غياث بمعجمة مكسورة وياء ومثلثة ابن طلق ابن معاوية النخعي أبو عمر الكوفي القاضي ثقة فقيه تغير حفظه قليل في الآخر من الثامنة مات سنة أربع أو خمس وتسعين وقد قارب الثمانين ع",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ١٧٣)](https://shamela.ws/book/8609/99)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "١٤٣٠- حفص ابن غياث بمعجمة مكسورة وياء ومثلثة ابن طلق ابن معاوية النخعي أبو عمر الكوفي القاضي ثقة فقيه تغير حفظه قليل في الآخر من الثامنة مات سنة أربع أو خمس وتسعين وقد قارب الثمانين ع",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "2448:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ١٧٣)](https://shamela.ws/book/8609/99)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "حفص بن غياث النخعي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "١٤٣٠- حفص ابن غياث بمعجمة مكسورة وياء ومثلثة ابن طلق ابن معاوية النخعي أبو عمر الكوفي القاضي ثقة فقيه تغير حفظه قليل في الآخر من الثامنة مات سنة أربع أو خمس وتسعين وقد قارب الثمانين ع",
+    "rawi_id": "2448",
+    "region": "",
+    "rule_id": "2448:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

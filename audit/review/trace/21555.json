@@ -1,0 +1,399 @@
+{
+  "bundle": {
+    "edges": [
+      {
+        "book_ids": [
+          254
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 21555,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          433248
+        ],
+        "threshold_mask": 1,
+        "u": "c159",
+        "v": "b254",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          254
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 21555,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          433248
+        ],
+        "threshold_mask": 0,
+        "u": "g433248.3",
+        "v": "r7272",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          254
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 21555,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          433248
+        ],
+        "threshold_mask": 1,
+        "u": "r15504",
+        "v": "c159",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          254
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 21555,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          433248
+        ],
+        "threshold_mask": 1,
+        "u": "r7272",
+        "v": "r8621",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنِ"
+        ]
+      },
+      {
+        "book_ids": [
+          254
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 21555,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          433248
+        ],
+        "threshold_mask": 1,
+        "u": "r8621",
+        "v": "r15504",
+        "word_classes": [
+          "an"
+        ],
+        "words": [
+          "عن"
+        ],
+        "words_raw": [
+          "عَنْ"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 21555,
+        "in_bypass": false,
+        "kind": "prophet",
+        "layer": 0,
+        "layer_source": "fixed",
+        "narrator_role": false,
+        "node": "P",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 254,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 21555,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 9,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b254",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 159,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 21555,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 8,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c159",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 21555,
+        "in_bypass": false,
+        "kind": "gap",
+        "layer": 1,
+        "layer_source": "gap",
+        "narrator_role": false,
+        "node": "g433248.3",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30002,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 21555,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 7,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r15504",
+        "on_path": false,
+        "ordinal": 5,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 15504,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 21555,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 4,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r7272",
+        "on_path": false,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 7272,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 21555,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 7,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r8621",
+        "on_path": false,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 8621,
+        "single_strand": false
+      }
+    ]
+  },
+  "chains": [
+    {
+      "book_id": 254,
+      "book_role_positions": [],
+      "ends_companion": false,
+      "hadith_id": 490073,
+      "rawis": [
+        15504,
+        8621,
+        7272,
+        30002
+      ],
+      "sanad_id": 433248,
+      "unnamed_companion": false
+    }
+  ],
+  "item_id": "21555",
+  "kind": "trace",
+  "narrator_mentions": [
+    {
+      "name": "حفص بن عمر",
+      "nickname": "حفص بن عمر الدمشقي",
+      "rawi_id": 15504,
+      "seq": 0,
+      "start": 47,
+      "stop": 65,
+      "text": "حَفْصُ بْنُ عُمَرَ"
+    },
+    {
+      "name": "يونس بن يزيد بن مشكان",
+      "nickname": "يونس بن يزيد الأيلي",
+      "rawi_id": 8621,
+      "seq": 1,
+      "start": 73,
+      "stop": 93,
+      "text": "يُونُسَ بْنِ يَزِيدَ"
+    },
+    {
+      "name": "محمد بن مسلم بن عبيد الله بن عبد الله بن شهاب بن عبد الله بن الحارث بن زهرة بن كلاب",
+      "nickname": "محمد بن شهاب الزهري",
+      "rawi_id": 7272,
+      "seq": 2,
+      "start": 101,
+      "stop": 114,
+      "text": "ابْنِ شِهَابٍ"
+    }
+  ],
+  "network_measures": {
+    "common_links": [],
+    "cut_set_all": [],
+    "cut_vertices": [],
+    "disjoint_routes_all": "[]",
+    "group_id": 21555,
+    "kappa_above_matruk": 0,
+    "kappa_all": 0,
+    "kappa_saduq_up": 0,
+    "kappa_thiqa_up": 0,
+    "n_chains": 1,
+    "n_edges": 5,
+    "n_nodes": 6
+  },
+  "node_verdict": null,
+  "provenance": {
+    "attribution": "out/texts.parquet",
+    "chains": "sanads/sanad_rawis",
+    "graph": "out/bundles",
+    "mentions": "hadith_rawis/rawis",
+    "node_verdict": "out/wording2",
+    "record": "hadiths",
+    "statistics": "out/records.parquet"
+  },
+  "raw_record": {
+    "author_death_year": 197,
+    "author_name": "عبد الله بن وهب",
+    "book_id": 254,
+    "book_title": "الجامع في تفسير القرآن",
+    "group_id": 21555,
+    "id": 490073,
+    "matn": "ضعيف",
+    "matn_end": 746,
+    "matn_no": 2,
+    "matn_start": 451,
+    "nass": "أَخْبَرَنَا ابْنُ وَهْبٍ ، قَالَ : أَخْبَرَنِي حَفْصُ بْنُ عُمَرَ ، عَنْ يُونُسَ بْنِ يَزِيدَ ، عَنِ ابْنِ شِهَابٍ ، فِي قَوْلِ اللَّهِ : مَنْ جَاءَ بِالْحَسَنَةِ فَلَهُ خَيْرٌ مِنْهَا سورة القصص آية 84 وَمَنْ جَاءَ بِالسَّيِّئَةِ فَكُبَّتْ وُجُوهُهُمْ فِي النَّارِ سورة النمل آية 90 ، يَقُولُ : مَنْ جَاءَ بِشَهَادَةِ أَلا إِلَهَ إِلا اللَّهُ ، فَهِيَ الْحَسَنَةُ ، وَمَنْ جَاءَ بِالشِّرْكِ ، فَهِيَ السَّيِّئَةُ ، وَذَكَرَ أَنَّ رَسُولَ اللَّهِ ﷺ , دَعَا أَبَا طَالِبٍ إِلَى شَهَادَةِ أَلا إِلَهَ إِلا اللَّهُ عِنْدَ مَوْتِهِ ، ثُمَّ ذَكَرَ قَوْلَ النَّبِيِّ لِمُعَاذِ بْنِ جَبَلٍ حِينَ بَعَثَهُ إِلَى نَجْرَانَ ، فَقَالَ : إِنَّ يَهُودًا سَيَأْتُونَكَ فَيَسْأَلُونَكَ عَنْ مِفْتَاحِ هَذَا الأَمْرِ ، فَقُلْ : شَهَادَةُ أَلا إِلَهَ إِلا اللَّهُ",
+    "no_inbook": 160,
+    "page_no": 78,
+    "takhrij": 27349457,
+    "taraf_nass": "دعا أبا طالب إلى شهادة ألا إله إلا الله عند موته ثم ذكر قول النبي لمعاذ بن جبل حين بعثه إلى نجران فقال إن يهودا سيأتونك فيسألونك عن مفتاح هذا الأمر فقل شهادة ألا إله إلا الله",
+    "type": "مرفوع",
+    "type_no": 1
+  },
+  "stratum": {
+    "collection_kind": "تفسير قرآن",
+    "era": "through_250",
+    "size": "one"
+  },
+  "text_attribution": [
+    {
+      "attrib_basis": "single",
+      "attrib_chains": [
+        433248
+      ],
+      "chains": [
+        433248
+      ],
+      "chains_aligned": [
+        true
+      ],
+      "designated_rawi": null,
+      "designation": null,
+      "kind": "full",
+      "meeting_rawi": null,
+      "raw": " ، فِي قَوْلِ اللَّهِ : مَنْ جَاءَ بِالْحَسَنَةِ فَلَهُ خَيْرٌ مِنْهَا سورة القصص آية 84 وَمَنْ جَاءَ بِالسَّيِّئَةِ فَكُبَّتْ وُجُوهُهُمْ فِي النَّارِ سورة النمل آية 90 ، يَقُولُ : مَنْ جَاءَ بِشَهَادَةِ أَلا إِلَهَ إِلا اللَّهُ ، فَهِيَ الْحَسَنَةُ ، وَمَنْ جَاءَ بِالشِّرْكِ ، فَهِيَ السَّيِّئَةُ ، وَذَكَرَ أَنَّ رَسُولَ اللَّهِ ﷺ , دَعَا أَبَا طَالِبٍ إِلَى شَهَادَةِ أَلا إِلَهَ إِلا اللَّهُ عِنْدَ مَوْتِهِ ، ثُمَّ ذَكَرَ قَوْلَ النَّبِيِّ لِمُعَاذِ بْنِ جَبَلٍ حِينَ بَعَثَهُ إِلَى نَجْرَانَ ، فَقَالَ : إِنَّ يَهُودًا سَيَأْتُونَكَ فَيَسْأَلُونَكَ عَنْ مِفْتَاحِ هَذَا الأَمْرِ ، فَقُلْ : شَهَادَةُ أَلا إِلَهَ إِلا اللَّهُ",
+      "ref_target": null,
+      "seg_end": 746,
+      "seg_start": 114,
+      "segments": "[[\"frame\", 117, 184], [\"noise\", 185, 199], [\"frame\", 203, 265], [\"noise\", 266, 280], [\"frame\", 286, 446], [\"blessing\", 447, 448], [\"frame\", 451, 746]]",
+      "version_id": 49007300
+    }
+  ]
+}

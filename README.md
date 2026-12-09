@@ -1220,11 +1220,11 @@ R 2 and 3, C none and 4; the rest are unclear, too few or not scored.
 
 ## The critics' case files (in progress)
 
-[docs/prompts/ilal.md](docs/prompts/ilal.md); DECISIONS D185–D190. The classical books of ʿilal record critics
+[docs/prompts/ilal.md](docs/prompts/ilal.md); DECISIONS D192–D197. The classical books of ʿilal record critics
 answering questions about single hadiths: which narrator erred, which version is right, how sure they are. This
 work turns them into an answer key and then tests them against the transmission record (later steps). So far:
 
-- **The sources** (`make ilal-fetch`, D185). None of the four works is in the corpus. They are fetched from
+- **The sources** (`make ilal-fetch`, D192). None of the four works is in the corpus. They are fetched from
   Shamela and committed page by page under `ilal/source/`, with each page's printed volume and page:
   - Ibn Abī Ḥātim's ʿIlal al-ḥadīth, ed. al-Ḥumayyid and al-Juraysī;
   - al-Tirmidhī's al-ʿIlal al-kabīr, ed. al-Sāmarrāʾī et al.;
@@ -1232,7 +1232,7 @@ work turns them into an answer key and then tests them against the transmission 
   - al-Dāraquṭnī's al-Tatabbuʿ, ed. al-Wādiʿī.
 
   The editors' footnotes are kept apart: they cite later evidence, and no label may see it.
-- **The cases** (`make ilal`, D186): 7,898 cases cut at the editors' numbers, in `ilal/cases/<work>.jsonl`, each
+- **The cases** (`make ilal`, D193): 7,898 cases cut at the editors' numbers, in `ilal/cases/<work>.jsonl`, each
   with its full text, page and chapter:
   - Ibn Abī Ḥātim: 2,840;
   - al-Tirmidhī: 717;
@@ -1240,9 +1240,9 @@ work turns them into an answer key and then tests them against the transmission 
   - the Tatabbuʿ: 213.
 
   The Ilzāmāt are counted but are not cases: they set no version against another. What the editions print inside
-  the running text but is not a case's text is cut (D190): the end of a manuscript part (the copyist's colophon and
+  the running text but is not a case's text is cut (D197): the end of a manuscript part (the copyist's colophon and
   catchword, and the next part's basmala and title) and, in al-Tirmidhī, the arranger's book and chapter titles.
-- **The labels** (D187–D189). One contract ([labels/ilal/contract.md](labels/ilal/contract.md)) for two model
+- **The labels** (D194–D196). One contract ([labels/ilal/contract.md](labels/ilal/contract.md)) for two model
   families. A label records:
   - who asks and who answers;
   - the hadith;
@@ -1516,3 +1516,27 @@ not be scored: 89 reports are matched, and the floor is 100.
     reports/         audit.md, gold.md, lists.md, common_links.md, chapters.md, residue.md, source_grade.md, verdicts.md,
                      shahid_inspection.md, network_predictions.md, network.md, pools/
     figures/         fig1 – fig13
+
+### External chain audit and supplemental chains
+
+The [external audit](reports/audit_external.md) compares the six books with
+al-Mizzī's *Tuḥfat al-ashrāf* and reports how much of each witness could be
+matched. The [maintainer report](reports/audit_upstream.md) gives the evidence
+for any confirmed source differences. See D185–D189 for the accuracy bars,
+denominators and review rules.
+
+- `make mizzi-fetch` retrieves the cited edition via Shamela's public MCP into
+  `audit/source/`. A completed local witness is validated and reused.
+- `make audit-external` parses the witness and writes the occurrence map,
+  comparisons and scratch bundle recomputations under `out/audit_external/`.
+- `make chains-extra` validates against a record holdout, then writes
+  `out/chains_extra.parquet` and `out/versions_extra.parquet`. Run `make data`
+  and `make text` first in a new checkout. Supplemental sanad IDs are negative.
+  The chain file includes ordered `rawis` with nulls at unresolved positions and
+  `links` with raw offsets, confidence and Arabic. A zero-length row records a
+  record for which no chain could be recovered. The version file uses D132.
+  The network and 3b read the original files.
+- `make review-packets` prepares one packet per queued item or sampled report.
+  It reads the baseline bundle, text and 3b outputs. Run the two prompts in
+  [the review instructions](reports/audit_external.md#two-family-review) after
+  the Codex pass. The adjudicated status is `two_family`.

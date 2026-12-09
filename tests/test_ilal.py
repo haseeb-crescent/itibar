@@ -1,4 +1,4 @@
-"""The critics' case files (docs/prompts/ilal.md; DECISIONS D185-): sources, segmentation, verdict words, the gate.
+"""The critics' case files (docs/prompts/ilal.md; DECISIONS D192-): sources, segmentation, verdict words, the gate.
 
 These tests read only the committed ʿilal files (ilal/source, ilal/cases, labels/ilal, config/ilal.yaml), so
 `make ci` runs them without the corpus.
@@ -12,7 +12,7 @@ from itibar.ilal import labels, segment, sources, split, words
 from itibar.ilal.text import Snapper, nfc, skel
 
 
-# ---------------------------------------------------------------- the split (D185)
+# ---------------------------------------------------------------- the split (D192)
 
 def test_split_is_fixed_by_seed_and_key():
     a = [split.half_of(split.key_for("x", g)) for g in range(300)]
@@ -22,7 +22,7 @@ def test_split_is_fixed_by_seed_and_key():
     assert split.key_for("dq:0001", None) == "cdq:0001" and split.key_for("dq:0001", 12) == "g12"
 
 
-# ---------------------------------------------------------------- the sources (D185)
+# ---------------------------------------------------------------- the sources (D192)
 
 def test_sources_are_complete_page_runs():
     for w, meta in sources.WORKS.items():
@@ -33,7 +33,7 @@ def test_sources_are_complete_page_runs():
         assert all(f"shamela.ws/book/{meta['book_id']}/" in (p["citation"] or "") for p in pages), w
 
 
-# ---------------------------------------------------------------- quotes and the skeleton (D186, D188)
+# ---------------------------------------------------------------- quotes and the skeleton (D193, D195)
 
 def test_snap_forgives_marks_punctuation_and_editorial_numbers_only():
     t = nfc("قَالَ أَبُو زُرْعَةَ: هَذَا خطأٌ، أَخْطَأَ فِيهِ قَبِيصةُ (٨) ؛ عَنْ خَالِدٍ الحَذَّاء (٦) ، عَنْ أَبِي قِلابة ⦗٢٣⦘ وَالصَّحِيحُ")
@@ -53,7 +53,7 @@ def test_skeleton_keeps_letters():
     assert skel("أُسَامَةَ") == "اسامه"
 
 
-# ---------------------------------------------------------------- segmentation (D186)
+# ---------------------------------------------------------------- segmentation (D193)
 
 def test_segmentation_reproduces_the_committed_cases():
     cfg = segment.config()
@@ -136,7 +136,7 @@ def test_headings_are_not_case_text():
 
 
 def test_part_breaks_and_the_arrangers_lines_are_not_case_text():
-    """D190: the end of a manuscript part, and al-Tirmidhī's arranger's lines, are cut from the cases."""
+    """D197: the end of a manuscript part, and al-Tirmidhī's arranger's lines, are cut from the cases."""
     def lines(work):
         return [(c["case_id"], skel(ln)) for c in segment.read_cases(work) for ln in c["text"].split("\n")[1:]]
     opens = ("تم الجزء", "اخر الجزء", "يتلوه", "ويتلوه")
@@ -160,7 +160,7 @@ def test_part_breaks_and_the_arrangers_lines_are_not_case_text():
     assert "باب في صلاه الكسوف قال ابو عيسي قال محمد" in skel(tk["tk:0162"]["text"])
 
 
-# ---------------------------------------------------------------- verdict words (D187)
+# ---------------------------------------------------------------- verdict words (D194)
 
 @pytest.mark.parametrize("phrase,cls", [
     ("والصحيح قول من قال عن الزهري", "firm"),
@@ -169,7 +169,7 @@ def test_part_breaks_and_the_arrangers_lines_are_not_case_text():
     ("ويشبه أن يكون قول عكرمة أولى بالصواب", "leaning"),      # the hedge outranks «الصواب»
     ("هذا لا يشبه حديث فلان", "firm"),                          # «لا يشبه» masks «يشبه»
     ("لا أدري", "declines"),
-    ("فيحتمل أن يكون عنهما جميعا", "leaning"),                  # a hedge that allows both (D187)
+    ("فيحتمل أن يكون عنهما جميعا", "leaning"),                  # a hedge that allows both (D194)
     ("لا أدري أيهما الصحيح", "declines"),                         # declining outranks «الصحيح»
     ("يضطرب فيه", "firm"),
     ("أُراه وهم فيه", "leaning"),
@@ -194,7 +194,7 @@ def test_config_word_examples_are_in_their_cases():
     assert n >= 20
 
 
-# ---------------------------------------------------------------- the contract and the gate (D188)
+# ---------------------------------------------------------------- the contract and the gate (D195)
 
 def _contract_examples() -> list[dict]:
     txt = labels.CONTRACT.read_text(encoding="utf-8")

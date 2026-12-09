@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "8",
+      "citation": "[تقريب التهذيب (ص ٨٢)](https://shamela.ws/book/8609/8)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "ضعيف الحديث",
+      "match": "",
+      "narrator": "أحمد بن عبد الرحمن القرشي",
+      "observable": "True",
+      "quote": "٦٧- أحمد ابن عبد الرحمن ابن وهب ابن مسلم المصري [الوهبي] لقبه بحشل بفتح الموحدة وسكون المهملة بعدها شين معجمة يكنى أبا عبيد الله صدوق تغير بأخرة من الحادية عشرة مات سنة أربع وستين م",
+      "rawi_id": "457",
+      "region": "",
+      "rule_id": "457:ikhtilat_after:1",
+      "seed": "has_ikhtilat kawakib",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٦٧- أحمد ابن عبد الرحمن ابن وهب ابن مسلم المصري [الوهبي] لقبه بحشل بفتح الموحدة وسكون المهملة بعدها شين معجمة يكنى أبا عبيد الله صدوق تغير بأخرة من الحادية عشرة مات سنة أربع وستين م",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٨٢)](https://shamela.ws/book/8609/8)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "٦٧- أحمد ابن عبد الرحمن ابن وهب ابن مسلم المصري [الوهبي] لقبه بحشل بفتح الموحدة وسكون المهملة بعدها شين معجمة يكنى أبا عبيد الله صدوق تغير بأخرة من الحادية عشرة مات سنة أربع وستين م",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "457:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٨٢)](https://shamela.ws/book/8609/8)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "أحمد بن عبد الرحمن القرشي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٦٧- أحمد ابن عبد الرحمن ابن وهب ابن مسلم المصري [الوهبي] لقبه بحشل بفتح الموحدة وسكون المهملة بعدها شين معجمة يكنى أبا عبيد الله صدوق تغير بأخرة من الحادية عشرة مات سنة أربع وستين م",
+    "rawi_id": "457",
+    "region": "",
+    "rule_id": "457:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

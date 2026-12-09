@@ -263,6 +263,7 @@ def split(rec: Rec, ctx: dict) -> list[dict]:
     ments = rec.mentions
     gaps = ctx["gaps"]
     companion = ctx["companion"]
+    attribution_gaps = gaps | ctx.get("attribution_gaps", set())
     ms = rec.ms if rec.ms is not None and 0 <= rec.ms <= L_ else None
     me = rec.me if rec.me is not None and (ms or 0) <= rec.me <= L_ else L_
     if ms is None:
@@ -408,6 +409,7 @@ def split(rec: Rec, ctx: dict) -> list[dict]:
         if des_text:
             before = designation_gap[1] if designation_gap is not None and designation_gap[0] == des_text else b
             des_ments = _resolve_designation(des_text, ments, block_ments, before, nass)
+            des_ments = [i for i in des_ments if ments[i][0] not in ctx.get("attribution_gaps", ())]
             if des_ments:
                 des_rawi = ments[des_ments[0]][0]
         ordered = chain_order(sids)
@@ -416,12 +418,12 @@ def split(rec: Rec, ctx: dict) -> list[dict]:
         elif des_ments:
             owners = [s for s in ordered if set(aligned.get(s, [])) & set(des_ments)]
             basis = "designated" if owners else "meeting"
-            meet = _meeting([rawis_of[s] for s in owners], gaps) if len(owners) > 1 else None
+            meet = _meeting([rawis_of[s] for s in owners], attribution_gaps) if len(owners) > 1 else None
             if not owners:
-                meet = _meeting([rawis_of[s] for s in sids], gaps)
+                meet = _meeting([rawis_of[s] for s in sids], attribution_gaps)
         elif sids:
             owners = []
-            meet = _meeting([rawis_of[s] for s in sids], gaps)
+            meet = _meeting([rawis_of[s] for s in sids], attribution_gaps)
             basis = "meeting" if meet is not None else "no_common"
         else:
             basis, owners, meet = "no_chain", [], None

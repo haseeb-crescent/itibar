@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ٣٦٨)](https://shamela.ws/book/8609/294)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ثقة",
+      "match": "",
+      "narrator": "عبد الوهاب بن عبد المجيد الثقفي",
+      "observable": "True",
+      "quote": "٤٢٦١- عبد الوهاب ابن عبد المجيد ابن الصلت الثقفي أبو محمد البصري ثقة تغير قبل موته بثلاث سنين من الثامنة مات سنة أربع وتسعين عن نحو من ثمانين سنة ع",
+      "rawi_id": "5280",
+      "region": "",
+      "rule_id": "5280:ikhtilat_before:1",
+      "seed": "alai has_ikhtilat ibn_rajab ightibat kawakib",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٤٢٦١- عبد الوهاب ابن عبد المجيد ابن الصلت الثقفي أبو محمد البصري ثقة تغير قبل موته بثلاث سنين من الثامنة مات سنة أربع وتسعين عن نحو من ثمانين سنة ع",
+      "why_review": "no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٣٦٨)](https://shamela.ws/book/8609/294)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٤٢٦١- عبد الوهاب ابن عبد المجيد ابن الصلت الثقفي أبو محمد البصري ثقة تغير قبل موته بثلاث سنين من الثامنة مات سنة أربع وتسعين عن نحو من ثمانين سنة ع",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "5280:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٣٦٨)](https://shamela.ws/book/8609/294)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "عبد الوهاب بن عبد المجيد الثقفي",
+    "note": "no student documented as hearing before; no student list found; al-Alai: first category (the confusion did him no harm)",
+    "observable": "True",
+    "quote": "٤٢٦١- عبد الوهاب ابن عبد المجيد ابن الصلت الثقفي أبو محمد البصري ثقة تغير قبل موته بثلاث سنين من الثامنة مات سنة أربع وتسعين عن نحو من ثمانين سنة ع",
+    "rawi_id": "5280",
+    "region": "",
+    "rule_id": "5280:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

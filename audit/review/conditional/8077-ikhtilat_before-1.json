@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ٥٧٥)](https://shamela.ws/book/8609/501)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "ثقة",
+      "match": "",
+      "narrator": "هلال بن خباب العبدي",
+      "observable": "True",
+      "quote": "٧٣٣٤- هلال ابن خباب بمعجمة وموحدتين العبدي مولاهم أبو العلاء البصري نزيل المدائن صدوق تغير بأخرة من الخامسة مات سنة أربع وأربعين ع",
+      "rawi_id": "8077",
+      "region": "",
+      "rule_id": "8077:ikhtilat_before:1",
+      "seed": "alai",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "٧٣٣٤- هلال ابن خباب بمعجمة وموحدتين العبدي مولاهم أبو العلاء البصري نزيل المدائن صدوق تغير بأخرة من الخامسة مات سنة أربع وأربعين ع",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ٥٧٥)](https://shamela.ws/book/8609/501)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "٧٣٣٤- هلال ابن خباب بمعجمة وموحدتين العبدي مولاهم أبو العلاء البصري نزيل المدائن صدوق تغير بأخرة من الخامسة مات سنة أربع وأربعين ع",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "8077:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ٥٧٥)](https://shamela.ws/book/8609/501)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "هلال بن خباب العبدي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "٧٣٣٤- هلال ابن خباب بمعجمة وموحدتين العبدي مولاهم أبو العلاء البصري نزيل المدائن صدوق تغير بأخرة من الخامسة مات سنة أربع وأربعين ع",
+    "rawi_id": "8077",
+    "region": "",
+    "rule_id": "8077:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

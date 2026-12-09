@@ -1,0 +1,448 @@
+{
+  "bundle": {
+    "edges": [
+      {
+        "book_ids": [
+          179
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 17465,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          356416
+        ],
+        "threshold_mask": 1,
+        "u": "c99",
+        "v": "b179",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          179
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 17465,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          356416
+        ],
+        "threshold_mask": 0,
+        "u": "g356416.4",
+        "v": "r488",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          179
+        ],
+        "continuity": "n/a",
+        "continuity_basis": "n/a",
+        "group_id": 17465,
+        "muanan_mudallis": "n/a",
+        "on_path": false,
+        "sanad_ids": [
+          356416
+        ],
+        "threshold_mask": 1,
+        "u": "r10524",
+        "v": "c99",
+        "word_classes": [
+          null
+        ],
+        "words": [
+          null
+        ],
+        "words_raw": [
+          null
+        ]
+      },
+      {
+        "book_ids": [
+          179
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 17465,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          356416
+        ],
+        "threshold_mask": 1,
+        "u": "r15973",
+        "v": "r5805",
+        "word_classes": [
+          "samitu"
+        ],
+        "words": [
+          "سمعت"
+        ],
+        "words_raw": [
+          "قَالَ سَمِعْتُ"
+        ]
+      },
+      {
+        "book_ids": [
+          179
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "tabaka",
+        "group_id": 17465,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          356416
+        ],
+        "threshold_mask": 1,
+        "u": "r488",
+        "v": "r15973",
+        "word_classes": [
+          "other"
+        ],
+        "words": [
+          "ذكر"
+        ],
+        "words_raw": [
+          "ثُمَّ ذَكَرَ"
+        ]
+      },
+      {
+        "book_ids": [
+          179
+        ],
+        "continuity": "compatible",
+        "continuity_basis": "years",
+        "group_id": 17465,
+        "muanan_mudallis": "not_mudallis",
+        "on_path": false,
+        "sanad_ids": [
+          356416
+        ],
+        "threshold_mask": 1,
+        "u": "r5805",
+        "v": "r10524",
+        "word_classes": [
+          "akhbarana"
+        ],
+        "words": [
+          "وأخبرني"
+        ],
+        "words_raw": [
+          "وَأَخْبَرَنِي"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 17465,
+        "in_bypass": false,
+        "kind": "prophet",
+        "layer": 0,
+        "layer_source": "fixed",
+        "narrator_role": false,
+        "node": "P",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": 179,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 17465,
+        "in_bypass": false,
+        "kind": "book",
+        "layer": 15,
+        "layer_source": "book",
+        "narrator_role": false,
+        "node": "b179",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": 99,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 17465,
+        "in_bypass": false,
+        "kind": "compiler",
+        "layer": 14,
+        "layer_source": "compiler",
+        "narrator_role": false,
+        "node": "c99",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": null,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 17465,
+        "in_bypass": false,
+        "kind": "gap",
+        "layer": 1,
+        "layer_source": "gap",
+        "narrator_role": false,
+        "node": "g356416.4",
+        "on_path": false,
+        "ordinal": null,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 30002,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": true,
+        "cut_vertex": false,
+        "group_id": 17465,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 13,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r10524",
+        "on_path": false,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 10524,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 17465,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 11,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r15973",
+        "on_path": false,
+        "ordinal": 10,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 15973,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 17465,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 10,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r488",
+        "on_path": false,
+        "ordinal": 11,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 488,
+        "single_strand": false
+      },
+      {
+        "author_no": null,
+        "book_id": null,
+        "book_transmitter_role": false,
+        "common_link": false,
+        "compiler_role": false,
+        "cut_vertex": false,
+        "group_id": 17465,
+        "in_bypass": false,
+        "kind": "narrator",
+        "layer": 10,
+        "layer_source": "tabaka",
+        "narrator_role": false,
+        "node": "r5805",
+        "on_path": false,
+        "ordinal": 9,
+        "pcl_k2": false,
+        "pcl_k3": false,
+        "rawi_id": 5805,
+        "single_strand": false
+      }
+    ]
+  },
+  "chains": [
+    {
+      "book_id": 179,
+      "book_role_positions": [
+        0
+      ],
+      "ends_companion": false,
+      "hadith_id": 352553,
+      "rawis": [
+        10524,
+        5805,
+        15973,
+        488,
+        30002
+      ],
+      "sanad_id": 356416,
+      "unnamed_companion": false
+    }
+  ],
+  "item_id": "17465",
+  "kind": "trace",
+  "narrator_mentions": [
+    {
+      "name": "علي بن عيسى بن يزيد",
+      "nickname": "علي بن عيسى الكراجكي",
+      "rawi_id": 5805,
+      "seq": 0,
+      "start": 14,
+      "stop": 33,
+      "text": "عَلِيُّ بْنُ عِيسَى"
+    },
+    {
+      "name": "حنبل بن إسحاق بن حنبل بن هلال بن أسد بن إدريس بن عبد الله بن حيان بن عبد الله بن أنس",
+      "nickname": "حنبل بن إسحاق الشيباني",
+      "rawi_id": 15973,
+      "seq": 1,
+      "start": 53,
+      "stop": 61,
+      "text": "حَنْبَلا"
+    },
+    {
+      "name": "أحمد بن محمد بن حنبل بن هلال بن أسد بن إدريس بن عبد الله بن حيان بن عبد الله بن أنس",
+      "nickname": "أحمد بن حنبل الشيباني",
+      "rawi_id": 488,
+      "seq": 2,
+      "start": 1232,
+      "stop": 1252,
+      "text": "أَبُو عَبْدِ اللَّهِ"
+    }
+  ],
+  "network_measures": {
+    "common_links": [],
+    "cut_set_all": [],
+    "cut_vertices": [],
+    "disjoint_routes_all": "[]",
+    "group_id": 17465,
+    "kappa_above_matruk": 0,
+    "kappa_all": 0,
+    "kappa_saduq_up": 0,
+    "kappa_thiqa_up": 0,
+    "n_chains": 1,
+    "n_edges": 6,
+    "n_nodes": 7
+  },
+  "node_verdict": null,
+  "provenance": {
+    "attribution": "out/texts.parquet",
+    "chains": "sanads/sanad_rawis",
+    "graph": "out/bundles",
+    "mentions": "hadith_rawis/rawis",
+    "node_verdict": "out/wording2",
+    "record": "hadiths",
+    "statistics": "out/records.parquet"
+  },
+  "raw_record": {
+    "author_death_year": 311,
+    "author_name": "أبو بكر الخلال",
+    "book_id": 179,
+    "book_title": "السنة لأبي بكر بن الخلال",
+    "group_id": 17465,
+    "id": 352553,
+    "matn": "ضعيف",
+    "matn_end": 1307,
+    "matn_no": 2,
+    "matn_start": 1284,
+    "nass": "وَأَخْبَرَنِي عَلِيُّ بْنُ عِيسَى ، قَالَ : سَمِعْتُ حَنْبَلا ، يَقُولُ فِي وِلايَةِ الْوَاثِقِ : اجتمع فقهاء بغداد إلى أبي عبد الله ، أبو بكر بن عبيد ، وإبراهيم بن علي المطبخي ، وفضل بن عاصم ، فجاءوا إلى أبي عبد الله ، فاستأذنت لهم ، فقالوا يا أبا عبد الله ، هذا الأمر قد تفاقم وفشا ، يعنون إظهاره لخلق القرآن وغير ذلك ، فقال لهم أبو عبد الله : فَمَا تُرِيدُونَ ؟ قَالُوا : أَنْ نُشَاوِرَكَ فِي أَنَّا لَسْنَا نَرْضَى بِإِمْرَتِهِ ، وَلا سُلْطَانِهِ ، فَنَاظَرَهُمْ أَبُو عَبْدِ اللَّهِ سَاعَةً ، وَقَالَ لَهُمْ : عَلَيْكُمْ بِالنَّكِرَةِ بِقُلُوبِكُمْ ، وَلا تَخْلَعُوا يَدًا مِنْ طَاعَةٍ ، وَلا تَشُقُّوا عَصَا الْمُسْلِمِينَ ، وَلا تَسْفِكُوا دِمَاءَكُمْ وَدِمَاءَ الْمُسْلِمِينَ مَعَكُمُ ، انْظُرُوا فِي عَاقِبَةِ أَمْرِكُمْ ، وَاصْبِرُوا حَتَّى يَسْتَرِيحَ بَرٌّ ، أَوْ يُسْتَرَاحَ مِنْ فَاجِرٍ ، وَدَارَ فِي ذَلِكَ كَلامٌ كَثِيرٌ لَمْ أَحْفَظْهُ وَمَضَوْا ، وَدَخَلْتُ أَنَا وَأَبِي عَلَى أَبِي عَبْدِ اللَّهِ بَعْدَمَا مَضَوْا ، فَقَالَ أَبِي لأَبِي عَبْدِ اللَّهِ : نَسْأَلُ اللَّهَ السَّلامَةَ لَنَا وَلأُمَّةِ مُحَمَّدٍ ، وَمَا أُحِبُّ لأَحَدٍ أَنْ يَفْعَلَ هَذَا ، وَقَالَ أَبِي : يَا أَبَا عَبْدِ اللَّهِ ، هَذَا عِنْدَكَ صَوَابٌ ، قَالَ : لا ، هَذَا خِلافُ الآثَارِ الَّتِي أُمِرْنَا فِيهَا بِالصَّبِرِ ، ثُمَّ ذَكَرَ أَبُو عَبْدِ اللَّهِ ، قَالَ : قَالَ النَّبِيُّ ﷺ : إِنْ ضَرَبَكَ فَاصْبِرْ ، وَإِنْ . . . ، وَإِنْ فَاصْبِرْ ، فَأَمَرَ بِالصَّبِرِ ، قَالَ عَبْدُ اللَّهِ بْنُ مَسْعُودٍ : وَذَكَرَ كَلامًا لَمْ أَحْفَظُهْ",
+    "no_inbook": 96,
+    "page_no": 23,
+    "takhrij": 9630025,
+    "taraf_nass": "إن ضربك فاصبر وإن وإن فاصبر فأمر بالصبر قال عبد الله بن مسعود وذكر كلاما لم أحفظه",
+    "type": "مرفوع",
+    "type_no": 1
+  },
+  "stratum": {
+    "collection_kind": "عقيدة",
+    "era": "251_to_350",
+    "size": "one"
+  },
+  "text_attribution": [
+    {
+      "attrib_basis": "single",
+      "attrib_chains": [
+        356416
+      ],
+      "chains": [
+        356416
+      ],
+      "chains_aligned": [
+        true
+      ],
+      "designated_rawi": null,
+      "designation": null,
+      "kind": "full",
+      "meeting_rawi": null,
+      "raw": " ، يَقُولُ فِي وِلايَةِ الْوَاثِقِ : اجتمع فقهاء بغداد إلى أبي عبد الله ، أبو بكر بن عبيد ، وإبراهيم بن علي المطبخي ، وفضل بن عاصم ، فجاءوا إلى أبي عبد الله ، فاستأذنت لهم ، فقالوا يا أبا عبد الله ، هذا الأمر قد تفاقم وفشا ، يعنون إظهاره لخلق القرآن وغير ذلك ، فقال لهم أبو عبد الله : فَمَا تُرِيدُونَ ؟ قَالُوا : أَنْ نُشَاوِرَكَ فِي أَنَّا لَسْنَا نَرْضَى بِإِمْرَتِهِ ، وَلا سُلْطَانِهِ ، فَنَاظَرَهُمْ أَبُو عَبْدِ اللَّهِ سَاعَةً ، وَقَالَ لَهُمْ : عَلَيْكُمْ بِالنَّكِرَةِ بِقُلُوبِكُمْ ، وَلا تَخْلَعُوا يَدًا مِنْ طَاعَةٍ ، وَلا تَشُقُّوا عَصَا الْمُسْلِمِينَ ، وَلا تَسْفِكُوا دِمَاءَكُمْ وَدِمَاءَ الْمُسْلِمِينَ مَعَكُمُ ، انْظُرُوا فِي عَاقِبَةِ أَمْرِكُمْ ، وَاصْبِرُوا حَتَّى يَسْتَرِيحَ بَرٌّ ، أَوْ يُسْتَرَاحَ مِنْ فَاجِرٍ ، وَدَارَ فِي ذَلِكَ كَلامٌ كَثِيرٌ لَمْ أَحْفَظْهُ وَمَضَوْا ، وَدَخَلْتُ أَنَا وَأَبِي عَلَى أَبِي عَبْدِ اللَّهِ بَعْدَمَا مَضَوْا ، فَقَالَ أَبِي لأَبِي عَبْدِ اللَّهِ : نَسْأَلُ اللَّهَ السَّلامَةَ لَنَا وَلأُمَّةِ مُحَمَّدٍ ، وَمَا أُحِبُّ لأَحَدٍ أَنْ يَفْعَلَ هَذَا ، وَقَالَ أَبِي : يَا أَبَا عَبْدِ اللَّهِ ، هَذَا عِنْدَكَ صَوَابٌ ، قَالَ : لا ، هَذَا خِلافُ الآثَارِ الَّتِي أُمِرْنَا فِيهَا بِالصَّبِرِ ، ثُمَّ ذَكَرَ أَبُو عَبْدِ اللَّهِ ، قَالَ : قَالَ النَّبِيُّ ﷺ : إِنْ ضَرَبَكَ فَاصْبِرْ ، وَإِنْ . . . ، وَإِنْ فَاصْبِرْ ، فَأَمَرَ بِالصَّبِرِ ، قَالَ عَبْدُ اللَّهِ بْنُ مَسْعُودٍ : وَذَكَرَ كَلامًا لَمْ أَحْفَظُهْ",
+      "ref_target": null,
+      "seg_end": 1437,
+      "seg_start": 61,
+      "segments": "[[\"formula\", 64, 71], [\"frame\", 72, 1279], [\"blessing\", 1280, 1281], [\"quoted\", 1284, 1316], [\"lacuna\", 1317, 1323], [\"quoted\", 1325, 1437]]",
+      "version_id": 35255300
+    }
+  ]
+}

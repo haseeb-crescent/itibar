@@ -190,7 +190,7 @@ def conditional_section(con, keep, r, ch) -> str:
     t["total"] = t.sum(axis=1)
     out.append("**Rulings by kind and status** (`lists/conditional_confirmed.csv`; `human` rows are the reviewer's):\n")
     out.append(_md(t.reset_index()))
-    inforce = df[df["status"].isin(["auto", "human"])]
+    inforce = df[df["status"].isin(["auto", "human", "two_family"])]
     eff = inforce.groupby(["kind", "effect"]).size().rename("rulings").reset_index()
     out.append(f"\nIn force: {len(inforce):,} rulings on {inforce['rawi_id'].nunique():,} narrators; by effect:\n")
     out.append(_md(eff))

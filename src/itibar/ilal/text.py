@@ -1,4 +1,4 @@
-"""Arabic text helpers for the ʿilal cases: a skeleton with an offset map, and quote snapping (the skeleton: DECISIONS D186; quotes: D188).
+"""Arabic text helpers for the ʿilal cases: a skeleton with an offset map, and quote snapping (the skeleton: DECISIONS D193; quotes: D195).
 
 A case's text is its pages' text in Unicode NFC. Every span a label quotes must be an exact substring of that text.
 Models copy Arabic imperfectly at the level of marks: they drop or reorder vowels, put a plain alef for a hamza

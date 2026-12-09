@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "5",
+      "citation": "[تقريب التهذيب (ص ١٨٨)](https://shamela.ws/book/8609/114)",
+      "condition": "heard before",
+      "condition_ids": "",
+      "effect": "none",
+      "kind": "ikhtilat_before",
+      "label": "صدوق رمي بالتشيع ثم اختلط",
+      "match": "",
+      "narrator": "خالد بن طهمان السلولي",
+      "observable": "True",
+      "quote": "١٦٤٤- خالد ابن طهمان الكوفي وهو خالد ابن أبي خالد وهو أبو العلاء الخفاف مشهور بكنيته صدوق رمي بالتشيع ثم اختلط من الخامسة ت",
+      "rawi_id": "2658",
+      "region": "",
+      "rule_id": "2658:ikhtilat_before:1",
+      "seed": "has_ikhtilat ightibat kawakib label",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "١٦٤٤- خالد ابن طهمان الكوفي وهو خالد ابن أبي خالد وهو أبو العلاء الخفاف مشهور بكنيته صدوق رمي بالتشيع ثم اختلط من الخامسة ت",
+      "why_review": "no student documented as hearing before; no student list found"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ١٨٨)](https://shamela.ws/book/8609/114)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "quote": "١٦٤٤- خالد ابن طهمان الكوفي وهو خالد ابن أبي خالد وهو أبو العلاء الخفاف مشهور بكنيته صدوق رمي بالتشيع ثم اختلط من الخامسة ت",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "2658:ikhtilat_before:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ١٨٨)](https://shamela.ws/book/8609/114)",
+    "condition": "heard before",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "none",
+    "kind": "ikhtilat_before",
+    "narrator": "خالد بن طهمان السلولي",
+    "note": "no student documented as hearing before; no student list found",
+    "observable": "True",
+    "quote": "١٦٤٤- خالد ابن طهمان الكوفي وهو خالد ابن أبي خالد وهو أبو العلاء الخفاف مشهور بكنيته صدوق رمي بالتشيع ثم اختلط من الخامسة ت",
+    "rawi_id": "2658",
+    "region": "",
+    "rule_id": "2658:ikhtilat_before:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

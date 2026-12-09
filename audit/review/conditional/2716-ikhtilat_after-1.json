@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "auto_ok": "False",
+      "base_level": "3",
+      "citation": "[تقريب التهذيب (ص ١٩٣)](https://shamela.ws/book/8609/119)",
+      "condition": "heard after",
+      "condition_ids": "",
+      "effect": "defect:light",
+      "kind": "ikhtilat_after",
+      "label": "ثقة",
+      "match": "",
+      "narrator": "الخطاب بن القاسم الحراني",
+      "observable": "True",
+      "quote": "١٧٢٤- خطاب ابن القاسم الحراني قاضيها ثقة [يقال] اختلط قبل موته من الثامنة د س",
+      "rawi_id": "2716",
+      "region": "",
+      "rule_id": "2716:ikhtilat_after:1",
+      "seed": "has_ikhtilat",
+      "source_book": "تقريب التهذيب",
+      "stated_in_entry": "١٧٢٤- خطاب ابن القاسم الحراني قاضيها ثقة [يقال] اختلط قبل موته من الثامنة د س",
+      "why_review": "no student documented as hearing before; no student list found; Tahrir disputes the ikhtilat"
+    }
+  ],
+  "classical_evidence": {
+    "citation": "[تقريب التهذيب (ص ١٩٣)](https://shamela.ws/book/8609/119)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "quote": "١٧٢٤- خطاب ابن القاسم الحراني قاضيها ثقة [يقال] اختلط قبل موته من الثامنة د س",
+    "region": "",
+    "source_book": "تقريب التهذيب"
+  },
+  "item_id": "2716:ikhtilat_after:1",
+  "kind": "conditional",
+  "review_row": {
+    "citation": "[تقريب التهذيب (ص ١٩٣)](https://shamela.ws/book/8609/119)",
+    "condition": "heard after",
+    "condition_ids": "",
+    "confirmed_by": "",
+    "effect": "defect:light",
+    "kind": "ikhtilat_after",
+    "narrator": "الخطاب بن القاسم الحراني",
+    "note": "no student documented as hearing before; no student list found; Tahrir disputes the ikhtilat",
+    "observable": "True",
+    "quote": "١٧٢٤- خطاب ابن القاسم الحراني قاضيها ثقة [يقال] اختلط قبل موته من الثامنة د س",
+    "rawi_id": "2716",
+    "region": "",
+    "rule_id": "2716:ikhtilat_after:1",
+    "source_book": "تقريب التهذيب",
+    "status": "needs_review"
+  }
+}

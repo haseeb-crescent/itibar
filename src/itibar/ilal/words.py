@@ -1,4 +1,4 @@
-"""Verdict-word detection (steps 1-2, deterministic; DECISIONS D187).
+"""Verdict-word detection (steps 1-2, deterministic; DECISIONS D194).
 
 The word lists and their classes are in config/ilal.yaml `verdict_words`. `find` returns every occurrence of a listed
 form in a text (on the skeleton, whole words, with an optional proclitic و ف ب ل, longest forms first, each match

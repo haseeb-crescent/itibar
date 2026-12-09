@@ -1,4 +1,4 @@
-"""The split (ground rule 2; DECISIONS D185): every case goes to the development half or the held-out half by a keyed
+"""The split (ground rule 2; DECISIONS D192): every case goes to the development half or the held-out half by a keyed
 hash of its hadith key, with the seed committed in config/ilal.yaml before any case was read or linked.
 
 The hadith key is the meaning group the case is linked to (step 4), written "g<id>", so every case about one report,
