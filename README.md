@@ -1218,6 +1218,46 @@ Saʿīd are stock swaps spread across his student lines, and his node does not p
 against the compilers' notes fails again (agreement 0.30). Of the scored predictions, S has none met and 4 not met,
 R 2 and 3, C none and 4; the rest are unclear, too few or not scored.
 
+## The critics' case files (in progress)
+
+[docs/prompts/ilal.md](docs/prompts/ilal.md); DECISIONS D185–D190. The classical books of ʿilal record critics
+answering questions about single hadiths: which narrator erred, which version is right, how sure they are. This
+work turns them into an answer key and then tests them against the transmission record (later steps). So far:
+
+- **The sources** (`make ilal-fetch`, D185). None of the four works is in the corpus. They are fetched from
+  Shamela and committed page by page under `ilal/source/`, with each page's printed volume and page:
+  - Ibn Abī Ḥātim's ʿIlal al-ḥadīth, ed. al-Ḥumayyid and al-Juraysī;
+  - al-Tirmidhī's al-ʿIlal al-kabīr, ed. al-Sāmarrāʾī et al.;
+  - al-Dāraquṭnī's al-ʿIlal al-wārida, ed. al-Salafī, vols 1–11, and al-Dabbāsī, vols 12–15;
+  - al-Dāraquṭnī's al-Tatabbuʿ, ed. al-Wādiʿī.
+
+  The editors' footnotes are kept apart: they cite later evidence, and no label may see it.
+- **The cases** (`make ilal`, D186): 7,898 cases cut at the editors' numbers, in `ilal/cases/<work>.jsonl`, each
+  with its full text, page and chapter:
+  - Ibn Abī Ḥātim: 2,840;
+  - al-Tirmidhī: 717;
+  - al-Dāraquṭnī's ʿIlal: 4,128;
+  - the Tatabbuʿ: 213.
+
+  The Ilzāmāt are counted but are not cases: they set no version against another. What the editions print inside
+  the running text but is not a case's text is cut (D190): the end of a manuscript part (the copyist's colophon and
+  catchword, and the next part's basmala and title) and, in al-Tirmidhī, the arranger's book and chapter titles.
+- **The labels** (D187–D189). One contract ([labels/ilal/contract.md](labels/ilal/contract.md)) for two model
+  families. A label records:
+  - who asks and who answers;
+  - the hadith;
+  - the narrator whose students disagree;
+  - each version, with its carriers, route and form;
+  - each verdict: outcome, the verdict words and their confidence class (firm, leaning, declines), reasons,
+    narrators blamed, defect types, and whether the words of the hadith are at issue.
+
+  Every naming field is a quote the gate finds in the case. Claude has labelled every case (`labels/ilal/claude/`).
+  Codex labels them next (docs/prompts/ilal_labels_codex.md), and a fresh Claude session then adjudicates
+  (docs/prompts/ilal_adjudicate.md) into `labels/ilal/final/`. That session checks the 60 gold cases fixed before
+  any label (`labels/ilal/gold.json`) and reports agreement field by field.
+- Linking the cases to the corpus, the chain mapping and the tests T1–T7 follow once the adjudicated labels are
+  on main.
+
 ## Outputs
 
 | file | content |
