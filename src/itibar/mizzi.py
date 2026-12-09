@@ -38,6 +38,10 @@ _TRANSMISSION = re.compile(
 )
 _TAIL = re.compile(r"\s+(?:بهذا|به|نحوه|مثله|بمثله|بإسناده|بهذا الإسناد|بإسناد\b[^.]*|الحديث)\s*[.،؛\d٠-٩]*$")
 _PLURAL = re.compile(r"\s*(?:كلاهما|كلهم|ثلاثتهم|كلاهم|جميعا|جماعة)\s*$")
+_SWITCH = re.compile(r"(?:^|[\s،؛])(?:\(\s*ح\s*\)|ح)(?=[:،؛\s]+(?:و?عن|و?حدثنا|و?أخبرنا|و?قال))[:،؛\s]+")
+_LOCATION_REPEAT = re.compile(fr"(?:[.؛] *|[-–—] +)و *\(([{_DIGITS}: ]+)\) *(?=عن|حدثنا|أخبرنا)")
+_REPORT_END = re.compile(r"\s+(?:حدثه|حدثته|أنه سمع|أنها سمعت)(?:\s+|$)")
+_TRANSMISSION = re.compile(_TRANSMISSION.pattern.replace("|عن|", "|أنه سمع|أنها سمعت|أن|عن|"))
 _TRIM = " .،,:;؛؟-–—[]\n\t"
 
 
@@ -139,8 +143,11 @@ def _expanded(name: str, heading: tuple[str, ...]) -> Name:
 
 def _route(raw: str, heading: tuple[str, ...]) -> tuple[tuple[tuple[Name, ...], ...], bool]:
     raw = _REMARK.split(raw, maxsplit=1)[0].strip(_TRIM)
-    if "كلاهما" in raw and " جميعا " in raw:
-        return (), False
+    if _SWITCH.search(raw):
+        parts = [_route(part, heading) for part in _SWITCH.split(raw)]
+        routes = tuple(dict.fromkeys(route for group, _ in parts for route in group))
+        return routes, all(complete for _, complete in parts)
+    raw = re.sub(r"\s+-\s+(?=كلاهما|ثلاثتهم|جميعا|كلهم)", " ", raw)
     matches = list(_TRANSMISSION.finditer(raw))
     if not matches:
         return (), False
@@ -159,6 +166,8 @@ def _route(raw: str, heading: tuple[str, ...]) -> tuple[tuple[tuple[Name, ...], 
         tail = _TAIL.search(put)
         if tail:
             put = put[:tail.start()]
+        put = _REPORT_END.sub(" ", put).strip(_TRIM)
+        put = re.split(r"\s+قال\s*:", put, maxsplit=1)[0].strip(_TRIM)
         shared = bool(_PLURAL.search(put))
         put = _PLURAL.sub("", put).strip(_TRIM)
         put = re.sub(r"\s+\((?:وهو|يعني|وهو في)[^)]*\)\s*$", "", put)
@@ -172,7 +181,7 @@ def _route(raw: str, heading: tuple[str, ...]) -> tuple[tuple[tuple[Name, ...], 
             found = [_expanded(expanded, heading)]
         else:
             # Before «كلاهما عن», the delimited names are separate routes.
-            alternatives = re.split(r"[،,]\s*و(?=\S)", put) if _PLURAL.search(raw[marker.end():end]) else [put]
+            alternatives = re.split(r"(?:[،,؛]\s*|\s+-\s+|\s+)(?:و(?=[أإا])|و(?=[^\W\d_]+ (?:بن|ابن)))", put) if shared else [put]
             found = [_expanded(name.strip(_TRIM), heading) for name in alternatives if name.strip(_TRIM)]
         if len(states) * len(found) + len(completed) > 256:
             return (), False
@@ -215,6 +224,9 @@ def _parse_occurrences(text: str, heading: tuple[str, ...], declared: tuple[str,
             failed_boundary = marks[i + 1][0] if i + 1 < len(marks) else len(text)
             for m in _CONT_LOCATION.finditer(text, end, failed_boundary):
                 continuation.append((m.start(), m.end(), code, m[1]))
+            for m in _LOCATION_REPEAT.finditer(text, end, failed_boundary):
+                old_chapter = re.sub(r"\([^()]*\)", "", chapter).strip(_TRIM)
+                continuation.append((m.start(), m.end(), code, f"{old_chapter} ({m[1]})"))
         marks.extend(continuation)
         marks.sort()
     out = []

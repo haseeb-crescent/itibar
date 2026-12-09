@@ -18,3 +18,5 @@ bench/wording/null/
 bench/wording2/main/
 bench/wording2/null/
 bench/wording2/stock/
+/identity/source/*.partial
+/identity/source/*.tmp

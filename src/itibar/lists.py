@@ -64,6 +64,13 @@ def normalize(text: str | None) -> str:
     return " ".join(t.split())
 
 
+_REVIEW_SPELLINGS = {"امرءا": "امرا", "امرء": "امرا"}
+
+
+def review_normalize(text: str | None) -> str:
+    return " ".join(_REVIEW_SPELLINGS.get(word, word) for word in normalize(text).split())
+
+
 def tokens(text: str | None) -> list[str]:
     return normalize(text).split()
 
@@ -353,7 +360,7 @@ def _cfg() -> dict:
     return config.load("structure")["lists"]
 
 
-def matn_table(con):
+def matn_table(con, normalizer=normalize):
     """One row per hadith with a group: normalized matn tokens (deduplicated), and
     the group's own nass as a pseudo-matn (hadith_id = -group_id)."""
     import pyarrow as pa
@@ -361,20 +368,20 @@ def matn_table(con):
     hid, gid, toks, text = [], [], [], []
     for h, g, nass, a, b in rows:
         m = nass[a:b] if (nass and a is not None and b is not None and b > a) else (nass or "")
-        t = normalize(m)
+        t = normalizer(m)
         hid.append(h)
         gid.append(g)
         text.append(t)
     for g, nass in con.sql("SELECT id, nass FROM meaning_groups").fetchall():
         hid.append(-int(g))
         gid.append(int(g))
-        text.append(normalize(nass))
+        text.append(normalizer(nass))
     for t in text:
         toks.append(sorted(set(t.split())))
     return pa.table({"hadith_id": hid, "group_id": gid, "text": text, "toks": toks})
 
 
-def match(entries_by_list: dict[str, list[dict]], con=None) -> list[dict]:
+def match(entries_by_list: dict[str, list[dict]], con=None, normalizer=normalize) -> list[dict]:
     """Top-k candidate groups per entry. Score = w_contain * containment
     + w_opening * opening + w_support * relative support, where
       containment  max over member matns (and the group nass) of the idf-weighted
@@ -386,7 +393,7 @@ def match(entries_by_list: dict[str, list[dict]], con=None) -> list[dict]:
     con = con or data.views()
     cfg = _cfg()
     t0 = time.time()
-    mt = matn_table(con)
+    mt = matn_table(con, normalizer)
     con.register("mt", mt)
     con.execute("CREATE OR REPLACE TEMP TABLE mtok AS SELECT hadith_id, group_id, unnest(toks) AS tok FROM mt")
     n_docs = con.sql("SELECT count(*) FROM mt").fetchall()[0][0]
@@ -396,7 +403,7 @@ def match(entries_by_list: dict[str, list[dict]], con=None) -> list[dict]:
     keyed = []
     for lst, entries in entries_by_list.items():
         for e in entries:
-            toks = sorted(set(tokens(e["wording"])))
+            toks = sorted(set(normalizer(e["wording"]).split()))
             keyed.append((lst, e))
             for t in toks:
                 ent_rows.append((f"{lst}:{e['index']}", t))
@@ -432,7 +439,7 @@ def match(entries_by_list: dict[str, list[dict]], con=None) -> list[dict]:
     out = []
     for lst, e in keyed:
         eid = f"{lst}:{e['index']}"
-        seq = tokens(e["wording"])
+        seq = normalizer(e["wording"]).split()
         phrase = " " + " ".join(seq[:nop]) + " " if seq else None
         cands = by_e.get(eid, [])
         smax = max((s for _, _, s in cands), default=0) or 1

@@ -2593,3 +2593,35 @@ evidence explicit when it is used to link an entry to a source ID or to decode a
 chain. Book and chapter order can support mapping when an edition-compatible published key is
 unavailable. *Alternatives:* apply corrections as soon as found (changes the committed baseline),
 or discard corpus adjacency in the parser (loses relevant evidence with known provenance).
+
+**D201. Edition provenance and the unit of classical identity.** Keep the body and separately
+returned footnotes of each Shamela page. A numbered entry is keyed by dictionary, printed
+volume, number and Shamela page. A printed number can repeat. Unnumbered index entries cite
+the printed name and redirect to a numbered biography if the dictionary supplies one
+unambiguous target. Keep unresolved redirects and printed errata. A graph claim gives its
+dictionary entry, list direction, written mention, book codes, and Shamela page. Resolve names
+within that edition, with reciprocal classical lists available to distinguish homonyms. Join
+to corpus IDs afterwards. *Alternatives:* trust the printed number alone (repeated in the
+editions), collapse conflicting deaths to a single date, or let corpus edges determine the
+dictionary graph (circular).
+
+**D202. Chapter order as mapping evidence.** The publisher of *Itqān al-ḥirfa bi-ikmāl
+al-tuḥfa* documents exact links to its editions of the six books. The links are available in
+its paid product. We found no public crosswalk that joins Shamela 11385 to the six editions in
+the corpus. Learn chapter intervals from in-book numbers at strong text and written-name
+anchors. Require five distinct anchors and trim the outside tenth from each end. Count a
+candidate in range as weak mapping evidence and preserve the wording and name evidence.
+No narrator ID is used to map a report. Retain PR 19's sample and coverage bars.
+*Alternatives:* infer shared hadith numbers from the parenthetical chapter coordinates
+(the indexing conventions differ), or order the Tuḥfa directly against the six books
+(al-Mizzī orders his work by transmission).
+
+**D203. Review wording and topics.** Normalize known spelling variants for the review
+candidate search, retaining the source quotations. Match a topic entry to a named topic in
+the corpus tree and pool the distinct meaning groups of its entire subtree. Record which
+nodes were used. A topic with no supported node remains unmapped. Cross-references point
+back to the cited entry and have no independent report verdict. These outcomes are separate
+from the wording review. A person is settled from name, teachers, students, era and city.
+Reserve `unclear` for multiple surviving readings and mark absent evidence `ungradable`.
+Two-family adjudication follows D189. *Alternatives:* select one report for a whole topic
+(discards relevant transmission), or use corpus rarity to break an identity tie (circular).

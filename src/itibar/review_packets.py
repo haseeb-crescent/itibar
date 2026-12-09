@@ -2,14 +2,19 @@
 
 from __future__ import annotations
 
+import argparse
 from collections import Counter, defaultdict, deque
 import csv
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 
 
 from itibar import config, data, lists, mudallisin, paths
+from itibar.identity_review import PacketEvidence, topic_outcomes
+
+import pyarrow.parquet as pq
 
 ROOT = paths.ROOT / "audit" / "review"
 INPUTS = {
@@ -54,10 +59,17 @@ def _source_pages(path):
         return {int(row["page_id"]): row for row in map(json.loads, stream)}
 
 
-def list_packets(con):
+def list_packets(con, identity_dir=None):
     classical = {name: {str(r["index"]): r for r in lists.load_list(name)} for name in ("suyuti", "kattani")}
     printed_mud = {str(row["number"]): row for row in mudallisin.load_entries()}
-    used_groups = {int(row["group_id"]) for row in _csv(lists.LISTS_DIR / "candidates.csv")}
+    candidates = _csv(lists.LISTS_DIR / "candidates.csv")
+    if identity_dir:
+        pending = {(row["list"], row["entry"]) for row in _csv(lists.LISTS_DIR / "confirmed.csv")
+                   if row["status"] == "needs_review"}
+        wording = {name: [entry for key, entry in indexed.items() if (name, key) in pending and entry["kind"] == "wording"]
+                   for name, indexed in classical.items()}
+        candidates = lists.match(wording, con, normalizer=lists.review_normalize)
+    used_groups = {int(row["group_id"]) for row in candidates if row["group_id"]}
     group_quotes = {
         gid: {"group_id": gid, "group_text": nass, "opening": taraf, "records": n, "examples": examples}
         for gid, nass, taraf, n, examples in con.sql("""
@@ -73,8 +85,9 @@ def list_packets(con):
             LEFT JOIN tarafs t ON t.id=g.taraf_id LEFT JOIN examples e ON e.group_id=g.id
         """).fetchall() if gid in used_groups
     }
+    list_candidates = candidates
     for kind, (confirmed, candidates, keys) in INPUTS.items():
-        source = _group(_csv(lists.LISTS_DIR / candidates), keys)
+        source = _group(list_candidates if kind == "list" else _csv(lists.LISTS_DIR / candidates), keys)
         for row in _csv(lists.LISTS_DIR / confirmed):
             if row["status"] != "needs_review":
                 continue
@@ -82,8 +95,10 @@ def list_packets(con):
             pool = source[key]
             if kind == "list":
                 citation = classical[key[0]][key[1]]
-                evidence = [dict(candidate, **{"report": group_quotes.get(int(candidate["group_id"]))})
-                            for candidate in pool]
+                if identity_dir and citation["kind"] != "wording":
+                    continue
+                evidence = [dict(candidate, report=group_quotes.get(int(candidate["group_id"])))
+                            for candidate in pool if candidate["group_id"]]
             elif kind == "mudallis":
                 citation = printed_mud[key[0]]
                 evidence = pool
@@ -256,12 +271,42 @@ def trace_packets(con, count):
                "text_attribution": text, "node_verdict": observed.get(gid)}
 
 
-def build(destination=ROOT):
+def build(destination=ROOT, identity_dir=None):
     con = data.views()
     output = []
-    for packet in list_packets(con):
+    evidence = PacketEvidence(con, identity_dir) if identity_dir else None
+    biographical = defaultdict(list)
+    if identity_dir:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        for row in pq.read_table(identity_dir / "entries.parquet", columns=["entry_id", "critics"]).to_pylist():
+            for rid in evidence.entry_rids.get(row["entry_id"], ()):
+                biographical[rid].append(row)
+        classical = {name: {str(r["index"]): r for r in lists.load_list(name)} for name in ("suyuti", "kattani")}
+        with (destination.parent / "topic_outcomes.jsonl").open("w", encoding="utf-8") as file:
+            for row in topic_outcomes(con, classical):
+                file.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    for packet in list_packets(con, identity_dir):
+        if evidence and packet["kind"] == "mudallis":
+            rawis = [int(row["rawi_id"]) for row in packet["candidates"] if row["rawi_id"]]
+            packet["identity_cards"] = evidence.cards(rawis, all_neighbors=True)
+        if evidence and packet["kind"] == "conditional":
+            rawi = int(packet["review_row"]["rawi_id"])
+            hearing, ids = evidence.hearing(rawi, biographical[rawi])
+            selected = packet["review_row"]["condition_ids"] or ""
+            ids.update(int(r) for r in re.findall(r"[0-9]+", selected))
+            edges = [(a, b) for a, b in evidence.classical.edges if a in ids and b in ids]
+            packet["identity_cards"] = evidence.cards(ids, edges)
+            packet["classical_hearing_passages"] = hearing
         output.append(_path(destination, packet))
     for packet in trace_packets(con, config.load("audit_external")["review"]):
+        if evidence:
+            rawis = {m["rawi_id"] for m in packet["narrator_mentions"]}
+            edges = set()
+            for chain in packet["chains"]:
+                route = chain["rawis"]
+                rawis.update(route)
+                edges.update(zip(route, route[1:]))
+            packet["identity_cards"] = evidence.cards(rawis, edges)
         output.append(_path(destination, packet))
     destination.mkdir(parents=True, exist_ok=True)
     with (destination / "manifest.jsonl").open("w", encoding="utf-8") as file:
@@ -271,4 +316,8 @@ def build(destination=ROOT):
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT)
+    parser.add_argument("--identity", type=Path)
+    args = parser.parse_args()
+    build(args.output, args.identity)
