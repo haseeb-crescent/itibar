@@ -2548,3 +2548,48 @@ Left as they are:
 - leaving the breaks and telling the labellers to ignore them: the names in a catchword would still reach the
   linking step (step 4);
 - a list of the 92 cases by hand: the rule is checked on every case, and a new edition would need a new list.
+
+## Classical narrator identity and the external audit rerun
+
+**D198. Register the identity audit before measuring.** Measure a dictionary-to-corpus link as the
+same person only when the cited biography and the corpus metadata agree on identity. The primary
+link bar is at least 95% precision on 200 high-confidence links hand-checked against the source
+entry and the original narrator row. Draw without replacement from distinct (dictionary entry,
+narrator ID) proposals, in SHA-256 order using the prefix `itibar:identity-links:v1:` and the stable
+entry and narrator IDs. A wrong or genuinely ambiguous sampled proposal fails the precision
+numerator. Publish the sample, judgments and reasons. If fewer than 200 eligible links exist,
+report the shortfall and leave the bar unmet. Report coverage on all narrator IDs and on chain
+occurrences, overall and by source generation, as well as the number of medium and unresolved
+links. These are coverage measures with separate denominators. Check the dictionary parse against
+hand-read entries in the main and index sections and retain the residual text and unresolved
+relationship mentions so they can be audited. *Alternatives:* judge a convenience sample (biased
+toward famous narrators), or treat a corpus adjacency as independent confirmation (circular).
+
+**D199. Holdout and target accuracy.** Retain PR 19's mapping bars of 95% sampled precision and
+70% coverage in each direction. Retain its strict parser holdout, withholding the entire meaning
+group. In the realistic holdout withhold the record, D133-detected copies and all records with an
+exact identical recorded chain, across group boundaries. Report high-confidence per-position
+precision and recall on both holdouts (speaker, compiler's teacher, middle links). Count missing
+or lower-confidence calls in the gold recall denominator. Measure at least 95% high-confidence
+link precision on the realistic holdout and the target gold, and at least 97% high-confidence
+speaker precision on the target gold. A verdict with no eligible predictions cannot pass a bar.
+Use 60 unparsed records from each of five source strata (the two Muṣannafs separately, Qurʾān
+commentaries, histories, and renunciation/manners), selected by ascending SHA-256 of
+`itibar:identity-target:v1:<record id>` within strata. Use book identity and source category fixed
+before looking at predictions. Exclude Prophetic-only records from the target by blind review of
+the source text, and record the exclusions and replacements. Judge the retained records from
+the written chain and cited identity cards before comparing parser predictions. Publish counts
+for genuinely ambiguous and ungradable positions, and report the fraction of all target
+positions called high confidence. Report the strict result separately from the realistic and
+target results. *Alternatives:* use only existing Prophetic holdouts (different target
+population), or tune against the same target we score (leaks judgments into evaluation).
+
+**D200. Use of supplemental identities.** Only high-confidence positions count as settled.
+Medium-confidence positions are proposals. Unresolved positions are never counted. Every result
+that uses this layer is reported with and without it. The committed network and wording (3b)
+remain the baseline. Record proposed changes in scratch and in the maintainer report for a
+later adoption decision. Classical edges come only from the two dictionaries. Keep corpus
+evidence explicit when it is used to link an entry to a source ID or to decode an unparsed
+chain. Book and chapter order can support mapping when an edition-compatible published key is
+unavailable. *Alternatives:* apply corrections as soon as found (changes the committed baseline),
+or discard corpus adjacency in the parser (loses relevant evidence with known provenance).
