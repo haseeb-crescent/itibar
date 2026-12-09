@@ -9,6 +9,9 @@ network findings, `docs/prompts/network.md`, D106–D121, the English for the wh
 settle, with the alternatives.
 Numbers are from the full corpus (`reports/audit.md` has the evidence). Each entry names the config
 key that controls it, where there is one.
+Branches built in parallel: before merging, bring in main and renumber any new entries so they continue
+after main's last entry, with every reference to them (PR 20's entries, first written as D185–D190, became
+D192–D197 this way, after PR 19's D185–D191).
 
 ## Data model
 
@@ -2366,3 +2369,182 @@ the quoted edition page. Include the verified examples of missing structured
 chains among ungrouped records in the maintainer report. *Alternatives:* count
 out-of-scope records toward the main agreement rates, or inject those records
 and corrected identities into the committed graph.
+
+**D192. The critics' case files: the four works, where they come from, and the split seed** (docs/prompts/ilal.md,
+inventory and ground rule 2; `itibar.ilal.sources`, `config/ilal.yaml`). None of the four works is among the corpus's
+27 books with authors' comments: the corpus has al-Tirmidhī's Jāmiʿ and al-Dāraquṭnī's Sunan, but neither critic's
+ʿIlal, nor Ibn Abī Ḥātim's. All four are fetched from Shamela's public MCP server, page by page, and committed under
+`ilal/source/<work>.jsonl`. Each page row holds the Shamela page id, its printed citation (volume and page), the
+body text and, separately, the editors' footnotes. The editions:
+- Ibn Abī Ḥātim, ʿIlal al-ḥadīth (Shamela 1350): Saʿd b. ʿAbd Allāh al-Ḥumayyid, Khālid b. ʿAbd al-Raḥmān al-Juraysī et al., Riyadh 1427/2006, 7 vols;
+- al-Tirmidhī, al-ʿIlal al-kabīr in Abū Ṭālib al-Qāḍī's arrangement (Shamela 13131): Ṣubḥī al-Sāmarrāʾī, Abū
+  l-Maʿāṭī al-Nūrī and Maḥmūd Khalīl al-Ṣaʿīdī, Beirut 1409/1989;
+- al-Dāraquṭnī, al-ʿIlal al-wārida (Shamela 9082): volumes 1–11 ed. Maḥfūẓ al-Raḥmān Zayn Allāh al-Salafī
+  (Dār Ṭayba, 1405/1985 on), volumes 12–15 ed. Muḥammad b. Ṣāliḥ al-Dabbāsī (Dār Ibn al-Jawzī, 1427);
+- al-Dāraquṭnī, al-Ilzāmāt wa-l-tatabbuʿ (Shamela 21474): Muqbil b. Hādī al-Wādiʿī, Dār al-Kutub al-ʿIlmiyya, 2nd ed.
+  1405/1985.
+
+Every case keeps its Shamela page id, volume and printed page. The footnotes are kept in the source files, but no
+case text includes them. They cite where each version is recorded and what later critics said: that is later
+evidence, and ground rule 3 keeps it from the labellers. The split seed (20261208, prefix "ilal:") is committed
+with the sources, before any case is read or linked. *Alternatives:*
+- OCR of printed PDFs: the Shamela texts are the editors' texts with their page numbers;
+- one edition of al-Dāraquṭnī's ʿIlal throughout: no single edition covers the whole work;
+- case texts with their footnotes: they would carry later evidence into the labels.
+
+**D193. Cutting the works into cases** (step 1; `itibar.ilal.segment`, `ilal/cases/`; *amended by D197: the end of a
+manuscript part and al-Tirmidhī's arranger's lines are not case text*). A case is one of the editors'
+numbered entries. The case numbers are the longest chain of line-initial numbers that continue the running
+sequence. Ranges («٨٨- ٩١») count as one case, and a printed misnumber is corrected in the config where the text
+shows it (Tatabbuʿ «١٩٥» between 158 and 160 is case 159). A case runs from its number to the next number or chapter
+heading, with its full text and the page it starts on. The opening formulas («وسألت أبي», «سألت محمدا», «وسئل عن
+حديث» …) are a diagnostic, not a cut. A follow-up question inside a numbered case («قلت لأبي زرعة: ما اسم أبي
+مالك؟») stays in it, since the editors number each question the asker put. So do the chains al-Dāraquṭnī numbers
+inside an answer («(١) حدثنا …»).
+
+Chapter headings are short unnumbered lines just before a case. A line with a verdict word (D194) is never a
+heading: «والصحيح قول الليث» closes a case. In al-Dāraquṭnī's ʿIlal a heading must open with one of the editor's
+heading forms («ومن حديث …», «مسند …», «بقية مسند …», or his dash before a sub-heading), since his headings end
+with a full stop like the sentences that close a case. A basmala, or the end of a manuscript part or volume, is cut
+but does not change the chapter. Left out:
+- the editors' studies and manuscript descriptions;
+- the copyists' colophons;
+- the narrator remarks that close al-Tirmidhī's ʿIlal (pp. 944–958, no hadith at issue);
+- the Ilzāmāt (Tatabbuʿ pp. 2–54): reports al-Dāraquṭnī says the two Ṣaḥīḥs should have included, numbered afresh
+  under each narrator, with no version set against another.
+
+The counts, 7,898 cases in all:
+- Ibn Abī Ḥātim: 2,840 (1–2,840, no gaps);
+- al-Tirmidhī: 717 (1–717);
+- al-Dāraquṭnī's ʿIlal: 4,128 (1–4,128, no gaps, across both editions);
+- the Tatabbuʿ: 213 (1–218, with ranges 88–91 and 131–132; case 195 is missing from the Shamela text).
+
+Hand-checked boundaries for every work are in `tests/test_ilal.py`. *Alternatives:*
+- cutting at the formulas: this splits follow-up questions from their case, and the Tatabbuʿ has no formula;
+- counting the Ilzāmāt as cases: they hold no disagreement to label;
+- any short line before a case as a heading: in al-Dāraquṭnī's ʿIlal that cut the critic's closing sentence from
+  his case.
+
+**D194. Verdict words and the confidence class** (steps 1–2; `config/ilal.yaml` `verdict_words`,
+`itibar.ilal.words`). A verdict's confidence class is read again from the words its label quotes. The forms are
+matched on the skeleton as whole words, with an optional proclitic و ف ب ل, longest first, each match masking what
+it covers. The precedence is declines > leaning > firm: a hedge outranks the word it hedges («يشبه أن يكون الصحيح»
+is leaning). The firm list:
+- «الصحيح», «الصواب», «المحفوظ», «خطأ», «وهم», «باطل», «منكر», «إنما هو», «مضطرب», «غير ثابت», «غير محفوظ»;
+- «أصح», «أصحها», «أحسنها», «أثبت», «أصوب»: the critics use the comparative as their plain verdict («أيهما أصح؟
+  قال: حديث الأعمش»), and «القول قول فلان»;
+- «صحيحان», «محفوظان»;
+- the grades of a whole hadith, and «لا أعرفه».
+
+The leaning list:
+- «أشبه», «الأشبه», «يشبه أن يكون», «أقرب», «أولى», «أحب إليّ», «أحسب», «أظن», «أُراه», «أخاف أن يكون», «كأنه»,
+  «لعل»;
+- «يحتمل», «محتمل»: the critic who says it allows a reading («يحتمل أن يكون عنهما جميعا»). It is a hedge, not a
+  refusal.
+
+The declines list is «لا أدري», «ما أدري», «لم يتبين لي». «لا أعلم» is not listed: in all 125 occurrences in these
+works it is «I know of no one who …», a reason of class `number`. Each form's example in the config is its first
+occurrence in a critic's answer, outside a chain and not a man's name. For five forms whose first answer
+occurrence is not a verdict (a Qurʾān verse, a beard's movement, praise), it is the first used as one, by a stated
+pattern (`itibar.ilal.words`). Where the class read from the words and the labeller's class differ, the stored
+verdict keeps both (`confidence_words`, `class_source`). The segmentation uses the same lists to keep a critic's
+closing sentence in his case.
+
+The lists were widened before any labelling: for al-Dāraquṭnī's wording, and after the dry runs (D195), which
+moved «يحتمل» from declines to leaning. *Alternatives:*
+- «أصح» as leaning, since it ranks rather than rejects: but «أيهما أصح» is the question the critics answer with
+  their verdict;
+- «يحتمل» as declining: the critics use it to allow both versions, not to withhold a verdict;
+- the labeller's class alone: it cannot be checked.
+
+**D195. The labelling contract and quotes** (step 2; `labels/ilal/contract.md`, `itibar.ilal.labels`). One contract
+for every labeller. Every field that names something is a quote from the case: a person, a phrase of the hadith, a
+verdict word, a reason. The gate (`python -m itibar.ilal.labels check`) looks each quote up in the case and rejects
+the whole row if one is missing. The lookup is on a skeleton that drops vowel marks, tatweel, punctuation, the
+editors' footnote numbers «(٥)» and page marks «⦗٢٣⦘», and unifies alef and hamza seats, ة/ه and ى/ي. The stored
+quote is always the case's own slice. The fields:
+- kind: case, listing, rijal or other;
+- asker and answerers;
+- the hadith: companion, opening, gloss and topic;
+- disputes at a pivot, each with its versions: carriers, route above the pivot, form, wording difference, and
+  whether the version is the one asked about or the one in the Ṣaḥīḥ;
+- verdicts, one per critic per dispute: outcome, the preferred and rejected versions, the verdict words, the
+  confidence class, classed reasons, the narrators blamed, defect types, and whether the words of the hadith are
+  at issue.
+
+A critic quoted inside the answer keeps his own verdict (`by`). Four worked examples (tk:0036, dt:0004, dq:0021,
+iah:0006) are full labels the tests pass through the gate. Before any label was kept, the contract was revised after
+a ten-case pilot and after two dry runs: twelve cases from three works, then ten of al-Dāraquṭnī's long answers. All
+their labels were discarded. The revisions:
+- `listing` and `none`, and the iḍṭirāb rule;
+- no invented disputes: a remark with no verdict («تفرد به», «فلان صدوق») is a `none` on the whole hadith;
+- the pivot of a correction without carriers;
+- a route that does not run through the pivot belongs to the dispute;
+- a disagreement among one carrier's students is a dispute nested in his version;
+- the carrier is the pivot's own student, not a later man who relays him;
+- `asked` when the question quotes only what every version shares;
+- when `rejected` may be empty;
+- one closing sentence that settles several disputes is recorded on each. *Alternatives:*
+- free-text fields: no check that the case says it;
+- exact byte matching: it rejects most correct quotes over vowel marks;
+- showing labellers the footnotes: later evidence.
+
+**D196. The labelling run, the gold set and the prompts** (step 2; docs/prompts/ilal_labels_claude.md,
+ilal_labels_codex.md, ilal_adjudicate.md; `labels/ilal/gold.json`). Claude labels every case through Sonnet
+subagents. A batch holds at most 25 cases or 24,000 characters. Each subagent reads only the contract and its batch,
+and runs the gate until nothing is rejected. The session imports only what passes and reads a sample of every
+batch against the cases. Codex labels the same cases from the same contract, in its own pull request, without
+opening the Claude labels. A fresh Claude session adjudicates both into `labels/ilal/final/`:
+- it gets each case with both labels and the paths at which they differ (`adjudicate-pending`);
+- it checks the gold cases itself;
+- it reports agreement field by field: κ for categories, set agreement and mean Jaccard for lists.
+
+The gold set is fixed before any label exists: in each work, the 15 cases with the smallest keyed hash (blake2b of
+"ilal-gold:" + case id, keyed with the split seed). The first 4, 4, 4 and 3 of them by that order are Haseeb's
+spot-check (`labels/ilal/gold_haseeb.md`). The prompts live in `docs/prompts/`, beside the brief and the earlier
+Codex prompts, not in a top-level `prompts/` as the brief wrote. *Alternatives:*
+- gold chosen after labelling: it could follow where the labellers disagree;
+- one family only: no measure of how far the reading is the model's.
+
+**D197. What the editions run into a case that is not its text** (step 1; `itibar.ilal.segment` v2, `config/ilal.yaml`
+`segment.<work>.part_break` and `arranger`; amends D193). Reading the cases while labelling showed two kinds of
+text that D193 left inside cases. Both name narrators who belong to another case, so a label or the later linking
+could take them for this one's.
+- The end of a manuscript part, where the edition prints it in the middle of the running text. The copyist's
+  colophon («آخر الجزء الخامس», «تمَّ الجزء الثاني …») and catchword («يتلوه في الجزء الذي يليه: وسئل عن حديث …»)
+  quote the first words of the next part. What follows them before the case resumes is the next part's opening:
+  doxologies, the basmala with «وبه نستعين» or «رب يسر», the part's title («الثالث من حديث علي», «فيه بقية مسند
+  علي …»), a reading note («قرئ على الشيخ أبي الحسن …») and the copyist's notes on his exemplar. In Ibn Abī Ḥātim
+  only the colophon and its doxology occur (16 cases, 37 lines). In al-Dāraquṭnī's ʿIlal the full run occurs (44
+  cases, 123 lines). Sometimes it falls in the middle of a case, which then resumes with «حدثنا …», «قال الشيخ أبو
+  الحسن …» or a numbered chain. A catchword repeated after the break is cut where it stands before the break: on a
+  line of its own after «ويتلوه في الجزء الثالث:», or as a line whose opening words come again in the case or in the
+  next one. After «آخر الإجازة» nothing is the case's text: the transmitters' stories that follow belong to no case
+  (dq:0958).
+- In al-Tirmidhī's ʿIlal as Abū Ṭālib al-Qāḍī arranged it, the arranger's own lines: book titles run together with a
+  basmala («أبواب الزكاة عن رسول الله ﷺ، بسم الله …»), chapter titles and cross-references («فصل حديث البراء …
+  قد تقدم …»). Such a line is a heading, whatever its length, when only blank lines or other headings follow it
+  before the next case (32 cases lose one, 33 headings). It names the chapter when it is short enough for one
+  (tk:0260 is now under «ما جاء في الشهداء من هم؟»). A line with a transmission or question verb («باب في صلاة
+  الكسوف قال أبو عيسى: قال محمد …») is al-Tirmidhī's own text and stays.
+
+The rules are prefixes matched on the skeleton, set per work in the config. No case gains or loses a number, a page
+or its start; only the texts of the 92 cases above change. The Claude labels already written for them were checked
+again against the new texts: all 92 pass the gate unchanged and take the new `source_sha`, so none was labelled
+again and no label had quoted a line that was cut.
+
+Left as they are:
+- the part-break headings cut in dq:1418, dq:2267 and dq:3575 do not rename the chapter, so dq:1419, dq:2268 and
+  dq:3576 keep the chapter before the break (dq:2268, the first case of Abū Saʿīd's musnad, is filed under Abū
+  Hurayra's);
+- dq:0160 opens with the next part's heading («سئل الشيخ الجليل الإمام أبو الحسن …»), since it carries the
+  question;
+- in al-Tirmidhī, a long «باب جامع …» note does not rename the chapter (tk:0704–0717 stay under «في فضل
+  المدينة»), and heading-led text with a verb stays in its case (tk:0162, tk:0231, tk:0250, tk:0618, tk:0625).
+
+*Alternatives:*
+- cutting every unnumbered line between «آخر الجزء» and the next number: it would cut the case where it resumes
+  after the break;
+- leaving the breaks and telling the labellers to ignore them: the names in a catchword would still reach the
+  linking step (step 4);
+- a list of the 92 cases by hand: the rule is checked on every case, and a new edition would need a new list.
