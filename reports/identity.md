@@ -72,9 +72,9 @@ Shamela 11385 is the witness used in PR 19. The publisher of *Itqān al-ḥirfa 
 | Same / different among settled names | 21,217 / 476 | 21,208 / 519 |
 | Strict | 21,217 / 113,947 (18.6%) | 21,208 / 140,358 (15.1%) |
 | Adjudicable | 21,217 / 27,053 (78.4%) | 21,208 / 25,598 (82.9%) |
-| Exact routes | 68 / 18,397 (0.4%) | 4 / 24,328 (0.0%) |
+| Exact routes | 68 / 18,397 (0.370%) | 4 / 24,328 (0.016%) |
 
-Using the new route parser and map with the corpus resolver alone gives 25,408 / 140,503 (18.1%) strict, 25,408 / 30,000 (84.7%) adjudicable, and 77 / 24,328 (0.3%) exact agreement.
+Using the new route parser and map with the corpus resolver alone gives 25,408 / 140,503 (18.1%) strict, 25,408 / 30,000 (84.7%) adjudicable, and 77 / 24,328 (0.317%) exact agreement.
 
 The 70% coverage bar in both directions **failed**. The 95% precision bar **failed**. The revised mapping sample has 0 pending judgments and 29 incorrect maps. The chapter-order pass learned 78 ranges.
 

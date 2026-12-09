@@ -166,3 +166,12 @@ teachers. The two neighboring names distinguish him from r4996, the other
 ʿAbd Allāh b. ʿAwn. The record can anchor future encoding of this route.
 The set needs full adjudication before it supports a rate or further source
 corrections. [*Tahdhīb*, 15/396](https://shamela.ws/book/3722/7881).
+
+In Ibn Abī Shayba record 257455, the rebuilt decoder marked Abū al-Aḥwaṣ as
+r5850 (ʿAmmār b. Ruzayq) at high confidence. Ibn Abī Shayba's teacher list gives
+Salām b. Sulaym (r3457). Salām's biography gives the same kunya and names
+Manṣūr b. al-Muʿtamir, the next narrator. Al-Mizzī reports that ʿAmmār died
+around 159 AH, near the compiler's birth. The example is evidence of an
+incorrect high-confidence supplemental link. [Compiler's teachers](https://shamela.ws/book/3722/8030),
+[Salām's teachers](https://shamela.ws/book/3722/6057),
+[ʿAmmār's biography](https://shamela.ws/book/3722/10838).

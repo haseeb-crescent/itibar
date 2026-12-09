@@ -20,8 +20,11 @@ AUDIT = paths.OUT_DIR / "identity_audit"
 REVIEW = paths.OUT_DIR / "review"
 
 
-def ratio(result):
-    return coverage(result.get("success", 0), result.get("total", 0)) if result else "—"
+def ratio(result, digits=1):
+    if not result:
+        return "—"
+    success, total = result.get("success", 0), result.get("total", 0)
+    return f"{success:,} / {total:,} ({success / total:.{digits}%})" if total else "—"
 
 
 def fractions_agreement(categories):
@@ -223,10 +226,10 @@ def write():
             ("Same / different among settled names", "21,217 / 476", fractions_agreement(cat)[0]),
             ("Strict", "21,217 / 113,947 (18.6%)", ratio(a.get("link_strict"))),
             ("Adjudicable", "21,217 / 27,053 (78.4%)", ratio(a.get("link_adjudicable"))),
-            ("Exact routes", "68 / 18,397 (0.4%)", ratio(a.get("exact"))),
+            ("Exact routes", "68 / 18,397 (0.370%)", ratio(a.get("exact"), 3)),
         ]), "",
         f"Using the new route parser and map with the corpus resolver alone gives {ratio(base.get('link_strict'))} "
-        f"strict, {ratio(base.get('link_adjudicable'))} adjudicable, and {ratio(base.get('exact'))} exact agreement.", "",
+        f"strict, {ratio(base.get('link_adjudicable'))} adjudicable, and {ratio(base.get('exact'), 3)} exact agreement.", "",
         f"The 70% coverage bar in both directions **{'passed' if cover_pass else 'failed'}**. "
         f"The 95% precision bar **{'passed' if precision_pass else 'is unmeasured' if precision_possible else 'failed'}**. "
         f"The revised mapping sample has {mp['pending']} pending judgments and {mp['incorrect']} incorrect maps. "
