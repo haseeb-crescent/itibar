@@ -14,7 +14,7 @@ CI_OUT  ?= .ci-out
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
 .PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
-.PHONY: ilal ilal-fetch
+.PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
 
 all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
@@ -338,9 +338,27 @@ labels-report:
 ilal-fetch:
 	$(PY) -m itibar.ilal.sources
 
-## make ilal: segment the cases (later steps add the labels, the linking and the tests)
+## make ilal: segment the cases, then report the label sets on hand (later steps add the linking and the tests)
 ilal:
 	$(PY) -m itibar.ilal.segment
+	$(PY) -m itibar.ilal.labels status --family claude
+
+## make ilal-pending ROLE=codex FAMILY=codex OUT=labels/pending/ilal/codex [BATCH=25]: the cases that family has not
+## labelled, in batches, with the contract beside them
+ilal-pending:
+	$(PY) -m itibar.ilal.labels pending --role $(ROLE) --family $(or $(FAMILY),$(ROLE)) --out $(or $(OUT),labels/pending/ilal/$(ROLE)) $(if $(BATCH),--batch $(BATCH),)
+
+## make ilal-check FILES="dir/*.jsonl": the gate, read only
+ilal-check:
+	$(PY) -m itibar.ilal.labels check $(FILES)
+
+## make ilal-import FILES="dir/*.jsonl" FAMILY=codex PRODUCER=codex:YYYY-MM-DD:pass [MODEL=...]
+ilal-import:
+	$(PY) -m itibar.ilal.labels import $(FILES) --family $(FAMILY) --producer $(PRODUCER) $(if $(MODEL),--model $(MODEL),)
+
+## make ilal-agree [A=claude B=codex]: field-by-field agreement between two label sets
+ilal-agree:
+	$(PY) -m itibar.ilal.labels agree --a $(or $(A),claude) --b $(or $(B),codex) --out reports/ilal/agreement_$(or $(A),claude)_$(or $(B),codex).json
 
 ## The English layer (DECISIONS D102). translations/<kind>.parquet is the contract; any producer writes it
 ## through `import`, which checks every item against the current Arabic source.

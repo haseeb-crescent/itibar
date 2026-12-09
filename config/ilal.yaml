@@ -164,3 +164,21 @@ verdict_words:
     - {form: "ما ادري", gloss: "I do not know", example: {case: "iah:0019", quote: "قَتَادَةَ، عَن أنس؟ قَالَ: ما أدري ما هَذَا! ما أعرفُ مِنْ حديثِ"}}
     - {form: "لم يتبين لي", gloss: "it is not clear to me"}
   precedence: [declines, leaning, firm]
+
+# ---------------------------------------------------------------------------------------------------------------
+# The label contract's fixed values (labels/ilal/contract.md). The gate rejects any other value.
+enums:
+  kind: [case, listing, rijal, other]
+  who: [abu_hatim, abu_zura, bukhari, tirmidhi, darimi, daraqutni, ibn_abi_hatim, ali_ibn_al_madini, ahmad,
+        other, unnamed, none]
+  topic: [faith, knowledge, purity, prayer, funerals, zakat, fasting, pilgrimage, marriage, divorce, trade,
+          inheritance, manumission, oaths, sacrifice, hunting, penalties, judgment, government, jihad, food, drink,
+          dress, manners, medicine, dreams, virtues, supplication, quran, history, eschatology, other]
+  pivot_basis: [named, implied]
+  form: [raised, stopped_companion, stopped_successor, connected, disconnected, extra_narrator, other]
+  outcome: [prefer, both, unresolvable, reject, whole, none]
+  confidence: [firm, leaning, declines]
+  reason: [number, precision, special_students, well_trodden, habit, townsmen, book, content, other]
+  defect: [raf_waqf, wasl_irsal, other_teacher, extra_narrator, name_error, sama, ziyada, idraj, idtirab,
+           tashif, qalb, munkar_text, other]
+  wording_kind: [idraj, ziyada, munkar, tashif, qalb, other]

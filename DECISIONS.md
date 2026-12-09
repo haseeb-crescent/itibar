@@ -2355,3 +2355,52 @@ moved «يحتمل» from declines to leaning. *Alternatives:*
   their verdict;
 - «يحتمل» as declining: the critics use it to allow both versions, not to withhold a verdict;
 - the labeller's class alone: it cannot be checked.
+
+**D188. The labelling contract and quotes** (step 2; `labels/ilal/contract.md`, `itibar.ilal.labels`). One contract
+for every labeller. Every field that names something is a quote from the case: a person, a phrase of the hadith, a
+verdict word, a reason. The gate (`python -m itibar.ilal.labels check`) looks each quote up in the case and rejects
+the whole row if one is missing. The lookup is on a skeleton that drops vowel marks, tatweel, punctuation, the
+editors' footnote numbers «(٥)» and page marks «⦗٢٣⦘», and unifies alef and hamza seats, ة/ه and ى/ي. The stored
+quote is always the case's own slice. The fields:
+- kind: case, listing, rijal or other;
+- asker and answerers;
+- the hadith: companion, opening, gloss and topic;
+- disputes at a pivot, each with its versions: carriers, route above the pivot, form, wording difference, and
+  whether the version is the one asked about or the one in the Ṣaḥīḥ;
+- verdicts, one per critic per dispute: outcome, the preferred and rejected versions, the verdict words, the
+  confidence class, classed reasons, the narrators blamed, defect types, and whether the words of the hadith are
+  at issue.
+
+A critic quoted inside the answer keeps his own verdict (`by`). Four worked examples (tk:0036, dt:0004, dq:0021,
+iah:0006) are full labels the tests pass through the gate. Before any label was kept, the contract was revised after
+a ten-case pilot and after two dry runs: twelve cases from three works, then ten of al-Dāraquṭnī's long answers. All
+their labels were discarded. The revisions:
+- `listing` and `none`, and the iḍṭirāb rule;
+- no invented disputes: a remark with no verdict («تفرد به», «فلان صدوق») is a `none` on the whole hadith;
+- the pivot of a correction without carriers;
+- a route that does not run through the pivot belongs to the dispute;
+- a disagreement among one carrier's students is a dispute nested in his version;
+- the carrier is the pivot's own student, not a later man who relays him;
+- `asked` when the question quotes only what every version shares;
+- when `rejected` may be empty;
+- one closing sentence that settles several disputes is recorded on each. *Alternatives:*
+- free-text fields: no check that the case says it;
+- exact byte matching: it rejects most correct quotes over vowel marks;
+- showing labellers the footnotes: later evidence.
+
+**D189. The labelling run, the gold set and the prompts** (step 2; docs/prompts/ilal_labels_claude.md,
+ilal_labels_codex.md, ilal_adjudicate.md; `labels/ilal/gold.json`). Claude labels every case through Sonnet
+subagents. A batch holds at most 25 cases or 24,000 characters. Each subagent reads only the contract and its batch,
+and runs the gate until nothing is rejected. The session imports only what passes and reads a sample of every
+batch against the cases. Codex labels the same cases from the same contract, in its own pull request, without
+opening the Claude labels. A fresh Claude session adjudicates both into `labels/ilal/final/`:
+- it gets each case with both labels and the paths at which they differ (`adjudicate-pending`);
+- it checks the gold cases itself;
+- it reports agreement field by field: κ for categories, set agreement and mean Jaccard for lists.
+
+The gold set is fixed before any label exists: in each work, the 15 cases with the smallest keyed hash (blake2b of
+"ilal-gold:" + case id, keyed with the split seed). The first 4, 4, 4 and 3 of them by that order are Haseeb's
+spot-check (`labels/ilal/gold_haseeb.md`). The prompts live in `docs/prompts/`, beside the brief and the earlier
+Codex prompts, not in a top-level `prompts/` as the brief wrote. *Alternatives:*
+- gold chosen after labelling: it could follow where the labellers disagree;
+- one family only: no measure of how far the reading is the model's.

@@ -1,11 +1,14 @@
-"""The critics' case files (docs/prompts/ilal.md; DECISIONS D185-): sources, split, segmentation, verdict words.
+"""The critics' case files (docs/prompts/ilal.md; DECISIONS D185-): sources, segmentation, verdict words, the gate.
 
 These tests read only the committed ʿilal files (ilal/source, ilal/cases, labels/ilal, config/ilal.yaml), so
 `make ci` runs them without the corpus.
 """
+import json
+import re
+
 import pytest
 
-from itibar.ilal import segment, sources, split, words
+from itibar.ilal import labels, segment, sources, split, words
 from itibar.ilal.text import Snapper, nfc, skel
 
 
@@ -164,3 +167,57 @@ def test_config_word_examples_are_in_their_cases():
             assert ex["quote"] in cases[ex["case"]]["text"].replace("\n", " "), w["form"]
             assert w["form"] in skel(ex["quote"]), w["form"]
     assert n >= 20
+
+
+# ---------------------------------------------------------------- the contract and the gate (D188)
+
+def _contract_examples() -> list[dict]:
+    txt = labels.CONTRACT.read_text(encoding="utf-8")
+    out = []
+    for block in re.findall(r"```json\n(.*?)```", txt, flags=re.S):
+        try:
+            obj = json.loads(block)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and obj.get("case_id") and obj.get("source_sha") == "…" and "verdicts" in obj:
+            out.append(obj)
+    return out
+
+
+def test_contract_examples_pass_the_gate():
+    cases = labels.load_cases()
+    ex = _contract_examples()
+    assert len(ex) >= 2
+    for obj in ex:
+        obj = dict(obj, source_sha=cases[obj["case_id"]]["sha"])
+        out, errs, _ = labels.check_row(obj, cases)
+        assert not errs, (obj["case_id"], errs)
+        for v in out["verdicts"]:
+            assert v["confidence_words"] in (None, v["confidence"]), (obj["case_id"], v["words"])
+
+
+def test_gate_rejects_quotes_not_in_the_case_and_bad_references():
+    cases = labels.load_cases()
+    obj = next(o for o in _contract_examples() if o["case_id"] == "tk:0036")
+    obj = json.loads(json.dumps(obj))
+    obj["source_sha"] = cases["tk:0036"]["sha"]
+    obj["disputes"][0]["pivot"] = "الزهري"
+    obj["verdicts"][0]["preferred"] = ["v9"]
+    _, errs, _ = labels.check_row(obj, cases)
+    assert any("الزهري" in e for e in errs) and any("v9" in e for e in errs)
+
+
+def test_committed_label_sets_pass_the_gate():
+    cases = labels.load_cases()
+    for fam in ("claude", "codex", "final"):
+        rows = labels.read_family(fam)
+        for cid, r in rows.items():
+            assert r["source_sha"] == cases[cid]["sha"], cid
+            out, errs, _ = labels.check_row(labels.strip_derived(r), cases)
+            assert not errs, (fam, cid, errs[:3])
+
+
+def test_gold_set_is_fixed_by_rule():
+    rows = json.loads(labels.GOLD.read_text(encoding="utf-8"))
+    assert rows == labels.gold()
+    assert len(rows) == 60 and sum(r["haseeb"] for r in rows) == 15
