@@ -1,0 +1,11 @@
+# The critics' case files (docs/prompts/ilal.md; DECISIONS D185-). Read by src/itibar/ilal/.
+
+# ---------------------------------------------------------------------------------------------------------------
+# The split (ground rule 2), committed with the fetched sources, before any case is read or linked. Every case goes
+# to the development half or the held-out half by a keyed hash of its hadith key: blake2b of "ilal:" + key, with
+# this seed as the key; the first eight bytes as an integer, even = development, odd = held out. The hadith key is
+# the meaning group the case is linked to (step 4), so every case about one report, in any work, falls in one half;
+# a case that links to nothing keys on its own id. The "ilal:" prefix keeps these halves independent of 3b round
+# 2's (config/wording2.yaml), which hash the bare group id with the same seed.
+split_seed: 20261208
+split_prefix: "ilal:"

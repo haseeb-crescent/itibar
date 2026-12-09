@@ -14,6 +14,7 @@ CI_OUT  ?= .ci-out
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
 .PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
+.PHONY: ilal-fetch
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
 
 all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
@@ -330,6 +331,12 @@ labels-import:
 
 labels-report:
 	$(PY) -m itibar.text.labels report
+
+## The critics' case files (docs/prompts/ilal.md; DECISIONS D185-). The four ʿilal works are fetched from Shamela
+## (committed under ilal/source/), cut into cases (ilal/cases/), and read by two model families under one contract
+## (labels/ilal/contract.md). make ilal-fetch re-downloads the sources (about two hours, one request at a time).
+ilal-fetch:
+	$(PY) -m itibar.ilal.sources
 
 ## The English layer (DECISIONS D102). translations/<kind>.parquet is the contract; any producer writes it
 ## through `import`, which checks every item against the current Arabic source.

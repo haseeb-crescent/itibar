@@ -2269,3 +2269,25 @@ student lines that hold it. Both are descriptive and not scored. *Alternatives:*
 after the results (it would be picked for how well it reads); the node with the smallest p (often a large report
 whose telling reading sits among dozens of stock ones); show 319's readings only by class (the brief asks for the
 difference in its own words).
+
+**D185. The critics' case files: the four works, where they come from, and the split seed** (docs/prompts/ilal.md,
+inventory and ground rule 2; `itibar.ilal.sources`, `config/ilal.yaml`). None of the four works is among the corpus's
+27 books with authors' comments: the corpus has al-Tirmidhī's Jāmiʿ and al-Dāraquṭnī's Sunan, but neither critic's
+ʿIlal, nor Ibn Abī Ḥātim's. All four are fetched from Shamela's public MCP server, page by page, and committed under
+`ilal/source/<work>.jsonl`. Each page row holds the Shamela page id, its printed citation (volume and page), the
+body text and, separately, the editors' footnotes. The editions:
+- Ibn Abī Ḥātim, ʿIlal al-ḥadīth (Shamela 1350): Saʿd b. ʿAbd Allāh al-Ḥumayyid, Khālid b. ʿAbd al-Raḥmān al-Juraysī et al., Riyadh 1427/2006, 7 vols;
+- al-Tirmidhī, al-ʿIlal al-kabīr in Abū Ṭālib al-Qāḍī's arrangement (Shamela 13131): Ṣubḥī al-Sāmarrāʾī, Abū
+  l-Maʿāṭī al-Nūrī and Maḥmūd Khalīl al-Ṣaʿīdī, Beirut 1409/1989;
+- al-Dāraquṭnī, al-ʿIlal al-wārida (Shamela 9082): volumes 1–11 ed. Maḥfūẓ al-Raḥmān Zayn Allāh al-Salafī
+  (Dār Ṭayba, 1405/1985 on), volumes 12–15 ed. Muḥammad b. Ṣāliḥ al-Dabbāsī (Dār Ibn al-Jawzī, 1427);
+- al-Dāraquṭnī, al-Ilzāmāt wa-l-tatabbuʿ (Shamela 21474): Muqbil b. Hādī al-Wādiʿī, Dār al-Kutub al-ʿIlmiyya, 2nd ed.
+  1405/1985.
+
+Every case keeps its Shamela page id, volume and printed page. The footnotes are kept in the source files, but no
+case text includes them. They cite where each version is recorded and what later critics said: that is later
+evidence, and ground rule 3 keeps it from the labellers. The split seed (20261208, prefix "ilal:") is committed
+with the sources, before any case is read or linked. *Alternatives:*
+- OCR of printed PDFs: the Shamela texts are the editors' texts with their page numbers;
+- one edition of al-Dāraquṭnī's ʿIlal throughout: no single edition covers the whole work;
+- case texts with their footnotes: they would carry later evidence into the labels.
