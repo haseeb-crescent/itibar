@@ -1,0 +1,73 @@
+{
+ "a": "codex",
+ "b": "final",
+ "cases": 7898,
+ "fields": {
+  "kind": {
+   "n": 7898,
+   "agree": 0.996,
+   "kappa": 0.891
+  },
+  "answerers (set)": {
+   "n": 7735,
+   "agree": 0.989
+  },
+  "topic": {
+   "n": 7735,
+   "agree": 0.901,
+   "kappa": 0.895
+  },
+  "companion (skeleton)": {
+   "n": 7735,
+   "agree": 0.969
+  },
+  "disputes (1, 2, 3+)": {
+   "n": 7735,
+   "agree": 0.946,
+   "kappa": 0.899
+  },
+  "pivot of d1 (skeleton)": {
+   "n": 6676,
+   "agree": 0.918
+  },
+  "form of matched versions (set)": {
+   "n": 16649,
+   "agree": 0.418
+  },
+  "outcome of the first verdict on d1": {
+   "n": 6460,
+   "agree": 0.967,
+   "kappa": 0.917
+  },
+  "confidence class": {
+   "n": 6460,
+   "agree": 0.975,
+   "kappa": 0.944
+  },
+  "concerns the words": {
+   "n": 6460,
+   "agree": 0.994,
+   "kappa": 0.917
+  },
+  "preferred version (both prefer)": {
+   "n": 4811,
+   "agree": 0.949
+  },
+  "carriers (mean Jaccard)": {
+   "n": 16649,
+   "mean": 0.89
+  },
+  "defects (mean Jaccard)": {
+   "n": 6460,
+   "mean": 0.92
+  },
+  "reasons (mean Jaccard)": {
+   "n": 6460,
+   "mean": 0.916
+  },
+  "blamed (mean Jaccard)": {
+   "n": 6460,
+   "mean": 0.946
+  }
+ }
+}
