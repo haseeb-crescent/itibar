@@ -285,3 +285,13 @@ link:
   case_stop_share: 0.02        # words in at least 2% of the cases ...
   case_stop_ratio: 3.0         # ... and three times commoner there than in the versions: the critics' vocabulary
   gold: {n: 50, min_per_work: 5, salt: "itibar:ilal-link-gold:v1:"}
+
+# Steps 5 and 6, chains onto versions and what each critic could see (itibar.ilal.mapping; D211-D213).
+mapping:
+  link_confidence: [high, medium]     # the links a case is mapped through (step 4)
+  name_confidence: [high, medium]     # the pivot, route and carrier names it uses (step 3)
+  extra_text: 0.5              # a supplemental record joins a case when its words score this against one of the
+                               # linked group's versions (3a's score: Dice, or containment damped by text.cluster.k)
+  # Books whose compiler shares a critic's name: his «قال أبو حاتم» names himself, not the critic (Ibn Ḥibbān,
+  # Abū Zurʿa al-Dimashqī, ʿUthmān b. Saʿīd al-Dārimī), so those records are not taken as citing the critic.
+  namesakes: {abu_hatim: [28916], abu_zura: [20850], darimi: [40841]}

@@ -2759,3 +2759,85 @@ proportion to the works, at least five from each. Each was read once by Claude (
 - the pivot and companion alone: the most prolific pivots are in thousands of groups;
 - a model reading of every ambiguous link (806, about 10%): not done, since the tests read only high and medium
   links and the brief asks that nothing be re-read; the count is reported instead.
+
+**D211. Mapping the corpus chains onto the critic's versions** (step 5; `itibar.ilal.mapping`;
+`out/ilal/version_chains`). For each case linked at high or medium confidence and each dispute whose pivot is resolved
+(high or medium), every chain of the linked group that passes through the pivot is placed. Its route above the pivot
+(the pivot's teacher first) is compared with each version's resolved route; an unresolved name matches anyone. The
+relations, best first:
+- `full`: the route, and the chain ends there;
+- `exact`: the route, and the chain goes on above it;
+- `one_off`: one man more or one fewer;
+- `teacher`: the first man only;
+- `form`: a version that states no route takes a chain on its form alone, and only where no other version of the
+  dispute has that form (the dispute's one stopped version). Never by elimination.
+
+A version and a chain must be able to share a form: a raised chain cannot carry a version stopped at a companion. A
+version that leaves the chain broken does not take one that goes on to a companion above its route. The corpus's
+break markers (`موضع انقطاع`, `موضع إرسال`) are dropped from the route, so Sālim [break] ʿUmar is Sālim from ʿUmar,
+the disconnected version. Two versions with the same best relation make a `tie`; none makes `other`. Most ties are
+inherent: in the development half, 38% of tied chains fall between versions whose quoted routes are identical (they
+differ in carriers, wording or a connection the names cannot show).
+
+The carriers, the pivot's students the critic names, are not used to place a chain, so that the gate (step 8, G3) can
+check the placement against them. A carrier counts for the gate only when he is named for one version, and the
+critic does not say his own students disagree (he is not the pivot of a dispute within any version). While the rules
+were built, five cases were read end to end: dq:0002, dq:0099, dq:2169, iah:1340 and dt:0069. Their named carriers'
+chains and the placements were looked at. No verdict was set against any evidence.
+
+Final labels: 9,149 disputes, 344,847 chains. 56% placed in a version, 23% `other`, 15% `tie`, 5% supplemental chains
+`unsettled` (Claude labels 8,022 disputes, Codex labels 8,733, in the same proportions within 2 points). *Alternatives:*
+- placing a chain by its carrier, the student below the pivot. This is how the critics described a version. But it
+  would make the gate circular, and a carrier may hand on more than one version (Yūnus al-Aylī in dq:0099);
+- elimination, where a chain that fits no stated route goes to the one version stated without a route. It would
+  count every unrelated route in a large group;
+- breaking ties by the number of resolved names matched. An unresolved name may be the same man.
+
+**D212. The supplemental chains in the mapping** (D200; the user's ruling 4, 2026-12-10). The chains decoded for
+unparsed records (`out/chains_extra.parquet`) count only at positions decoded at high confidence. The pivot must be
+at one. Every position the comparison reads must be settled, else the chain is `unsettled`. The decoder's form is
+kept: raised, stopped at a companion, stopped at a successor; `speaker_unconfirmed` leaves it open.
+
+A record joins a case when its words match one of the linked group's versions by 3a's score: Dice, or containment
+damped by `text.cluster.k`, with idf over every version. The bar is `mapping.extra_text` = 0.5. On 600 audit records
+whose group is known:
+- 99.4% of them score 0.5 or more against their own group;
+- against a random group, none scores 0.35;
+- against a group that shares one of the record's men, 2.3% reach 0.35 and 0.5% reach 0.5.
+
+Where a version stops at a companion, a supplemental chain counts for it only if the men the version names, and the
+case's companion, are in the chain. A supplemental chain that repeats a corpus chain of the same record is dropped. Its
+book point is the uppermost settled man below the pivot who compiled an earlier corpus book holding the report: one
+of the books of the dispute's corpus chains or matched records.
+
+Every result that uses these chains is reported with and without them; without is the baseline (D200). *Alternatives:*
+- medium positions as well: D200 calls them proposals;
+- the text bar at 3a's clustering θ (0.15): built for versions already in one group; across groups it lets in 6% of
+  random groups.
+
+**D213. Lines, dates and what each critic could see** (steps 5 and 6). A chain's **line** is its narrators from the
+pivot's student down to its book point: the network's oral chain, ending at the compiler of an earlier corpus book that
+holds the report (`out/network/chains.parquet` `passage_*`), else at the compiler. An unsettled supplemental position
+is passed over; an unnamed man is a node of his own. Independent lines are the vertex-disjoint paths from the pivot to
+the books (`itibar.flow`), the network's count. Chains of versions that are copies of an earlier book's (D133) never
+count.
+
+A chain is **dated** by its book's first-written year (D-network §2.1), or by the earlier book it passes through: its
+route above that point was first written there. For one critic (his death year in `critics`), a dispute's chains are
+`horizon` (written by his death) or `later` (after it). Four exclusions apply to later chains:
+- copies;
+- records whose text names the critic: his forms (`critics.*.cite`) as whole words of the comparison text from the
+  matn on, so the chain's own names («عبد الله بن أحمد بن حنبل») do not count. The books of a namesake are exempt:
+  Ibn Ḥibbān (also «أبو حاتم»), Abū Zurʿa al-Dimashqī and ʿUthmān b. Saʿīd al-Dārimī;
+- chains with the critic on them;
+- chains through a carrier the case names: a route the case itself names.
+
+The citation and named-route exclusions can be turned off (robustness). "Later" means written down after the critic
+died, in books sampled independently of his. It does not mean unknown to him: a critic who memorised vast numbers of
+routes may have known some of them. So the tests ask whether the written record lines up with his verdict, not whether
+he foresaw it. *Alternatives:*
+- raw chains instead of lines: reported as a variant;
+- dating by the chain's own book even when it passes an earlier one: that would count a book's later transmission
+  as new evidence;
+- excluding every book that ever names the critic: reported as a variant only, since al-Bayhaqī names al-Dāraquṭnī
+  constantly, and the record-level rule removes exactly the records in question.
