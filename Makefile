@@ -417,19 +417,41 @@ clean:
 mizzi-fetch:
 	$(PY) -m itibar.mizzi_fetch
 
-.PHONY: chains-extra
-## make chains-extra: validate held-out records, then build separate chain and version outputs
-chains-extra:
+IDENTITY_OUT := $(if $(ITIBAR_OUT_DIR),$(ITIBAR_OUT_DIR),out)
+IDENTITY_DIR := $(IDENTITY_OUT)/identity
+.PHONY: identity identity-fetch identity-target identity-target-score chains-extra audit-external review-packets
+
+## make identity-fetch: fetch both classical dictionaries through Shamela's public MCP
+identity-fetch:
+	$(PY) -m itibar.identity_fetch
+
+## make identity: rebuild the independent graph and corpus link proposals from the pinned text
+identity:
+	$(PY) -m itibar.identity
+
+## make identity-target: write the prediction-blind, stratified D199 candidate frame
+identity-target:
+	$(PY) -m itibar.identity_gold
+	if test -f "$(IDENTITY_DIR)/cards.parquet"; then $(PY) -m itibar.identity_gold packets; fi
+
+## make identity-target-score: score the frozen D199 judgments against both decoder conditions
+identity-target-score: identity-target
+	$(PY) -m itibar.identity_gold score
+	$(PY) -m itibar.identity_gold score --baseline --output $(IDENTITY_DIR)/target_score_baseline.json
+
+## make chains-extra: score both holdouts with and without the classical evidence and rebuild supplemental outputs
+chains-extra: identity
+	$(PY) -m itibar.chains_extra validate --baseline
+	$(PY) -m itibar.chains_extra validate --baseline --realistic
 	$(PY) -m itibar.chains_extra validate
+	$(PY) -m itibar.chains_extra validate --realistic
 	$(PY) -m itibar.chains_extra
 
-.PHONY: audit-external
-## make audit-external: parse and compare the committed Tuḥfa witness without editing the source corpus
-audit-external:
-	$(PY) -m itibar.audit_external
-	$(PY) -m itibar.audit_report
+## make audit-external: compare the Tuḥfa and test identity changes in scratch output
+audit-external: identity
+	$(PY) -m itibar.audit_external --identity $(IDENTITY_DIR) --output $(IDENTITY_OUT)/identity_audit --previous identity/pr19_positions.jsonl.gz
+	$(PY) -m itibar.identity_report
 
-.PHONY: review-packets
-## make review-packets: build one review packet per pending item and sampled report
-review-packets:
-	$(PY) -m itibar.review_packets
+## make review-packets: build the classical evidence packets and the topic ledger
+review-packets: identity
+	$(PY) -m itibar.review_packets --identity $(IDENTITY_DIR) --output $(IDENTITY_OUT)/review

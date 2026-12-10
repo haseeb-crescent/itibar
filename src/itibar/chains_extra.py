@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from contextlib import ExitStack
 from dataclasses import dataclass
 from hashlib import sha256
@@ -20,9 +20,10 @@ import pyarrow.parquet as pq
 
 from itibar import config, data, grades, paths
 from itibar.chain_decode import Decoder, NarratorIndex, Route, STRONG, extract
+from itibar.identity_evidence import ClassicalEvidence
 from itibar.text import normalize as N, versions
 
-METHOD = "formula-viterbi-v1"
+METHOD = "formula-viterbi-v2"
 WORKERS = max(1, int(os.environ.get("ITIBAR_EXTRA_WORKERS", min(10, os.cpu_count() or 1))))
 STRENGTH = {"unresolved": 0, "medium": 1, "high": 2}
 
@@ -30,6 +31,7 @@ LINK = pa.struct([
     ("pos", pa.int16()), ("rawi_id", pa.int64()), ("text", pa.string()),
     ("start", pa.int32()), ("end", pa.int32()), ("formula", pa.string()),
     ("confidence", pa.string()), ("margin", pa.float64()), ("candidates", pa.int32()),
+    ("corpus_adjacency", pa.bool_()), ("classical_citations", pa.list_(pa.string())),
 ])
 CHAIN_SCHEMA = pa.schema([
     ("sanad_id", pa.int64()), ("hadith_id", pa.int64()), ("book_id", pa.int64()),
@@ -44,7 +46,12 @@ CHAIN_SCHEMA = pa.schema([
     ("top_rawi_id", pa.int64()), ("form", pa.string()), ("form_evidence", pa.string()),
     ("ends_companion", pa.bool_()), ("connected", pa.bool_()),
 ])
-VERSION_SCHEMA = pa.schema([*versions.SCHEMA, ("source_scope", pa.string())])
+VERSION_SCHEMA = pa.schema([
+    *versions.SCHEMA, ("source_scope", pa.string()),
+    ("chain_position_confidence", pa.list_(pa.struct([
+        ("sanad_id", pa.int64()), ("positions", pa.list_(pa.string())),
+    ]))),
+])
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,6 +74,7 @@ _RAISED = re.compile(
     r"(?:رسول الله|النبي|نبي الله|يرفعه|مرفوعا)(?: |$)"
 )
 _UNNAMED_COMP = re.compile(r"(?:من (?:اصحاب|صحابه) (?:النبي|رسول الله)|صحابي)")
+_WRITTEN_BREAK = re.compile(r"(?:^| )(?:(?:حديث )?مرسل(?:ا)?|منقطع(?:ا)?|موضع ارسال|موضع انقطاع)(?: |$)")
 _CONTEXT: tuple[Decoder, dict, dict] | None = None
 
 
@@ -103,13 +111,16 @@ def _routes(rec: Record, index: NarratorIndex) -> list[Route]:
 
 def _speaker(rec: Record, route: Route, links, index: NarratorIndex) -> dict:
     top = links[-1]
-    rawi = top.narrator
+    rawi = top.narrator if top.confidence == "high" else None
     closed = N.normalize_text(rec.nass[top.mention.end:top.mention.end + 180])
     companion = rawi in index.companions or (top.mention.kind == "unnamed" and
                                               bool(_UNNAMED_COMP.search(N.normalize_text(top.mention.text))))
     direct = route.terminal == "prophet" or bool(_RAISED.match(closed))
-    form, evidence = "disconnected", "speaker_or_continuity_unconfirmed"
-    if direct and companion:
+    form, evidence = "speaker_unconfirmed", "speaker_or_continuity_unconfirmed"
+    written = N.normalize_text(rec.nass[:top.mention.end] + " " + closed[:90])
+    if _WRITTEN_BREAK.search(written):
+        form, evidence = "disconnected", "written_break"
+    elif direct and companion:
         form, evidence = "raised_to_prophet", "explicit_prophet_formula"
     elif direct:
         evidence = "prophet_formula_without_companion"
@@ -122,7 +133,7 @@ def _speaker(rec: Record, route: Route, links, index: NarratorIndex) -> dict:
         "speaker": speaker, "speaker_rawi_id": None if direct else rawi,
         "speaker_text": "رسول الله" if direct else top.mention.text,
         "top_rawi_id": rawi, "form": form, "form_evidence": evidence,
-        "ends_companion": companion, "connected": None,
+        "ends_companion": companion, "connected": False if evidence == "written_break" else None,
     }
 
 
@@ -137,23 +148,31 @@ def parse_record(rec: Record, decoder: Decoder, tx_context: dict, authors: dict,
         sid = -(rec.hid * 1000 + j)
         row = {"sanad_id": sid, "hadith_id": rec.hid, "book_id": rec.book,
                "group_id": rec.group, "hadith_matn_no": rec.matn_no,
-               "source_scope": rec.scope, "method": METHOD}
+               "source_scope": rec.scope, "method": METHOD if decoder.index.classical else "formula-viterbi-v1"}
         if route is None:
             rows.append({**row, "length": 0, "rawis": [], "links": [], "unresolved_names": [],
                          "confidence": "unresolved", "parse_status": "no_chain_formula_or_names",
-                         "form": "disconnected", "form_evidence": "no_chain_extracted"})
+                         "form": "speaker_unconfirmed", "form_evidence": "no_chain_extracted"})
             continue
         decoded = decoder.decode(rec.book, route)
         rawis = [link.narrator for link in decoded]
         compiler = decoder.compilers.get(rec.book)
         row.update(_speaker(rec, route, decoded, decoder.index))
+        support = []
+        classical = decoder.index.classical
+        for student, link, teacher in zip([compiler, *rawis], decoded, [*rawis[1:], None]):
+            rid = link.narrator
+            adjacency = (student, rid) in decoder.corpus_links or (rid, teacher) in decoder.corpus_links
+            citations = classical.receipts(rid, link.mention.key, student, teacher) if classical and rid else []
+            support.append((adjacency, citations))
         row.update({
             "length": len(rawis) + 1, "rawis": [compiler, *rawis],
             "links": [{
                 "pos": i, "rawi_id": link.narrator, "text": link.mention.text,
                 "start": link.mention.start, "end": link.mention.end, "formula": link.mention.formula,
                 "confidence": link.confidence, "margin": link.margin, "candidates": link.candidates,
-            } for i, link in enumerate(decoded, 1)],
+                "corpus_adjacency": adjacency, "classical_citations": citations,
+            } for i, (link, (adjacency, citations)) in enumerate(zip(decoded, support), 1)],
             "unresolved_names": [link.mention.text for link in decoded if link.narrator is None],
             "confidence": min((link.confidence for link in decoded), key=STRENGTH.__getitem__),
             "parse_status": "resolved" if all(rawis) else "partial" if any(rawis) else "names_unresolved",
@@ -165,7 +184,7 @@ def parse_record(rec: Record, decoder: Decoder, tx_context: dict, authors: dict,
             synthetic = []
             for link in decoded:
                 m = link.mention
-                mention_id = link.narrator or -(m.start + 1)
+                mention_id = (link.narrator if link.confidence == "high" else None) or -(m.start + 1)
                 mentions[(m.start, m.end, mention_id)] = (mention_id, m.start, m.end)
                 synthetic.append(mention_id)
             links_for_versions.append((sid, (compiler or 0, *synthetic)))
@@ -178,6 +197,7 @@ def parse_record(rec: Record, decoder: Decoder, tx_context: dict, authors: dict,
     ctx = {**tx_context, "companion": companions,
            "attribution_gaps": {rid for rid, _, _ in mentions.values() if rid < 0}}
     version_rows = versions.split(tx, ctx)
+    confidence_by_id = {row["sanad_id"]: [link["confidence"] for link in row["links"]] for row in rows}
     for v in version_rows:
         v["compiler"] = authors.get(rec.book)
         v["cmp_text"] = " ".join(v["tok_cmp"])
@@ -188,6 +208,9 @@ def parse_record(rec: Record, decoder: Decoder, tx_context: dict, authors: dict,
         if not v["chains"]:
             v["chains"] = [row["sanad_id"] for row in rows if row["parse_status"] == "no_chain_formula_or_names"]
             v["chains_aligned"] = [False] * len(v["chains"])
+        v["chain_position_confidence"] = [
+            {"sanad_id": sid, "positions": confidence_by_id[sid]} for sid in v["chains"] if sid in confidence_by_id
+        ]
     return rows, version_rows
 
 
@@ -253,6 +276,60 @@ def holdout(con, setting: dict):
     return wanted, excluded, lookup
 
 
+def realistic_exclusion(con, wanted, text_path=None):
+    """Exclude exact recorded routes and the connected families of D133 copies."""
+    text_path = text_path or versions.out_path()
+    con.execute("CREATE OR REPLACE TEMP TABLE extra_seed AS SELECT unnest(?::BIGINT[]) AS id",
+                [sorted(wanted)])
+    exact = {row[0] for row in con.sql("""
+        WITH chains AS (
+            SELECT s.id, s.hadith_id, list(sr.rawi_id ORDER BY sr.pos) chain
+            FROM sanads s JOIN sanad_rawis sr ON s.id=sr.sanad_id
+            GROUP BY s.id, s.hadith_id
+        ), selected AS (
+            SELECT DISTINCT chain FROM chains JOIN extra_seed ON extra_seed.id=chains.hadith_id
+        )
+        SELECT DISTINCT hadith_id FROM chains JOIN selected USING (chain)
+    """).fetchall()}
+    con.read_parquet(str(text_path)).create_view("extra_copy_versions", replace=True)
+    copies = defaultdict(set)
+    for later, earlier in con.sql("""
+        SELECT DISTINCT child.hadith_id, parent.hadith_id FROM extra_copy_versions child
+        JOIN extra_copy_versions parent ON parent.version_id=child.copy_of
+    """).fetchall():
+        copies[later].add(earlier)
+        copies[earlier].add(later)
+    family = set(wanted)
+    queue = deque(sorted(family))
+    while queue:
+        for related in copies.get(queue.popleft(), set()) - family:
+            family.add(related)
+            queue.append(related)
+    return exact | family
+
+
+def position_roles(length):
+    roles = [{"middle"} for _ in range(length)]
+    if length:
+        roles[0] = {"compiler_teacher"}
+        if length == 1:
+            roles[-1].add("speaker")
+        else:
+            roles[-1] = {"speaker"}
+    return roles
+
+
+def summarize_positions(rows):
+    result = {}
+    for role in ("speaker", "compiler_teacher", "middle"):
+        result[role] = {
+            "precision": interval(rows, lambda row: row[f"{role}_matched"],
+                                  lambda row: row[f"{role}_named"], one_sided=True),
+            "recall": interval(rows, lambda row: row[f"{role}_matched"], lambda row: row[f"{role}_expected"]),
+        }
+    return result
+
+
 def strip_compiler(rawis, book, decoder: Decoder):
     rawis = tuple(rawis)
     if (rawis and decoder.transmitters.get(book) == rawis[0] and
@@ -272,7 +349,7 @@ def _matches(predicted, actual):
     positions = []
     while i and j:
         if predicted[i - 1] is not None and predicted[i - 1] == actual[j - 1]:
-            positions.append(i - 1)
+            positions.append((i - 1, j - 1))
             i, j = i - 1, j - 1
         elif lengths[i - 1, j] >= lengths[i, j - 1]:
             i -= 1
@@ -283,7 +360,21 @@ def _matches(predicted, actual):
 
 def comparison(rows, truth, ambiguous):
     predicted = [row["links"] for row in rows if row["links"]]
+    actual_roles = [[roles for r, roles in zip(chain, position_roles(len(chain))) if r not in ambiguous]
+                    for chain in truth]
     actual = [tuple(r for r in chain if r not in ambiguous) for chain in truth]
+    predicted_roles = [position_roles(len(route)) for route in predicted]
+    by_position = {f"{role}_{metric}": 0 for role in ("speaker", "compiler_teacher", "middle")
+                   for metric in ("expected", "named", "matched")}
+    for roles in actual_roles:
+        for labels in roles:
+            for label in labels:
+                by_position[f"{label}_expected"] += 1
+    for route, roles in zip(predicted, predicted_roles):
+        for link, labels in zip(route, roles):
+            if link["rawi_id"] is not None and link["confidence"] == "high":
+                for label in labels:
+                    by_position[f"{label}_named"] += 1
     pred_ids = [tuple(link["rawi_id"] for link in route) for route in predicted]
     graph = nx.Graph()
     alignments = {}
@@ -297,7 +388,12 @@ def comparison(rows, truth, ambiguous):
     hits = Counter()
     for left, right in sorted(tuple(sorted(edge)) for edge in matching):
         i, j = left[1], right[1]
-        hits.update(predicted[i][pos]["confidence"] for pos in alignments[i, j])
+        for p, a in alignments[i, j]:
+            band = predicted[i][p]["confidence"]
+            hits[band] += 1
+            if band == "high":
+                for label in predicted_roles[i][p] & actual_roles[j][a]:
+                    by_position[f"{label}_matched"] += 1
     totals = Counter(link["confidence"] for route in predicted for link in route
                      if link["rawi_id"] is not None)
     statuses = Counter(row["confidence"] for row in rows)
@@ -308,7 +404,7 @@ def comparison(rows, truth, ambiguous):
         "medium_named": totals["medium"], "medium_matched": hits["medium"],
         "unresolved": sum(link["rawi_id"] is None for route in predicted for link in route),
         "exact": exact, "record_confidence": min(statuses, key=STRENGTH.__getitem__),
-        "predicted_routes": len(pred_ids), "expected_routes": len(actual),
+        "predicted_routes": len(pred_ids), "expected_routes": len(actual), **by_position,
     }
 
 
@@ -349,8 +445,8 @@ def summarize(rows, setting):
     )}
 
 
-def _ctx(con, excluded, cfg):
-    index = NarratorIndex(con)
+def _ctx(con, excluded, cfg, classical=None):
+    index = NarratorIndex(con, classical)
     decoder = Decoder(index, con, excluded, cfg["confidence"])
     scale = grades.load()
     ctx = {"gaps": set(), "is_comp": index.companions.__contains__, "is_comp_ids": index.companions,
@@ -359,14 +455,17 @@ def _ctx(con, excluded, cfg):
     return decoder, ctx, authors, set(scale.placeholders)
 
 
-def validate():
+def validate(mode="strict", with_identity=True):
     global _CONTEXT
     cfg = config.load("audit_external")
     con = data.views()
     wanted, excluded, kind = holdout(con, cfg["holdout"])
     con.execute("CREATE TEMP TABLE extra_wanted AS SELECT unnest(?::BIGINT[]) id", [sorted(wanted)])
     records = record_rows(con, "h.id IN (SELECT id FROM extra_wanted)", "holdout")
-    decoder, ctx, authors, placeholders = _ctx(con, excluded, cfg)
+    if mode == "realistic":
+        excluded = realistic_exclusion(con, wanted)
+    classical = ClassicalEvidence() if with_identity else None
+    decoder, ctx, authors, placeholders = _ctx(con, excluded, cfg, classical)
     _CONTEXT = (decoder, ctx, authors)
     expected = defaultdict(list)
     for hid, book, rawis in con.sql("""
@@ -394,11 +493,17 @@ def validate():
                 print(f"Holdout: {len(rows):,}/{len(records):,} records", flush=True)
     summary = summarize(rows, cfg["holdout"])
     summary["excluded_training_records"] = len(excluded)
+    summary["holdout"] = mode
+    summary["with_identity"] = with_identity
+    count = sum(row["high_named"] for row in rows)
+    summary["d199_link_bar"] = bool(count and sum(row["high_matched"] for row in rows) / count >= 0.95)
+    summary["positions"] = summarize_positions(rows)
+    suffix = "" if mode == "strict" and not with_identity else f"_{mode}" + ("" if with_identity else "_baseline")
     paths.OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (paths.OUT_DIR / "chains_extra_validation.json").write_text(
+    (paths.OUT_DIR / f"chains_extra_validation{suffix}.json").write_text(
         json.dumps(summary, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
-    _write(paths.OUT_DIR / "chains_extra_holdout.parquet", predictions, CHAIN_SCHEMA)
-    _write(paths.OUT_DIR / "chains_extra_holdout_scores.parquet", rows)
+    _write(paths.OUT_DIR / f"chains_extra_holdout{suffix}.parquet", predictions, CHAIN_SCHEMA)
+    _write(paths.OUT_DIR / f"chains_extra_holdout_scores{suffix}.parquet", rows)
     print(f"Holdout: {len(rows)} records, high-confidence precision {summary['metrics']['all']['precision']['high']}")
 
 
@@ -408,7 +513,7 @@ def _write(path: Path, rows: list[dict], schema: pa.Schema | None = None):
     temp.replace(path)
 
 
-def build(workers=4):
+def build(workers=4, with_identity=True):
     global _CONTEXT
     cfg = config.load("audit_external")
     con = data.views()
@@ -423,7 +528,8 @@ def build(workers=4):
     records.extend(record_rows(con, """h.id IN (SELECT hadith_id FROM extra_baseline WHERE len(chains)=0)
                   AND h.id IN (SELECT hadith_id FROM extra_parsed)""", "text_unaligned"))
     records.sort(key=lambda r: (r.book, r.no, r.hid))
-    decoder, ctx, authors, _ = _ctx(con, set(), cfg)
+    classical = ClassicalEvidence() if with_identity and (paths.OUT_DIR / "identity" / "cards.parquet").exists() else None
+    decoder, ctx, authors, _ = _ctx(con, set(), cfg, classical)
     _CONTEXT = (decoder, ctx, authors)
     con.close()
     counts = Counter()
@@ -479,6 +585,6 @@ def build(workers=4):
 
 if __name__ == "__main__":
     if "validate" in sys.argv[1:]:
-        validate()
+        validate("realistic" if "--realistic" in sys.argv else "strict", "--baseline" not in sys.argv)
     else:
-        build(workers=1 if "--serial" in sys.argv[1:] else WORKERS)
+        build(workers=1 if "--serial" in sys.argv[1:] else WORKERS, with_identity="--baseline" not in sys.argv)

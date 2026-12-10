@@ -2548,3 +2548,115 @@ Left as they are:
 - leaving the breaks and telling the labellers to ignore them: the names in a catchword would still reach the
   linking step (step 4);
 - a list of the 92 cases by hand: the rule is checked on every case, and a new edition would need a new list.
+
+## Classical narrator identity and the external audit rerun
+
+**D198. Register the identity audit before measuring.** Measure a dictionary-to-corpus link as the
+same person only when the cited biography and the corpus metadata agree on identity. The primary
+link bar is at least 95% precision on 200 high-confidence links hand-checked against the source
+entry and the original narrator row. Draw without replacement from distinct (dictionary entry,
+narrator ID) proposals, in SHA-256 order using the prefix `itibar:identity-links:v1:` and the stable
+entry and narrator IDs. A wrong or genuinely ambiguous sampled proposal fails the precision
+numerator. Publish the sample, judgments and reasons. If fewer than 200 eligible links exist,
+report the shortfall and leave the bar unmet. Report coverage on all narrator IDs and on chain
+occurrences, overall and by source generation, as well as the number of medium and unresolved
+links. These are coverage measures with separate denominators. Check the dictionary parse against
+hand-read entries in the main and index sections and retain the residual text and unresolved
+relationship mentions so they can be audited. *Alternatives:* judge a convenience sample (biased
+toward famous narrators), or treat a corpus adjacency as independent confirmation (circular).
+
+**D199. Holdout and target accuracy.** Retain PR 19's mapping bars of 95% sampled precision and
+70% coverage in each direction. Retain its strict parser holdout, withholding the entire meaning
+group. In the realistic holdout withhold the record, D133-detected copies and all records with an
+exact identical recorded chain, across group boundaries. Report high-confidence per-position
+precision and recall on both holdouts (speaker, compiler's teacher, middle links). Count missing
+or lower-confidence calls in the gold recall denominator. Measure at least 95% high-confidence
+link precision on the realistic holdout and the target gold, and at least 97% high-confidence
+speaker precision on the target gold. A verdict with no eligible predictions cannot pass a bar.
+Use 60 unparsed records from each of five source strata (the two Muṣannafs separately, Qurʾān
+commentaries, histories, and renunciation/manners), selected by ascending SHA-256 of
+`itibar:identity-target:v1:<record id>` within strata. Use book identity and source category fixed
+before looking at predictions. Exclude Prophetic-only records from the target by blind review of
+the source text, and record the exclusions and replacements. Judge the retained records from
+the written chain and cited identity cards before comparing parser predictions. Publish counts
+for genuinely ambiguous and ungradable positions, and report the fraction of all target
+positions called high confidence. Report the strict result separately from the realistic and
+target results. *Alternatives:* use only existing Prophetic holdouts (different target
+population), or tune against the same target we score (leaks judgments into evaluation).
+
+**D200. Use of supplemental identities.** Only high-confidence positions count as settled.
+Medium-confidence positions are proposals. Unresolved positions are never counted. Every result
+that uses this layer is reported with and without it. The committed network and wording (3b)
+remain the baseline. Record proposed changes in scratch and in the maintainer report for a
+later adoption decision. Classical edges come only from the two dictionaries. Keep corpus
+evidence explicit when it is used to link an entry to a source ID or to decode an unparsed
+chain. Book and chapter order can support mapping when an edition-compatible published key is
+unavailable. *Alternatives:* apply corrections as soon as found (changes the committed baseline),
+or discard corpus adjacency in the parser (loses relevant evidence with known provenance).
+
+**D201. Edition provenance and the unit of classical identity.** Keep the body and separately
+returned footnotes of each Shamela page. A numbered entry is keyed by dictionary, printed
+volume, number and Shamela page. A printed number can repeat. Unnumbered index entries cite
+the printed name and redirect to a numbered biography if the dictionary supplies one
+unambiguous target. Keep unresolved redirects and printed errata. A graph claim gives its
+dictionary entry, list direction, written mention, book codes, and Shamela page. Resolve names
+within that edition, with reciprocal classical lists available to distinguish homonyms. Join
+to corpus IDs afterwards. Link scoring uses the stored Bukhārī and Muslim narrator flags for book evidence.
+Those flags are available without consulting any chain occurrence from either holdout. The other
+classical book codes remain on the biography. *Alternatives:* trust the printed number alone (repeated in the
+editions), collapse conflicting deaths to a single date, or let corpus edges determine the
+dictionary graph (circular).
+
+**D202. Chapter order as mapping evidence.** The publisher of *Itqān al-ḥirfa bi-ikmāl
+al-tuḥfa* documents exact links to its editions of the six books. The links are available in
+its paid product. We found no public crosswalk that joins Shamela 11385 to the six editions in
+the corpus. Learn chapter intervals from in-book numbers at strong text and written-name
+anchors. Require five distinct anchors and trim the outside tenth from each end. Count a
+candidate in range as weak mapping evidence and preserve the wording and name evidence.
+No narrator ID is used to map a report. Retain PR 19's sample and coverage bars.
+*Alternatives:* infer shared hadith numbers from the parenthetical chapter coordinates
+(the indexing conventions differ), or order the Tuḥfa directly against the six books
+(al-Mizzī orders his work by transmission).
+
+**D203. Review wording and topics.** Normalize known spelling variants for the review
+candidate search, retaining the source quotations. Match a topic entry to a named topic in
+the corpus tree and pool the distinct meaning groups of its entire subtree. Record which
+nodes were used. A topic with no supported node remains unmapped. Cross-references point
+back to the cited entry and have no independent report verdict. These outcomes are separate
+from the wording review. A person is settled from name, teachers, students, era and city.
+Reserve `unclear` for multiple surviving readings and mark absent evidence `ungradable`.
+Two-family adjudication follows D189. *Alternatives:* select one report for a whole topic
+(discards relevant transmission), or use corpus rarity to break an identity tie (circular).
+
+**D204. Preserve the boundaries of the written evidence.** Compare a mapped sample item at
+its stated locus. The same wording at a second location fails that map unless the mapped
+record also contains the stated transmission. Omit a compiler or collection transmitter
+from comparison only if that ID appears as a header in the encoded route. Confirm a missing
+narrator only if the written source supports the name and no encoded route in the record
+contains the ID. Cut Ibn Rajab's passages at the printed subjects, including when one page
+continues one subject and introduces another. Retain the complete quotations so a reviewer
+can read the timing and the named students together. *Alternatives:* attribute all text on
+shared pages to both subjects, or infer missing identities from individual alignments
+(both can produce false corrections).
+
+**D205. Preserve printed numbering and abbreviated transmissions.** A numbered, cited
+Shamela heading remains a separate biography when its printed number has already
+appeared. Explicit coded entries can restart the sequence. Separate Jarḥ marginal
+text from its biography when Shamela puts the notes in the body field. Keep competing
+death statements as printed and leave bare units without a supported decade open.
+In the Tuḥfa, read repeated coordinates as separate route notices when they introduce
+a new written transmission. Split explicitly parallel transmitters before a common
+teacher and separate comments and references from written names. An explicit route
+ending at the Prophet without the index's speaker stays partial. *Alternatives:*
+renumber headings silently, infer omitted narrators from a citation or a bare report
+reference, or append the index heading to every written route (each obscures the witness).
+
+**D206. Evidence in the completed Codex pass.** Freeze the 300 target judgments before
+opening decoded predictions. Use all high calls in the registered precision denominators
+and credit agreement only at a position with a supported corpus ID. Show ambiguity,
+classical-only identities and unavailable evidence separately. Pair normalized written
+spans by route for the high-call coverage denominator. The packet ledger records source
+readings and mechanical checks with their scope and reproducible packet fingerprints.
+D189 governs any active review changes after the independent pass. *Alternatives:*
+discard high calls the judge cannot verify (inflates the end-to-end score), or count a
+structural replay as independent confirmation of a printed name (conflates two checks).

@@ -1527,9 +1527,10 @@ denominators and review rules.
 
 - `make mizzi-fetch` retrieves the cited edition via Shamela's public MCP into
   `audit/source/`. A completed local witness is validated and reused.
-- `make audit-external` parses the witness and writes the occurrence map,
-  comparisons and scratch bundle recomputations under `out/audit_external/`.
-- `make chains-extra` validates against a record holdout, then writes
+- PR 19's archived run wrote the occurrence map, comparisons and scratch bundle
+  recomputations under `out/audit_external/`. The current targets are described
+  in the classical identity section below.
+- `make chains-extra` validates against both holdouts, then writes
   `out/chains_extra.parquet` and `out/versions_extra.parquet`. Run `make data`
   and `make text` first in a new checkout. Supplemental sanad IDs are negative.
   The chain file includes ordered `rawis` with nulls at unresolved positions and
@@ -1538,5 +1539,43 @@ denominators and review rules.
   The network and 3b read the original files.
 - `make review-packets` prepares one packet per queued item or sampled report.
   It reads the baseline bundle, text and 3b outputs. Run the two prompts in
-  [the review instructions](reports/audit_external.md#two-family-review) after
+  [the review instructions](prompts/review_claude.md) after
   the Codex pass. The adjudicated status is `two_family`.
+
+### Classical narrator identities
+
+The identity layer uses al-Mizzī's *Tahdhīb al-kamāl* and Ibn Abī Ḥātim's
+*al-Jarḥ wa-l-taʿdīl*. `make identity-fetch` retrieves the text and footnotes
+via Shamela's public MCP. The pinned witnesses and edition details live under
+[`identity/source/`](identity/source/). `make identity` writes the biographies,
+name forms, cited teacher–student claims, corpus link proposals and identity cards
+as Parquet under `out/identity/`. The graph is read from the classical dictionaries
+before linking to corpus IDs.
+
+Only **high-confidence** positions count as settled. **Medium-confidence**
+positions are proposals. **Unresolved** positions are never counted. Report every
+result that uses the layer with and without it. The committed network and wording
+analysis (3b) are the baseline. See [D200](DECISIONS.md) for adoption of corrections.
+
+- `make audit-external` compares the *Tuḥfa* with the corpus and computes the
+  effects of the proposed identity changes in `out/identity_audit/`.
+- `make chains-extra` builds supplemental chains and versions after running both
+  holdouts with and without the classical evidence. The files carry confidence
+  for each position. `speaker_unconfirmed` marks a missing identification or
+  continuity judgment. `disconnected` requires a written break.
+- `make identity-target` writes the prediction-blind target sample frame. When
+  the identity tables are available, it also writes cited candidate biographies
+  and neighbor evidence for the Codex transcription. An independent review
+  starts from the candidate frame and reads the original source.
+- `make identity-target-score` scores the sealed D199 judgments against the
+  rebuilt `chains_extra.parquet` and the same decoder without classical
+  evidence. See the report for the high-confidence link and speaker bars,
+  the fraction of positions called high, and the ungradable positions.
+- `make review-packets` writes the review packets and their topic outcomes under
+  `out/`. The [Codex verdicts](identity/judgments/review_codex.jsonl) cite the
+  packets and give the scope of each check. The independent reading and
+  adjudication prompts are under
+  [`prompts/`](prompts/).
+
+See [the identity report](reports/identity.md) and
+[the maintainer audit](reports/audit_upstream.md).

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 import math
 import re
@@ -29,7 +29,8 @@ COORD = re.compile(r"[,،]")
 
 def name_key(text: str) -> tuple[str, ...]:
     value = N.normalize_text(text)
-    value = re.sub(r"\bعبد(?=\S)", "عبد ", value)
+    value = re.sub(r"\b(عبد(?=\S)|(?:ابو|ابي|ابا)(?=ال\S))", r"\1 ", value)
+    value = re.sub(r"(?<=[ء-ي]{2})(بنت?)(?=\s)", r" \1", value)
     canon = {"ابا": "ابو", "ابي": "ابو", "ابن": "بن"}
     return tuple(canon.get(word, word) for word in value.split())
 
@@ -69,7 +70,8 @@ class Route:
 
 
 class NarratorIndex:
-    def __init__(self, con):
+    def __init__(self, con, classical=None):
+        self.classical = classical
         self.person: dict[int, Person] = {0: Person(-1, -1, 0, frozenset(), ())}
         self.companions: set[int] = set()
         self.project_names: dict[int, tuple[str, str]] = {}
@@ -108,6 +110,21 @@ class NarratorIndex:
                     if root and key:
                         n = 2 if root[0] in {"عبد", "ابو", "ام", "بن", "بنت"} else 1
                         self._add((*root[:n], *key), rid, 5.0)
+        if classical:
+            for key, rid in classical.names:
+                if rid in self.person:
+                    self._add(key, rid, 5.0 if len(key) >= 3 else 3.0)
+            for rid, cards in classical.cards.items():
+                if rid not in self.person:
+                    continue
+                high = [card for card in cards if card["confidence"] == "high"]
+                places = frozenset(p for card in high for p in card["locations"])
+                deaths = {year for card in high for year in card["death_years"]}
+                person = self.person[rid]
+                death = next(iter(deaths)) if len(deaths) == 1 and person.death < 0 else person.death
+                self.person[rid] = replace(person, death=death, places=person.places | places)
+                if any(card["classical_generation"] == "companion" for card in high):
+                    self.companions.add(rid)
         self.candidates = lru_cache(40_000)(self._candidates)
 
     @staticmethod
@@ -291,10 +308,15 @@ class Decoder:
             JOIN sanad_rawis sr ON sr.sanad_id = s.id
             WHERE NOT EXISTS (SELECT 1 FROM extra_excluded x WHERE x.id = h.id)
             GROUP BY s.id, h.book_id""")
-        self.links = {(s, t): min(6.0, 2.3 + math.log1p(n)) for s, t, n in con.sql("""
+        self.corpus_links = {(s, t): min(6.0, 2.3 + math.log1p(n)) for s, t, n in con.sql("""
             SELECT rawis[i] student, rawis[i+1] teacher, count(*) n
             FROM extra_training, UNNEST(range(1, len(rawis))) p(i) GROUP BY 1, 2
         """).fetchall() if s in index.person and t in index.person}
+        self.links = self.corpus_links.copy()
+        if index.classical:
+            for pair in index.classical.edges:
+                if all(rid in index.person for rid in pair):
+                    self.links[pair] = self.links.get(pair, 0.0) + 2.0
         compilers = dict(con.sql("SELECT book_id, compiler_rawi_id FROM book_compilers").fetchall())
         transmitters = dict(con.sql("SELECT book_id, transmitter_rawi_id FROM book_compilers").fetchall())
         self.teachers = {(b, rid): min(5.5, 2.0 + math.log1p(n)) for b, rid, n in con.sql("""
