@@ -6,6 +6,13 @@ import re
 from itibar import conditional, identity_evidence, lists
 from itibar.chain_decode import name_key
 
+_NAMED_HEARING = re.compile(
+    r"(?:^|[ :،؛])(?:سمع|سماع) (?P<names>[^.؛:\n]{2,100}?) من "
+    r"(?P<subject>[^.؛:\n]{2,75}?) (?P<when>قبل|بعد)\s*"
+    r"(?:(?:ان |ما )?(?:يختلط|اختلط|يتغير|تغير)\b|"
+    r"(?:الاختلاط|اختلاطه|التغير|تغيره|احتراق كتبه)\b)"
+)
+
 
 def topic_outcomes(con, entries):
     nodes = con.sql("""
@@ -44,6 +51,16 @@ def hearing_lists(text):
                     or re.match(r"\s*(?:ممن|فممن) ", normalized[match.end():])):
                 continue
             yield side, names
+
+
+def named_hearing(text, subject, names):
+    """Read a named pupil whose hearing is explicitly dated to a named teacher."""
+    normalized = conditional._n_keep(text)
+    for match in _NAMED_HEARING.finditer(normalized):
+        if (re.search(r"(?:\bلم|\bما|\bلا)\s*$", normalized[:match.start()]) or
+                subject not in names.get(name_key(match["subject"]), ())):
+            continue
+        yield "before" if match["when"] == "قبل" else "after", match["names"]
 
 
 def rajab_sections(pages, headings):
@@ -176,7 +193,8 @@ class PacketEvidence:
                 if not re.search(r"اختلط|اختلاط|تغير|سماع|سمع منه|سمعوا منه", normalized):
                     continue
                 findings = []
-                for side, written_names in hearing_lists(quote):
+                readings = dict.fromkeys((*hearing_lists(quote), *named_hearing(quote, rawi, self.names)))
+                for side, written_names in readings:
                     named = self.candidate_spans(written_names, students)
                     for item in named:
                         evidence_ids.update(item["candidates"])

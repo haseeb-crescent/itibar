@@ -195,10 +195,12 @@ def write():
     report.extend(["", "Hand-checked segmentation and page fixtures cover Tahdhīb names, kunyas, nisbas, "
                    "nicknames, women's kunyas and errata, and Jarḥ transmission lists and critical quotations. "
                    "These are regression checks. The coverage denominators include linked and unlinked corpus "
-                   "narrators, with the explicit placeholder IDs excluded. Gaps include genuine parser omissions. "
-                   "For example, the Jarḥ body prints entry 1754 with a three-part marginal reference that this "
-                   "build skips. Shamela's separate footnote field is preserved. Inline editorial margins in "
-                   "Shamela's body still need a pass. [Jarḥ, 2/440](https://shamela.ws/book/2170/845).", "",
+                   "narrators, with the explicit placeholder IDs excluded. The parser now reads the Tahdhīb's "
+                   "numbering reset and dotted headings, preserves the printed numbers, and handles three-part Jarḥ "
+                   "margin references, inline editorial margins and wrapped transmission formulas. Numbering gaps "
+                   "can reflect printed anomalies, so the gap counts are not counts of biographies lost. "
+                   "[Tahdhīb, 18/25](https://shamela.ws/book/3722/9059), "
+                   "[Jarḥ, 2/440](https://shamela.ws/book/2170/845).", "",
                    "## The Tuḥfa check", "",
                    "Shamela 11385 is the witness used in PR 19. The publisher of *Itqān al-ḥirfa bi-ikmāl al-tuḥfa* "
                    "documents links to its editions of the six books. Shamela catalogue searches for the "
@@ -290,9 +292,42 @@ def write():
     report.extend(line for paragraph in supplemental_outputs() for line in (paragraph, ""))
     targets = read(OUT / "target_score.json", {})
     if targets:
-        report.extend([f"Target link precision was {targets['high_precision']:.1%} and the link bar "
-                       f"**{'passed' if targets['link_bar'] else 'failed'}**. The speaker bar "
-                       f"**{'passed' if targets['speaker_bar'] else 'failed'}**.", ""])
+        outcomes = targets["label_status"]
+        report.extend(["### D199 target gold", "",
+                       f"The blind review judged {len(targets['sample'])} records, 60 per stratum, and logged "
+                       f"{len(targets['exclusions'])} Prophetic-only exclusions. The ledger has "
+                       f"{outcomes.get('settled', 0):,} positions linked to a corpus ID, "
+                       f"{outcomes.get('classical_only', 0):,} identified in a dictionary without a corpus link, "
+                       f"{outcomes.get('ambiguous', 0):,} ambiguous, and {outcomes.get('ungradable', 0):,} ungradable. "
+                       "All high-confidence calls enter the denominator. A gold position without a defensible "
+                       "corpus ID supplies no match, so the rates measure verified end-to-end calls. The other calls "
+                       "include both conflicts and calls the evidence could not verify. The ledger is the cited Codex pass and "
+                       "still needs the separate Claude comparison. "
+                       "[Target judgments](../identity/judgments/target_codex.jsonl).", ""])
+        target_rows = []
+        for label, result in (("PR 19 decoder", read(OUT / "target_score_pr19.json", {})),
+                              ("Current decoder without classical evidence", read(OUT / "target_score_baseline.json", {})),
+                              ("Current decoder with classical evidence", targets)):
+            if result:
+                target_rows.append((label, coverage(result["high_correct"], result["high_predictions"]),
+                                    ratio(result["positions"]["speaker"]["precision"]),
+                                    coverage(result["high_written_positions"], result["written_positions"])))
+        report.extend([table(["Decoder", "High link precision", "High speaker precision",
+                              "Written positions called high"], target_rows), "",
+                       f"The 95% link bar **{'passed' if targets['link_bar'] else 'failed'}**. "
+                       f"The 97% speaker bar **{'passed' if targets['speaker_bar'] else 'failed'}**. "
+                       "Coverage pairs routes by their normalized written spans, including positions without a gold ID.", "",
+                       table(["Target position", "High precision", "High recall"], [
+                           (role.replace("_", " "), ratio(metrics["precision"]), ratio(metrics["recall"]))
+                           for role, metrics in targets["positions"].items()
+                       ]), ""])
+        blind = read(OUT / "target_score_blind.json", {})
+        if blind:
+            report.extend(["On the frozen blind ledger at commit `1229a85`, the rebuilt decoder scored "
+                           f"{coverage(blind['high_correct'], blind['high_predictions'])} for links and "
+                           f"{ratio(blind['positions']['speaker']['precision'])} for speakers. The table uses the "
+                           "two documented source errata found after scoring. Both versions fail both bars. "
+                           "Neither ledger was used to tune the decoder.", ""])
     else:
         transcription = Counter(r["eligibility"] for r in rows(LABELS / "target_transcribed_codex.jsonl"))
         examples = list(rows(LABELS / "target_codex_examples.jsonl"))
@@ -305,7 +340,8 @@ def write():
                        "The full set awaits identity judgments and independent adjudication. "
                        "The 95% target link and 97% target speaker bars remain unmeasured.", ""])
     manifest = Counter(r["kind"] for r in rows(REVIEW / "manifest.jsonl"))
-    review = summarize_judgments(REVIEW / "judgments_codex.jsonl")
+    ledger = LABELS / "review_codex.jsonl"
+    review = summarize_judgments(ledger)
     outcomes = Counter(r["outcome"] for r in rows(REVIEW.parent / "topic_outcomes.jsonl"))
     report.extend(["## Review packets", "",
                    "PR 19 marked narrator identity unclear on 300 of 300 traces, 264 of 269 list items "
@@ -319,7 +355,20 @@ def write():
                            receipts[kind, "named hearing students"]) for kind, n in sorted(manifest.items())
                        ]), "", table(["Topic ledger outcome", "Count"], sorted(outcomes.items())), ""])
     if review:
-        report.extend([table(["Packet or step", "Verdict", "Count"], [(a, b, n) for (a, b), n in sorted(review.items())]), ""])
+        trace_positions = Counter()
+        for judgment in rows(ledger):
+            identity = judgment.get("steps", {}).get("narrators", {})
+            trace_positions.update({key: len(identity.get(key, ())) for key in ("identified", "open_positions")})
+        report.extend(["The Codex ledger covers the full manifest. It combines cited manual source readings, "
+                       "comparison of distinctive wording and classical passages, and structural receipt checks. "
+                       "The trace graph check recomputes threshold connectivity, cut vertices and common links. "
+                       "The 3b check verifies declaration flags against the half-wide receipts and replays the "
+                       "permutations for the node with input evidence in each eligible packet. "
+                       f"The cited identity checks supported {trace_positions['identified']:,} written narrator assignments "
+                       f"and left {trace_positions['open_positions']:,} open in the representative records. "
+                       "Each verdict gives its evidence and scope. "
+                       "[Codex packet judgments](../identity/judgments/review_codex.jsonl).", "",
+                       table(["Packet or step", "Verdict", "Count"], [(a, b, n) for (a, b), n in sorted(review.items())]), ""])
     else:
         examples = Counter(r["kind"] for r in rows(LABELS / "review_examples_codex.jsonl"))
         mudallis = Counter(r["verdict"] for r in rows(LABELS / "review_mudallis_codex.jsonl"))
@@ -336,9 +385,9 @@ def write():
                    "PR 19's 97.8% same-person agreement applies to positions where its mapped witnesses "
                    "both identified a person. Coverage, mapping quality, and the much larger unresolved "
                    "set limit what that rate says about the corpus as a whole. The present audit uses "
-                   "classical relationship evidence to compare previously unconfirmed positions. Its "
-                   "98.5% dictionary link check applies to high-confidence links only. The decoder's realistic "
-                   "holdout falls below its 95% bar, and the target accuracy is unmeasured. "
+                   "classical relationship evidence to compare previously unconfirmed positions. The dictionary "
+                   "link sample measures high-confidence dictionary-to-corpus matches. The decoder's realistic "
+                   "holdout and target scores measure a separate task, identifying names in unparsed written chains. "
                    "Use the graph and its citations to investigate individual identifications.", "",
                    "Use the usage rule in D200 for every result that depends on supplemental identities.", ""])
     (paths.REPORTS_DIR / "identity.md").write_text("\n".join(report), encoding="utf-8")

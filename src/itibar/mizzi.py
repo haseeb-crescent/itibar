@@ -20,9 +20,10 @@ _ADVERTISED = re.compile(fr"^\[?((?:(?:{_CODES})[ ،]+)*(?:{_CODES}))(?:\s*\]|\s
 _ROOT = re.compile(r"^(?:(?:و?من )?مسند\s+)?(.+?)\s+عن\s+(?:النبي|رسول الله)\b")
 _MUSNAD = re.compile(r"^(?:و?من )?مسند\s+(.+)$")
 _NARRATOR_SPLIT = re.compile(r"\s*[،,]?\s+عن\s+")
-_REMARK = re.compile(r"(?:^|[،.\n ]+)(?:\(?ز\)?\s+(?=رواه)|\)?\s*وقال\b|"
+_REMARK = re.compile(r"(?:^|[،.\n ]+)(?:\(?ز\)?\s+(?=رواه)|ك\s+(?=أغفله|وقع)|"
+                     r"\)?\s*وقال\b(?!\s*:?\s*(?:سمعت|حدثنا|حدثني|أخبرنا)\b)|"
                      r"\)?\s*قال (?:خ|م|ت|د|س|ق)\b|\s+لم يذكره\b|\s+وسيأتي\b|\s+وذكره\b|"
-                     r"\s+وفي حديث\b|\s+و?رواه\b)")
+                     r"\s+وفي حديث\b|\s+وله عنه\b|\s+وهو بعض الحديث\b|\s+وحديث .{1,45} أتم\b|\s+و?رواه\b)")
 _LOCATION = re.compile(
     fr"(?<![\w\[])\(?(?P<code>{_CODES})\)?\s+(?:(?:جميعا|ك)\s+)?"
     r"(?:(?:في|فيه|بموضع)\s+)(?P<where>[^\n.]{1,85}?)"
@@ -36,11 +37,14 @@ _CONT_LOCATION = re.compile(r"(?:\s[-–—]\s|[.\n]\s*)و?في\s+([^\n.]{1,55}?
 _TRANSMISSION = re.compile(
     r"(?:^|[\s،,:\-])(?P<word>وعن|عن|حدثنا|وحدثنا|حدثني|أخبرنا|أخبرني|ثنا|أنبأنا|سمع|سمعت|قال لنا|قال لي)\s+"
 )
-_TAIL = re.compile(r"\s+(?:بهذا|به|نحوه|مثله|بمثله|بإسناده|بهذا الإسناد|بإسناد\b[^.]*|الحديث)\s*[.،؛\d٠-٩]*$")
-_PLURAL = re.compile(r"\s*(?:كلاهما|كلهم|ثلاثتهم|كلاهم|جميعا|جماعة)\s*$")
+_TAIL = re.compile(r"\s+(?:بهذا الإسناد|بهذا|به|بمعناه|نحوه|مثله|بمثله|بإسناده|بإسناد\b[^.]*|الحديث)"
+                   r"(?:\s+(?:مطولا|مختصرا|موقوفا|مرفوعا|مرسلا|نحوه))*\s*[.،؛\d٠-٩]*$")
+_PLURAL = re.compile(r"\s*(?:كلاهما|كلهم|ثلاثتهم|أربعتهم|خمستهم|ستتهم|كلاهم|جميعا|جماعة)\s*$")
 _SWITCH = re.compile(r"(?:^|[\s،؛])(?:\(\s*ح\s*\)|ح)(?=[:،؛\s]+(?:و?عن|و?حدثنا|و?أخبرنا|و?قال))[:،؛\s]+")
-_LOCATION_REPEAT = re.compile(fr"(?:[.؛] *|[-–—] +)و *\(([{_DIGITS}: ]+)\) *(?=عن|حدثنا|أخبرنا)")
+_LOCATION_REPEAT = re.compile(fr"(?:[.،؛]\s*|[-–—]\s+|(?<!\S))و\s*\(([{_DIGITS}: \-و]+)\)\s*(?=عن|حدثنا|أخبرنا)")
 _REPORT_END = re.compile(r"\s+(?:حدثه|حدثته|أنه سمع|أنها سمعت)(?:\s+|$)")
+_PROPHET = re.compile(r"^\s*(?:النبي|رسول الله)\b")
+_NAME_NOTE = re.compile(fr"^[{_DIGITS}]+(?=[؀-ۿ])|(?<=[^\W\d_])[{_DIGITS}]+(?=\s|$)|\s*\(\s*\*\s*\)")
 _TRANSMISSION = re.compile(_TRANSMISSION.pattern.replace("|عن|", "|أنه سمع|أنها سمعت|أن|عن|"))
 _TRIM = " .،,:;؛؟-–—[]\n\t"
 
@@ -147,7 +151,7 @@ def _route(raw: str, heading: tuple[str, ...]) -> tuple[tuple[tuple[Name, ...], 
         parts = [_route(part, heading) for part in _SWITCH.split(raw)]
         routes = tuple(dict.fromkeys(route for group, _ in parts for route in group))
         return routes, all(complete for _, complete in parts)
-    raw = re.sub(r"\s+-\s+(?=كلاهما|ثلاثتهم|جميعا|كلهم)", " ", raw)
+    raw = re.sub(r"\s+-\s+(?=كلاهما|ثلاثتهم|أربعتهم|خمستهم|ستتهم|جميعا|كلهم)", " ", raw)
     matches = list(_TRANSMISSION.finditer(raw))
     if not matches:
         return (), False
@@ -163,6 +167,13 @@ def _route(raw: str, heading: tuple[str, ...]) -> tuple[tuple[tuple[Name, ...], 
             states = [[]]
         end = matches[i + 1].start() if i + 1 < len(matches) else len(raw)
         put = raw[marker.end():end].strip(_TRIM)
+        if _PROPHET.match(put):
+            # The Prophet is the report's attribution, outside the index's
+            # onomastic route. In a mursal witness this does not complete the heading.
+            break
+        put = _NAME_NOTE.sub("", put)
+        put = re.split(r"[.]\s+(?=ك\s|فذكر|وذكر|وهو|وقال|وحديث|انتهى)|"
+                       r"[،\s]+(?:قال|فقال|يقول|أخبره|أخبرها)(?=\s*(?::|به\b|$))", put, maxsplit=1)[0].strip(_TRIM)
         tail = _TAIL.search(put)
         if tail:
             put = put[:tail.start()]
@@ -181,7 +192,7 @@ def _route(raw: str, heading: tuple[str, ...]) -> tuple[tuple[tuple[Name, ...], 
             found = [_expanded(expanded, heading)]
         else:
             # Before «كلاهما عن», the delimited names are separate routes.
-            alternatives = re.split(r"(?:[،,؛]\s*|\s+-\s+|\s+)(?:و(?=[أإا])|و(?=[^\W\d_]+ (?:بن|ابن)))", put) if shared else [put]
+            alternatives = re.split(r"(?:[،,؛]\s*|\s+-\s+|\s+)و(?=[أإا]|[^\W\d_]+ (?:بن|ابن))", put) if shared else [put]
             found = [_expanded(name.strip(_TRIM), heading) for name in alternatives if name.strip(_TRIM)]
         if len(states) * len(found) + len(completed) > 256:
             return (), False

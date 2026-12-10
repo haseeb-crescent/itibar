@@ -2,10 +2,16 @@
 
 Use a fresh session after both independent passes are complete. Read the
 packet manifest and the two JSON Lines files
-`out/review/judgments_codex.jsonl` and `out/review/judgments_claude.jsonl`.
+`identity/judgments/review_codex.jsonl` and `out/review/judgments_claude.jsonl`.
 Verify that each pass has exactly one row for every manifest item and all
 seven step keys on every trace. If a row is missing or malformed, log it as
-pending. Preserve the independent answers verbatim.
+pending. Check the Codex row's `packet_sha256` against the packet before using
+it. A newer packet can require a fresh judgment. Preserve both answers verbatim.
+
+Codex rows state whether a verdict is a manual source reading, an evidence
+check, or a structural and citation check. Read the scope of the receipt before
+using it to corroborate a source claim. A recomputed graph or statistical flag
+does not corroborate the identity of the written narrator.
 
 Check both the verdict and the proposed mapping or rule. For a disagreement
 read the cited evidence and the packet. Check that each quote is attested and

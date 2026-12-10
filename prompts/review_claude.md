@@ -57,7 +57,7 @@ packet. Bundle and network checks apply to the whole group.
 4. `bundle` — Verify ordered route membership, compiler roles and edge provenance in the merged graph.
 5. `network_measures` — Verify κ, cut vertices and common link from the graph and its receipts. Apply the path and compiler rules in DECISIONS.md.
 6. `text_attribution` — Check the text spans and the D132 designation, single-chain or meeting-narrator rule. Check that the evidence is carried only as far down the chains as the rule allows.
-7. `node_verdict` — Check the 3b node computation and its status from the available evidence. For statistical declarations use the relevant half's test and adjustment, with the committed definitions in the 3b report. An untestable or absent node can be unclear on the evidence rather than a failed test.
+7. `node_verdict` — Check the 3b node computation and its status from the available evidence. For statistical declarations use the relevant half's test and adjustment, with the committed definitions in the 3b report. Replay the cited node when its input is included. Record an absent or untestable computation as `ungradable`.
 
 ```json
 {"kind":"trace","item_id":"319","steps":{"raw_record":{"verdict":"correct|incorrect|unclear|ungradable","location":"raw_record.nass","quote":"…","reason":"…"},"chains":{"verdict":"…","location":"…","quote":"…","reason":"…"},"narrators":{"verdict":"…","location":"…","quote":"…","reason":"…"},"bundle":{"verdict":"…","location":"…","quote":"…","reason":"…"},"network_measures":{"verdict":"…","location":"…","quote":"…","reason":"…"},"text_attribution":{"verdict":"…","location":"…","quote":"…","reason":"…"},"node_verdict":{"verdict":"…","location":"…","quote":"…","reason":"…"}}}

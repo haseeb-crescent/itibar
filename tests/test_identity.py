@@ -2,6 +2,7 @@ import gzip
 import json
 from pathlib import Path
 
+import pyarrow as pa
 import pyarrow.parquet as pq
 
 from itibar import data, identity, lists
@@ -9,7 +10,7 @@ from itibar.chains_extra import comparison
 from itibar.identity_audit import MizziEvidence
 from itibar.identity_fetch import EDITIONS
 from itibar.identity_parse import parse
-from itibar.mizzi import Name, _route
+from itibar.mizzi import Name, _route, parse_entry
 
 
 FIXTURE = Path(__file__).parent / "fixture" / "identity"
@@ -69,6 +70,60 @@ def test_jarh_preserves_critical_quotes_and_lists():
     assert salih.footnote_pages == [1990]
 
 
+def test_dictionary_numbering_resets_and_margin_boundaries():
+    with (FIXTURE / "parser_boundaries.jsonl").open(encoding="utf-8") as source:
+        pages = list(map(json.loads, source))
+    tahdhib, jarh = [{row.entry_id: row for row in parse(edition, (
+        page for page in pages if page["book_id"] == edition.book_id
+    ))} for edition in EDITIONS]
+    ramadi = tahdhib["tahdhib:2:155:p538"]
+    assert ramadi.death_years == [228, 230]
+    assert any("سنة سبع" in s.text for s in ramadi.death_statements)
+    assert tahdhib["tahdhib:18:3400:p9059"].full_name == "عبد الرحمن بن يونس بن محمد الرقي"
+    assert tahdhib["tahdhib:18:3405:p9067"].full_name == "عبد الرحيم بن داود"
+    assert tahdhib["tahdhib:35:8012:p18986"].full_name == "أم معبد"
+    tamim = jarh["jarh:2:1754:p845"]
+    assert tamim.full_name == "تميم بن أوس الداري أبو رقية الشامي"
+    assert "سليم بن عامر" in tamim.relationships[0][1].text
+    shumayr = jarh["jarh:7:1547:p3203"]
+    assert "ابى على" in shumayr.relationships[0][1].text
+    assert "الهمداني" in shumayr.relationships[0][1].text
+    assert "هذه الترجمة" not in shumayr.text
+    assert 3203 in shumayr.footnote_pages
+
+
+def test_tuhfa_preserves_repeated_locations_and_distinguishes_mursal():
+    text = "[د] حديث. د في السنة (١٧) عن القعنبي، عن أنس به و (١٨) عن محمود بن خالد، عن أنس بمعناه مختصرا"
+    e = parse_entry(1, {"page_id": 1, "citation": "test"}, text, ("أنس بن مالك",), (1,))
+    assert [(o.chapter, o.location, o.complete) for o in e.occurrences] == [
+        ("السنة", "١٧", True), ("السنة", "١٨", True),
+    ]
+    assert [o.routes[0][0].written for o in e.occurrences] == ["القعنبي", "محمود بن خالد"]
+    routes, complete = _route("عن عبد بن حميد، عن أبي العالية أن النبي صلى الله عليه وسلم",
+                              ("أبي بن كعب",))
+    assert not complete and [n.written for n in routes[0]] == ["عبد بن حميد", "أبي العالية"]
+
+
+def test_tuhfa_shared_teachers_and_editorial_tails():
+    routes, complete = _route("عن محمد بن أحمد وإسحاق بن إبراهيم وأبي قدامة عبيد الله بن سعيد "
+                              "ومحمد بن يحيى، أربعتهم عن سفيان، عن أنس به. ك أغفله الحافظ", ("أنس",))
+    assert complete and len(routes) == 4
+    assert [r[0].written for r in routes] == ["محمد بن أحمد", "إسحاق بن إبراهيم", "أبي قدامة عبيد الله بن سعيد", "محمد بن يحيى"]
+    assert all([n.written for n in route[1:]] == ["سفيان", "أنس"] for route in routes)
+
+
+def test_named_hearing_keeps_teacher_orientation_and_negation():
+    from itibar.chain_decode import name_key
+    from itibar.identity_review import named_hearing
+
+    subject = 6155
+    names = {name_key("أبي إسحاق"): {subject}, name_key("المسعودي"): {4425}}
+    quote = "وقال يحيى بن معين: إنما سمع ابن عيينة من أبي إسحاق بعد ما اختلط."
+    assert list(named_hearing(quote, subject, names)) == [("after", "ابن عيينه")]
+    assert not list(named_hearing(quote, 4425, names))
+    assert not list(named_hearing("قال: ما سمع ابن عيينة من أبي إسحاق بعد ما اختلط.", subject, names))
+
+
 def test_identity_tables_and_cards_use_fixture_data(tmp_path, monkeypatch):
     source, out = tmp_path / "source", tmp_path / "identity"
     source.mkdir()
@@ -92,6 +147,28 @@ def test_identity_tables_and_cards_use_fixture_data(tmp_path, monkeypatch):
     mentions = packet["routes"][0]
     assert mentions[0]["candidates"][0]["full_name"] == "أحمد بن إبراهيم بن خالد الموصلي"
     assert mentions[0]["candidates"][0]["citation"].endswith("/3722/204)")
+
+
+def test_target_score_counts_unverified_high_calls_and_written_coverage(tmp_path, monkeypatch):
+    from itibar import identity_gold
+
+    monkeypatch.setattr(identity_gold, "STRATA", ("fixture",))
+    monkeypatch.setattr(identity_gold, "COUNT", 1)
+    candidate_path, labels_path = tmp_path / "candidates.jsonl", tmp_path / "labels.jsonl"
+    candidate = {"id": 1, "stratum": "fixture", "sample_rank": 1}
+    candidate_path.write_text(json.dumps(candidate) + "\n", encoding="utf-8")
+    labels_path.write_text(json.dumps({**candidate, "eligibility": "target", "reason": "fixture",
+        "routes": [[{"written": "شيخ", "status": "ungradable", "rawi_id": None, "reason": "unnamed"},
+                    {"written": "أنس", "status": "settled", "rawi_id": 2, "reason": "lineage", "citation": "p. 1"}]],
+    }) + "\n", encoding="utf-8")
+    predictions = tmp_path / "chains.parquet"
+    pq.write_table(pa.Table.from_pylist([{"hadith_id": 1, "confidence": "high", "links": [
+        {"text": "شيخ", "rawi_id": 3, "confidence": "high"}, {"text": "أنس", "rawi_id": 2, "confidence": "high"},
+    ]}]), predictions)
+
+    score = identity_gold.score(candidate_path, labels_path, predictions)
+    assert (score["high_correct"], score["high_predictions"], score["high_written_positions"]) == (1, 2, 2)
+    assert not score["link_bar"] and score["speaker_bar"]
 
 
 def test_two_classical_neighbors_resolve_a_homonym():

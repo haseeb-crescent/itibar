@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from itibar import data, paths
-from itibar.chains_extra import comparison, summarize_positions
+from itibar import config, data, paths
+from itibar.chains_extra import _ctx, comparison, parse_record, record_rows, summarize_positions
 from itibar.chain_decode import name_key
 from itibar.identity import write_jsonl
 
@@ -139,6 +139,17 @@ def target_identity_packets(directory, candidates, transcriptions):
         yield {**record, "routes": routes}
 
 
+def baseline_predictions(ids):
+    """Run the current decoder without classical evidence on the target records."""
+    with data.views() as con:
+        con.execute("CREATE TEMP TABLE target_score_records AS SELECT unnest(?::BIGINT[]) AS id", [ids])
+        records = record_rows(con, "h.id IN (SELECT id FROM target_score_records)", "no_source_chain")
+        decoder, context, authors, _ = _ctx(con, set(), config.load("audit_external"))
+    for record in records:
+        routes, _ = parse_record(record, decoder, context, authors, False)
+        yield from routes
+
+
 def score(candidate_path=ROOT / "target_candidates.jsonl", label_path=LABELS / "target_codex.jsonl",
           chain_path=paths.OUT_DIR / "chains_extra.parquet"):
     with label_path.open(encoding="utf-8") as source:
@@ -152,13 +163,17 @@ def score(candidate_path=ROOT / "target_candidates.jsonl", label_path=LABELS / "
         chosen, excluded = checked_cohort(map(json.loads, source), labels)
     predictions = defaultdict(list)
     ids = [row["id"] for row in chosen]
-    for row in pq.read_table(chain_path, filters=[("hadith_id", "in", ids)]).to_pylist():
+    decoded = (baseline_predictions(ids) if chain_path is None else
+               pq.read_table(chain_path, filters=[("hadith_id", "in", ids)]).to_pylist())
+    for row in decoded:
         predictions[row["hadith_id"]].append(row)
 
     scores = []
+    covered = 0
     label_counts = Counter()
     for label in chosen:
         gold = []
+        written = []
         if "routes" not in label or not label.get("reason"):
             raise ValueError(f"Target record {label['id']} needs a completed judgment and reason")
         for route in label["routes"]:
@@ -175,14 +190,25 @@ def score(candidate_path=ROOT / "target_candidates.jsonl", label_path=LABELS / "
                 expected.append(rid if state == "settled" else None)
             if expected:
                 gold.append(tuple(expected))
-        scores.append(comparison(predictions[label["id"]] or [{"confidence": "unresolved", "links": []}],
-                                 gold, {None}))
+                written.append(tuple(name_key(position["written"]) for position in route))
+        routes = predictions[label["id"]] or [{"confidence": "unresolved", "links": []}]
+        scores.append(comparison(routes, gold, {None}))
+        # Pair written routes without using either side's identity assignments.
+        # A decoded span counts toward coverage only once in its matched route.
+        named_routes = [{**row, "links": [
+            {"rawi_id": name_key(link["text"]),
+             "confidence": link["confidence"] if link["rawi_id"] is not None else "unresolved"}
+            for link in row["links"]
+        ]} for row in routes]
+        covered += comparison(named_routes, written, {()})["high_matched"]
     positions = summarize_positions(scores)
     high = sum(row["high_named"] for row in scores)
     correct = sum(row["high_matched"] for row in scores)
     speaker = positions["speaker"]["precision"]
     result = {"sample": ids, "exclusions": excluded, "label_status": dict(label_counts),
               "high_precision": correct / high if high else None, "high_predictions": high,
+              "high_correct": correct, "high_written_positions": covered,
+              "written_positions": label_counts.total(),
               "positions": positions, "link_bar": bool(high and correct / high >= 0.95),
               "speaker_bar": bool(speaker["total"] and speaker["est"] >= 0.97)}
     return result
@@ -192,11 +218,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", nargs="?", default="prepare", choices=["prepare", "packets", "score"])
     parser.add_argument("--labels", type=Path, default=LABELS / "target_codex.jsonl")
-    parser.add_argument("--chains", type=Path, default=paths.OUT_DIR / "chains_extra.parquet")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--chains", type=Path, default=paths.OUT_DIR / "chains_extra.parquet")
+    mode.add_argument("--baseline", action="store_true")
     parser.add_argument("--output", type=Path, default=ROOT / "target_score.json")
     args = parser.parse_args()
     if args.action == "score":
-        result = score(label_path=args.labels, chain_path=args.chains)
+        result = score(label_path=args.labels, chain_path=None if args.baseline else args.chains)
         text = json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
         args.output.write_text(text, encoding="utf-8")
         print(text, end="")

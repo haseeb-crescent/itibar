@@ -2638,3 +2638,25 @@ continues one subject and introduces another. Retain the complete quotations so 
 can read the timing and the named students together. *Alternatives:* attribute all text on
 shared pages to both subjects, or infer missing identities from individual alignments
 (both can produce false corrections).
+
+**D205. Preserve printed numbering and abbreviated transmissions.** A numbered, cited
+Shamela heading remains a separate biography when its printed number has already
+appeared. Explicit coded entries can restart the sequence. Separate Jarḥ marginal
+text from its biography when Shamela puts the notes in the body field. Keep competing
+death statements as printed and leave bare units without a supported decade open.
+In the Tuḥfa, read repeated coordinates as separate route notices when they introduce
+a new written transmission. Split explicitly parallel transmitters before a common
+teacher and separate comments and references from written names. An explicit route
+ending at the Prophet without the index's speaker stays partial. *Alternatives:*
+renumber headings silently, infer omitted narrators from a citation or a bare report
+reference, or append the index heading to every written route (each obscures the witness).
+
+**D206. Evidence in the completed Codex pass.** Freeze the 300 target judgments before
+opening decoded predictions. Use all high calls in the registered precision denominators
+and credit agreement only at a position with a supported corpus ID. Show ambiguity,
+classical-only identities and unavailable evidence separately. Pair normalized written
+spans by route for the high-call coverage denominator. The packet ledger records source
+readings and mechanical checks with their scope and reproducible packet fingerprints.
+D189 governs any active review changes after the independent pass. *Alternatives:*
+discard high calls the judge cannot verify (inflates the end-to-end score), or count a
+structural replay as independent confirmation of a printed name (conflates two checks).

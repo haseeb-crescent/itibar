@@ -1567,8 +1567,14 @@ analysis (3b) are the baseline. See [D200](DECISIONS.md) for adoption of correct
   the identity tables are available, it also writes cited candidate biographies
   and neighbor evidence for the Codex transcription. An independent review
   starts from the candidate frame and reads the original source.
+- `make identity-target-score` scores the sealed D199 judgments against the
+  rebuilt `chains_extra.parquet` and the same decoder without classical
+  evidence. See the report for the high-confidence link and speaker bars,
+  the fraction of positions called high, and the ungradable positions.
 - `make review-packets` writes the review packets and their topic outcomes under
-  `out/`. The independent reading and adjudication prompts are under
+  `out/`. The [Codex verdicts](identity/judgments/review_codex.jsonl) cite the
+  packets and give the scope of each check. The independent reading and
+  adjudication prompts are under
   [`prompts/`](prompts/).
 
 See [the identity report](reports/identity.md) and

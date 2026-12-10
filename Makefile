@@ -419,7 +419,7 @@ mizzi-fetch:
 
 IDENTITY_OUT := $(if $(ITIBAR_OUT_DIR),$(ITIBAR_OUT_DIR),out)
 IDENTITY_DIR := $(IDENTITY_OUT)/identity
-.PHONY: identity identity-fetch identity-target chains-extra audit-external review-packets
+.PHONY: identity identity-fetch identity-target identity-target-score chains-extra audit-external review-packets
 
 ## make identity-fetch: fetch both classical dictionaries through Shamela's public MCP
 identity-fetch:
@@ -433,6 +433,11 @@ identity:
 identity-target:
 	$(PY) -m itibar.identity_gold
 	if test -f "$(IDENTITY_DIR)/cards.parquet"; then $(PY) -m itibar.identity_gold packets; fi
+
+## make identity-target-score: score the frozen D199 judgments against both decoder conditions
+identity-target-score: identity-target
+	$(PY) -m itibar.identity_gold score
+	$(PY) -m itibar.identity_gold score --baseline --output $(IDENTITY_DIR)/target_score_baseline.json
 
 ## make chains-extra: score both holdouts with and without the classical evidence and rebuild supplemental outputs
 chains-extra: identity

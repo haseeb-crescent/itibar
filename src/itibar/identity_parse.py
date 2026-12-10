@@ -14,12 +14,14 @@ from itibar.identity_fetch import Edition, SOURCE
 
 
 NUM = r"[0-9٠-٩۰-۹]"
-CODES = frozenset("ع ٤ خ خت ز ي بخ عخ م مق د مد قد خد ف صد ل كد ت تم س سي ص عس كن ق فق دفق دت دس تق سق خت مق تم سي تمي ص مكد".split())
+CODES = frozenset(("ع ٤ خ خت ز ي بخ عخ م مق د مد قد خد ف صد ل كد ت تم س سي ص عس كن ق فق دفق دت دس تق سق "
+                   "تمي مكد ر دق دسي مدت رم رد سن قدس دعس مدس رق خدق خدس زم").split())
 _NUMBER = rf"(?P<number>{NUM}{{1,5}})(?!{NUM})"
 _TAHDHIB_CODE = "|".join(sorted(CODES, key=lambda s: (-len(s), s)))
 _TAHDHIB_START = re.compile(
     rf"(?m)^[ \t]*(?:\(?{_NUMBER}\)?"
     rf"(?:[ \t]*(?:\({NUM}+\)[ \t]*)?[-–—:،][ \t]*|"
+    rf"\.[ \t]*(?=(?:{_TAHDHIB_CODE})(?: +(?:{_TAHDHIB_CODE}))* *:)|"
     rf"[ \t]*(?=(?:\(?تمييز|و?من الأ[َ]?وهام|\(?(?:{_TAHDHIB_CODE}))(?: |:|\)))|"
     rf"[ \t]+(?=[؀-ۿ]{{2}}))|(?P<bullet>•)[ \t]*-?[ \t]*)(?=[^\n])"
 )
@@ -27,17 +29,19 @@ _DISTINCTION = re.compile(r"^\(?(?:تمييز(?: +وأما)?)\)?[ :–-]*|^وأ�
 _OMISSION = re.compile(r"^(?:و?من الأوهام|وهم)[ :–-]*")
 _JARH_START = re.compile(
     rf"(?<!\S){_NUMBER}\)?(?:[ \t]*(?P<separator>[-–—:])[ \t]*|[ \t]+)"
-    rf"(?:\({NUM}+(?:[ \t]+[مك])?\)[ \t]*)*(?=[\u0600-\u06ff.\[\n])"
+    rf"(?:\({NUM}+(?:[ \t]+[مك](?:[ \t]+{NUM}+)?)?\)[ \t]*)*(?=[\u0600-\u06ff.\[\n])"
 )
+_JARH_MARGIN = re.compile(r"\s*\*\s*\(هامش\s*\*\)")
 _CITATION_VOLUME = re.compile(r"\(\s*(\d+)\s*/")
 _NOTE = re.compile(rf"\(\s*{NUM}+(?:\s+[مك](?:\s+{NUM}+)?)?\s*\)|\s*[-–]\s*{NUM}+\s*\]")
 _LEADING_CODES = re.compile(r"^([^:\n]{1,35}):\s*")
 _SECTION = re.compile(r"^(?:\[)?((?:كتاب|باب|فصل)(?: آخر)? (?:الكنى|النساء|الالقاب|الألقاب|النسب|الانساب|الأنساب|المبهمات|من اشتهر|فيمن اشتهر|من يعرف|في الألقاب|في الأنساب|في الكنى|في النساء|تسمية من تعرف من النساء|الافراد من الكنى|الأفراد من الكنى)[^\n.]{0,150})", re.MULTILINE)
-_RELATION = re.compile(r"(?:\bو?(?:رو[ىيت]|يروي|تروي) +عن(?:ه|ها)?\b|^(?:و?عنه?|وعنها):)", re.MULTILINE)
+_RELATION = re.compile(r"(?:\bو?(?:رو[ىيت]|يروي|تروي)\s+عن(?:ه|ها)?\b|^(?:و?عنه?|وعنها):)", re.MULTILINE)
 _CITATION_FORMULA = re.compile(r"(?m)(?:^|(?<=[.\n]))[ \t]*(?:و?(?:قال(?:ت|وا)?|قيل|ذكره|ذكرها|ذكر|سمعت|سئل|سألت|حدثنا|حدثني|ثنا|نا|أخبرنا|أخبرني|أنبأنا|كتب إلي)\b[^\n]*)")
 _TAHDHIB_RELATION_END = re.compile(r"(?m)^\s*(?:و?(?:قال|قيل|كانت?|ذكر|قَال|مات|توفي|أخبرنا|أنبأنا|كتب|سئل|سمعت|روى ل[هه]|روى له|روى لها)).*")
 _JARH_RELATION_END = re.compile(r"\b(?:سمعت|وسمعت|حدثنا|وثنا|نا عبد الرحمن|قال أبو محمد|يقول ذلك|مات سنة|توفي سنة)\b")
-_DEATH = re.compile(r"\b(?:مات(?:ت)?|(?:تو[فف]ي(?:ت)?)|وفاته(?:ا)?|قتل(?:ت)?)\b[^.\n]{0,125}")
+_DEATH = re.compile(r"\b(?:و?مات(?:ت)?|و?توفي(?:ت)?|وفاته(?:ا)?|قتل(?:ت)?)\b[^.\n]{0,125}")
+_DEATH_ALTERNATIVE = re.compile(r"[.،\s]*و?قيل\s*:?\s*(?:(?:إنه\s+|أنه\s+)?مات\s+)?(?:سنة|عام)\s+[^.\n]{1,85}")
 _NUMBER_WORDS = (
     "واحد اثنان ثلاث أربع خمس ست سبع ثمان تسع عشر".split()
 )
@@ -294,10 +298,21 @@ class EntryBlock:
             r"(?m)^(?:روى له|روى لها|أخبرنا|أنبأنا|أخبرني|هذا آخر)", clean[heading_end:]
         )
         death_end = heading_end + biographical_end.start() if biographical_end else len(clean)
-        deaths = [passage(m.start(), m.end()) for m in _DEATH.finditer(clean)]
+        deaths = []
         years = []
-        for quote in deaths:
-            sentence = re.split(r"[:؛]|\b(?:و?مولده|و?ولد|و?بلغ|و?عم[رر]ه|وهو ابن)\b", words(quote.text))[0]
+        consumed = 0
+        for match in _DEATH.finditer(clean, heading_end):
+            if match.start() < consumed:
+                continue
+            quote = passage(match.start(), match.end())
+            statements = [quote]
+            consumed = match.end()
+            while alternate := _DEATH_ALTERNATIVE.match(clean, consumed):
+                statements.append(passage(alternate.start(), alternate.end()))
+                consumed = alternate.end()
+            deaths.extend(statements)
+            sentence = " ".join(words(statement.text) for statement in statements)
+            sentence = re.split(r"[؛]|\b(?:و?مولده|و?ولد|و?بلغ|و?عم[رر]ه|وهو ابن)\b", sentence)[0]
             dates = []
             for match in _DATE_START.finditer(sentence):
                 phrase = re.split(r"[,،.]|\b(?:و?قيل|وقائل|منها)\b", sentence[match.end():], maxsplit=1)[0]
@@ -306,8 +321,14 @@ class EntryBlock:
                 if len(values) == 2 and values[0] and values[1] and 0 < values[0] < 10 < values[1]:
                     values[0] += values[1] // 10 * 10
                 dates.extend(y for y in values if y is not None)
-            implied = next((year // 100 for year in reversed(dates) if year >= 100), 0)
-            years.extend(year + implied * 100 if year < 100 and implied else year for year in dates)
+            centuries = {year // 100 for year in dates if year >= 100}
+            for year in dates:
+                if year >= 100 or not centuries:
+                    years.append(year)
+                elif year >= 10 and len(centuries) == 1:
+                    years.append(year + 100 * next(iter(centuries)))
+                # A bare unit in a later alternative can leave both the
+                # decade and century implicit. Keep its exact wording.
         critics = []
         for match in re.finditer(r"[^\n]+", clean[heading_end:death_end]):
             line = match[0].strip()
@@ -351,6 +372,7 @@ def _parse(edition: Edition, pages):
     previous_text = None
     previous_page = None
     last_number = None
+    tahdhib_anchor = None
     number_volume = None
     for page in pages:
         vol = volume(page)
@@ -361,6 +383,9 @@ def _parse(edition: Edition, pages):
         text = page["text"]
         if edition.key == "jarh" and text.startswith(("كتاب الجرح والتعديل\nتأليف", "كتاب الجرح والتعديل\nتصنيف")):
             continue  # Printed title pages contain dates that resemble unpunctuated entry numbers.
+        if edition.key == "jarh" and (margin := _JARH_MARGIN.search(text)):
+            page = {**page, "footnotes": "\n".join(filter(None, (page.get("footnotes"), text[margin.end():])))}
+            text = text[:margin.start()]
         if previous_page is not None and page["page_id"] != previous_page + 1 and block:
             if block.parts:
                 yield block.read()
@@ -390,9 +415,24 @@ def _parse(edition: Edition, pages):
                 number = int(m["number"])
                 if not number or (edition.key == "tahdhib" and number > 8045):
                     continue
-                if last_number is not None and not last_number - 80 <= number <= last_number + 100:
+                nearby = last_number is None or last_number - 80 <= number <= last_number + 100
+                if edition.key == "tahdhib":
+                    line = unmarked(text[m.end():].split("\n", maxsplit=1)[0])
+                    prefix = _LEADING_CODES.match(line)
+                    strong = number >= 100 and (line.startswith(("تمييز", "(تمييز")) or
+                                                prefix and all(code in CODES for code in prefix[1].split()))
+                    if strong:
+                        # The witness can repeat hundreds of printed numbers, as at
+                        # v. 18, pp. 24–25. Consecutive headings reestablish the run.
+                        if tahdhib_anchor is not None and abs(number - tahdhib_anchor) <= 10:
+                            last_number = number
+                        tahdhib_anchor = number
+                    if not nearby and not strong:
+                        continue
+                elif not nearby:
                     continue
-                last_number = max(number, last_number or 0)
+                if nearby:
+                    last_number = max(number, last_number or 0)
             events.append((m.start(), m.end(), m, False))
         events.extend((m.start(), m.end(), m, True) for m in _SECTION.finditer(text))
         for begin, end, match, heading in sorted(events, key=lambda event: event[0]):

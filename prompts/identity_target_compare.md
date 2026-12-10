@@ -1,6 +1,7 @@
 # Compare the independent target-gold readings
 
-Use a fresh session after the independent Codex and Claude files are available.
+Use a fresh session after the independent Codex and Claude files are available
+at `identity/judgments/target_codex.jsonl` and `out/identity/target_claude.jsonl`.
 Read D199 and the sample frame in `out/identity/target_candidates.jsonl`.
 Reconcile eligibility in sample rank order within each stratum. Keep an
 exclusion ledger and fill each stratum to 60 admitted records without seeing
