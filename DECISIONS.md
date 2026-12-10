@@ -2841,3 +2841,24 @@ he foresaw it. *Alternatives:*
   as new evidence;
 - excluding every book that ever names the critic: reported as a variant only, since al-Bayhaqī names al-Dāraquṭnī
   constantly, and the record-level rule removes exactly the records in question.
+
+**D214. The test plan** (step 7-8; [reports/ilal_predictions.md](reports/ilal_predictions.md), `config/ilal.yaml`
+`tests`, `gates`). Committed before any verdict was set against the horizon or the later record. The scoring rules
+are the network's (margins 5 points, intervals by hadith, `too few` below 100, or 30 for the small tests). The
+choices that are not the brief's words:
+- T3 counts *new independent lines*: lines(horizon ∪ later) − lines(horizon) per version. Persistence is the
+  preferred version's smoothed horizon share. The placebo's shift is computed exactly, as the expectation over
+  random labels, rather than by drawing: same cases, same evidence, same selection rule.
+- Calibration is the shift beyond the placebo per confidence class. Raw agreement would mix calibration with how
+  often each class goes against the majority.
+- T2's special students: the share of the pivot's reports each student carries. The classical tiers are not
+  encoded.
+- T4 (b) reads 3b's entry nodes. The critic "names a line" through the blamed narrator, a carrier or the pivot.
+  Placebo phrases match length and corpus rarity, not frequency within the report, which is the outcome of (a).
+- G3 counts a tie that includes the named carrier's version as placed. The strict share is reported beside it.
+
+*Alternatives:*
+- raw chains for T3: a variant, because one prolific later book can add many chains on one line;
+- the placebo by 1,000 random draws: the same expectation, with noise;
+- for T3, all the critic's verdicts, including `reject` without a preferred version: they name no version for the
+  later record to side with.
