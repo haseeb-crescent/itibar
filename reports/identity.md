@@ -220,6 +220,70 @@ The 95% link bar **failed**. The 97% speaker bar **failed**. Coverage pairs rout
 
 On the frozen blind ledger at commit `1229a85`, the rebuilt decoder scored 562 / 907 (62.0%) for links and 111 / 188 (59.0%) for speakers. The table uses the two documented source errata found after scoring. Both versions fail both bars. The decoder was held fixed across both scores.
 
+#### Precision on settled written positions
+
+On the corrected 300-record ledger, 570 of 907 high-confidence calls could be compared
+with a settled gold ID at the same written position. Of those, 560 agreed and 10
+contradicted the gold ID, for **98.2%** precision. The diagnostic pairs routes one-to-one
+within each record by the order of normalized written names, allowing shortened spans.
+The published D199 method pairs routes by narrator ID and includes all high-confidence
+calls in the denominator. D199's failed link and speaker bars apply to those published scores.
+
+**a** is a match to a settled gold ID. **b** is a contradiction of a settled gold ID.
+**c** is a call on a gold name marked ungradable or ambiguous, with 257 ungradable and
+one ambiguous overall. **d** is a call on an unpaired route. **e** is a call on a paired
+route whose written position could not be matched.
+
+| Book stratum | a | b | c | d | e | a/(a+b) | Published D199 method |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Overall** | **560** | **10** | **258** | **69** | **10** | **560 / 570 (98.2%)** | **564 / 907 (62.2%)** |
+| ʿAbd al-Razzāq’s Muṣannaf | 94 | 1 | 18 | 1 | 0 | 94 / 95 (98.9%) | 94 / 114 (82.5%) |
+| Ibn Abī Shayba’s Muṣannaf | 148 | 2 | 20 | 0 | 1 | 148 / 150 (98.7%) | 148 / 171 (86.5%) |
+| Qurʾān commentaries | 152 | 2 | 50 | 0 | 0 | 152 / 154 (98.7%) | 152 / 204 (74.5%) |
+| Histories | 74 | 0 | 116 | 67 | 3 | 74 / 74 (100.0%) | 78 / 260 (30.0%) |
+| Renunciation and manners | 92 | 5 | 54 | 1 | 6 | 92 / 97 (94.8%) | 92 / 158 (58.2%) |
+
+The position table uses the parser’s assigned roles. A one-link route counts as both
+speaker and compiler’s teacher. Sixteen of the 130 matching IDs in the overall speaker
+row belong to a different gold role. Requiring both sides to mark the position as speaker
+gives **114 / 117 (97.4%)** among calls with a settled ID.
+
+| Book stratum | Position | a | b | c | d | e | a/(a+b) | Published D199 method |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Overall** | Speaker | 130 | 3 | 46 | 8 | 1 | 130 / 133 (97.7%) | 113 / 188 (60.1%) |
+| **Overall** | Compiler’s teacher | 123 | 2 | 60 | 8 | 3 | 123 / 125 (98.4%) | 123 / 196 (62.8%) |
+| **Overall** | Middle | 311 | 5 | 153 | 56 | 6 | 311 / 316 (98.4%) | 295 / 531 (55.6%) |
+| ʿAbd al-Razzāq | Speaker | 25 | 1 | 8 | 1 | 0 | 25 / 26 (96.2%) | 21 / 35 (60.0%) |
+| ʿAbd al-Razzāq | Compiler’s teacher | 49 | 0 | 3 | 1 | 0 | 49 / 49 (100.0%) | 49 / 53 (92.5%) |
+| ʿAbd al-Razzāq | Middle | 24 | 0 | 7 | 0 | 0 | 24 / 24 (100.0%) | 24 / 31 (77.4%) |
+| Ibn Abī Shayba | Speaker | 33 | 1 | 4 | 0 | 0 | 33 / 34 (97.1%) | 28 / 38 (73.7%) |
+| Ibn Abī Shayba | Compiler’s teacher | 30 | 1 | 4 | 0 | 1 | 30 / 31 (96.8%) | 30 / 36 (83.3%) |
+| Ibn Abī Shayba | Middle | 85 | 0 | 12 | 0 | 0 | 85 / 85 (100.0%) | 66 / 97 (68.0%) |
+| Commentaries | Speaker | 32 | 0 | 9 | 0 | 0 | 32 / 32 (100.0%) | 31 / 41 (75.6%) |
+| Commentaries | Compiler’s teacher | 21 | 0 | 22 | 0 | 0 | 21 / 21 (100.0%) | 21 / 43 (48.8%) |
+| Commentaries | Middle | 99 | 2 | 20 | 0 | 0 | 99 / 101 (98.0%) | 99 / 121 (81.8%) |
+| Histories | Speaker | 17 | 0 | 20 | 6 | 0 | 17 / 17 (100.0%) | 14 / 43 (32.6%) |
+| Histories | Compiler’s teacher | 5 | 0 | 9 | 6 | 1 | 5 / 5 (100.0%) | 5 / 21 (23.8%) |
+| Histories | Middle | 52 | 0 | 87 | 56 | 2 | 52 / 52 (100.0%) | 55 / 197 (27.9%) |
+| Renunciation and manners | Speaker | 23 | 1 | 5 | 1 | 1 | 23 / 24 (95.8%) | 19 / 31 (61.3%) |
+| Renunciation and manners | Compiler’s teacher | 18 | 1 | 22 | 1 | 1 | 18 / 19 (94.7%) | 18 / 43 (41.9%) |
+| Renunciation and manners | Middle | 51 | 3 | 27 | 0 | 4 | 51 / 54 (94.4%) | 51 / 85 (60.0%) |
+
+All ten distinct contradictions occurred once.
+
+| Written name | Parser ID | Gold ID | Record |
+| --- | ---: | ---: | ---: |
+| أباه | 44305 | 5594 | 245222 |
+| أبو إسرائيل | 8600 | 1016 | 672527 |
+| أبو الأحوص | 5850 | 3457 | 257455 |
+| إسحاق بن إبراهيم المروزي | 12102 | 911 | 707266 |
+| ابن أبي جعفر | 4246 | 21699 | 440627 |
+| ابن عمر | 3194 | 4967 | 215622 |
+| زيد بن حباب | 17417 | 3124 | 489282 |
+| سفيان | 3443 | 3436 | 677565 |
+| عبيد الله | 5367 | 5421 | 677565 |
+| كعب | 322 | 6602 | 689701 |
+
 ## Review packets
 
 PR 19 marked narrator identity unclear on 300 of 300 traces, 264 of 269 list items and 353 of 353 conditional rulings. The revised wording, narrator and hearing packets use the written source and cited biographies. The Claude prompts are in `prompts/`.
