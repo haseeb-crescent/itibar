@@ -2,7 +2,6 @@
 can be checked without the corpus, and the committed results' shape. Runs under `make ci`."""
 from __future__ import annotations
 
-import hashlib
 import json
 
 import numpy as np
@@ -13,6 +12,7 @@ import yaml
 from itibar import paths
 from itibar.ilal import link as L
 from itibar.ilal import mapping as M
+from itibar.ilal import posthoc as PH
 from itibar.ilal import tests as T
 from itibar.network_stats import Est
 
@@ -150,12 +150,49 @@ def test_a_run_of_continuing_cases_shares_one_link():
 
 # ------------------------------------------------------------------------------------------------ committed results
 
-def test_frozen_list_names_existing_files():
+def test_frozen_files_are_as_frozen_or_as_amended():
+    """The held-out results were computed with the frozen files. A change after the freeze must be recorded in
+    amended.json with its decision (D217) and new hash; anything else fails."""
     f = json.loads((RES / "frozen.json").read_text())
     assert f["sha256"] and all((paths.ROOT / p).exists() for p in f["sha256"])
-    tests_py = paths.ROOT / "src" / "itibar" / "ilal" / "tests.py"
-    # the held-out results were computed with this file; changing it needs a new freeze and a note in the report
-    assert hashlib.sha256(tests_py.read_bytes()).hexdigest() == f["sha256"]["src/itibar/ilal/tests.py"]
+    status = dict(PH.check_frozen())
+    assert "changed" not in status.values(), status
+    am = json.loads((RES / "amended.json").read_text())["files"]
+    assert set(am) <= set(f["sha256"]) and all(a["decision"] for a in am.values())
+
+
+def test_flag_reads_numpy_booleans():
+    assert T.flag(True) and T.flag(np.True_) and not T.flag(np.False_) and not T.flag(False)
+    assert not T.flag(None) and not T.flag(float("nan"))
+
+
+@pytest.mark.parametrize("dim,fa,fb,a_improves,b_improves", [
+    ("raising", {"raised", "connected"}, {"stopped_companion", "connected"}, True, False),
+    ("raising", {"raised", "stopped_companion"}, {"stopped_companion"}, False, False),   # partly stopped: neither
+    ("connection", {"raised", "connected"}, {"raised", "disconnected"}, True, False),
+    ("length", {"raised"}, {"raised", "extra_narrator"}, True, False),
+    ("length", {"raised"}, {"raised"}, False, False),
+])
+def test_improved_forms(dim, fa, fb, a_improves, b_improves):
+    assert PH.improves(dim, fa, fb) is a_improves
+    assert PH.improves(dim, fb, fa) is b_improves
+
+
+def test_direction_of_a_verdict():
+    stopped, raised = {"stopped_companion"}, {"raised", "connected"}
+    assert PH.direction_of("raising", stopped, [raised]) == "unimproved"
+    assert PH.direction_of("raising", raised, [stopped]) == "improved"
+    assert PH.direction_of("raising", raised, [raised]) is None
+    assert PH.direction_of("raising", {"raised"}, [stopped, {"raised", "disconnected"}]) == "improved"
+    long_, short = {"raised", "extra_narrator"}, {"raised"}
+    assert PH.direction_of("length", short, [long_, {"raised", "extra_narrator", "disconnected"}]) == "improved"
+    assert PH.direction_of("length", long_, [short]) == "unimproved"
+
+
+def test_kappa_of_pairs():
+    assert PH.kappa([("a", "a"), ("b", "b")]) == pytest.approx(1.0)
+    assert PH.kappa([("a", "b"), ("b", "a")]) == pytest.approx(-1.0)
+    assert PH.kappa([]) is None
 
 
 @pytest.mark.parametrize("half", ["development", "held_out"])

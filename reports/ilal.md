@@ -33,6 +33,10 @@ We asked three questions of about 8,000 such cases.
 2. **What did they weigh?** Mostly, the critics chose the version carried by better-graded students, by the student closest to the teacher, and by more independent lines. These are things they could count. But in more than a quarter of choices, none of those favoured the version they picked.
 3. **Does the later record side with them?** Look at the books written after a critic died: do their new, independent lines carry the version he preferred? Abū Ḥātim's choice was the minority when he died: two lines for the Thābit version, three for the other. Afterwards, five of six new lines carried his version. Across all such against-the-crowd verdicts, though, this is no more than what happens when the 'preferred' version is picked by coin toss. The later record mostly continued whatever split existed at the critic's death. It agrees with him where he went with the majority, and not beyond.
 
+*Added after the scored run (§17).* **Which way did they lean?** When two versions differed only in whether the report was raised to the Prophet or stopped at a companion, the critics chose the stopped one 87% of the time. When one chain was connected and the other broken, they chose the broken one 65% of the time. They suspected the fuller, neater version, because a careless transmitter tends to tidy a report up. Take al-Tirmidhī's case 81. Wuhayb transmitted a report with an unnamed man in the chain; Mālik and others had it without him. al-Bukhārī leaned toward Wuhayb's longer chain. When he died, one independent line carried it against seven. All sixteen lines written later carry the shorter chain. So the later record moved away from him. But that is what we would see if he was wrong, and also what we would see if he was right and later transmitters dropped the unnamed man as they went. The later record cannot tell those apart.
+
+Splitting T3 by direction shows where this matters. Where a critic preferred a broken chain over a connected one, later lines moved away from his choice by more than chance would (14 points). That is the tidying both readings expect. Where he preferred a longer chain, as al-Bukhārī did here, there is no pattern across cases (within a point of chance), so case 81 is one case, not a trend. For stopped versions the corpus is silent: it only records reports raised to the Prophet.
+
 What this cannot show. A critic who memorised vast numbers of routes may have known chains that were only written down later, so this is not a test of foresight. The later books are a sample of what survived, and they leave out versions stopped at a companion. And a match between the critics and Ibn Ḥajar's grades is the tradition agreeing with itself. What the tests do show is that the critics were careful, consistent counters who knew where disagreements sat. Whether their firm verdicts fared better than their hesitant ones, the data are too thin to say.
 
 ## 1. Sources and labels
@@ -247,7 +251,7 @@ By the defect named (figure 26; described, phrases counted once per kind): (b) d
 | claude | 75.2%, κ 0.44 (n 129) | 74.6% (n 130) | ρ 0.09 [0.05, 0.13] (3,374 narrators) |
 | codex | 71.4%, κ 0.45 (n 133) | 74.8% (n 131) | ρ 0.05 [0.01, 0.08] (3,551 narrators) |
 
-- **(a)** Abū Ḥātim and Abū Zurʿa, contemporaries who answered the same questions, agree on the outcome and preferred version in about three disputes of four, with moderate κ.
+- **(a)** Abū Ḥātim and Abū Zurʿa, contemporaries who answered the same questions, agree on the outcome and preferred version in about three disputes of four, with moderate κ. About half the pairs are one joint answer recorded for each man; §17 splits them.
 - **(b)** Where two works judge the same report and pivot, they agree about three times in four. The pairs with most cases: al-Dāraquṭnī (ʿIlal) and Abū Ḥātim: 78.1% (n 73); al-Dāraquṭnī (ʿIlal) and Abū Zurʿa: 68.4% (n 38); al-Dāraquṭnī (ʿIlal) and al-Bukhārī: 81.8% (n 11); al-Dāraquṭnī (ʿIlal) and al-Dāraquṭnī (Tatabbuʿ): 40.0% (n 5); Abū Ḥātim and al-Bukhārī: 100.0% (n 3). Later critics read earlier ones (al-Dāraquṭnī knew Ibn Abī Ḥātim's book), so this is not independent agreement.
 - **(c), scored:** al-Dāraquṭnī's Tatabbuʿ against the version in the Ṣaḥīḥ. Only 8 of its verdicts have any new line written after 385, so every account's prediction is **too few**. On the evidence there is, the versions he preferred gained 8 new lines and the versions in the Ṣaḥīḥ 6.
 - **(d)** The more often a narrator is blamed in the ʿilal, the weaker his Taqrīb level, but only slightly: two instruments of one tradition, which cohere weakly.
@@ -415,13 +419,17 @@ al-Dāraquṭnī says the last sentence is Anas's own words, which Mālik and al
 
 Steps 3-9 are code. One step needed a model to read Arabic: the 50-link gold (step 4), read once by Claude (claude-opus-5-5) in this session, 50 readings, recorded in `labels/ilal/link_gold.jsonl`. No subagent was used, and nothing was re-read. T7's encoding was read from an English summary, not from Arabic.
 
-    make ilal          # names, links, mapping, the tests on both halves, the replication set, this report
+    make ilal          # names, links, mapping, the development tests, the replication set, this report
 
 Outputs: `out/ilal/` (`cases`, `versions`, `verdicts`, `names`, `links`, `version_chains`, `tests/`); DECISIONS D208-D217.
 
 ## 17. Post hoc
 
-Added after the held-out run, and not scored. T3 without the verdicts whose preferred version is stopped at a companion or successor, because the grouped corpus cannot carry such a version (final labels):
+Everything in this section was added after the held-out run, and none of it is scored. It uses the outputs already built (`python -m itibar.ilal.posthoc` writes [reports/ilal/tests/post_hoc.json](ilal/tests/post_hoc.json)), changes no scored result, and needed no model readings.
+
+### 17.1 T3 without the verdicts that prefer a stopped version
+
+T3 without the verdicts whose preferred version is stopped at a companion or successor, because the grouped corpus cannot carry such a version (final labels):
 
 | half | verdicts | against the majority | excess | beyond the placebo, all |
 |---|---:|---:|---:|---:|
@@ -429,6 +437,8 @@ Added after the held-out run, and not scored. T3 without the verdicts whose pref
 | development | 858 | 231 | -0.6 [-4.5, +3.7] | +2.6 [-0.3, +5.4] |
 
 The excess stays near zero, and neither interval excludes zero. The conclusion does not change.
+
+### 17.2 T2's residual with the route ground turned round
 
 **T2's residual, post hoc.** The frozen code's residual counts the familiar route as a ground for the preferred version; the pick it sits beside counts the unfamiliar one. Held-out half, final labels:
 
@@ -438,4 +448,118 @@ The excess stays near zero, and neither interval excludes zero. The conclusion d
 | the unfamiliar route | 25.4% [23.4, 27.5] |
 | left out | 29.2% [27.2, 31.3] |
 
-The direction moves the residual by 3.3 points; about a quarter of choices stay unexplained either way. The frozen row is the stored one: in 2 pairs the frozen code read a route flag held as a numpy boolean as unflagged (it tests `x is True`), which the stored table no longer shows.
+The direction moves the residual by 3.3 points; about a quarter of choices stay unexplained either way. The frozen row is the stored one: in 2 pairs the frozen code read a route or townsman flag held as a numpy boolean as unflagged (it tested `x is True`), which the stored table no longer shows. `tests.py` now reads both kinds (D217); the held-out results stay as stored.
+
+### 17.3 T5 (a): joint and separate answers
+
+Ibn Abī Ḥātim often asked his father and Abū Zurʿa together and recorded one answer for both («فقالا»), which the labels record as a verdict for each man. Pairs whose two verdicts quote the same words are joint answers; the rest are separate:
+
+| labels | half | pairs | joint | pooled (§9) | joint answers | separate answers |
+|---|---|---:|---:|---:|---:|---:|
+| final | held-out | 133 | 48.1% | 74.4% [66.9, 81.5], κ 0.49 | 100.0% [100.0, 100.0], κ 1.00 | 50.7% [39.4, 62.3], κ 0.30 |
+| final | both halves | 263 | 52.9% | 77.2% [72.2, 82.3], κ 0.56 | 99.3% [97.7, 100.0], κ 0.97 | 52.4% [43.7, 60.9], κ 0.32 |
+| claude | held-out | 129 | 50.4% | 75.2% [67.8, 82.6], κ 0.44 | 100.0% [100.0, 100.0], κ 1.00 | 50.0% [38.2, 61.5], κ 0.24 |
+| claude | both halves | 256 | 53.9% | 77.7% [72.2, 82.8], κ 0.54 | 99.3% [97.7, 100.0], κ 0.97 | 52.5% [43.9, 61.3], κ 0.28 |
+| codex | held-out | 133 | 48.1% | 71.4% [62.6, 79.1], κ 0.45 | 100.0% [100.0, 100.0], κ 1.00 | 44.9% [32.8, 56.9], κ 0.25 |
+| codex | both halves | 262 | 55.0% | 75.6% [70.7, 80.9], κ 0.53 | 99.3% [97.8, 100.0], κ 0.98 | 46.6% [37.2, 54.8], κ 0.27 |
+
+The pooled figure counts joint answers as agreement by construction: one answer recorded twice cannot disagree with itself. Separate answers were likely recorded more often when the two men differed, since a disagreement is worth writing down twice and an agreement is not. So the separate rate, 50.7% on the held-out half, understates how often they agreed, and the pooled 74.4% overstates it. The true rate lies between.
+
+### 17.4 Which way the critics lean
+
+Between two versions that differ by raising, by a connected or broken chain, or by an extra narrator, how often the critic preferred the stopped, the broken or the longer one. A verdict counts on a dimension when its preferred and rejected versions differ on it (a version partly stopped counts as neither raised nor stopped), so one verdict can count on more than one. Both halves; intervals by hadith:
+
+| labels | verdicts | raised against stopped: prefers the stopped | connected against broken: prefers the broken | shorter against longer: prefers the longer |
+|---|---:|---:|---:|---:|
+| final | 6,606 | 87.4% [85.1, 89.7] (n 1,089) | 65.3% [62.4, 68.3] (n 1,656) | 53.9% [51.3, 56.5] (n 1,888) |
+| claude | 6,083 | 86.1% [84.0, 88.7] (n 989) | 73.3% [70.5, 76.2] (n 1,260) | 47.5% [44.2, 50.8] (n 1,156) |
+| codex | 6,436 | 90.2% [88.2, 92.3] (n 1,023) | 69.6% [66.6, 72.5] (n 1,397) | 55.0% [52.1, 58.2] (n 1,635) |
+
+The critics prefer the stopped version 87% of the time and the broken one 65%. Between a shorter and a longer chain they are close to even (54% for the longer), and that answer moves between label sets: on the Claude labels the shorter is preferred slightly more often (47.5%). This fits the critics' own doctrine: a careless transmitter raises what was stopped and connects what was broken (he takes the well-trodden path), so the fuller form is the one to suspect.
+
+![direction](../figures/fig27_ilal_direction.png)
+
+By critic (at least 20 verdicts on some dimension), work, stated confidence, chapter and half, final labels; cells with fewer than 10 verdicts are left out:
+
+| by |  | prefers the stopped | prefers the broken | prefers the longer |
+|---|---|---:|---:|---:|
+| critic | Abū Ḥātim | 89.4% (n 180) | 78.3% (n 346) | 56.9% (n 385) |
+| critic | Abū Zurʿa | 84.3% (n 70) | 73.0% (n 111) | 52.4% (n 168) |
+| critic | al-Bukhārī | 90.0% (n 20) | 85.7% (n 28) | 38.9% (n 54) |
+| critic | al-Dāraquṭnī | 87.4% (n 803) | 60.0% (n 1,147) | 54.0% (n 1,242) |
+| work | al-Dāraquṭnī, al-ʿIlal | 87.4% (n 800) | 60.1% (n 1,139) | 53.7% (n 1,235) |
+| work | al-Dāraquṭnī, al-Tatabbuʿ | – | 57.1% (n 14) | 70.6% (n 17) |
+| work | Ibn Abī Ḥātim, ʿIlal | 87.5% (n 256) | 76.9% (n 467) | 55.2% (n 574) |
+| work | al-Tirmidhī, al-ʿIlal al-kabīr | 84.0% (n 25) | 83.3% (n 36) | 40.3% (n 62) |
+| confidence | firm | 88.4% (n 929) | 63.6% (n 1,362) | 52.0% (n 1,580) |
+| confidence | leaning | 81.9% (n 160) | 73.1% (n 294) | 63.6% (n 308) |
+| chapter | law chapters | 89.2% (n 527) | 65.7% (n 792) | 52.9% (n 906) |
+| chapter | other chapters | 82.8% (n 448) | 65.5% (n 719) | 55.7% (n 831) |
+| chapter | case not linked (no chapter) | 97.4% (n 114) | 62.1% (n 145) | 49.7% (n 151) |
+| half | development half | 85.2% (n 533) | 66.8% (n 837) | 53.5% (n 974) |
+| half | held-out half | 89.6% (n 556) | 63.7% (n 819) | 54.3% (n 914) |
+
+al-Bukhārī is the exception on length: he preferred the longer chain in 39% of 54 verdicts. Leaning verdicts go further toward the broken and the longer version than firm ones (73% against 64%, and 64% against 52%). Law and the other chapters are alike, except that law verdicts prefer the stopped version somewhat more often (89% against 83%).
+
+### 17.5 T3 by defect and direction
+
+The verdicts naming each defect, split by whether the critic preferred the unimproved form (stopped, broken, longer) or the improved one (raised, connected, shorter); `all` includes the few where the versions do not differ that way. *Holdable* leaves out the preferred versions the grouped corpus cannot hold. Verdicts with at least one new later line, final labels. Held-out half:
+
+| defect | the critic preferred | verdicts | beyond the placebo | against the majority | excess | holdable: verdicts | holdable: beyond the placebo |
+|---|---|---:|---:|---:|---:|---:|---:|
+| raf waqf | all | 121 | -18.1 [-23.2, -13.8] | 73 | -0.2 [-1.5, +0.6] | 14 | +10.6 [+0.4, +18.2] |
+| raf waqf | the stopped | 104 | -23.0 [-28.6, -18.3] | 68 | +0.2 [-0.0, +0.4] | 0 | – |
+| raf waqf | the raised | 13 | +10.7 [+0.2, +18.7] | 2 | +5.4 [-3.5, +10.6] | 13 | +10.7 [+0.2, +18.7] |
+| wasl irsal | all | 213 | -8.1 [-14.5, -1.6] | 80 | -4.9 [-12.5, +2.2] | 208 | -8.1 [-14.6, -1.6] |
+| wasl irsal | the broken | 153 | -13.8 [-21.3, -6.7] | 55 | -12.1 [-20.0, -4.2] | 153 | -13.8 [-21.3, -6.7] |
+| wasl irsal | the connected | 57 | +5.1 [-5.9, +14.7] | 24 | +7.7 [-7.6, +19.0] | 52 | +5.8 [-5.7, +15.7] |
+| extra narrator | all | 300 | +0.7 [-3.3, +4.6] | 87 | -2.3 [-8.4, +4.9] | 289 | +1.4 [-2.6, +5.3] |
+| extra narrator | the longer | 146 | +0.4 [-4.8, +5.9] | 44 | +0.0 [-8.1, +9.6] | 141 | +1.4 [-4.0, +6.9] |
+| extra narrator | the shorter | 121 | +2.4 [-5.7, +9.1] | 35 | -4.6 [-15.1, +8.2] | 116 | +2.7 [-5.5, +9.4] |
+
+Development half:
+
+| defect | the critic preferred | verdicts | beyond the placebo | against the majority | excess | holdable: verdicts | holdable: beyond the placebo |
+|---|---|---:|---:|---:|---:|---:|---:|
+| raf waqf | all | 125 | -9.3 [-15.0, -4.1] | 72 | -1.5 [-3.8, +0.3] | 31 | +11.7 [+4.9, +17.7] |
+| raf waqf | the stopped | 94 | -19.9 [-23.8, -16.7] | 70 | -0.9 [-2.7, +0.2] | 0 | – |
+| raf waqf | the raised | 28 | +13.9 [+7.8, +19.8] | 2 | -10.9 [-15.6, -6.4] | 28 | +13.9 [+7.8, +19.8] |
+| wasl irsal | all | 222 | -8.1 [-13.8, -2.2] | 93 | -7.9 [-14.4, -1.3] | 220 | -8.1 [-13.8, -2.2] |
+| wasl irsal | the broken | 165 | -11.7 [-18.3, -4.7] | 74 | -10.1 [-17.9, -2.3] | 164 | -11.6 [-18.3, -4.6] |
+| wasl irsal | the connected | 49 | +6.1 [-4.6, +17.4] | 15 | -3.4 [-17.1, +10.1] | 48 | +6.4 [-4.5, +17.8] |
+| extra narrator | all | 341 | +1.7 [-3.6, +7.3] | 107 | +1.2 [-5.0, +7.7] | 330 | +2.2 [-3.3, +7.7] |
+| extra narrator | the longer | 148 | -2.4 [-10.5, +7.5] | 56 | -1.6 [-10.4, +6.7] | 141 | -2.0 [-10.4, +8.3] |
+| extra narrator | the shorter | 146 | +8.5 [+1.9, +14.3] | 38 | +7.2 [-1.5, +16.5] | 144 | +8.7 [+2.0, +14.5] |
+
+Preferred versions with no line at the critic's horizon, all verdicts naming the defect. A stopped version never has a grouped chain: D211 gives it only chains of its own form, and grouped reports are raised. Broken and longer versions can be held (49% and 63% of the linked ones have a corpus chain), so when they have none, the record lacks them; their form does not exclude them:
+
+| half | defect | verdicts | no line at the horizon | stopped: the corpus cannot hold it | other forms with no chain at any date |
+|---|---|---:|---:|---:|---:|
+| held-out | raf waqf | 424 | 393 | 377 | 12 |
+| held-out | wasl irsal | 618 | 305 | 36 | 235 |
+| held-out | extra narrator | 793 | 331 | 94 | 194 |
+| development | raf waqf | 422 | 367 | 352 | 14 |
+| development | wasl irsal | 632 | 291 | 23 | 218 |
+| development | extra narrator | 882 | 385 | 87 | 217 |
+
+**What T3 can and cannot distinguish here.** T3 asks whether the lines written after a critic carry the version he preferred more often than chance would. It cannot say why. When the rejected version is the one transmission would favour (raised, connected, shorter), a later record that moves away from the critic fits two readings. Either he was wrong, or he was right and later transmitters raised, connected and shortened as they passed reports on, which is the change the critics themselves expected of careless men. The placebo does not separate these: it picks versions at random, so on average it carries none of the drift toward the improved form, and a critic who prefers the unimproved form falls below it under either reading. Three things follow:
+- **Raised against stopped:** T3 is silent. Every held-out verdict preferring the stopped version has a version the grouped corpus cannot hold, so none is left once those are set aside (0 holdable). The −18 points of §7 measure the corpus, not the critics.
+- **Connected against broken:** where the critic preferred the broken version, the later record moves away from it beyond the placebo, and beyond it against the majority too (excess -12.1 [-20.0, -4.2] points held-out, -10.1 [-17.9, -2.3] development). This is the drift both readings predict; T3 cannot say whether the critics or the later record had it right.
+- **Shorter against longer:** no drift either way (longer preferred: beyond the placebo +0.4 [-4.8, +5.9]; shorter: +2.4 [-5.7, +9.1]). Here the later record neither punishes nor rewards the critics' choice.
+
+### 17.6 T3 on T2's residual
+
+The verdicts whose preferred version no counted ground favours (T2's residual: not more lines, a better grade, the special student, the townsman or the unfamiliar route, flags read as booleans), against those some ground explains. Verdicts with at least one new later line; *holdable* leaves out preferred versions the grouped corpus cannot hold, which no ground can favour because they have no lines:
+
+| labels, half | the preferred version has | verdicts | against the majority | beyond the placebo | excess | holdable: verdicts | holdable: beyond the placebo |
+|---|---|---:|---:|---:|---:|---:|---:|
+| final, held-out | no counted ground | 202 | 52% | -3.3 [-8.9, +3.1] | +0.5 [-0.4, +1.3] | 154 | +3.2 [-4.6, +11.3] |
+| final, held-out | some ground | 699 | 25% | +0.6 [-2.0, +3.0] | -2.3 [-6.3, +2.4] | 637 | +2.1 [-0.7, +4.7] |
+| final, development | no counted ground | 174 | 57% | -0.4 [-5.8, +5.4] | -0.1 [-0.8, +0.6] | 129 | +5.7 [-0.8, +13.2] |
+| final, development | some ground | 784 | 26% | +1.2 [-1.7, +4.0] | -2.4 [-6.7, +2.3] | 729 | +2.1 [-1.0, +5.1] |
+| Claude, held-out | no counted ground | 172 | 53% | -1.1 [-7.3, +5.1] | +0.2 [-1.3, +1.5] | 139 | +4.1 [-3.3, +11.4] |
+| Claude, held-out | some ground | 753 | 24% | +0.9 [-1.7, +3.4] | -3.0 [-7.0, +0.7] | 687 | +2.7 [+0.1, +5.2] |
+| Codex, held-out | no counted ground | 197 | 54% | -2.3 [-8.3, +3.6] | +0.3 [-0.9, +1.5] | 151 | +4.1 [-3.0, +11.6] |
+| Codex, held-out | some ground | 695 | 26% | +0.0 [-2.7, +2.7] | -2.5 [-6.7, +2.0] | 629 | +1.6 [-1.1, +4.3] |
+
+This is the closest the data come to asking whether the critics knew something beyond counting. If they did, the verdicts our counts cannot explain should be followed by more later agreement than chance. They are not, or not measurably: beyond the placebo +3.2 [-4.6, +11.3] points against +2.1 [-0.7, +4.7] for the explained verdicts (holdable, final, held-out). The intervals overlap, and the residual one includes zero. With the frozen residual's definition the holdable residual verdicts are +1.0 [-6.3, +8.7]. The excess column has little room to move here: more than half the residual verdicts go against the majority, so within them the placebo's minority picks are mostly the critics' own. Beyond the placebo is the informative figure.

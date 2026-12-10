@@ -340,9 +340,11 @@ ilal-fetch:
 	$(PY) -m itibar.ilal.sources
 
 ## make ilal: segment the cases, read the three label sets into tables, resolve the names, link each case to its
-## report, map the corpus chains onto the versions, run the tests on the development half, run the replication set
-## and write reports/ilal.md with figures 22-26 (D208-D216; about an hour). It reads the held-out results committed
-## in reports/ilal/tests/held_out.json and never reruns them.
+## report, map the corpus chains onto the versions, run the tests on the development half, run the replication set,
+## the post hoc analyses (D217) and write reports/ilal.md with figures 22-27 (D208-D217; about an hour). It reads the
+## committed results of the development and held-out runs (reports/ilal/tests/) and never reruns the held-out half;
+## the development rerun goes to out/ilal/tests/development/ (since D217 it differs from the committed one in T2 on
+## the pairs whose flags were numpy booleans).
 ilal:
 	$(PY) -m itibar.ilal.segment
 	$(PY) -m itibar.ilal.cases
@@ -351,17 +353,19 @@ ilal:
 	$(PY) -m itibar.ilal.link
 	$(PY) -m itibar.ilal.mapping
 	$(PY) -m itibar.ilal.tests --half development
-	cp out/ilal/tests/development/results.json reports/ilal/tests/development.json
 	$(PY) -m itibar.ilal.replication
 	cp out/ilal/tests/replication.json reports/ilal/tests/replication.json
+	$(PY) -m itibar.ilal.posthoc
 	$(PY) -m itibar.ilal.report
 
-## make ilal-check-frozen: the files the held-out run used, against the hashes committed before it
+## make ilal-check-frozen: the files the held-out run used, against the hashes committed before it (frozen.json) or a
+## change recorded after it with its decision (amended.json)
 ilal-check-frozen:
-	$(PY) -c "import hashlib, json, sys; f = json.load(open('reports/ilal/tests/frozen.json'))['sha256']; bad = [p for p, h in f.items() if hashlib.sha256(open(p, 'rb').read()).hexdigest() != h]; print('changed since the freeze:', *bad, sep='\n  ') if bad else print('all', len(f), 'files as frozen'); sys.exit(1 if bad else 0)"
+	$(PY) -m itibar.ilal.posthoc check-frozen
 
 ## make ilal-held-out: the held-out half, for reproduction only. It was run once, at commit ba83b44, and is scored
-## from that run; a rerun must match reports/ilal/tests/held_out.json and replaces nothing.
+## from that run. Reproduce it at ba83b44: on later commits the D217 flag fix changes T2 on two pairs, so the
+## comparison below reports a difference there and nowhere else. A rerun replaces nothing.
 ilal-held-out: ilal-check-frozen
 	$(PY) -m itibar.ilal.tests --half held_out
 	cmp out/ilal/tests/held_out/results.json reports/ilal/tests/held_out.json

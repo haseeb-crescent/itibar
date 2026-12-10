@@ -1,10 +1,10 @@
-"""reports/ilal.md and figures 22-26: the critics' case files, part 2 (docs/prompts/ilal.md step 9).
+"""reports/ilal.md and figures 22-27: the critics' case files, part 2 (docs/prompts/ilal.md step 9).
 
 Reads the committed results (reports/ilal/tests/{held_out,development,replication}.json), the per-test tables under
 out/ilal/tests/, and the step 3-6 outputs under out/ilal/. Scores come from the held-out run; nothing here recomputes
 a scored statistic. The post hoc section is labelled as such.
 
-    python -m itibar.ilal.report      # -> reports/ilal.md, figures/fig22-26_*
+    python -m itibar.ilal.report      # -> reports/ilal.md, figures/fig22-27_*
 """
 from __future__ import annotations
 
@@ -579,7 +579,8 @@ def t5_section(H: dict) -> str:
         table(["labels", "(a) Abū Ḥātim and Abū Zurʿa", "(b) the same report in two works",
                "(d) blamed against Taqrīb level"], rows), "",
         "- **(a)** Abū Ḥātim and Abū Zurʿa, contemporaries who answered the same questions, agree on the outcome "
-        "and preferred version in about three disputes of four, with moderate κ.",
+        "and preferred version in about three disputes of four, with moderate κ."
+        + (" About half the pairs are one joint answer recorded for each man; §17 splits them." if POST_HOC else ""),
         "- **(b)** Where two works judge the same report and pivot, they agree about three times in four. The pairs "
         "with most cases: " + "; ".join(f"{pair_name(k)} {pct(v['agreement'])} (n {v['n']})" for k, v in big)
         + ". Later critics read earlier ones (al-Dāraquṭnī knew Ibn Abī Ḥātim's book), so this is not independent "
@@ -815,6 +816,7 @@ def plain_words() -> str:
         "version. Across all such against-the-crowd verdicts, though, this is no more than what happens when the "
         "'preferred' version is picked by coin toss. The later record mostly continued whatever split existed at "
         "the critic's death. It agrees with him where he went with the majority, and not beyond.", "",
+        *(plain_direction() if POST_HOC else []),
         "What this cannot show. A critic who memorised vast numbers of routes may have known chains that were "
         "only written down later, so this is not a test of foresight. The later books are a sample of what "
         "survived, and they leave out versions stopped at a companion. And a match between the critics and Ibn "
@@ -824,22 +826,274 @@ def plain_words() -> str:
 
 
 def post_hoc(H: dict) -> str:
-    """Labelled post hoc: T3 without verdicts that prefer a stopped version (the corpus groups raised reports only)."""
+    """§17, labelled post hoc (D217): added after the held-out scores were read, from the stored outputs; nothing here
+    is scored or changes a scored number, and no model read anything for it."""
+    P = load("post_hoc")
+    return "\n".join([
+        "Everything in this section was added after the held-out run, and none of it is scored. It uses the outputs "
+        "already built (`python -m itibar.ilal.posthoc` writes [reports/ilal/tests/post_hoc.json]"
+        "(ilal/tests/post_hoc.json)), changes no scored result, and needed no model readings.", "",
+        "### 17.1 T3 without the verdicts that prefer a stopped version", "", stopped_post_hoc(), "",
+        "### 17.2 T2's residual with the route ground turned round", "", residual_post_hoc(H), "",
+        "### 17.3 T5 (a): joint and separate answers", "", t5a_post(P), "",
+        "### 17.4 Which way the critics lean", "", direction_post(P), "",
+        "### 17.5 T3 by defect and direction", "", t3_direction_post(P), "",
+        "### 17.6 T3 on T2's residual", "", t3_residual_post(P)])
+
+
+def stopped_post_hoc() -> str:
     rows = []
     for half in ("held_out", "development"):
         t = tab(half, "t3")
         if t.empty:
             continue
-        stop = stopped(t)
-        s = T.t3_stats(t, None, ~stop)
+        s = T.t3_stats(t, None, ~stopped(t))
         rows.append([half.replace("_", "-"), n(s["n"]), n(s["n_against"]), est(s["excess"], "diff"),
                      est(s["beyond_placebo"], "diff")])
     return "\n".join([
-        "Added after the held-out run, and not scored. T3 without the verdicts whose preferred version is stopped "
-        "at a companion or successor, because the grouped corpus cannot carry such a version (final labels):", "",
+        "T3 without the verdicts whose preferred version is stopped at a companion or successor, because the grouped "
+        "corpus cannot carry such a version (final labels):", "",
         table(["half", "verdicts", "against the majority", "excess", "beyond the placebo, all"], rows), "",
-        "The excess stays near zero, and neither interval excludes zero. The conclusion does not change.", "",
-        residual_post_hoc(H)])
+        "The excess stays near zero, and neither interval excludes zero. The conclusion does not change."])
+
+
+DIM_LABEL = {"raising": ("raised against stopped", "the stopped", "the raised"),
+             "connection": ("connected against broken", "the broken", "the connected"),
+             "length": ("shorter against longer", "the longer", "the shorter")}
+DEFECT_DIM = {"raf_waqf": "raising", "wasl_irsal": "connection", "extra_narrator": "length"}
+
+
+def kap(e: dict) -> str:
+    return "–" if e.get("kappa") is None else f"κ {e['kappa']:.2f}"
+
+
+def t5a_post(P: dict) -> str:
+    rows = []
+    for s in SETS:
+        for h, name in (("held_out", "held-out"), ("both", "both halves")):
+            x = P["t5a"][f"{s}:{h}"]
+            rows.append([s, name, n(x["pooled"]["n"]), pct(x["share_joint"]),
+                         f"{est(x['pooled'])}, {kap(x['pooled'])}", f"{est(x['joint'])}, {kap(x['joint'])}",
+                         f"{est(x['separate'])}, {kap(x['separate'])}"])
+    f = P["t5a"]["final:held_out"]
+    return "\n".join([
+        "Ibn Abī Ḥātim often asked his father and Abū Zurʿa together and recorded one answer for both («فقالا»), "
+        "which the labels record as a verdict for each man. Pairs whose two verdicts quote the same words are joint "
+        "answers; the rest are separate:", "",
+        table(["labels", "half", "pairs", "joint", "pooled (§9)", "joint answers", "separate answers"], rows), "",
+        f"The pooled figure counts joint answers as agreement by construction: one answer recorded twice cannot "
+        f"disagree with itself. Separate answers were likely recorded more often when the two men differed, since "
+        f"a disagreement is worth writing down twice and an agreement is not. So the separate rate, "
+        f"{pct(f['separate']['point'])} on the held-out half, understates how often they agreed, and the pooled "
+        f"{pct(f['pooled']['point'])} overstates it. The true rate lies between."])
+
+
+def dcell(e: dict, minimum: int = 10) -> str:
+    return "–" if not e or e.get("n", 0) < minimum else f"{pct(e['point'])} (n {n(e['n'])})"
+
+
+def fig27(P: dict) -> str:
+    """The critics' direction: the share of verdicts preferring the stopped, broken or longer version."""
+    dims = list(DIM_LABEL)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 3.9), gridspec_kw={"width_ratios": [1, 1.25]})
+    rows = []
+    for k, s in enumerate(SETS):
+        for i, d in enumerate(dims):
+            e = P["direction"][s]["pooled"][d]
+            rows.append({"panel": "label sets", "group": s, "dimension": d,
+                         **{x: e.get(x) for x in ("point", "lo", "hi", "n")}})
+            y = i + (k - 1) * 0.22
+            a1.plot([e["lo"], e["hi"]], [y, y], color=SET_COL[s], lw=2)
+            a1.plot([e["point"]], [y], "o", color=SET_COL[s], ms=4, label=s if i == 0 else None)
+    a1.set_yticks(range(len(dims)), [f"{DIM_LABEL[d][0]}:\nprefers {DIM_LABEL[d][1]}" for d in dims])
+    a1.set_title("All verdicts, both halves", fontsize=10, loc="left")
+    # one neutral colour and a marker per critic, so the critics are not read as the label sets of the left panel
+    critics = [("abu_hatim", "o"), ("abu_zura", "s"), ("bukhari", "^"), ("daraqutni", "D")]
+    col = F.INK2
+    for k, (c, mk) in enumerate(critics):
+        for i, d in enumerate(dims):
+            e = P["direction"]["final"]["by"][f"critic:{c}"][d]
+            rows.append({"panel": "critics (final)", "group": c, "dimension": d,
+                         **{x: e.get(x) for x in ("point", "lo", "hi", "n")}})
+            if e.get("n", 0) < 10:
+                continue
+            y = i + (k - 1.5) * 0.18
+            a2.plot([e["lo"], e["hi"]], [y, y], color=col, lw=2)
+            a2.plot([e["point"]], [y], mk, color=col, ms=4.5, label=CRITIC[c] if i == 0 else None)
+    a2.set_yticks(range(len(dims)), ["" for _ in dims])
+    a2.set_title("By critic, final labels", fontsize=10, loc="left")
+    for ax in (a1, a2):
+        ax.axvline(0.5, color=GREY, lw=1, ls="--")
+        ax.set_xlim(0, 1)
+        ax.invert_yaxis()
+        ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+        ax.legend(frameon=False, fontsize=8, loc="lower left")
+    fig.suptitle("Which way the critics lean: the share of verdicts preferring the unimproved form (post hoc)",
+                 fontsize=10, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.04, 1, 0.95))
+    return save(fig, "fig27_ilal_direction", pd.DataFrame(rows))
+
+
+def direction_post(P: dict) -> str:
+    dims = list(DIM_LABEL)
+    D = P["direction"]
+    head = ["labels", "verdicts", *[f"{DIM_LABEL[d][0]}: prefers {DIM_LABEL[d][1]}" for d in dims]]
+    rows = [[s, n(D[s]["n_verdicts"]), *[f"{est(D[s]['pooled'][d])} (n {n(D[s]['pooled'][d]['n'])})" for d in dims]]
+            for s in SETS]
+    by = D["final"]["by"]
+    br = []
+    for k in by:
+        kind, val = k.split(":", 1)
+        if kind == "critic" and max(by[k][d].get("n", 0) for d in dims) < 20:
+            continue
+        name = {"critic": lambda v: CRITIC.get(v, v), "work": lambda v: WORK.get(v, v),
+                "confidence": lambda v: v, "half": lambda v: f"{v.replace('_', '-')} half",
+                "chapter": lambda v: {"law": "law chapters", "rest": "other chapters",
+                                      "unlinked": "case not linked (no chapter)"}[v]}[kind](val)
+        br.append([kind, name, *[dcell(by[k][d]) for d in dims]])
+    f = D["final"]["pooled"]
+    moved = [d for d in dims if len({D[s]["pooled"][d]["point"] > 0.5 for s in SETS}) > 1]
+    bk = by.get("critic:bukhari", {}).get("length", {})
+    fl, ll = by["confidence:firm"], by["confidence:leaning"]
+    return "\n".join([
+        "Between two versions that differ by raising, by a connected or broken chain, or by an extra narrator, how "
+        "often the critic preferred the stopped, the broken or the longer one. A verdict counts on a dimension when "
+        "its preferred and rejected versions differ on it (a version partly stopped counts as neither raised nor "
+        "stopped), so one verdict can count on more than one. Both halves; intervals by hadith:", "",
+        table(head, rows), "",
+        f"The critics prefer the stopped version {pct(f['raising']['point'], 0)} of the time and the broken one "
+        f"{pct(f['connection']['point'], 0)}. Between a shorter and a longer chain they are close to even "
+        f"({pct(f['length']['point'], 0)} for the longer)"
+        + (f", and that answer moves between label sets: on the Claude labels the shorter is preferred slightly "
+           f"more often ({pct(D['claude']['pooled']['length']['point'])})." if "length" in moved else ".")
+        + " This fits the critics' own doctrine: a careless transmitter raises what was stopped and connects what "
+        "was broken (he takes the well-trodden path), so the fuller form is the one to suspect.", "",
+        f"![direction]({fig27(P)})", "",
+        "By critic (at least 20 verdicts on some dimension), work, stated confidence, chapter and half, final "
+        "labels; cells with fewer than 10 verdicts are left out:", "",
+        table(["by", "", *[f"prefers {DIM_LABEL[d][1]}" for d in dims]], br), "",
+        f"al-Bukhārī is the exception on length: he preferred the longer chain in {pct(bk.get('point'), 0)} of "
+        f"{n(bk.get('n', 0))} verdicts. Leaning verdicts go further toward the broken and the longer version than "
+        f"firm ones ({pct(ll['connection']['point'], 0)} against {pct(fl['connection']['point'], 0)}, and "
+        f"{pct(ll['length']['point'], 0)} against {pct(fl['length']['point'], 0)}). Law and the other chapters "
+        f"are alike, except that law verdicts prefer the stopped version somewhat more often "
+        f"({pct(by['chapter:law']['raising']['point'], 0)} against {pct(by['chapter:rest']['raising']['point'], 0)})."])
+
+
+def t3_direction_post(P: dict) -> str:
+    X = P["t3_direction"]
+    counts, tabs = [], {}
+    for half in ("held_out", "development"):
+        rows = []
+        for defect, dim in DEFECT_DIM.items():
+            x = X[half][defect]
+            counts.append([half.replace("_", "-"), defect.replace("_", " "), n(x["verdicts"]),
+                           n(x["no_horizon_line"]), n(x["cannot_hold"]), n(x["no_chain_other_form"])])
+            for key, lab in (("all", "all"), ("unimproved", DIM_LABEL[dim][1]), ("improved", DIM_LABEL[dim][2])):
+                a, h = x[key], x[f"{key}_holdable"]
+                rows.append([defect.replace("_", " "), lab, n(a.get("n", 0)), est(a.get("beyond_placebo"), "diff"),
+                             n(a.get("n_against", 0)), est(a.get("excess"), "diff"), n(h.get("n", 0)),
+                             est(h.get("beyond_placebo"), "diff")])
+        tabs[half] = rows
+    hd = ["defect", "the critic preferred", "verdicts", "beyond the placebo", "against the majority", "excess",
+          "holdable: verdicts", "holdable: beyond the placebo"]
+    w = X["held_out"]["wasl_irsal"]["unimproved"]["excess"]
+    wd = X["development"]["wasl_irsal"]["unimproved"]["excess"]
+    r = X["held_out"]["raf_waqf"]
+    e = X["held_out"]["extra_narrator"]
+    return "\n".join([
+        "The verdicts naming each defect, split by whether the critic preferred the unimproved form (stopped, broken, "
+        "longer) or the improved one (raised, connected, shorter); `all` includes the few where the versions do "
+        "not differ that way. *Holdable* leaves out the preferred versions the grouped corpus "
+        "cannot hold. Verdicts with at least one new later line, final labels. Held-out half:", "",
+        table(hd, tabs["held_out"]), "", "Development half:", "", table(hd, tabs["development"]), "",
+        "Preferred versions with no line at the critic's horizon, all verdicts naming the defect. A stopped version "
+        "never has a grouped chain: D211 gives it only chains of its own form, and grouped reports are raised. "
+        "Broken and longer versions can be held (49% and 63% of the linked ones have a corpus chain), so when they "
+        "have none, the record lacks them; their form does not exclude them:", "",
+        table(["half", "defect", "verdicts", "no line at the horizon", "stopped: the corpus cannot hold it",
+               "other forms with no chain at any date"], counts), "",
+        "**What T3 can and cannot distinguish here.** T3 asks whether the lines written after a critic carry the "
+        "version he preferred more often than chance would. It cannot say why. When the rejected version is the "
+        "one transmission would favour (raised, connected, shorter), a later record that moves away from the "
+        "critic fits two readings. Either he was wrong, or he was right and later transmitters raised, connected "
+        "and shortened as they passed reports on, which is the change the critics themselves expected of careless "
+        "men. The placebo does not separate these: it picks versions at random, so on average it carries none of "
+        "the drift toward the improved form, and a critic who prefers the unimproved form falls below it under "
+        "either reading. Three things follow:",
+        f"- **Raised against stopped:** T3 is silent. Every held-out verdict preferring the stopped version has a "
+        f"version the grouped corpus cannot hold, so none is left once those are set aside "
+        f"({n(r['unimproved_holdable'].get('n', 0))} holdable). The −18 points of §7 measure the corpus, not "
+        "the critics.",
+        f"- **Connected against broken:** where the critic preferred the broken version, the later record moves "
+        f"away from it beyond the placebo, and beyond it against the majority too (excess {est(w, 'diff')} points "
+        f"held-out, {est(wd, 'diff')} development). This is the drift both readings predict; T3 cannot say whether "
+        "the critics or the later record had it right.",
+        f"- **Shorter against longer:** no drift either way (longer preferred: beyond the placebo "
+        f"{est(e['unimproved'].get('beyond_placebo'), 'diff')}; shorter: {est(e['improved'].get('beyond_placebo'), 'diff')}). "
+        "Here the later record neither punishes nor rewards the critics' choice."])
+
+
+def t3_residual_post(P: dict) -> str:
+    X = P["t3_residual"]
+    rows = []
+    for key, name in (("final:held_out", "final, held-out"), ("final:development", "final, development"),
+                      ("claude:held_out", "Claude, held-out"), ("codex:held_out", "Codex, held-out")):
+        if key not in X:
+            continue
+        x = X[key]["fixed"]
+        for g, lab in (("residual", "no counted ground"), ("explained", "some ground")):
+            a, h = x[g], x[f"{g}_holdable"]
+            share = x[f"against_share_{g}"]
+            rows.append([name, lab, n(a.get("n", 0)), pct(share, 0), est(a.get("beyond_placebo"), "diff"),
+                         est(a.get("excess"), "diff"), n(h.get("n", 0)), est(h.get("beyond_placebo"), "diff")])
+    fz = X["final:held_out"]["frozen"]
+    fx = X["final:held_out"]["fixed"]
+    return "\n".join([
+        "The verdicts whose preferred version no counted ground favours (T2's residual: not more lines, a better "
+        "grade, the special student, the townsman or the unfamiliar route, flags read as booleans), against those "
+        "some ground explains. Verdicts with at least one new later line; *holdable* leaves out preferred versions "
+        "the grouped corpus cannot hold, which no ground can favour because they have no lines:", "",
+        table(["labels, half", "the preferred version has", "verdicts", "against the majority", "beyond the placebo",
+               "excess", "holdable: verdicts", "holdable: beyond the placebo"], rows), "",
+        "This is the closest the data come to asking whether the critics knew something beyond counting. If they "
+        "did, the verdicts our counts cannot explain should be followed by more later agreement than chance. They "
+        f"are not, or not measurably: beyond the placebo {est(fx['residual_holdable']['beyond_placebo'], 'diff')} "
+        f"points against {est(fx['explained_holdable']['beyond_placebo'], 'diff')} for the explained verdicts "
+        "(holdable, final, held-out). The intervals overlap, and the residual one includes zero. With the frozen "
+        f"residual's definition the holdable residual verdicts are "
+        f"{est(fz['residual_holdable']['beyond_placebo'], 'diff')}. The "
+        "excess column has little room to move here: more than half the residual verdicts go against the "
+        "majority, so within them the placebo's minority picks are mostly the critics' own. Beyond the placebo is "
+        "the informative figure."])
+
+
+def plain_direction() -> list[str]:
+    """The post hoc direction finding and the T3 split, worked through tk:0081, for the plain-words section."""
+    P = load("post_hoc")
+    f = P["direction"]["final"]["pooled"]
+    X = P["t3_direction"]["held_out"]
+    w = X["wasl_irsal"]["unimproved"]
+    e = X["extra_narrator"]["unimproved"]
+    return [
+        "*Added after the scored run (§17).* **Which way did they lean?** When two versions differed only in "
+        f"whether the report was raised to the Prophet or stopped at a companion, the critics chose the stopped "
+        f"one {pct(f['raising']['point'], 0)} of the time. When one chain was connected and the other broken, they "
+        f"chose the broken one {pct(f['connection']['point'], 0)} of the time. They suspected the fuller, "
+        "neater version, because a careless transmitter tends to tidy a report up. Take al-Tirmidhī's case 81. "
+        "Wuhayb transmitted a report with an unnamed man in the chain; Mālik and others had it without him. "
+        "al-Bukhārī leaned toward Wuhayb's longer chain. When he died, one independent line carried it against "
+        "seven. All sixteen lines written later carry the shorter chain. So the later record moved away from him. "
+        "But that is what we would see if he was wrong, and also what we would see if he was right and later "
+        "transmitters dropped the unnamed man as they went. The later record cannot tell those apart.", "",
+        "Splitting T3 by direction shows where this matters. Where a critic preferred a broken chain over a "
+        f"connected one, later lines moved away from his choice by more than chance would ("
+        f"{abs(100 * w['beyond_placebo']['point']):.0f} points). That is the tidying both readings expect. Where he preferred a longer chain, as al-Bukhārī did "
+        "here, there is no pattern across cases ("
+        + ("within a point of chance" if abs(e['beyond_placebo']['point']) < 0.01
+           else f"{pts(e['beyond_placebo']['point'], 0)} points against chance") + "), so case 81 is one "
+        "case, not a trend. For stopped versions the corpus is silent: it only records reports raised to the "
+        "Prophet.", ""]
 
 
 def residual_post_hoc(H: dict) -> str:
@@ -848,10 +1102,10 @@ def residual_post_hoc(H: dict) -> str:
     if t.empty:
         return ""
     f = lambda c: t[c].to_numpy(float)
-    tp = t["p_trodden"].map(lambda x: x is True).to_numpy()
-    tr = t["r_trodden"].map(lambda x: x is True).to_numpy()
-    cp = t["p_city"].map(lambda x: x is True).to_numpy()
-    cr = t["r_city"].map(lambda x: x is True).to_numpy()
+    tp = t["p_trodden"].map(T.flag).to_numpy(bool)
+    tr = t["r_trodden"].map(T.flag).to_numpy(bool)
+    cp = t["p_city"].map(T.flag).to_numpy(bool)
+    cr = t["r_city"].map(T.flag).to_numpy(bool)
     base = (f("p_h") > f("r_h")) | (np.nan_to_num(f("p_grade"), nan=99) < np.nan_to_num(f("r_grade"), nan=99)) | \
            (np.nan_to_num(f("p_special"), nan=-1) > np.nan_to_num(f("r_special"), nan=-1)) | (cp & ~cr)
     b = T.Boot(t["key"])
@@ -868,8 +1122,9 @@ def residual_post_hoc(H: dict) -> str:
                ["left out", est(e["none"])]]), "",
         f"The direction moves the residual by {gap:.1f} points; about a quarter of choices stay unexplained either "
         "way. The frozen row is the stored one"
-        + (f": in {odd} pairs the frozen code read a route flag held as a numpy boolean as unflagged (it tests "
-           "`x is True`), which the stored table no longer shows." if odd else ".")])
+        + (f": in {odd} pairs the frozen code read a route or townsman flag held as a numpy boolean as unflagged "
+           "(it tested `x is True`), which the stored table no longer shows. `tests.py` now reads both kinds "
+           "(D217); the held-out results stay as stored." if odd else ".")])
 
 
 def build() -> str:
@@ -918,7 +1173,7 @@ def build() -> str:
         "Steps 3-9 are code. One step needed a model to read Arabic: the 50-link gold (step 4), read once by Claude "
         "(claude-opus-5-5) in this session, 50 readings, recorded in `labels/ilal/link_gold.jsonl`. No subagent "
         "was used, and nothing was re-read. T7's encoding was read from an English summary, not from Arabic.", "",
-        "    make ilal          # names, links, mapping, the tests on both halves, the replication set, this report",
+        "    make ilal          # names, links, mapping, the development tests, the replication set, this report",
         "", "Outputs: `out/ilal/` (`cases`, `versions`, `verdicts`, `names`, `links`, `version_chains`, `tests/`); "
         f"DECISIONS D208-{'D217' if POST_HOC else 'D216'}.", ""]
     if POST_HOC:

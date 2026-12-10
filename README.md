@@ -1273,9 +1273,11 @@ tests them against the transmission record.
   (`labels/ilal/replication/`; the rest wait for their PDFs). The code was frozen (`reports/ilal/tests/frozen.json`)
   and run **once** on the held-out half (ba83b44); scores come from that run.
 - `make ilal` builds everything from the cases to the report on the development half and writes `reports/ilal.md`
-  with figures 22–26; it reads the committed held-out results and never reruns them. `make ilal-check-frozen` checks
-  the frozen files; `make ilal-held-out` reruns the held-out half for reproduction only and compares it with the
-  committed result.
+  with figures 22–27; it reads the committed held-out results and never reruns them. Section 17 of the report and
+  figure 27 are post hoc (D217): joint and separate answers in T5 (a), which way the critics lean, T3 by defect and
+  direction, and T3 on T2's residual. `make ilal-check-frozen` checks the frozen files (one fix since the freeze,
+  recorded in `reports/ilal/tests/amended.json`); `make ilal-held-out` reruns the held-out half for reproduction
+  only and compares it with the committed result.
 
 ## Outputs
 

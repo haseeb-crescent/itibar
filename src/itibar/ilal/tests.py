@@ -111,6 +111,12 @@ class Boot:
         return self.est(lambda S: S[:, 0] / S[:, 1], [num, den], int(m.sum()) if n is None else n)
 
 
+def flag(x) -> bool:
+    """A stored yes/no that may be missing: True for Python and numpy booleans alike (D217: `x is True` missed the
+    numpy ones)."""
+    return x is not None and not (isinstance(x, float) and math.isnan(x)) and bool(x)
+
+
 def minority(e: Est):
     """The whole interval below 50%; False when it is wholly above."""
     return None if not e.ok else True if e.hi < 0.5 else False if e.lo > 0.5 else None
@@ -628,10 +634,10 @@ def t2(d: Data, v: pd.DataFrame, opt: Opt = BASE) -> tuple[pd.DataFrame, dict]:
     rate(gp < gr, np.isfinite(gp) & np.isfinite(gr) & (gp != gr), "better_grade")
     sp, sr = t["p_special"].to_numpy(float), t["r_special"].to_numpy(float)
     rate(sp > sr, np.isfinite(sp) & np.isfinite(sr) & (sp != sr), "special_student")
-    tp, tr = t["p_trodden"].map(lambda x: x is True).to_numpy(), t["r_trodden"].map(lambda x: x is True).to_numpy()
+    tp, tr = t["p_trodden"].map(flag).to_numpy(bool), t["r_trodden"].map(flag).to_numpy(bool)
     known = t["p_trodden"].notna().to_numpy() & t["r_trodden"].notna().to_numpy()
     rate(~tp & tr, known & (tp != tr), "unfamiliar_route")
-    cp_, cr = t["p_city"].map(lambda x: x is True).to_numpy(), t["r_city"].map(lambda x: x is True).to_numpy()
+    cp_, cr = t["p_city"].map(flag).to_numpy(bool), t["r_city"].map(flag).to_numpy(bool)
     rate(cp_ & ~cr, t["p_city"].notna().to_numpy() & t["r_city"].notna().to_numpy() & (cp_ != cr), "townsman")
     # what no counted feature explains: more lines, a better grade, the special student, the townsman, the familiar route
     favour = (hp > hr) | (np.nan_to_num(gp, nan=99) < np.nan_to_num(gr, nan=99)) | \
@@ -653,8 +659,8 @@ def t2_model(t: pd.DataFrame) -> dict:
         f = {"lines": np.log1p(t[f"{pre}_h"].to_numpy(float)),
              "grade": -t[f"{pre}_grade"].to_numpy(float),
              "special": t[f"{pre}_special"].to_numpy(float),
-             "trodden": t[f"{pre}_trodden"].map(lambda x: 1.0 if x is True else 0.0).to_numpy(),
-             "city": t[f"{pre}_city"].map(lambda x: 1.0 if x is True else 0.0).to_numpy()}
+             "trodden": t[f"{pre}_trodden"].map(lambda x: 1.0 if flag(x) else 0.0).to_numpy(),
+             "city": t[f"{pre}_city"].map(lambda x: 1.0 if flag(x) else 0.0).to_numpy()}
         for fm in FORMS:
             f[fm] = t[f"{pre}_form"].map(lambda x: 1.0 if fm in x else 0.0).to_numpy()
         return pd.DataFrame(f)

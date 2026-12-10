@@ -2899,21 +2899,47 @@ The other studies are listed as waiting, with the PDFs Haseeb must supply (the u
 - reading the open PDFs (JAIS, ORA) through the browser pane's viewer: its text cannot be extracted, and a
   screenshot reading of a 99-page article is not reliable enough for page-referenced quotes.
 
-**D217. Post hoc, after the held-out run** (`itibar.ilal.report`, `POST_HOC`; reports/ilal.md §17). Two analyses were
-added after the scores were read. Neither is scored, and neither changes a scored number.
+**D217. Post hoc, after the held-out run** (`itibar.ilal.posthoc`, `itibar.ilal.report` with `POST_HOC`;
+reports/ilal.md §17; `reports/ilal/tests/post_hoc.json`). Everything here was added after the held-out scores were
+read. None of it is scored or changes a scored number. It reads only the outputs already built, and no model read
+anything for it. `POST_HOC = False` in the report module gives the report as it stood at the results commit.
 - **T3 without verdicts that prefer a stopped version.** The grouped corpus holds reports raised to the Prophet, and
-  the mapping gives a stopped version only chains of its own form (D211). So a version stopped at a companion or a
-  successor has no grouped line at any date: none of the 507 held-out verdicts preferring one has a line at the
-  critic's horizon. Dropping them leaves the excess near zero (held-out +1.3 points [−2.9, +5.5]).
+  the mapping gives a stopped version only chains of its own form (D211). So a stopped version has no grouped chain
+  at any date: none of the 507 held-out verdicts preferring one has a line at the critic's horizon. Dropping them
+  leaves the excess near zero (held-out +1.3 points [−2.9, +5.5]).
 - **T2's residual with the route ground turned round.** The frozen residual counts the familiar route as a ground for
   the preferred version, the opposite of the pick beside it (`unfamiliar_route`). With the unfamiliar route the
-  residual is 25.4% instead of 28.8%. The frozen code also read two pairs' route flags, held as numpy booleans, as
-  unflagged (`x is True`); the stored table no longer shows the difference.
-
-The frozen files are unchanged (`make ilal-check-frozen`). `POST_HOC = False` in the report module gives the report
-as it stood at the results commit.
+  residual is 25.4% instead of 28.8%.
+- **T5 (a) split.** Ibn Abī Ḥātim often records one joint answer («فقالا») as a verdict for each man. Pairs whose two
+  verdicts quote the same words are joint answers (48% of held-out pairs), and they agree by construction. Separate
+  answers agree in 51% (κ 0.30). The pooled 74% sits between, and so does the true rate: separate answers were
+  likely recorded more often when the two men differed.
+- **Which way the critics lean** (figure 27). These are verdicts between versions that differ by raising, by a
+  connected or broken chain, or by an extra narrator, on both halves. A version partly stopped counts as neither
+  raised nor stopped. The critics prefer the stopped version in 87% and the broken one in 65%. On length they are
+  near even (54% for the longer), and that answer moves between label sets (Claude 47.5%). al-Bukhārī prefers the
+  shorter chain.
+- **T3 by defect and direction.** T3 cannot speak to the stopped preferences: every held-out verdict preferring the
+  stopped version names a version the grouped corpus cannot hold. Where the critic preferred the broken chain, the
+  later record moves away beyond the placebo (excess −12.1 points held-out, −10.1 development). Both "the critic was
+  wrong" and "transmission connected what was broken" predict this. T3 cannot tell them apart, and the report says
+  so. On length there is no drift. Broken and longer versions can be held (49% and 63% of linked ones have a corpus
+  chain), so only the stopped forms count as ones the corpus cannot hold.
+- **T3 on T2's residual.** Verdicts no counted ground explains are not followed by more later agreement than those
+  some ground explains (holdable, held-out: +3.2 [−4.6, +11.3] against +2.1 [−0.7, +4.7] points beyond the
+  placebo). Within the residual, over half go against the majority. The placebo's minority picks there are mostly
+  the critics' own, so the excess has little room to move, and beyond the placebo is the figure to read.
+- **The route flags.** The frozen code tested `x is True`, which reads a numpy boolean as false. Two held-out pairs
+  on the final labels lost a route or townsman flag that way. `tests.py` now reads both kinds (`flag()`). This is the
+  only change to a frozen file. It is recorded in `reports/ilal/tests/amended.json` with its new hash, and
+  `make ilal-check-frozen` accepts a frozen file only at its frozen hash or at the hash recorded there. The held-out
+  results stay as stored. A rerun on later commits would differ in T2's picks, residual and model on those pairs only.
 
 *Alternatives:*
-- fixing the residual in `tests.py`: that file is frozen, and the held-out half is never rerun;
-- leaving both out: the stopped-version effect is the largest single pattern in the by-defect table, and a reader
-  would ask.
+- fixing the residual inside the stored results: the held-out half is never rerun;
+- leaving the post hoc analyses out: the stopped-version effect is the largest pattern in the by-defect table, and
+  the joint answers inflate a figure in §9, so a reader would ask;
+- treating broken versions as ones the corpus cannot hold, like stopped ones: about half of them have corpus
+  chains, so their absence is the record's, not their form's;
+- the excess as the measure for the residual verdicts: within a set that is mostly against the majority it compares
+  the critics' picks with themselves.
