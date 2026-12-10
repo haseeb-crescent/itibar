@@ -2667,3 +2667,95 @@ without its newline: `0c7980d5eb51529774f8bc079afdf30703fabc1dd1096e6e7af6d7bab9
 For each case, key HMAC-SHA-256 with those 64 ASCII characters and use the case ID as the message. An even first
 byte puts Claude in A. An odd first byte puts Codex in A. The seed is disclosed in the agreement report after
 the blinded readings are complete.
+
+## The critics' case files, part 2: linking, mapping and the tests (`docs/prompts/ilal.md` steps 3–9; D208–)
+
+**D208. The label sets as tables, three of them** (`itibar.ilal.cases`; `out/ilal/{cases,versions,verdicts}`). The
+labels are flattened as their readers left them, with no corpus read: one row per case, per version and per verdict,
+with the case's page and each verdict's critic and death year (`config/ilal.yaml` `critics`). Every step from here
+runs on three label sets, by the user's ruling (2026-12-10): the final, adjudicated labels are the headline, and
+Claude's and Codex's own labels are run beside them as a robustness variant, reported side by side. A verdict whose
+`by` is `other`, `unnamed` or `none` is kept but read as no critic's. Final labels: 7,898 cases (7,737 of kind
+`case`), 25,192 versions and 11,773 verdicts. *Alternatives:* the final labels alone, with the families' agreement
+as the only check (an answer that moves between label sets would not be seen); pooling the three (a case read three
+times would count three times).
+
+**D209. Resolving the quoted names** (step 3; `itibar.ilal.names`). Each name a case quotes is resolved jointly
+with the other names of its dispute, by the decoder of the supplemental chains (`itibar.chain_decode`, D188) on a
+tree: the pivot at the root, the carriers below him as his students, the route above him as his teachers. Each
+teacher-student step is scored from the corpus's chains, the two dictionaries' cited lists (`out/identity`), death
+years, generations and places. Three ʿilal additions:
+- how the corpus writes the name (`hadith_rawis` spans): «الزهري» is Ibn Shihāb in most chains that write it so;
+- the case's companion is resolved among companions only;
+- a carrier or pivot born after the critic died is all but excluded.
+
+Bands are the supplemental parser's: high at a margin of 3, medium at 1.5 (`config/audit_external.yaml`). A man named
+twice in a row in a route («أبو قلابة … أبي قلابة») is one man, not his own teacher. A form known only from how the
+chains write it needs three uses and a fifth of the form's uses before it is a candidate (one mis-tagged span had
+made Ibn Abī Ghaniyya into Sufyān b. ʿUyayna).
+
+The check: 3,000 corpus chains drawn by a keyed hash (seed 20261210), withheld from the decoder's adjacencies and the
+usage counts, read back as the corpus writes their names and shaped as a version (5,411 names). High: 90.7% of the
+names, 98.7% right. Medium: 3.5%, 84.8% right. By role, high precision is 98.2% (pivot), 98.6% (carrier) and 98.8%
+(route).
+
+On the labels, final set, personal names: pivot high 96.8%, medium 0.9%; carrier 89.7%, 2.7%; route 87.8%, 4.3%;
+companion 93.3%, 4.5%; blamed 76.9%, 5.9%. Claude's labels resolve 90.3% high, Codex's 88.1%. Collective and unnamed
+carriers («أصحاب شعبة», «رجل») stay text, with the reason. *Alternatives:*
+- the narrator index alone, name by name (the short forms «أبو إسحاق», «قبيصة» are ambiguous without the tree);
+- the usage share alone (a name the corpus seldom writes so would never resolve);
+- a model reading of the ambiguous names (not needed: the unresolved are mostly collective, unnamed or rare
+  relatives, and no name was read by a model).
+
+**D210. Linking a case to its report, and the gold** (step 4; `itibar.ilal.link`). A case is linked to a meaning
+group and a companion (the network's unit K) from two kinds of evidence, both kept with the link:
+- the chain: the resolved pivot in the group's chains, and whether he hands the hadith on from a teacher a version
+  names; the case's companion at a chain's top; the share of the versions' men the chains contain;
+- the words: 3a's comparison layer. The case's opening and its whole text, without the critics' own vocabulary
+  (words in 2% of the cases and three times commoner there than in the versions), are scored against each candidate
+  group by the best single version (the share of their idf weight one version holds, and Dice). The best single
+  version, not a group's vocabulary as a whole, which favoured the largest groups.
+
+Candidates are the groups holding the pivot (else the two rarest named men together) and the 30 groups richest in
+the case's rarest words. The score is a weighted sum (`link.weights`). The margin over the second sets the band:
+- `high`: a margin of 1.0, a strong chain (the pivot handing it on from a named teacher, or the pivot and the
+  companion, or two of the versions' men) and the words;
+- `medium`: a margin of 0.4, with a strong chain, or a weak chain and the words, or the words alone with one version
+  close by Dice (0.6);
+- else `ambiguous`, kept but not used.
+
+The pivot alone is never enough: a prolific man is in thousands of groups. The unit's companion is the case's when
+the group's chains reach him at the top. When the case names none, it is the companion the chains through the pivot
+reach most. When the case names one the chains do not reach, the unit is left open: the gold found the fallback wrong
+there (al-Barāʾ's «الولد للفراش» was put under ʿĀʾisha).
+
+al-Tirmidhī's editors number paragraphs, so one discussion can run over several numbers: tk:0232–0235 are al-Bukhārī's
+answer about the Khathʿamiyya hadith asked at the end of tk:0231, whose own link is another hadith. A run of
+consecutive tk cases with no opening of their own, each beginning with a word that carries on («قلت له», «قال»,
+«وروي», «الصحيح» …), is linked as one. When its members' own high and medium links name one group, the members
+without a link take it, at medium, with the reason `run` (4 cases in the final labels). The case before a run is not
+part of it.
+
+The split (D192) is drawn here: by the final labels' linked group (high or medium), else by the case itself. The same
+case is in the same half in every label set.
+
+Final labels, cases of kind `case`: high 5,384, medium 1,514 (4 by a run), ambiguous 806, below the score 22, no
+evidence 11. Halves: 3,956 development, 3,942 held out. By work, linked high or medium:
+- al-Dāraquṭnī's ʿIlal: 3,790 of 4,125;
+- the Tatabbuʿ: 174 of 203;
+- Ibn Abī Ḥātim: 2,425 of 2,805;
+- al-Tirmidhī's ʿIlal al-kabīr: 509 of 604.
+
+The gold: 50 high and medium links of the final labels, drawn by keyed SHA-256 (`itibar:ilal-link-gold:v1:`) in
+proportion to the works, at least five from each. Each was read once by Claude (claude-opus-5-5) in this session:
+**50 model readings**, no subagent. Each case's text was read against the linked group's versions and chains
+(`labels/ilal/link_gold.jsonl`). Results:
+- right group: 49 of 50, all 38 high and 11 of 12 medium;
+- right group and companion: 47 of 50. The one wrong group is the cress hadith (iah:2391), linked to «لكل داء
+  دواء». The two wrong companions are the fallback above, since changed.
+
+*Alternatives:*
+- the words alone (3a's clusters): a case often quotes two words of the hadith;
+- the pivot and companion alone: the most prolific pivots are in thousands of groups;
+- a model reading of every ambiguous link (806, about 10%): not done, since the tests read only high and medium
+  links and the brief asks that nothing be re-read; the count is reported instead.
