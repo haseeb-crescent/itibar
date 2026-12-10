@@ -4,29 +4,29 @@ The two witnesses, edition metadata and page IDs are in [identity/source](../ide
 
 ## Dictionary coverage and linking
 
-- **jarh** has 871 kunya, 16,921 names, 23 women kunya. Resolved 12,699 distinct teacher–student edges and 0 of 0 index redirects.
-  List mention outcomes are {'multiple_candidates': 8127, 'name': 12971, 'no_candidate': 16567, 'reciprocal': 160}.
-  The numbering scan flags 271 gaps and 46 repeated numbers. The individual numbers are in `out/identity/coverage.json`.
-- **tahdhib** has 6 errata, 1,722 kunya, 7,802 names, 604 nickname, 271 nisba, 182 women, 128 women kunya. Resolved 41,729 distinct teacher–student edges and 890 of 2,621 index redirects.
-  List mention outcomes are {'multiple_candidates': 6232, 'name': 50632, 'no_candidate': 93782, 'reciprocal': 1640}.
-  The numbering scan flags 50 gaps and 94 repeated numbers. The individual numbers are in `out/identity/coverage.json`.
+- **jarh** has 878 kunya, 17,042 names, 23 women kunya. Resolved 12,981 distinct teacher–student edges and 0 of 0 index redirects.
+  List mention outcomes are {'multiple_candidates': 8258, 'name': 13262, 'no_candidate': 16653, 'reciprocal': 164}.
+  The numbering scan flags 143 gaps and 46 repeated numbers. The individual numbers are in `out/identity/coverage.json`.
+- **tahdhib** has 6 errata, 1,722 kunya, 8,340 names, 604 nickname, 271 nisba, 182 women, 129 women kunya. Resolved 48,766 distinct teacher–student edges and 972 of 2,621 index redirects.
+  List mention outcomes are {'multiple_candidates': 6666, 'name': 59536, 'no_candidate': 94392, 'reciprocal': 1988}.
+  The numbering scan flags 45 gaps and 625 repeated numbers. The individual numbers are in `out/identity/coverage.json`.
 
 | Source generation | High-confidence IDs | High-confidence chain positions | Medium IDs | Unresolved IDs |
 | --- | --- | --- | --- | --- |
-| all | 6,342 / 49,840 (12.7%) | 2,131,529 / 4,345,807 (49.0%) | 5,156 | 38,342 |
-| 0 | 708 / 8,139 (8.7%) | 5,146 / 46,378 (11.1%) | 781 | 6,650 |
-| 1 | 530 / 2,365 (22.4%) | 406,887 / 576,528 (70.6%) | 509 | 1,326 |
-| 2 | 225 / 693 (32.5%) | 65,204 / 110,844 (58.8%) | 165 | 303 |
-| 3 | 866 / 2,949 (29.4%) | 197,368 / 388,298 (50.8%) | 633 | 1,450 |
-| 4 | 365 / 1,213 (30.1%) | 168,781 / 214,837 (78.6%) | 246 | 602 |
-| 5 | 330 / 1,231 (26.8%) | 161,611 / 220,624 (73.3%) | 208 | 693 |
-| 6 | 818 / 2,585 (31.6%) | 108,608 / 200,374 (54.2%) | 641 | 1,126 |
-| 7 | 682 / 2,216 (30.8%) | 244,616 / 318,744 (76.7%) | 500 | 1,034 |
-| 8 | 429 / 1,789 (24.0%) | 122,262 / 226,553 (54.0%) | 340 | 1,020 |
-| 9 | 493 / 1,966 (25.1%) | 238,467 / 335,745 (71.0%) | 337 | 1,136 |
-| 10 | 614 / 3,147 (19.5%) | 309,151 / 402,822 (76.7%) | 422 | 2,111 |
-| 11 | 227 / 2,489 (9.1%) | 88,149 / 174,154 (50.6%) | 206 | 2,056 |
-| 12 | 44 / 2,923 (1.5%) | 14,997 / 192,251 (7.8%) | 68 | 2,811 |
+| all | 6,659 / 49,840 (13.4%) | 2,309,110 / 4,345,807 (53.1%) | 5,061 | 38,120 |
+| 0 | 715 / 8,139 (8.8%) | 5,259 / 46,378 (11.3%) | 785 | 6,639 |
+| 1 | 549 / 2,365 (23.2%) | 424,158 / 576,528 (73.6%) | 510 | 1,306 |
+| 2 | 230 / 693 (33.2%) | 69,472 / 110,844 (62.7%) | 163 | 300 |
+| 3 | 895 / 2,949 (30.3%) | 197,412 / 388,298 (50.8%) | 626 | 1,428 |
+| 4 | 390 / 1,213 (32.2%) | 183,942 / 214,837 (85.6%) | 240 | 583 |
+| 5 | 341 / 1,231 (27.7%) | 166,850 / 220,624 (75.6%) | 210 | 680 |
+| 6 | 857 / 2,585 (33.2%) | 131,686 / 200,374 (65.7%) | 629 | 1,099 |
+| 7 | 712 / 2,216 (32.1%) | 247,306 / 318,744 (77.6%) | 488 | 1,016 |
+| 8 | 464 / 1,789 (25.9%) | 165,882 / 226,553 (73.2%) | 324 | 1,001 |
+| 9 | 530 / 1,966 (27.0%) | 275,016 / 335,745 (81.9%) | 317 | 1,119 |
+| 10 | 671 / 3,147 (21.3%) | 328,473 / 402,822 (81.5%) | 404 | 2,072 |
+| 11 | 247 / 2,489 (9.9%) | 97,595 / 174,154 (56.0%) | 198 | 2,044 |
+| 12 | 47 / 2,923 (1.6%) | 15,777 / 192,251 (8.2%) | 66 | 2,810 |
 | 13 | 4 / 2,621 (0.2%) | 195 / 164,620 (0.1%) | 27 | 2,590 |
 | 14 | 0 / 1,621 (0.0%) | 0 / 109,001 (0.0%) | 13 | 1,608 |
 | 15 | 0 / 1,612 (0.0%) | 0 / 142,113 (0.0%) | 12 | 1,600 |
@@ -34,7 +34,7 @@ The two witnesses, edition metadata and page IDs are in [identity/source](../ide
 | 17 | 1 / 1,088 (0.1%) | 3 / 95,881 (0.0%) | 9 | 1,078 |
 | 18 | 1 / 935 (0.1%) | 22 / 73,088 (0.0%) | 5 | 929 |
 | 19 | 1 / 767 (0.1%) | 59 / 116,583 (0.1%) | 6 | 760 |
-| 20 | 0 / 830 (0.0%) | 0 / 11,861 (0.0%) | 2 | 828 |
+| 20 | 0 / 830 (0.0%) | 0 / 11,861 (0.0%) | 3 | 827 |
 | 21 | 0 / 681 (0.0%) | 0 / 40,763 (0.0%) | 2 | 679 |
 | 22 | 1 / 1,175 (0.1%) | 1 / 38,341 (0.0%) | 11 | 1,163 |
 | 23 | 1 / 419 (0.2%) | 0 / 8,247 (0.0%) | 1 | 417 |
@@ -54,9 +54,11 @@ The two witnesses, edition metadata and page IDs are in [identity/source](../ide
 | 37 | 0 / 8 (0.0%) | 0 / 45 (0.0%) | 0 | 8 |
 | 38 | 0 / 1 (0.0%) | 0 / 3 (0.0%) | 0 | 1 |
 
-D198 link precision was 197 / 200 (98.5%). The 95% bar **passed**.
+D198 link precision was 198 / 200 (99.0%). The 95% bar **passed**.
 
-Hand-checked segmentation and page fixtures cover Tahdhīb names, kunyas, nisbas, nicknames, women's kunyas and errata, and Jarḥ transmission lists and critical quotations. These are regression checks. The coverage denominators include linked and unlinked corpus narrators, with the explicit placeholder IDs excluded. Gaps include genuine parser omissions. For example, the Jarḥ body prints entry 1754 with a three-part marginal reference that this build skips. Shamela's separate footnote field is preserved. Inline editorial margins in Shamela's body still need a pass. [Jarḥ, 2/440](https://shamela.ws/book/2170/845).
+Hand-checked segmentation and page fixtures cover Tahdhīb names, kunyas, nisbas, nicknames, women's kunyas and errata, and Jarḥ transmission lists and critical quotations. These are regression checks. The coverage denominators include linked and unlinked corpus narrators, with the explicit placeholder IDs excluded. The parser now reads the Tahdhīb's numbering reset and dotted headings, preserves the printed numbers, and handles three-part Jarḥ margin references, inline editorial margins and wrapped transmission formulas. Numbering gaps can reflect printed anomalies, so the gap counts are not counts of biographies lost. [Tahdhīb, 18/25](https://shamela.ws/book/3722/9059), [Jarḥ, 2/440](https://shamela.ws/book/2170/845).
+
+For ʿUthmān b. ʿAbd al-Raḥmān al-Ṭarāʾifī, the numeric field has 203 AH and the quoted statements preserve both 203 and 202 AH. Use the quoted statements when checking an identification that depends on a competing date. [Tahdhīb, 19/431](https://shamela.ws/book/3722/10006).
 
 ## The Tuḥfa check
 
@@ -64,106 +66,106 @@ Shamela 11385 is the witness used in PR 19. The publisher of *Itqān al-ḥirfa 
 
 | Measure | PR 19 | Classical identity rerun |
 | --- | --- | --- |
-| Mapped index occurrences | 18,964 / 29,683 (63.9%) | 22,266 / 35,964 (61.9%) |
-| Mapped corpus records | 16,764 / 30,945 (54.2%) | 17,249 / 30,945 (55.7%) |
-| Mapped sample precision | 159 / 180 (88.3%) | 151 / 180 (83.9%) |
-| Routes partly parsed | 10,403 / 18,397 | 14,716 / 24,328 |
-| Unconfirmed positions | 86,894 | 114,760 |
-| Same / different among settled names | 21,217 / 476 | 21,208 / 519 |
-| Strict | 21,217 / 113,947 (18.6%) | 21,208 / 140,358 (15.1%) |
-| Adjudicable | 21,217 / 27,053 (78.4%) | 21,208 / 25,598 (82.9%) |
-| Exact routes | 68 / 18,397 (0.370%) | 4 / 24,328 (0.016%) |
+| Mapped index occurrences | 18,964 / 29,683 (63.9%) | 22,665 / 36,674 (61.8%) |
+| Mapped corpus records | 16,764 / 30,945 (54.2%) | 17,320 / 30,945 (56.0%) |
+| Mapped sample precision | 159 / 180 (88.3%) | 153 / 180 (85.0%) |
+| Routes partly parsed | 10,403 / 18,397 | 14,426 / 25,088 |
+| Unconfirmed positions | 86,894 | 112,529 |
+| Same / different among settled names | 21,217 / 476 | 25,518 / 690 |
+| Strict | 21,217 / 113,947 (18.6%) | 25,518 / 142,999 (17.8%) |
+| Adjudicable | 21,217 / 27,053 (78.4%) | 25,518 / 30,470 (83.7%) |
+| Exact routes | 68 / 18,397 (0.370%) | 5 / 25,088 (0.020%) |
 
-Using the new route parser and map with the corpus resolver alone gives 25,408 / 140,503 (18.1%) strict, 25,408 / 30,000 (84.7%) adjudicable, and 77 / 24,328 (0.317%) exact agreement.
+Using the new route parser and map with the corpus resolver alone gives 26,820 / 143,180 (18.7%) strict, 26,820 / 31,938 (84.0%) adjudicable, and 86 / 25,088 (0.343%) exact agreement.
 
-The 70% coverage bar in both directions **failed**. The 95% precision bar **failed**. The revised mapping sample has 0 pending judgments and 29 incorrect maps. The chapter-order pass learned 78 ranges.
+The 70% coverage bar in both directions **failed**. The 95% precision bar **failed**. The revised mapping sample has 0 pending judgments and 27 incorrect maps. The chapter-order pass learned 79 ranges.
 
-Of PR 19's 10,403 partial routes, 48 now read as complete, 7,367 are still partial and 2,988 could not be paired by the same witness, mapped record and written route prefix. The new parser also brings more occurrences into scope than PR 19.
+Of PR 19's 10,403 partial routes, 310 now read as complete, 6,292 are still partial and 3,801 could not be paired by the same witness, mapped record and written route prefix. The new parser also brings more occurrences into scope than PR 19. The remaining partial routes include written breaks and abbreviated references whose continuation the cited heading and dictionary relationships leave open.
 
 | Stratum | Same / different | Agreement where both identities are settled |
 | --- | --- | --- |
-| all | 21,208 / 519 | 21,208 / 21,727 (97.6%) |
-| al-Bukhārī | 2,226 / 139 | 2,226 / 2,365 (94.1%) |
-| al-Bukhārī:role:compiler_teacher | 751 / 64 | 751 / 815 (92.1%) |
+| all | 25,518 / 690 | 25,518 / 26,208 (97.4%) |
+| al-Bukhārī | 2,619 / 187 | 2,619 / 2,806 (93.3%) |
+| al-Bukhārī:role:compiler_teacher | 824 / 75 | 824 / 899 (91.7%) |
 | al-Bukhārī:role:corpus_only | 0 / 0 | 0 / 0 (—) |
-| al-Bukhārī:role:middle | 895 / 72 | 895 / 967 (92.6%) |
-| al-Bukhārī:role:speaker | 580 / 3 | 580 / 583 (99.5%) |
-| Muslim | 5,467 / 134 | 5,467 / 5,601 (97.6%) |
-| Muslim:role:compiler_teacher | 2,322 / 50 | 2,322 / 2,372 (97.9%) |
+| al-Bukhārī:role:middle | 1,098 / 108 | 1,098 / 1,206 (91.0%) |
+| al-Bukhārī:role:speaker | 697 / 4 | 697 / 701 (99.4%) |
+| Muslim | 6,942 / 168 | 6,942 / 7,110 (97.6%) |
+| Muslim:role:compiler_teacher | 2,772 / 62 | 2,772 / 2,834 (97.8%) |
 | Muslim:role:corpus_only | 0 / 0 | 0 / 0 (—) |
-| Muslim:role:middle | 2,066 / 81 | 2,066 / 2,147 (96.2%) |
-| Muslim:role:speaker | 1,079 / 3 | 1,079 / 1,082 (99.7%) |
-| al-Tirmidhī | 3,020 / 25 | 3,020 / 3,045 (99.2%) |
-| al-Tirmidhī:role:compiler_teacher | 947 / 4 | 947 / 951 (99.6%) |
+| Muslim:role:middle | 2,752 / 103 | 2,752 / 2,855 (96.4%) |
+| Muslim:role:speaker | 1,418 / 3 | 1,418 / 1,421 (99.8%) |
+| al-Tirmidhī | 3,564 / 36 | 3,564 / 3,600 (99.0%) |
+| al-Tirmidhī:role:compiler_teacher | 1,020 / 4 | 1,020 / 1,024 (99.6%) |
 | al-Tirmidhī:role:corpus_only | 0 / 0 | 0 / 0 (—) |
-| al-Tirmidhī:role:middle | 1,633 / 17 | 1,633 / 1,650 (99.0%) |
-| al-Tirmidhī:role:speaker | 440 / 4 | 440 / 444 (99.1%) |
-| Abū Dāwūd | 3,952 / 66 | 3,952 / 4,018 (98.4%) |
-| Abū Dāwūd:role:compiler_teacher | 1,266 / 10 | 1,266 / 1,276 (99.2%) |
+| al-Tirmidhī:role:middle | 2,005 / 28 | 2,005 / 2,033 (98.6%) |
+| al-Tirmidhī:role:speaker | 539 / 4 | 539 / 543 (99.3%) |
+| Abū Dāwūd | 4,693 / 69 | 4,693 / 4,762 (98.6%) |
+| Abū Dāwūd:role:compiler_teacher | 1,443 / 15 | 1,443 / 1,458 (99.0%) |
 | Abū Dāwūd:role:corpus_only | 0 / 0 | 0 / 0 (—) |
-| Abū Dāwūd:role:middle | 2,191 / 51 | 2,191 / 2,242 (97.7%) |
-| Abū Dāwūd:role:speaker | 495 / 5 | 495 / 500 (99.0%) |
-| al-Nasāʾī | 2,847 / 119 | 2,847 / 2,966 (96.0%) |
-| al-Nasāʾī:role:compiler_teacher | 957 / 41 | 957 / 998 (95.9%) |
+| Abū Dāwūd:role:middle | 2,643 / 49 | 2,643 / 2,692 (98.2%) |
+| Abū Dāwūd:role:speaker | 607 / 5 | 607 / 612 (99.2%) |
+| al-Nasāʾī | 3,303 / 180 | 3,303 / 3,483 (94.8%) |
+| al-Nasāʾī:role:compiler_teacher | 1,031 / 69 | 1,031 / 1,100 (93.7%) |
 | al-Nasāʾī:role:corpus_only | 0 / 0 | 0 / 0 (—) |
-| al-Nasāʾī:role:middle | 1,485 / 71 | 1,485 / 1,556 (95.4%) |
-| al-Nasāʾī:role:speaker | 405 / 7 | 405 / 412 (98.3%) |
-| Ibn Mājah | 3,696 / 36 | 3,696 / 3,732 (99.0%) |
-| Ibn Mājah:role:compiler_teacher | 1,379 / 15 | 1,379 / 1,394 (98.9%) |
+| al-Nasāʾī:role:middle | 1,780 / 104 | 1,780 / 1,884 (94.5%) |
+| al-Nasāʾī:role:speaker | 492 / 7 | 492 / 499 (98.6%) |
+| Ibn Mājah | 4,397 / 50 | 4,397 / 4,447 (98.9%) |
+| Ibn Mājah:role:compiler_teacher | 1,574 / 23 | 1,574 / 1,597 (98.6%) |
 | Ibn Mājah:role:corpus_only | 0 / 0 | 0 / 0 (—) |
-| Ibn Mājah:role:middle | 1,846 / 20 | 1,846 / 1,866 (98.9%) |
-| Ibn Mājah:role:speaker | 471 / 1 | 471 / 472 (99.8%) |
-| role:compiler_teacher | 7,622 / 184 | 7,622 / 7,806 (97.6%) |
+| Ibn Mājah:role:middle | 2,250 / 26 | 2,250 / 2,276 (98.9%) |
+| Ibn Mājah:role:speaker | 573 / 1 | 573 / 574 (99.8%) |
+| role:compiler_teacher | 8,664 / 248 | 8,664 / 8,912 (97.2%) |
 | role:corpus_only | 0 / 0 | 0 / 0 (—) |
-| role:middle | 10,116 / 312 | 10,116 / 10,428 (97.0%) |
-| role:speaker | 3,470 / 23 | 3,470 / 3,493 (99.3%) |
+| role:middle | 12,528 / 418 | 12,528 / 12,946 (96.8%) |
+| role:speaker | 4,326 / 24 | 4,326 / 4,350 (99.4%) |
 
-8,486 of PR 19's 86,894 unconfirmed positions are now comparable as same or different. The join requires the same book, mapped record, written name and position. Changed routes and mappings often remove that comparison.
+9,410 of PR 19's 86,894 unconfirmed positions are now comparable as same or different. The join requires the same book, mapped record, written name and position. Changed routes and mappings often remove that comparison.
 
 | Rerun outcome | PR 19 unconfirmed positions |
 | --- | --- |
-| different person | 224 |
-| missing in corpus | 232 |
-| multiple alignment outcomes | 209 |
-| multiple candidates or missing context | 10,282 |
-| multiple candidates or missing context / no high corpus link | 32 |
+| different person | 261 |
+| missing in corpus | 453 |
+| multiple alignment outcomes | 253 |
+| multiple candidates or missing context | 10,253 |
+| multiple candidates or missing context / no high corpus link | 28 |
 | multiple candidates or missing context / no high corpus link / relationship context | 1 |
-| multiple candidates or missing context / relationship context | 13 |
-| no dictionary form | 21,351 |
-| no high corpus link | 2,700 |
+| multiple candidates or missing context / relationship context | 14 |
+| no dictionary form | 17,960 |
+| no high corpus link | 2,716 |
 | no high corpus link / relationship context | 1 |
-| no high corpus link / short name without relationship | 3 |
-| relationship context | 394 |
-| route or mapping changed | 40,476 |
-| same person | 8,262 |
-| short name without relationship | 1,239 |
-| short name without relationship / unique name form | 3 |
-| unique name form | 1,472 |
+| no high corpus link / short name without relationship | 6 |
+| relationship context | 462 |
+| route or mapping changed | 42,847 |
+| same person | 9,149 |
+| short name without relationship | 1,074 |
+| short name without relationship / unique name form | 2 |
+| unique name form | 1,414 |
 
 ### PR 19 missing names and scratch impact
 
 | Outcome | PR 19 missing positions | New missing positions |
 | --- | --- | --- |
-| parsing artifact | 108 | 0 |
+| parsing artifact | 107 | 0 |
 | route switch | 0 | 0 |
 | narrator missing from corpus | 0 | 0 |
-| other | 4822 | 3282 |
+| other | 4823 | 3607 |
 
-An omission requires that the mapped passage names the narrator and that the ID is absent from every encoded route for the record. The comparison found no position meeting that requirement. The source receipts and open cases are in `out/identity_audit/pr19_position_outcomes.jsonl` and `missing_classification.jsonl`.
+An omission requires that the mapped passage names the narrator and that the ID is absent from every encoded route for the record. The comparison found 0 positions meeting that requirement. The source receipts and open cases are in `out/identity_audit/pr19_position_outcomes.jsonl` and `missing_classification.jsonl`.
 
 | PR 19 missing-name example | Tuḥfa entry | Printed name | Record | Page |
 | --- | --- | --- | --- | --- |
 | other | 51 | ه | 27105 | [تحفة الأشراف بمعرفة الأطراف (١/ ٢٧)](https://shamela.ws/book/11385/76) |
-| parsing artifact | 393 | سهل بن يوسف | 15832 | [تحفة الأشراف بمعرفة الأطراف (١/ ١٣١)](https://shamela.ws/book/11385/539) |
+| parsing artifact | 494 | أحمد بن يونس | 5177 | [تحفة الأشراف بمعرفة الأطراف (١/ ١٥٥)](https://shamela.ws/book/11385/674) |
 
-519 differences among settled names were eligible for the scratch comparison. It recalculated 304 report bundles.
+690 differences among settled names were eligible for the scratch comparison. It recalculated 358 report bundles.
 
 | Quantity | Reports changed |
 | --- | --- |
-| common links | 16 |
-| cut vertices | 13 |
-| edges | 281 |
-| kappa | 13 |
+| common links | 14 |
+| cut vertices | 12 |
+| edges | 332 |
+| kappa | 16 |
 
 The bundle-by-bundle receipts in `out/identity_audit/impact.jsonl` include the two edge lists, independent-line counts, cut vertices and common links. Incompatible proposals at a position are listed as conflicts. These calculations are conditional on the report mapping. The observed mapping error leaves the underlying source corrections provisional.
 
@@ -177,28 +179,46 @@ PR 19 measured 88.1% high-confidence precision in the strict holdout. The realis
 | Strict, baseline |  | compiler teacher | 4,404 / 6,183 (71.2%) | 4,404 / 11,819 (37.3%) |
 | Strict, baseline |  | middle | 26,518 / 30,640 (86.5%) | 26,518 / 54,701 (48.5%) |
 | Strict, baseline |  | speaker | 4,797 / 6,563 (73.1%) | 4,797 / 10,910 (44.0%) |
-| Strict, classical evidence | 289,198 | All | 42,867 / 48,053 (89.2%) | 42,867 / 77,422 (55.4%) |
-| Strict, classical evidence |  | compiler teacher | 4,802 / 6,711 (71.6%) | 4,802 / 11,819 (40.6%) |
-| Strict, classical evidence |  | middle | 30,259 / 34,424 (87.9%) | 30,259 / 54,701 (55.3%) |
-| Strict, classical evidence |  | speaker | 5,133 / 7,119 (72.1%) | 5,133 / 10,910 (47.0%) |
+| Strict, classical evidence | 289,198 | All | 43,198 / 48,384 (89.3%) | 43,198 / 77,422 (55.8%) |
+| Strict, classical evidence |  | compiler teacher | 4,858 / 6,773 (71.7%) | 4,858 / 11,819 (41.1%) |
+| Strict, classical evidence |  | middle | 30,512 / 34,676 (88.0%) | 30,512 / 54,701 (55.8%) |
+| Strict, classical evidence |  | speaker | 5,125 / 7,142 (71.8%) | 5,125 / 10,910 (47.0%) |
 | Realistic, baseline | 29,949 | All | 39,101 / 44,610 (87.7%) | 39,101 / 77,422 (50.5%) |
 | Realistic, baseline |  | compiler teacher | 4,356 / 6,239 (69.8%) | 4,356 / 11,819 (36.9%) |
 | Realistic, baseline |  | middle | 27,118 / 31,538 (86.0%) | 27,118 / 54,701 (49.6%) |
 | Realistic, baseline |  | speaker | 5,160 / 7,006 (73.7%) | 5,160 / 10,910 (47.3%) |
-| Realistic, classical evidence | 29,949 | All | 43,701 / 49,143 (88.9%) | 43,701 / 77,422 (56.4%) |
-| Realistic, classical evidence |  | compiler teacher | 4,748 / 6,743 (70.4%) | 4,748 / 11,819 (40.2%) |
-| Realistic, classical evidence |  | middle | 30,735 / 35,098 (87.6%) | 30,735 / 54,701 (56.2%) |
-| Realistic, classical evidence |  | speaker | 5,447 / 7,497 (72.7%) | 5,447 / 10,910 (49.9%) |
+| Realistic, classical evidence | 29,949 | All | 44,154 / 49,592 (89.0%) | 44,154 / 77,422 (57.0%) |
+| Realistic, classical evidence |  | compiler teacher | 4,827 / 6,827 (70.7%) | 4,827 / 11,819 (40.8%) |
+| Realistic, classical evidence |  | middle | 31,083 / 35,445 (87.7%) | 31,083 / 54,701 (56.8%) |
+| Realistic, classical evidence |  | speaker | 5,443 / 7,520 (72.4%) | 5,443 / 10,910 (49.9%) |
 
 The realistic 95% high-confidence link precision bar **failed**.
 
-The rebuilt Parquets cover 315,778 records, with 390,830 chain rows and 357,345 version rows. PR 19 had 390,249 chain rows and 357,252 version rows on the same 315,778 records.
+The rebuilt Parquets cover 315,778 records, with 390,855 chain rows and 357,344 version rows. PR 19 had 390,249 chain rows and 357,252 version rows on the same 315,778 records.
 
-The decoder assigned an identity at every position in 129,148 routes, compared with 98,601 in PR 19. This count includes medium-confidence assignments. 1,044,514 of 1,816,717 written positions are high confidence.
+The decoder assigned an identity at every position in 131,110 routes, compared with 98,601 in PR 19. This count includes medium-confidence assignments. 1,057,931 of 1,816,864 written positions are high confidence.
 
-The build labels 280,890 routes speaker unconfirmed and 982 with a written break.
+The build labels 280,436 routes speaker unconfirmed and 982 with a written break.
 
-The D199 blind frame is reproducible with `make identity-target`. The Codex working ledger transcribes 300 candidate records and records 3 Prophetic-only exclusions. The [judged examples](../identity/judgments/target_codex_examples.jsonl) cover 147 cited positions in 47 records. The full set awaits identity judgments and independent adjudication. The 95% target link and 97% target speaker bars remain unmeasured.
+### D199 target gold
+
+The blind review judged 300 records, 60 per stratum, and logged 3 Prophetic-only exclusions. The ledger has 781 positions linked to a corpus ID, 2 identified in a dictionary without a corpus link, 10 ambiguous, and 737 ungradable. All high-confidence calls enter the denominator. A gold position without a defensible corpus ID supplies no match, so the rates measure verified end-to-end calls. The other calls include both conflicts and calls the evidence could not verify. The ledger is the cited Codex pass and still needs the separate Claude comparison. [Target judgments](../identity/judgments/target_codex.jsonl).
+
+| Decoder | High link precision | High speaker precision | Written positions called high |
+| --- | --- | --- | --- |
+| PR 19 decoder | 472 / 808 (58.4%) | 92 / 158 (58.2%) | 683 / 1,530 (44.6%) |
+| Current decoder without classical evidence | 472 / 808 (58.4%) | 92 / 158 (58.2%) | 683 / 1,530 (44.6%) |
+| Current decoder with classical evidence | 564 / 907 (62.2%) | 113 / 188 (60.1%) | 787 / 1,530 (51.4%) |
+
+The 95% link bar **failed**. The 97% speaker bar **failed**. Coverage pairs routes by their normalized written spans, including positions without a gold ID.
+
+| Target position | High precision | High recall |
+| --- | --- | --- |
+| compiler teacher | 123 / 196 (62.8%) | 123 / 171 (71.9%) |
+| middle | 295 / 531 (55.6%) | 295 / 402 (73.4%) |
+| speaker | 113 / 188 (60.1%) | 113 / 216 (52.3%) |
+
+On the frozen blind ledger at commit `1229a85`, the rebuilt decoder scored 562 / 907 (62.0%) for links and 111 / 188 (59.0%) for speakers. The table uses the two documented source errata found after scoring. Both versions fail both bars. The decoder was held fixed across both scores.
 
 ## Review packets
 
@@ -206,7 +226,7 @@ PR 19 marked narrator identity unclear on 300 of 300 traces, 264 of 269 list ite
 
 | Packet kind | Count | At least one biography | Hearing passage | Resolved student named in a hearing passage |
 | --- | --- | --- | --- | --- |
-| conditional | 353 | 172 | 93 | 6 |
+| conditional | 353 | 174 | 105 | 8 |
 | list | 187 | 0 | 0 | 0 |
 | mudallis | 60 | 55 | 0 | 0 |
 | trace | 300 | 299 | 0 | 0 |
@@ -217,19 +237,33 @@ PR 19 marked narrator identity unclear on 300 of 300 traces, 264 of 269 list ite
 | pooled | 6 |
 | topic_unmapped | 74 |
 
-Codex reviewed all 60 mudallis packets against their printed tiers and identity evidence. The verdict is relative to the original leading candidate. [Cited judgment ledger](../identity/judgments/review_mudallis_codex.jsonl).
+The Codex ledger covers the full manifest. It combines cited manual source readings, comparison of distinctive wording and classical passages, and structural receipt checks. The trace graph check recomputes threshold connectivity, cut vertices and common links. The 3b check verifies declaration flags against the half-wide receipts and replays the permutations for the node with input evidence in each eligible packet. The cited identity checks supported 608 written narrator assignments and left 1,094 open in the representative records. Each verdict gives its evidence and scope. [Codex packet judgments](../identity/judgments/review_codex.jsonl).
 
-| Verdict | Packets |
-| --- | --- |
-| correct | 39 |
-| incorrect | 14 |
-| unclear | 1 |
-| ungradable | 6 |
-
-The [Codex examples](../identity/judgments/review_examples_codex.jsonl) include 72 wording judgments, 1 trace position judgment and 8 conditional ruling judgments. The full revised Codex packet pass is pending.
+| Packet or step | Verdict | Count |
+| --- | --- | --- |
+| conditional | correct | 1 |
+| conditional | incorrect | 10 |
+| conditional | ungradable | 342 |
+| list | correct | 73 |
+| list | incorrect | 30 |
+| list | ungradable | 84 |
+| mudallis | correct | 39 |
+| mudallis | incorrect | 14 |
+| mudallis | unclear | 1 |
+| mudallis | ungradable | 6 |
+| trace:bundle | correct | 300 |
+| trace:chains | correct | 286 |
+| trace:chains | ungradable | 14 |
+| trace:narrators | correct | 16 |
+| trace:narrators | ungradable | 284 |
+| trace:network_measures | correct | 300 |
+| trace:node_verdict | correct | 40 |
+| trace:node_verdict | ungradable | 260 |
+| trace:raw_record | correct | 300 |
+| trace:text_attribution | correct | 300 |
 
 ## What the results support
 
-PR 19's 97.8% same-person agreement applies to positions where its mapped witnesses both identified a person. Coverage, mapping quality, and the much larger unresolved set limit what that rate says about the corpus as a whole. The present audit uses classical relationship evidence to compare previously unconfirmed positions. Its 98.5% dictionary link check applies to high-confidence links only. The decoder's realistic holdout falls below its 95% bar, and the target accuracy is unmeasured. Use the graph and its citations to investigate individual identifications.
+PR 19's 97.8% same-person agreement applies to positions where its mapped witnesses both identified a person. Coverage, mapping quality, and the much larger unresolved set limit what that rate says about the corpus as a whole. The present audit uses classical relationship evidence to compare previously unconfirmed positions. The dictionary link sample measures high-confidence dictionary-to-corpus matches. The decoder's realistic holdout and target scores measure a separate task, identifying names in unparsed written chains. Use the graph and its citations to investigate individual identifications.
 
 Use the usage rule in D200 for every result that depends on supplemental identities.

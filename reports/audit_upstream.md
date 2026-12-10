@@ -120,18 +120,19 @@ The exact position and neighbor receipts are in
 
 ### Unresolved link sample cases
 
-The link between Saʿd b. Masʿūd al-Qaysī and r17738 has a shared nickname
-and one recorded teacher in common. The corpus main name is Saʿd b. ʿAtīq
-and neither recorded student establishes the link. For Muʿādh b. Muslim
-and r31791, the short name agrees. The four corpus occurrences have
-different named neighbors from the teacher and student in Ibn Abī Ḥātim's
-entry. Both links remain unconfirmed. [Saʿd b. Masʿūd](https://shamela.ws/book/2170/1678),
+The refreshed sample verifies 198 of 200 links. The link to r54079 above is
+the confirmed error. Muʿādh b. Muslim (r31791) remains unconfirmed because
+the four corpus occurrences have different named neighbors from the teacher
+and student in Ibn Abī Ḥātim's entry. Saʿd b. Masʿūd al-Qaysī (r17738), an
+unconfirmed link in the earlier sample, shares a nickname and one teacher.
+The corpus main name is Saʿd b. ʿAtīq, and the students leave the identity open.
+[Saʿd b. Masʿūd](https://shamela.ws/book/2170/1678),
 [Muʿādh b. Muslim](https://shamela.ws/book/2170/3495).
 
 ### Apparent omissions
 
-Of PR 19's 4,930 missing-name flags, 108 align to the same person after
-the parser and alignment corrections. The remaining 4,822 are other or
+Of PR 19's 4,930 missing-name flags, 107 align to the same person after
+the parser and alignment corrections. The remaining 4,823 are other or
 open. The rerun found no name that could be verified as missing across
 all stored routes for the matched record. It found no PR 19 missing-name
 flag attributable to a written Tuḥfa route switch. For an example of a
@@ -150,22 +151,21 @@ for checking all of the record's encoded routes before counting an omission.
 [*Tuḥfa* 9551](https://shamela.ws/book/11385/13495),
 [*Tuḥfa* 4304](https://shamela.ws/book/11385/6130).
 
-The Tuḥfa rerun found 519 different names among settled identities on mapped
-routes, with scratch effects in 304 bundles. Since the 180-item mapping check
-found 29 wrong maps, the generated differences still need source review before
+The Tuḥfa rerun found 690 different names among settled identities on mapped
+routes and recalculated 358 bundles in scratch. The 180-item mapping check
+found 27 wrong maps, so the generated differences still need source review before
 adoption. The full receipts are in `out/identity_audit/classical_differences.jsonl`.
-The scratch simulation changed the edges of 281 reports, independent-line
-counts in 13, cut vertices in 13 and common links in 16.
+The scratch simulation changed the edges of 332 reports, independent-line
+counts in 16, cut vertices in 12 and common links in 14.
 
 ### Target records without encoded routes
 
-The working target ledger transcribes 300 records. In Ibn Saʿd record 529196,
+The target ledger covers 300 records. In Ibn Saʿd record 529196,
 the printed Ibn ʿAwn is ʿAbd Allāh b. ʿAwn b. Arṭabān (r4997). His biography
 names Ḥammād b. Zayd among his students and Muḥammad b. Sīrīn among his
 teachers. The two neighboring names distinguish him from r4996, the other
-ʿAbd Allāh b. ʿAwn. The record can anchor future encoding of this route.
-The set needs full adjudication before it supports a rate or further source
-corrections. [*Tahdhīb*, 15/396](https://shamela.ws/book/3722/7881).
+ʿAbd Allāh b. ʿAwn. This identity can anchor future encoding of the route.
+[*Tahdhīb*, 15/396](https://shamela.ws/book/3722/7881).
 
 In Ibn Abī Shayba record 257455, the rebuilt decoder marked Abū al-Aḥwaṣ as
 r5850 (ʿAmmār b. Ruzayq) at high confidence. Ibn Abī Shayba's teacher list gives
@@ -175,3 +175,17 @@ around 159 AH, near the compiler's birth. The example is evidence of an
 incorrect high-confidence supplemental link. [Compiler's teachers](https://shamela.ws/book/3722/8030),
 [Salām's teachers](https://shamela.ws/book/3722/6057),
 [ʿAmmār's biography](https://shamela.ws/book/3722/10838).
+
+| Source record without an encoded route | Written span | High-confidence output | Cited reading |
+| --- | --- | --- | --- |
+| Ibn Abī Shayba 17005 (245222) | «عَنْ هِشَامِ بْنِ عُرْوَةَ، أَنّ أَبَاهُ» | r44305, whose catalog name is «أَبَاهُ» | Hishām's father is ʿUrwa b. al-Zubayr (r5594). The name of his father is explicit in the preceding span. [Jarḥ, 6/395](https://shamela.ws/book/2170/2899) |
+| Al-Faḍl b. Dukayn, *Faḍāʾil al-ṣalāh* 191 (672527) | «أَبُو إِسْرَائِيلَ، عَنْ فُضَيْلِ بْنِ عَمْرٍو» | Yūnus b. Abī Isḥāq (r8600) | Abū Isrāʾīl al-Mulāʾī (r1016). Al-Mizzī lists Fuḍayl b. ʿAmr among his teachers and al-Faḍl b. Dukayn among his students. [Tahdhīb, 3/77](https://shamela.ws/book/3722/1092) |
+| Ibn al-Mundhir, *Tafsīr* 10 (489282) | «مُحَمَّدُ بْنُ رَافِعٍ … زَيْدُ بْنُ حَبَّابٍ … رَجَاءُ بْنُ أَبِي سَلَمَةَ» | Short-name row r17417, Zayd b. Ḥubāb | Zayd b. al-Ḥubāb b. al-Rayyān (r3124), whose teacher list includes Rajāʾ. The abbreviated row is a candidate duplicate. [Tahdhīb, 10/40](https://shamela.ws/book/3722/4813) |
+
+The review after scoring also corrected two identities in the blind ledger.
+In record 638756, Ṣāliḥ b. Aḥmad b. ʿAbd Allāh's «أبي» refers to his father
+al-ʿIjlī. In record 707266, Ibn Abī Isrāʾīl al-Marwazī is the Isḥāq who
+narrates from Ḥammād b. Zayd. The report gives the frozen and corrected
+scores. [Tahdhīb, 1/453](https://shamela.ws/book/3722/412),
+[Jarḥ, 2/210](https://shamela.ws/book/2170/615),
+[Target results](identity.md#d199-target-gold).

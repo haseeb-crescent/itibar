@@ -47,13 +47,15 @@ def mapping_sample(summary):
     reference = {}
     for row in rows(paths.ROOT / "audit" / "mizzi_mapping_review.jsonl"):
         reference[row["entry"], row["page"], row["book_id"], row["hadith_id"]] = row
-    explicit = {(r["entry"], r["page"], r["occurrence"], r["hadith_id"]): r
+    explicit = {(r["entry"], r["page"], r["occurrence"], r["hadith_id"], r.get("location")): r
                 for r in rows(LABELS / "mapping_codex.jsonl")}
     verdicts = Counter()
     details = []
     for row in rows(AUDIT / "mapping_review.jsonl"):
         key = (row["entry"], row["page"], row["occurrence"], row["hadith_id"])
-        judgment = explicit.get(key)
+        judgment = explicit.get((*key, row["location"]))
+        if judgment and judgment.get("chapter", row["chapter"]) != row["chapter"]:
+            judgment = None
         if not judgment:
             previous = reference.get((row["entry"], row["page"], row["book_id"], row["hadith_id"]))
             compact = lambda value: " ".join(strip_marks(value).split())
@@ -201,6 +203,10 @@ def write():
                    "can reflect printed anomalies, so the gap counts are not counts of biographies lost. "
                    "[Tahdhīb, 18/25](https://shamela.ws/book/3722/9059), "
                    "[Jarḥ, 2/440](https://shamela.ws/book/2170/845).", "",
+                   "For ʿUthmān b. ʿAbd al-Raḥmān al-Ṭarāʾifī, the numeric field has 203 AH and the quoted "
+                   "statements preserve both 203 and 202 AH. Use the quoted statements when checking an "
+                   "identification that depends on a competing date. "
+                   "[Tahdhīb, 19/431](https://shamela.ws/book/3722/10006).", "",
                    "## The Tuḥfa check", "",
                    "Shamela 11385 is the witness used in PR 19. The publisher of *Itqān al-ḥirfa bi-ikmāl al-tuḥfa* "
                    "documents links to its editions of the six books. Shamela catalogue searches for the "
@@ -239,7 +245,9 @@ def write():
         f"Of PR 19's 10,403 partial routes, {prior_routes['complete']:,} now read as complete, "
         f"{prior_routes['still partial']:,} are still partial and {prior_routes['not paired']:,} "
         "could not be paired by the same witness, mapped record and written route prefix. The new "
-        "parser also brings more occurrences into scope than PR 19.", "",
+        "parser also brings more occurrences into scope than PR 19. The remaining partial routes include "
+        "written breaks and abbreviated references whose continuation the cited heading and dictionary "
+        "relationships leave open.", "",
         table(["Stratum", "Same / different", "Agreement where both identities are settled"], [
             (key.replace("book:" + str(int(key.split(":")[1])), BOOKS.get(int(key.split(":")[1]), key))
              if key.startswith("book:") else key, *fractions_agreement(categories))
@@ -256,7 +264,8 @@ def write():
             for k in ("parsing_artifact", "route_switch", "narrator_missing_from_corpus", "other")
         ]), "",
         "An omission requires that the mapped passage names the narrator and that the ID is absent from "
-        "every encoded route for the record. The comparison found no position meeting that requirement. "
+        "every encoded route for the record. The comparison found "
+        f"{audit['missing_classifications'].get('narrator_missing_from_corpus', 0):,} positions meeting that requirement. "
         "The source receipts and open cases are in "
         "`out/identity_audit/pr19_position_outcomes.jsonl` and `missing_classification.jsonl`.", "",
         table(["PR 19 missing-name example", "Tuḥfa entry", "Printed name", "Record", "Page"], missing_examples()), "",
@@ -327,7 +336,7 @@ def write():
                            f"{coverage(blind['high_correct'], blind['high_predictions'])} for links and "
                            f"{ratio(blind['positions']['speaker']['precision'])} for speakers. The table uses the "
                            "two documented source errata found after scoring. Both versions fail both bars. "
-                           "Neither ledger was used to tune the decoder.", ""])
+                           "The decoder was held fixed across both scores.", ""])
     else:
         transcription = Counter(r["eligibility"] for r in rows(LABELS / "target_transcribed_codex.jsonl"))
         examples = list(rows(LABELS / "target_codex_examples.jsonl"))
