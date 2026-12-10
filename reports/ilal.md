@@ -156,7 +156,7 @@ Every gate passes on every label set, so every test the plan scores is scored.
 
 Grades are Ibn Ḥajar's Taqrīb levels. He drew on these critics, so the grade column is partly the critics agreeing with themselves. The special student is the student who carries the largest share of the pivot's reports; al-Ḥāzimī's and Ibn Rajab's tiers are not encoded in the repository.
 
-A logistic model on the paired differences predicts the verdict in 75.7% of held-out folds (50% by chance; folds by hadith). In 28.8% [26.8, 30.9] of pairs no counted ground favours the preferred version: these are the cases no rule here explains. Something else decided them: the critics' other indicators (qarāʾin), or grounds the labels and the corpus do not record.
+A logistic model on the paired differences predicts the verdict in 75.7% of held-out folds (50% by chance; folds by hadith). In 28.8% [26.8, 30.9] of pairs no counted ground favours the preferred version: these are the cases no rule here explains. Something else decided them: the critics' other indicators (qarāʾin), or grounds the labels and the corpus do not record. The frozen code counts the *familiar* route as a ground in the residual, the opposite of the pick above; §17 gives the residual with the unfamiliar route, post hoc.
 
 ![T2](../figures/fig23_ilal_grounds.png)
 
@@ -201,7 +201,7 @@ Firm verdicts are followed by slightly more later agreement than leaning ones (+
 | other teacher | 543 | +3.8 [+0.9, +7.1] | 131 | +4.4 [-1.2, +10.4] |
 | extra narrator | 300 | +0.7 [-3.3, +4.6] | 87 | -2.3 [-8.4, +4.9] |
 
-Raised against stopped (`raf_waqf`) stands apart: -18.1 [-23.2, -13.8] points beyond the placebo. That is the corpus, not the critics. The grouped reports are raised to the Prophet, and the mapping gives a stopped version only chains of its own form (D211), so a version stopped at a companion draws on the supplemental chains alone: none of the 507 held-out verdicts preferring a stopped version has a line at the critic's horizon. The excess, which compares like with like, is near zero there.
+Raised against stopped (`raf_waqf`) stands apart: -18.1 [-23.2, -13.8] points beyond the placebo. That is the corpus, not the critics. The grouped reports are raised to the Prophet, and the mapping gives a stopped version only chains of its own form (D211), so a version stopped at a companion draws on the supplemental chains alone: none of the 507 held-out verdicts preferring a stopped version has a line at the critic's horizon. The excess, which compares like with like, is near zero there. §17 drops these verdicts.
 
 **By chapter** (the user's ruling 3; law against the rest, by the report's level-1 chapter):
 
@@ -417,4 +417,25 @@ Steps 3-9 are code. One step needed a model to read Arabic: the 50-link gold (st
 
     make ilal          # names, links, mapping, the tests on both halves, the replication set, this report
 
-Outputs: `out/ilal/` (`cases`, `versions`, `verdicts`, `names`, `links`, `version_chains`, `tests/`); DECISIONS D208-D216.
+Outputs: `out/ilal/` (`cases`, `versions`, `verdicts`, `names`, `links`, `version_chains`, `tests/`); DECISIONS D208-D217.
+
+## 17. Post hoc
+
+Added after the held-out run, and not scored. T3 without the verdicts whose preferred version is stopped at a companion or successor, because the grouped corpus cannot carry such a version (final labels):
+
+| half | verdicts | against the majority | excess | beyond the placebo, all |
+|---|---:|---:|---:|---:|
+| held-out | 791 | 206 | +1.3 [-2.9, +5.5] | +2.3 [-0.3, +4.7] |
+| development | 858 | 231 | -0.6 [-4.5, +3.7] | +2.6 [-0.3, +5.4] |
+
+The excess stays near zero, and neither interval excludes zero. The conclusion does not change.
+
+**T2's residual, post hoc.** The frozen code's residual counts the familiar route as a ground for the preferred version; the pick it sits beside counts the unfamiliar one. Held-out half, final labels:
+
+| the route ground in the residual | pairs no ground explains |
+|---|---:|
+| the familiar route (frozen, §6) | 28.8% [26.8, 30.9] |
+| the unfamiliar route | 25.4% [23.4, 27.5] |
+| left out | 29.2% [27.2, 31.3] |
+
+The direction moves the residual by 3.3 points; about a quarter of choices stay unexplained either way. The frozen row is the stored one: in 2 pairs the frozen code read a route flag held as a numpy boolean as unflagged (it tests `x is True`), which the stored table no longer shows.

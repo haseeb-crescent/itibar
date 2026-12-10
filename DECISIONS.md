@@ -2898,3 +2898,22 @@ The other studies are listed as waiting, with the PDFs Haseeb must supply (the u
 - encoding from memory of the literature: not a quoted source;
 - reading the open PDFs (JAIS, ORA) through the browser pane's viewer: its text cannot be extracted, and a
   screenshot reading of a 99-page article is not reliable enough for page-referenced quotes.
+
+**D217. Post hoc, after the held-out run** (`itibar.ilal.report`, `POST_HOC`; reports/ilal.md §17). Two analyses were
+added after the scores were read. Neither is scored, and neither changes a scored number.
+- **T3 without verdicts that prefer a stopped version.** The grouped corpus holds reports raised to the Prophet, and
+  the mapping gives a stopped version only chains of its own form (D211). So a version stopped at a companion or a
+  successor has no grouped line at any date: none of the 507 held-out verdicts preferring one has a line at the
+  critic's horizon. Dropping them leaves the excess near zero (held-out +1.3 points [−2.9, +5.5]).
+- **T2's residual with the route ground turned round.** The frozen residual counts the familiar route as a ground for
+  the preferred version, the opposite of the pick beside it (`unfamiliar_route`). With the unfamiliar route the
+  residual is 25.4% instead of 28.8%. The frozen code also read two pairs' route flags, held as numpy booleans, as
+  unflagged (`x is True`); the stored table no longer shows the difference.
+
+The frozen files are unchanged (`make ilal-check-frozen`). `POST_HOC = False` in the report module gives the report
+as it stood at the results commit.
+
+*Alternatives:*
+- fixing the residual in `tests.py`: that file is frozen, and the held-out half is never rerun;
+- leaving both out: the stopped-version effect is the largest single pattern in the by-defect table, and a reader
+  would ask.

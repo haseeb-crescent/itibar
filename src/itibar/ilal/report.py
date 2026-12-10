@@ -25,7 +25,7 @@ from itibar.ilal import tests as T  # noqa: E402
 RES = paths.ROOT / "reports" / "ilal" / "tests"
 OUT = paths.ROOT / "reports" / "ilal.md"
 SETS = ["final", "claude", "codex"]
-POST_HOC = False    # the post hoc section (§17) and the lines pointing to it; False gives the results as committed
+POST_HOC = True     # the post hoc section (§17) and the lines pointing to it; False gives the results as committed
 BLUE, ORANGE, AQUA, GREY = F.BLUE[450], "#eb6834", "#1baf7a", "#b9b7b0"
 SET_COL = {"final": BLUE, "claude": ORANGE, "codex": AQUA}
 KIND = {"idraj": "idrāj", "raf_waqf": "raised or stopped", "other_teacher": "other teacher", "ziyada": "ziyāda",
@@ -838,7 +838,7 @@ def post_hoc(H: dict) -> str:
         "Added after the held-out run, and not scored. T3 without the verdicts whose preferred version is stopped "
         "at a companion or successor, because the grouped corpus cannot carry such a version (final labels):", "",
         table(["half", "verdicts", "against the majority", "excess", "beyond the placebo, all"], rows), "",
-        "The excess stays near zero, and neither interval excludes it. The conclusion does not change.", "",
+        "The excess stays near zero, and neither interval excludes zero. The conclusion does not change.", "",
         residual_post_hoc(H)])
 
 
