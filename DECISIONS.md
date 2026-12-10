@@ -2660,3 +2660,10 @@ readings and mechanical checks with their scope and reproducible packet fingerpr
 D189 governs any active review changes after the independent pass. *Alternatives:*
 discard high calls the judge cannot verify (inflates the end-to-end score), or count a
 structural replay as independent confirmation of a printed name (conflates two checks).
+
+**D207. Blind allocation for the final ʿilal labels** (step 2, superseding the adjudication in D196).
+Before preparing the reader batches, commit the SHA-256 digest of the 64 ASCII hex characters of the random seed,
+without its newline: `0c7980d5eb51529774f8bc079afdf30703fabc1dd1096e6e7af6d7bab9e92886`.
+For each case, key HMAC-SHA-256 with those 64 ASCII characters and use the case ID as the message. An even first
+byte puts Claude in A. An odd first byte puts Codex in A. The seed is disclosed in the agreement report after
+the blinded readings are complete.
