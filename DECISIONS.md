@@ -2862,3 +2862,22 @@ choices that are not the brief's words:
 - the placebo by 1,000 random draws: the same expectation, with noise;
 - for T3, all the critic's verdicts, including `reject` without a preferred version: they name no version for the
   later record to side with.
+
+**D215. The tests as built, on the development half** (`itibar.ilal.tests`; exploratory results in
+`reports/ilal/tests/development.json`). These are the choices the plan left to the code, made or corrected on the
+development half before the code was frozen. None changes a prediction, a margin or a gate.
+- T4 counts phrases: each named phrase of 2+ tokens is one unit, bootstrapped by hadith. The report also gives the
+  number of verdicts. A placebo phrase's rarity band uses the quartiles of the corpus document frequency of the
+  tokens in the tested reports' texts.
+- T4 (a), as the plan defines it, cannot separate anything. In every tested report, some full text lacks any given
+  phrase, named or placebo (development: 100% against 100%). It is reported as such, not redefined.
+- T5 (b) pairs verdicts from two different works; two critics within one work are T5 (a). The first build also paired
+  them, which inflated agreement.
+- G2 is written into the results, from T4 (b)'s placebo rate.
+- T1 also records, for every pivot that is not a common link, where it sits against the nearest common link on a
+  chain through both. This is descriptive: most pivots are partial common links, and the plan's classes rank
+  `partial` first.
+- The tables behind each test are written beside the results (`out/ilal/tests/<half>/t*_<labelset>.parquet`).
+
+*Alternative:* for T4, verdicts as units, a verdict hitting if any of its phrases does. The placebo would then need
+its draws matched phrase by phrase, and a verdict with many phrases would weigh like one with one.
