@@ -2881,3 +2881,20 @@ development half before the code was frozen. None changes a prediction, a margin
 
 *Alternative:* for T4, verdicts as units, a verdict hitting if any of its phrases does. The placebo would then need
 its draws matched phrase by phrase, and a verdict with many phrases would weigh like one with one.
+
+**D216. T7, the replication set** (`itibar.ilal.replication`; `labels/ilal/replication/`). Each study's
+structural conclusions are encoded as YAML and committed before the module runs on its hadith (b5c07d1).
+- **The hadith.** The study's reports are the meaning groups with at least 3 texts that carry its search phrases.
+- **The names.** Each named figure is the narrator on those reports' chains that the corpus most often writes that
+  way (step 3's usage table): first the whole name, then shorter prefixes, then a nisba in it.
+- **The comparison.** Our common links are the companion report's (unit K, `base` or `full`); the meaning group's
+  are a variant.
+
+Only Little 2022 is encoded: the one study whose conclusions could be read openly in this session, from the author's
+own summary. The summary has no page numbers, so its section headings stand in for them until the thesis is read.
+The other studies are listed as waiting, with the PDFs Haseeb must supply (the user's ruling 1, 2026-12-10).
+
+*Alternatives:*
+- encoding from memory of the literature: not a quoted source;
+- reading the open PDFs (JAIS, ORA) through the browser pane's viewer: its text cannot be extracted, and a
+  screenshot reading of a 99-page article is not reliable enough for page-referenced quotes.
