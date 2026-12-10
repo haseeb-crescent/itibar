@@ -14,7 +14,7 @@ CI_OUT  ?= .ci-out
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
 .PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
-.PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree
+.PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree ilal-check-frozen ilal-held-out
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
 
 all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
@@ -339,10 +339,32 @@ labels-report:
 ilal-fetch:
 	$(PY) -m itibar.ilal.sources
 
-## make ilal: segment the cases, then report the label sets on hand (later steps add the linking and the tests)
+## make ilal: segment the cases, read the three label sets into tables, resolve the names, link each case to its
+## report, map the corpus chains onto the versions, run the tests on the development half, run the replication set
+## and write reports/ilal.md with figures 22-26 (D208-D216; about an hour). It reads the held-out results committed
+## in reports/ilal/tests/held_out.json and never reruns them.
 ilal:
 	$(PY) -m itibar.ilal.segment
-	$(PY) -m itibar.ilal.labels status --family claude
+	$(PY) -m itibar.ilal.cases
+	$(PY) -m itibar.ilal.names usage
+	$(PY) -m itibar.ilal.names
+	$(PY) -m itibar.ilal.link
+	$(PY) -m itibar.ilal.mapping
+	$(PY) -m itibar.ilal.tests --half development
+	cp out/ilal/tests/development/results.json reports/ilal/tests/development.json
+	$(PY) -m itibar.ilal.replication
+	cp out/ilal/tests/replication.json reports/ilal/tests/replication.json
+	$(PY) -m itibar.ilal.report
+
+## make ilal-check-frozen: the files the held-out run used, against the hashes committed before it
+ilal-check-frozen:
+	$(PY) -c "import hashlib, json, sys; f = json.load(open('reports/ilal/tests/frozen.json'))['sha256']; bad = [p for p, h in f.items() if hashlib.sha256(open(p, 'rb').read()).hexdigest() != h]; print('changed since the freeze:', *bad, sep='\n  ') if bad else print('all', len(f), 'files as frozen'); sys.exit(1 if bad else 0)"
+
+## make ilal-held-out: the held-out half, for reproduction only. It was run once, at commit ba83b44, and is scored
+## from that run; a rerun must match reports/ilal/tests/held_out.json and replaces nothing.
+ilal-held-out: ilal-check-frozen
+	$(PY) -m itibar.ilal.tests --half held_out
+	cmp out/ilal/tests/held_out/results.json reports/ilal/tests/held_out.json
 
 ## make ilal-pending ROLE=codex FAMILY=codex OUT=labels/pending/ilal/codex [BATCH=25]: the cases that family has not
 ## labelled, in batches, with the contract beside them

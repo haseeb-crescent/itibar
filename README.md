@@ -1218,11 +1218,13 @@ Saʿīd are stock swaps spread across his student lines, and his node does not p
 against the compilers' notes fails again (agreement 0.30). Of the scored predictions, S has none met and 4 not met,
 R 2 and 3, C none and 4; the rest are unclear, too few or not scored.
 
-## The critics' case files (in progress)
+## The critics' case files
 
-[docs/prompts/ilal.md](docs/prompts/ilal.md); DECISIONS D192–D197. The classical books of ʿilal record critics
-answering questions about single hadiths: which narrator erred, which version is right, how sure they are. This
-work turns them into an answer key and then tests them against the transmission record (later steps). So far:
+[docs/prompts/ilal.md](docs/prompts/ilal.md); DECISIONS D192–D216; the plan and predictions,
+[reports/ilal_predictions.md](reports/ilal_predictions.md), were committed (c723f87) before the held-out run; findings in
+[reports/ilal.md](reports/ilal.md). The classical books of ʿilal record critics answering questions about single
+hadiths: which narrator erred, which version is right, how sure they are. This work turns them into an answer key and
+tests them against the transmission record.
 
 - **The sources** (`make ilal-fetch`, D192). None of the four works is in the corpus. They are fetched from
   Shamela and committed page by page under `ilal/source/`, with each page's printed volume and page:
@@ -1251,12 +1253,29 @@ work turns them into an answer key and then tests them against the transmission 
   - each verdict: outcome, the verdict words and their confidence class (firm, leaning, declines), reasons,
     narrators blamed, defect types, and whether the words of the hadith are at issue.
 
-  Every naming field is a quote the gate finds in the case. Claude has labelled every case (`labels/ilal/claude/`).
-  Codex labels them next (docs/prompts/ilal_labels_codex.md), and a fresh Claude session then adjudicates
-  (docs/prompts/ilal_adjudicate.md) into `labels/ilal/final/`. That session checks the 60 gold cases fixed before
-  any label (`labels/ilal/gold.json`) and reports agreement field by field.
-- Linking the cases to the corpus, the chain mapping and the tests T1–T7 follow once the adjudicated labels are
-  on main.
+  Every naming field is a quote the gate finds in the case. Claude and Codex each labelled every case
+  (`labels/ilal/claude/`, `labels/ilal/codex/`), and blinded readers adjudicated the differences into
+  `labels/ilal/final/` ([reports/ilal/agreement.md](reports/ilal/agreement.md)). Every test runs on all three sets;
+  the final labels are the headline.
+- **The names** (D209): every quoted narrator resolved against the narrator table, jointly within a dispute, with
+  the confidence and the reason when unresolved (`out/ilal/names.parquet`). Pivots 97.6% high or medium.
+- **The links** (D210): each case linked to a meaning group and companion (`out/ilal/links.parquet`); 89% of cases
+  at high or medium confidence, checked against 50 links read once (49 right). The halves are fixed by a seed
+  before any test: 3,956 development cases, 3,942 held-out.
+- **The mapping** (D211–D213): every chain of a linked report through the pivot placed in a version, a tie or
+  `other` (`out/ilal/version_chains.parquet`). Lines are vertex-disjoint lines; each chain is dated, and the critic's
+  horizon is his death year. Later chains that copy a book, cite the critic, carry him, or pass through a route the
+  case names are left out. Supplemental chains count only at settled positions.
+- **The tests** (D214–D215): T1 pivot against the common link; T2 decision grounds and the early critics against the
+  later rules; T3 whether the later record sides with the verdicts, beyond persistence and a random-label placebo;
+  T4 the wording detectors against the defects named; T5 the critics against each other and the version in the
+  Ṣaḥīḥ; T6 3b's trusted-line gap in strata of the same shape; T7 one published isnād-cum-matn study
+  (`labels/ilal/replication/`; the rest wait for their PDFs). The code was frozen (`reports/ilal/tests/frozen.json`)
+  and run **once** on the held-out half (ba83b44); scores come from that run.
+- `make ilal` builds everything from the cases to the report on the development half and writes `reports/ilal.md`
+  with figures 22–26; it reads the committed held-out results and never reruns them. `make ilal-check-frozen` checks
+  the frozen files; `make ilal-held-out` reruns the held-out half for reproduction only and compares it with the
+  committed result.
 
 ## Outputs
 
