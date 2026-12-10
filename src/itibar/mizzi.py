@@ -23,7 +23,8 @@ _NARRATOR_SPLIT = re.compile(r"\s*[،,]?\s+عن\s+")
 _REMARK = re.compile(r"(?:^|[،.\n ]+)(?:\(?ز\)?\s+(?=رواه)|ك\s+(?=أغفله|وقع)|"
                      r"\)?\s*وقال\b(?!\s*:?\s*(?:سمعت|حدثنا|حدثني|أخبرنا)\b)|"
                      r"\)?\s*قال (?:خ|م|ت|د|س|ق)\b|\s+لم يذكره\b|\s+وسيأتي\b|\s+وذكره\b|"
-                     r"\s+وفي حديث\b|\s+وله عنه\b|\s+وهو بعض الحديث\b|\s+وحديث .{1,45} أتم\b|\s+و?رواه\b)")
+                     r"\s+وفي حديث\b|\s+وله عنه\b|\s+وهو بعض الحديث\b|\s+وحديث .{1,45} أتم\b|\s+و?رواه\b)|"
+                     r"\s+[-–—]\s+(?:بقصة|بالنهي|ولم يذكر)\b")
 _LOCATION = re.compile(
     fr"(?<![\w\[])\(?(?P<code>{_CODES})\)?\s+(?:(?:جميعا|ك)\s+)?"
     r"(?:(?:في|فيه|بموضع)\s+)(?P<where>[^\n.]{1,85}?)"
@@ -184,6 +185,13 @@ def _route(raw: str, heading: tuple[str, ...]) -> tuple[tuple[tuple[Name, ...], 
         put = re.sub(r"\s+\((?:وهو|يعني|وهو في)[^)]*\)\s*$", "", put)
         put = re.sub(r"\s+[-–]\s+(?:من كتابه|سماعا|إجازة)\s+[-–]\s*$", "", put)
         if not put or put in {"به", "بهذا", "مثله", "نحوه"}:
+            continue
+        if put == "أبيه":
+            for branch in states:
+                lineage = re.split(r"\s+(?:بن|ابن)\s+", branch[-1].expanded, maxsplit=1) if branch else []
+                father = _expanded(lineage[1], heading) if len(lineage) == 2 else None
+                branch.append(Name(put, father.expanded, "heading_patronymic")
+                              if father and father.by == "heading" else Name(put, put, "printed"))
             continue
         if put in {"ه", "عنه", "ها", "عنها"} and heading:
             found = [Name(put, heading[-1], "heading_pronoun")]

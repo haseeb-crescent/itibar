@@ -112,6 +112,16 @@ def test_tuhfa_shared_teachers_and_editorial_tails():
     assert all([n.written for n in route[1:]] == ["سفيان", "أنس"] for route in routes)
 
 
+def test_tuhfa_patronymic_reaches_heading_without_absorbing_the_report_summary():
+    text = "عن الزهري، عن إبراهيم بن عبد الله بن حنين، عن أبيه - بقصة النهي عن المعصفر"
+    routes, complete = _route(text, ("علي بن أبي طالب", "عبد الله بن حنين"))
+    assert complete and len(routes) == 1
+    assert routes[0][-2] == Name("أبيه", "عبد الله بن حنين", "heading_patronymic")
+    assert routes[0][-1].expanded == "علي بن أبي طالب"
+    routes, complete = _route(text, ("علي بن أبي طالب",))
+    assert not complete and routes[0][-1].expanded == "أبيه"
+
+
 def test_named_hearing_keeps_teacher_orientation_and_negation():
     from itibar.chain_decode import name_key
     from itibar.identity_review import named_hearing
