@@ -2943,3 +2943,100 @@ anything for it. `POST_HOC = False` in the report module gives the report as it 
   chains, so their absence is the record's, not their form's;
 - the excess as the measure for the residual verdicts: within a set that is mostly against the majority it compares
   the critics' picks with themselves.
+
+**D218. Classical accounts as encodings, outside T7** (`labels/ilal/replication/classical_*.yaml`;
+`itibar.ilal.replication.studies`). Some single-hadith cases have no modern study in hand, only the classical account.
+For «إنما الأعمال بالنيات» that account is Fatḥ al-Bārī's opening, Ibn al-Ṣalāḥ's naw' 30–31 and al-Kattānī's Naẓm
+al-mutanāthir. For «من كذب علي متعمدا» it is Ibn al-Ṣalāḥ's naw' 30, Fatḥ al-Bārī on hadiths 106–110 and al-Kattānī's
+entry 2. Each is encoded as a study with `kind: classical`, and its claims are quoted from committed Shamela pages.
+T7 compares modern isnād-cum-matn studies with the network and skips `kind: classical`, so its result reproduces byte
+for byte (`reports/ilal/tests/replication.json`). Juynboll's claims on both hadiths are listed under `pending` until
+his Encyclopedia is in hand. They are not encoded from memory of the literature.
+
+*Alternatives:*
+- classical accounts inside T7: T7's question is whether our common links are the study's. A classical account names
+  a single line or a count of companions, not common links, so it would add rows T7 cannot score and change a
+  committed result;
+- waiting for Juynboll before running either case: what is open can run now, and his claims join the encoding when the
+  text arrives.
+
+**D219. Quotations by anchor** (`itibar.cases.quotes`). Every passage a case prints from a critic, a commentary or a
+dictionary is cut from a committed Shamela page. That page is in `identity/source/` (Tahdhīb al-Kamāl, al-Jarḥ
+wa-l-taʿdīl), `labels/ilal/replication/source/` (Fatḥ al-Bārī, Ibn al-Ṣalāḥ) or `lists/source/` (al-Kattānī). The encoding gives the
+source, the page id and the first and last few words, and the machinery finds them on the page, prints the passage
+between them and cites the printed volume and page with the Shamela link. An anchor that does not occur exactly once
+on its page stops the run. Nothing is typed or paraphrased from memory. Quotations from the modern studies are
+structural claims with their pages or section headings, never more than a short phrase.
+
+*Alternatives:* typing the passages into the encoding: the vowelling and shadda order a typed copy gets wrong cannot be
+checked against the page (the Shamela client note).
+
+**D220. Borrowing per report** (`itibar.cases.borrow`; `config/cases.yaml` `borrowing`; `reports/cases/borrowing.md`).
+The measure is round 2's instrument (D-wording2: the tellingness weights and the per-version diagnostic score)
+applied at one point: where a route that bypasses a hub meets the hub's versions. For each version on the route it
+gives D_hub, the version's best diagnostic score toward the hub's branch at that point. Beside D_hub it gives delta,
+the version's weighted similarity to the hub's versions minus its similarity to the report's other independent lines,
+and delta_nearest, the same with each side's single nearest version. Delta is a description only.
+
+The reference distributions come from the corpus outside the cases' groups:
+- **dives:** routes that bypass the common links of a companion's report where the companion is not one of them;
+- **non-dives:** routes that bypass the report's largest branching narrator where the companion is the common link.
+Both are weighted so that each report counts once. The planted dives and honest routes of round 2's bench world are
+scored the same way.
+
+Ten candidate rules were compared on the same routes, an unscored route counting as not borrowed. The rule kept is
+round 2's flag, D_hub ≥ m3. It separates planted dives from honest routes best: it reads 62.2% of the planted dives
+with evidence as borrowed (38.3% of all planted) and 31.3% of the honest routes, a likelihood ratio of about 2. In the
+corpus it reads 10.8% of dive routes and 10.5% of non-dive routes as borrowed. A route reads as most of its scored
+versions do, and an even split reads as `split`.
+
+The reading is asymmetric, and every case prints it beside the result: a dive that looks borrowed supports the
+scholar; a dive that does not look borrowed does not refute him. The instrument's own power (44 of 120 planted dives
+found at gate 4, 36.7%) is printed beside it. The measure, its distributions and the rule were committed (8ba1731)
+before any case ran.
+
+*Alternatives:*
+- the flag or delta above the non-dives' 95th percentile: it adds more honest routes than planted dives (63.5% of
+  planted dives with evidence against 39.5% of honest routes, a difference of 24 points against the flag's 31);
+- delta_nearest alone: at the non-dives' 75th percentile it reads 31.1% of planted dives with evidence and 21.8% of
+  honest routes (9 points); at the 90th and 95th it reads fewer planted dives than honest routes;
+- a symmetric reading in which no flag counts against the scholar: the instrument misses two planted dives in three.
+
+**D221. The case machinery** (`itibar.cases`; `make case STUDY=<study>`; `reports/cases/`). Each case is built from
+its encoding and the committed outputs:
+- the meaning groups;
+- our structure on them and the hub in our network;
+- a Mermaid tree marking the study's hub, our common links and partial common links, and the dives' figures;
+- T7's comparison of the claims;
+- borrowing per dive;
+- the critics' cases linked to the groups (labels `final`);
+- the dictionary passages, the wording map of the ages, the first-written date of each line, and the places.
+For a classical account the case also gives the single line step by step, the hub's students, the students named at
+each step, and the companions. It gives their counts, by the dated horizons of the report's chains and, for each whole
+group, by the network's horizons and its independent lines at each threshold. It shows where each companion's chains
+converge (the common links of his report, unit K) and the sound companions in the two Ṣaḥīḥs.
+
+- **The report.** T7 finds a study's meaning groups by its phrases and reads each group whole, and it stays so. A group
+  can hold other hadiths. For the marital age, group 535 is the Mahdī's reign («سبع سنين او تسع سنين»), 2408 the
+  dream of the silk and 2431 the dolls. For «من كذب علي», group 167 is the farewell sermon. A case's own measures
+  read only the versions that carry the report: words holding the phrases in `case.report`, or a reference
+  («مثله», «بإسناده») to a version that holds them. The rule was set after the first runs showed the other hadiths,
+  and it changes no claim and no committed output.
+- **The names.** T7's resolver takes the man the corpus most often writes a name as. Once in these encodings that
+  man's names do not carry the study's name: ʿAbd al-Raḥmān b. Mahdī for «عبد الرحمن بن أبي الزناد». The case keeps
+  T7's resolution in T7's table and, beside it, its own check: the man's name, nickname or nisbas must carry the
+  name's words, with a kunya's second word allowed to be missing. The case's own sections use the checked reading.
+- **The supplemental chains** (D200, D212). A last section counts, for the hub, each dive's figure, the steps of a
+  single line and the named companions, the chains decoded for unparsed records. Only positions decoded at high
+  confidence count. The record's words must score `mapping.extra_text` against one of the report's versions in a
+  group where the man has chains. Copies and repeats of corpus chains are dropped. Every other section is without
+  them.
+- **The prose.** Each written case has a template (`src/itibar/cases/prose/<slug>.md`). It opens in plain words, then
+  gives the claims, the measures and what the comparison shows, and closes with what the case cannot show. Numbers
+  enter it through placeholders resolved against the case's data, so the text cannot drift from the run. No section
+  and no template uses a verdict word on a hadith (a test reads them). `make ci` runs every case on the fixture
+  without its prose.
+
+*Alternatives:*
+- narrowing T7's groups to the report: T7's result is committed and must not change;
+- writing the numbers into the prose by hand: they would drift from the data on the next run.

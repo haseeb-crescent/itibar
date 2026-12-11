@@ -178,6 +178,8 @@ make residue   # reports/residue.md, figures/fig6_residue.* (PR 6, three layers 
 make network   # out/books.parquet, out/network/, the network columns of out/records.parquet (~7 min; needs the above)
 make network-variants  # out/network/variants/: every variant in config/structure.yaml (~40 min)
 make network-report    # the predictions scored; reports/network.md, figures/fig8–fig13
+make cases-borrow      # the borrowing measure, its corpus and bench distributions: reports/cases/borrowing.* (D220)
+make case STUDY=little_2022   # one worked case: reports/cases/<slug>.md and data/<slug>.json (D221); `make cases`: all
 make gold      # reports/gold.md + gold tests
 make test      # unit tests, gold set, corpus gates
 make figures   # figures/fig1_kappa.*, figures/fig2_width_by_tabaka.* (+ CSV of every plotted number)
@@ -1278,6 +1280,35 @@ tests them against the transmission record.
   direction, and T3 on T2's residual. `make ilal-check-frozen` checks the frozen files (one fix since the freeze,
   recorded in `reports/ilal/tests/amended.json`); `make ilal-held-out` reruns the held-out half for reproduction
   only and compares it with the committed result.
+
+## Case studies: single hadith
+
+[reports/cases/README.md](reports/cases/README.md); DECISIONS D218–D221. Each case takes one hadith that a published
+study, or the classical account, has read closely, and sets the study's conclusions beside every layer of itibar:
+- the network's structure, with a tree marking the study's hub and ours;
+- borrowing per dive;
+- the critics' cases and the dictionary passages;
+- the wording, the first-written dates and the places;
+- the supplemental chains, with and without (D200).
+
+A case states what each method concludes and why they part. It gives no verdict on any hadith.
+
+- **Encode first.** The study's claims go into `labels/ilal/replication/<study>.yaml` and are committed before the
+  case runs. Classical accounts are encoded the same way with `kind: classical`, which T7 skips (D218). Passages are
+  cut from committed Shamela pages by anchor, never typed (D219).
+- **Borrowing per report** (`make cases-borrow`, D220,
+  [reports/cases/borrowing.md](reports/cases/borrowing.md)). Round 2's instrument is applied where a route that
+  bypasses a hub meets the hub's versions. The measure, its corpus distributions for dives and non-dives, and its
+  reading rule were committed before any case. The reading is asymmetric: a dive that looks borrowed supports the
+  scholar; one that does not look borrowed does not refute him. On the bench the instrument finds about a third of
+  the planted dives.
+- **The cases** (`make case STUDY=<study>`, D221).
+  - [ʿĀʾisha's marital age](reports/cases/aisha_marital_age.md): Little 2022, from his summary.
+  - [«إنما الأعمال بالنيات»](reports/cases/innama_al_amal.md) and [«من كذب علي متعمدا»](reports/cases/man_kadhaba.md):
+    the classical accounts, with Juynboll's claims waiting for his Encyclopedia.
+  - A case's own measures read only the versions that carry the report, because T7's meaning groups also hold other
+    hadiths.
+  - The studies still waiting for their PDFs are listed in the cases README.
 
 ## Outputs
 
