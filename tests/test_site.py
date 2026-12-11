@@ -170,16 +170,17 @@ def test_keyed_parquet_preserves_rows_and_decodes_one_range(tmp_path):
 
     source, target = tmp_path / "input.parquet", tmp_path / "rows.parquet"
     pq.write_table(pa.Table.from_pylist([
-        {"group_id": 319, "names": ["الأعمال", None]},
+        {"group_id": 319.0, "names": ["الأعمال", None]},
         {"group_id": None, "names": ["Unlinked"]},
-        {"group_id": 1, "names": ["قول"]},
-        {"group_id": 319, "names": ["النيات"]},
+        {"group_id": 1.0, "names": ["قول"]},
+        {"group_id": 319.0, "names": ["النيات"]},
     ]), source)
     keys = repack(source, target, "group_id")
     assert keys == [1, 319]
     index(target, keys)
     actual = pq.read_table(target).to_pylist()
-    assert [row["group_id"] for row in actual] == [1, 319, 319, None]
+    assert pq.ParquetFile(target).schema_arrow.field("group_id").type == pa.float64()
+    assert [row["group_id"] for row in actual] == [1.0, 319.0, 319.0, None]
     assert [row["names"] for row in actual[1:3]] == [["الأعمال", None], ["النيات"]]
 
     # Run the actual browser reader with a local HTTP range response contract.

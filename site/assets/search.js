@@ -133,7 +133,7 @@ function reportCard(hit, doc) {
   const [gid, title, opening, chips, lines, trustworthy, grade, cls, , nBooks] = doc;
   const item = el("li", "", "result");
   const heading = el("h3");
-  const anchor = link(`${root}reports/${gid}/${hit.book ? `#book-${hit.book}` : ""}`, title || opening || `Report ${gid}`);
+  const anchor = link(`${root}reports/${gid}/${hit.book ? `#book-${hit.book}` : ""}`, hit.alias || title || opening || `Report ${gid}`);
   if (!title) { anchor.lang = "ar"; anchor.dir = "rtl"; }
   heading.append(anchor);
   item.append(heading);
@@ -260,6 +260,14 @@ async function search(token) {
     bookHits = citation ? [] : await bookMatches(text);
     if (active !== token) return;
     order(hits, byHead);
+    if (!byHead && !citation) {
+      const aliasKey = englishTokens(text).join(" ");
+      const alias = meta.aliases?.[aliasKey];
+      if (alias) {
+        const [id, title] = alias;
+        hits = [{ id, alias: title }, ...hits.filter(hit => hit.id !== id)];
+      }
+    }
     found = { reports: hits.filter(hit => hit.id >= 0), narrators: hits.filter(hit => hit.id < 0) };
     if (!found.reports.length && found.narrators.length) select("kind").value = "narrators";
     else if (found.reports.length) select("kind").value = select("kind").value === "narrators" && found.narrators.length ? "narrators" : "reports";

@@ -211,7 +211,7 @@ function declaredTable(target, rows, definition, key) {
     const line = body.insertRow();
     for (const column of columns) {
       const value = row[column.field];
-      const text = typeof value === "object" && value !== null ? JSON.stringify(value) : String(value ?? "—");
+      const text = typeof value === "object" && value !== null ? JSON.stringify(value, (_, item) => typeof item === "bigint" ? item.toString() : item) : String(value ?? "—");
       line.insertCell().append(column.arabic ? arabic(text) : document.createTextNode(text));
     }
     line.insertCell().append(receipt(definition, key, "View row", index));

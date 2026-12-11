@@ -195,6 +195,35 @@ lists the row counts, SHA-256 checksums, and upstream provenance.
     return "".join(bits)
 
 
+def stage_keyed(src, target, key, source_hash, packing):
+    """Reuse finished checks after a retry or a subsequent release."""
+    cache_key = hashlib.sha256(json.dumps([src.name, key, source_hash, packing], sort_keys=True).encode()).hexdigest()
+    cache = paths.ROOT / "out" / ".publish-cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    entry = cache / cache_key
+    names = [target.name, target.with_suffix(".index").name, target.with_suffix(".index.json").name]
+    if not entry.is_dir():
+        with tempfile.TemporaryDirectory(dir=cache) as tmp:
+            packed = Path(tmp) / "verified"
+            packed.mkdir()
+            print(f"Repack {src.name}", flush=True)
+            index(packed / target.name, repack(src, packed / target.name, key))
+            if sha256(src) != source_hash:
+                raise ValueError(f"{src} changed while being repacked")
+            dump(packed / "checksums.json", {name: sha256(packed / name) for name in names})
+            try:
+                packed.rename(entry)
+            except OSError:
+                if not entry.is_dir():
+                    raise
+    checksums = dataset.load_json(entry / "checksums.json")
+    for name in names:
+        file = entry / name
+        if sha256(file) != checksums[name]:
+            raise ValueError(f"Staging cache checksum mismatch for {file}")
+        shutil.copyfile(file, target.with_name(name))
+
+
 def package(dest, *, fixture=False):
     from itibar.site.__main__ import build
     out = paths.OUT_DIR
@@ -204,9 +233,7 @@ def package(dest, *, fixture=False):
              for commit, name in dataset.load_json(file).items()}
     for entry in provenance.values():
         entry["worktree"] = names.get(entry["commit"], entry["worktree"])
-    cache = dataset.load_json(dest / "manifest.json") if (dest / "manifest.json").is_file() else {}
     packing = {name: sha256(Path(__file__).with_name(name)) for name in ("repack.py", "index_parquet.mjs")}
-    cached = {entry["file"]: entry for entry in cache.get("files", [])} if cache.get("packing") == packing else {}
     config = dataset.settings()
     registered = dataset.declarations()
     declared_buckets = {section["file"].split("/")[0] for sections in registered.values()
@@ -245,19 +272,7 @@ def package(dest, *, fixture=False):
                 "worktree": "source checkout" if not rel.startswith("translations/") else "publishing checkout",
                 "sha256": raw_hash, "checkout_commit": source_head if not rel.startswith("translations/") else git("rev-parse", "HEAD")})
             if rel in publish_keys:
-                sides = [target.with_suffix(".index"), target.with_suffix(".index.json")]
-                prior = cached.get(rel, {})
-                if prior.get("source", {}).get("sha256") == raw_hash and prior.get("key") == publish_keys[rel] and all(
-                    (dest / name).is_file() and sha256(dest / name) == cached.get(name, {}).get("sha256")
-                    for name in (rel, *(path.relative_to(release).as_posix() for path in sides))
-                ):
-                    for file in (target, *sides):
-                        os.link(dest / file.relative_to(release), file)
-                else:
-                    print(f"Repack {rel}", flush=True)
-                    index(target, repack(src, target, publish_keys[rel]))
-                    if sha256(src) != raw_hash:
-                        raise ValueError(f"{rel} changed while being repacked")
+                stage_keyed(src, target, publish_keys[rel], raw_hash, packing)
             else:
                 shutil.copyfile(src, target)
                 if raw_hash != sha256(target):

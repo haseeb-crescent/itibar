@@ -8,7 +8,7 @@
   {% if title_en %}
   <h1 class="title-en">{{ title_head }}{% if title_rest and not lazy %}<span class="title-rest"> {{ title_rest }}</span>{% endif %}</h1>
   <p class="opening" lang="ar" dir="rtl">{{ opening|truncate(180) if lazy else opening }}</p>
-  <p class="provenance">{% if title_source == 'human' %}Title from <a href="{{ human.url }}">HadeethEnc.com</a>{% else %}{{ mt_label() }}{% endif %}</p>
+  <p class="provenance">{% if title_source == 'human' %}Title from <a href="{{ human.url }}">HadeethEnc.com</a>{% elif lazy %}Machine translation{% else %}{{ mt_label() }}{% endif %}</p>
   {% else %}
   <h1 class="opening opening-title" lang="ar" dir="rtl">{{ (opening|truncate(180) if lazy else opening) or ('Report ' ~ report.group_id) }}</h1>
   <p class="provenance quiet">English translation not yet available for this report.</p>
@@ -65,7 +65,7 @@
   {% if not lazy %}<p class="lede">Each row is a {{ t('generation', 'generation') }}, from the Prophet at the top to the books at the bottom. Thicker links carry more chains. Tap a name for who they were.</p>{% endif %}
   <div class="story" data-story-canvas><p class="quiet loading">Drawing the tree…</p></div>
   {% if not lazy %}<details class=outline hidden><summary>Read the tree as a list</summary><ol></ol></details>{% endif %}
-  <noscript><p><i>At a glance</i> gives the tree’s numbers in words. <a href="{{ root }}downloads/">Download the evidence from the dataset</a>.</p></noscript>
+  <noscript><a href="{{ root }}downloads/">Tree data</a></noscript>
 </section>
 {% endif %}
 
@@ -110,7 +110,7 @@
   {% if not lazy %}<p class="lede">Each row is a {{ t('generation', 'generation') }}, from the Prophet at the top to the books at the bottom. Thicker links carry more chains. Tap a name for who they were.</p>{% endif %}
   <div class="story" data-story-canvas><p class="quiet loading">Drawing the tree…</p></div>
   {% if not lazy %}<details class=outline hidden><summary>Read the tree as a list</summary><ol></ol></details>{% endif %}
-  <noscript><p><i>At a glance</i> gives the tree’s numbers in words. <a href="{{ root }}downloads/">Download the evidence from the dataset</a>.</p></noscript>
+  <noscript><a href="{{ root }}downloads/">Tree data</a></noscript>
 </section>
 {% endif %}
 

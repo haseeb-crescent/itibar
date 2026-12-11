@@ -29,9 +29,12 @@ def repack(source, target, key):
     """Stable sort, retaining the input row order within a key."""
     original = pq.read_table(source)
     values = original[key]
+    # Some older outputs encode nullable identifiers as doubles. Retain the
+    # stored schema while checking that every populated key is an exact integer.
+    pa.compute.cast(values, pa.int64(), safe=True)
     minimum = pc.min(values).as_py()
-    if not pa.types.is_integer(values.type) or (minimum is not None and minimum < 0):
-        raise ValueError(f"{source}: expected a nonnegative integer key in {key}")
+    if minimum is not None and minimum < 0:
+        raise ValueError(f"{source}: expected a nonnegative key in {key}")
     keys = values.to_numpy(zero_copy_only=False)
     order = pc.sort_indices(original.select([key]), sort_keys=[(key, "ascending")])
     sorted_keys = keys[order.to_numpy()]
@@ -45,20 +48,25 @@ def repack(source, target, key):
             changes = np.append(changes, valid)
     boundaries = [0, *changes.tolist(), len(keys)] if len(keys) else [0]
     target.parent.mkdir(parents=True, exist_ok=True)
-    indexed = []
+    indexed = [int(sorted_keys[start]) for start in boundaries[:-1] if start < len(keys) - values.null_count]
+    sizes = set(np.diff(boundaries))
     with pq.ParquetWriter(target, original.schema, compression="snappy", write_statistics=False) as writer:
-        for start, end in zip(boundaries, boundaries[1:]):
-            if start < len(keys) - values.null_count:
-                indexed.append(int(sorted_keys[start]))
-            writer.write_table(ordered.slice(start, end - start), row_group_size=end - start)
+        if len(sizes) == 1:
+            writer.write_table(ordered, row_group_size=int(next(iter(sizes))))
+        else:
+            for start, end in zip(boundaries, boundaries[1:]):
+                writer.write_table(ordered.slice(start, end - start), row_group_size=end - start)
     packed = pq.ParquetFile(target)
-    if packed.schema_arrow != original.schema or packed.metadata.num_rows != len(original):
-        raise ValueError(f"{target}: Parquet schema or row count changed")
-    for ordinal, (start, end) in enumerate(zip(boundaries, boundaries[1:])):
-        before = ordered.slice(start, end - start)
-        after = packed.read_row_group(ordinal)
+    groups = packed.metadata.num_row_groups
+    if packed.schema_arrow != original.schema or packed.metadata.num_rows != len(original) or groups != len(boundaries) - 1:
+        raise ValueError(f"{target}: Parquet schema, row count, or row-group count changed")
+    for first in range(0, groups, 64):
+        last = min(first + 64, groups)
+        after = packed.read_row_groups(list(range(first, last)))
+        start = boundaries[first]
+        before = ordered.slice(start, boundaries[last] - start)
         if not ipc_bytes(before, original.schema).equals(ipc_bytes(after, original.schema)):
-            raise ValueError(f"{target}: Arrow IPC bytes differ for row group {ordinal}")
+            raise ValueError(f"{target}: Arrow IPC bytes differ near row group {first}")
     return indexed
 
 
@@ -91,7 +99,7 @@ def index(target, keys):
                 group.append([key, row_start, rows.num_rows, start_byte, end_byte, chunks])
                 row_start += rows.num_rows
             begin = stream.tell()
-            stream.write(gzip.compress(json.dumps(group, separators=(",", ":")).encode(), mtime=0))
+            stream.write(gzip.compress(json.dumps(group, separators=(",", ":")).encode(), compresslevel=2, mtime=0))
             blocks.append([group[0][0], group[-1][0], begin, stream.tell()])
     metadata.update(byteLength=target.stat().st_size, blocks=blocks)
     descriptor.write_text(json.dumps(metadata, separators=(",", ":")), encoding="utf-8")

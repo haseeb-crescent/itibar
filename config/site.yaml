@@ -1,3 +1,8 @@
 dataset: HacCH/itibar
 # Set to the immutable Hugging Face commit produced by the first publication.
 revision: null
+search_aliases:
+  innama-al-amal:
+    - Actions are judged by intentions
+  man-kadhaba:
+    - Whoever lies about me deliberately

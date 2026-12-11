@@ -10,7 +10,7 @@ from pathlib import Path
 from itibar import paths
 from itibar.site.data import Corpus
 from itibar.site.pages import Pages
-from itibar.site.search import SearchIndex
+from itibar.site.search import SearchIndex, english_tokens
 from itibar.site.validate import check
 
 ASSETS = paths.ROOT / "site" / "assets"
@@ -82,11 +82,16 @@ def search_books(corpus):
     return out
 
 
-def search_meta(corpus):
-    from itibar.site import vocab
+def search_meta(corpus, ranks):
+    from itibar.site import dataset, vocab
     grades = {rule: vocab.grade_rule(rule) for rule in RULES}
     grades.update({f"code{c}": vocab.grade_code(c) for c in range(6)})
-    return {"grades": {k: [v["term"], v["arabic"], v["gloss"], v["family"]] for k, v in grades.items()},
+    aliases = dataset.settings().get("search_aliases", {})
+    exact = {" ".join(english_tokens(alias)): [ranks[case["group_id"]], alias]
+             for case in corpus.cases if case["group_id"] in ranks
+             for alias in aliases.get(case["id"], [])}
+    return {"aliases": exact,
+            "grades": {k: [v["term"], v["arabic"], v["gloss"], v["family"]] for k, v in grades.items()},
             "classes": {k: [v["term"], v["gloss"]] for k, v in vocab.glossary()["number_classes"].items()},
             "topics": [[t["id"], (corpus.en("topic", t["id"], t["name"]) or {}).get("en"), t["name"]] for t in corpus.topic_roots()],
             "books": dict(SHORT_BOOK)}
@@ -139,7 +144,7 @@ def build(dest=DIST, *, source=paths.PARQUET_DIR, out=paths.OUT_DIR,
                 search.narrator(n, rid, [rid, short or en, ar, person.get("death_year"),
                                          sum(1 for m in membership if m["common_link"]), len(membership)],
                                 (person["nickname"], person["name"]), (en or "", short or ""))
-            search.write(staging / "search" / "index", search_books(corpus), search_meta(corpus))
+            search.write(staging / "search" / "index", search_books(corpus), search_meta(corpus, ranks))
             pages.browse(corpus, catalog, ranks, topics, census)
             if publication:
                 (staging / "downloads").mkdir()

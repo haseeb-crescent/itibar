@@ -76,6 +76,7 @@ function glance(target, sentences) {
 }
 
 function grade(target, details) {
+  if (!details.differ) target.append(paragraph("Ibn Ḥajar’s and Ibn al-Ṣalāḥ’s readings of the rules agree here.", "quiet"));
   const chain = (people, weak) => {
     const strip = el("ol", "", "chain-line");
     for (const person of people) {
@@ -255,8 +256,12 @@ function people(target, data) {
   for (const label of ["Teachers", "Students"]) {
     const field = label.toLowerCase();
     const entries = el("div");
-    entries.append(el("h3", `${label} (${number(data[`n_${field}`])})`),
-      list(data[field].map(item => {
+    entries.append(el("h3", `${label} (${number(data[`n_${field}`])})`));
+    if (!data[field].length) {
+      entries.append(paragraph(field === "teachers" ? "He is the first link in every chain he appears in."
+        : "No one narrates from him in these chains. He wrote the reports down himself.", "quiet"));
+    }
+    entries.append(list(data[field].map(item => {
         const person = el("span");
         person.append(inline(item.html), ` ${number(item.reports)}`);
         return person;

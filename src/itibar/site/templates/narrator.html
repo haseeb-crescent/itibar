@@ -13,7 +13,7 @@
   <h1>{{ short if short and short != en else en }}</h1>
   {% if short and short != en %}<p class=short>{{ en }}</p>{% endif %}
   <p class="full-ar" lang="ar" dir="rtl">{{ person.name or ar }}</p>
-  {% if not lazy and person.nickname and person.nickname != person.name %}<p class="quiet">Listed in the dataset as <bdi lang="ar" dir="rtl">{{ person.nickname }}</bdi>. <span class="provenance">{{ mt_label() }}</span></p>{% else %}<p class="provenance">{{ mt_label() }}</p>{% endif %}
+  {% if not lazy and person.nickname and person.nickname != person.name %}<p class="quiet">Listed in the dataset as <bdi lang="ar" dir="rtl">{{ person.nickname }}</bdi>. <span class="provenance">{{ mt_label() }}</span></p>{% else %}<p class=provenance>{% if lazy %}Machine translation{% else %}{{ mt_label() }}{% endif %}</p>{% endif %}
   {% else %}
   <h1 lang="ar" dir="rtl">{{ ar }}</h1>
   {% if person.name and person.name != ar %}<p class="full-ar" lang="ar" dir="rtl">{{ person.name }}</p>{% endif %}
@@ -50,11 +50,15 @@
 
 <section class="page-section" id="role">
   <h2>His place in transmission</h2>
-  <dl class="role-counts">
+  {% if lazy %}
+  <p><b>{{ number(role_counts.common) }}</b> <a href="{{ root }}glossary/#common-link">reports spread from him</a>.
+  <b>{{ number(role_counts.cut) }}</b> <a href="{{ root }}glossary/#bottleneck">pass only through him</a>.
+  He carries <b>{{ number(role_counts.routes) }}</b> reports on a line.</p>
+  {% else %}<dl class="role-counts">
     <div><dt><a href="{{ root }}glossary/#common-link">reports spread from him</a></dt><dd>{{ number(role_counts.common) }}</dd></div>
     <div><dt><a href="{{ root }}glossary/#bottleneck">reports pass only through him</a></dt><dd>{{ number(role_counts.cut) }}</dd></div>
     <div><dt>reports he carries on a line</dt><dd>{{ number(role_counts.routes) }}</dd></div>
-  </dl>
+  </dl>{% endif %}
   {% if lazy %}<div data-evidence=roles></div>{% else %}
   {% for key, label in roles.items() %}
   {% if lists[key] %}

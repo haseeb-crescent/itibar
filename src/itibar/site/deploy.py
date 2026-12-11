@@ -78,7 +78,15 @@ def build(dest, local=None):
                 context = unpack(json.loads(row["context"]))
                 if template == "report.html":
                     summary = context["glance"]
-                    summary["sentences"] = summary.get("shell_sentences", summary["sentences"])
+                    summary["sentences"] = summary.get("shell_sentences") or [
+                        sentence for sentence in summary["sentences"]
+                        if (not context["report"]["n_chains"]
+                            or "companion</a>" in sentence or "companions</a>" in sentence
+                            or "when everyone is counted" in sentence or "passes through" in sentence
+                            or "No single narrator" in sentence or "By the number of its lines" in sentence
+                            or "href=#classical" in sentence)
+                        and "begins to spread" not in sentence and "connects this report" not in sentence
+                    ]
                 kind = template.removesuffix(".html")
                 renderer.page(route, template, row["title"], lazy=True, declared=runtime["sections"].get(kind, []), **context)
                 shell_count += 1

@@ -173,7 +173,7 @@ const chains = document.querySelector("[data-chains]");
 if (chains) {
   if (published) {
     const controls = document.createElement("div");
-    controls.innerHTML = `<div class="chain-filters">
+    controls.innerHTML = `<p class=lede>Each chain runs from the Prophet to a book. The badge shows the narrator’s rating, and the word between names shows how the narrator received it.</p><div class="chain-filters">
     <label>Book <select data-book><option value="">All books</option></select></label>
     <label>Companion <select data-companion><option value="">All companions</option></select></label></div>
     <p class="chain-status quiet" role="status"></p><ol class="chain-rows"></ol>

@@ -2960,14 +2960,20 @@ bundle (MIT). Snappy is built into the reader. An index stores byte ranges for b
 keys, and a single HTTP range request retrieves the complete row group for a key. The index
 supplies enough column metadata to skip the Parquet footer. There is one reader and no Wasm
 startup. JSON-valued viewing projections preserve the inputs of the existing tree, filters and
-receipts. See the PR measurements for cold-cache first paint and bytes at both widths.
+receipts. In the full local release preview, the median cold-cache first contentful paint for
+report 319 was 40 ms at 1280 px and 576 ms at 390 px with 150 ms latency, 1.6 Mbit/s download
+and 4× CPU slowdown. Through initial idle, Chrome made 19 requests transferring 318,464 bytes,
+including the 5,979-byte shell. These measurements exclude the browser’s favicon probe.
 
 **D220. Generate shells and keep the evidence in the release.** The report’s opening, transmission
 summary and grade explanation, and the narrator’s identity, rating and role counts, read without
 scripts. The evidence loads where the reader opens it. The Pages job reads the recorded navigation,
 shell inputs and figure series at the configured dataset commit, verifies their checksums and
-renders the tree without a corpus run. Its measured budget is 250,000,000 bytes. Earlier
-published size was 948,494,626 bytes (D105).
+renders the shells without a corpus run. Browse pagination and search shards remain in the
+release with the evidence. The full local preview measured 229,536,615 bytes (65,618 HTML
+pages), below the 250,000,000-byte budget. The earlier published size was 948,494,626 bytes
+(D105). The exact English phrasings for the two classical examples in the usability brief
+resolve through named search aliases. Other searches use D103’s ranking.
 
 **D221. Sections are declarations.** Report and narrator evidence declares a file, numeric page key,
 bilingual heading, glossary links, position and renderer in `config/site_sections.yaml`. A keyed table
