@@ -3082,3 +3082,21 @@ dataset commit. The site’s original evidence stays pinned.
 link to the full reports. Figures are reproducible SVGs over the published figure rows. Each chart
 links to its rows, the source table and the release revision. The text report uses its
 plain-language introduction, and the identity and external audit pages use their conclusions.
+
+**D227. Post hoc chronology screen for the network-unit variant.** A parsed adjacent pair is flagged when
+both Taqrīb generations are known and student minus teacher is at least four, or when the recorded years
+leave no feasible hearing year. Use an inclusive window: the student can hear from birth plus five AH
+(the existing minimum hearing age) through death, and the teacher can teach from birth through death.
+Each known bound applies independently. Exclude placeholders, self-edges and records with internally
+reversed birth and death from the date test. Unknown years impose no bound. Do not infer years from
+Taqrīb rank, age at death, or another identity. Either test can flag a pair even when the other cannot.
+The generation flag is a screening proxy. A hit does not settle an identity or reverse a critic's judgment.
+
+For each flagged occurrence keep the written names, positions and both IDs. Look for the assigned pair in
+al-Mizzī's teacher–student lists through uniquely high-confidence dictionary-to-corpus links. Also look
+for a listed pair in which the normalized written form identifies another candidate for exactly one end
+and the other end stays fixed. Keep the source citations and distinguish positive receipts, alternate
+candidates and missing coverage. Do not silently correct a chain or treat absence from the lists as
+evidence that two men never met. In the filtered graph, drop an attested chain containing a flagged
+adjacency as a whole, so that removing a link cannot splice a new chain. The same rule applies when a
+flag falls outside the oral segment. Keep every committed output and score.
