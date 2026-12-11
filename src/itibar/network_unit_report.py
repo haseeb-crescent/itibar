@@ -34,8 +34,8 @@ def mixing_tables(read):
     names = g167.join(u[["k_all_all", "companions_all"]], on="cluster_id")
     names = names.merge(passes[passes.group_id.eq(167)][["cluster_id", "shared_passage"]], how="left")
 
-    def lines(f, label=None, limit=None):
-        base = f[f.cutoff.eq(0.8)].sort_values("groups_all", ascending=False).head(limit) if limit else f[f.cutoff.eq(0.8)]
+    def lines(f, label=None):
+        base = f[f.cutoff.eq(0.8)].sort_values(["groups_all", label], ascending=[False, True]) if label else f[f.cutoff.eq(0.8)]
         fields = ["groups_share", "chains_share", "lines_share"]
         rows = []
         for r in base.itertuples(index=False):
@@ -56,7 +56,7 @@ def mixing_tables(read):
                              filters=[("group_id", "=", 167)])
     holding = pd.read_parquet(paths.OUT_DIR / "units.parquet", columns=["version_id"],
                               filters=[("cluster_id", "=", focal.largest_cluster)]).drop_duplicates()
-    phrase_versions = phrase.merge(holding).cmp_text.str.contains("من كذب علي", regex=False, na=False).sum()
+    phrase_versions = phrase.merge(holding).cmp_text.str.contains(r"(?:^| )ف?من كذب علي(?: |$)", na=False).sum()
     case = read("link_moves").query(
         "scope == 'man_kadhaba' and group_id == 167 and unit == 'C' and k == 2 and removal == 'combined'"
     )
@@ -88,7 +88,7 @@ def mixing_tables(read):
     header = ["Stratum", "Groups", "Under 80%, groups / chains / κ", "Under 50%, groups / chains / κ"]
     core = table(header, lines(read("mixing_corpus")))
     collections = table(header, lines(read("mixing_collection"), "collection"))
-    chapters = table(header, lines(read("mixing_chapter"), "chapter", 15))
+    chapters = table(header, lines(read("mixing_chapter"), "chapter"))
     return "\n\n".join([opening, example, "## 2. How much the source groups mix", intro,
         "The largest-cluster share uses distinct assigned versions, including resolved references within the group. Groups without "
         "an assigned version stay in the denominator and have unknown mixing. We use the local passage threshold "
@@ -96,9 +96,9 @@ def mixing_tables(read):
         "with the largest cluster's anchor-family consensus. Passage overlap can mark a retelling, a quotation or "
         "words shared by different sayings.",
         "The corpus and chapter figures sum each group's committed dated κ with all narrators. For a book, the "
-        "network counts κ using only that book's chains. For a collection class it uses only books of that class. "
+        "network counts dated κ using only that book's chains. For a collection class it uses only books of that class. "
         "A group can appear in several chapters and books. The thresholds always refer to its corpus-wide largest "
-        "cluster share.", core, "### Collection classes", collections, "### Fifteen largest source chapters", chapters,
+        "cluster share.", core, "### Collection classes", collections, "### Source chapters", chapters,
         "The per-group, per-cluster, book, chapter and joint collection-class-by-chapter tables are "
         "`mixing_*.parquet` in `out/network_units/`."])
 
@@ -123,6 +123,12 @@ def network_tables(read):
         br.append([u, k, count(subset.common.map(len).gt(0).sum()), count(subset.common.map(len).sum()),
                    count(subset.partial.map(len).sum())])
     br.sort(key=lambda row: (("G", "K", "C", "R").index(row[0]), row[1]))
+    old_routes = pd.read_parquet(N.out_dir() / "routes.parquet").assign(k=2)
+    routes = read("routes").query("unit == 'C' or companion >= 0")
+    kinds = ["through", "dive", "independent"]
+    rt = pd.concat([old_routes, routes]).groupby(["unit", "k", "kind"]).size().unstack(fill_value=0)
+    route_rows = [[u, k, *(count(rt.loc[(u, k), kind]) for kind in kinds)]
+                  for u in ("G", "K", "C", "R") for k in (2, 3) if (u, k) in rt.index]
     joins = []
     for u in ("G", "K", "C", "R"):
         j = pd.read_parquet(N.out_dir() / "joins.parquet") if u in ("G", "K") else read("joins")
@@ -147,7 +153,8 @@ def network_tables(read):
         table(["Unit", "Trust threshold", "κ by 200", "κ by 261", "κ by 360", "Dated κ", "Dated open κ"], kr),
         table(["Unit", "k", "Units with common link", "Common links", "Other partial common links"], br),
         "The new branching tables record common and partial links for both k values. `steps.parquet` gives common links by date and threshold. "
-        "`routes.parquet` gives dated distinct oral routes, including dives at k = 2 and 3.",
+        "`routes.parquet` gives dated distinct oral routes in units with a common link. The old routes table uses k = 2.",
+        table(["Unit", "k", "Through", "Dive", "Independent"], route_rows),
         table(["Unit", *N.CLASSES], joins),
         "Join classes follow [the original definitions](network_predictions.md#2-definitions-fixed-here)."])
 
@@ -354,6 +361,30 @@ def stray_tables(read):
             transitions.append([u, k, remove, show(source), show(target), count(counts.iloc[0])])
     transition = table(["Unit", "k", "Removal", "From", "To", "Units"], transitions)
 
+    context = {
+        "innama_al_amal": (
+            "The six occurrences of «يحيى بن سعيد» assigned to al-Qaṭṭān have both flags. His recorded birth is "
+            "120 AH and al-Taymī's death is 119 AH. Al-Mizzī names Yaḥyā al-Anṣārī among al-Taymī's students, "
+            "and names al-Taymī among al-Anṣārī's teachers. Those mentions survive as unresolved names in the "
+            "identity layer, so they do not add a structured receipt for the assigned pair. "
+            "[Al-Taymī's entry](https://shamela.ws/book/3722/12815) · "
+            "[Al-Anṣārī's entry](https://shamela.ws/book/3722/16897).\n\n"
+            "The two chains bypassing ʿAlqama still run through ʿUmar. A borrowing screen anchored on the "
+            "face-value k = 2 link cannot identify those routes as dives. The chronology screen acts on a "
+            "larger set of chains and moves the link down to ʿAlqama at k = 2 and to al-Anṣārī at k = 3. "
+            "It removes both skips on both flags: al-Taymī was born after ʿUmar's recorded death."
+        ),
+        "man_kadhaba": (
+            "The largest cluster loses common links under the chronology screen at both k values and still "
+            "has several. In the largest named report the link stays at Anas. "
+            "At k = 3 borrowing changes one cluster and one named report in the case."
+        ),
+        "aisha_marital_age": (
+            "The largest cluster and the largest named report keep ʿĀʾisha at both k values under all three "
+            "screens. Hishām remains the hub of Little's wording reconstruction. The network's face-value "
+            "definition of a dive determines what the borrowing screen can consider."
+        ),
+    }
     cases = []
     for slug, title in (("innama_al_amal", "«إنما الأعمال بالنيات»"),
                         ("man_kadhaba", "«من كذب علي متعمدا»"),
@@ -362,7 +393,7 @@ def stray_tables(read):
         a = []
         for (u, k, reason), x in d.groupby(["unit", "k", "removal"]):
             a.append([u, k, reason, count(x.n_removed.sum()), f"{count(x.moves.ne('same').sum())} / {count(len(x))}"])
-        cases.append(f"### {title}\n\n[Worked case](cases/{slug}.md)\n\n" +
+        cases.append(f"### {title}\n\n{context[slug]}\n\n[Worked case](cases/{slug}.md)\n\n" +
                      table(["Unit", "k", "Removal", "Chain memberships removed", "Link sets changed / units"], a))
         a = []
         largest = (d[d.removal.eq("combined") & d.k.eq(2)].sort_values(["n_chains", "unit_id"], ascending=[False, True])
@@ -397,14 +428,57 @@ def stray_tables(read):
         "use the worked cases' wording and reference rules within their identified clusters.", *cases])
 
 
+def answer():
+    return """## 7. What changes about the paper's first answer
+
+The network still looks like a record in which real transmission and copying account for much of the observed
+growth, with weak and sometimes impossible routes alongside them. Splitting by words changes how much evidence
+there is for particular explanations. No single account fits every scored test.
+[Original network conclusion](network.md#14-in-plain-words).
+
+- **Early independent lines.** At 261 AH the all-narrator ratio rises from 0.87 in G to 0.91 in C, across the
+  0.90 scoring boundary. It is 0.96 in R. This changes the full-corpus P4 score in favor of progressive
+  recording, although the two units give mixed P4 scores for that account in both halves. By 360 the ratios
+  are close to one. The trusted lines still show no material shortfall. In the comparison over the same
+  generations the trusted ratios are 0.98 in C and 1.00 in R by 261. Every trusted interval from the two
+  benchmarks in both halves lies above 0.90. A claim of broad late multiplication
+  in the trusted core has little support here. The companion shortfall in C is close to the boundary and
+  its full-corpus score for progressive recording becomes unclear.
+- **Where growth comes from.** Copies and later students at or below a common link still account for most
+  classifiable later chains, including the listed chains that broke al-Ṭabarānī's claims. Above-link routes
+  and newly attached companions still provide less than half of measured κ gain. High routes still have
+  more distrusted narrators in R, with an unclear result in C. Changes to the law, geography and late
+  appearance estimates lie within their original margins. Common links still move more than random draws
+  by 261, with the all-narrator excess above the five-point margin for named R.
+- **Dives.** Dives are still substantially weaker than routes through the common link, by about 23 points
+  in C and 21 in R. Their dating still gives a median difference of zero years. The old majority claim
+  changes. A distrusted narrator occurs on about half of C dives and fewer than half of R dives. The named
+  books still have higher dive rates than their contemporaries. The rating-and-network test still misses
+  its predictions, and the confirmed list sample remains below the floor.
+- **How literally to read the graph.** The chronology variant removes roughly one third of the independent
+  lines even at the strictest trust threshold. The listed teacher–student pairs caught by the screen show
+  why a four-generation gap is a poor stand-alone test of a route. Local links can be precarious even when
+  corpus averages are stable. In the intentions case the chronology screen moves the link onto the
+  classical line, while the same technique leaves ʿĀʾisha as the common link of the largest marital-age
+  cluster. The borrowing and critic variants answer narrower questions about evidence that actually maps
+  onto a specific route.
+
+The wording studies already use clusters. Their finding that wording follows identifiable lines of transmission
+still supplies the independent check. A common link identifies where the surviving graph branches. Earliest
+writing, chronology flags and common links answer different questions, and the network cannot use them to
+date the origin of a saying or settle the authenticity of a particular report.
+[Wording](wording.md) · [Wording round 2](wording_round2.md).
+"""
+
+
 def render(dest: Path):
     def read(name):
         return pd.read_parquet(dest / f"{name}.parquet")
 
     sections = ["# The network, one saying at a time", "**Post hoc robustness study**",
                 "## 1. In plain words", mixing_tables(read), network_tables(read), scorecard(read),
-                headline_table(read), audit_tables(read), stray_tables(read)]
-    return "\n\n".join(sections) + "\n"
+                headline_table(read), audit_tables(read), stray_tables(read), answer()]
+    return "\n\n".join(sections).rstrip() + "\n"
 
 
 def main():
