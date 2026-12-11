@@ -165,7 +165,7 @@ All component estimates, intervals and counts are in `stats.parquet`. All per-ac
 
 ### The estimates behind the headlines
 
-Estimates appear with their 95% intervals. The last column compares the change in point estimate with the original margin, or compares majority calls for tests that use 50%. The scorecard above applies the original multi-part predictions and sample floors. The single-strand result is nearly built into the common-link definition, as the original report explains.
+Estimates appear with their 95% intervals. The last column compares the change in point estimate with the original margin or compares the calls at the test's fixed thresholds. The scorecard above applies the original multi-part predictions and sample floors. The single-strand result is nearly built into the common-link definition, as the original report explains.
 
 | Component | G | K | C | R | G→C / K→R |
 | --- | --- | --- | --- | --- | --- |
@@ -183,7 +183,7 @@ Estimates appear with their 95% intervals. The last column compares the change i
 | P5 Change over time in high joins, pp | -9.5 [-10.4, -8.6] | -2.5 [-3.0, -2.1] | -10.4 [-11.2, -9.5] | -3.0 [-3.5, -2.5] | within margin / within margin |
 | P6 High routes' share of the gain | 42.7% [42.3%, 43.2%] | 6.7% [6.4%, 7.1%] | 46.2% [45.7%, 46.6%] | 7.8% [7.5%, 8.2%] | holds / holds |
 | P6 High routes' share of the trusted gain | 27.5% [27.0%, 28.1%] | 3.7% [3.4%, 4.0%] | 29.8% [29.2%, 30.4%] | 4.5% [4.1%, 4.9%] | holds / holds |
-| P6 Trusted growth relative to all growth | 1.11 [1.10, 1.12] | 1.27 [1.25, 1.29] | 1.15 [1.14, 1.17] | 1.35 [1.33, 1.38] | within margin / within margin |
+| P6 Trusted growth relative to all growth | 1.11 [1.10, 1.12] | 1.27 [1.25, 1.29] | 1.15 [1.14, 1.17] | 1.35 [1.33, 1.38] | holds / holds |
 | P7 Distrust of high routes, pp | +4.9 [+3.5, +6.3] | +8.9 [+7.2, +10.6] | +4.7 [+3.5, +6.0] | +7.7 [+6.1, +9.2] | within margin / within margin |
 | P8 Late-appearing narrators in high routes, pp | +0.8 [+0.7, +1.0] | +0.3 [+0.1, +0.6] | +0.4 [+0.3, +0.6] | +0.1 [-0.1, +0.3] | within margin / within margin |
 | P8 Distrusted among late-appearing men | 12.2% [10.0%, 14.3%] | 10.5% [6.2%, 15.6%] | 11.3% [9.2%, 13.4%] | 9.3% [5.0%, 13.7%] | holds / holds |

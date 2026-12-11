@@ -210,7 +210,7 @@ HEADLINES = (
     ("P5", "c+d+e share, >458 − ≤303", "", 0, "Change over time in high joins, pp", "pp", S.SHARE),
     ("P6", "gain from c+d+e", "all", 0, "High routes' share of the gain", "%", 0),
     ("P6", "gain from c+d+e", "thiqa_up", 0, "High routes' share of the trusted gain", "%", 0),
-    ("P6", "G thiqa_up ÷ G all", "", 0, "Trusted growth relative to all growth", "ratio", S.RATIO),
+    ("P6", "G thiqa_up ÷ G all", "", 0, "Trusted growth relative to all growth", "growth", 0),
     ("P7", "distrusted, new − early, same generations", "", 0, "Distrust of high routes, pp", "pp", S.SHARE),
     ("P8", "late-appearing, c+d+e − b", "", 0, "Late-appearing narrators in high routes, pp", "pp", S.SHARE),
     ("P8", "distrusted share of the late-appearing", "", 0, "Distrusted among late-appearing men", "%", 0),
@@ -247,6 +247,10 @@ def headline_table(read):
         if scale == "%":
             x, y = a.above(0.5), b.above(0.5)
             return "holds" if x is y else "changes"
+        if scale == "growth":
+            def calls(e):
+                return e.at_least(0.8), e.at_most(0.5)
+            return "holds" if calls(a) == calls(b) else "changes"
         if abs(a.point - b.point) < 1e-9:
             return "holds"
         return "within margin" if abs(a.point - b.point) <= margin else "changes"
@@ -260,7 +264,7 @@ def headline_table(read):
                      moved(g, c, scale, margin) + " / " + moved(k, r, scale, margin)])
     return "\n\n".join(["### The estimates behind the headlines",
         "Estimates appear with their 95% intervals. The last column compares the change in point estimate with the "
-        "original margin, or compares majority calls for tests that use 50%. The scorecard above applies the "
+        "original margin or compares the calls at the test's fixed thresholds. The scorecard above applies the "
         "original multi-part predictions and sample floors. The single-strand result is nearly built into the "
         "common-link definition, as the original report explains.",
         table(["Component", "G", "K", "C", "R", "G→C / K→R"], rows)])
