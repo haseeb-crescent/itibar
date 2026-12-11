@@ -2667,3 +2667,279 @@ without its newline: `0c7980d5eb51529774f8bc079afdf30703fabc1dd1096e6e7af6d7bab9
 For each case, key HMAC-SHA-256 with those 64 ASCII characters and use the case ID as the message. An even first
 byte puts Claude in A. An odd first byte puts Codex in A. The seed is disclosed in the agreement report after
 the blinded readings are complete.
+
+## The critics' case files, part 2: linking, mapping and the tests (`docs/prompts/ilal.md` steps 3–9; D208–)
+
+**D208. The label sets as tables, three of them** (`itibar.ilal.cases`; `out/ilal/{cases,versions,verdicts}`). The
+labels are flattened as their readers left them, with no corpus read: one row per case, per version and per verdict,
+with the case's page and each verdict's critic and death year (`config/ilal.yaml` `critics`). Every step from here
+runs on three label sets, by the user's ruling (2026-12-10): the final, adjudicated labels are the headline, and
+Claude's and Codex's own labels are run beside them as a robustness variant, reported side by side. A verdict whose
+`by` is `other`, `unnamed` or `none` is kept but read as no critic's. Final labels: 7,898 cases (7,737 of kind
+`case`), 25,192 versions and 11,773 verdicts. *Alternatives:* the final labels alone, with the families' agreement
+as the only check (an answer that moves between label sets would not be seen); pooling the three (a case read three
+times would count three times).
+
+**D209. Resolving the quoted names** (step 3; `itibar.ilal.names`). Each name a case quotes is resolved jointly
+with the other names of its dispute, by the decoder of the supplemental chains (`itibar.chain_decode`, D188) on a
+tree: the pivot at the root, the carriers below him as his students, the route above him as his teachers. Each
+teacher-student step is scored from the corpus's chains, the two dictionaries' cited lists (`out/identity`), death
+years, generations and places. Three ʿilal additions:
+- how the corpus writes the name (`hadith_rawis` spans): «الزهري» is Ibn Shihāb in most chains that write it so;
+- the case's companion is resolved among companions only;
+- a carrier or pivot born after the critic died is all but excluded.
+
+Bands are the supplemental parser's: high at a margin of 3, medium at 1.5 (`config/audit_external.yaml`). A man named
+twice in a row in a route («أبو قلابة … أبي قلابة») is one man, not his own teacher. A form known only from how the
+chains write it needs three uses and a fifth of the form's uses before it is a candidate (one mis-tagged span had
+made Ibn Abī Ghaniyya into Sufyān b. ʿUyayna).
+
+The check: 3,000 corpus chains drawn by a keyed hash (seed 20261210), withheld from the decoder's adjacencies and the
+usage counts, read back as the corpus writes their names and shaped as a version (5,411 names). High: 90.7% of the
+names, 98.7% right. Medium: 3.5%, 84.8% right. By role, high precision is 98.2% (pivot), 98.6% (carrier) and 98.8%
+(route).
+
+On the labels, final set, personal names: pivot high 96.8%, medium 0.9%; carrier 89.7%, 2.7%; route 87.8%, 4.3%;
+companion 93.3%, 4.5%; blamed 76.9%, 5.9%. Claude's labels resolve 90.3% high, Codex's 88.1%. Collective and unnamed
+carriers («أصحاب شعبة», «رجل») stay text, with the reason. *Alternatives:*
+- the narrator index alone, name by name (the short forms «أبو إسحاق», «قبيصة» are ambiguous without the tree);
+- the usage share alone (a name the corpus seldom writes so would never resolve);
+- a model reading of the ambiguous names (not needed: the unresolved are mostly collective, unnamed or rare
+  relatives, and no name was read by a model).
+
+**D210. Linking a case to its report, and the gold** (step 4; `itibar.ilal.link`). A case is linked to a meaning
+group and a companion (the network's unit K) from two kinds of evidence, both kept with the link:
+- the chain: the resolved pivot in the group's chains, and whether he hands the hadith on from a teacher a version
+  names; the case's companion at a chain's top; the share of the versions' men the chains contain;
+- the words: 3a's comparison layer. The case's opening and its whole text, without the critics' own vocabulary
+  (words in 2% of the cases and three times commoner there than in the versions), are scored against each candidate
+  group by the best single version (the share of their idf weight one version holds, and Dice). The best single
+  version, not a group's vocabulary as a whole, which favoured the largest groups.
+
+Candidates are the groups holding the pivot (else the two rarest named men together) and the 30 groups richest in
+the case's rarest words. The score is a weighted sum (`link.weights`). The margin over the second sets the band:
+- `high`: a margin of 1.0, a strong chain (the pivot handing it on from a named teacher, or the pivot and the
+  companion, or two of the versions' men) and the words;
+- `medium`: a margin of 0.4, with a strong chain, or a weak chain and the words, or the words alone with one version
+  close by Dice (0.6);
+- else `ambiguous`, kept but not used.
+
+The pivot alone is never enough: a prolific man is in thousands of groups. The unit's companion is the case's when
+the group's chains reach him at the top. When the case names none, it is the companion the chains through the pivot
+reach most. When the case names one the chains do not reach, the unit is left open: the gold found the fallback wrong
+there (al-Barāʾ's «الولد للفراش» was put under ʿĀʾisha).
+
+al-Tirmidhī's editors number paragraphs, so one discussion can run over several numbers: tk:0232–0235 are al-Bukhārī's
+answer about the Khathʿamiyya hadith asked at the end of tk:0231, whose own link is another hadith. A run of
+consecutive tk cases with no opening of their own, each beginning with a word that carries on («قلت له», «قال»,
+«وروي», «الصحيح» …), is linked as one. When its members' own high and medium links name one group, the members
+without a link take it, at medium, with the reason `run` (4 cases in the final labels). The case before a run is not
+part of it.
+
+The split (D192) is drawn here: by the final labels' linked group (high or medium), else by the case itself. The same
+case is in the same half in every label set.
+
+Final labels, cases of kind `case`: high 5,384, medium 1,514 (4 by a run), ambiguous 806, below the score 22, no
+evidence 11. Halves: 3,956 development, 3,942 held out. By work, linked high or medium:
+- al-Dāraquṭnī's ʿIlal: 3,790 of 4,125;
+- the Tatabbuʿ: 174 of 203;
+- Ibn Abī Ḥātim: 2,425 of 2,805;
+- al-Tirmidhī's ʿIlal al-kabīr: 509 of 604.
+
+The gold: 50 high and medium links of the final labels, drawn by keyed SHA-256 (`itibar:ilal-link-gold:v1:`) in
+proportion to the works, at least five from each. Each was read once by Claude (claude-opus-5-5) in this session:
+**50 model readings**, no subagent. Each case's text was read against the linked group's versions and chains
+(`labels/ilal/link_gold.jsonl`). Results:
+- right group: 49 of 50, all 38 high and 11 of 12 medium;
+- right group and companion: 47 of 50. The one wrong group is the cress hadith (iah:2391), linked to «لكل داء
+  دواء». The two wrong companions are the fallback above, since changed.
+
+*Alternatives:*
+- the words alone (3a's clusters): a case often quotes two words of the hadith;
+- the pivot and companion alone: the most prolific pivots are in thousands of groups;
+- a model reading of every ambiguous link (806, about 10%): not done, since the tests read only high and medium
+  links and the brief asks that nothing be re-read; the count is reported instead.
+
+**D211. Mapping the corpus chains onto the critic's versions** (step 5; `itibar.ilal.mapping`;
+`out/ilal/version_chains`). For each case linked at high or medium confidence and each dispute whose pivot is resolved
+(high or medium), every chain of the linked group that passes through the pivot is placed. Its route above the pivot
+(the pivot's teacher first) is compared with each version's resolved route; an unresolved name matches anyone. The
+relations, best first:
+- `full`: the route, and the chain ends there;
+- `exact`: the route, and the chain goes on above it;
+- `one_off`: one man more or one fewer;
+- `teacher`: the first man only;
+- `form`: a version that states no route takes a chain on its form alone, and only where no other version of the
+  dispute has that form (the dispute's one stopped version). Never by elimination.
+
+A version and a chain must be able to share a form: a raised chain cannot carry a version stopped at a companion. A
+version that leaves the chain broken does not take one that goes on to a companion above its route. The corpus's
+break markers (`موضع انقطاع`, `موضع إرسال`) are dropped from the route, so Sālim [break] ʿUmar is Sālim from ʿUmar,
+the disconnected version. Two versions with the same best relation make a `tie`; none makes `other`. Most ties are
+inherent: in the development half, 38% of tied chains fall between versions whose quoted routes are identical (they
+differ in carriers, wording or a connection the names cannot show).
+
+The carriers, the pivot's students the critic names, are not used to place a chain, so that the gate (step 8, G3) can
+check the placement against them. A carrier counts for the gate only when he is named for one version, and the
+critic does not say his own students disagree (he is not the pivot of a dispute within any version). While the rules
+were built, five cases were read end to end: dq:0002, dq:0099, dq:2169, iah:1340 and dt:0069. Their named carriers'
+chains and the placements were looked at. No verdict was set against any evidence.
+
+Final labels: 9,149 disputes, 344,847 chains. 56% placed in a version, 23% `other`, 15% `tie`, 5% supplemental chains
+`unsettled` (Claude labels 8,022 disputes, Codex labels 8,733, in the same proportions within 2 points). *Alternatives:*
+- placing a chain by its carrier, the student below the pivot. This is how the critics described a version. But it
+  would make the gate circular, and a carrier may hand on more than one version (Yūnus al-Aylī in dq:0099);
+- elimination, where a chain that fits no stated route goes to the one version stated without a route. It would
+  count every unrelated route in a large group;
+- breaking ties by the number of resolved names matched. An unresolved name may be the same man.
+
+**D212. The supplemental chains in the mapping** (D200; the user's ruling 4, 2026-12-10). The chains decoded for
+unparsed records (`out/chains_extra.parquet`) count only at positions decoded at high confidence. The pivot must be
+at one. Every position the comparison reads must be settled, else the chain is `unsettled`. The decoder's form is
+kept: raised, stopped at a companion, stopped at a successor; `speaker_unconfirmed` leaves it open.
+
+A record joins a case when its words match one of the linked group's versions by 3a's score: Dice, or containment
+damped by `text.cluster.k`, with idf over every version. The bar is `mapping.extra_text` = 0.5. On 600 audit records
+whose group is known:
+- 99.4% of them score 0.5 or more against their own group;
+- against a random group, none scores 0.35;
+- against a group that shares one of the record's men, 2.3% reach 0.35 and 0.5% reach 0.5.
+
+Where a version stops at a companion, a supplemental chain counts for it only if the men the version names, and the
+case's companion, are in the chain. A supplemental chain that repeats a corpus chain of the same record is dropped. Its
+book point is the uppermost settled man below the pivot who compiled an earlier corpus book holding the report: one
+of the books of the dispute's corpus chains or matched records.
+
+Every result that uses these chains is reported with and without them; without is the baseline (D200). *Alternatives:*
+- medium positions as well: D200 calls them proposals;
+- the text bar at 3a's clustering θ (0.15): built for versions already in one group; across groups it lets in 6% of
+  random groups.
+
+**D213. Lines, dates and what each critic could see** (steps 5 and 6). A chain's **line** is its narrators from the
+pivot's student down to its book point: the network's oral chain, ending at the compiler of an earlier corpus book that
+holds the report (`out/network/chains.parquet` `passage_*`), else at the compiler. An unsettled supplemental position
+is passed over; an unnamed man is a node of his own. Independent lines are the vertex-disjoint paths from the pivot to
+the books (`itibar.flow`), the network's count. Chains of versions that are copies of an earlier book's (D133) never
+count.
+
+A chain is **dated** by its book's first-written year (D-network §2.1), or by the earlier book it passes through: its
+route above that point was first written there. For one critic (his death year in `critics`), a dispute's chains are
+`horizon` (written by his death) or `later` (after it). Four exclusions apply to later chains:
+- copies;
+- records whose text names the critic: his forms (`critics.*.cite`) as whole words of the comparison text from the
+  matn on, so the chain's own names («عبد الله بن أحمد بن حنبل») do not count. The books of a namesake are exempt:
+  Ibn Ḥibbān (also «أبو حاتم»), Abū Zurʿa al-Dimashqī and ʿUthmān b. Saʿīd al-Dārimī;
+- chains with the critic on them;
+- chains through a carrier the case names: a route the case itself names.
+
+The citation and named-route exclusions can be turned off (robustness). "Later" means written down after the critic
+died, in books sampled independently of his. It does not mean unknown to him: a critic who memorised vast numbers of
+routes may have known some of them. So the tests ask whether the written record lines up with his verdict, not whether
+he foresaw it. *Alternatives:*
+- raw chains instead of lines: reported as a variant;
+- dating by the chain's own book even when it passes an earlier one: that would count a book's later transmission
+  as new evidence;
+- excluding every book that ever names the critic: reported as a variant only, since al-Bayhaqī names al-Dāraquṭnī
+  constantly, and the record-level rule removes exactly the records in question.
+
+**D214. The test plan** (step 7-8; [reports/ilal_predictions.md](reports/ilal_predictions.md), `config/ilal.yaml`
+`tests`, `gates`). Committed before any verdict was set against the horizon or the later record. The scoring rules
+are the network's (margins 5 points, intervals by hadith, `too few` below 100, or 30 for the small tests). The
+choices that are not the brief's words:
+- T3 counts *new independent lines*: lines(horizon ∪ later) − lines(horizon) per version. Persistence is the
+  preferred version's smoothed horizon share. The placebo's shift is computed exactly, as the expectation over
+  random labels, rather than by drawing: same cases, same evidence, same selection rule.
+- Calibration is the shift beyond the placebo per confidence class. Raw agreement would mix calibration with how
+  often each class goes against the majority.
+- T2's special students: the share of the pivot's reports each student carries. The classical tiers are not
+  encoded.
+- T4 (b) reads 3b's entry nodes. The critic "names a line" through the blamed narrator, a carrier or the pivot.
+  Placebo phrases match length and corpus rarity, not frequency within the report, which is the outcome of (a).
+- G3 counts a tie that includes the named carrier's version as placed. The strict share is reported beside it.
+
+*Alternatives:*
+- raw chains for T3: a variant, because one prolific later book can add many chains on one line;
+- the placebo by 1,000 random draws: the same expectation, with noise;
+- for T3, all the critic's verdicts, including `reject` without a preferred version: they name no version for the
+  later record to side with.
+
+**D215. The tests as built, on the development half** (`itibar.ilal.tests`; exploratory results in
+`reports/ilal/tests/development.json`). These are the choices the plan left to the code, made or corrected on the
+development half before the code was frozen. None changes a prediction, a margin or a gate.
+- T4 counts phrases: each named phrase of 2+ tokens is one unit, bootstrapped by hadith. The report also gives the
+  number of verdicts. A placebo phrase's rarity band uses the quartiles of the corpus document frequency of the
+  tokens in the tested reports' texts.
+- T4 (a), as the plan defines it, cannot separate anything. In every tested report, some full text lacks any given
+  phrase, named or placebo (development: 100% against 100%). It is reported as such, not redefined.
+- T5 (b) pairs verdicts from two different works; two critics within one work are T5 (a). The first build also paired
+  them, which inflated agreement.
+- G2 is written into the results, from T4 (b)'s placebo rate.
+- T1 also records, for every pivot that is not a common link, where it sits against the nearest common link on a
+  chain through both. This is descriptive: most pivots are partial common links, and the plan's classes rank
+  `partial` first.
+- The tables behind each test are written beside the results (`out/ilal/tests/<half>/t*_<labelset>.parquet`).
+
+*Alternative:* for T4, verdicts as units, a verdict hitting if any of its phrases does. The placebo would then need
+its draws matched phrase by phrase, and a verdict with many phrases would weigh like one with one.
+
+**D216. T7, the replication set** (`itibar.ilal.replication`; `labels/ilal/replication/`). Each study's
+structural conclusions are encoded as YAML and committed before the module runs on its hadith (b5c07d1).
+- **The hadith.** The study's reports are the meaning groups with at least 3 texts that carry its search phrases.
+- **The names.** Each named figure is the narrator on those reports' chains that the corpus most often writes that
+  way (step 3's usage table): first the whole name, then shorter prefixes, then a nisba in it.
+- **The comparison.** Our common links are the companion report's (unit K, `base` or `full`); the meaning group's
+  are a variant.
+
+Only Little 2022 is encoded: the one study whose conclusions could be read openly in this session, from the author's
+own summary. The summary has no page numbers, so its section headings stand in for them until the thesis is read.
+The other studies are listed as waiting, with the PDFs Haseeb must supply (the user's ruling 1, 2026-12-10).
+
+*Alternatives:*
+- encoding from memory of the literature: not a quoted source;
+- reading the open PDFs (JAIS, ORA) through the browser pane's viewer: its text cannot be extracted, and a
+  screenshot reading of a 99-page article is not reliable enough for page-referenced quotes.
+
+**D217. Post hoc, after the held-out run** (`itibar.ilal.posthoc`, `itibar.ilal.report` with `POST_HOC`;
+reports/ilal.md §17; `reports/ilal/tests/post_hoc.json`). Everything here was added after the held-out scores were
+read. None of it is scored or changes a scored number. It reads only the outputs already built, and no model read
+anything for it. `POST_HOC = False` in the report module gives the report as it stood at the results commit.
+- **T3 without verdicts that prefer a stopped version.** The grouped corpus holds reports raised to the Prophet, and
+  the mapping gives a stopped version only chains of its own form (D211). So a stopped version has no grouped chain
+  at any date: none of the 507 held-out verdicts preferring one has a line at the critic's horizon. Dropping them
+  leaves the excess near zero (held-out +1.3 points [−2.9, +5.5]).
+- **T2's residual with the route ground turned round.** The frozen residual counts the familiar route as a ground for
+  the preferred version, the opposite of the pick beside it (`unfamiliar_route`). With the unfamiliar route the
+  residual is 25.4% instead of 28.8%.
+- **T5 (a) split.** Ibn Abī Ḥātim often records one joint answer («فقالا») as a verdict for each man. Pairs whose two
+  verdicts quote the same words are joint answers (48% of held-out pairs), and they agree by construction. Separate
+  answers agree in 51% (κ 0.30). The pooled 74% sits between, and so does the true rate: separate answers were
+  likely recorded more often when the two men differed.
+- **Which way the critics lean** (figure 27). These are verdicts between versions that differ by raising, by a
+  connected or broken chain, or by an extra narrator, on both halves. A version partly stopped counts as neither
+  raised nor stopped. The critics prefer the stopped version in 87% and the broken one in 65%. On length they are
+  near even (54% for the longer), and that answer moves between label sets (Claude 47.5%). al-Bukhārī prefers the
+  shorter chain.
+- **T3 by defect and direction.** T3 cannot speak to the stopped preferences: every held-out verdict preferring the
+  stopped version names a version the grouped corpus cannot hold. Where the critic preferred the broken chain, the
+  later record moves away beyond the placebo (excess −12.1 points held-out, −10.1 development). Both "the critic was
+  wrong" and "transmission connected what was broken" predict this. T3 cannot tell them apart, and the report says
+  so. On length there is no drift. Broken and longer versions can be held (49% and 63% of linked ones have a corpus
+  chain), so only the stopped forms count as ones the corpus cannot hold.
+- **T3 on T2's residual.** Verdicts no counted ground explains are not followed by more later agreement than those
+  some ground explains (holdable, held-out: +3.2 [−4.6, +11.3] against +2.1 [−0.7, +4.7] points beyond the
+  placebo). Within the residual, over half go against the majority. The placebo's minority picks there are mostly
+  the critics' own, so the excess has little room to move, and beyond the placebo is the figure to read.
+- **The route flags.** The frozen code tested `x is True`, which reads a numpy boolean as false. Two held-out pairs
+  on the final labels lost a route or townsman flag that way. `tests.py` now reads both kinds (`flag()`). This is the
+  only change to a frozen file. It is recorded in `reports/ilal/tests/amended.json` with its new hash, and
+  `make ilal-check-frozen` accepts a frozen file only at its frozen hash or at the hash recorded there. The held-out
+  results stay as stored. A rerun on later commits would differ in T2's picks, residual and model on those pairs only.
+
+*Alternatives:*
+- fixing the residual inside the stored results: the held-out half is never rerun;
+- leaving the post hoc analyses out: the stopped-version effect is the largest pattern in the by-defect table, and
+  the joint answers inflate a figure in §9, so a reader would ask;
+- treating broken versions as ones the corpus cannot hold, like stopped ones: about half of them have corpus
+  chains, so their absence is the record's, not their form's;
+- the excess as the measure for the residual verdicts: within a set that is mostly against the majority it compares
+  the critics' picks with themselves.

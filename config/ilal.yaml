@@ -215,3 +215,106 @@ enums:
   defect: [raf_waqf, wasl_irsal, other_teacher, extra_narrator, name_error, sama, ziyada, idraj, idtirab,
            tashif, qalb, munkar_text, other]
   wording_kind: [idraj, ziyada, munkar, tashif, qalb, other]
+
+# ---------------------------------------------------------------------------------------------------------------
+# Steps 3-9 (docs/prompts/ilal.md; DECISIONS D208 onwards). Read by itibar.ilal.{cases,names,link,mapping,tests}.
+#
+# The label sets the tests run on (the user's ruling 2, 2026-12-10): the final labels are the headline; Claude's and
+# Codex's are run beside them as a robustness variant. Names, links and mappings are built for each set. The split
+# is drawn once, from the final labels' links, and the same case is in the same half in every set.
+labelsets: [final, claude, codex]
+headline_labelset: final
+
+# Who answers, as the contract's `who` values: the critic's narrator id in the corpus (rawis), his death year (the
+# horizon, step 6) and the forms a later record uses when it quotes or names him (the citation exclusion; matched on
+# whole words of the record's comparison text). Abū Ḥātim's year is the 277 of the brief and al-Dhahabī (the corpus
+# record has 275).
+critics:
+  abu_hatim:        {rawi: 6806,  death: 277, label: "Abū Ḥātim al-Rāzī",
+                     cite: ["ابو حاتم", "ابي حاتم", "ابا حاتم", "ابو حاتم الرازي", "محمد بن ادريس الرازي"]}
+  abu_zura:         {rawi: 5401,  death: 264, label: "Abū Zurʿa al-Rāzī",
+                     cite: ["ابو زرعه", "ابي زرعه", "ابا زرعه", "ابو زرعه الرازي", "عبيد الله بن عبد الكريم"]}
+  bukhari:          {rawi: 6817,  death: 256, label: "al-Bukhārī",
+                     cite: ["البخاري", "محمد بن اسماعيل البخاري", "ابو عبد الله البخاري"]}
+  tirmidhi:         {rawi: 30371, death: 279, label: "al-Tirmidhī",
+                     cite: ["الترمذي", "ابو عيسي الترمذي", "محمد بن عيسي الترمذي"]}
+  darimi:           {rawi: 4900,  death: 255, label: "al-Dārimī",
+                     cite: ["الدارمي", "عبد الله بن عبد الرحمن الدارمي"]}
+  daraqutni:        {rawi: 24549, death: 385, label: "al-Dāraquṭnī",
+                     cite: ["الدارقطني", "علي بن عمر الدارقطني", "ابو الحسن الدارقطني", "علي بن عمر الحافظ"]}
+  ibn_abi_hatim:    {rawi: 20916, death: 327, label: "Ibn Abī Ḥātim",
+                     cite: ["ابن ابي حاتم", "عبد الرحمن بن ابي حاتم"]}
+  ali_ibn_al_madini: {rawi: 5792, death: 234, label: "ʿAlī b. al-Madīnī",
+                     cite: ["علي بن المديني", "ابن المديني"]}
+  ahmad:            {rawi: 488,   death: 241, label: "Aḥmad b. Ḥanbal",
+                     cite: ["احمد بن حنبل", "احمد بن محمد بن حنبل"]}
+# The work's own answerer: the critic whose death bounds the names' chronology (step 3, `names.after_critic`) when a
+# case has no verdict by a named critic. A verdict whose `by` is `other` or `unnamed` is kept, but no test reads it as
+# a critic's.
+work_answerer: {ibn_abi_hatim: abu_hatim, tirmidhi_kabir: bukhari, daraqutni_ilal: daraqutni, daraqutni_tatabbu: daraqutni}
+
+# Step 3, name resolution (itibar.ilal.names; D209). Scores add to the narrator index's (3 to 6 for a name form) and
+# the decoder's teacher-student steps. `usage_*`: the share of the corpus's uses of the written form that point to
+# a candidate, as a log, floored; used when the form is written at least `usage_min` times in the chains.
+names:
+  usage_weight: 1.0
+  usage_floor: -4.0
+  usage_min: 5
+  usage_only_score: 3.0        # a candidate known only from how the chains write the form ...
+  usage_only_min: 3            # ... written so at least three times
+  usage_only_share: 0.2        # ... and in at least a fifth of the form's uses
+  prominence_weight: 0.35      # log(1 + chains) when the form is rarely written in the chains
+  max_candidates: 600
+  abstain: -0.5
+  non_companion: -5.0          # the hadith's companion, if the candidate is not a companion
+  companion_bonus: 1.0         # a route's last name, if the candidate is a companion
+  after_critic: -7.0           # a carrier or pivot born after the critic died
+  validate: {n: 3000, seed: 20261210}
+
+# Step 4, linking (itibar.ilal.link; D210). Scores: each feature in [0, 1] times its weight.
+link:
+  weights: {opening: 3.0, case: 3.0, dice: 3.0, pivot: 2.0, companion: 1.5, names: 1.5, adjacent: 1.0}
+  min_score: 3.0
+  min_text: 0.35               # the opening's or the case's words: share of their idf weight the group holds
+  text_only_dice: 0.6          # a link on the words alone (no chain evidence) needs one version this close (Dice)
+  high_margin: 1.0
+  medium_margin: 0.4
+  index_idf: 3.0               # words at least this rare index the text candidates
+  rare_words: 12
+  text_candidates: 30
+  case_stop_share: 0.02        # words in at least 2% of the cases ...
+  case_stop_ratio: 3.0         # ... and three times commoner there than in the versions: the critics' vocabulary
+  gold: {n: 50, min_per_work: 5, salt: "itibar:ilal-link-gold:v1:"}
+
+# Steps 5 and 6, chains onto versions and what each critic could see (itibar.ilal.mapping; D211-D213).
+mapping:
+  link_confidence: [high, medium]     # the links a case is mapped through (step 4)
+  name_confidence: [high, medium]     # the pivot, route and carrier names it uses (step 3)
+  extra_text: 0.5              # a supplemental record joins a case when its words score this against one of the
+                               # linked group's versions (3a's score: Dice, or containment damped by text.cluster.k)
+  # Books whose compiler shares a critic's name: his «قال أبو حاتم» names himself, not the critic (Ibn Ḥibbān,
+  # Abū Zurʿa al-Dimashqī, ʿUthmān b. Saʿīd al-Dārimī), so those records are not taken as citing the critic.
+  namesakes: {abu_hatim: [28916], abu_zura: [20850], darimi: [40841]}
+
+# Step 7-8, the tests (reports/ilal_predictions.md; DECISIONS D214-). Committed with the plan, before any statistic
+# that sets a verdict against corpus evidence.
+tests:
+  seed: 20261208
+  bootstrap: 1000                 # percentile intervals, resampling hadith (split_key)
+  margin_share: 0.05              # shares and differences of shares
+  margin_rho: 0.10
+  floor: 100                      # fewer disputes (or cases) than this: `too few`
+  floor_small: 30                 # T4, T5(c) and each calibration class
+  trusted_max: 3                  # Taqrīb levels 1-3 (companion, thiqa ḥāfiẓ, thiqa): a trustworthy carrier
+  verdict_confidence: [firm, leaning]
+  read_while_building: ["dq:0002", "dq:0099", "dq:2169", "iah:1340", "dt:0069"]   # mapping rules (D211)
+  t4_placebos: 10                 # placebo phrases per named phrase
+  t4_min_tokens: 2
+gates:
+  g1_runs: 200                    # random-label runs of T3's against-majority test on the development half
+  g1_boot: 200
+  g1_max_flagged: 0.10            # passes if at most this share of runs is counted as insight
+  g2_max_placebo_b: 0.20          # T4 (b): the placebo phrases' hit rate on the development half
+  g3_min: 0.70                    # chains through a named carrier placed in his version (alone or in a tie)
+  g3_min_chains: 100
+  g3_min_disputes: 30

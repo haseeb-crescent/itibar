@@ -1,0 +1,337 @@
+{
+ "studies": [
+  {
+   "study": "little_2022",
+   "groups": {
+    "333": 66,
+    "2431": 7,
+    "535": 5,
+    "2408": 4,
+    "4563": 3,
+    "10312": 3
+   },
+   "chains": 571,
+   "common_links": {
+    "hub": [
+     {
+      "name": "هشام بن عروة",
+      "ref": "summary, ch. 2 list of CLs; ch. 3 'super-CL'",
+      "found": true,
+      "rawi_ids": [
+       8055
+      ],
+      "agree": false
+     }
+    ],
+    "cl": [
+     {
+      "name": "إسرائيل بن يونس",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       982
+      ],
+      "agree": true
+     },
+     {
+      "name": "سليمان الأعمش",
+      "ref": "summary, ch. 2 (CL status 'quite tenuous')",
+      "found": true,
+      "rawi_ids": [
+       3629
+      ],
+      "agree": true
+     },
+     {
+      "name": "إسماعيل بن أبي خالد",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       989
+      ],
+      "agree": false
+     },
+     {
+      "name": "محمد بن عمرو",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       7225
+      ],
+      "agree": true
+     },
+     {
+      "name": "أبو عوانة الوضاح",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       8153
+      ],
+      "agree": false
+     },
+     {
+      "name": "عبثر بن القاسم",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       4189
+      ],
+      "agree": true
+     }
+    ],
+    "pcl": [
+     {
+      "name": "وهيب",
+      "ref": "summary, ch. 2 (from the CL Hišām)",
+      "found": true,
+      "rawi_ids": [
+       8186
+      ],
+      "agree": true
+     },
+     {
+      "name": "جرير",
+      "ref": "summary, ch. 2 (from the CL Hišām)",
+      "found": true,
+      "rawi_ids": [
+       2122
+      ],
+      "agree": true
+     },
+     {
+      "name": "حماد بن زيد",
+      "ref": "summary, ch. 2 (from the CL Hišām)",
+      "found": true,
+      "rawi_ids": [
+       2491
+      ],
+      "agree": true
+     },
+     {
+      "name": "سفيان الثوري",
+      "ref": "summary, ch. 2 (within the tradition from the CL Hišām)",
+      "found": true,
+      "rawi_ids": [
+       3436
+      ],
+      "agree": true
+     },
+     {
+      "name": "عبد الرحمن بن أبي الزناد",
+      "ref": "summary, ch. 2 and ch. 3, Geography",
+      "found": true,
+      "rawi_ids": [
+       4493
+      ],
+      "agree": false
+     },
+     {
+      "name": "أبو معاوية",
+      "ref": "summary, ch. 2 (from al-Aʿmaš)",
+      "found": true,
+      "rawi_ids": [
+       6936
+      ],
+      "agree": true
+     }
+    ],
+    "not_cl": [
+     {
+      "name": "شريك بن عبد الله",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       3792
+      ],
+      "agree": true
+     },
+     {
+      "name": "أبو إسحاق السبيعي",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       6155
+      ],
+      "agree": true
+     },
+     {
+      "name": "ابن شهاب الزهري",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       7272
+      ],
+      "agree": true
+     },
+     {
+      "name": "أبو سلمة",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       4903
+      ],
+      "agree": true
+     },
+     {
+      "name": "جابر بن زيد",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       2063
+      ],
+      "agree": true
+     },
+     {
+      "name": "عروة بن الزبير",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       5594
+      ],
+      "agree": true
+     },
+     {
+      "name": "الأسود بن يزيد",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       1146
+      ],
+      "agree": true
+     },
+     {
+      "name": "عائشة",
+      "ref": "summary, ch. 2",
+      "found": true,
+      "rawi_ids": [
+       4049
+      ],
+      "agree": false
+     }
+    ],
+    "agree": {
+     "hub": [
+      0,
+      1
+     ],
+     "cl": [
+      4,
+      6
+     ],
+     "pcl": [
+      5,
+      6
+     ],
+     "not_cl": [
+      7,
+      8
+     ]
+    },
+    "hub_is_partial": true,
+    "companion": [
+     4049
+    ],
+    "ours": [
+     4049
+    ],
+    "ours_named": {
+     "4049": "عاءشه بنت ابي بكر الصديق"
+    },
+    "ours_group": [
+     2996,
+     3260,
+     4049,
+     5033,
+     5223,
+     7270,
+     8101
+    ]
+   },
+   "independent_branches": {
+    "claim": "No branch is independent before the CLs: all versions derive from one ur-hadith, Hišām's (summary, ch. 3, Form Criticism). Above Hišām the only line is his uncorroborated transmission from his father.",
+    "our_kappa_by_group": {
+     "333": 5,
+     "535": 4,
+     "4563": 1,
+     "10312": 1,
+     "2431": 1,
+     "2408": 5
+    }
+   },
+   "wording": {
+    "claim": "Hišām's \"married at six or seven, consummated at nine\" is the ur-form. \"Six\" is a specification (Hišām at times, Muḥammad b. ʿAmr, Isrāʾīl, and others); \"seven\" appears in Ismāʿīl b. Abī Ḵālid; \"married at nine\" in al-Aʿmaš and ʿAbṯar (summary, ch. 3, Form Criticism).",
+    "entries": 15,
+    "at": [
+     {
+      "rawi_id": 2291,
+      "name": "حجاج بن منهال | الحجاج بن المنهال الانماطي",
+      "n": 2
+     },
+     {
+      "rawi_id": 14872,
+      "name": "حسن بن سفيان بن عامر بن عبد العزيز بن النعمان بن عطاء | الحس",
+      "n": 2
+     },
+     {
+      "rawi_id": 8055,
+      "name": "هشام بن عروه بن الزبير بن العوام بن خويلد بن اسد بن عبد العز",
+      "n": 2
+     },
+     {
+      "rawi_id": 2484,
+      "name": "حماد بن اسامه بن زيد | حماد بن اسامه القرشي",
+      "n": 2
+     },
+     {
+      "rawi_id": 7591,
+      "name": "معاويه بن قره بن اياس بن هلال بن رءاب بن عبيد بن سواءه بن سا",
+      "n": 2
+     },
+     {
+      "rawi_id": 2492,
+      "name": "حماد بن سلمه بن دينار | حماد بن سلمه البصري",
+      "n": 1
+     },
+     {
+      "rawi_id": 4049,
+      "name": "عاءشه بنت عبد الله بن عثمان بن عامر بن عمرو بن كعب بن سعد بن",
+      "n": 1
+     }
+    ],
+    "named": {
+     "هشام بن عروة": [
+      8055
+     ],
+     "الأعمش": [
+      3629
+     ],
+     "إسماعيل بن أبي خالد": [
+      989
+     ]
+    },
+    "share_at_named": 0.16666666666666666
+   },
+   "dating": {
+    "claim": "Cannot be traced earlier than the CLs, who died 144-162 AH, and Hišām disseminated it in Iraq, after he moved there (summary, ch. 2 end; ch. 3, Interim Conclusion).",
+    "study_years": [
+     144,
+     162
+    ],
+    "our_first_written": {
+     "333": 197.0,
+     "535": 154.0,
+     "4563": 238.0,
+     "10312": 287.0,
+     "2431": 154.0,
+     "2408": 230.0
+    },
+    "our_common_link_deaths": [
+     57
+    ],
+    "hub_death": [
+     145
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+# T7, the replication set (docs/prompts/ilal.md step 7): one published single-hadith isnād-cum-matn study, its
+# structural conclusions encoded before our tools were run on the hadith. Structure only; never the verdict on
+# authenticity, which scholars dispute among themselves.
+study: little_2022
+citation: >-
+  Joshua J. Little, "The Hadith of ʿĀʾišah's Marital Age: A Study in the Evolution of Early Islamic Historical
+  Memory", DPhil thesis, University of Oxford, 2022 (supervised by C. Melchert).
+access:
+  thesis: "https://ora.ox.ac.uk/objects/uuid:1bdb0eea-3610-498b-9dfd-cffdb54b8b9b (open; the deposited copy is abridged)"
+  summary: "https://islamicorigins.com/a-summary-of-my-phd-research/ (the author's own summary, 25 Feb 2023; open)"
+  read: >-
+    Encoded from the author's summary, section by section. The thesis PDF was not read page by page in this PR (the
+    browser pane cannot extract its text, and downloading needs Haseeb's approval), so the references are to the
+    summary's sections, not to pages. Page references are pending.
+hadith:
+  matn: "The Prophet married ʿĀʾisha at six (or seven) and consummated the marriage at nine."
+  search_ar: ["ست سنين", "سبع سنين", "تسع سنين"]
+  companion: "عائشة"
+encoded_by: "Claude (claude-opus-5-5), this session, 2026-12-10, from the summary only"
+conclusions:
+  common_links:
+    # who is a common link (CL) or the hub; summary, "Chapter 2" and "Chapter 3, Form Criticism"
+    hub: {name: "هشام بن عروة", death: "146-147", ref: "summary, ch. 2 list of CLs; ch. 3 'super-CL'"}
+    cl:
+      - {name: "إسرائيل بن يونس", death: "160-162", ref: "summary, ch. 2"}
+      - {name: "سليمان الأعمش", death: "147-148", ref: "summary, ch. 2 (CL status 'quite tenuous')"}
+      - {name: "إسماعيل بن أبي خالد", death: "146", ref: "summary, ch. 2"}
+      - {name: "محمد بن عمرو", death: "144-145", ref: "summary, ch. 2"}
+      - {name: "أبو عوانة الوضاح", death: "176", ref: "summary, ch. 2"}
+      - {name: "عبثر بن القاسم", death: "178", ref: "summary, ch. 2"}
+    pcl:
+      - {name: "وهيب", ref: "summary, ch. 2 (from the CL Hišām)"}
+      - {name: "جرير", ref: "summary, ch. 2 (from the CL Hišām)"}
+      - {name: "حماد بن زيد", ref: "summary, ch. 2 (from the CL Hišām)"}
+      - {name: "سفيان الثوري", ref: "summary, ch. 2 (within the tradition from the CL Hišām)"}
+      - {name: "عبد الرحمن بن أبي الزناد", ref: "summary, ch. 2 and ch. 3, Geography"}
+      - {name: "أبو معاوية", ref: "summary, ch. 2 (from al-Aʿmaš)"}
+    not_cl:
+      # ascriptions the study finds disparate, so not a common source (summary, ch. 2, "By contrast ...")
+      - {name: "شريك بن عبد الله", ref: "summary, ch. 2"}
+      - {name: "أبو إسحاق السبيعي", ref: "summary, ch. 2"}
+      - {name: "ابن شهاب الزهري", ref: "summary, ch. 2"}
+      - {name: "أبو سلمة", ref: "summary, ch. 2"}
+      - {name: "جابر بن زيد", ref: "summary, ch. 2"}
+      - {name: "عروة بن الزبير", ref: "summary, ch. 2"}
+      - {name: "الأسود بن يزيد", ref: "summary, ch. 2"}
+      - {name: "عائشة", ref: "summary, ch. 2"}
+  independent_branches:
+    claim: >-
+      No branch is independent before the CLs: all versions derive from one ur-hadith, Hišām's (summary, ch. 3,
+      Form Criticism). Above Hišām the only line is his uncorroborated transmission from his father.
+  wording:
+    claim: >-
+      Hišām's "married at six or seven, consummated at nine" is the ur-form. "Six" is a specification (Hišām at times,
+      Muḥammad b. ʿAmr, Isrāʾīl, and others); "seven" appears in Ismāʿīl b. Abī Ḵālid; "married at nine" in
+      al-Aʿmaš and ʿAbṯar (summary, ch. 3, Form Criticism).
+    changes_at: ["هشام بن عروة", "الأعمش", "إسماعيل بن أبي خالد"]
+  dating:
+    claim: >-
+      Cannot be traced earlier than the CLs, who died 144-162 AH, and Hišām disseminated it in Iraq, after he moved
+      there (summary, ch. 2 end; ch. 3, Interim Conclusion).
+    not_before_death_of: "هشام بن عروة"
+    years: [144, 162]

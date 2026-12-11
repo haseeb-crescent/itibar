@@ -14,7 +14,7 @@ CI_OUT  ?= .ci-out
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
 .PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
-.PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree
+.PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree ilal-check-frozen ilal-held-out
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
 
 all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
@@ -339,10 +339,36 @@ labels-report:
 ilal-fetch:
 	$(PY) -m itibar.ilal.sources
 
-## make ilal: segment the cases, then report the label sets on hand (later steps add the linking and the tests)
+## make ilal: segment the cases, read the three label sets into tables, resolve the names, link each case to its
+## report, map the corpus chains onto the versions, run the tests on the development half, run the replication set,
+## the post hoc analyses (D217) and write reports/ilal.md with figures 22-27 (D208-D217; about an hour). It reads the
+## committed results of the development and held-out runs (reports/ilal/tests/) and never reruns the held-out half;
+## the development rerun goes to out/ilal/tests/development/ (since D217 it differs from the committed one in T2 on
+## the pairs whose flags were numpy booleans).
 ilal:
 	$(PY) -m itibar.ilal.segment
-	$(PY) -m itibar.ilal.labels status --family claude
+	$(PY) -m itibar.ilal.cases
+	$(PY) -m itibar.ilal.names usage
+	$(PY) -m itibar.ilal.names
+	$(PY) -m itibar.ilal.link
+	$(PY) -m itibar.ilal.mapping
+	$(PY) -m itibar.ilal.tests --half development
+	$(PY) -m itibar.ilal.replication
+	cp out/ilal/tests/replication.json reports/ilal/tests/replication.json
+	$(PY) -m itibar.ilal.posthoc
+	$(PY) -m itibar.ilal.report
+
+## make ilal-check-frozen: the files the held-out run used, against the hashes committed before it (frozen.json) or a
+## change recorded after it with its decision (amended.json)
+ilal-check-frozen:
+	$(PY) -m itibar.ilal.posthoc check-frozen
+
+## make ilal-held-out: the held-out half, for reproduction only. It was run once, at commit ba83b44, and is scored
+## from that run. Reproduce it at ba83b44: on later commits the D217 flag fix changes T2 on two pairs, so the
+## comparison below reports a difference there and nowhere else. A rerun replaces nothing.
+ilal-held-out: ilal-check-frozen
+	$(PY) -m itibar.ilal.tests --half held_out
+	cmp out/ilal/tests/held_out/results.json reports/ilal/tests/held_out.json
 
 ## make ilal-pending ROLE=codex FAMILY=codex OUT=labels/pending/ilal/codex [BATCH=25]: the cases that family has not
 ## labelled, in batches, with the contract beside them

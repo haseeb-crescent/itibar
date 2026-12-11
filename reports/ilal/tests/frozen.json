@@ -1,0 +1,18 @@
+{
+ "frozen_at": "d6288444e2467d30731023c805a7dc69bcdd0a17",
+ "note": "The held-out half is run once with these files (docs/prompts/ilal.md ground rule 2). `make ilal-check-frozen` compares them.",
+ "sha256": {
+  "src/itibar/ilal/tests.py": "5e8fb376b062f1a91fda1be0af29c8126f1686f008900286793ff6fe56ca9af8",
+  "src/itibar/ilal/mapping.py": "37e92f5883e66312f60b5d8319965c616cc724a668982b92099348faf56f051e",
+  "src/itibar/ilal/link.py": "a666edfc11e75275b62bb7fa4a2171d0458a5b2a84b2ecdd3764d38e97a6d7a3",
+  "src/itibar/ilal/names.py": "cde86e31e4fcfb80fb64ff6d41f113e8fab84616d3d4e2f57a633de073ceb453",
+  "src/itibar/ilal/cases.py": "138e93e1b71557e671fc71f71ffaf75c361be8660feafb87e46ff270a5c81936",
+  "src/itibar/ilal/split.py": "19f7c8eafbf9843f3447a4c6424560f807a292e76e027fd6474fe5c3b59fa13a",
+  "config/ilal.yaml": "a823e06282071ff6094e1e78f4608226285f7e13620c9e5fc2f7505126375242",
+  "config/structure.yaml": "64582b7c7af92b4c23d1d3f243c2f05e0ff35f05443676fa5e3e59db57937933",
+  "config/text.yaml": "f902e8fb231e68434a786e9a5f91d551fb04f4bea842ed77596a36216e051c1f",
+  "src/itibar/network_stats.py": "5cc0bd3117d7462e52f15d72ec2131447508a9b8947e8c916ed433e42cb534c3",
+  "src/itibar/flow.py": "ed37c69e2ae2034e51abf653b3e185a2d8e045c0bb87cf6dde2032bcc2d13a69",
+  "src/itibar/wording/analysis.py": "1153659713d3555086c0604827ecb5c801e965fd1866765c485373cffd12f263"
+ }
+}
