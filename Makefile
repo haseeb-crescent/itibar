@@ -16,6 +16,7 @@ CI_OUT  ?= .ci-out
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
 .PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree ilal-check-frozen ilal-held-out
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
+.PHONY: cases-borrow case
 
 all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
 
@@ -481,3 +482,10 @@ audit-external: identity
 ## make review-packets: build the classical evidence packets and the topic ledger
 review-packets: identity
 	$(PY) -m itibar.review_packets --identity $(IDENTITY_DIR) --output $(IDENTITY_OUT)/review
+
+## Worked cases: one hadith, a study or classical account against every layer (reports/cases/; DECISIONS D218-).
+## make cases-borrow: the borrowing measure's corpus distribution, its rates on the round-2 bench (the bench world from
+##   `python -m itibar.bench wording2`, bench/wording2/main/) and its reading rule (D220)
+##   -> out/cases/borrowing_*.parquet, reports/cases/borrowing.{json,md} (~2 min)
+cases-borrow:
+	$(PY) -m itibar.cases.borrow all
