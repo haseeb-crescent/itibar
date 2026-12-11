@@ -1,0 +1,72 @@
+# A classical account, encoded for a worked case (itibar.cases; reports/cases/innama_al_amal.md; DECISIONS D218-).
+# `kind: classical`: itibar.cases reads it; T7 (itibar.ilal.replication) does not, so T7's committed result does not
+# move. Structure only. Every claim is quoted from a committed source page (labels/ilal/replication/source/,
+# lists/source/), matched word by word (itibar.cases.quotes); none is typed. Committed before `make case
+# STUDY=classical_innama` ran.
+study: classical_innama
+kind: classical
+citation: >-
+  Ibn Ḥajar al-ʿAsqalānī, Fatḥ al-Bārī bi-sharḥ Ṣaḥīḥ al-Bukhārī (Dār al-Maʿrifa, Beirut), 1/11, on hadith 1; with
+  Ibn al-Ṣalāḥ, Maʿrifat anwāʿ ʿulūm al-ḥadīth, ed. ʿItr, pp. 268-271 (naw' 30-31), and al-Kattānī, Naẓm al-mutanāthir,
+  pp. 25-27, who reports Ibn Manda, al-ʿIrāqī and Ibn Ḥajar's Amālī.
+access:
+  fath: "Shamela 1673, pages 492-500 (vol. 1 pp. 6-14), committed in labels/ilal/replication/source/fath_1673.jsonl"
+  salah: "Shamela 22870, pages 264-268, committed in labels/ilal/replication/source/salah_22870.jsonl"
+  kattani: "Shamela 7016, committed in lists/source/kattani_7016.jsonl (PR 5)"
+encoded_by: "Claude (claude-opus-5-5), this session, 2026-12-11, from the committed pages"
+hadith:
+  matn: "Actions are judged by intentions, and each man has what he intended."
+  # the meaning groups whose texts hold one of the first phrases and the last (itibar.ilal.replication.groups_of)
+  search_ar: ["الاعمال بالنيات", "الاعمال بالنيه", "العمل بالنيه", "نوى"]
+  companion: "عمر بن الخطاب"
+case:
+  slug: innama_al_amal
+  title: "Actions are judged by intentions"
+  # The hub: where the classical account has it spread. Ibn Ḥajar accepts al-Ṭabarī's single line and places the
+  # spread at Yaḥyā b. Saʿīd; Juynboll's reading of the same structure (Yaḥyā its common link and originator) waits
+  # for his Encyclopedia (below).
+  hub: {name: "يحيى بن سعيد الأنصاري", ref: "Fatḥ 1/11"}
+  single_line:
+    names: ["عمر بن الخطاب", "علقمة بن وقاص", "محمد بن إبراهيم التيمي", "يحيى بن سعيد الأنصاري"]
+    quotes:
+      - {source: fath_1673, page_id: 497, from: "وقال ابو جعفر الطبري", to: "وتفرد به من فوقه"}
+      - {source: kattani_7016, page_id: 24, from: "وحاصل ما للائمه فيه", to: "ومداره عليه"}
+      - {source: salah_22870, page_id: 268, from: "فان اسناده متصف بالغرابه", to: "طرفه الاخر"}
+  # How many took it from the hub, as the classical authors count (Fatḥ 1/11). Ibn Ḥajar doubts the higher counts.
+  hub_students:
+    counts:
+      - {by: "al-Naqqāsh", n: 250}
+      - {by: "Ibn Manda", n: 300, more_than: true}
+      - {by: "Abū Ismāʿīl al-Harawī, through Abū Mūsā al-Madīnī", n: 700}
+      - {by: "Ibn Ḥajar, his own search", n: 100, fewer_than: true}
+    quotes:
+      - {source: fath_1673, page_id: 497, from: "نعم قد تواتر عن يحيى بن سعيد", to: "من اصحاب يحيى"}
+      - {source: fath_1673, page_id: 497, from: "قلت وانا استبعد صحه هذا", to: "تكميل المائه"}
+  # Routes that bypass the single line: the classical account knows them and finds them defective (maʿlūla). Ibn Manda
+  # (through al-Kattānī) names other students at each step. These are the routes the borrowing measure reads, with the
+  # hub as the source.
+  bypassing:
+    claim: "Other routes exist and are defective; none is sound apart from ʿUmar's line through Yaḥyā."
+    quotes:
+      - {source: fath_1673, page_id: 497, from: "احدهما الصحه", to: "وغيرهما"}
+      - {source: kattani_7016, page_id: 25, from: "وذكر ابن منده ايضا انه رواه عن عمر غير علقمه", to: "ومحمد بن المنكدر"}
+      - {source: kattani_7016, page_id: 26, from: "رواه عن علقمه غير محمد بن ابراهيم", to: "علقمه الليثي"}
+      - {source: kattani_7016, page_id: 26, from: "لانه لم يصح له طريق غير طريق عمر", to: "وهو ضعيف"}
+    named:
+      # the other students Ibn Manda lists, at each step of the line (al-Kattānī pp. 25-26)
+      - {step: "عمر بن الخطاب", names: ["عبد الله بن عمر", "جابر بن عبد الله", "أبو جحيفة", "عبد الله بن عامر بن ربيعة",
+                                         "ذو الكلاع", "عطاء بن يسار", "ناشرة بن سمي", "واصل بن عمرو", "محمد بن المنكدر"]}
+      - {step: "علقمة بن وقاص", names: ["سعيد بن المسيب", "نافع"]}
+      - {step: "محمد بن إبراهيم التيمي", names: ["عبد ربه بن سعيد", "حجاج بن أرطاة", "محمد بن إسحاق", "داود بن أبي الفرات",
+                                                 "محمد بن عمرو بن علقمة"]}
+  # Other companions: in its wording only through four (Ibn Ḥajar, as al-Kattānī reports him); the rest are other
+  # hadiths on intention.
+  other_companions:
+    in_wording: ["أبو سعيد الخدري", "أنس بن مالك", "أبو هريرة", "عمر بن الخطاب"]
+    quotes:
+      - {source: kattani_7016, page_id: 25, from: "قال الحافظ وقد ورد بلفظه", to: "وعمر"}
+      - {source: fath_1673, page_id: 497, from: "وعرف بهذا التقرير غلط", to: "فيحتمل"}
+      - {source: salah_22870, page_id: 265, from: "وحديث انما الاعمال بالنيات ليس", to: "ولم"}
+  pending:
+    - {who: "Juynboll", work: "Encyclopedia of Canonical Ḥadīth (Brill 2007), the entry on Yaḥyā b. Saʿīd al-Anṣārī",
+       claims: "Yaḥyā as the hadith's common link and its originator; the routes that bypass him as dives"}

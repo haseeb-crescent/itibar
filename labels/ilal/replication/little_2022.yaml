@@ -61,3 +61,98 @@ conclusions:
       there (summary, ch. 2 end; ch. 3, Interim Conclusion).
     not_before_death_of: "هشام بن عروة"
     years: [144, 162]
+
+# ---------------------------------------------------------------------------------------------------------------
+# The worked case (itibar.cases; reports/cases/aisha_marital_age.md; DECISIONS D218-). The claims a case compares
+# beyond T7's, encoded from the same open summary, re-read on 2026-12-11 and committed before `make case
+# STUDY=little_2022` ran. T7 (itibar.ilal.replication) reads only `study`, `hadith` and `conclusions` above, which are
+# unchanged, so T7's committed result does not move. Structure only; the summary's verdict on authenticity is not
+# encoded. References are to the summary's sections; the thesis's pages are pending.
+case:
+  slug: aisha_marital_age
+  title: "ʿĀʾisha's marital age"
+  encoded_by: "Claude (claude-opus-5-5), this session, 2026-12-11, from the summary only"
+  hub: {name: "هشام بن عروة", ref: "summary, ch. 3, Form Criticism (Hišām as 'super-CL')"}
+  # Every route that bypasses Hišām: the study judges each secondary, and names, where it can, the version it was
+  # taken from. `via` is the figure the summary names; the route is every chain through him that does not pass
+  # through the hub. `from` lists the versions the summary says it was taken from.
+  dives:
+    - {via: "شريك بن عبد الله", from: ["إسرائيل بن يونس", "جرير", "حماد بن زيد"],
+       ref: "summary, ch. 2, 'By contrast' (Šarīk)"}
+    - {via: "أبو إسحاق السبيعي", from: ["سليمان الأعمش", "هشام بن عروة"],
+       ref: "summary, ch. 2 (Abū Isḥāq: ascriptions contradict each other)"}
+    - {via: "ابن شهاب الزهري", from: ["أبو معاوية", "إسرائيل بن يونس"],
+       ref: "summary, ch. 2 (al-Zuhrī; the marital-age elements added by al-Wāqidī)"}
+    - {via: "أبو سلمة", from: ["وهيب", "هشام بن عروة"],
+       ref: "summary, ch. 2 (Abū Salama: a simple version from Wuhayb's, an elaborate one taken by Muḥammad b. ʿAmr)"}
+    - {via: "محمد بن عمرو", from: ["هشام بن عروة"],
+       ref: "summary, ch. 2 (Abū Salama entry: Hišām's elaborate version given a Madinan single strand)"}
+    - {via: "جابر بن زيد", from: ["إسرائيل بن يونس"],
+       ref: "summary, ch. 2 (Jābir b. Zayd: cobbled together from several sources)"}
+    - {via: "عروة بن الزبير", from: ["سفيان الثوري", "عبد الرحمن بن أبي الزناد", "معمر"],
+       ref: "summary, ch. 2 (ʿUrwa: the ascriptions other than Hišām's)"}
+    - {via: "الأسود بن يزيد", from: [],
+       ref: "summary, ch. 2 (al-Aswad: one an interpolated ifk hadith, the other uncorroborated)"}
+    - {via: "عبد الملك بن عمير", from: ["هشام بن عروة"],
+       ref: "summary, ch. 3, Kufan collections (Abū ʿAwāna's version: marital-age elements borrowed from Hišām's)"}
+    - {via: "إسماعيل بن أبي خالد", from: ["هشام بن عروة"],
+       ref: "summary, ch. 3, Kufan collections (Ismāʿīl's version: the same)"}
+    - {via: "مطرف بن طريف", from: ["سليمان الأعمش"],
+       ref: "summary, ch. 3, Kufan collections (ʿAbṯar's version borrowed from al-Aʿmaš's)"}
+    - {via: "قتادة", from: [], ref: "summary, ch. 2 (isolated single strands, borrowed or secondary)"}
+    - {via: "عبد الله بن عباس", from: [], ref: "summary, ch. 2 (isolated single strands, borrowed or secondary)"}
+  # Where the study places the early figures (the summary's own labels, ch. 2 lists) and the four of Hišām's students
+  # who seem to have heard him in Madina, each of which the study finds equivocal (ch. 3, Geography: the isnads).
+  geography:
+    claim: >-
+      The earliest common links are all Iraqi, mostly Kufan, or Madinans who moved to Iraq (Hišām, Muḥammad b. ʿAmr);
+      Hišām disseminated the hadith only in Iraq, and his four apparently Madinan students are each equivocal.
+    places:
+      - {name: "هشام بن عروة", place: "Madinan, moved to Iraq"}
+      - {name: "محمد بن عمرو", place: "Madinan, moved to Iraq"}
+      - {name: "إسرائيل بن يونس", place: Kufan}
+      - {name: "سليمان الأعمش", place: Kufan}
+      - {name: "إسماعيل بن أبي خالد", place: Kufan}
+      - {name: "أبو عوانة الوضاح", place: "Wasitian-Basran"}
+      - {name: "عبثر بن القاسم", place: Kufan}
+      - {name: "أبو إسحاق السبيعي", place: Kufan}
+      - {name: "أبو عبيدة بن عبد الله", place: Kufan}
+      - {name: "الأسود بن يزيد", place: Kufan}
+      - {name: "إبراهيم النخعي", place: Kufan}
+      - {name: "عبد الملك بن عمير", place: Kufan}
+      - {name: "مطرف بن طريف", place: Kufan}
+      - {name: "سفيان الثوري", place: Kufan}
+      - {name: "ابن شهاب الزهري", place: "Madino-Levantine"}
+      - {name: "عروة بن الزبير", place: Madinan}
+      - {name: "القاسم بن محمد", place: Madinan}
+    hub_madinan_students:
+      - {name: "معمر", place: "itinerant Basran; met Hišām in Madina"}
+      - {name: "عبد الرحمن بن أبي الزناد", place: "Madinan; moved to Baghdad"}
+      - {name: "سعيد بن عبد الرحمن", place: "Madinan; moved to Iraq; born after Hišām died"}
+      - {name: "عبد الله بن محمد بن يحيى بن عروة", place: "Madinan"}
+  # The numbers (ch. 3, Form Criticism): the ur-form and the forms it became, with the figures the summary names
+  # for each. Ages are the words of the text: married at, consummated at, and the Prophet's death.
+  wording:
+    ur_form: {married: [6, 7], consummated: 9, at: "هشام بن عروة"}
+    forms:
+      - {married: [6], consummated: 9, at: ["هشام بن عروة", "محمد بن عمرو", "إسرائيل بن يونس"],
+         note: "Hišām at times, then Muḥammad b. ʿAmr, Isrāʾīl, Muḥammad b. al-Ḥasan, al-Ḥajjāj b. Abī Manīʿ and others"}
+      - {married: [7], consummated: 9, at: ["هشام بن عروة", "إسماعيل بن أبي خالد"], note: "Hišām at times, then Ismāʿīl"}
+      - {married: [9, 7], at: ["معمر"], note: "Maʿmar according to Ibn Saʿd"}
+      - {married: [9], at: ["سليمان الأعمش", "عبثر بن القاسم"], note: "al-Aʿmaš, then ʿAbṯar"}
+      - {died: 18, at: ["إسرائيل بن يونس", "سليمان الأعمش"],
+         note: "Isrāʾīl's and al-Aʿmaš's versions; an anonymous addition beside one of Hišām's (ch. 2 list)"}
+      - {married: [10], at: [], note: "super-rare and late"}
+  dating:
+    claim: >-
+      Not traceable earlier than the common links (d. 144-162); all extant versions go back to Hišām after he moved
+      to Iraq (ch. 3, Interim Conclusion).
+  # Pointers, not claims: the dictionary passages the case quotes on Hišām's Iraqi period, from the committed source
+  # (identity/source/tahdhib_3722.jsonl.gz). The summary cites Ibn Ḵirāš, Ibn Šaybah and Ibn Ḥajar for it (ch. 3).
+  dictionary:
+    - {about: "هشام بن عروة", source: tahdhib_3722, page_id: 16305, from: "وقال يعقوب بن شيبه", to: "من غير ابيه عن ابيه"}
+    - {about: "هشام بن عروة", source: tahdhib_3722, page_id: 16305, from: "وقال علي ابن المديني", to: "فكانه يوهنه"}
+    - {about: "هشام بن عروة", source: tahdhib_3722, page_id: 16306, from: "وقال عبد الرحمن بن يوسف بن خراش", to: "ومحاضر"}
+    - {about: "هشام بن عروة", source: tahdhib_3722, page_id: 16307, from: "وقال ابو نعيم", to: "في صحابته"}
+  # The critics' cases the brief names; any other case linked to the reports is found by itibar.cases as well.
+  critics: ["tk:0296", "dq:0901"]

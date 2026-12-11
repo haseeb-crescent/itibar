@@ -32,7 +32,10 @@ DIR = paths.ROOT / "labels" / "ilal" / "replication"
 
 
 def studies() -> list[dict]:
-    return [yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(DIR.glob("*.yaml"))]
+    """The published studies. A classical account (`kind: classical`) is encoded for a worked case only
+    (itibar.cases, D218): T7 never reads it, so adding one leaves T7's result as committed."""
+    out = [yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(DIR.glob("*.yaml"))]
+    return [s for s in out if s.get("kind", "study") != "classical"]
 
 
 def groups_of(st: dict, min_texts: int = 3) -> dict[int, int]:

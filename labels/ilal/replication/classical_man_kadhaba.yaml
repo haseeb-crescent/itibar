@@ -1,0 +1,54 @@
+# A classical account, encoded for a worked case (itibar.cases; reports/cases/man_kadhaba.md; DECISIONS D218-).
+# `kind: classical`: itibar.cases reads it; T7 (itibar.ilal.replication) does not. Structure only. Every claim is quoted
+# from a committed source page, matched word by word (itibar.cases.quotes). Committed before `make case
+# STUDY=classical_man_kadhaba` ran.
+study: classical_man_kadhaba
+kind: classical
+citation: >-
+  Ibn al-Ṣalāḥ, Maʿrifat anwāʿ ʿulūm al-ḥadīth, ed. ʿItr, pp. 268-269 (naw' 30, al-mutawātir); Ibn Ḥajar, Fatḥ al-Bārī
+  (Dār al-Maʿrifa), 1/202-204, on hadiths 106-110; al-Kattānī, Naẓm al-mutanāthir, entry 2, pp. 28-30.
+access:
+  salah: "Shamela 22870, pages 264-268 (labels/ilal/replication/source/salah_22870.jsonl)"
+  fath: "Shamela 1673, pages 688-691 (labels/ilal/replication/source/fath_1673.jsonl)"
+  kattani: "Shamela 7016 (lists/source/kattani_7016.jsonl)"
+encoded_by: "Claude (claude-opus-5-5), this session, 2026-12-11, from the committed pages"
+hadith:
+  matn: "Whoever lies about me deliberately, let him take his seat in the Fire."
+  search_ar: ["كذب علي", "فليتبوا"]
+  companion: null            # many companions: the case reads every companion's report
+case:
+  slug: man_kadhaba
+  title: "Whoever lies about me deliberately"
+  # The classical claim: the standard example of a mass-transmitted hadith, through a great number of companions from
+  # its first link (Ibn al-Ṣalāḥ, p. 269), against "innamā al-aʿmāl", whose number arose in the middle of its chain.
+  mutawatir:
+    quotes:
+      - {source: salah_22870, page_id: 266, from: "نعم حديث من كذب علي متعمدا", to: "جماعه منهم"}
+      - {source: salah_22870, page_id: 266, from: "قلت وبلغ بهم", to: "والاستمرار"}
+  # The companion counts each author gives, with the source page they are quoted from. `of` says what is counted.
+  counts:
+    - {by: "ʿAlī b. al-Madīnī and Yaʿqūb b. Shayba", n: 20, of: "routes (wujūh) from the companions",
+       quote: {source: fath_1673, page_id: 689, from: "وقد اعتنى جماعه", to: "من الحجازيين وغيرهم"}}
+    - {by: "al-Bazzār", n: 40, about: true, of: "companions",
+       quote: {source: salah_22870, page_id: 266, from: "وذكر ابو بكر البزار", to: "من الصحابه"}}
+    - {by: "some ḥuffāẓ, cited by Ibn al-Ṣalāḥ", n: 62, of: "companions, the ten promised paradise among them",
+       quote: {source: salah_22870, page_id: 266, from: "وذكر بعض الحفاظ", to: "المشهود لهم بالجنه"}}
+    - {by: "Ibn al-Jawzī", n: 90, more_than: true, of: "companions (second recension)",
+       quote: {source: fath_1673, page_id: 689, from: "وقد جمع طرقه ابن الجوزي", to: "فجاوز التسعين"}}
+    - {by: "Ibn Ḥajar", n: 33, of: "companions with sound or good chains; about 50 more weak, about 20 more fallen",
+       quote: {source: fath_1673, page_id: 689, from: "واتفق مسلم معه", to: "باسانيد ساقطه"}}
+    - {by: "al-Suyūṭī, al-Azhār, through al-Kattānī", n: 72, of: "companions (75 with three more)",
+       quote: {source: kattani_7016, page_id: 27, from: "اورده في الازهار مصدرا به", to: "اثنين وسبعين صحابيا"}}
+    - {by: "some, through al-Nawawī and al-Kattānī", n: 200, of: "companions (al-ʿIrāqī doubts it)",
+       quote: {source: kattani_7016, page_id: 29, from: "ونقل النووي في مقدمه شرح مسلم", to: "مائتان من الصحابه"}}
+  # Which companions' versions the two Ṣaḥīḥs and the sound chains carry, as Ibn Ḥajar lists them (Fatḥ 1/203).
+  sound:
+    sahihayn: ["علي بن أبي طالب", "الزبير بن العوام", "أنس بن مالك", "سلمة بن الأكوع", "أبو هريرة", "المغيرة بن شعبة",
+               "أبو سعيد الخدري"]
+    sound_outside: ["عثمان بن عفان", "عبد الله بن مسعود", "عبد الله بن عمر", "أبو قتادة", "جابر بن عبد الله",
+                    "زيد بن أرقم"]
+    quotes:
+      - {source: fath_1673, page_id: 689, from: "وقد اخرج البخاري حديث من كذب علي ايضا", to: "صريحا"}
+  pending:
+    - {who: "Juynboll", work: "Muslim Tradition (Cambridge 1983), ch. 3, and the Encyclopedia of Canonical Ḥadīth (2007)",
+       claims: "against the hadith's mass transmission: the common links of its companion bundles and their dates"}
