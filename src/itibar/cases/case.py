@@ -868,16 +868,16 @@ def sec_dating(K: Case, dives: dict) -> tuple[dict, str]:
     for h in sorted(K.hub):
         for s, n in K.students(h).most_common():
             if n >= 2:
-                br.append((f"{K.nm(h)} → {K.nm(s)}", {h}, {s}, False))
+                br.append((f"{K.nm(h)} → {K.nm(s)}", {h}, {s}, False, "hub"))
     for d in dives.get("routes", []) if dives else []:
         if d.get("via_ids") and d.get("ref") is not None:
-            br.append((f"{d['route']} (not through the hub)", set(d["via_ids"]), None, True))
+            br.append((f"{d['route']} (not through the hub)", set(d["via_ids"]), None, True, "route"))
     comps = Counter(p[1] for p in K.path.values() if len(p) > 1 and p[1] > 0)
     if len(comps) > 1:
         for cpn, _ in comps.most_common(20):
-            br.append((f"{K.nm(cpn)} (top of the chain)", {cpn}, None, False))
+            br.append((f"{K.nm(cpn)} (top of the chain)", {cpn}, None, False, "top"))
     rows, data = [], []
-    for name, need, nxt, no_hub in br:
+    for name, need, nxt, no_hub, kind in br:
         ss = []
         for s, p in K.path.items():
             if not (need & set(p)) or (no_hub and K.hub & set(p)):
@@ -889,16 +889,20 @@ def sec_dating(K: Case, dives: dict) -> tuple[dict, str]:
             ss.append(s)
         ys = [(K.first[s], s) for s in ss if s in K.first]
         if not ys:
-            data.append({"line": name, "chains": len(ss), "first_written": None})
+            data.append({"line": name, "kind": kind, "chains": len(ss), "first_written": None})
             rows.append([name, len(ss), "–", "–"])
             continue
         y, s = min(ys)
-        data.append({"line": name, "chains": len(ss), "first_written": int(y), "book": K.book_name.get(K.book.get(s))})
+        data.append({"line": name, "kind": kind, "chains": len(ss), "first_written": int(y),
+                     "book": K.book_name.get(K.book.get(s))})
         rows.append([name, len(ss), int(y), K.book_name.get(K.book.get(s), "–")])
     md = ("The first-written date of each line: the earliest year a book holding one of its chains was compiled "
           "(network chains, `first_written`; the compiler's death year, config/books.yaml). It bounds the line from "
           "above: the line existed by then.\n\n" + table(["line", "chains", "first written (AH)", "in"], rows))
-    return {"lines": data}, md
+    def first(kind):
+        ys = [d for d in data if d["kind"] == kind and d["first_written"] is not None]
+        return min(ys, key=lambda d: d["first_written"]) if ys else None
+    return {"lines": data, "earliest_hub_line": first("hub"), "earliest_route": first("route")}, md
 
 
 def sec_geography(K: Case, dives: dict) -> tuple[dict, str]:
@@ -1334,6 +1338,9 @@ def write(name: str, out_dir: Path | None = None, skeleton: bool = False) -> Pat
     corpus run; `skeleton` leaves it out (the fixture's run under `make ci`), as does a run with no group."""
     data, md = build(name)
     slug = data["slug"]
+    cache = paths.OUT_DIR / "cases" / f"{slug}.sections.json"        # for `--render` (out/ is not committed)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps({"data": data, "md": md}, ensure_ascii=False, default=str), encoding="utf-8")
     p = PROSE / f"{slug}.md"
     prose = p.read_text(encoding="utf-8") if p.exists() and not skeleton and data["groups_found"] else None
     text = render(data, md, prose)
@@ -1348,15 +1355,28 @@ def write(name: str, out_dir: Path | None = None, skeleton: bool = False) -> Pat
     return dest
 
 
+def rerender(name: str) -> Path:
+    """The committed case again from the sections its last build cached (out/cases/<slug>.sections.json) and the
+    current prose: for editing the prose without rebuilding."""
+    slug = encoding(name)["case"]["slug"]
+    c = json.loads((paths.OUT_DIR / "cases" / f"{slug}.sections.json").read_text(encoding="utf-8"))
+    p = PROSE / f"{slug}.md"
+    text = render(c["data"], c["md"], p.read_text(encoding="utf-8") if p.exists() else None)
+    dest = REPORTS / f"{slug}.md"
+    dest.write_text(text.rstrip() + "\n", encoding="utf-8")
+    return dest
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="itibar.cases")
     ap.add_argument("study", help="an encoding in labels/ilal/replication/ (its file name), or `all`")
     ap.add_argument("--out", default=None, help="write here instead of reports/cases/")
     ap.add_argument("--skeleton", action="store_true", help="the generated sections only, without the case's prose")
+    ap.add_argument("--render", action="store_true", help="re-render the prose on the last build's cached sections")
     a = ap.parse_args(argv)
     names = encodings() if a.study == "all" else [a.study]
     for n in names:
-        print(n, write(n, Path(a.out) if a.out else None, skeleton=a.skeleton))
+        print(n, rerender(n) if a.render else write(n, Path(a.out) if a.out else None, skeleton=a.skeleton))
 
 
 if __name__ == "__main__":
