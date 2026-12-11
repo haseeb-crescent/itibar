@@ -3100,3 +3100,30 @@ candidates and missing coverage. Do not silently correct a chain or treat absenc
 evidence that two men never met. In the filtered graph, drop an attested chain containing a flagged
 adjacency as a whole, so that removing a link cannot splice a new chain. The same rule applies when a
 flag falls outside the oral segment. Keep every committed output and score.
+
+**D223. Clusters and reports as network units, post hoc.** C is the text layer's cluster and R its report
+(one endpoint under the cluster). Keep the original network's universe of parsed chains in source meaning
+groups. Use the text layer's designated chains where present and its version chain list otherwise, counting
+each sanad once per unit. Respect the source group's assignment when a reference takes a text to a cluster
+outside its group. Keep unnamed and non-companion R units in the data and use named R for all K comparisons.
+Evaluate the oral/book rule separately inside each unit. Apply the network's estimands and gates to C/R on
+the full corpus, and inherit the wording round 2 split for additional half-wise C/R estimates. Resample C
+clusters, keeping one cluster's R units together in the R bootstrap. Use the existing group-level law,
+chapter and list labels. Count P12's floor in matched source groups, and classify a P9 breaker only if its
+sanad belongs to a single cluster. Keep the existing corpus-wide dating, first-seen years and tadlīs input.
+
+Use distinct versions assigned within the source group for the largest-cluster share. Keep unlabeled
+versions and groups in the coverage accounting. Across cluster boundaries, compare each smaller cluster's
+family consensuses to the largest cluster's anchor family with the text layer's §8 local alignment and
+fixed threshold. Compute book and collection-class κ on their own chains. Sum committed G κ within chapters,
+where membership can overlap. Preserve the observed G/K scores byte for byte.
+
+**D224. Common links with routes set aside, post hoc.** Start from each face-value network at k = 2 and 3.
+Screen the links in D222, D220-borrowed dives around that network's common links, and recorded rejections in
+the linked final ʿilal cases independently. Use the exact and full version assignments with no tie and keep
+a linked cluster when supplied. A rejected version can be rejected by one critic and preferred by another.
+For a borrowing removal, count each scored version once within a distinct oral route and remove all its
+parsed occurrences. A combined variant removes the union once. Re-apply the dating and book cuts on each
+selected chain set. The worked cases use their committed wording and reference rules in the same C/R
+framework. Score the unfiltered C/R variant and report the route removals descriptively. Keep the legacy
+network, wording and ʿilal outputs intact.

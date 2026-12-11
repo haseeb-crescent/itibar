@@ -283,6 +283,11 @@ By the defect named (figure 26; described, phrases counted once per kind): (b) d
 
 The disagreement is one of method, and it is the instructive one. Our common link takes every chain at face value, so ʿĀʾisha, with several students, is where the bundle first branches. Little's isnād-cum-matn analysis compares the texts as well, and finds the routes that bypass Hishām to be borrowed from his version (the “not a common source” row), so his hub is Hishām. Below the hub the two largely agree on who branched and who did not. Page references to the thesis are pending; the other studies wait for their PDFs ([labels/ilal/replication/README.md](../labels/ilal/replication/README.md)).
 
+**Erratum (post hoc).** T7 read each matched meaning group whole, including versions of other sayings, and
+matched «عبد الرحمن بن أبي الزناد» to ʿAbd al-Raḥmān b. Mahdī. The [worked cases](cases/) read only the
+versions that carry each report, including resolved references to those versions, and check the written
+name against the proposed narrator. The T7 numbers above are the committed ones.
+
 ## 12. Robustness
 
 T3 on the held-out half, final labels (each work and critic with at least 20 verdicts):

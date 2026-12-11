@@ -710,13 +710,13 @@ def gain_rows(base: dict, gid: int, recs: list[Rec], cls_of: dict[int, str], W: 
     return rows
 
 
-def route_rows(base: dict, gid: int, recs: list[Rec], W: World) -> list[dict]:
+def route_rows(base: dict, gid: int, recs: list[Rec], W: World, k: int | None = None) -> list[dict]:
     """Each distinct oral route of a unit with a common link: through, dive or independent (P10)."""
     dated = [r for r in recs if r.year is not None]
     if not dated:
         return []
     g = graph(gid, [r.oral for r in dated], W.oral)
-    br = branching(g.B, g.on, g.sub)
+    br = branching(g.B, g.on, g.sub, link_k=k)
     links = set(br.common_links)
     if not links:
         return []
@@ -790,6 +790,18 @@ def tabarani_rows(gid: int, recs: list[Rec], W: World) -> list[dict]:
     return rows
 
 
+def chain_row(gid: int, r: Rec) -> dict:
+    """The dated chain and its book point."""
+    return {
+        "group_id": gid, "sanad_id": r.ch.sanad_id, "book_id": r.ch.book_id, "first_written": r.year,
+        "written_basis": r.basis if r.year is not None else "undated",
+        "undated_reason": None if r.year is not None else r.basis, "connected": r.info.connected,
+        "passage_pos": r.passage.pos if r.passage else None, "passage_rawi": r.passage.rawi if r.passage else None,
+        "passage_book": r.passage.book_id if r.passage else None,
+        "passage_same_link": r.passage.same_link if r.passage else None,
+        "compiler_at_pos0": r.info.compiler_at_pos0, "transmitter_at_pos0": r.info.transmitter_at_pos0}
+
+
 def analyse_group(gid: int, chains: list[Chain], W: World, robust: bool = True) -> dict[str, list[dict]]:
     """Every table's rows for one group. `robust` adds the common-link and κ_lower variants (the default run)."""
     out: dict[str, list[dict]] = defaultdict(list)
@@ -798,15 +810,7 @@ def analyse_group(gid: int, chains: list[Chain], W: World, robust: bool = True) 
         if not chains:
             return out
     recs = prepare(gid, chains, W.corpus, W.tl, W.passage)
-    for r in recs:
-        out["chains"].append({
-            "group_id": gid, "sanad_id": r.ch.sanad_id, "book_id": r.ch.book_id, "first_written": r.year,
-            "written_basis": r.basis if r.year is not None else "undated",
-            "undated_reason": None if r.year is not None else r.basis, "connected": r.info.connected,
-            "passage_pos": r.passage.pos if r.passage else None, "passage_rawi": r.passage.rawi if r.passage else None,
-            "passage_book": r.passage.book_id if r.passage else None,
-            "passage_same_link": r.passage.same_link if r.passage else None,
-            "compiler_at_pos0": r.info.compiler_at_pos0, "transmitter_at_pos0": r.info.transmitter_at_pos0})
+    out["chains"] = [chain_row(gid, r) for r in recs]
     for unit, comp, sub in units(gid, recs, W.corpus):
         base = {"unit": unit, "group_id": gid, "companion": comp}
         source = None if unit == "G" else f"r{comp}"

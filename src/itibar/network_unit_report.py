@@ -1,0 +1,416 @@
+"""Render the network-unit variant from its tables. Writes inside out/network_units."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+
+from itibar import network as N, network_stats as S, paths
+
+
+def count(x):
+    return f"{int(x):,}"
+
+
+def pct(x):
+    return f"{100 * x:.1f}%" if pd.notna(x) else "—"
+
+
+def table(head, rows):
+    def line(row):
+        return "| " + " | ".join(str(x).replace("|", "\\|").replace("\n", " ") for x in row) + " |"
+    return "\n".join([line(head), line(["---"] * len(head)), *(line(row) for row in rows)])
+
+
+def mixing_tables(read):
+    groups = read("mixing_groups")
+    passes = read("mixing_passages")
+    clusters = read("mixing_clusters")
+    focal = groups[groups.group_id.eq(167)].iloc[0]
+    g167 = clusters[clusters.group_id.eq(167)].sort_values("versions", ascending=False)
+    u = read("units")
+    u = u[(u.unit == "C") & (u.group_id == 167)].set_index("cluster_id") if u["group_id"].eq(167).any() else u.iloc[:0]
+    names = g167.join(u[["k_all_all", "companions_all"]], on="cluster_id")
+    names = names.merge(passes[passes.group_id.eq(167)][["cluster_id", "shared_passage"]], how="left")
+
+    def lines(f, label=None, limit=None):
+        base = f[f.cutoff.eq(0.8)].sort_values("groups_all", ascending=False).head(limit) if limit else f[f.cutoff.eq(0.8)]
+        fields = ["groups_share", "chains_share", "lines_share"]
+        rows = []
+        for r in base.itertuples(index=False):
+            b = f[f.cutoff.eq(0.5)]
+            if label:
+                key = getattr(r, label)
+                b = b[b[label].eq(key)]
+            else:
+                key = "Corpus"
+            lo = b.iloc[0]
+            rows.append([key, count(r.groups_all), " / ".join(pct(getattr(r, x)) for x in fields),
+                         " / ".join(pct(lo[x]) for x in fields)])
+        return rows
+
+    baseline = pd.read_parquet(N.out_dir() / "units.parquet")
+    g0 = baseline[(baseline.unit == "G") & (baseline.group_id == 167)].iloc[0]
+    phrase = pd.read_parquet(paths.OUT_DIR / "texts.parquet", columns=["version_id", "cmp_text"],
+                             filters=[("group_id", "=", 167)])
+    holding = pd.read_parquet(paths.OUT_DIR / "units.parquet", columns=["version_id"],
+                              filters=[("cluster_id", "=", focal.largest_cluster)]).drop_duplicates()
+    phrase_versions = phrase.merge(holding).cmp_text.str.contains("من كذب علي", regex=False, na=False).sum()
+    case = read("link_moves").query(
+        "scope == 'man_kadhaba' and group_id == 167 and unit == 'C' and k == 2 and removal == 'combined'"
+    )
+    case_chains = case.loc[case.cluster_id.eq(focal.largest_cluster), "n_chains"].sum()
+    opening = (
+        "Group 167 puts the Farewell Sermon beside «من كذب علي متعمدا» (“Whoever lies about me deliberately”). "
+        f"When the network reads the whole group, it sees {count(g0.chains_all)} dated chains, "
+        f"{count(g0.companions_all)} companions on connected dated chains and κ = {count(g0.k_all_all)}. "
+        f"The text layer places {count(focal.assigned_versions)} versions in {count(focal.n_clusters)} clusters. "
+        f"The largest holds {pct(focal.largest_share)}. Below are the largest clusters and their own routes. "
+        f"{count(phrase_versions)} versions in the largest cluster contain the phrase «من كذب علي» itself. "
+        "When the worked case's wording and reference rules select its own versions within group 167, "
+        f"{count(case_chains)} parsed chains remain in "
+        "that cluster. A long sermon can incorporate another saying, so even the cluster can mix their chains."
+    )
+    example = table(["Cluster", "Versions", "Parsed chains", "Dated companions", "Dated κ", "Passage with largest"],
+                    ([r.cluster_id, count(r.versions), count(r.chains), count(r.companions_all), count(r.k_all_all),
+                      "largest" if r.largest else ("—" if pd.isna(r.shared_passage)
+                                                   else "yes" if r.shared_passage else "no")]
+                     for r in names.head(12).itertuples(index=False)))
+    intro = (
+        f"Of {count(len(groups))} meaning groups, {count(groups.n_clusters.gt(0).sum())} have assigned text "
+        f"versions and {count(groups.n_non_singleton.ge(2).sum())} have at least two clusters of two or more versions. "
+        f"The alignment compared {count(passes.shared_passage.notna().sum())} smaller clusters with their group's "
+        f"largest. {count(groups.shared_clusters.sum())} share at least one passage "
+        f"({pct(passes.shared_passage.mean())}); {count(groups.shared_clusters.gt(0).sum())} groups have such a pair. "
+        f"There are {count(groups.source_versions.sum() - groups.assigned_versions.sum())} unassigned source versions."
+    )
+    header = ["Stratum", "Groups", "Under 80%, groups / chains / κ", "Under 50%, groups / chains / κ"]
+    core = table(header, lines(read("mixing_corpus")))
+    collections = table(header, lines(read("mixing_collection"), "collection"))
+    chapters = table(header, lines(read("mixing_chapter"), "chapter", 15))
+    return "\n\n".join([opening, example, "## 2. How much the source groups mix", intro,
+        "The largest-cluster share uses distinct assigned versions, including resolved references within the group. Groups without "
+        "an assigned version stay in the denominator and have unknown mixing. We use the local passage threshold "
+        "from [the text layer](text.md#8-aligning-versions), comparing each smaller cluster's family consensuses "
+        "with the largest cluster's anchor-family consensus. Passage overlap can mark a retelling, a quotation or "
+        "words shared by different sayings.",
+        "The corpus and chapter figures sum each group's committed dated κ with all narrators. For a book, the "
+        "network counts κ using only that book's chains. For a collection class it uses only books of that class. "
+        "A group can appear in several chapters and books. The thresholds always refer to its corpus-wide largest "
+        "cluster share.", core, "### Collection classes", collections, "### Fifteen largest source chapters", chapters,
+        "The per-group, per-cluster, book, chapter and joint collection-class-by-chapter tables are "
+        "`mixing_*.parquet` in `out/network_units/`."])
+
+
+def network_tables(read):
+    committed = pd.read_parquet(N.out_dir() / "units.parquet")
+    units = read("units")
+    both = pd.concat([committed, units.loc[units.unit.ne("R") | units.companion.ge(0)]])
+    ths = N.load_thresholds()
+    rows, kr = [], []
+    for u in ("G", "K", "C", "R"):
+        sub = both[both.unit.eq(u)]
+        rows.append([u, count(len(sub)), count(sub.n_chains.sum()), count(sub.n_dated.sum()),
+                     count(sub.earliest.median()), count(sub.n_connected.sum())])
+        for threshold in ths:
+            kr.append([u, threshold, *(count(sub[f"k_{threshold}_{year}"].sum()) for year in (200, 261, 360, "all")),
+                       count(sub[f"o_{threshold}_all"].sum())])
+    branches = read("branching")
+    br = []
+    branches = pd.concat([read("baseline_branching"), branches])
+    for (u, k), subset in branches[branches.unit.ne("R") | branches.companion.ge(0)].groupby(["unit", "k"]):
+        br.append([u, k, count(subset.common.map(len).gt(0).sum()), count(subset.common.map(len).sum()),
+                   count(subset.partial.map(len).sum())])
+    br.sort(key=lambda row: (("G", "K", "C", "R").index(row[0]), row[1]))
+    joins = []
+    for u in ("G", "K", "C", "R"):
+        j = pd.read_parquet(N.out_dir() / "joins.parquet") if u in ("G", "K") else read("joins")
+        d = j[j.unit.eq(u) & ((j.companion.ge(0)) if u == "R" else True)]
+        joins.append([u, *[count(d.cls.eq(cls).sum()) for cls in N.CLASSES]])
+    nc, nr = (count(x) for x in (units.unit.eq("C").sum(), units.unit.eq("R").sum()))
+    unique = read("chains").query("unit == 'C'")["sanad_id"]
+    gchains = int(committed[committed.unit.eq("G")].n_chains.sum())
+    return "\n\n".join(["## 3. The network on one saying",
+        f"**C** uses all parsed chains attached to a text cluster and **R** uses its versions under one endpoint. "
+        f"There are {nc} C units and {nr} R units with any endpoint label, including `unnamed` and `none`. "
+        "The comparisons below use named companions for R to match K. A chain can support more than one text "
+        f"cluster. C covers {count(unique.nunique())} distinct chains of G's {count(gchains)}, with "
+        f"{count(len(unique) - unique.nunique())} additional cluster–chain memberships. "
+        "The join uses text-layer attribution when it names chains and the parsed version's chain list otherwise. "
+        "The oral/book split is evaluated with evidence inside each unit. The comparison uses the same source "
+        "grouped-chain scope as G/K, so references assigned to a cluster in a different source group do not "
+        "transfer chains into the graph or across a split.",
+        table(["Unit", "Units", "Chain memberships", "Dated", "Median first writing (AH)", "Dated connected"], rows),
+        "These are sums across units. Splitting a group can increase a sum by counting shared narrators in "
+        "different sayings, even when each saying has fewer independent lines.",
+        table(["Unit", "Trust threshold", "κ by 200", "κ by 261", "κ by 360", "Dated κ", "Dated open κ"], kr),
+        table(["Unit", "k", "Units with common link", "Common links", "Other partial common links"], br),
+        "The new branching tables record common and partial links for both k values. `steps.parquet` gives common links by date and threshold. "
+        "`routes.parquet` gives dated distinct oral routes, including dives at k = 2 and 3.",
+        table(["Unit", *N.CLASSES], joins),
+        "Join classes follow [the original definitions](network_predictions.md#2-definitions-fixed-here)."])
+
+
+SCORE = {"met": "✓", "not met": "×", "mixed": "±", "unclear": "?", "too few": "few", "none": "—"}
+
+
+def scorecard(read):
+    old = pd.read_parquet(N.out_dir() / "scores.parquet").query("run == 'default'")
+    new = read("scores")
+    rows = []
+    for (test, part), d in old.groupby(["test", "part"], sort=False):
+        match = new[new.test.eq(test) & new.part.eq(part)]
+        full = match[match.half.eq("full")]
+        short = lambda a, col: " / ".join(SCORE.get(a.set_index("account")[col].get(acc), "—")
+                                          for acc in ("S", "R", "C"))
+        rows.append([test + " " + part.replace("_", " "), short(d, "G"), short(d, "K"), short(full, "C"),
+                     short(full, "R"), short(full, "score"), short(match[match.half.eq("development")], "score"),
+                     short(match[match.half.eq("held_out")], "score")])
+    return "\n\n".join(["## 4. The scored tests",
+        "The committed network was scored on the full corpus. The primary comparison keeps the G and K scores "
+        "as published and applies the same estimands, 95% intervals, floors and margins to C and R. The "
+        "development and held-out columns use the wording round 2 assignment, inherited from the meaning group. "
+        "They are post hoc checks. The 5-point, 10% ratio, 25-year and 0.10 ρ margins come from "
+        "[the original scoring rules](network_predictions.md#3-scoring). The bootstrap resamples clusters "
+        "for C and keeps the R reports of one cluster together, as the published K bootstrap kept the reports "
+        "of one meaning group together.",
+        "Each cell shows **S / R / C** as the three accounts in the paper. The column headings name network "
+        "units. ✓ met · × not met · ± units disagree · ? unclear · few below floor · — no scored prediction. "
+        "P9, P11, P12 and P13 are aggregate-unit tests in the original design. P9 can only classify listed breakers "
+        "assigned to a single cluster. P12's confirmed list matches identify whole meaning groups, so its C "
+        "diagnostic pools those groups' clusters and keeps the floor in distinct matched groups. P11's global "
+        "tadlīs benchmark is inherited at all three scopes. P13 requires a unit that can acquire companions.",
+        table(["Test", "G", "K", "C", "R", "C + R", "Development", "Held out"], rows),
+        "All component estimates, intervals and counts are in `stats.parquet`. All per-account scores "
+        "are in `scores.parquet`."])
+
+
+# Each row is a component of an original headline. Use the original margin
+# where one exists, and the original majority criterion for share-only rows.
+HEADLINES = (
+    ("P1", "law − rest, share dying ≥ 100", "all", 0, "Late common links in law, pp", "pp", S.SHARE),
+    ("P2", "law − rest, share in Iraq (standardised)", "all", 0, "Iraqi common links in law, pp", "pp", S.SHARE),
+    ("P3", "moved, early − draws", "all", 261, "Common-link movement by 261, pp", "pp", S.SHARE),
+    ("P3", "moved, early − draws", "thiqa_up", 261, "Trusted common-link movement by 261, pp", "pp", S.SHARE),
+    ("P4", "κ, early ÷ draws", "all", 261, "Independent lines by 261, everyone", "ratio", S.RATIO),
+    ("P4", "same-horizon κ, early ÷ draws (added after the results)", "all", 261, "Lines by 261, same generations", "ratio", S.RATIO),
+    ("P4", "κ, early ÷ draws", "thiqa_up", 261, "Trusted independent lines by 261", "ratio", S.RATIO),
+    ("P4", "same-horizon κ, early ÷ draws (added after the results)", "thiqa_up", 261, "Trusted lines by 261, same generations", "ratio", S.RATIO),
+    ("P4", "κ, early ÷ draws", "all", 360, "Independent lines by 360, everyone", "ratio", S.RATIO),
+    ("P4", "κ, early ÷ draws", "thiqa_up", 360, "Trusted independent lines by 360", "ratio", S.RATIO),
+    ("P5", "a+b of a–e", "", 0, "Copies and joins at or below the hub", "%", 0),
+    ("P5", "c+d+e share, >458 − ≤303", "", 0, "Change over time in high joins, pp", "pp", S.SHARE),
+    ("P6", "gain from c+d+e", "all", 0, "High routes' share of the gain", "%", 0),
+    ("P6", "gain from c+d+e", "thiqa_up", 0, "High routes' share of the trusted gain", "%", 0),
+    ("P6", "G thiqa_up ÷ G all", "", 0, "Trusted growth relative to all growth", "ratio", S.RATIO),
+    ("P7", "distrusted, new − early, same generations", "", 0, "Distrust of high routes, pp", "pp", S.SHARE),
+    ("P8", "late-appearing, c+d+e − b", "", 0, "Late-appearing narrators in high routes, pp", "pp", S.SHARE),
+    ("P8", "distrusted share of the late-appearing", "", 0, "Distrusted among late-appearing men", "%", 0),
+    ("P9", "a+b of a–e", "", 0, "Copies and low joins among listed breakers", "%", 0),
+    ("P9", "distrusted new narrator", "", 0, "Listed breakers with a distrusted new narrator", "%", 0),
+    ("P10", "distrusted, dives − through, by period", "", 0, "Excess distrust of dives, pp", "pp", S.SHARE),
+    ("P10", "distrusted share of dives", "", 0, "Dive routes with a distrusted narrator", "%", 0),
+    ("P10", "dives that are single strands", "", 0, "Dives on single strands", "%", 0),
+    ("P10", "median year, dives − through", "", 0, "Dives' extra years to first writing", "year", S.YEARS),
+    ("P10", "dive rate, named books ÷ others", "", 0, "Ratio of named books' dive rate", "ratio", S.RATIO),
+    ("P11", "ρ(level, students_partial)", "", 0, "Rating and number of students, partial ρ", "rho", S.RHO),
+    ("P11", "ρ(level, solitude_partial)", "", 0, "Rating and solitude, partial ρ", "rho", S.RHO),
+    ("P12", "multiplicity lost at saduq_up", "saduq_up", 0, "Listed groups' lines lost at ṣadūq", "%", 0),
+    ("P13", "companions, early ÷ draws", "", 261, "Companions by 261 relative to draws", "ratio", S.RATIO),
+    ("P13", "companions, early ÷ draws", "", 360, "Companions by 360 relative to draws", "ratio", S.RATIO),
+)
+
+
+def headline_table(read):
+    old = pd.read_parquet(N.out_dir() / "stats.parquet").query("run == 'default'")
+    new = read("stats").query("half == 'full'")
+    df = pd.concat([old, new]).fillna({"threshold": ""})
+    rows = []
+
+    def value(est, scale):
+        if not est.ok:
+            return "—"
+        f = {"pp": lambda x: f"{100*x:+.1f}", "%": pct, "year": lambda x: f"{x:+.0f}"}.get(scale, lambda x: f"{x:.2f}")
+        return f"{f(est.point)} [{f(est.lo)}, {f(est.hi)}]"
+
+    def moved(a, b, scale, margin):
+        if not a.ok or not b.ok:
+            return "—"
+        if scale == "%":
+            x, y = a.above(0.5), b.above(0.5)
+            return "holds" if x is y else "changes"
+        if abs(a.point - b.point) < 1e-9:
+            return "holds"
+        return "within margin" if abs(a.point - b.point) <= margin else "changes"
+
+    for test, stat, threshold, cutoff, label, scale, margin in HEADLINES:
+        sub = df[df.test.eq(test) & df.stat.eq(stat) & df.threshold.eq(threshold) & df.cutoff.eq(cutoff)]
+        estimates = {(row.unit if row.unit != "narrators" else ("G" if row.run == "default" else "C")):
+                     S.Est(row.point, row.lo, row.hi, row.n) for row in sub.itertuples(index=False)}
+        g, k, c, r = (estimates.get(u, S.NAN) for u in ("G", "K", "C", "R"))
+        rows.append([test + " " + label, value(g, scale), value(k, scale), value(c, scale), value(r, scale),
+                     moved(g, c, scale, margin) + " / " + moved(k, r, scale, margin)])
+    return "\n\n".join(["### The estimates behind the headlines",
+        "Estimates appear with their 95% intervals. The last column compares the change in point estimate with the "
+        "original margin, or compares majority calls for tests that use 50%. The scorecard above applies the "
+        "original multi-part predictions and sample floors. The single-strand result is nearly built into the "
+        "common-link definition, as the original report explains.",
+        table(["Component", "G", "K", "C", "R", "G→C / K→R"], rows)])
+
+
+def audit_tables(read):
+    flags = read("flagged_links")
+    rows = []
+    for gen, years, label in ((True, False, "Generation only"), (False, True, "Dates only"),
+                              (True, True, "Both")):
+        subset = flags[flags.generation.eq(gen) & flags.years.eq(years)]
+        rows.append([label, count(len(subset)), count(subset.sanad_id.nunique()),
+                     count(subset.listed_citations.map(len).gt(0).sum()),
+                     count(subset.alternates.map(len).gt(0).sum())])
+    position = read("flags_by_position").sort_values("student_pos")
+    book = read("flags_by_book").head(12)
+    hom = read("homonym_pairs").head(12)
+    names = read("flags_by_written_name").dropna(subset=["form"]).head(12)
+    both_mapped = (flags.student_in_dictionary & flags.teacher_in_dictionary).sum()
+    return "\n\n".join(["## 5. Chronology and homonyms",
+        f"The pre-run rule ([D222](../DECISIONS.md)) flags {count(len(flags))} adjacent link occurrences "
+        f"in {count(flags.sanad_id.nunique())} parsed chains, including parsed records outside meaning groups. "
+        "It checks a generation gap of at least four and whether the known bounds permit a year in which the "
+        "student is at least five and both people are alive. Missing years leave the corresponding bounds open. "
+        "Position 0 is the book end. The written forms come from stable source offsets. A missing form is "
+        "kept as missing, including the usual compiler position.",
+        table(["Rule", "Occurrences", "Distinct chains", "Assigned pair listed", "Listed alternative"],
+              rows),
+        f"Both assigned IDs have a uniquely high-confidence al-Mizzī entry for {count(both_mapped)} occurrences. "
+        "A positive receipt can coexist with a generation flag. The four-generation screen applies to real "
+        "as well as spurious routes. A homonym candidate below shares the normalized written form, keeps the "
+        "other endpoint fixed and has a positive list citation. The candidate can remain unresolved on the "
+        "corpus side. Missing evidence can reflect coverage or an unresolved dictionary mention.",
+        "### Most flagged books",
+        table(["Book", "Occurrences", "Date flags", "Listed assigned pair"],
+              ([r.book, count(r.occurrences), count(r.years), count(r.listed)] for r in book.itertuples(index=False))),
+        "### Position in the chain",
+        table(["Student position", "Occurrences", "Date flags"],
+              ([r.student_pos, count(r.occurrences), count(r.years)] for r in position.itertuples(index=False))),
+        "### Most frequent identified written forms",
+        table(["Endpoint", "Written form", "Assigned narrator", "Occurrences"],
+              ([r.end, r.form, f"{r.nickname} (r{r.rawi_id})", count(r.occurrences)]
+               for r in names.itertuples(index=False))),
+        "### Most frequent homonym alternatives with a positive receipt",
+        table(["Endpoint", "Written form", "Assigned narrator", "Listed alternative", "Occurrences"],
+              ([r.end, r.form, f"{r.assigned_name} (r{r.assigned_id})", r.alternate_name, count(r.occurrences)]
+               for r in hom.itertuples(index=False))),
+        "All positions, books, names and ordered pairs are counted in `flags_by_*.parquet`. "
+        "`flagged_links.parquet` records the evidence for each occurrence and `homonym_pairs.parquet` "
+        "gives the full table of alternatives. One occurrence may have more than one alternative."])
+
+
+def stray_tables(read):
+    units = read("units")
+    units = units[units.unit.eq("C") | units.companion.ge(0)]
+    filtered = read("chronology_units").query("scope == 'corpus'")
+    filtered = filtered[filtered.unit.eq("C") | filtered.companion.ge(0)]
+    uncertain = units[~units.unit_id.isin(filtered.unit_id)]
+    rows = []
+    for u in ("C", "R"):
+        for t in N.load_thresholds():
+            key = "k_" + t + "_all"
+            before = units.loc[units.unit.eq(u), key].sum()
+            after = filtered.loc[filtered.unit.eq(u), key].sum() + uncertain.loc[uncertain.unit.eq(u), key].sum()
+            rows.append([u, t, count(before), count(after), pct((before - after) / before)])
+    kappa = table(["Unit", "Threshold", "Face-value κ", "Chronology-screened κ", "Share lost"], rows)
+    moves = read("link_moves")
+    moves = moves[moves.unit.eq("C") | moves.companion.ge(0)].copy()
+    corpus = moves[moves.scope.eq("corpus")]
+    rows = []
+    columns = ("lost", "gained", "downstream", "upstream")
+    for (u, k, reason), sub in corpus.groupby(["unit", "k", "removal"]):
+        a = sub.n_removed.gt(0).sum()
+        n = sub.moves.ne("same").sum()
+        c = sub.moves.value_counts()
+        rows.append([u, k, reason, count(a), f"{count(n)} ({pct(n / len(sub))})",
+                     *[count(c.get(v, 0)) for v in columns],
+                     count(n - sum(c.get(v, 0) for v in columns))])
+    overview = table(["Unit", "k", "Removal", "Units with removals", "Link sets changed (% of all units)",
+                      "Lost", "Gained", "Downstream", "Upstream", "Other"], rows)
+    names = pd.read_parquet(paths.PARQUET_DIR / "rawis.parquet", columns=["id", "nickname"]).set_index("id").nickname
+    label = lambda v: f"{names.get(int(v[1:]), v)} ({v})" if v.startswith("r") else v
+
+    def show(v, maximum=4):
+        if not len(v):
+            return "—"
+        return ", ".join(label(x) for x in v[:maximum]) + (f" and {len(v)-maximum} more" if len(v) > maximum else "")
+
+    moved = corpus[corpus.moves.isin(["downstream", "upstream", "other", "expanded", "contracted"])].copy()
+    transitions = []
+    for (u, k, remove), sub in moved.groupby(["unit", "k", "removal"]):
+        if remove == "combined":
+            continue
+        sub = sub.assign(source=sub.before.map(tuple), target=sub.after.map(tuple))
+        counts = sub.groupby(["source", "target"]).size().sort_values(ascending=False)
+        if len(counts):
+            source, target = counts.index[0]
+            transitions.append([u, k, remove, show(source), show(target), count(counts.iloc[0])])
+    transition = table(["Unit", "k", "Removal", "From", "To", "Units"], transitions)
+
+    cases = []
+    for slug, title in (("innama_al_amal", "«إنما الأعمال بالنيات»"),
+                        ("man_kadhaba", "«من كذب علي متعمدا»"),
+                        ("aisha_marital_age", "ʿĀʾisha’s marital age")):
+        d = moves[moves.scope.eq(slug)]
+        a = []
+        for (u, k, reason), x in d.groupby(["unit", "k", "removal"]):
+            a.append([u, k, reason, count(x.n_removed.sum()), f"{count(x.moves.ne('same').sum())} / {count(len(x))}"])
+        cases.append(f"### {title}\n\n[Worked case](cases/{slug}.md)\n\n" +
+                     table(["Unit", "k", "Removal", "Chain memberships removed", "Link sets changed / units"], a))
+        a = []
+        largest = (d[d.removal.eq("combined") & d.k.eq(2)].sort_values(["n_chains", "unit_id"], ascending=[False, True])
+                   .drop_duplicates("unit").unit_id)
+        for (uid, k), x in d[d.unit_id.isin(largest)].groupby(["unit_id", "k"]):
+            x = x.set_index("removal")
+            a.append([uid, k, count(x.n_chains.iloc[0]), show(x.before.iloc[0]),
+                      *(f"{show(x.at[r, 'after'])} [{count(x.at[r, 'n_removed'])}]" for r in
+                        ("chronology", "borrowed", "critic", "combined"))])
+        cases.append("Largest C and named R in the case. Brackets count removed chains.\n\n" +
+                     table(["Unit", "k", "Chains", "Face value", "Chronology", "Borrowing", "Critic", "Combined"], a))
+
+    return "\n\n".join(["## 6. Common links after setting aside routes",
+        "Each screen starts with the face-value unit. The chronology screen sets aside whole chains that "
+        "contain a flagged adjacency. The borrowing screen applies [D220](cases/borrowing.md) to network dives "
+        "around the face-value common links at the specified k. It sets aside all copies of a distinct oral route "
+        "when most of its scored versions read as borrowed. The critic screen takes unambiguous exact or full "
+        "corpus-version matches to a rejection in a high- or medium-confidence linked `final` case. When the "
+        "case identifies a cluster, the removal applies there. The combined screen takes the union once, then "
+        "the network recomputes the book cuts and links. Dates in each retained chain use the original rules.",
+        "### κ after the chronology screen", kappa,
+        "`chronology_units.parquet` stores recomputed units that had flagged chains, plus the worked cases. "
+        "Other corpus units use their face-value values. The dated cutoff and open κ columns use the same "
+        "layout as `units.parquet`.",
+        "### How often links move", overview,
+        "A move is any change in the set of common-link nodes. Direction is relative to reachability on "
+        "the original oral graph. The other column includes changes in the size of a multi-link set or "
+        "replacements in different branches. Losing or gaining a link is counted separately.",
+        "### Most frequent named transitions", transition,
+        "Every unit's old and new common and partial links and removed chain IDs are in `link_moves.parquet`. "
+        "Version-level borrowing evidence is in `borrowing_evidence.parquet`. The case comparisons below "
+        "use the worked cases' wording and reference rules within their identified clusters.", *cases])
+
+
+def render(dest: Path):
+    def read(name):
+        return pd.read_parquet(dest / f"{name}.parquet")
+
+    sections = ["# The network, one saying at a time", "**Post hoc robustness study**",
+                "## 1. In plain words", mixing_tables(read), network_tables(read), scorecard(read),
+                headline_table(read), audit_tables(read), stray_tables(read)]
+    return "\n\n".join(sections) + "\n"
+
+
+def main():
+    d = paths.OUT_DIR / "network_units"
+    (d / "network_units.md").write_text(render(d), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
