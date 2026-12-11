@@ -60,3 +60,43 @@ borrowing:
     about three in five planted dives that have evidence but also about three in ten honest routes that bypass a
     hub: a flag is weak support (about twice as likely under a dive), and no flag clears nothing.
   bench_world: bench/wording2/main
+
+# ---------------------------------------------------------------- the case machinery (D221; itibar.cases.case)
+case:
+  # The report. A study's meaning groups (T7's, by its phrases) can hold other hadiths: for the marital age, group 535
+  # is the Mahdī's reign («سبع سنين او تسع سنين»), 2408 the dream of the silk, 2431 the dolls. T7 reads whole groups and
+  # stays so; the case's own measures (its chains, routes, borrowing, words, dates, places, companions) read the
+  # versions that carry the report: words holding one of `any` and, where `and_any` is given, one of those too, in
+  # normal form; and a version whose text refers to another's («مثله», «بإسناده», no text of its own: texts.parquet
+  # ref_target, resolved) carries what that one carries. Fixed after the first runs showed the other hadiths (D221).
+  report:
+    little_2022:
+      any: [ست سنين, سبع سنين, تسع سنين, بنت ست, بنت سبع, بنت تسع, ابنه ست, ابنه سبع, ابنه تسع]
+      and_any: [تزوج, نكح, بني بها, بني بي, دخل بها, دخل بي, زفت, ادخلت, اهديت, عاءشه]
+    classical_innama:
+      any: [الاعمال بالنيات, الاعمال بالنيه, العمل بالنيه, لكل امرء ما نوي, لامرء ما نوي]
+    classical_man_kadhaba:
+      any: [كذب علي, فليتبوا مقعده, يقل علي ما لم, تقول علي ما لم, قال علي ما لم]
+  # The words for the ages a text gives, in the comparison text's normal form (itibar.text.normalize); a leading
+  # و, ف, ب or ل is stripped before the match. Eighteen is two words.
+  numbers:
+    "6": [ست, سته]
+    "7": [سبع, سبعه]
+    "9": [تسع, تسعه]
+    "10": [عشر, عشره]
+    "18": {first: [ثمان, ثماني, ثمانيه], then: [عشره, عشر]}
+  # Regions for the residences (rawis.iqama and rawis.death_place) and the place nisbas (rawis.nasab), in normal
+  # form; a place in none of them is "other".
+  regions:
+    iraq: [العراق, الكوفه, البصره, بغداد, واسط, المداءن, الانبار, الموصل, الحيره, سامراء, الكوفي, البصري, البغدادي,
+           الواسطي, المداءني, الموصلي]
+    hijaz: [المدينه, مكه, الحجاز, الطاءف, اليمامه, المدني, المديني, المكي, الحجازي, الطاءفي]
+    sham: [الشام, دمشق, حمص, فلسطين, الرمله, عسقلان, بيت المقدس, حلب, الجزيره, الرقه, قنسرين, الشامي, الدمشقي,
+           الحمصي, الرملي, الجزري, الرقي]
+    egypt: [مصر, الاسكندريه, المصري]
+    east: [خراسان, مرو, نيسابور, بلخ, الري, بخاري, سمرقند, اصبهان, اصفهان, هراه, جرجان, همذان, قزوين, نسا, الخراساني,
+           المروزي, النيسابوري, البلخي, الرازي, السمرقندي, الاصبهاني, الهروي, الجرجاني]
+    yemen: [اليمن, صنعاء, اليماني, الصنعاني]
+  # The tree: at most this many narrators drawn (the hub, our common links and the dives' figures always), the rest
+  # in the edge list beside the case data.
+  tree_nodes: 45

@@ -260,10 +260,13 @@ class Cluster:
                 "best_is_hub": best_c == hub_c, "node_versions": int(len(U)), "node_branches": int(len(code))}
 
     def _close(self, s: np.ndarray, t: int, J: np.ndarray) -> tuple:
-        """Weighted mean and largest S6 of item t to the items J (from other compilers), and their number."""
+        """Weighted mean and largest S6 of item t to the items J (from other compilers), and their number; the item
+        with the largest is kept in `self._nearest`."""
         if not len(J):
+            self._nearest = None
             return np.nan, np.nan, 0
         pw = self.wk[t] * self.wk[J]
+        self._nearest = int(J[int(np.argmax(s[J]))])
         return float((s[J] * pw).sum() / pw.sum()), float(s[J].max()), int(len(J))
 
     def score(self, targets: list[int], hub: frozenset) -> list[dict]:
@@ -283,7 +286,8 @@ class Cluster:
             row = {"item": t, "version_id": int(self.vid[t]), "report_id": self.items[t].rep,
                    "companion": self.items[t].companion, "meet": int(P[k - 1]), "meet_depth": k - 1,
                    "own_top": None, "close_hub": np.nan, "close_other": np.nan, "nearest_hub": np.nan,
-                   "nearest_other": np.nan, "n_hub": 0, "n_other": 0, "delta": np.nan, "delta_nearest": np.nan, "D_hub": np.nan, "D_best": np.nan, "best_is_hub": None}
+                   "nearest_other": np.nan, "nearest_hub_item": None, "nearest_other_item": None, "n_hub": 0,
+                   "n_other": 0, "delta": np.nan, "delta_nearest": np.nan, "D_hub": np.nan, "D_best": np.nan, "best_is_hub": None}
             if len(P) <= k:
                 out.append(row)
                 continue
@@ -294,8 +298,10 @@ class Cluster:
             ok = (self.comp != self.comp[t]) & (self.vid != self.vid[t])
 
             row["close_hub"], row["nearest_hub"], row["n_hub"] = self._close(S[r], t, hub_idx[ok[hub_idx]])
+            row["nearest_hub_item"] = self._nearest
             row["close_other"], row["nearest_other"], row["n_other"] = self._close(
                 S[r], t, other[ok[other]] if len(other) else other)
+            row["nearest_other_item"] = self._nearest
             if row["n_hub"] and row["n_other"]:
                 row["delta"] = row["close_hub"] - row["close_other"]
                 row["delta_nearest"] = row["nearest_hub"] - row["nearest_other"]
@@ -518,7 +524,7 @@ def bench(workers: int | None = None) -> pd.DataFrame:
             cl_of[int(vid)].add((cid, rep))
     BENCH_TASKS.clear()
     planted = 0
-    for tr, kind in T.forged.items():
+    for tr, kind in zip(T.f["tradition"], T.f["type"]):          # the bench's planted traditions and their kind
         if kind != "dive":
             continue
         planted += 1

@@ -84,7 +84,8 @@ def resolve(name: str, on: set[int], names: dict[int, str]) -> list[int]:
     return [r for r in on if any(f.startswith(want) for f in names.get(r, "").split(" | "))]
 
 
-def run() -> dict:
+def context() -> dict:
+    """What T7 reads once for every study (and itibar.cases for one)."""
     con = data.views()
     rw = con.sql("SELECT id, name, nickname, death_year FROM rawis").df()
     names = {int(i): f"{N.normalize_text(a or '')} | {N.normalize_text(b or '')}"
@@ -95,68 +96,77 @@ def run() -> dict:
     rec = rec.set_index("group_id")
     chains = pd.read_parquet(paths.OUT_DIR / "network" / "chains.parquet", columns=["group_id", "first_written"])
     first = chains.groupby("group_id")["first_written"].min()
-    out = {"studies": []}
-    for st in studies():
-        gs = groups_of(st)
-        con.register("rep_groups", pd.DataFrame({"g": sorted(gs)}))
-        on = {int(r) for (r,) in con.sql("""SELECT DISTINCT sr.rawi_id FROM sanads s JOIN sanad_rawis sr
-                                            ON sr.sanad_id = s.id WHERE s.group_id IN (SELECT g FROM rep_groups)""").fetchall()}
-        comp = set(resolve(st["hadith"]["companion"], on, names))
-        cl = defaultdict(set)              # the companion's report (unit K); the meaning group (G) as a variant
-        for u, g, cp, v, node in zip(links["unit"], links["group_id"], links["companion"], links["variant"],
-                                     links["node"]):
-            if int(g) in gs and v in ("base", "full") and str(node).startswith("r"):
-                if u == "K" and int(cp) in comp:
-                    cl[v].add(int(str(node)[1:]))
-                elif u == "G":
-                    cl["G_" + v].add(int(str(node)[1:]))
-        pcl = {int(str(x)[1:]) for g in gs if g in rec.index
-               for x in (rec.at[g, "pcl_k2"] if rec.at[g, "pcl_k2"] is not None else []) if str(x).startswith("r")}
-        ours_cl = cl["base"] | cl["full"]
-        c = st["conclusions"]["common_links"]
+    return {"con": con, "names": names, "death": death, "links": links, "rec": rec, "first": first}
 
-        def look(items, test):
-            rows = []
-            for it in items:
-                ids = resolve(it["name"], on, names)
-                rows.append({"name": it["name"], "ref": it.get("ref"), "found": bool(ids), "rawi_ids": ids,
-                             "agree": (test(set(ids)) if ids else None)})
-            return rows
 
-        hub = look([c["hub"]], lambda ids: bool(ids & ours_cl))
-        hub_pcl = bool(set(hub[0]["rawi_ids"]) & pcl)
-        cls = look(c.get("cl", []), lambda ids: bool(ids & (ours_cl | pcl)))
-        pcls = look(c.get("pcl", []), lambda ids: bool(ids & (pcl | ours_cl)))
-        not_cl = look(c.get("not_cl", []), lambda ids: not (ids & ours_cl))
-        rate = lambda rows: (sum(r["agree"] is True for r in rows), sum(r["agree"] is not None for r in rows))
-        kap = {int(g): int(rec.at[g, "kappa_all"]) for g in gs if g in rec.index and pd.notna(rec.at[g, "kappa_all"])}
-        ours_dead = sorted({int(death[r]) for r in ours_cl if r in death and not pd.isna(death[r])})
-        hub_ids = set(hub[0]["rawi_ids"])
-        wording = wording_entries(gs, st, on, names)
-        res = {
-            "study": st["study"], "groups": {int(g): int(n) for g, n in sorted(gs.items(), key=lambda x: -x[1])},
-            "chains": int(sum(rec.at[g, "n_chains"] for g in gs if g in rec.index)),
-            "common_links": {"hub": hub, "cl": cls, "pcl": pcls, "not_cl": not_cl,
-                             "agree": {k: rate(v) for k, v in (("hub", hub), ("cl", cls), ("pcl", pcls),
-                                                               ("not_cl", not_cl))},
-                             "hub_is_partial": hub_pcl, "companion": sorted(comp),
-                             "ours": sorted(ours_cl), "ours_named": {int(r): names.get(r, "").split(" | ")[-1]
-                                                                     for r in ours_cl},
-                             "ours_group": sorted(cl["G_base"] | cl["G_full"])},
-            "independent_branches": {"claim": st["conclusions"]["independent_branches"]["claim"],
-                                     "our_kappa_by_group": kap},
-            "wording": wording,
-            "dating": {"claim": st["conclusions"]["dating"]["claim"], "study_years": st["conclusions"]["dating"]["years"],
-                       "our_first_written": {int(g): float(first.get(g)) for g in gs if g in first.index
-                                             and pd.notna(first.get(g))},
-                       "our_common_link_deaths": ours_dead,
-                       "hub_death": [int(death[r]) for r in hub_ids if r in death]},
-        }
-        out["studies"].append(res)
+def run() -> dict:
+    ctx = context()
+    out = {"studies": [assess(st, ctx) for st in studies()]}
     p = C.out_dir() / "tests" / "replication.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return out
+
+
+def assess(st: dict, ctx: dict, gs: dict | None = None) -> dict:
+    """T7 for one study: its encoded conclusions against our structure on its meaning groups."""
+    con, names, death, links, rec, first = (ctx[k] for k in ("con", "names", "death", "links", "rec", "first"))
+    gs = groups_of(st) if gs is None else gs
+    con.register("rep_groups", pd.DataFrame({"g": sorted(gs)}))
+    on = {int(r) for (r,) in con.sql("""SELECT DISTINCT sr.rawi_id FROM sanads s JOIN sanad_rawis sr
+                                        ON sr.sanad_id = s.id WHERE s.group_id IN (SELECT g FROM rep_groups)""").fetchall()}
+    comp = set(resolve(st["hadith"]["companion"], on, names))
+    cl = defaultdict(set)              # the companion's report (unit K); the meaning group (G) as a variant
+    for u, g, cp, v, node in zip(links["unit"], links["group_id"], links["companion"], links["variant"],
+                                 links["node"]):
+        if int(g) in gs and v in ("base", "full") and str(node).startswith("r"):
+            if u == "K" and int(cp) in comp:
+                cl[v].add(int(str(node)[1:]))
+            elif u == "G":
+                cl["G_" + v].add(int(str(node)[1:]))
+    pcl = {int(str(x)[1:]) for g in gs if g in rec.index
+           for x in (rec.at[g, "pcl_k2"] if rec.at[g, "pcl_k2"] is not None else []) if str(x).startswith("r")}
+    ours_cl = cl["base"] | cl["full"]
+    c = st["conclusions"]["common_links"]
+
+    def look(items, test):
+        rows = []
+        for it in items:
+            ids = resolve(it["name"], on, names)
+            rows.append({"name": it["name"], "ref": it.get("ref"), "found": bool(ids), "rawi_ids": ids,
+                         "agree": (test(set(ids)) if ids else None)})
+        return rows
+
+    hub = look([c["hub"]], lambda ids: bool(ids & ours_cl))
+    hub_pcl = bool(set(hub[0]["rawi_ids"]) & pcl)
+    cls = look(c.get("cl", []), lambda ids: bool(ids & (ours_cl | pcl)))
+    pcls = look(c.get("pcl", []), lambda ids: bool(ids & (pcl | ours_cl)))
+    not_cl = look(c.get("not_cl", []), lambda ids: not (ids & ours_cl))
+    rate = lambda rows: (sum(r["agree"] is True for r in rows), sum(r["agree"] is not None for r in rows))
+    kap = {int(g): int(rec.at[g, "kappa_all"]) for g in gs if g in rec.index and pd.notna(rec.at[g, "kappa_all"])}
+    ours_dead = sorted({int(death[r]) for r in ours_cl if r in death and not pd.isna(death[r])})
+    hub_ids = set(hub[0]["rawi_ids"])
+    wording = wording_entries(gs, st, on, names)
+    res = {
+        "study": st["study"], "groups": {int(g): int(n) for g, n in sorted(gs.items(), key=lambda x: -x[1])},
+        "chains": int(sum(rec.at[g, "n_chains"] for g in gs if g in rec.index)),
+        "common_links": {"hub": hub, "cl": cls, "pcl": pcls, "not_cl": not_cl,
+                         "agree": {k: rate(v) for k, v in (("hub", hub), ("cl", cls), ("pcl", pcls),
+                                                           ("not_cl", not_cl))},
+                         "hub_is_partial": hub_pcl, "companion": sorted(comp),
+                         "ours": sorted(ours_cl), "ours_named": {int(r): names.get(r, "").split(" | ")[-1]
+                                                                 for r in ours_cl},
+                         "ours_group": sorted(cl["G_base"] | cl["G_full"])},
+        "independent_branches": {"claim": st["conclusions"]["independent_branches"]["claim"],
+                                 "our_kappa_by_group": kap},
+        "wording": wording,
+        "dating": {"claim": st["conclusions"]["dating"]["claim"], "study_years": st["conclusions"]["dating"]["years"],
+                   "our_first_written": {int(g): float(first.get(g)) for g in gs if g in first.index
+                                         and pd.notna(first.get(g))},
+                   "our_common_link_deaths": ours_dead,
+                   "hub_death": [int(death[r]) for r in hub_ids if r in death]},
+    }
+    return res
 
 
 def wording_entries(gs: dict, st: dict, on: set[int], names: dict[int, str]) -> dict:
