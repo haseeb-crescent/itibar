@@ -262,7 +262,8 @@ async function search(token) {
     order(hits, byHead);
     if (!byHead && !citation) {
       const aliasKey = englishTokens(text).join(" ");
-      const alias = meta.aliases?.[aliasKey];
+      const aliases = meta.aliases || {};
+      const alias = Object.hasOwn(aliases, aliasKey) ? aliases[aliasKey] : null;
       if (alias) {
         const [id, title] = alias;
         hits = [{ id, alias: title }, ...hits.filter(hit => hit.id !== id)];
