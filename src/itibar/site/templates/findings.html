@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class=simple-heading><h1>Findings</h1></header>
+<ul class=files>{% for slug, title in items %}<li><a href="{{ slug }}/">{{ title }}</a></li>{% endfor %}</ul>
+{% endblock %}

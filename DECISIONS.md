@@ -2943,3 +2943,39 @@ anything for it. `POST_HOC = False` in the report module gives the report as it 
   chains, so their absence is the record's, not their form's;
 - the excess as the measure for the residual verdicts: within a set that is mostly against the majority it compares
   the critics' picks with themselves.
+
+## A pinned dataset and evidence pages (D218–D222)
+
+**D218. Publish the stored outputs.** The release is a Hugging Face dataset under CC BY 4.0 with
+Hadith Knowledge Graph attribution. The local staging directory is `out/publish/`. Every file is
+hashed in the manifest. The release records the source commit and the verified worktree provenance
+for restored outputs. Repacking uses a stable sort by page key and compares Arrow IPC bytes for
+the original and repacked values in that order, including the schema, nulls and nested values.
+The older Parquet encoding and the new Parquet encoding give different file hashes. Both the
+original file hash and the published file hash are recorded. The public upload uses the host’s
+Hugging Face credentials and a clean Git tree.
+
+**D219. Use hyparquet for keyed HTTP reads.** The reader is the pinned hyparquet 1.35.1 browser
+bundle (MIT). Snappy is built into the reader. An index stores byte ranges for blocks of 32
+keys, and a single HTTP range request retrieves the complete row group for a key. The index
+supplies enough column metadata to skip the Parquet footer. There is one reader and no Wasm
+startup. JSON-valued viewing projections preserve the inputs of the existing tree, filters and
+receipts. See the PR measurements for cold-cache first paint and bytes at both widths.
+
+**D220. Generate shells and keep the evidence in the release.** The report’s opening, transmission
+summary and grade explanation, and the narrator’s identity, rating and role counts, read without
+scripts. The evidence loads where the reader opens it. The Pages job reads the recorded navigation,
+shell inputs and figure series at the configured dataset commit, verifies their checksums and
+renders the tree without a corpus run. Its measured budget is 250,000,000 bytes. Earlier
+published size was 948,494,626 bytes (D105).
+
+**D221. Sections are declarations.** Report and narrator evidence declares a file, numeric page key,
+bilingual heading, glossary links, position and renderer in `config/site_sections.yaml`. A keyed table
+can supply its columns as the template. The external section catalog can add sections to an existing
+site. It applies only to the named base commit, and every extra file comes from a named immutable
+dataset commit. The site’s original evidence stays pinned.
+
+**D222. Findings and their figures have receipts.** Findings carry the committed plain-words text and
+link to the full reports. Figures are reproducible SVGs over the published figure rows. Each chart
+links to its rows, the source table and the release revision. The text report uses its
+plain-language introduction, and the identity and external audit pages use their conclusions.

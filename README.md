@@ -143,19 +143,31 @@ DECISIONS D97–D105, D122).
 | **al-Zuhrī** | **On a phone** | **Search** |
 | ![](docs/site/08-al-zuhri-1280.png) | ![](docs/site/14-report-319-tree-390.png) | ![](docs/site/05-search-whoever-lies-1280.png) |
 
+The [Hugging Face dataset](https://huggingface.co/datasets/HacCH/itibar) is the source for the site’s
+evidence. GitHub Pages builds from `config/site.yaml`’s dataset commit. Report and narrator pages
+answer in HTML. The browser loads the tree, chains, receipts, wording, classical identity and
+al-Mizzī comparison as needed. The Dataset page shows file checksums and row counts, and Findings
+links the committed plain-words passages and regenerated figures to their rows.
+
 ```bash
-make data
-make bundles narrators
+uv sync --frozen
 make site site-check
 uv run python -m http.server 8000 --directory site/dist
 ```
 
-Open [the local site](http://localhost:8000/). `make ci` followed by `make site-fixture` builds and checks the
-site on the committed fixture. `make site-check` enforces the 1 GB GitHub Pages cap on the published tree, the
-page budgets, every internal link and anchor, the report sections and story data, and the reading pages' words
-(no internal identifiers, κ only in the specialists' section, no verdict in the site's own voice). The Actions
-workflow rebuilds and publishes the full corpus from `main`. See the [site brief](docs/prompts/site.md), the
-[reading-layer brief](docs/prompts/site-ux.md) and [DECISIONS](DECISIONS.md#site).
+Run `make ci` and `make site-fixture` to use the committed fixture. To publish on the Mac with the
+existing outputs, export `ITIBAR_OUT_DIR` and `ITIBAR_PARQUET_DIR` for the source checkout. From a
+clean worktree, run `make publish` with an active Hugging Face login. `make publish-prepare` stages
+the same files in `$ITIBAR_OUT_DIR/publish/` for inspection. The first publication prints the
+immutable Hugging Face commit to put in `config/site.yaml`. Subsequent publications upload files
+whose checksums changed, and the site advances when its pin changes. `.env.example` describes the
+optional `HF_TOKEN` environment variable.
+
+For a new evidence section, add its declaration to `config/site_sections.yaml`. A table template
+declares its display columns as `{field, title, arabic}` entries. Publish the new data, then run
+`make publish-sections SECTION_REVISION=<new dataset SHA>` to let the already deployed reader
+show additional sections against that immutable release. See the [reading-layer brief](docs/prompts/site-ux.md)
+and [DECISIONS](DECISIONS.md#site).
 
 ## Reproduce from scratch
 

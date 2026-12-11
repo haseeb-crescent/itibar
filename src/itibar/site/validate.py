@@ -14,6 +14,8 @@ SITE_LIMIT = 1_000_000_000
 HTML_LIMIT = 192 * 1024
 GRAPH_LIMIT = 192 * 1024
 REPORT_LIMIT = 256 * 1024
+SHELL_SITE_LIMIT = 250_000_000
+SHELL_HTML_LIMIT = 24 * 1024
 
 
 READING_PAGES = ("reports/", "narrators/", "browse/")   # method, residue, figures, downloads document the data
@@ -35,6 +37,9 @@ class PageLinks(HTMLParser):
         self.text = []
         self.skip = 0
         self.specialists_at = None
+        self.dataset_page = None
+        self.evidence = set()
+        self.has_section_mount = False
 
     def handle_starttag(self, tag, attrs):
         if tag in ("code", "pre", "script", "style", "title"):
@@ -44,6 +49,12 @@ class PageLinks(HTMLParser):
                 self.anchors.add(value)
                 if value == "specialists" and self.specialists_at is None:
                     self.specialists_at = len(self.text)
+            elif name == "data-dataset-page":
+                self.dataset_page = value
+            elif name == "data-evidence":
+                self.evidence.add(value)
+            elif name == "data-sections":
+                self.has_section_mount = True
             elif value and name in ("href", "src", "action"):
                 self.links.add(value)
 
@@ -105,24 +116,43 @@ def check(dest):
                for name, size in html.items() if name.startswith("reports/")}
     total = sum(files.values())
     problems = []
-    if total > SITE_LIMIT:
-        problems.append(f"Publish tree is {total:,} bytes, above {SITE_LIMIT:,}")
+    pinned = "assets/dataset.json" in files
+    budget = SHELL_SITE_LIMIT if pinned else SITE_LIMIT
+    if total >= budget:
+        problems.append(f"Publish tree is {total:,} bytes, with a budget of {budget:,}")
+    if pinned:
+        baked = [name for name in files if name.startswith(("reports/", "narrators/"))
+                 and not name.endswith("/index.html")]
+        problems.extend(f"{name}: evidence file inside the publish tree" for name in baked[:12])
     for pages, limit in ((html, HTML_LIMIT), (graph, GRAPH_LIMIT), (reports, REPORT_LIMIT)):
         problems.extend(f"{name} is {size:,} bytes, above {limit:,}" for name, size in pages.items() if size > limit)
     must_exist = ("index.html", "search/index.html", "method/index.html", "figures/index.html",
                   "gold/index.html", "residue/index.html", "downloads/index.html", "glossary/index.html",
                   "browse/index.html", "assets/glossary.json", "assets/books.json")
+    if pinned:
+        must_exist += ("findings/index.html", "evidence/index.html", "assets/dataset.js", "assets/sections.js")
     problems.extend(f"Missing page {path}" for path in must_exist if path not in files)
 
     @lru_cache(maxsize=512)
     def chain_ids(path):
         return {str(row[0]) for row in json.loads(gzip.decompress((dest / path).read_bytes()))["rows"]}
 
-    anchors, fragments = {}, []
+    anchors, fragments, dynamic = {}, [], {}
     for name in html:
         parser = PageLinks()
         parser.feed((dest / name).read_text(encoding="utf-8"))
         anchors[name] = parser.anchors
+        if pinned and name.startswith(("reports/", "narrators/")):
+            dynamic[name] = parser.evidence
+            if not parser.dataset_page or not parser.has_section_mount:
+                problems.append(f"{name}: missing dataset section mount")
+            expected = ("glance",) if parser.dataset_page == "report" else ("rating", "role", "critics")
+            if "chains" in parser.anchors:
+                expected += ("tree", "grade", "specialists")
+            problems.extend(f"{name}: missing section #{section}" for section in expected
+                            if section not in parser.anchors)
+            if html[name] > SHELL_HTML_LIMIT:
+                problems.append(f"{name}: shell is {html[name]:,} bytes above {SHELL_HTML_LIMIT:,}")
         if name.startswith(READING_PAGES) or name in ("index.html", "search/index.html", "glossary/index.html", "gold/index.html"):
             problems.extend(page_text_problems(name, parser))
         folder = posixpath.dirname(name)
@@ -150,6 +180,13 @@ def check(dest):
     for name, target, fragment in fragments:
         if fragment in anchors[target]:
             continue
+        if target in dynamic:
+            if re.fullmatch(r"chain-\d+", fragment) and "chains" in anchors[target]:
+                continue
+            if re.fullmatch(r"book-\d+", fragment) and "books" in dynamic[target]:
+                continue
+            if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", fragment) and "classical" in dynamic[target]:
+                continue
         if fragment.startswith("chain-"):
             chain_path = posixpath.join(posixpath.dirname(target), "chains.json.gz")
             if chain_path in files and fragment[6:] in chain_ids(chain_path):
@@ -176,4 +213,4 @@ def check(dest):
             "largest_html": largest(html), "largest_graph": largest(graph), "largest_initial_report": largest(reports),
             "by_directory": {part: sum(size for name, size in files.items()
                                       if name.startswith(part + "/"))
-                             for part in ("reports", "narrators", "search", "downloads", "assets")}}
+                             for part in ("reports", "narrators", "search", "downloads", "findings", "assets")}}

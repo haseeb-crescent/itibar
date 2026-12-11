@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class=simple-heading><p class=crumb><a href="../">Findings</a></p><h1>{{ title }}</h1></header>
+<article class=prose>{{ content }}</article>
+{% if figure %}
+<figure class=finding-figure>
+<h2>{{ figure }}</h2>
+<a href="{{ root }}evidence/?file=site%2Ffinding-series.parquet&amp;key={{ key }}"><img src=figure.svg alt="{{ figure }}. The numbers are in the table below."></a>
+<figcaption><a href="{{ root }}evidence/?file=site%2Ffinding-series.parquet&amp;key={{ key }}">Rows used in this figure</a> · <a href="{{ dataset_url }}/{{ field_source }}">Source table</a></figcaption>
+<details><summary>Figure as a table</summary>
+<table><thead><tr><th scope=col>Category</th><th scope=col>Count</th></tr></thead>
+<tbody>{% for row in figure_rows %}<tr><th scope=row>{{ row.label|replace('_', ' ') }}</th><td>{{ number(row.count) }}</td></tr>{% endfor %}</tbody></table>
+</details>
+</figure>
+{% endif %}
+<p><a href="{{ full_report }}">Full report on GitHub</a></p>
+{% endblock %}

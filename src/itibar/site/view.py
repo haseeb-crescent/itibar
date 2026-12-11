@@ -158,8 +158,8 @@ def glance(record, names, story, cases, steps, why=None):
     n_comp = record.get("companions") or 0
     chains, books = record.get("n_chains") or 0, record.get("n_books") or 0
     if record["status"] != "ok":
-        return {"sentences": [Markup("The dataset records no chains for this report, so there is nothing to trace.")],
-                "tiles": []}
+        sentence = Markup("The dataset records no chains for this report, so there is nothing to trace.")
+        return {"sentences": [sentence], "shell_sentences": [sentence], "tiles": []}
     if n_comp and top:
         named = [names.html(k) + Markup(f' <span class=quiet>({_plural(story["weight"][k], "chain")})</span>')
                  if i == 0 and len(top) > 1 else names.html(k) for i, k in enumerate(top[:4])]
@@ -215,6 +215,7 @@ def glance(record, names, story, cases, steps, why=None):
             s.append(_linked(sentence, "classical"))
             break
 
+    shell_sentences = list(s)
     spread = spread_sentence(record, names, story, steps)
     if spread:
         s.append(_linked(spread, "specialists"))
@@ -233,7 +234,7 @@ def glance(record, names, story, cases, steps, why=None):
         {"n": k_thiqa, "label": "with trustworthy narrators only", "term": "reliability-filter", "href": "#tree"},
         {"n": chains, "label": f"chains in {_plural(books, 'book')}", "term": "chain", "href": "#chains"},
     ]
-    return {"sentences": s, "tiles": tiles}
+    return {"sentences": s, "shell_sentences": shell_sentences, "tiles": tiles}
 
 
 ZERO_REASONS = {

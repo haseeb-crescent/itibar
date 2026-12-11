@@ -1,0 +1,26 @@
+report:
+  - id: wording
+    order: 10
+    file: site/wording.parquet
+    key: group_id
+    template: wording
+    title: How the wording varies
+    arabic: اختلاف الألفاظ
+    glossary: [independent-lines]
+  - id: audit
+    order: 20
+    file: site/audit.parquet
+    key: group_id
+    template: audit
+    title: Al-Mizzī’s index of the six books
+    arabic: تحفة الأشراف
+    glossary: [chain]
+narrator:
+  - id: classical-identity
+    order: 10
+    file: site/identity.parquet
+    key: rawi_id
+    template: identity
+    title: In the classical dictionaries
+    arabic: في كتب الرجال
+    glossary: [rating]

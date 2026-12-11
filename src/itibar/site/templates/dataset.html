@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class=simple-heading><h1>Dataset</h1><p>Itibar’s published data on Hugging Face. Use the revision shown here to reproduce the evidence on this site.</p></header>
+<p><a href="{{ repo_url }}">Dataset card on Hugging Face</a> · <a href="{{ file_url }}/manifest.json">Machine-readable manifest</a> · <a href="{{ repo }}/commit/{{ manifest.itibar_commit }}">Itibar source commit</a></p>
+<p>Pinned revision <code>{{ revision }}</code></p>
+<section id=licences><h2>Licences and attribution</h2>
+<p>Derived from <a href="https://huggingface.co/datasets/emadjumaah/hadith-kg">emadjumaah’s Hadith Knowledge Graph (al-Jami’)</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href=DATA_LICENSE.md>Data licence notice</a>. <a href=LICENSE>Code licence</a>.</p></section>
+<section id=cite><h2>How to cite</h2><p>Chaudhry, Haseeb. <i>Itibar, Hadith Transmission</i>. Hugging Face dataset, HacCH/itibar, revision <code>{{ revision }}</code>.</p></section>
+<h2>Files</h2>
+<ul class=files>{% for file in files %}
+<li><div><a href="{{ file_url }}/{{ file.file }}">{{ file.file }}</a><small>{{ file.grain }} · {{ file.decision }}</small><small>SHA-256 <code class=checksum>{{ file.sha256 }}</code></small></div>
+<span class=quiet>{{ number(file.bytes) }} bytes{% if file.rows is defined %} · {{ number(file.rows) }} rows{% endif %}</span></li>
+{% endfor %}</ul>
+<h2>Figure data</h2><p><a href="{{ root }}findings/">Findings and their source rows</a> · <a href="{{ root }}figures/">Corpus figures and original CSVs</a></p>
+{% endblock %}

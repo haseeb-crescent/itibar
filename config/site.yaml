@@ -1,0 +1,3 @@
+dataset: HacCH/itibar
+# Set to the immutable Hugging Face commit produced by the first publication.
+revision: null

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block head %}<script type=module src="{{ root }}assets/receipt.js"></script>{% endblock %}
+{% block content %}
+<header class=simple-heading><h1>Evidence rows</h1><p><a href="{{ root }}downloads/">Open the dataset and its file list</a></p></header>
+<p id=evidence-status role=status>Loading the requested rows…</p>
+<div id=evidence-rows></div>
+<noscript><p>Open the dataset to download the source file.</p></noscript>
+{% endblock %}

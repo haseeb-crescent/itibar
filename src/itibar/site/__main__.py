@@ -93,7 +93,7 @@ def search_meta(corpus):
 
 
 def build(dest=DIST, *, source=paths.PARQUET_DIR, out=paths.OUT_DIR,
-          reports=paths.REPORTS_DIR, figures=paths.FIGURES_DIR, groups=None):
+          reports=paths.REPORTS_DIR, figures=paths.FIGURES_DIR, groups=None, publication=None):
     dest = dest.resolve()
     if dest.exists() and any(dest.iterdir()) and not (dest / ".nojekyll").is_file():
         raise ValueError(f"{dest} contains files and is not an itibar build directory")
@@ -113,7 +113,7 @@ def build(dest=DIST, *, source=paths.PARQUET_DIR, out=paths.OUT_DIR,
             census = corpus.census() if groups is None else {}
             for case in corpus.cases:
                 case["companion_page"] = case.get("scope", {}).get("companion") in routes
-            pages, search = Pages(staging), SearchIndex()
+            pages, search = Pages(staging, publication), SearchIndex()
             pages.shared(corpus)
             ranks = {gid: n for n, gid in enumerate(sorted(catalog, key=lambda g: (-(catalog[g]["n_chains"] or 0), g)))}
             topics = corpus.top_topics()
@@ -129,7 +129,9 @@ def build(dest=DIST, *, source=paths.PARQUET_DIR, out=paths.OUT_DIR,
                                   english=[catalog[gid]["title_mt"] or "", human.get("title") or ""],
                                   english_body=[(text or {}).get("en", ""), human.get("text") or ""])
             order = sorted(routes, key=lambda r: (-len(routes[r]), r))
-            for n, rid in enumerate(order):
+            narrator_ranks = {rid: n for n, rid in enumerate(order)}
+            for rid in sorted(order):
+                n = narrator_ranks[rid]
                 membership = routes[rid]
                 pages.narrator(corpus, rid, membership, census.get(rid, {}), catalog, routes)
                 person = corpus.people[rid]
@@ -139,7 +141,12 @@ def build(dest=DIST, *, source=paths.PARQUET_DIR, out=paths.OUT_DIR,
                                 (person["nickname"], person["name"]), (en or "", short or ""))
             search.write(staging / "search" / "index", search_books(corpus), search_meta(corpus))
             pages.browse(corpus, catalog, ranks, topics, census)
-            pages.corpus_pages(corpus, catalog, reports, figures, downloads(corpus, staging / "downloads"))
+            if publication:
+                (staging / "downloads").mkdir()
+                pages.corpus_pages(corpus, catalog, reports, figures, [])
+                publication.finish(staging)
+            else:
+                pages.corpus_pages(corpus, catalog, reports, figures, downloads(corpus, staging / "downloads"))
         finally:
             corpus.con.close()
 
@@ -158,10 +165,20 @@ def build(dest=DIST, *, source=paths.PARQUET_DIR, out=paths.OUT_DIR,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dest", type=Path, default=DIST, help="directory for the static site")
-    parser.add_argument("--groups", type=int, nargs="+", help="only build the selected reports for browser checks")
+    parser.add_argument("--groups", type=int, nargs="+", help="only build selected reports with --legacy")
+    parser.add_argument("--legacy", action="store_true", help="rebuild the earlier site for baseline checks")
+    parser.add_argument("--published-dir", type=Path, help="preview an unpublished package")
     parser.add_argument("--check", action="store_true", help="check links and size budgets in a built site")
     args = parser.parse_args()
-    summary = check(args.dest) if args.check else build(args.dest, groups=args.groups)
+    if args.check:
+        summary = check(args.dest)
+    elif args.legacy:
+        summary = build(args.dest, groups=args.groups)
+    else:
+        from itibar.site.deploy import build as build_pinned
+        if args.groups:
+            parser.error("--groups requires --legacy")
+        summary = build_pinned(args.dest, args.published_dir)
     print(json.dumps(summary, indent=2))
 
 
