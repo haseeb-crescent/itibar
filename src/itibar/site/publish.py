@@ -74,7 +74,7 @@ FAMILIES = {
     "ilal": ("Critic’s case, version, name, or corpus link described by the table name", "D208–D217"),
     "climb": ("Saying, transmission, or family described by the table name", "See the climb report"),
     "translations": ("Translated item or checked translation", "D101–D102, D122"),
-    "site": ("Keyed display input projected from the release, or navigation asset", "D218–D220"),
+    "site": ("Keyed display input projected from the release, or navigation asset", "D222–D224"),
 }
 FIELDS = {
     "group_id": "Source meaning-group identifier, the key of records.parquet",

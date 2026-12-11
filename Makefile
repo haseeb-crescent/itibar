@@ -16,6 +16,7 @@ CI_OUT  ?= .ci-out
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
 .PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree ilal-check-frozen ilal-held-out
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
+.PHONY: cases-borrow case cases
 
 all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
 
@@ -172,6 +173,8 @@ ci:
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.measure
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.run2 --half development
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.analysis2 --half development
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.ilal.names usage
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.cases all --skeleton --out $(CURDIR)/$(CI_OUT)/cases
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PYTEST) -q
 
 ## The text layer (3a, DECISIONS D124-D158): versions tied to chains, text clusters and reports, the sites where
@@ -491,3 +494,20 @@ audit-external: identity
 ## make review-packets: build the classical evidence packets and the topic ledger
 review-packets: identity
 	$(PY) -m itibar.review_packets --identity $(IDENTITY_DIR) --output $(IDENTITY_OUT)/review
+
+## Worked cases: one hadith, a study or classical account against every layer (reports/cases/; DECISIONS D218-).
+## make cases-borrow: the borrowing measure's corpus distribution, its rates on the round-2 bench (the bench world from
+##   `python -m itibar.bench wording2`, bench/wording2/main/) and its reading rule (D220)
+##   -> out/cases/borrowing_*.parquet, reports/cases/borrowing.{json,md} (~2 min)
+cases-borrow:
+	$(PY) -m itibar.cases.borrow all
+
+## make case STUDY=<study>: one worked case from its encoding (labels/ilal/replication/<study>.yaml) -> reports/cases/
+##   <slug>.md and reports/cases/data/<slug>.json (D221; needs the corpus outputs: make all, network, text, wording2,
+##   ilal); the prose of a written case is src/itibar/cases/prose/<slug>.md
+case:
+	$(PY) -m itibar.cases $(STUDY)
+
+## make cases: every encoded case
+cases:
+	$(PY) -m itibar.cases all

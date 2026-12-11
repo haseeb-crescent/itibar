@@ -21,5 +21,8 @@ bench/wording2/stock/
 /identity/source/*.partial
 /identity/source/*.tmp
 
+# the worked cases keep their data beside them (D221)
+!reports/cases/data/
+
 .env
 .ci-run.log

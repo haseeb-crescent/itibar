@@ -1,0 +1,7776 @@
+{
+ "study": "little_2022",
+ "slug": "aisha_marital_age",
+ "title": "ʿĀʾisha's marital age",
+ "citation": "Joshua J. Little, \"The Hadith of ʿĀʾišah's Marital Age: A Study in the Evolution of Early Islamic Historical Memory\", DPhil thesis, University of Oxford, 2022 (supervised by C. Melchert).",
+ "groups_found": {
+  "333": 66,
+  "535": 5,
+  "4563": 3,
+  "10312": 3,
+  "2431": 7,
+  "2408": 4
+ },
+ "hub": {
+  "8055": {
+   "chains": 129,
+   "share": 0.5309,
+   "students": 23,
+   "students_with_two_chains": 18,
+   "teachers": {
+    "5594": 127,
+    "-532358002": 1,
+    "-456667001": 1
+   },
+   "roles": [
+    "partial common link in group 333",
+    "partial common link in group 2408",
+    "partial common link in group 2431"
+   ]
+  }
+ },
+ "groups": {
+  "groups": {
+   "333": {
+    "texts_with_phrases": 66,
+    "chains": 289,
+    "versions": 236,
+    "report_versions": 156,
+    "report_chains": 198,
+    "companions": {
+     "4049": 147,
+     "3299": 9,
+     "5079": 3,
+     "4106": 2,
+     "-562743001": 1,
+     "-4521001": 1,
+     "-5865001": 1,
+     "-100881001": 1,
+     "-100882001": 1,
+     "-100883001": 1,
+     "-140058001": 1,
+     "-140059001": 1,
+     "-155708001": 1,
+     "-246317001": 1,
+     "-246519001": 1,
+     "-257463001": 1,
+     "-257464001": 1,
+     "-266564001": 1,
+     "-302012001": 1,
+     "-302013001": 1,
+     "-302020001": 1,
+     "-302042001": 1,
+     "-302047001": 1,
+     "-321400001": 1,
+     "-321615001": 1,
+     "-446831001": 1,
+     "-446832001": 1,
+     "-451434001": 1,
+     "-456640001": 1,
+     "-456641001": 1,
+     "-456655001": 1,
+     "-456658001": 1,
+     "-456666001": 1,
+     "-456667001": 1,
+     "-456668001": 1,
+     "-462767001": 1,
+     "-462773001": 1,
+     "-468182001": 1,
+     "-468183001": 1,
+     "-482014001": 1,
+     "-482015001": 1
+    }
+   },
+   "2431": {
+    "texts_with_phrases": 7,
+    "chains": 91,
+    "versions": 71,
+    "report_versions": 14,
+    "report_chains": 22,
+    "companions": {
+     "4049": 22
+    }
+   },
+   "535": {
+    "texts_with_phrases": 5,
+    "chains": 92,
+    "versions": 60,
+    "report_versions": 0,
+    "report_chains": 0,
+    "companions": {}
+   },
+   "2408": {
+    "texts_with_phrases": 4,
+    "chains": 69,
+    "versions": 59,
+    "report_versions": 5,
+    "report_chains": 6,
+    "companions": {
+     "4049": 6
+    }
+   },
+   "4563": {
+    "texts_with_phrases": 3,
+    "chains": 24,
+    "versions": 18,
+    "report_versions": 9,
+    "report_chains": 13,
+    "companions": {
+     "4049": 7,
+     "-529165001": 1,
+     "-529166001": 1,
+     "-193481001": 1,
+     "-193482001": 1,
+     "-491675001": 1,
+     "-491676001": 1
+    }
+   },
+   "10312": {
+    "texts_with_phrases": 3,
+    "chains": 6,
+    "versions": 6,
+    "report_versions": 4,
+    "report_chains": 4,
+    "companions": {
+     "4049": 4
+    }
+   }
+  },
+  "report_versions": 188,
+  "report_chains": 243
+ },
+ "structure": {
+  "333": {
+   "group_common_links": [
+    4049,
+    7270,
+    8101
+   ],
+   "by_companion": {
+    "2069": [
+     7270
+    ],
+    "4049": [
+     4049
+    ],
+    "35036": [
+     36224
+    ]
+   },
+   "pcl_k2": [
+    10025,
+    1006,
+    11360,
+    1146,
+    14872,
+    1548,
+    1598,
+    17277,
+    18570,
+    2122,
+    2291,
+    22989,
+    23743,
+    2484,
+    2492,
+    28230,
+    28668,
+    29199,
+    29795,
+    30276,
+    3036,
+    31063,
+    3236,
+    3284,
+    3298,
+    3436,
+    3443,
+    3585,
+    36224,
+    3629,
+    3792,
+    399,
+    4049,
+    4110,
+    4189,
+    4232,
+    4264,
+    4299,
+    4533,
+    46153,
+    46666,
+    4698,
+    488,
+    4903,
+    4932,
+    5049,
+    5128,
+    5147,
+    5288,
+    5315,
+    5594,
+    5653,
+    5816,
+    6155,
+    6454,
+    6460,
+    6641,
+    6807,
+    6817,
+    6852,
+    6855,
+    6879,
+    6936,
+    7011,
+    7136,
+    7225,
+    7270,
+    7272,
+    7317,
+    7345,
+    7457,
+    7520,
+    7633,
+    7721,
+    8055,
+    8056,
+    8098,
+    8101,
+    8160,
+    8186,
+    8192,
+    824,
+    8271,
+    8521,
+    8592,
+    918,
+    927,
+    9598,
+    982,
+    9844,
+    990
+   ],
+   "kappa": {
+    "all": 5,
+    "above_matruk": 4,
+    "saduq_up": 1,
+    "thiqa_up": 1
+   }
+  },
+  "2431": {
+   "group_common_links": [
+    4049
+   ],
+   "by_companion": {
+    "4049": [
+     4049
+    ]
+   },
+   "pcl_k2": [
+    10025,
+    10078,
+    15382,
+    22989,
+    23092,
+    29199,
+    3036,
+    30777,
+    31063,
+    3436,
+    3443,
+    4049,
+    4264,
+    4533,
+    5128,
+    5594,
+    5730,
+    5758,
+    6567,
+    6805,
+    6881,
+    6936,
+    7117,
+    7633,
+    7971,
+    8055,
+    8186,
+    8268,
+    8416,
+    9598,
+    9928
+   ],
+   "kappa": {
+    "all": 1,
+    "above_matruk": 1,
+    "saduq_up": 1,
+    "thiqa_up": 1
+   }
+  },
+  "535": {
+   "group_common_links": [
+    2996,
+    3260,
+    5033
+   ],
+   "by_companion": {
+    "3260": [
+     3260
+    ],
+    "5079": [
+     2996
+    ],
+    "6471": [
+     7591
+    ]
+   },
+   "pcl_k2": [
+    10025,
+    10089,
+    130,
+    14244,
+    1570,
+    1698,
+    17167,
+    18570,
+    1936,
+    2151,
+    2492,
+    2777,
+    29718,
+    2996,
+    3036,
+    3260,
+    4059,
+    41752,
+    4533,
+    5033,
+    5870,
+    6039,
+    6256,
+    6458,
+    6497,
+    7237,
+    7322,
+    7525,
+    7591,
+    7627,
+    7633,
+    7912,
+    8107,
+    986,
+    9927
+   ],
+   "kappa": {
+    "all": 4,
+    "above_matruk": 3,
+    "saduq_up": 2,
+    "thiqa_up": 1
+   }
+  },
+  "2408": {
+   "group_common_links": [
+    4049,
+    5223
+   ],
+   "by_companion": {
+    "4049": [
+     4049
+    ],
+    "4883": [
+     5223
+    ]
+   },
+   "pcl_k2": [
+    13018,
+    2484,
+    2491,
+    25019,
+    31063,
+    3298,
+    3443,
+    3583,
+    4049,
+    46666,
+    4932,
+    4986,
+    5223,
+    6343,
+    6817,
+    6936,
+    7045,
+    7426,
+    7625,
+    8055,
+    8186,
+    9901,
+    9927
+   ],
+   "kappa": {
+    "all": 5,
+    "above_matruk": 4,
+    "saduq_up": 4,
+    "thiqa_up": 3
+   }
+  },
+  "4563": {
+   "group_common_links": [
+    4049
+   ],
+   "by_companion": {
+    "4049": [
+     4049
+    ]
+   },
+   "pcl_k2": [
+    18570,
+    28842,
+    29795,
+    3410,
+    4049,
+    46125,
+    488,
+    6881,
+    7225
+   ],
+   "kappa": {
+    "all": 1,
+    "above_matruk": 1,
+    "saduq_up": 0,
+    "thiqa_up": 0
+   }
+  },
+  "10312": {
+   "group_common_links": [
+    4049
+   ],
+   "by_companion": {
+    "4049": [
+     4049
+    ]
+   },
+   "pcl_k2": [
+    3760,
+    4049,
+    4867,
+    5049,
+    5770
+   ],
+   "kappa": {
+    "all": 1,
+    "above_matruk": 1,
+    "saduq_up": 0,
+    "thiqa_up": 0
+   }
+  }
+ },
+ "claims": {
+  "agree": {
+   "hub": [
+    0,
+    1
+   ],
+   "cl": [
+    4,
+    6
+   ],
+   "pcl": [
+    5,
+    6
+   ],
+   "not_cl": [
+    7,
+    8
+   ]
+  },
+  "ours": [
+   4049
+  ],
+  "ours_named": {
+   "4049": "عائشة بنت أبي بكر الصديق"
+  },
+  "hub_is_partial": true,
+  "kappa_by_group": {
+   "333": 5,
+   "535": 4,
+   "4563": 1,
+   "10312": 1,
+   "2431": 1,
+   "2408": 5
+  },
+  "wording_entries": {
+   "claim": "Hišām's \"married at six or seven, consummated at nine\" is the ur-form. \"Six\" is a specification (Hišām at times, Muḥammad b. ʿAmr, Isrāʾīl, and others); \"seven\" appears in Ismāʿīl b. Abī Ḵālid; \"married at nine\" in al-Aʿmaš and ʿAbṯar (summary, ch. 3, Form Criticism).",
+   "entries": 15,
+   "at": [
+    {
+     "rawi_id": 2291,
+     "name": "حجاج بن منهال | الحجاج بن المنهال الانماطي",
+     "n": 2
+    },
+    {
+     "rawi_id": 14872,
+     "name": "حسن بن سفيان بن عامر بن عبد العزيز بن النعمان بن عطاء | الحس",
+     "n": 2
+    },
+    {
+     "rawi_id": 8055,
+     "name": "هشام بن عروه بن الزبير بن العوام بن خويلد بن اسد بن عبد العز",
+     "n": 2
+    },
+    {
+     "rawi_id": 2484,
+     "name": "حماد بن اسامه بن زيد | حماد بن اسامه القرشي",
+     "n": 2
+    },
+    {
+     "rawi_id": 7591,
+     "name": "معاويه بن قره بن اياس بن هلال بن رءاب بن عبيد بن سواءه بن سا",
+     "n": 2
+    },
+    {
+     "rawi_id": 2492,
+     "name": "حماد بن سلمه بن دينار | حماد بن سلمه البصري",
+     "n": 1
+    },
+    {
+     "rawi_id": 4049,
+     "name": "عاءشه بنت عبد الله بن عثمان بن عامر بن عمرو بن كعب بن سعد بن",
+     "n": 1
+    }
+   ],
+   "named": {
+    "هشام بن عروة": [
+     8055
+    ],
+    "الأعمش": [
+     3629
+    ],
+    "إسماعيل بن أبي خالد": [
+     989
+    ]
+   },
+   "share_at_named": 0.1667
+  },
+  "dating": {
+   "claim": "Cannot be traced earlier than the CLs, who died 144-162 AH, and Hišām disseminated it in Iraq, after he moved there (summary, ch. 2 end; ch. 3, Interim Conclusion).",
+   "study_years": [
+    144,
+    162
+   ],
+   "our_first_written": {
+    "333": 197.0,
+    "535": 154.0,
+    "4563": 238.0,
+    "10312": 287.0,
+    "2431": 154.0,
+    "2408": 230.0
+   },
+   "our_common_link_deaths": [
+    57
+   ],
+   "hub_death": [
+    145
+   ]
+  }
+ },
+ "single_line": {},
+ "hub_students": {},
+ "named_steps": {},
+ "companions": {
+  "companions": 4,
+  "chains": 243,
+  "by_companion": {
+   "4049": 186,
+   "3299": 9,
+   "5079": 3,
+   "4106": 2,
+   "-529165001": 1,
+   "-529166001": 1,
+   "-562743001": 1,
+   "-4521001": 1,
+   "-5865001": 1,
+   "-100881001": 1,
+   "-100882001": 1,
+   "-100883001": 1,
+   "-140058001": 1,
+   "-140059001": 1,
+   "-155708001": 1,
+   "-193481001": 1,
+   "-193482001": 1,
+   "-246317001": 1,
+   "-246519001": 1,
+   "-257463001": 1,
+   "-257464001": 1,
+   "-266564001": 1,
+   "-302012001": 1,
+   "-302013001": 1,
+   "-302020001": 1,
+   "-302042001": 1,
+   "-302047001": 1,
+   "-321400001": 1,
+   "-321615001": 1,
+   "-446831001": 1,
+   "-446832001": 1,
+   "-451434001": 1,
+   "-456640001": 1,
+   "-456641001": 1,
+   "-456655001": 1,
+   "-456658001": 1,
+   "-456666001": 1,
+   "-456667001": 1,
+   "-456668001": 1,
+   "-462767001": 1,
+   "-462773001": 1,
+   "-468182001": 1,
+   "-468183001": 1,
+   "-482014001": 1,
+   "-482015001": 1,
+   "-491675001": 1,
+   "-491676001": 1
+  },
+  "unnamed_top_chains": 43
+ },
+ "counts": {},
+ "convergence": {},
+ "sound": {},
+ "dives": {
+  "routes": [
+   {
+    "route": "شريك بن عبد الله",
+    "chains": 2,
+    "versions": 2,
+    "scored": 2,
+    "readings": {
+     "no_sign": 1,
+     "looks_borrowed": 1
+    },
+    "route_reading": "split",
+    "delta_median": -0.3639,
+    "delta_nearest_median": -0.0127,
+    "delta_place": "non-dives <p5 · dives p7",
+    "nearest_from_study_source": [
+     0,
+     2
+    ],
+    "nearest_hub_line": {
+     "8186": 2
+    },
+    "round2_flagged": 1,
+    "round2_scored": 2,
+    "versions_why": {
+     "scored": 2
+    },
+    "via_ids": [
+     3792
+    ],
+    "from_ids": [
+     982,
+     2122,
+     2491
+    ],
+    "ref": "summary, ch. 2, 'By contrast' (Šarīk)",
+    "rows": [
+     {
+      "version_id": 28884100,
+      "report_id": "c333-363000-5079",
+      "companion": 5079,
+      "meet": 0,
+      "meet_depth": 0,
+      "own_top": 5079,
+      "close_hub": 0.3122,
+      "close_other": 0.6586,
+      "nearest_hub": 0.9649,
+      "nearest_other": 0.9902,
+      "nearest_hub_item": 87,
+      "nearest_other_item": 49,
+      "n_hub": 59,
+      "n_other": 24,
+      "delta": -0.3464,
+      "delta_nearest": -0.0253,
+      "D_hub": 0.0,
+      "D_best": 0.2634,
+      "best_is_hub": false,
+      "node_versions": 101,
+      "node_branches": 4,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       5079,
+       -291280002,
+       4110,
+       6155,
+       3792,
+       8192,
+       4394,
+       30785
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       5653
+      ],
+      "nearest_hub_compiler": "محمد بن سعد الزهري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4932,
+       130,
+       8192
+      ],
+      "nearest_other_compiler": "إسحاق بن راهويه"
+     },
+     {
+      "version_id": 29733000,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 4110,
+      "close_hub": 0.3294,
+      "close_other": 0.7108,
+      "nearest_hub": 1.0,
+      "nearest_other": 1.0,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 18,
+      "n_hub": 59,
+      "n_other": 24,
+      "delta": -0.3813,
+      "delta_nearest": 0.0,
+      "D_hub": 2.5638,
+      "D_best": 2.5638,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       4110,
+       6155,
+       3792,
+       8287,
+       29740
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       5079,
+       -42825002,
+       4110,
+       6155,
+       982,
+       7100,
+       449
+      ],
+      "nearest_other_compiler": "ابن ماجة القزويني"
+     }
+    ]
+   },
+   {
+    "route": "أبو إسحاق السبيعي",
+    "chains": 12,
+    "versions": 9,
+    "scored": 9,
+    "readings": {
+     "no_sign": 8,
+     "looks_borrowed": 1
+    },
+    "route_reading": "no_sign",
+    "delta_median": -0.3243,
+    "delta_nearest_median": 0.0,
+    "delta_place": "non-dives p6 · dives p8",
+    "nearest_from_study_source": [
+     5,
+     9
+    ],
+    "nearest_hub_line": {
+     "8186": 4,
+     "2151": 2,
+     "5816": 1,
+     "3443": 1,
+     "6936": 1
+    },
+    "round2_flagged": 1,
+    "round2_scored": 9,
+    "versions_why": {
+     "scored": 9,
+     "no named companion (mursal or unnamed)": 2,
+     "«مثله» (its target's words)": 1
+    },
+    "via_ids": [
+     6155
+    ],
+    "from_ids": [
+     3629,
+     8055
+    ],
+    "ref": "summary, ch. 2 (Abū Isḥāq: ascriptions contradict each other)",
+    "rows": [
+     {
+      "version_id": 2413700,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 4110,
+      "close_hub": 0.1326,
+      "close_other": 0.1198,
+      "nearest_hub": 0.75,
+      "nearest_other": 0.1967,
+      "nearest_hub_item": 27,
+      "nearest_other_item": 48,
+      "n_hub": 66,
+      "n_other": 23,
+      "delta": 0.0128,
+      "delta_nearest": 0.5533,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       4110,
+       6155,
+       7530,
+       4189,
+       6460
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       2151,
+       7455,
+       6807
+      ],
+      "nearest_hub_compiler": "أبو عوانة الإسفرائيني",
+      "nearest_other_path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_other_compiler": "إسحاق بن راهويه"
+     },
+     {
+      "version_id": 2847200,
+      "report_id": "c333-363000-5079",
+      "companion": 5079,
+      "meet": 0,
+      "meet_depth": 0,
+      "own_top": 5079,
+      "close_hub": 0.3058,
+      "close_other": 0.6559,
+      "nearest_hub": 0.9897,
+      "nearest_other": 1.0,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 16,
+      "n_hub": 67,
+      "n_other": 30,
+      "delta": -0.35,
+      "delta_nearest": -0.0103,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 101,
+      "node_branches": 4,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       5079,
+       -42825002,
+       4110,
+       6155,
+       982,
+       7100,
+       449
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_other_compiler": "النسائي"
+     },
+     {
+      "version_id": 10402300,
+      "report_id": "c333-363000-5079",
+      "companion": 5079,
+      "meet": 0,
+      "meet_depth": 0,
+      "own_top": 5079,
+      "close_hub": 0.1941,
+      "close_other": 0.1947,
+      "nearest_hub": 0.25,
+      "nearest_other": 0.25,
+      "nearest_hub_item": 0,
+      "nearest_other_item": 29,
+      "n_hub": 66,
+      "n_other": 24,
+      "delta": -0.0006,
+      "delta_nearest": 0.0,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 101,
+      "node_branches": 4,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       5079,
+       -139815002,
+       4110,
+       6155,
+       982,
+       8192,
+       927
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       5816,
+       6404
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_other_compiler": "أبو عوانة الإسفرائيني"
+     },
+     {
+      "version_id": 28884100,
+      "report_id": "c333-363000-5079",
+      "companion": 5079,
+      "meet": 0,
+      "meet_depth": 0,
+      "own_top": 5079,
+      "close_hub": 0.3122,
+      "close_other": 0.6586,
+      "nearest_hub": 0.9649,
+      "nearest_other": 0.9902,
+      "nearest_hub_item": 87,
+      "nearest_other_item": 49,
+      "n_hub": 59,
+      "n_other": 24,
+      "delta": -0.3464,
+      "delta_nearest": -0.0253,
+      "D_hub": 0.0,
+      "D_best": 0.2634,
+      "best_is_hub": false,
+      "node_versions": 101,
+      "node_branches": 4,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       5079,
+       -291280002,
+       4110,
+       6155,
+       3792,
+       8192,
+       4394,
+       30785
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       5653
+      ],
+      "nearest_hub_compiler": "محمد بن سعد الزهري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4932,
+       130,
+       8192
+      ],
+      "nearest_other_compiler": "إسحاق بن راهويه"
+     },
+     {
+      "version_id": 29732900,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 4110,
+      "close_hub": 0.1555,
+      "close_other": 0.1185,
+      "nearest_hub": 0.75,
+      "nearest_other": 0.1967,
+      "nearest_hub_item": 13,
+      "nearest_other_item": 48,
+      "n_hub": 59,
+      "n_other": 24,
+      "delta": 0.037,
+      "delta_nearest": 0.5533,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       4110,
+       6155,
+       7530,
+       4189,
+       3383,
+       29740
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       2151,
+       6867
+      ],
+      "nearest_hub_compiler": "النسائي",
+      "nearest_other_path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_other_compiler": "إسحاق بن راهويه"
+     },
+     {
+      "version_id": 29733000,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 4110,
+      "close_hub": 0.3294,
+      "close_other": 0.7108,
+      "nearest_hub": 1.0,
+      "nearest_other": 1.0,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 18,
+      "n_hub": 59,
+      "n_other": 24,
+      "delta": -0.3813,
+      "delta_nearest": 0.0,
+      "D_hub": 2.5638,
+      "D_best": 2.5638,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       4110,
+       6155,
+       3792,
+       8287,
+       29740
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       5079,
+       -42825002,
+       4110,
+       6155,
+       982,
+       7100,
+       449
+      ],
+      "nearest_other_compiler": "ابن ماجة القزويني"
+     },
+     {
+      "version_id": 29733100,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 4110,
+      "close_hub": 0.1874,
+      "close_other": 0.125,
+      "nearest_hub": 1.0,
+      "nearest_other": 0.125,
+      "nearest_hub_item": 1,
+      "nearest_other_item": 12,
+      "n_hub": 59,
+      "n_other": 24,
+      "delta": 0.0624,
+      "delta_nearest": 0.875,
+      "D_hub": 1.0,
+      "D_best": 1.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       4110,
+       6155,
+       3436,
+       7594,
+       6852,
+       29740
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       3443,
+       7341
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       8290,
+       7225,
+       1873,
+       5435
+      ],
+      "nearest_other_compiler": "أبو داود السجستاني"
+     },
+     {
+      "version_id": 52994100,
+      "report_id": "c333-363000-4106",
+      "companion": 4106,
+      "meet": 0,
+      "meet_depth": 0,
+      "own_top": 4106,
+      "close_hub": 0.3171,
+      "close_other": 0.6414,
+      "nearest_hub": 0.9893,
+      "nearest_other": 0.9895,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 52,
+      "n_hub": 65,
+      "n_other": 29,
+      "delta": -0.3243,
+      "delta_nearest": -0.0002,
+      "D_hub": 0.0,
+      "D_best": 0.4198,
+      "best_is_hub": false,
+      "node_versions": 101,
+      "node_branches": 4,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4106,
+       -456654002,
+       6155,
+       3436,
+       8160
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       8290,
+       7225,
+       8264,
+       4880
+      ],
+      "nearest_other_compiler": "أبو يعلى الموصلي"
+     },
+     {
+      "version_id": 52994400,
+      "report_id": "c333-363000-4106",
+      "companion": 4106,
+      "meet": 0,
+      "meet_depth": 0,
+      "own_top": 4106,
+      "close_hub": 0.3194,
+      "close_other": 0.6487,
+      "nearest_hub": 0.9212,
+      "nearest_other": 1.0,
+      "nearest_hub_item": 6,
+      "nearest_other_item": 49,
+      "n_hub": 65,
+      "n_other": 29,
+      "delta": -0.3293,
+      "delta_nearest": -0.0788,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 101,
+      "node_branches": 4,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4106,
+       -456657002,
+       6155,
+       982,
+       1548
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       6936,
+       8350
+      ],
+      "nearest_hub_compiler": "مسلم بن الحجاج",
+      "nearest_other_path": [
+       0,
+       4049,
+       4932,
+       130,
+       8192
+      ],
+      "nearest_other_compiler": "إسحاق بن راهويه"
+     }
+    ]
+   },
+   {
+    "route": "ابن شهاب الزهري",
+    "chains": 16,
+    "versions": 0,
+    "scored": 0,
+    "readings": {},
+    "route_reading": "no_reading",
+    "delta_median": null,
+    "delta_nearest_median": null,
+    "delta_place": "–",
+    "nearest_from_study_source": [
+     0,
+     0
+    ],
+    "nearest_hub_line": {},
+    "round2_flagged": 0,
+    "round2_scored": 0,
+    "versions_why": {
+     "book copy": 12,
+     "no named companion (mursal or unnamed)": 3
+    },
+    "via_ids": [
+     7272
+    ],
+    "from_ids": [
+     982,
+     6936
+    ],
+    "ref": "summary, ch. 2 (al-Zuhrī; the marital-age elements added by al-Wāqidī)",
+    "rows": []
+   },
+   {
+    "route": "أبو سلمة",
+    "chains": 7,
+    "versions": 2,
+    "scored": 2,
+    "readings": {
+     "no_sign": 2
+    },
+    "route_reading": "no_sign",
+    "delta_median": -0.3497,
+    "delta_nearest_median": 0.0,
+    "delta_place": "non-dives p5 · dives p8",
+    "nearest_from_study_source": [
+     2,
+     2
+    ],
+    "nearest_hub_line": {
+     "8186": 2
+    },
+    "round2_flagged": 0,
+    "round2_scored": 2,
+    "versions_why": {
+     "scored": 2,
+     "no branch of its own where it meets the hub, or no chain for the companion": 1,
+     "no named companion (mursal or unnamed)": 2,
+     "book copy": 2
+    },
+    "via_ids": [
+     4903
+    ],
+    "from_ids": [
+     8055,
+     8186
+    ],
+    "ref": "summary, ch. 2 (Abū Salama: a simple version from Wuhayb's, an elaborate one taken by Muḥammad b. ʿAmr)",
+    "rows": [
+     {
+      "version_id": 2425800,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 4903,
+      "close_hub": 0.3413,
+      "close_other": 0.691,
+      "nearest_hub": 1.0,
+      "nearest_other": 1.0,
+      "nearest_hub_item": 87,
+      "nearest_other_item": 18,
+      "n_hub": 66,
+      "n_other": 26,
+      "delta": -0.3497,
+      "delta_nearest": 0.0,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       5653
+      ],
+      "nearest_hub_compiler": "محمد بن سعد الزهري",
+      "nearest_other_path": [
+       0,
+       5079,
+       -42825002,
+       4110,
+       6155,
+       982,
+       7100,
+       449
+      ],
+      "nearest_other_compiler": "ابن ماجة القزويني"
+     },
+     {
+      "version_id": 10421500,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 4903,
+      "close_hub": 0.3413,
+      "close_other": 0.691,
+      "nearest_hub": 1.0,
+      "nearest_other": 1.0,
+      "nearest_hub_item": 87,
+      "nearest_other_item": 18,
+      "n_hub": 66,
+      "n_other": 26,
+      "delta": -0.3497,
+      "delta_nearest": 0.0,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       5653
+      ],
+      "nearest_hub_compiler": "محمد بن سعد الزهري",
+      "nearest_other_path": [
+       0,
+       5079,
+       -42825002,
+       4110,
+       6155,
+       982,
+       7100,
+       449
+      ],
+      "nearest_other_compiler": "ابن ماجة القزويني"
+     }
+    ]
+   },
+   {
+    "route": "محمد بن عمرو",
+    "chains": 19,
+    "versions": 2,
+    "scored": 2,
+    "readings": {
+     "no_sign": 2
+    },
+    "route_reading": "no_sign",
+    "delta_median": -0.1708,
+    "delta_nearest_median": 0.0,
+    "delta_place": "non-dives p14 · dives p16",
+    "nearest_from_study_source": [
+     2,
+     2
+    ],
+    "nearest_hub_line": {
+     "2484": 1,
+     "8186": 1
+    },
+    "round2_flagged": 0,
+    "round2_scored": 2,
+    "versions_why": {
+     "no branch of its own where it meets the hub, or no chain for the companion": 4,
+     "book copy": 4,
+     "scored": 2,
+     "no named companion (mursal or unnamed)": 4
+    },
+    "via_ids": [
+     7225
+    ],
+    "from_ids": [
+     8055
+    ],
+    "ref": "summary, ch. 2 (Abū Salama entry: Hišām's elaborate version given a Madinan single strand)",
+    "rows": [
+     {
+      "version_id": 13972600,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 8290,
+      "close_hub": 0.1757,
+      "close_other": 0.1652,
+      "nearest_hub": 0.25,
+      "nearest_other": 0.25,
+      "nearest_hub_item": 30,
+      "nearest_other_item": 84,
+      "n_hub": 63,
+      "n_other": 30,
+      "delta": 0.0106,
+      "delta_nearest": 0.0,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       8290,
+       7225,
+       4667,
+       9901,
+       10361,
+       23990
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       2484,
+       7170,
+       15382,
+       28588
+      ],
+      "nearest_hub_compiler": "أبو نعيم الأصبهاني",
+      "nearest_other_path": [
+       0,
+       4106,
+       -456654002,
+       6155,
+       3436,
+       8160
+      ],
+      "nearest_other_compiler": "محمد بن سعد الزهري"
+     },
+     {
+      "version_id": 17284700,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 8290,
+      "close_hub": 0.3465,
+      "close_other": 0.6987,
+      "nearest_hub": 1.0,
+      "nearest_other": 1.0,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 16,
+      "n_hub": 67,
+      "n_other": 30,
+      "delta": -0.3522,
+      "delta_nearest": 0.0,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       8290,
+       7225,
+       8264,
+       4880
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_other_compiler": "النسائي"
+     }
+    ]
+   },
+   {
+    "route": "جابر بن زيد",
+    "chains": 2,
+    "versions": 0,
+    "scored": 0,
+    "readings": {},
+    "route_reading": "no_reading",
+    "delta_median": null,
+    "delta_nearest_median": null,
+    "delta_place": "–",
+    "nearest_from_study_source": [
+     0,
+     0
+    ],
+    "nearest_hub_line": {},
+    "round2_flagged": 0,
+    "round2_scored": 0,
+    "versions_why": {
+     "no named companion (mursal or unnamed)": 2
+    },
+    "via_ids": [
+     2063
+    ],
+    "from_ids": [
+     982
+    ],
+    "ref": "summary, ch. 2 (Jābir b. Zayd: cobbled together from several sources)",
+    "rows": []
+   },
+   {
+    "route": "عروة بن الزبير",
+    "chains": 15,
+    "versions": 1,
+    "scored": 1,
+    "readings": {
+     "looks_borrowed": 1
+    },
+    "route_reading": "looks_borrowed",
+    "delta_median": -0.3065,
+    "delta_nearest_median": 0.0217,
+    "delta_place": "non-dives p7 · dives p9",
+    "nearest_from_study_source": [
+     0,
+     1
+    ],
+    "nearest_hub_line": {
+     "5288": 1
+    },
+    "round2_flagged": 1,
+    "round2_scored": 1,
+    "versions_why": {
+     "book copy": 12,
+     "no named companion (mursal or unnamed)": 1,
+     "scored": 1
+    },
+    "via_ids": [
+     5594
+    ],
+    "from_ids": [
+     3436,
+     4264,
+     7633
+    ],
+    "ref": "summary, ch. 2 (ʿUrwa: the ascriptions other than Hišām's)",
+    "rows": [
+     {
+      "version_id": 27612500,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 5594,
+      "meet_depth": 2,
+      "own_top": 4798,
+      "close_hub": 0.3311,
+      "close_other": 0.6377,
+      "nearest_hub": 0.9778,
+      "nearest_other": 0.9561,
+      "nearest_hub_item": 57,
+      "nearest_other_item": 52,
+      "n_hub": 59,
+      "n_other": 26,
+      "delta": -0.3065,
+      "delta_nearest": 0.0217,
+      "D_hub": 13.3919,
+      "D_best": 13.3919,
+      "best_is_hub": true,
+      "node_versions": 68,
+      "node_branches": 2,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       5594,
+       4798,
+       4264,
+       1944,
+       29613,
+       71021
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       5288
+      ],
+      "nearest_hub_compiler": "ابن ابي شيبة",
+      "nearest_other_path": [
+       0,
+       4049,
+       8290,
+       7225,
+       8264,
+       4880
+      ],
+      "nearest_other_compiler": "أبو يعلى الموصلي"
+     }
+    ]
+   },
+   {
+    "route": "الأسود بن يزيد",
+    "chains": 32,
+    "versions": 13,
+    "scored": 13,
+    "readings": {
+     "no_sign": 12,
+     "looks_borrowed": 1
+    },
+    "route_reading": "no_sign",
+    "delta_median": -0.2809,
+    "delta_nearest_median": -0.0008,
+    "delta_place": "non-dives p8 · dives p9",
+    "nearest_from_study_source": null,
+    "nearest_hub_line": {
+     "8186": 9,
+     "3443": 2,
+     "2491": 1,
+     "4264": 1
+    },
+    "round2_flagged": 2,
+    "round2_scored": 13,
+    "versions_why": {
+     "book copy": 7,
+     "scored": 13,
+     "no branch of its own where it meets the hub, or no chain for the companion": 1
+    },
+    "via_ids": [
+     1146
+    ],
+    "from_ids": [],
+    "ref": "summary, ch. 2 (al-Aswad: one an interpolated ifk hadith, the other uncorroborated)",
+    "rows": [
+     {
+      "version_id": 2413800,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.2943,
+      "close_other": 0.623,
+      "nearest_hub": 0.951,
+      "nearest_other": 0.9612,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 71,
+      "n_hub": 66,
+      "n_other": 15,
+      "delta": -0.3287,
+      "delta_nearest": -0.0102,
+      "D_hub": -2.2584,
+      "D_best": -2.2584,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4110,
+       6155,
+       3792,
+       8287,
+       29740
+      ],
+      "nearest_other_compiler": "سليمان بن أحمد الطبراني"
+     },
+     {
+      "version_id": 5977500,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.3102,
+      "close_other": 0.5911,
+      "nearest_hub": 0.9621,
+      "nearest_other": 0.9629,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 52,
+      "n_hub": 66,
+      "n_other": 20,
+      "delta": -0.2809,
+      "delta_nearest": -0.0008,
+      "D_hub": -2.2385,
+      "D_best": -2.2385,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       8290,
+       7225,
+       8264,
+       4880
+      ],
+      "nearest_other_compiler": "أبو يعلى الموصلي"
+     },
+     {
+      "version_id": 8600300,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.3059,
+      "close_other": 0.5618,
+      "nearest_hub": 0.9455,
+      "nearest_other": 0.9211,
+      "nearest_hub_item": 64,
+      "nearest_other_item": 16,
+      "n_hub": 65,
+      "n_other": 20,
+      "delta": -0.2559,
+      "delta_nearest": 0.0244,
+      "D_hub": 1.1084,
+      "D_best": 1.1084,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       8153,
+       7680,
+       28612
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       5653,
+       27795
+      ],
+      "nearest_hub_compiler": "سليمان بن أحمد الطبراني",
+      "nearest_other_path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_other_compiler": "النسائي"
+     },
+     {
+      "version_id": 8600400,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.1536,
+      "close_other": 0.1735,
+      "nearest_hub": 0.25,
+      "nearest_other": 0.25,
+      "nearest_hub_item": 7,
+      "nearest_other_item": 16,
+      "n_hub": 65,
+      "n_other": 20,
+      "delta": -0.0199,
+      "delta_nearest": 0.0,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       2491
+      ],
+      "nearest_hub_compiler": "أبو داود السجستاني",
+      "nearest_other_path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_other_compiler": "النسائي"
+     },
+     {
+      "version_id": 10402100,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.2943,
+      "close_other": 0.623,
+      "nearest_hub": 0.951,
+      "nearest_other": 0.9612,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 71,
+      "n_hub": 66,
+      "n_other": 15,
+      "delta": -0.3287,
+      "delta_nearest": -0.0102,
+      "D_hub": -2.2584,
+      "D_best": -2.2584,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936,
+       6852
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4110,
+       6155,
+       3792,
+       8287,
+       29740
+      ],
+      "nearest_other_compiler": "سليمان بن أحمد الطبراني"
+     },
+     {
+      "version_id": 15413800,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.2927,
+      "close_other": 0.5768,
+      "nearest_hub": 0.9388,
+      "nearest_other": 0.9388,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 16,
+      "n_hub": 66,
+      "n_other": 18,
+      "delta": -0.2841,
+      "delta_nearest": 0.0,
+      "D_hub": -0.4198,
+      "D_best": -0.4198,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_other_compiler": "النسائي"
+     },
+     {
+      "version_id": 24141800,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.2786,
+      "close_other": 0.5764,
+      "nearest_hub": 0.9741,
+      "nearest_other": 0.9864,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 16,
+      "n_hub": 67,
+      "n_other": 20,
+      "delta": -0.2978,
+      "delta_nearest": -0.0124,
+      "D_hub": -2.2261,
+      "D_best": -2.2261,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_other_compiler": "النسائي"
+     },
+     {
+      "version_id": 26139000,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.2926,
+      "close_other": 0.5941,
+      "nearest_hub": 0.9873,
+      "nearest_other": 1.0,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 16,
+      "n_hub": 67,
+      "n_other": 20,
+      "delta": -0.3015,
+      "delta_nearest": -0.0127,
+      "D_hub": -1.8063,
+      "D_best": -1.8063,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_other_compiler": "النسائي"
+     },
+     {
+      "version_id": 29732700,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.2713,
+      "close_other": 0.4917,
+      "nearest_hub": 0.8616,
+      "nearest_other": 0.839,
+      "nearest_hub_item": 51,
+      "nearest_other_item": 16,
+      "n_hub": 59,
+      "n_other": 14,
+      "delta": -0.2205,
+      "delta_nearest": 0.0226,
+      "D_hub": 1.9628,
+      "D_best": 1.9628,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936,
+       875,
+       29740
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       3443
+      ],
+      "nearest_hub_compiler": "الشافعي",
+      "nearest_other_path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_other_compiler": "النسائي"
+     },
+     {
+      "version_id": 35617500,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.177,
+      "close_other": 0.1831,
+      "nearest_hub": 0.25,
+      "nearest_other": 0.25,
+      "nearest_hub_item": 1,
+      "nearest_other_item": 16,
+      "n_hub": 66,
+      "n_other": 20,
+      "delta": -0.0061,
+      "delta_nearest": 0.0,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936,
+       6861,
+       23040
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       3443,
+       7341
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_other_compiler": "النسائي"
+     },
+     {
+      "version_id": 52994300,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.3034,
+      "close_other": 0.5501,
+      "nearest_hub": 0.9621,
+      "nearest_other": 0.9629,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 52,
+      "n_hub": 65,
+      "n_other": 18,
+      "delta": -0.2468,
+      "delta_nearest": -0.0008,
+      "D_hub": -2.3949,
+      "D_best": -2.3949,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       8290,
+       7225,
+       8264,
+       4880
+      ],
+      "nearest_other_compiler": "أبو يعلى الموصلي"
+     },
+     {
+      "version_id": 52995400,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.2345,
+      "close_other": 0.229,
+      "nearest_hub": 0.7586,
+      "nearest_other": 1.0,
+      "nearest_hub_item": 21,
+      "nearest_other_item": 92,
+      "n_hub": 65,
+      "n_other": 18,
+      "delta": 0.0055,
+      "delta_nearest": -0.2414,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       982,
+       30276
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       4264,
+       3585
+      ],
+      "nearest_hub_compiler": "أحمد بن حنبل",
+      "nearest_other_path": [
+       0,
+       4049,
+       1598,
+       3236,
+       3436,
+       6832,
+       1284
+      ],
+      "nearest_other_compiler": "ابن أبي عاصم"
+     },
+     {
+      "version_id": 54526800,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 1146,
+      "close_hub": 0.2902,
+      "close_other": 0.5845,
+      "nearest_hub": 0.951,
+      "nearest_other": 0.9612,
+      "nearest_hub_item": 2,
+      "nearest_other_item": 16,
+      "n_hub": 68,
+      "n_other": 20,
+      "delta": -0.2944,
+      "delta_nearest": -0.0102,
+      "D_hub": -2.5219,
+      "D_best": -2.5219,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936,
+       7136
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       8186,
+       7625
+      ],
+      "nearest_hub_compiler": "محمد بن إسماعيل البخاري",
+      "nearest_other_path": [
+       0,
+       4049,
+       4903,
+       6796,
+       5887,
+       8213,
+       3284,
+       443
+      ],
+      "nearest_other_compiler": "النسائي"
+     }
+    ]
+   },
+   {
+    "route": "عبد الملك بن عمير",
+    "chains": 0,
+    "versions": 0,
+    "scored": 0,
+    "readings": {},
+    "route_reading": "no_reading",
+    "delta_median": null,
+    "delta_nearest_median": null,
+    "delta_place": "–",
+    "nearest_from_study_source": [
+     0,
+     0
+    ],
+    "nearest_hub_line": {},
+    "round2_flagged": 0,
+    "round2_scored": 0,
+    "versions_why": {},
+    "via_ids": [
+     5233
+    ],
+    "from_ids": [
+     8055
+    ],
+    "ref": "summary, ch. 3, Kufan collections (Abū ʿAwāna's version: marital-age elements borrowed from Hišām's)",
+    "rows": []
+   },
+   {
+    "route": "إسماعيل بن أبي خالد",
+    "chains": 4,
+    "versions": 0,
+    "scored": 0,
+    "readings": {},
+    "route_reading": "no_reading",
+    "delta_median": null,
+    "delta_nearest_median": null,
+    "delta_place": "–",
+    "nearest_from_study_source": [
+     0,
+     0
+    ],
+    "nearest_hub_line": {},
+    "round2_flagged": 0,
+    "round2_scored": 0,
+    "versions_why": {
+     "no branch of its own where it meets the hub, or no chain for the companion": 4
+    },
+    "via_ids": [
+     989
+    ],
+    "from_ids": [
+     8055
+    ],
+    "ref": "summary, ch. 3, Kufan collections (Ismāʿīl's version: the same)",
+    "rows": []
+   },
+   {
+    "route": "مطرف بن طريف",
+    "chains": 3,
+    "versions": 3,
+    "scored": 3,
+    "readings": {
+     "no_sign": 3
+    },
+    "route_reading": "no_sign",
+    "delta_median": 0.0128,
+    "delta_nearest_median": 0.5533,
+    "delta_place": "non-dives p52 · dives p48",
+    "nearest_from_study_source": [
+     0,
+     3
+    ],
+    "nearest_hub_line": {
+     "2151": 3
+    },
+    "round2_flagged": 0,
+    "round2_scored": 3,
+    "versions_why": {
+     "scored": 3
+    },
+    "via_ids": [
+     7530
+    ],
+    "from_ids": [
+     3629
+    ],
+    "ref": "summary, ch. 3, Kufan collections (ʿAbṯar's version borrowed from al-Aʿmaš's)",
+    "rows": [
+     {
+      "version_id": 2413700,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 4110,
+      "close_hub": 0.1326,
+      "close_other": 0.1198,
+      "nearest_hub": 0.75,
+      "nearest_other": 0.1967,
+      "nearest_hub_item": 27,
+      "nearest_other_item": 48,
+      "n_hub": 66,
+      "n_other": 23,
+      "delta": 0.0128,
+      "delta_nearest": 0.5533,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       4110,
+       6155,
+       7530,
+       4189,
+       6460
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       2151,
+       7455,
+       6807
+      ],
+      "nearest_hub_compiler": "أبو عوانة الإسفرائيني",
+      "nearest_other_path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_other_compiler": "إسحاق بن راهويه"
+     },
+     {
+      "version_id": 10402200,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 4110,
+      "close_hub": 0.1326,
+      "close_other": 0.1198,
+      "nearest_hub": 0.75,
+      "nearest_other": 0.1967,
+      "nearest_hub_item": 27,
+      "nearest_other_item": 48,
+      "n_hub": 66,
+      "n_other": 23,
+      "delta": 0.0128,
+      "delta_nearest": 0.5533,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       4110,
+       7530,
+       4189,
+       6460
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       2151,
+       7455,
+       6807
+      ],
+      "nearest_hub_compiler": "أبو عوانة الإسفرائيني",
+      "nearest_other_path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_other_compiler": "إسحاق بن راهويه"
+     },
+     {
+      "version_id": 29732900,
+      "report_id": "c333-363000-4049",
+      "companion": 4049,
+      "meet": 4049,
+      "meet_depth": 1,
+      "own_top": 4110,
+      "close_hub": 0.1555,
+      "close_other": 0.1185,
+      "nearest_hub": 0.75,
+      "nearest_other": 0.1967,
+      "nearest_hub_item": 13,
+      "nearest_other_item": 48,
+      "n_hub": 59,
+      "n_other": 24,
+      "delta": 0.037,
+      "delta_nearest": 0.5533,
+      "D_hub": 0.0,
+      "D_best": 0.0,
+      "best_is_hub": true,
+      "node_versions": 96,
+      "node_branches": 8,
+      "cluster_id": "c333-363000",
+      "path": [
+       0,
+       4049,
+       4110,
+       6155,
+       7530,
+       4189,
+       3383,
+       29740
+      ],
+      "nearest_hub_path": [
+       0,
+       4049,
+       5594,
+       8055,
+       2151,
+       6867
+      ],
+      "nearest_hub_compiler": "النسائي",
+      "nearest_other_path": [
+       0,
+       4049,
+       1146,
+       902,
+       3629,
+       6936
+      ],
+      "nearest_other_compiler": "إسحاق بن راهويه"
+     }
+    ]
+   },
+   {
+    "route": "قتادة",
+    "chains": 10,
+    "versions": 0,
+    "scored": 0,
+    "readings": {},
+    "route_reading": "no_reading",
+    "delta_median": null,
+    "delta_nearest_median": null,
+    "delta_place": "–",
+    "nearest_from_study_source": null,
+    "nearest_hub_line": {},
+    "round2_flagged": 0,
+    "round2_scored": 0,
+    "versions_why": {
+     "no named companion (mursal or unnamed)": 2
+    },
+    "via_ids": [
+     6458
+    ],
+    "from_ids": [],
+    "ref": "summary, ch. 2 (isolated single strands, borrowed or secondary)",
+    "rows": []
+   },
+   {
+    "route": "عبد الله بن عباس",
+    "chains": 0,
+    "versions": 0,
+    "scored": 0,
+    "readings": {},
+    "route_reading": "no_reading",
+    "delta_median": null,
+    "delta_nearest_median": null,
+    "delta_place": "–",
+    "nearest_from_study_source": null,
+    "nearest_hub_line": {},
+    "round2_flagged": 0,
+    "round2_scored": 0,
+    "versions_why": {},
+    "via_ids": [
+     4883
+    ],
+    "from_ids": [],
+    "ref": "summary, ch. 2 (isolated single strands, borrowed or secondary)",
+    "rows": []
+   }
+  ],
+  "m3": 1.4625,
+  "reads": {
+   "looks_borrowed": 1,
+   "split": 1,
+   "no_sign": 5,
+   "no_reading": 6
+  },
+  "n_routes": 13,
+  "by_route": {
+   "شريك بن عبد الله": "split",
+   "أبو إسحاق السبيعي": "no_sign",
+   "ابن شهاب الزهري": "no_reading",
+   "أبو سلمة": "no_sign",
+   "محمد بن عمرو": "no_sign",
+   "جابر بن زيد": "no_reading",
+   "عروة بن الزبير": "looks_borrowed",
+   "الأسود بن يزيد": "no_sign",
+   "عبد الملك بن عمير": "no_reading",
+   "إسماعيل بن أبي خالد": "no_reading",
+   "مطرف بن طريف": "no_sign",
+   "قتادة": "no_reading",
+   "عبد الله بن عباس": "no_reading"
+  }
+ },
+ "tree": {
+  "min_chains": 7,
+  "nodes": 52,
+  "edges_drawn": 51,
+  "edges_all": 480,
+  "edge_list": [
+   [
+    0,
+    4049,
+    186
+   ],
+   [
+    5594,
+    8055,
+    127
+   ],
+   [
+    4049,
+    5594,
+    122
+   ],
+   [
+    4049,
+    1146,
+    32
+   ],
+   [
+    1146,
+    902,
+    31
+   ],
+   [
+    902,
+    3629,
+    31
+   ],
+   [
+    3629,
+    6936,
+    28
+   ],
+   [
+    8055,
+    3443,
+    20
+   ],
+   [
+    7633,
+    4533,
+    19
+   ],
+   [
+    7272,
+    7633,
+    17
+   ],
+   [
+    8055,
+    2484,
+    17
+   ],
+   [
+    8055,
+    2492,
+    16
+   ],
+   [
+    5594,
+    7272,
+    14
+   ],
+   [
+    8290,
+    7225,
+    13
+   ],
+   [
+    8055,
+    5288,
+    10
+   ],
+   [
+    6458,
+    3281,
+    10
+   ],
+   [
+    4110,
+    6155,
+    9
+   ],
+   [
+    0,
+    3299,
+    9
+   ],
+   [
+    3299,
+    6458,
+    9
+   ],
+   [
+    3281,
+    33333,
+    9
+   ],
+   [
+    33333,
+    23743,
+    9
+   ],
+   [
+    23743,
+    23051,
+    9
+   ],
+   [
+    23051,
+    20576,
+    9
+   ],
+   [
+    7225,
+    6881,
+    8
+   ],
+   [
+    4049,
+    8290,
+    8
+   ],
+   [
+    8055,
+    5816,
+    8
+   ],
+   [
+    3443,
+    6805,
+    8
+   ],
+   [
+    6805,
+    1410,
+    8
+   ],
+   [
+    20576,
+    46288,
+    8
+   ],
+   [
+    8055,
+    3436,
+    7
+   ],
+   [
+    1410,
+    31063,
+    7
+   ],
+   [
+    2492,
+    7721,
+    6
+   ],
+   [
+    4533,
+    918,
+    6
+   ],
+   [
+    8055,
+    2491,
+    6
+   ],
+   [
+    8055,
+    4264,
+    6
+   ],
+   [
+    8055,
+    7633,
+    6
+   ],
+   [
+    488,
+    4657,
+    5
+   ],
+   [
+    4657,
+    8994,
+    5
+   ],
+   [
+    4903,
+    7225,
+    5
+   ],
+   [
+    7225,
+    8268,
+    5
+   ],
+   [
+    8268,
+    3410,
+    5
+   ],
+   [
+    8055,
+    6936,
+    5
+   ],
+   [
+    6936,
+    5049,
+    5
+   ],
+   [
+    6936,
+    927,
+    5
+   ],
+   [
+    4049,
+    4110,
+    5
+   ],
+   [
+    6155,
+    982,
+    5
+   ],
+   [
+    5816,
+    1006,
+    5
+   ],
+   [
+    31063,
+    9598,
+    5
+   ],
+   [
+    6881,
+    488,
+    4
+   ],
+   [
+    8994,
+    14991,
+    4
+   ],
+   [
+    14991,
+    46125,
+    4
+   ],
+   [
+    8055,
+    8606,
+    4
+   ],
+   [
+    8606,
+    9901,
+    4
+   ],
+   [
+    9901,
+    31063,
+    4
+   ],
+   [
+    4533,
+    7011,
+    4
+   ],
+   [
+    8192,
+    927,
+    4
+   ],
+   [
+    8055,
+    2151,
+    4
+   ],
+   [
+    3436,
+    7345,
+    4
+   ],
+   [
+    4049,
+    4932,
+    4
+   ],
+   [
+    130,
+    8192,
+    4
+   ],
+   [
+    31063,
+    29795,
+    4
+   ],
+   [
+    2492,
+    2291,
+    4
+   ],
+   [
+    4049,
+    1598,
+    4
+   ],
+   [
+    1598,
+    3236,
+    4
+   ],
+   [
+    8055,
+    8160,
+    3
+   ],
+   [
+    8055,
+    2122,
+    3
+   ],
+   [
+    2122,
+    3036,
+    3
+   ],
+   [
+    8055,
+    8186,
+    3
+   ],
+   [
+    2484,
+    6852,
+    3
+   ],
+   [
+    2484,
+    5049,
+    3
+   ],
+   [
+    6936,
+    8350,
+    3
+   ],
+   [
+    6936,
+    6852,
+    3
+   ],
+   [
+    2484,
+    824,
+    3
+   ],
+   [
+    7530,
+    4189,
+    3
+   ],
+   [
+    4049,
+    4903,
+    3
+   ],
+   [
+    0,
+    5079,
+    3
+   ],
+   [
+    4049,
+    4867,
+    3
+   ],
+   [
+    5049,
+    22778,
+    3
+   ],
+   [
+    5288,
+    7971,
+    3
+   ],
+   [
+    4932,
+    399,
+    3
+   ],
+   [
+    399,
+    130,
+    3
+   ],
+   [
+    31063,
+    30777,
+    3
+   ],
+   [
+    6155,
+    3436,
+    3
+   ],
+   [
+    6817,
+    31066,
+    3
+   ],
+   [
+    9844,
+    26604,
+    3
+   ],
+   [
+    26604,
+    46153,
+    3
+   ],
+   [
+    8055,
+    7272,
+    2
+   ],
+   [
+    918,
+    10289,
+    2
+   ],
+   [
+    4533,
+    493,
+    2
+   ],
+   [
+    493,
+    10289,
+    2
+   ],
+   [
+    5816,
+    6404,
+    2
+   ],
+   [
+    2484,
+    5315,
+    2
+   ],
+   [
+    3436,
+    6454,
+    2
+   ],
+   [
+    4533,
+    4232,
+    2
+   ],
+   [
+    2484,
+    1873,
+    2
+   ],
+   [
+    2151,
+    6867,
+    2
+   ],
+   [
+    6155,
+    7530,
+    2
+   ],
+   [
+    4189,
+    6460,
+    2
+   ],
+   [
+    5288,
+    6747,
+    2
+   ],
+   [
+    4903,
+    6796,
+    2
+   ],
+   [
+    6796,
+    5887,
+    2
+   ],
+   [
+    5887,
+    8213,
+    2
+   ],
+   [
+    8213,
+    3284,
+    2
+   ],
+   [
+    3284,
+    443,
+    2
+   ],
+   [
+    51790,
+    989,
+    2
+   ],
+   [
+    2151,
+    7455,
+    2
+   ],
+   [
+    22778,
+    41655,
+    2
+   ],
+   [
+    6936,
+    8098,
+    2
+   ],
+   [
+    4533,
+    26560,
+    2
+   ],
+   [
+    26560,
+    14872,
+    2
+   ],
+   [
+    14872,
+    28230,
+    2
+   ],
+   [
+    4533,
+    6964,
+    2
+   ],
+   [
+    6852,
+    28668,
+    2
+   ],
+   [
+    28668,
+    15352,
+    2
+   ],
+   [
+    15352,
+    29795,
+    2
+   ],
+   [
+    1006,
+    6807,
+    2
+   ],
+   [
+    6807,
+    31063,
+    2
+   ],
+   [
+    8524,
+    41527,
+    2
+   ],
+   [
+    41527,
+    27734,
+    2
+   ],
+   [
+    8055,
+    3358,
+    2
+   ],
+   [
+    20565,
+    989,
+    2
+   ],
+   [
+    989,
+    4526,
+    2
+   ],
+   [
+    4526,
+    5049,
+    2
+   ],
+   [
+    2063,
+    31544,
+    2
+   ],
+   [
+    3436,
+    504,
+    2
+   ],
+   [
+    504,
+    5387,
+    2
+   ],
+   [
+    6155,
+    3792,
+    2
+   ],
+   [
+    7011,
+    29740,
+    2
+   ],
+   [
+    2491,
+    6855,
+    2
+   ],
+   [
+    4264,
+    3284,
+    2
+   ],
+   [
+    8186,
+    5653,
+    2
+   ],
+   [
+    8098,
+    29740,
+    2
+   ],
+   [
+    7345,
+    23022,
+    2
+   ],
+   [
+    6936,
+    7136,
+    2
+   ],
+   [
+    8287,
+    29740,
+    2
+   ],
+   [
+    3236,
+    3436,
+    2
+   ],
+   [
+    3436,
+    6832,
+    2
+   ],
+   [
+    6832,
+    41347,
+    2
+   ],
+   [
+    41347,
+    29740,
+    2
+   ],
+   [
+    5147,
+    7117,
+    2
+   ],
+   [
+    7117,
+    31063,
+    2
+   ],
+   [
+    6861,
+    23040,
+    2
+   ],
+   [
+    31066,
+    9960,
+    2
+   ],
+   [
+    9960,
+    46666,
+    2
+   ],
+   [
+    7457,
+    59536,
+    2
+   ],
+   [
+    59536,
+    46335,
+    2
+   ],
+   [
+    46335,
+    8851,
+    2
+   ],
+   [
+    8851,
+    46333,
+    2
+   ],
+   [
+    46333,
+    23440,
+    2
+   ],
+   [
+    7721,
+    9844,
+    2
+   ],
+   [
+    7225,
+    7148,
+    2
+   ],
+   [
+    4049,
+    6058,
+    2
+   ],
+   [
+    6058,
+    7065,
+    2
+   ],
+   [
+    7065,
+    4263,
+    2
+   ],
+   [
+    4263,
+    30276,
+    2
+   ],
+   [
+    0,
+    4106,
+    2
+   ],
+   [
+    982,
+    1548,
+    2
+   ],
+   [
+    7633,
+    6929,
+    2
+   ],
+   [
+    8055,
+    18,
+    2
+   ],
+   [
+    18,
+    4548,
+    2
+   ],
+   [
+    918,
+    18570,
+    2
+   ],
+   [
+    0,
+    -529165001,
+    1
+   ],
+   [
+    -529165001,
+    8290,
+    1
+   ],
+   [
+    0,
+    -529166001,
+    1
+   ],
+   [
+    -529166001,
+    4903,
+    1
+   ],
+   [
+    4049,
+    -532358002,
+    1
+   ],
+   [
+    -532358002,
+    8055,
+    1
+   ],
+   [
+    3410,
+    10084,
+    1
+   ],
+   [
+    10084,
+    -536269007,
+    1
+   ],
+   [
+    -536269007,
+    46109,
+    1
+   ],
+   [
+    0,
+    -562743001,
+    1
+   ],
+   [
+    -562743001,
+    1272,
+    1
+   ],
+   [
+    1272,
+    8192,
+    1
+   ],
+   [
+    927,
+    488,
+    1
+   ],
+   [
+    0,
+    -4521001,
+    1
+   ],
+   [
+    -4521001,
+    5594,
+    1
+   ],
+   [
+    3443,
+    7341,
+    1
+   ],
+   [
+    8186,
+    7625,
+    1
+   ],
+   [
+    0,
+    -5865001,
+    1
+   ],
+   [
+    -5865001,
+    5594,
+    1
+   ],
+   [
+    5288,
+    7136,
+    1
+   ],
+   [
+    2491,
+    6421,
+    1
+   ],
+   [
+    2491,
+    3579,
+    1
+   ],
+   [
+    6936,
+    437,
+    1
+   ],
+   [
+    5816,
+    3711,
+    1
+   ],
+   [
+    5079,
+    -42825002,
+    1
+   ],
+   [
+    -42825002,
+    4110,
+    1
+   ],
+   [
+    982,
+    7100,
+    1
+   ],
+   [
+    7100,
+    449,
+    1
+   ],
+   [
+    4264,
+    3585,
+    1
+   ],
+   [
+    2492,
+    1304,
+    1
+   ],
+   [
+    824,
+    14872,
+    1
+   ],
+   [
+    7345,
+    17220,
+    1
+   ],
+   [
+    17220,
+    15382,
+    1
+   ],
+   [
+    3410,
+    28842,
+    1
+   ],
+   [
+    28842,
+    31227,
+    1
+   ],
+   [
+    0,
+    -100881001,
+    1
+   ],
+   [
+    -100881001,
+    8403,
+    1
+   ],
+   [
+    8403,
+    8491,
+    1
+   ],
+   [
+    8491,
+    4907,
+    1
+   ],
+   [
+    4907,
+    4209,
+    1
+   ],
+   [
+    4209,
+    11232,
+    1
+   ],
+   [
+    11232,
+    34730,
+    1
+   ],
+   [
+    0,
+    -100882001,
+    1
+   ],
+   [
+    -100882001,
+    5594,
+    1
+   ],
+   [
+    8055,
+    5094,
+    1
+   ],
+   [
+    5094,
+    7520,
+    1
+   ],
+   [
+    7520,
+    11360,
+    1
+   ],
+   [
+    11360,
+    41525,
+    1
+   ],
+   [
+    0,
+    -100883001,
+    1
+   ],
+   [
+    -100883001,
+    30276,
+    1
+   ],
+   [
+    30276,
+    15198,
+    1
+   ],
+   [
+    15198,
+    14707,
+    1
+   ],
+   [
+    14707,
+    57335,
+    1
+   ],
+   [
+    4867,
+    51790,
+    1
+   ],
+   [
+    989,
+    6676,
+    1
+   ],
+   [
+    6676,
+    3108,
+    1
+   ],
+   [
+    3108,
+    32474,
+    1
+   ],
+   [
+    32474,
+    41525,
+    1
+   ],
+   [
+    1006,
+    28612,
+    1
+   ],
+   [
+    2491,
+    3834,
+    1
+   ],
+   [
+    3834,
+    27746,
+    1
+   ],
+   [
+    7345,
+    23116,
+    1
+   ],
+   [
+    7455,
+    6807,
+    1
+   ],
+   [
+    3629,
+    8153,
+    1
+   ],
+   [
+    8153,
+    7680,
+    1
+   ],
+   [
+    7680,
+    28612,
+    1
+   ],
+   [
+    6936,
+    3341,
+    1
+   ],
+   [
+    3341,
+    6807,
+    1
+   ],
+   [
+    6936,
+    5758,
+    1
+   ],
+   [
+    3629,
+    2122,
+    1
+   ],
+   [
+    3036,
+    23092,
+    1
+   ],
+   [
+    4533,
+    40406,
+    1
+   ],
+   [
+    2484,
+    7170,
+    1
+   ],
+   [
+    7170,
+    15382,
+    1
+   ],
+   [
+    15382,
+    28588,
+    1
+   ],
+   [
+    2491,
+    7150,
+    1
+   ],
+   [
+    7150,
+    34419,
+    1
+   ],
+   [
+    34419,
+    10561,
+    1
+   ],
+   [
+    7971,
+    20522,
+    1
+   ],
+   [
+    20522,
+    22989,
+    1
+   ],
+   [
+    8098,
+    20926,
+    1
+   ],
+   [
+    20926,
+    22989,
+    1
+   ],
+   [
+    927,
+    23046,
+    1
+   ],
+   [
+    23046,
+    28230,
+    1
+   ],
+   [
+    6936,
+    488,
+    1
+   ],
+   [
+    4110,
+    7530,
+    1
+   ],
+   [
+    5079,
+    -139815002,
+    1
+   ],
+   [
+    -139815002,
+    4110,
+    1
+   ],
+   [
+    982,
+    8192,
+    1
+   ],
+   [
+    0,
+    -140058001,
+    1
+   ],
+   [
+    -140058001,
+    5594,
+    1
+   ],
+   [
+    0,
+    -140059001,
+    1
+   ],
+   [
+    -140059001,
+    5594,
+    1
+   ],
+   [
+    8055,
+    1022,
+    1
+   ],
+   [
+    0,
+    -155708001,
+    1
+   ],
+   [
+    -155708001,
+    5594,
+    1
+   ],
+   [
+    1006,
+    8524,
+    1
+   ],
+   [
+    5049,
+    14872,
+    1
+   ],
+   [
+    14872,
+    14684,
+    1
+   ],
+   [
+    14684,
+    29795,
+    1
+   ],
+   [
+    824,
+    9877,
+    1
+   ],
+   [
+    9877,
+    31062,
+    1
+   ],
+   [
+    31062,
+    29795,
+    1
+   ],
+   [
+    28230,
+    29795,
+    1
+   ],
+   [
+    7225,
+    4667,
+    1
+   ],
+   [
+    4667,
+    9901,
+    1
+   ],
+   [
+    9901,
+    10361,
+    1
+   ],
+   [
+    10361,
+    23990,
+    1
+   ],
+   [
+    31063,
+    33635,
+    1
+   ],
+   [
+    0,
+    -193481001,
+    1
+   ],
+   [
+    -193481001,
+    4903,
+    1
+   ],
+   [
+    0,
+    -193482001,
+    1
+   ],
+   [
+    -193482001,
+    8290,
+    1
+   ],
+   [
+    4932,
+    130,
+    1
+   ],
+   [
+    2492,
+    2578,
+    1
+   ],
+   [
+    7225,
+    8264,
+    1
+   ],
+   [
+    8264,
+    4880,
+    1
+   ],
+   [
+    2484,
+    5070,
+    1
+   ],
+   [
+    4867,
+    20923,
+    1
+   ],
+   [
+    20923,
+    20565,
+    1
+   ],
+   [
+    2122,
+    8592,
+    1
+   ],
+   [
+    5288,
+    7013,
+    1
+   ],
+   [
+    0,
+    -246317001,
+    1
+   ],
+   [
+    -246317001,
+    2063,
+    1
+   ],
+   [
+    0,
+    -246519001,
+    1
+   ],
+   [
+    -246519001,
+    2063,
+    1
+   ],
+   [
+    1146,
+    4299,
+    1
+   ],
+   [
+    4299,
+    3298,
+    1
+   ],
+   [
+    3298,
+    4476,
+    1
+   ],
+   [
+    4476,
+    8592,
+    1
+   ],
+   [
+    0,
+    -257463001,
+    1
+   ],
+   [
+    -257463001,
+    5594,
+    1
+   ],
+   [
+    0,
+    -257464001,
+    1
+   ],
+   [
+    -257464001,
+    5594,
+    1
+   ],
+   [
+    0,
+    -266564001,
+    1
+   ],
+   [
+    -266564001,
+    5594,
+    1
+   ],
+   [
+    5387,
+    41542,
+    1
+   ],
+   [
+    5594,
+    4798,
+    1
+   ],
+   [
+    4798,
+    4264,
+    1
+   ],
+   [
+    4264,
+    1944,
+    1
+   ],
+   [
+    1944,
+    29613,
+    1
+   ],
+   [
+    29613,
+    71021,
+    1
+   ],
+   [
+    927,
+    32474,
+    1
+   ],
+   [
+    5079,
+    -291280002,
+    1
+   ],
+   [
+    -291280002,
+    4110,
+    1
+   ],
+   [
+    3792,
+    8192,
+    1
+   ],
+   [
+    8192,
+    4394,
+    1
+   ],
+   [
+    4394,
+    30785,
+    1
+   ],
+   [
+    0,
+    -302012001,
+    1
+   ],
+   [
+    -302012001,
+    5594,
+    1
+   ],
+   [
+    0,
+    -302013001,
+    1
+   ],
+   [
+    -302013001,
+    5594,
+    1
+   ],
+   [
+    0,
+    -302020001,
+    1
+   ],
+   [
+    -302020001,
+    6458,
+    1
+   ],
+   [
+    3281,
+    17301,
+    1
+   ],
+   [
+    17301,
+    423,
+    1
+   ],
+   [
+    423,
+    28857,
+    1
+   ],
+   [
+    2291,
+    24433,
+    1
+   ],
+   [
+    2291,
+    11603,
+    1
+   ],
+   [
+    6855,
+    24433,
+    1
+   ],
+   [
+    3284,
+    33625,
+    1
+   ],
+   [
+    3284,
+    34407,
+    1
+   ],
+   [
+    5653,
+    27795,
+    1
+   ],
+   [
+    5288,
+    8098,
+    1
+   ],
+   [
+    8055,
+    23166,
+    1
+   ],
+   [
+    23166,
+    8521,
+    1
+   ],
+   [
+    8521,
+    15241,
+    1
+   ],
+   [
+    6936,
+    875,
+    1
+   ],
+   [
+    875,
+    29740,
+    1
+   ],
+   [
+    7136,
+    29740,
+    1
+   ],
+   [
+    6936,
+    8287,
+    1
+   ],
+   [
+    4189,
+    3383,
+    1
+   ],
+   [
+    3383,
+    29740,
+    1
+   ],
+   [
+    3792,
+    8287,
+    1
+   ],
+   [
+    3436,
+    7594,
+    1
+   ],
+   [
+    7594,
+    6852,
+    1
+   ],
+   [
+    6852,
+    29740,
+    1
+   ],
+   [
+    0,
+    -302042001,
+    1
+   ],
+   [
+    -302042001,
+    4110,
+    1
+   ],
+   [
+    6454,
+    15512,
+    1
+   ],
+   [
+    3410,
+    29439,
+    1
+   ],
+   [
+    3443,
+    4698,
+    1
+   ],
+   [
+    4698,
+    12862,
+    1
+   ],
+   [
+    0,
+    -302047001,
+    1
+   ],
+   [
+    -302047001,
+    122,
+    1
+   ],
+   [
+    122,
+    399,
+    1
+   ],
+   [
+    399,
+    2484,
+    1
+   ],
+   [
+    2484,
+    4971,
+    1
+   ],
+   [
+    4971,
+    29740,
+    1
+   ],
+   [
+    3236,
+    3443,
+    1
+   ],
+   [
+    3443,
+    6002,
+    1
+   ],
+   [
+    6002,
+    17277,
+    1
+   ],
+   [
+    3236,
+    6832,
+    1
+   ],
+   [
+    0,
+    -321400001,
+    1
+   ],
+   [
+    -321400001,
+    5594,
+    1
+   ],
+   [
+    8055,
+    33333,
+    1
+   ],
+   [
+    0,
+    -321615001,
+    1
+   ],
+   [
+    -321615001,
+    8290,
+    1
+   ],
+   [
+    7225,
+    3411,
+    1
+   ],
+   [
+    4264,
+    5147,
+    1
+   ],
+   [
+    3358,
+    5147,
+    1
+   ],
+   [
+    3443,
+    7317,
+    1
+   ],
+   [
+    7317,
+    33028,
+    1
+   ],
+   [
+    6936,
+    6861,
+    1
+   ],
+   [
+    2291,
+    6861,
+    1
+   ],
+   [
+    9598,
+    9928,
+    1
+   ],
+   [
+    9598,
+    46701,
+    1
+   ],
+   [
+    31063,
+    46749,
+    1
+   ],
+   [
+    46749,
+    46709,
+    1
+   ],
+   [
+    4232,
+    7457,
+    1
+   ],
+   [
+    7457,
+    11784,
+    1
+   ],
+   [
+    11784,
+    30377,
+    1
+   ],
+   [
+    30377,
+    46120,
+    1
+   ],
+   [
+    46120,
+    46703,
+    1
+   ],
+   [
+    6404,
+    6817,
+    1
+   ],
+   [
+    7345,
+    6817,
+    1
+   ],
+   [
+    31066,
+    28283,
+    1
+   ],
+   [
+    28283,
+    21921,
+    1
+   ],
+   [
+    21921,
+    15735,
+    1
+   ],
+   [
+    8350,
+    7457,
+    1
+   ],
+   [
+    927,
+    7457,
+    1
+   ],
+   [
+    3036,
+    9844,
+    1
+   ],
+   [
+    2484,
+    11699,
+    1
+   ],
+   [
+    2291,
+    8524,
+    1
+   ],
+   [
+    3443,
+    7345,
+    1
+   ],
+   [
+    23022,
+    18570,
+    1
+   ],
+   [
+    18570,
+    23955,
+    1
+   ],
+   [
+    0,
+    -446831001,
+    1
+   ],
+   [
+    -446831001,
+    5594,
+    1
+   ],
+   [
+    0,
+    -446832001,
+    1
+   ],
+   [
+    -446832001,
+    5594,
+    1
+   ],
+   [
+    0,
+    -451434001,
+    1
+   ],
+   [
+    -451434001,
+    5594,
+    1
+   ],
+   [
+    5315,
+    6817,
+    1
+   ],
+   [
+    0,
+    -456640001,
+    1
+   ],
+   [
+    -456640001,
+    4903,
+    1
+   ],
+   [
+    0,
+    -456641001,
+    1
+   ],
+   [
+    -456641001,
+    8290,
+    1
+   ],
+   [
+    4264,
+    30276,
+    1
+   ],
+   [
+    2492,
+    8488,
+    1
+   ],
+   [
+    4106,
+    -456654002,
+    1
+   ],
+   [
+    -456654002,
+    6155,
+    1
+   ],
+   [
+    3436,
+    8160,
+    1
+   ],
+   [
+    0,
+    -456655001,
+    1
+   ],
+   [
+    -456655001,
+    5594,
+    1
+   ],
+   [
+    4106,
+    -456657002,
+    1
+   ],
+   [
+    -456657002,
+    6155,
+    1
+   ],
+   [
+    0,
+    -456658001,
+    1
+   ],
+   [
+    -456658001,
+    7514,
+    1
+   ],
+   [
+    7514,
+    6155,
+    1
+   ],
+   [
+    982,
+    5281,
+    1
+   ],
+   [
+    0,
+    -456666001,
+    1
+   ],
+   [
+    -456666001,
+    7272,
+    1
+   ],
+   [
+    7272,
+    2143,
+    1
+   ],
+   [
+    2143,
+    6579,
+    1
+   ],
+   [
+    0,
+    -456667001,
+    1
+   ],
+   [
+    -456667001,
+    8055,
+    1
+   ],
+   [
+    0,
+    -456668001,
+    1
+   ],
+   [
+    -456668001,
+    7272,
+    1
+   ],
+   [
+    3629,
+    982,
+    1
+   ],
+   [
+    982,
+    30276,
+    1
+   ],
+   [
+    5288,
+    6195,
+    1
+   ],
+   [
+    0,
+    -462767001,
+    1
+   ],
+   [
+    -462767001,
+    7225,
+    1
+   ],
+   [
+    7225,
+    4672,
+    1
+   ],
+   [
+    4672,
+    33196,
+    1
+   ],
+   [
+    33196,
+    2442,
+    1
+   ],
+   [
+    30276,
+    29199,
+    1
+   ],
+   [
+    0,
+    -462773001,
+    1
+   ],
+   [
+    -462773001,
+    4110,
+    1
+   ],
+   [
+    1548,
+    6774,
+    1
+   ],
+   [
+    6832,
+    1284,
+    1
+   ],
+   [
+    2492,
+    8016,
+    1
+   ],
+   [
+    4867,
+    4932,
+    1
+   ],
+   [
+    4932,
+    51790,
+    1
+   ],
+   [
+    4049,
+    5048,
+    1
+   ],
+   [
+    5048,
+    -467801003,
+    1
+   ],
+   [
+    -467801003,
+    20565,
+    1
+   ],
+   [
+    989,
+    7331,
+    1
+   ],
+   [
+    7331,
+    4228,
+    1
+   ],
+   [
+    0,
+    -468182001,
+    1
+   ],
+   [
+    -468182001,
+    5594,
+    1
+   ],
+   [
+    4548,
+    5271,
+    1
+   ],
+   [
+    0,
+    -468183001,
+    1
+   ],
+   [
+    -468183001,
+    5594,
+    1
+   ],
+   [
+    4548,
+    5822,
+    1
+   ],
+   [
+    4049,
+    1841,
+    1
+   ],
+   [
+    1841,
+    4740,
+    1
+   ],
+   [
+    4740,
+    1355,
+    1
+   ],
+   [
+    1355,
+    3124,
+    1
+   ],
+   [
+    3124,
+    6930,
+    1
+   ],
+   [
+    6930,
+    63346,
+    1
+   ],
+   [
+    63346,
+    9770,
+    1
+   ],
+   [
+    5387,
+    53504,
+    1
+   ],
+   [
+    53504,
+    21803,
+    1
+   ],
+   [
+    8055,
+    33880,
+    1
+   ],
+   [
+    33880,
+    14244,
+    1
+   ],
+   [
+    14244,
+    28301,
+    1
+   ],
+   [
+    0,
+    -482014001,
+    1
+   ],
+   [
+    -482014001,
+    5594,
+    1
+   ],
+   [
+    0,
+    -482015001,
+    1
+   ],
+   [
+    -482015001,
+    5594,
+    1
+   ],
+   [
+    2492,
+    3585,
+    1
+   ],
+   [
+    3585,
+    34440,
+    1
+   ],
+   [
+    34440,
+    22058,
+    1
+   ],
+   [
+    46288,
+    30136,
+    1
+   ],
+   [
+    46288,
+    81182,
+    1
+   ],
+   [
+    46288,
+    31488,
+    1
+   ],
+   [
+    20576,
+    51441,
+    1
+   ],
+   [
+    51441,
+    17167,
+    1
+   ],
+   [
+    46288,
+    16269,
+    1
+   ],
+   [
+    46288,
+    14755,
+    1
+   ],
+   [
+    46288,
+    20409,
+    1
+   ],
+   [
+    46288,
+    65589,
+    1
+   ],
+   [
+    46288,
+    32137,
+    1
+   ],
+   [
+    0,
+    -491675001,
+    1
+   ],
+   [
+    -491675001,
+    8290,
+    1
+   ],
+   [
+    0,
+    -491676001,
+    1
+   ],
+   [
+    -491676001,
+    4903,
+    1
+   ]
+  ]
+ },
+ "dating": {
+  "lines": [
+   {
+    "line": "هشام بن عروة الأسدي → سفيان بن عيينة الهلالي",
+    "kind": "hub",
+    "chains": 20,
+    "first_written": 204,
+    "book": "اختلاف الحديث للشافعي"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → حماد بن أسامة القرشي",
+    "kind": "hub",
+    "chains": 17,
+    "first_written": 235,
+    "book": "مصنف ابن أبي شيبة"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → حماد بن سلمة البصري",
+    "kind": "hub",
+    "chains": 16,
+    "first_written": 204,
+    "book": "مسند أبي داود الطيالسي"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → عبدة بن سليمان الكوفي",
+    "kind": "hub",
+    "chains": 10,
+    "first_written": 235,
+    "book": "مصنف ابن أبي شيبة"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → علي بن مسهر القرشي",
+    "kind": "hub",
+    "chains": 8,
+    "first_written": 255,
+    "book": "سنن الدارمي"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → سفيان الثوري",
+    "kind": "hub",
+    "chains": 7,
+    "first_written": 256,
+    "book": "صحيح البخاري"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → حماد بن زيد الأزدي",
+    "kind": "hub",
+    "chains": 6,
+    "first_written": 230,
+    "book": "الطبقات الكبرى لابن سعد"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → عبد الرحمن بن أبي الزناد القرشي",
+    "kind": "hub",
+    "chains": 6,
+    "first_written": 197,
+    "book": "موطأ عبد الله بن وهب"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → معمر بن أبي عمرو الأزدي",
+    "kind": "hub",
+    "chains": 6,
+    "first_written": 211,
+    "book": "مصنف عبد الرزاق"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → محمد بن خازم الأعمى",
+    "kind": "hub",
+    "chains": 5,
+    "first_written": 238,
+    "book": "مسند إسحاق بن راهويه"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → يونس بن بكير الشيباني",
+    "kind": "hub",
+    "chains": 4,
+    "first_written": 395,
+    "book": "معرفة الصحابة"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → جعفر بن سليمان الضبعي",
+    "kind": "hub",
+    "chains": 4,
+    "first_written": 230,
+    "book": "الطبقات الكبرى لابن سعد"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → وكيع بن الجراح الرؤاسي",
+    "kind": "hub",
+    "chains": 3,
+    "first_written": 230,
+    "book": "الطبقات الكبرى لابن سعد"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → جرير بن عبد الحميد الضبي",
+    "kind": "hub",
+    "chains": 3,
+    "first_written": 281,
+    "book": "العيال"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → وهيب بن خالد الباهلي",
+    "kind": "hub",
+    "chains": 3,
+    "first_written": 230,
+    "book": "الطبقات الكبرى لابن سعد"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → محمد بن شهاب الزهري",
+    "kind": "hub",
+    "chains": 2,
+    "first_written": 395,
+    "book": "معرفة الصحابة"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → سعيد بن عبد الرحمن القرشي",
+    "kind": "hub",
+    "chains": 2,
+    "first_written": 197,
+    "book": "موطأ عبد الله بن وهب"
+   },
+   {
+    "line": "هشام بن عروة الأسدي → أبان بن يزيد العطار",
+    "kind": "hub",
+    "chains": 2,
+    "first_written": 310,
+    "book": "تاريخ الطبري"
+   },
+   {
+    "line": "شريك بن عبد الله (not through the hub)",
+    "kind": "route",
+    "chains": 2,
+    "first_written": 360,
+    "book": "المعجم الكبير للطبراني"
+   },
+   {
+    "line": "أبو إسحاق السبيعي (not through the hub)",
+    "kind": "route",
+    "chains": 12,
+    "first_written": 230,
+    "book": "الطبقات الكبرى لابن سعد"
+   },
+   {
+    "line": "ابن شهاب الزهري (not through the hub)",
+    "kind": "route",
+    "chains": 16,
+    "first_written": 211,
+    "book": "مصنف عبد الرزاق"
+   },
+   {
+    "line": "أبو سلمة (not through the hub)",
+    "kind": "route",
+    "chains": 7,
+    "first_written": 230,
+    "book": "الطبقات الكبرى لابن سعد"
+   },
+   {
+    "line": "محمد بن عمرو (not through the hub)",
+    "kind": "route",
+    "chains": 19,
+    "first_written": 230,
+    "book": "الطبقات الكبرى لابن سعد"
+   },
+   {
+    "line": "جابر بن زيد (not through the hub)",
+    "kind": "route",
+    "chains": 2,
+    "first_written": 570,
+    "book": "مسند الربيع بن حبيب"
+   },
+   {
+    "line": "عروة بن الزبير (not through the hub)",
+    "kind": "route",
+    "chains": 15,
+    "first_written": 211,
+    "book": "مصنف عبد الرزاق"
+   },
+   {
+    "line": "الأسود بن يزيد (not through the hub)",
+    "kind": "route",
+    "chains": 32,
+    "first_written": 230,
+    "book": "الطبقات الكبرى لابن سعد"
+   },
+   {
+    "line": "عبد الملك بن عمير (not through the hub)",
+    "kind": "route",
+    "chains": 0,
+    "first_written": null
+   },
+   {
+    "line": "إسماعيل بن أبي خالد (not through the hub)",
+    "kind": "route",
+    "chains": 4,
+    "first_written": 287,
+    "book": "الآحاد والمثاني لابن أبي عاصم"
+   },
+   {
+    "line": "مطرف بن طريف (not through the hub)",
+    "kind": "route",
+    "chains": 3,
+    "first_written": 303,
+    "book": "سنن النسائى الصغرى"
+   },
+   {
+    "line": "قتادة (not through the hub)",
+    "kind": "route",
+    "chains": 10,
+    "first_written": 360,
+    "book": "المعجم الكبير للطبراني"
+   },
+   {
+    "line": "عبد الله بن عباس (not through the hub)",
+    "kind": "route",
+    "chains": 0,
+    "first_written": null
+   },
+   {
+    "line": "عائشة بنت أبي بكر الصديق (top of the chain)",
+    "kind": "top",
+    "chains": 186,
+    "first_written": 197,
+    "book": "موطأ عبد الله بن وهب"
+   },
+   {
+    "line": "سعيد بن المسيب القرشي (top of the chain)",
+    "kind": "top",
+    "chains": 9,
+    "first_written": 571,
+    "book": "تاريخ دمشق لابن عساكر"
+   },
+   {
+    "line": "عبد الله بن مسعود (top of the chain)",
+    "kind": "top",
+    "chains": 3,
+    "first_written": 275,
+    "book": "سنن ابن ماجه"
+   },
+   {
+    "line": "أبو عبيدة بن الجراح (top of the chain)",
+    "kind": "top",
+    "chains": 2,
+    "first_written": 230,
+    "book": "الطبقات الكبرى لابن سعد"
+   }
+  ],
+  "earliest_hub_line": {
+   "line": "هشام بن عروة الأسدي → عبد الرحمن بن أبي الزناد القرشي",
+   "kind": "hub",
+   "chains": 6,
+   "first_written": 197,
+   "book": "موطأ عبد الله بن وهب"
+  },
+  "earliest_route": {
+   "line": "ابن شهاب الزهري (not through the hub)",
+   "kind": "route",
+   "chains": 16,
+   "first_written": 211,
+   "book": "مصنف عبد الرزاق"
+  }
+ },
+ "geography": {
+  "hub_students": [
+   {
+    "rawi_id": 3443,
+    "chains": 20,
+    "residence": "الكوفة ، مكة ، الشام",
+    "death_place": "مكة",
+    "nisba": "الهلالي،الكوفي،المكي",
+    "regions": [
+     "hijaz",
+     "iraq",
+     "sham"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 2484,
+    "chains": 17,
+    "residence": "الكوفة",
+    "death_place": "الكوفة",
+    "nisba": "القرشي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 2492,
+    "chains": 16,
+    "residence": "البصرة",
+    "death_place": "",
+    "nisba": "البصري",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 5288,
+    "chains": 10,
+    "residence": "الكوفة",
+    "death_place": "الكوفة",
+    "nisba": "الكلابي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 5816,
+    "chains": 8,
+    "residence": "الكوفة",
+    "death_place": "",
+    "nisba": "القرشي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 3436,
+    "chains": 7,
+    "residence": "الكوفة",
+    "death_place": "البصرة",
+    "nisba": "الثوري،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": "Kufan"
+   },
+   {
+    "rawi_id": 2491,
+    "chains": 6,
+    "residence": "البصرة",
+    "death_place": "",
+    "nisba": "الأزدي،الجهضمي،البصري",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 4264,
+    "chains": 6,
+    "residence": "المدينة ، بغداد",
+    "death_place": "بغداد",
+    "nisba": "القرشي،المدني",
+    "regions": [
+     "hijaz",
+     "iraq"
+    ],
+    "study": "Madinan; moved to Baghdad"
+   },
+   {
+    "rawi_id": 7633,
+    "chains": 6,
+    "residence": "اليمن ، البصرة",
+    "death_place": "",
+    "nisba": "الأزدي،الحداني،المهلبي،البصري",
+    "regions": [
+     "iraq",
+     "yemen"
+    ],
+    "study": "itinerant Basran; met Hišām in Madina"
+   },
+   {
+    "rawi_id": 6936,
+    "chains": 5,
+    "residence": "بغداد ، الكوفة",
+    "death_place": "",
+    "nisba": "التميمي،السعدي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 8606,
+    "chains": 4,
+    "residence": "الكوفة ، الجزيرة",
+    "death_place": "الكوفة",
+    "nisba": "الشيباني،الكوفي،الجزري",
+    "regions": [
+     "iraq",
+     "sham"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 2151,
+    "chains": 4,
+    "residence": "البصرة",
+    "death_place": "",
+    "nisba": "الضبعي،الحرشي،البصري",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 8160,
+    "chains": 3,
+    "residence": "الكوفة",
+    "death_place": "فيد",
+    "nisba": "الرؤاسي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 2122,
+    "chains": 3,
+    "residence": "الكوفة ، الري",
+    "death_place": "الري",
+    "nisba": "الضبي،الرازي،الكوفي",
+    "regions": [
+     "east",
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 8186,
+    "chains": 3,
+    "residence": "البصرة",
+    "death_place": "",
+    "nisba": "الباهلي،البصري",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 7272,
+    "chains": 2,
+    "residence": "الشام ، المدينة",
+    "death_place": "شغب",
+    "nisba": "القرشي،الزهري،المدني",
+    "regions": [
+     "hijaz",
+     "sham"
+    ],
+    "study": "Madino-Levantine"
+   },
+   {
+    "rawi_id": 3358,
+    "chains": 2,
+    "residence": "المدينة ، البصرة",
+    "death_place": "",
+    "nisba": "القرشي،الجمحي،المدني",
+    "regions": [
+     "hijaz",
+     "iraq"
+    ],
+    "study": "Madinan; moved to Iraq; born after Hišām died"
+   },
+   {
+    "rawi_id": 18,
+    "chains": 2,
+    "residence": "البصرة",
+    "death_place": "",
+    "nisba": "البصري",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 5094,
+    "chains": 1,
+    "residence": "المدينة ، مكة ، البصرة",
+    "death_place": "البصرة",
+    "nisba": "القرشي،الأسدي،الزبيري،المدني،البصري",
+    "regions": [
+     "hijaz",
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 1022,
+    "chains": 1,
+    "residence": "بغداد ، الكوفة",
+    "death_place": "بغداد",
+    "nisba": "الأسدي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 23166,
+    "chains": 1,
+    "residence": "",
+    "death_place": "",
+    "nisba": "القرشي،الأسدي،المدني",
+    "regions": [
+     "hijaz"
+    ],
+    "study": "Madinan"
+   },
+   {
+    "rawi_id": 33333,
+    "chains": 1,
+    "residence": "بغداد ، الكوفة ، منبج",
+    "death_place": "فم الصلح",
+    "nisba": "الطائي،الكوفي،المنبجي",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   },
+   {
+    "rawi_id": 33880,
+    "chains": 1,
+    "residence": "بغداد ، الكوفة",
+    "death_place": "",
+    "nisba": "الغساني،الكوفي،البغدادي",
+    "regions": [
+     "iraq"
+    ],
+    "study": null
+   }
+  ],
+  "dive_carriers": [
+   {
+    "route": "شريك بن عبد الله",
+    "via": 3792,
+    "residence": "بخارى ، خراسان ، الكوفة ، مكة ، واسط",
+    "death_place": "",
+    "nisba": "النخعي،الكوفي",
+    "regions": [
+     "east",
+     "hijaz",
+     "iraq"
+    ],
+    "study": null,
+    "students": [
+     {
+      "rawi_id": 8192,
+      "residence": "الكوفة",
+      "death_place": "فم الصلح",
+      "nisba": "القرشي،الأموي،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 8287,
+      "residence": "الكوفة",
+      "death_place": "العسكر",
+      "nisba": "الحماني،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "أبو إسحاق السبيعي",
+    "via": 6155,
+    "residence": "الكوفة",
+    "death_place": "الكوفة",
+    "nisba": "الهمداني،السبيعي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": "Kufan",
+    "students": [
+     {
+      "rawi_id": 982,
+      "residence": "بغداد ، الكوفة",
+      "death_place": "",
+      "nisba": "الهمداني،السبيعي،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 3436,
+      "residence": "الكوفة",
+      "death_place": "البصرة",
+      "nisba": "الثوري،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 7530,
+      "residence": "الكوفة",
+      "death_place": "",
+      "nisba": "الحارثي،الخارفي،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 3792,
+      "residence": "بخارى ، خراسان ، الكوفة ، مكة ، واسط",
+      "death_place": "",
+      "nisba": "النخعي،الكوفي",
+      "regions": [
+       "east",
+       "hijaz",
+       "iraq"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "ابن شهاب الزهري",
+    "via": 7272,
+    "residence": "الشام ، المدينة",
+    "death_place": "شغب",
+    "nisba": "القرشي،الزهري،المدني",
+    "regions": [
+     "hijaz",
+     "sham"
+    ],
+    "study": "Madino-Levantine",
+    "students": [
+     {
+      "rawi_id": 7633,
+      "residence": "اليمن ، البصرة",
+      "death_place": "",
+      "nisba": "الأزدي،الحداني،المهلبي،البصري",
+      "regions": [
+       "iraq",
+       "yemen"
+      ]
+     },
+     {
+      "rawi_id": 2143,
+      "residence": "الرقة ، الكوفة ، الجزيرة",
+      "death_place": "",
+      "nisba": "الكلابي،الجزري،الرقي",
+      "regions": [
+       "iraq",
+       "sham"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "أبو سلمة",
+    "via": 4903,
+    "residence": "المدينة",
+    "death_place": "المدينة",
+    "nisba": "القرشي،الزهري،المدني",
+    "regions": [
+     "hijaz"
+    ],
+    "study": null,
+    "students": [
+     {
+      "rawi_id": 7225,
+      "residence": "البصرة ، المدينة",
+      "death_place": "المدينة",
+      "nisba": "الليثي،المدني،الحجازي",
+      "regions": [
+       "hijaz",
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 6796,
+      "residence": "المدينة",
+      "death_place": "المدينة",
+      "nisba": "القرشي،التيمي،المدني",
+      "regions": [
+       "hijaz"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "محمد بن عمرو",
+    "via": 7225,
+    "residence": "البصرة ، المدينة",
+    "death_place": "المدينة",
+    "nisba": "الليثي،المدني،الحجازي",
+    "regions": [
+     "hijaz",
+     "iraq"
+    ],
+    "study": "Madinan, moved to Iraq",
+    "students": [
+     {
+      "rawi_id": 6881,
+      "residence": "الكوفة",
+      "death_place": "الكوفة",
+      "nisba": "العبدي،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 8268,
+      "residence": "بغداد ، الكوفة",
+      "death_place": "بغداد",
+      "nisba": "القرشي،الأموي،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 7148,
+      "residence": "الكوفة ، بغداد",
+      "death_place": "الكوفة",
+      "nisba": "الكوفي،الإيادي",
+      "regions": [
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 4667,
+      "residence": "الكوفة",
+      "death_place": "",
+      "nisba": "الأودي،الزعافري،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "جابر بن زيد",
+    "via": 2063,
+    "residence": "البصرة ، درب الجوف",
+    "death_place": "",
+    "nisba": "الأزدي،اليحمدي،الجوفي،البصري",
+    "regions": [
+     "iraq"
+    ],
+    "study": null,
+    "students": [
+     {
+      "rawi_id": 31544,
+      "residence": "المدينة",
+      "death_place": "",
+      "nisba": "التميمي،المديني",
+      "regions": [
+       "hijaz"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "عروة بن الزبير",
+    "via": 5594,
+    "residence": "",
+    "death_place": "",
+    "nisba": "القرشي،الأسدي،المدني",
+    "regions": [
+     "hijaz"
+    ],
+    "study": "Madinan",
+    "students": [
+     {
+      "rawi_id": 7272,
+      "residence": "الشام ، المدينة",
+      "death_place": "شغب",
+      "nisba": "القرشي،الزهري،المدني",
+      "regions": [
+       "hijaz",
+       "sham"
+      ]
+     },
+     {
+      "rawi_id": 4798,
+      "residence": "المدينة",
+      "death_place": "",
+      "nisba": "القرشي،المدني",
+      "regions": [
+       "hijaz"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "الأسود بن يزيد",
+    "via": 1146,
+    "residence": "الكوفة",
+    "death_place": "الكوفة",
+    "nisba": "النخعي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": "Kufan",
+    "students": [
+     {
+      "rawi_id": 902,
+      "residence": "الكوفة",
+      "death_place": "",
+      "nisba": "النخعي،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 4299,
+      "residence": "الكوفة",
+      "death_place": "",
+      "nisba": "النخعي،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "عبد الملك بن عمير",
+    "via": 5233,
+    "residence": "الكوفة",
+    "death_place": "",
+    "nisba": "اللخمي،القبطي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": "Kufan",
+    "students": []
+   },
+   {
+    "route": "إسماعيل بن أبي خالد",
+    "via": 989,
+    "residence": "الكوفة",
+    "death_place": "",
+    "nisba": "البجلي،الأحمسي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": "Kufan",
+    "students": [
+     {
+      "rawi_id": 4526,
+      "residence": "الكوفة ، مرو ، الري",
+      "death_place": "",
+      "nisba": "الكناني،المروزي،الرازي",
+      "regions": [
+       "east",
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 6676,
+      "residence": "الكوفة",
+      "death_place": "",
+      "nisba": "التميمي،الأسدي،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     },
+     {
+      "rawi_id": 7331,
+      "residence": "واسط ، الشام",
+      "death_place": "واسط",
+      "nisba": "الكلابي،الكلاعي،الواسطي،الشامي",
+      "regions": [
+       "iraq",
+       "sham"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "مطرف بن طريف",
+    "via": 7530,
+    "residence": "الكوفة",
+    "death_place": "",
+    "nisba": "الحارثي،الخارفي،الكوفي",
+    "regions": [
+     "iraq"
+    ],
+    "study": "Kufan",
+    "students": [
+     {
+      "rawi_id": 4189,
+      "residence": "الكوفة ، زبيد",
+      "death_place": "",
+      "nisba": "الزبيدي،الكوفي",
+      "regions": [
+       "iraq"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "قتادة",
+    "via": 6458,
+    "residence": "واسط ، البصرة",
+    "death_place": "واسط",
+    "nisba": "السدوسي،البصري",
+    "regions": [
+     "iraq"
+    ],
+    "study": null,
+    "students": [
+     {
+      "rawi_id": 3281,
+      "residence": "البصرة ، واسط ، الكوفة",
+      "death_place": "",
+      "nisba": "العدوي،البصري",
+      "regions": [
+       "iraq"
+      ]
+     }
+    ]
+   },
+   {
+    "route": "عبد الله بن عباس",
+    "via": 4883,
+    "residence": "المدينة",
+    "death_place": "الطائف",
+    "nisba": "القرشي،الهاشمي،المدني",
+    "regions": [
+     "hijaz"
+    ],
+    "study": null,
+    "students": []
+   }
+  ],
+  "regions_by_students": {
+   "hijaz": 6,
+   "iraq": 21,
+   "sham": 3,
+   "yemen": 1,
+   "east": 1
+  },
+  "regions_by_chains": {
+   "hijaz": 32,
+   "iraq": 126,
+   "sham": 26,
+   "yemen": 6,
+   "east": 3
+  },
+  "one_region_students": {
+   "iraq": 14,
+   "hijaz": 1
+  },
+  "one_region_chains": {
+   "iraq": 84,
+   "hijaz": 1
+  },
+  "students": 23,
+  "chains": 129
+ },
+ "supplemental": {
+  "figures": [
+   {
+    "figure": "هشام بن عروة الأسدي (the hub)",
+    "ids": [
+     8055
+    ],
+    "chains": 129,
+    "students": 23,
+    "supplemental_chains": 9,
+    "supplemental_ids": [
+     -577458001,
+     -570171001,
+     -540868001,
+     -532394001,
+     -297309001,
+     -297273001,
+     -269671001,
+     -135633002,
+     -133039001
+    ],
+    "students_with": 24,
+    "students_added": [
+     1050
+    ]
+   },
+   {
+    "figure": "شريك بن عبد الله (route)",
+    "ids": [
+     3792
+    ],
+    "chains": 2,
+    "students": 2,
+    "supplemental_chains": 8,
+    "supplemental_ids": [
+     -569165001,
+     -474941001,
+     -473442001,
+     -356512001,
+     -345869001,
+     -190464001,
+     -182539001,
+     -141395001
+    ],
+    "students_with": 8,
+    "students_added": [
+     2,
+     1141,
+     1781,
+     2484,
+     4880,
+     6832
+    ]
+   },
+   {
+    "figure": "أبو إسحاق السبيعي (route)",
+    "ids": [
+     6155
+    ],
+    "chains": 12,
+    "students": 4,
+    "supplemental_chains": 12,
+    "supplemental_ids": [
+     -622618001,
+     -606323001,
+     -574618001,
+     -433240001,
+     -428767001,
+     -346016001,
+     -344762001,
+     -288213001,
+     -288212001,
+     -124769001,
+     -110947001,
+     -77070001
+    ],
+    "students_with": 7,
+    "students_added": [
+     2288,
+     3010,
+     3443
+    ]
+   },
+   {
+    "figure": "ابن شهاب الزهري (route)",
+    "ids": [
+     7272
+    ],
+    "chains": 18,
+    "students": 2,
+    "supplemental_chains": 16,
+    "supplemental_ids": [
+     -673259002,
+     -673097001,
+     -606814001,
+     -604681003,
+     -604681002,
+     -604681001,
+     -565845001,
+     -550942002,
+     -550942001,
+     -523944001,
+     -496587001,
+     -277980001,
+     -124278001,
+     -118419001,
+     -64838001,
+     -20319001
+    ],
+    "students_with": 11,
+    "students_added": [
+     823,
+     4916,
+     5688,
+     6659,
+     6811,
+     6875,
+     7063,
+     7756,
+     8452
+    ]
+   },
+   {
+    "figure": "أبو سلمة (route)",
+    "ids": [
+     4903
+    ],
+    "chains": 7,
+    "students": 2,
+    "supplemental_chains": 1,
+    "supplemental_ids": [
+     -673259002
+    ],
+    "students_with": 3,
+    "students_added": [
+     18429
+    ]
+   },
+   {
+    "figure": "محمد بن عمرو (route)",
+    "ids": [
+     7225
+    ],
+    "chains": 19,
+    "students": 7,
+    "supplemental_chains": 0,
+    "supplemental_ids": [],
+    "students_with": 7,
+    "students_added": []
+   },
+   {
+    "figure": "جابر بن زيد (route)",
+    "ids": [
+     2063
+    ],
+    "chains": 2,
+    "students": 1,
+    "supplemental_chains": 0,
+    "supplemental_ids": [],
+    "students_with": 1,
+    "students_added": []
+   },
+   {
+    "figure": "عروة بن الزبير (route)",
+    "ids": [
+     5594
+    ],
+    "chains": 142,
+    "students": 3,
+    "supplemental_chains": 11,
+    "supplemental_ids": [
+     -577458001,
+     -570171001,
+     -540868001,
+     -532394001,
+     -297273001,
+     -277980001,
+     -277459001,
+     -269671001,
+     -139724001,
+     -135633002,
+     -133039001
+    ],
+    "students_with": 4,
+    "students_added": [
+     8416
+    ]
+   },
+   {
+    "figure": "الأسود بن يزيد (route)",
+    "ids": [
+     1146
+    ],
+    "chains": 32,
+    "students": 2,
+    "supplemental_chains": 1,
+    "supplemental_ids": [
+     -133040001
+    ],
+    "students_with": 2,
+    "students_added": []
+   },
+   {
+    "figure": "عبد الملك بن عمير (route)",
+    "ids": [
+     5233
+    ],
+    "chains": 0,
+    "students": 0,
+    "supplemental_chains": 0,
+    "supplemental_ids": [],
+    "students_with": 0,
+    "students_added": []
+   },
+   {
+    "figure": "إسماعيل بن أبي خالد (route)",
+    "ids": [
+     989
+    ],
+    "chains": 4,
+    "students": 3,
+    "supplemental_chains": 4,
+    "supplemental_ids": [
+     -380414001,
+     -297352002,
+     -297352001,
+     -259816001
+    ],
+    "students_with": 5,
+    "students_added": [
+     5298,
+     7408
+    ]
+   },
+   {
+    "figure": "مطرف بن طريف (route)",
+    "ids": [
+     7530
+    ],
+    "chains": 3,
+    "students": 1,
+    "supplemental_chains": 0,
+    "supplemental_ids": [],
+    "students_with": 1,
+    "students_added": []
+   },
+   {
+    "figure": "قتادة (route)",
+    "ids": [
+     6458
+    ],
+    "chains": 10,
+    "students": 1,
+    "supplemental_chains": 100,
+    "supplemental_ids": [
+     -649658001,
+     -649283001,
+     -486722001,
+     -486027001,
+     -485372001,
+     -483704001,
+     -481935001,
+     -480733001,
+     -477957001,
+     -477668001,
+     -476581001,
+     -476577001,
+     -473989001,
+     -472879001,
+     -470935001,
+     -470889001,
+     -470600001,
+     -470468001,
+     -469575001,
+     -469514001,
+     -469448001,
+     -468928001,
+     -467299001,
+     -465691001,
+     -465525001,
+     -464007001,
+     -463695001,
+     -463500001,
+     -463247001,
+     -463027001,
+     -460781001,
+     -460393001,
+     -459986001,
+     -457917001,
+     -456478001,
+     -456156001,
+     -455699001,
+     -455642001,
+     -453451001,
+     -451604001,
+     -451589001,
+     -450801001,
+     -449916001,
+     -447598001,
+     -446733001,
+     -444759001,
+     -444747001,
+     -441072001,
+     -440983001,
+     -440857001,
+     -439806001,
+     -438234001,
+     -435600001,
+     -435045001,
+     -433316001,
+     -433284001,
+     -433196001,
+     -433157001,
+     -433108001,
+     -432980001,
+     -432862001,
+     -432811001,
+     -432673001,
+     -432669001,
+     -432619001,
+     -432575001,
+     -432538001,
+     -432536001,
+     -432517001,
+     -432496001,
+     -432083001,
+     -431988001,
+     -431906002,
+     -431260001,
+     -431131002,
+     -431131001,
+     -430963001,
+     -430723001,
+     -430609001,
+     -430545001,
+     -430475001,
+     -430471001,
+     -430274001,
+     -430199001,
+     -429905001,
+     -428818001,
+     -427622001,
+     -427197001,
+     -425479002,
+     -351285001,
+     -297484001,
+     -297441001,
+     -138616002,
+     -129536002,
+     -129536001,
+     -95035001,
+     -76332001,
+     -7915003,
+     -7915002,
+     -7915001
+    ],
+    "students_with": 13,
+    "students_added": [
+     833,
+     1241,
+     2492,
+     2676,
+     3268,
+     3306,
+     3795,
+     3839,
+     4425,
+     4863,
+     7633,
+     8035
+    ]
+   },
+   {
+    "figure": "عبد الله بن عباس (route)",
+    "ids": [
+     4883
+    ],
+    "chains": 0,
+    "students": 0,
+    "supplemental_chains": 0,
+    "supplemental_ids": [],
+    "students_with": 0,
+    "students_added": []
+   },
+   {
+    "figure": "عائشة بنت أبي بكر الصديق (top of the chain)",
+    "ids": [
+     4049
+    ],
+    "chains": 186,
+    "students": 11,
+    "supplemental_chains": 18,
+    "supplemental_ids": [
+     -577458001,
+     -570171001,
+     -532394001,
+     -529917001,
+     -490997001,
+     -400044002,
+     -400044001,
+     -380414001,
+     -298353001,
+     -297349001,
+     -277980001,
+     -277459001,
+     -277003001,
+     -269671001,
+     -259816001,
+     -139724001,
+     -135633002,
+     -133040001
+    ],
+    "students_with": 15,
+    "students_added": [
+     3649,
+     4697,
+     5233,
+     7430
+    ]
+   },
+   {
+    "figure": "سعيد بن المسيب القرشي (top of the chain)",
+    "ids": [
+     3299
+    ],
+    "chains": 9,
+    "students": 1,
+    "supplemental_chains": 9,
+    "supplemental_ids": [
+     -603669001,
+     -562733001,
+     -484062001,
+     -434281001,
+     -364613001,
+     -138105004,
+     -138105003,
+     -138105002,
+     -138105001
+    ],
+    "students_with": 5,
+    "students_added": [
+     3601,
+     3993,
+     4797,
+     5770
+    ]
+   },
+   {
+    "figure": "عبد الله بن مسعود (top of the chain)",
+    "ids": [
+     5079
+    ],
+    "chains": 3,
+    "students": 0,
+    "supplemental_chains": 4,
+    "supplemental_ids": [
+     -433240001,
+     -428965001,
+     -287667001,
+     -120946001
+    ],
+    "students_with": 4,
+    "students_added": [
+     2996,
+     3992,
+     4517,
+     6715
+    ]
+   },
+   {
+    "figure": "أبو عبيدة بن الجراح (top of the chain)",
+    "ids": [
+     4106
+    ],
+    "chains": 2,
+    "students": 0,
+    "supplemental_chains": 0,
+    "supplemental_ids": [],
+    "students_with": 0,
+    "students_added": []
+   }
+  ],
+  "chains": 171,
+  "bar": 0.5
+ },
+ "critics": {
+  "tk:0296": {
+   "work": "tirmidhi_kabir",
+   "citation": "[العلل الكبير للترمذي = ترتيب علل الترمذي الكبير (ص ١٦٩)](https://shamela.ws/book/13131/361)",
+   "companion": "عَبْدِ اللَّهِ",
+   "link": "high",
+   "text_holds_report": true,
+   "group": 333,
+   "text": "٢٩٦ - حَدَّثَنَا يَحْيَى بْنُ أَكْثَمَ , حَدَّثَنَا يَحْيَى بْنُ آدَمَ , حَدَّثَنَا إِسْرَائِيلُ , حَدَّثَنَا أَبُو إِسْحَاقَ , عَنْ أَبِي عُبَيْدَةَ , عَنْ عَبْدِ اللَّهِ , قَالَ: تَزَوَّجَ رَسُولُ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ عَائِشَةَ وَهِيَ ابْنَةُ سِتِّ سِنِينَ , وَدَخَلَ بِهَا وَهِيَ ابْنَةُ تِسْعِ سِنِينَ , وَقُبِضَ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَهِيَ ابْنَةُ ثَمَانَ عَشْرَةَ. سَأَلْتُ مُحَمَّدًا عَنْ هَذَا الْحَدِيثِ فَقَالَ: هَذَا خَطَأٌ , إِنَّمَا هُوَ أَبُو إِسْحَاقَ , عَنْ أَبِي عُبَيْدَةَ أَنَّ النَّبِيَّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ تَزَوَّجَ عَائِشَةَ. هَكَذَا حَدِّثُوا عَنْ إِسْرَائِيلَ , عَنْ أَبِي إِسْحَاقَ ,\n⦗١٧٠⦘",
+   "verdicts": [
+    {
+     "by": "bukhari",
+     "outcome": "prefer",
+     "preferred": [
+      "v2"
+     ],
+     "rejected": [
+      "v1"
+     ],
+     "words": [
+      "هَذَا خَطَأٌ",
+      "إِنَّمَا هُوَ أَبُو إِسْحَاقَ , عَنْ أَبِي عُبَيْدَةَ أَنَّ النَّبِيَّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ تَزَوَّجَ عَائِشَةَ",
+      "إِنَّمَا هُوَ أَبُو إِسْحَاقَ , عَنْ أَبِي عُبَيْدَةَ أَنَّ النَّبِيَّ"
+     ],
+     "defects": [
+      "wasl_irsal",
+      "extra_narrator",
+      "other_teacher"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "carriers": [
+      "إِسْرَائِيلُ"
+     ],
+     "route": [
+      "أَبِي عُبَيْدَةَ",
+      "عَبْدِ اللَّهِ"
+     ],
+     "form": [
+      "raised",
+      "connected",
+      "extra_narrator"
+     ]
+    },
+    {
+     "version": "v2",
+     "carriers": [
+      "إِسْرَائِيلُ"
+     ],
+     "route": [
+      "أَبِي عُبَيْدَةَ"
+     ],
+     "form": [
+      "raised",
+      "disconnected"
+     ]
+    }
+   ]
+  },
+  "dq:0901": {
+   "work": "daraqutni_ilal",
+   "citation": "[علل الدارقطني = العلل الواردة في الأحاديث النبوية (٥/ ٣٠٥)](https://shamela.ws/book/9082/1656)",
+   "companion": "عَبْدِ اللَّهِ",
+   "link": "high",
+   "text_holds_report": true,
+   "group": 333,
+   "text": "٩٠١- وَسُئِلَ عَنْ حَدِيثِ أَبِي عُبَيْدَةَ، عَنْ عَبْدِ اللَّهِ تَزَوَّجَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عَائِشَةَ وَهِيَ ابْنَةُ سِتِّ سِنِينَ، وَدَخَلَ بِهَا وَهِيَ ابْنَةُ تِسْعِ سِنِينَ.\nفَقَالَ: يَرْوِيهِ إِسْرَائِيلُ، وَيُونُسُ بْنُ أَبِي إِسْحَاقَ، عَنْ أَبِي إِسْحَاقَ، عَنْ أَبِي عُبَيْدَةَ، عَنْ عَبْدِ اللَّهِ، مَرْفُوعًا.\nوَرَوَاهُ غَيْرُهُمَا عَنْ أَبِي إِسْحَاقَ، عَنْ أَبِي عُبَيْدَةَ مُرْسَلًا.\nوَالْمُرْسَلُ أَشْبَهُ.",
+   "verdicts": [
+    {
+     "by": "daraqutni",
+     "outcome": "prefer",
+     "preferred": [
+      "v2"
+     ],
+     "rejected": [
+      "v1"
+     ],
+     "words": [
+      "الْمُرْسَلُ أَشْبَهُ",
+      "وَالْمُرْسَلُ أَشْبَهُ"
+     ],
+     "defects": [
+      "wasl_irsal",
+      "extra_narrator"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "carriers": [
+      "إِسْرَائِيلُ",
+      "يُونُسُ بْنُ أَبِي إِسْحَاقَ"
+     ],
+     "route": [
+      "أَبِي عُبَيْدَةَ",
+      "عَبْدِ اللَّهِ"
+     ],
+     "form": [
+      "raised",
+      "connected",
+      "extra_narrator"
+     ]
+    },
+    {
+     "version": "v2",
+     "carriers": [
+      "غَيْرُهُمَا"
+     ],
+     "route": [
+      "أَبِي عُبَيْدَةَ"
+     ],
+     "form": [
+      "raised",
+      "disconnected"
+     ]
+    }
+   ]
+  },
+  "dq:3177": {
+   "work": "daraqutni_ilal",
+   "citation": "[علل الدارقطني = العلل الواردة في الأحاديث النبوية (١٣/ ٢٧٩)](https://shamela.ws/book/9082/5164)",
+   "companion": "عائشة",
+   "link": "high",
+   "text_holds_report": false,
+   "group": 2408,
+   "text": "٣١٧٧- وسئل عن حديث ابن أبي مليكة، عن عائشة؛ أتى النبي صلى الله عليه وسلم جبريل صلى الله عليه وسلم بسرقة من حرير، فيها صورة عائشة، فقال: هذه زوجتك في الدنيا والآخرة.\nفقال: رواه عيسى بن يونس، واختلف عنه؛\nفرواه أبو خيثمة مصعب بْنُ سَعِيدٍ، عَنْ عِيسَى بْنِ يُونُسَ، عَنْ عُبَيْدِ اللَّهِ العمري، عن ابن أبي مليكة، عن عائشة، ووهم فيه.\nوخالفه داود بن عمرو، فرواه عَنْ عِيسَى بْنِ يُونُسَ، عَنْ عَبْدِ اللَّهِ بن عمرو بن علقمة، عن عبد اللَّهِ بْنُ عُثْمَانَ بْنِ خُثَيْمٍ، عَنِ ابْنِ أبي مليكة، عن عائشة.\nوخالفه عبد الرزاق، فرواه عن عبد الله بن عمرو بن علقمة، عن ابن أبي حسين، عن ابن أبي مليكة، عن عائشة.\nوقيل: عن عبد الرزاق، عن عبد الله بن عمرو، عن ابن أبي مليكة، ليس فيه: ابن أبي حسين، والله أعلم بالصواب.",
+   "verdicts": [
+    {
+     "by": "daraqutni",
+     "outcome": "reject",
+     "preferred": [],
+     "rejected": [
+      "v1"
+     ],
+     "words": [
+      "ووهم فيه"
+     ],
+     "defects": [
+      "other_teacher",
+      "extra_narrator"
+     ]
+    },
+    {
+     "by": "daraqutni",
+     "outcome": "none",
+     "preferred": [],
+     "rejected": [],
+     "words": [],
+     "defects": [
+      "extra_narrator"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "carriers": [
+      "أبو خيثمة مصعب بْنُ سَعِيدٍ"
+     ],
+     "route": [
+      "عُبَيْدِ اللَّهِ العمري",
+      "ابن أبي مليكة",
+      "عائشة"
+     ],
+     "form": [
+      "raised",
+      "connected"
+     ]
+    },
+    {
+     "version": "v2",
+     "carriers": [
+      "داود بن عمرو"
+     ],
+     "route": [
+      "عبد الله بن عمرو بن علقمة",
+      "عبد اللَّهِ بْنُ عُثْمَانَ بْنِ خُثَيْمٍ",
+      "ابن أبي مليكة",
+      "عائشة"
+     ],
+     "form": [
+      "raised",
+      "connected",
+      "extra_narrator"
+     ]
+    },
+    {
+     "version": "v3",
+     "carriers": [
+      "عبد الرزاق"
+     ],
+     "route": [
+      "عبد الرزاق",
+      "عبد الله بن عمرو بن علقمة",
+      "ابن أبي حسين",
+      "ابن أبي مليكة",
+      "عائشة"
+     ],
+     "form": [
+      "raised",
+      "connected",
+      "extra_narrator"
+     ]
+    },
+    {
+     "version": "v1",
+     "carriers": [],
+     "route": [
+      "عبد الله بن عمرو بن علقمة",
+      "عبد الله بن عمرو",
+      "ابن أبي حسين",
+      "ابن أبي مليكة",
+      "عائشة"
+     ],
+     "form": [
+      "raised",
+      "connected",
+      "extra_narrator"
+     ]
+    },
+    {
+     "version": "v2",
+     "carriers": [],
+     "route": [
+      "عبد الله بن عمرو",
+      "ابن أبي مليكة"
+     ],
+     "form": [
+      "raised",
+      "connected"
+     ]
+    }
+   ]
+  },
+  "dq:3841": {
+   "work": "daraqutni_ilal",
+   "citation": "[علل الدارقطني = العلل الواردة في الأحاديث النبوية (١٥/ ٦٩)](https://shamela.ws/book/9082/6184)",
+   "companion": "عائشة",
+   "link": "high",
+   "text_holds_report": false,
+   "group": 2408,
+   "text": "٣٨٤١- وسئل عن حديث الأسود، عن عائشة، قالت: تزوجني رسول الله صلى الله عليه وسلم حين أتاه جبريل بصورتي، فقال: هذه زوجتك.\nفقال: يرويه ابن عيينة، واختلف عنه؛\nفقيل: عن ابن عيينة، عن مسعر، عن عبد الرحمن بن الأسود، عن أبيه، عن عائشة.\nوذلك وهم من قائله.\nوالصواب: عن ابن عيينة، عَنْ أَبِي سَعْدٍ الْبَقَّالِ، عَنْ عَبْدِ الرَّحْمَنِ بن الأسود، عن أبيه، عن عائشة.",
+   "verdicts": [
+    {
+     "by": "daraqutni",
+     "outcome": "prefer",
+     "preferred": [
+      "v2"
+     ],
+     "rejected": [
+      "v1"
+     ],
+     "words": [
+      "وذلك وهم من قائله",
+      "والصواب: عن ابن عيينة، عَنْ أَبِي سَعْدٍ الْبَقَّالِ"
+     ],
+     "defects": [
+      "other_teacher"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "carriers": [],
+     "route": [
+      "مسعر",
+      "عبد الرحمن بن الأسود",
+      "أبيه",
+      "عائشة"
+     ],
+     "form": [
+      "raised",
+      "connected"
+     ]
+    },
+    {
+     "version": "v2",
+     "carriers": [],
+     "route": [
+      "أَبِي سَعْدٍ الْبَقَّالِ",
+      "عبد الرحمن بن الأسود",
+      "أبيه",
+      "عائشة"
+     ],
+     "form": [
+      "raised",
+      "connected"
+     ]
+    }
+   ]
+  },
+  "iah:2633": {
+   "work": "ibn_abi_hatim",
+   "citation": "[العلل لابن أبي حاتم ت الحميد (٦/ ٤١٧)](https://shamela.ws/book/1350/3769)",
+   "companion": "أَبِي سَعِيدٍ",
+   "link": "high",
+   "text_holds_report": false,
+   "group": 535,
+   "text": "٢٦٣٣ - وسألتُ (١) أَبِي عَنْ حديثٍ رَوَاهُ سَهْلُ بنُ تمَّام (٢) ،\nعَنْ عِمران القطَّان (٣) ، عَنْ قَتادة، عَنْ أَبِي نَضْرَة (٤) ، عَنْ أَبِي سَعِيدٍ (٥) ، عَنِ النبيِّ (ص) ؛ فِي المَهْدِيَّ (٦) ؟\nقَالَ أَبِي: رَوَاهُ سعيدُ بنُ بَشير (٧) ، عَنْ قَتادة، عَنْ أَبِي المُتَوكِّل (٨) ، عَنْ أَبِي سعيد، عن النبيِّ (ص) (٩) .\nقَالَ أَبِي: حديثُ أَبِي نَضْرَة (١) أشبهُ.",
+   "verdicts": [
+    {
+     "by": "abu_hatim",
+     "outcome": "prefer",
+     "preferred": [
+      "v1"
+     ],
+     "rejected": [
+      "v2"
+     ],
+     "words": [
+      "حديثُ أَبِي نَضْرَة (١) أشبهُ"
+     ],
+     "defects": [
+      "other_teacher"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "carriers": [
+      "عِمران القطَّان"
+     ],
+     "route": [
+      "أَبِي نَضْرَة",
+      "أَبِي سَعِيدٍ"
+     ],
+     "form": [
+      "raised",
+      "connected"
+     ]
+    },
+    {
+     "version": "v2",
+     "carriers": [
+      "سعيدُ بنُ بَشير"
+     ],
+     "route": [
+      "أَبِي المُتَوكِّل",
+      "أَبِي سَعِيدٍ"
+     ],
+     "form": [
+      "raised",
+      "connected"
+     ]
+    }
+   ]
+  },
+  "iah:2731": {
+   "work": "ibn_abi_hatim",
+   "citation": "[العلل لابن أبي حاتم ت الحميد (٦/ ٥٣٤)](https://shamela.ws/book/1350/3886)",
+   "companion": "عبد الله",
+   "link": "ambiguous",
+   "text_holds_report": false,
+   "group": 535,
+   "text": "٢٧٣١ - وسألتُ أَبِي عَنْ حديثٍ رَوَاهُ أَبُو حَفْص الصَّيْرَفي (٣) ؛ فَقَالَ: أَفَدتُّ عفَّانَ (٤) : حدَّثنا سُفيان (٥) ،\nعَنْ عَاصِمٍ (٦) ، عَنْ زِرٍّ (٧) ، عن عبد الله (٨) ، فِي المَهْدي، فحدَّثه بِهِ يَحْيَى بْنُ سَعِيدٍ، فَقَالَ: لَيْسَ كَذَا أُرِيدُ، فلقَّنه فتلقَّنه، ثُمّ قَالَ: مَا هَكَذَا حدَّثنا سُفيان، وَلَكِنْ لا بَأْسَ بِهِ؟\nقَالَ أَبِي: مَا أخوفَني أَنْ يَكُونَ أَبُو حَفْص غَلِطَ، لَيْسَ هَذَا كلامَ\nيَحْيَى، لَمْ يَكُنْ يَحْيَى مِنَ الرِّجَالِ الَّذِي يقولُ (١) : لا بأسَ بِمِثْلِ هَذَا، لا أَدْرِي مِنْ أَيْنَ جَاءَ بِهِ أَبُو حَفْص؟!",
+   "verdicts": [
+    {
+     "by": "abu_hatim",
+     "outcome": "whole",
+     "preferred": [],
+     "rejected": [],
+     "words": [
+      "مَا أخوفَني أَنْ يَكُونَ أَبُو حَفْص غَلِط"
+     ],
+     "defects": [
+      "other"
+     ]
+    }
+   ],
+   "versions": []
+  },
+  "iah:2733": {
+   "work": "ibn_abi_hatim",
+   "citation": "[العلل لابن أبي حاتم ت الحميد (٦/ ٥٣٦)](https://shamela.ws/book/1350/3888)",
+   "companion": "أُمِّ سَلَمة",
+   "link": "high",
+   "text_holds_report": false,
+   "group": 535,
+   "text": "٢٧٣٣ - وسألتُ (٣) أَبِي عَنْ حديثٍ رَوَاهُ سَهْل بْنُ تمَّام (٤) ، عَنْ عِمران (٥) ، عَنْ قَتَادَةَ، عَنْ عبد الله بْنِ الْحَارِثِ، عَنْ أُمِّ سَلَمة، عن النبيِّ (ص) ؛ فِي المَهْدي (٦) ؟\nقَالَ أَبِي: أسقَطَ (٧) مِنَ الإِسْنَادِ رَجُلا؛ رَوَاهُ (٨) عفَّان (٩) ، عن\nعِمران، عَنْ قَتَادَةَ، عَنْ أَبِي الخليل (١) ، عن عبد الله بْنِ الْحَارِثِ، عَنْ أُمِّ سَلَمة، عن النبيِّ (ص) ؛ وَهُوَ الصَّحيحُ (٢) .",
+   "verdicts": [
+    {
+     "by": "abu_hatim",
+     "outcome": "prefer",
+     "preferred": [
+      "v2"
+     ],
+     "rejected": [
+      "v1"
+     ],
+     "words": [
+      "أسقَطَ (٧) مِنَ الإِسْنَادِ رَجُلا",
+      "هُوَ الصَّحيح",
+      "وَهُوَ الصَّحيحُ"
+     ],
+     "defects": [
+      "extra_narrator"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "carriers": [
+      "سَهْل بْنُ تمَّام"
+     ],
+     "route": [
+      "قَتَادَة",
+      "عبد الله بْنِ الْحَارِث",
+      "أُمِّ سَلَمة"
+     ],
+     "form": [
+      "raised",
+      "connected"
+     ]
+    },
+    {
+     "version": "v2",
+     "carriers": [
+      "عفَّان"
+     ],
+     "route": [
+      "قَتَادَة",
+      "أَبِي الخليل",
+      "عبد الله بْنِ الْحَارِث",
+      "أُمِّ سَلَمة"
+     ],
+     "form": [
+      "raised",
+      "connected",
+      "extra_narrator"
+     ]
+    }
+   ]
+  },
+  "iah:2783": {
+   "work": "ibn_abi_hatim",
+   "citation": "[العلل لابن أبي حاتم ت الحميد (٦/ ٥٨٥)](https://shamela.ws/book/1350/3937)",
+   "companion": "أَبِي سعيد",
+   "link": "high",
+   "text_holds_report": false,
+   "group": 535,
+   "text": "٢٧٨٣ - وسألتُ (١) أَبِي عَنْ حديثٍ رَوَاهُ سَهْلُ بنُ تمَّام ٍ، عَنْ عِمران القطَّان، عَنْ قَتَادَةَ، عَنْ أَبِي نَضْرَة، عَنْ أَبِي سعيد، عن النبيِّ (ص) ؛ فِي المَهْديِّ؟\nفَقَالَ (٢) أَبِي: رَوَاهُ سَعِيدُ بْنُ بَشير، عَنْ قَتَادَةَ، عَنْ أَبِي المُتَوكِّل، عَنْ أَبِي سعيد، عن النبيِّ (ص) .\nقَالَ أَبِي: حديثُ أَبِي نَضْرَة أشبهُ.",
+   "verdicts": [
+    {
+     "by": "abu_hatim",
+     "outcome": "prefer",
+     "preferred": [
+      "v1"
+     ],
+     "rejected": [
+      "v2"
+     ],
+     "words": [
+      "حديثُ أَبِي نَضْرَة أشبهُ"
+     ],
+     "defects": [
+      "other_teacher"
+     ]
+    }
+   ],
+   "versions": [
+    {
+     "version": "v1",
+     "carriers": [
+      "عِمران القطَّان"
+     ],
+     "route": [
+      "أَبِي نَضْرَة",
+      "أَبِي سعيد"
+     ],
+     "form": [
+      "raised",
+      "connected"
+     ]
+    },
+    {
+     "version": "v2",
+     "carriers": [
+      "سَعِيدُ بْنُ بَشير"
+     ],
+     "route": [
+      "أَبِي المُتَوكِّل",
+      "أَبِي سعيد"
+     ],
+     "form": [
+      "raised",
+      "connected"
+     ]
+    }
+   ]
+  }
+ },
+ "dictionary": {
+  "entries": [
+   {
+    "about": "هشام بن عروة",
+    "text": "وَقَال يعقوب بن شَيْبَة (٦) : ثبت، ثقة، لم ينكر عليه شيء إلا بعدما صار إِلَى العراق فإنه انبسط فِي الرواية عَن أبيه (٧) ، فأنكر ذلك عليه أهل بلده، والذي يرى أن هشاما يسهل لأهل العراق أنه كان لا يحدث عَن أبيه إلا بما سمعه منه فكان تسهله أنه أرسل عَن أبيه مما كان يسمعه من غير أبيه عَن أبيه.",
+    "citation": "تهذيب الكمال في أسماء الرجال (٣٠/ ٢٣٨)"
+   },
+   {
+    "about": "هشام بن عروة",
+    "text": "وَقَال علي ابن المديني (١) : قال يحيى بن سَعِيد: قال هشام ابن عروة: جلست فِي مجلس فيه مجمع من قريش فحدثت بحديث فأنكره علي بعضهم، فقلت: أنا سمعته من أبي، فممن سمعته أنت؟ فلم يكن عنده حجة. قال يحيى: رأيت مالك بن أنس فِي النوم فسألته عَنْ هشام بن عروة، فَقَالَ: أما ما حدث به وهو عندنا فهو - أي كأنه يصححه، وما حدث به بعدما خرج\nمن عندنا، فكأنه يوهنه.",
+    "citation": "تهذيب الكمال في أسماء الرجال (٣٠/ ٢٣٨)"
+   },
+   {
+    "about": "هشام بن عروة",
+    "text": "وَقَال عَبْد الرَّحْمَنِ بْن يُوسُف بن خراش (١) : كان مالك لا يرضاه، وكان هشام صدوقا تدخل أخباره فِي الصحيح. بلغني أن مالكا نقم عليه حديثه لأهل العراق، قدم الكوفة ثلاث مرات، قدمة كان يقول: حَدَّثني أبي، قال سمعت عائشة، وقدم الثانية فكان يقول: أَخْبَرَنِي أبي عَنْ عائشة، وقدم الثالثة فكان يقول: أبي عَنْ عائشة. سمع منه بأخرة وكيع، وابن نمير، ومحاضر.",
+    "citation": "تهذيب الكمال في أسماء الرجال (٣٠/ ٢٣٩)"
+   },
+   {
+    "about": "هشام بن عروة",
+    "text": "وَقَال أَبُو نعيم (٣) ، وأَبُو موسى مُحَمَّد بْن المثنى (٤) : مات سنة خمس وأربعين ومئة.\nوَقَال عَبد اللَّهِ بْن داود الخريبي (٥) ، والهيثم بن عدي (٦) ، وعبدة ابن سُلَيْمان (٧) ، وخليفة بن خياط (٨) ، والزبير بن بكار (٩) : مات سنة ست وأربعين ومئة.\nقال الهيثم: ببغداد.\nوَقَال الزبير: بمدينة السلام عند أمير المؤمنين أبي جعفر المنصور فِي صحابته.",
+    "citation": "تهذيب الكمال في أسماء الرجال (٣٠/ ٢٤٠)"
+   }
+  ]
+ },
+ "wording": {
+  "signatures": {
+   "363000": "6/9",
+   "363200": "6/9",
+   "476300": "6/9",
+   "476400": "6/9",
+   "478600": "6/9",
+   "958600": "6/9",
+   "958700": "6/9",
+   "1813600": "7/6/9",
+   "2060900": "7/6/9",
+   "2061000": "9",
+   "2413600": "7/9",
+   "2413700": "9",
+   "2413800": "9/18",
+   "2425700": "6/9",
+   "2425800": "6/9",
+   "2847100": "6/9",
+   "2847200": "7/9/18",
+   "3313500": "6/9",
+   "5977500": "9/18",
+   "6047900": "6/9",
+   "6137100": "6/9",
+   "6197700": "7/9",
+   "7329200": "6/9",
+   "7331100": "6/9",
+   "8043100": "7/9/18",
+   "8043200": "6/9/10",
+   "8043300": "10/9",
+   "8045100": "9/7",
+   "8599700": "6/9",
+   "8600000": "7/9",
+   "8600100": "6/9",
+   "8600200": "7/9",
+   "8600300": "7",
+   "8600400": "7/18",
+   "9257800": "6/9",
+   "9257900": "6/9",
+   "10402000": "7/9",
+   "10402100": "9/18",
+   "10402200": "9",
+   "10402300": "6/9",
+   "10421300": "6/9",
+   "10421500": "6/9",
+   "11072200": "6/9",
+   "11373900": "6/9",
+   "11948200": "6/9/18",
+   "13303800": "6/9",
+   "13320200": "6/9",
+   "13379000": "6/9",
+   "13972500": "6/9",
+   "13972600": "6/9",
+   "14903900": "6/9",
+   "15143400": "6/7/9",
+   "15339100": "6/9",
+   "15339200": "6/9",
+   "15379700": "6/9",
+   "15386600": "6/9",
+   "15413800": "6/18",
+   "15437100": "6/9",
+   "15517100": "6/7/9",
+   "16001700": "7/9",
+   "16046800": "7/9",
+   "17277400": "7/9",
+   "17284700": "6/9",
+   "17307400": "6/9",
+   "18300100": "9/7",
+   "19241500": "7/9",
+   "19243700": "6/9",
+   "20243600": "6/9/18",
+   "20264100": "6/9/18",
+   "20351600": "7/9",
+   "20351700": "7/9",
+   "20822900": "6/9",
+   "21954000": "6/9/18",
+   "24141800": "9/18",
+   "26139000": "9/18",
+   "26145200": "6/9",
+   "26147300": "6/9",
+   "27107600": "6/9",
+   "27612500": "6/9/18",
+   "28884100": "6/9/18",
+   "29731600": "6/9/18",
+   "29731700": "7/6/9",
+   "29732100": "7/9",
+   "29732200": "7/9",
+   "29732300": "6/9",
+   "29732400": "6/9",
+   "29732500": "6/9",
+   "29732600": "6/9",
+   "29732700": "7/9/18",
+   "29732800": "6/9",
+   "29732900": "9",
+   "29733000": "7/9",
+   "29733100": "9",
+   "29733200": "9",
+   "29733300": "6",
+   "29733700": "6/9",
+   "29734400": "6/9",
+   "31106200": "7",
+   "31152000": "6/9",
+   "32792600": "7/9",
+   "35617400": "7/9",
+   "35617500": "9/18",
+   "35617600": "7/6",
+   "38505400": "6/7/9",
+   "38520100": "7/9",
+   "41635100": "6/9",
+   "42439300": "6/9",
+   "51496100": "7/6/9",
+   "51496300": "6/9/18",
+   "52992900": "6",
+   "52993200": "10/6/9",
+   "52993400": "6/9",
+   "52993800": "6/9",
+   "52994100": "7/9/18",
+   "52994200": "6/7/9",
+   "52994300": "9/18",
+   "52994400": "6/9/18",
+   "52994600": "7/9",
+   "52994800": "6/9",
+   "52994900": "7/9",
+   "52995000": "6/9/18",
+   "52995100": "9/7",
+   "52995400": "6/9/18",
+   "54087200": "6/9",
+   "54087300": "9/18",
+   "54088000": "6/9/18/7",
+   "54526800": "9/18",
+   "54881600": "6",
+   "54881700": "6/9",
+   "54881900": "6/7/9",
+   "54884500": "7/9",
+   "55054100": "9/7",
+   "55089000": "6/9",
+   "55089100": "6/9",
+   "55991200": "6",
+   "56094800": "6/9",
+   "56883100": "6/9",
+   "57017300": "6/7",
+   "57743300": "6",
+   "65459600": "6/7/9",
+   "65482900": "9",
+   "66962100": "6/9/18",
+   "67565100": "9",
+   "68154500": "7/9",
+   "69416500": "9"
+  },
+  "by_line": [
+   {
+    "line": "hub",
+    "via": 5816,
+    "ages": {
+     "6/9": 5
+    }
+   },
+   {
+    "line": "hub",
+    "via": 2484,
+    "ages": {
+     "6/9": 10,
+     "7/6/9": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 3443,
+    "ages": {
+     "6/9": 2,
+     "6/7/9": 2,
+     "7/9": 7
+    }
+   },
+   {
+    "line": "hub",
+    "via": 8186,
+    "ages": {
+     "6/9": 3
+    }
+   },
+   {
+    "line": "hub",
+    "via": 3436,
+    "ages": {
+     "6/9": 7
+    }
+   },
+   {
+    "line": "hub",
+    "via": 5288,
+    "ages": {
+     "6/9": 9
+    }
+   },
+   {
+    "line": "hub",
+    "via": 6936,
+    "ages": {
+     "6/9": 3
+    }
+   },
+   {
+    "line": "hub",
+    "via": 2491,
+    "ages": {
+     "7/6/9": 1,
+     "7/9": 3,
+     "6/9": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 2492,
+    "ages": {
+     "7/6/9": 3,
+     "9": 2,
+     "7/9": 2,
+     "6/7/9": 3,
+     "7/6": 1,
+     "6/9": 1,
+     "6/7": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 2151,
+    "ages": {
+     "7/9": 4
+    }
+   },
+   {
+    "line": "other",
+    "via": 4110,
+    "ages": {
+     "9": 5,
+     "7/9": 1,
+     "6/9/18/7": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 1146,
+    "ages": {
+     "9/18": 8,
+     "7": 1,
+     "7/18": 1,
+     "6/18": 1,
+     "6/9": 1,
+     "7/9/18": 1,
+     "6/9/18": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 4903,
+    "ages": {
+     "6/9": 4,
+     "6": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": -42825002,
+    "ages": {
+     "7/9/18": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 4264,
+    "ages": {
+     "6/9": 3,
+     "7/9": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 8290,
+    "ages": {
+     "6/9": 6,
+     "6": 3
+    }
+   },
+   {
+    "line": "other",
+    "via": 8403,
+    "ages": {
+     "7/9/18": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 5094,
+    "ages": {
+     "6/9/10": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 30276,
+    "ages": {
+     "10/9": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 4867,
+    "ages": {
+     "9/7": 2,
+     "7/9": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": -139815002,
+    "ages": {
+     "6/9": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 1022,
+    "ages": {
+     "6/9": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 8606,
+    "ages": {
+     "6/9/18": 3
+    }
+   },
+   {
+    "line": "hub",
+    "via": 3358,
+    "ages": {
+     "6/9": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 8160,
+    "ages": {
+     "6/9": 1,
+     "6/7/9": 1,
+     "9": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 4932,
+    "ages": {
+     "6/9": 2
+    }
+   },
+   {
+    "line": "hub",
+    "via": 2122,
+    "ages": {
+     "7/9": 2
+    }
+   },
+   {
+    "line": "other",
+    "via": 2063,
+    "ages": {
+     "6/9/18": 2
+    }
+   },
+   {
+    "line": "other",
+    "via": 5594,
+    "ages": {
+     "6/9/18": 2
+    }
+   },
+   {
+    "line": "other",
+    "via": -291280002,
+    "ages": {
+     "6/9/18": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 6458,
+    "ages": {
+     "6/9/18": 1,
+     "6": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 23166,
+    "ages": {
+     "6/9": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 1598,
+    "ages": {
+     "6/9": 3
+    }
+   },
+   {
+    "line": "other",
+    "via": 122,
+    "ages": {
+     "6/9": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 33333,
+    "ages": {
+     "7": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 6058,
+    "ages": {
+     "10/6/9": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": -456654002,
+    "ages": {
+     "7/9/18": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": -456657002,
+    "ages": {
+     "6/9/18": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 7272,
+    "ages": {
+     "6/9/18": 1,
+     "9/7": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 7633,
+    "ages": {
+     "9/7": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 7225,
+    "ages": {
+     "9/18": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 5048,
+    "ages": {
+     "9/7": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 18,
+    "ages": {
+     "6/9": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 1841,
+    "ages": {
+     "6": 1
+    }
+   },
+   {
+    "line": "hub",
+    "via": 33880,
+    "ages": {
+     "6/9": 1
+    }
+   },
+   {
+    "line": "other",
+    "via": 1272,
+    "ages": {
+     "9": 1
+    }
+   }
+  ],
+  "forms": [
+   {
+    "form": "6/9",
+    "at": [
+     "هشام بن عروة",
+     "محمد بن عمرو",
+     "إسرائيل بن يونس"
+    ],
+    "note": "Hišām at times, then Muḥammad b. ʿAmr, Isrāʾīl, Muḥammad b. al-Ḥasan, al-Ḥajjāj b. Abī Manīʿ and others"
+   },
+   {
+    "form": "7/9",
+    "at": [
+     "هشام بن عروة",
+     "إسماعيل بن أبي خالد"
+    ],
+    "note": "Hišām at times, then Ismāʿīl"
+   },
+   {
+    "form": "9/7",
+    "at": [
+     "معمر"
+    ],
+    "note": "Maʿmar according to Ibn Saʿd"
+   },
+   {
+    "form": "9",
+    "at": [
+     "سليمان الأعمش",
+     "عبثر بن القاسم"
+    ],
+    "note": "al-Aʿmaš, then ʿAbṯar"
+   },
+   {
+    "form": "18",
+    "at": [
+     "إسرائيل بن يونس",
+     "سليمان الأعمش"
+    ],
+    "note": "Isrāʾīl's and al-Aʿmaš's versions; an anonymous addition beside one of Hišām's (ch. 2 list)"
+   },
+   {
+    "form": "10",
+    "at": [],
+    "note": "super-rare and late"
+   }
+  ],
+  "figures": [
+   {
+    "figure": "هشام بن عروة",
+    "ids": [
+     8055
+    ],
+    "forms": [
+     "6/9",
+     "7/9"
+    ],
+    "ours": {
+     "6/9": 45,
+     "7/6/9": 4,
+     "9": 3,
+     "7/9": 19,
+     "6/9/10": 1,
+     "6/9/18": 3,
+     "6/7/9": 6,
+     "7": 1,
+     "7/6": 1,
+     "9/7": 1,
+     "6/7": 1
+    }
+   },
+   {
+    "figure": "محمد بن عمرو",
+    "ids": [
+     7225
+    ],
+    "forms": [
+     "6/9"
+    ],
+    "ours": {
+     "6/9": 6,
+     "6": 3,
+     "9/18": 1
+    }
+   },
+   {
+    "figure": "إسرائيل بن يونس",
+    "ids": [
+     982
+    ],
+    "forms": [
+     "6/9",
+     "18"
+    ],
+    "ours": {
+     "7/9/18": 1,
+     "6/9": 1,
+     "6/9/18": 2,
+     "6/9/18/7": 1
+    }
+   },
+   {
+    "figure": "إسماعيل بن أبي خالد",
+    "ids": [
+     989
+    ],
+    "forms": [
+     "7/9"
+    ],
+    "ours": {
+     "9/7": 3,
+     "7/9": 1
+    }
+   },
+   {
+    "figure": "معمر",
+    "ids": [
+     7633
+    ],
+    "forms": [
+     "9/7"
+    ],
+    "ours": {
+     "6/9/18": 1,
+     "9/7": 1
+    }
+   },
+   {
+    "figure": "سليمان الأعمش",
+    "ids": [
+     3629
+    ],
+    "forms": [
+     "9",
+     "18"
+    ],
+    "ours": {
+     "9/18": 8,
+     "7": 1,
+     "7/18": 1,
+     "6/18": 1,
+     "7/9/18": 1,
+     "6/9/18": 1
+    }
+   },
+   {
+    "figure": "عبثر بن القاسم",
+    "ids": [
+     4189
+    ],
+    "forms": [
+     "9"
+    ],
+    "ours": {
+     "9": 3
+    }
+   }
+  ]
+ },
+ "pending": {}
+}

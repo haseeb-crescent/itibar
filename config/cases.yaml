@@ -1,0 +1,102 @@
+# Worked cases: one hadith, a published study or classical account against every layer of itibar (docs: reports/cases/;
+# DECISIONS D218-). Committed with the borrowing measure, before the measure ran on any case.
+
+# ---------------------------------------------------------------- borrowing per report (D220; itibar.cases.borrow)
+#
+# For a route the study calls a dive (it reaches the hub's teacher or someone above him without passing through the
+# hub), each of its versions is scored with round 2's instrument (3b round 2: the tellingness weights, config/
+# wording2.yaml `telling`; its similarity and its per-version mismatch score):
+#
+#   D_hub          round 2's per-version mismatch score (core.diagnostic_scores, D162) at the point where the version
+#                  meets the hub's versions, the hub's versions taken as one branch: the weight of the hub branch's
+#                  diagnostic readings the version holds minus that of its own line's (config/wording.yaml
+#                  diag_purity). The instrument's flag is D_hub >= m3 (config/wording2.yaml `thresholds`).
+#   delta          mean similarity to the hub's versions minus mean similarity to the other lines' versions (round 2's
+#                  cross-family similarity S6; pairs from one compiler left out; each pair weighed 1/k x 1/k as in
+#                  round 2's nesting test). The other lines: every version of the text cluster that does not pass
+#                  through the hub and is not on the route's own line (its path down to one narrator below the point
+#                  where it meets the hub's versions).
+#   delta_nearest  the same with the nearest version on each side (a borrower copies one version).
+#
+# The reference distributions (borrowing.json), from the corpus with the cases' meaning groups left out:
+#   dive      reports whose common link (network, unit K) is below the companion: hub = the common link(s); routes =
+#             the report's versions that miss them (what the network calls dives).
+#   non_dive  reports whose common link is the companion: hub = the narrator below the companion through whom the
+#             most of the report's versions pass among those whose versions branch below him (ties: the shallower,
+#             then the smaller id); routes = the report's versions that miss him (independent lines from the
+#             companion, by the network's account).
+#   Each report weighs one in the quantiles (a version 1/n of its report's n routes).
+#
+# The reading rule was chosen on the bench (the round-2 bench's main world: its 120 planted dives, the two narrators
+# each skips as its hub; its honest traditions' reports under the non-dive hub rule) before the measure ran on any
+# case: among the candidates below, the one with the largest difference between the share of planted dives (with
+# evidence) and the share of honest routes that it reads as borrowed (route rule below), ties to the simpler. The
+# flag alone won (0.622 against 0.313); no form of delta added to it, so delta is placed against the corpus
+# distributions and enters no reading. Every candidate's rates are in reports/cases/borrowing.json.
+borrowing:
+  candidates:
+    flag: "D_hub >= m3"
+    flag_or_delta_p95: "D_hub >= m3, or delta above the non-dives' 0.95 quantile"
+    flag_or_nearest_p95: "D_hub >= m3, or delta_nearest above the non-dives' 0.95 quantile"
+    flag_or_nearest_p90: "D_hub >= m3, or delta_nearest above the non-dives' 0.90 quantile"
+    flag_or_nearest_p75: "D_hub >= m3, or delta_nearest above the non-dives' 0.75 quantile"
+    flag_and_nearest_p75: "D_hub >= m3 and delta_nearest above the non-dives' 0.75 quantile"
+    flag_and_nearest_p50: "D_hub >= m3 and delta_nearest above the non-dives' median"
+    nearest_p75: "delta_nearest above the non-dives' 0.75 quantile"
+    nearest_p90: "delta_nearest above the non-dives' 0.90 quantile"
+    nearest_p95: "delta_nearest above the non-dives' 0.95 quantile"
+  chosen: flag
+  version_rule:
+    looks_borrowed: "D_hub >= m3"
+    no_sign: "D_hub < m3"
+    no_reading: "the version has no branch of its own where it meets the hub's versions (no D_hub)"
+  route_rule: >-
+    a route reads as most of its scored versions do (looks_borrowed or no_sign); an even split reads as split; a route
+    with no scored version has no reading
+  # The asymmetry, stated beside every result.
+  reading: >-
+    A dive that looks borrowed supports the scholar; a dive that does not look borrowed does not refute him. On the
+    round-2 bench the instrument found about a third of the planted dives (gate 4), and this rule reads as borrowed
+    about three in five planted dives that have evidence but also about three in ten honest routes that bypass a
+    hub: a flag is weak support (about twice as likely under a dive), and no flag clears nothing.
+  bench_world: bench/wording2/main
+
+# ---------------------------------------------------------------- the case machinery (D221; itibar.cases.case)
+case:
+  # The report. A study's meaning groups (T7's, by its phrases) can hold other hadiths: for the marital age, group 535
+  # is the Mahdī's reign («سبع سنين او تسع سنين»), 2408 the dream of the silk, 2431 the dolls. T7 reads whole groups and
+  # stays so; the case's own measures (its chains, routes, borrowing, words, dates, places, companions) read the
+  # versions that carry the report: words holding one of `any` and, where `and_any` is given, one of those too, in
+  # normal form; and a version whose text refers to another's («مثله», «بإسناده», no text of its own: texts.parquet
+  # ref_target, resolved) carries what that one carries. Fixed after the first runs showed the other hadiths (D221).
+  report:
+    little_2022:
+      any: [ست سنين, سبع سنين, تسع سنين, بنت ست, بنت سبع, بنت تسع, ابنه ست, ابنه سبع, ابنه تسع]
+      and_any: [تزوج, نكح, بني بها, بني بي, دخل بها, دخل بي, زفت, ادخلت, اهديت, عاءشه]
+    classical_innama:
+      any: [الاعمال بالنيات, الاعمال بالنيه, العمل بالنيه, لكل امرء ما نوي, لامرء ما نوي]
+    classical_man_kadhaba:
+      any: [كذب علي, فليتبوا مقعده, يقل علي ما لم, تقول علي ما لم, قال علي ما لم]
+  # The words for the ages a text gives, in the comparison text's normal form (itibar.text.normalize); a leading
+  # و, ف, ب or ل is stripped before the match. Eighteen is two words.
+  numbers:
+    "6": [ست, سته]
+    "7": [سبع, سبعه]
+    "9": [تسع, تسعه]
+    "10": [عشر, عشره]
+    "18": {first: [ثمان, ثماني, ثمانيه], then: [عشره, عشر]}
+  # Regions for the residences (rawis.iqama and rawis.death_place) and the place nisbas (rawis.nasab), in normal
+  # form; a place in none of them is "other".
+  regions:
+    iraq: [العراق, الكوفه, البصره, بغداد, واسط, المداءن, الانبار, الموصل, الحيره, سامراء, الكوفي, البصري, البغدادي,
+           الواسطي, المداءني, الموصلي]
+    hijaz: [المدينه, مكه, الحجاز, الطاءف, اليمامه, المدني, المديني, المكي, الحجازي, الطاءفي]
+    sham: [الشام, دمشق, حمص, فلسطين, الرمله, عسقلان, بيت المقدس, حلب, الجزيره, الرقه, قنسرين, الشامي, الدمشقي,
+           الحمصي, الرملي, الجزري, الرقي]
+    egypt: [مصر, الاسكندريه, المصري]
+    east: [خراسان, مرو, نيسابور, بلخ, الري, بخاري, سمرقند, اصبهان, اصفهان, هراه, جرجان, همذان, قزوين, نسا, الخراساني,
+           المروزي, النيسابوري, البلخي, الرازي, السمرقندي, الاصبهاني, الهروي, الجرجاني]
+    yemen: [اليمن, صنعاء, اليماني, الصنعاني]
+  # The tree: at most this many narrators drawn (the hub, our common links and the dives' figures always), the rest
+  # in the edge list beside the case data.
+  tree_nodes: 45
