@@ -396,3 +396,7 @@ td.n { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; 
 .finding-figure img { width: 100%; max-width: 40rem; height: auto; }
 .checksum { overflow-wrap: anywhere; }
 #evidence-rows pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 450px) {
+  .site-header nav { gap: .55rem .7rem; font-size: .875rem; }
+}

@@ -196,6 +196,6 @@
   <p><a class=button href=record.json.gz data-download-record>Download this report’s record (JSON)</a> <span class=quiet>Every stored field and receipt, as in <code>out/records.parquet</code>.</span></p>
 </section>
 {% endif %}
-{% if lazy %}<div data-sections></div>{% endif %}
+{% if lazy %}{% include 'sections.html' %}{% endif %}
 </article>
 {% endblock %}

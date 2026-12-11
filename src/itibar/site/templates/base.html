@@ -10,7 +10,7 @@
 {% if not lazy %}<script type=module src="{{ root }}assets/glossary.js"></script>{% endif %}
 {% block head %}{% endblock %}
 </head>
-<body data-root="{{ root }}"{% if lazy %} data-reader{% endif %}>
+<body data-root="{{ root }}"{% if show_findings %} data-pinned{% endif %}>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header">
   <div class="shell header-inner">

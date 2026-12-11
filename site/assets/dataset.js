@@ -126,3 +126,11 @@ export function rowLink(name, key, row) {
   if (row !== undefined) query.set("row", row);
   return `${root}evidence/?${query}`;
 }
+
+
+export async function navigationAsset(path) {
+  const { base } = await dataset();
+  const keys = await cached("navigation-keys", () => json(`${base}site/navigation-keys.json`));
+  if (!Object.hasOwn(keys, path)) throw new Error(`Unknown navigation shard ${path}`);
+  return reader("navigation-reader", keys[path]);
+}

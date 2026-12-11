@@ -12,7 +12,14 @@ button?.addEventListener("click", async () => {
   button.disabled = true;
   status.textContent = "Loading…";
   try {
-    const rows = await readJson(`./list/${next}.json.gz`);
+    const filename = `list/${next}.json.gz`;
+    const rows = document.body.hasAttribute("data-pinned")
+      ? await import("./dataset.js").then(({ navigationAsset }) => {
+          const url = new URL(filename, location.href);
+          const base = new URL(root, location.href);
+          return navigationAsset(url.pathname.slice(base.pathname.length));
+        })
+      : await readJson(filename);
     for (const [gid, title, opening, lines, grade] of rows) {
       const item = el("li", "", "result");
       const heading = el("h3");

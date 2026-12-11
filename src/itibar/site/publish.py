@@ -20,7 +20,7 @@ from itibar import paths
 from itibar.site import dataset
 from itibar.site.features import stage_sections
 from itibar.site.findings import table as findings_table
-from itibar.site.presentation import Presentation
+from itibar.site.presentation import Presentation, split_navigation
 from itibar.site.repack import index, repack
 
 BUCKETS = {"network", "text", "wording", "wording2", "critics", "stages", "identity",
@@ -210,7 +210,7 @@ def package(dest, *, fixture=False):
     config = dataset.settings()
     registered = dataset.declarations()
     declared_buckets = {section["file"].split("/")[0] for sections in registered.values()
-                        for section in sections if "/" in section["file"]}
+                        for section in sections if "/" in section["file"]} - {"site", "translations", "publish"}
     sources = dict(entries(out, declared_buckets))
     try:
         source_head = subprocess.check_output(
@@ -267,6 +267,7 @@ def package(dest, *, fixture=False):
             build(Path(tmp) / "navigation", publication=publication)
         finally:
             publication.close()
+        split_navigation(release)
         stage_sections(release, paths.PARQUET_DIR)
         findings_table(release)
         for sections in registered.values():
@@ -276,6 +277,12 @@ def package(dest, *, fixture=False):
                     if fixture:
                         continue
                     raise ValueError(f"Missing declared section file: {file}")
+                if not (release / file).with_suffix(".index.json").is_file():
+                    raise ValueError(f"Section {section['id']} needs a key index for {file}")
+                columns = pq.ParquetFile(release / file).schema_arrow.names
+                expected = {section["key"], *(column["field"] for column in section.get("columns", []))}
+                if missing := expected - set(columns):
+                    raise ValueError(f"Section {section['id']} names missing columns {sorted(missing)}")
         runtime = {"sections": {kind: [s for s in sections if (release / s["file"]).is_file()]
                                 for kind, sections in registered.items()},
                    "files": {p.relative_to(release).as_posix().replace(".index.json", ".parquet"):

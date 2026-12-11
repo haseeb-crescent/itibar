@@ -343,18 +343,25 @@ for (const target of page.querySelectorAll("[data-evidence]")) {
 const sections = page.querySelector("[data-sections]");
 function addDeclarations(definitions) {
   for (const definition of definitions || []) {
-    if (!/^[a-z][a-z0-9-]*$/.test(definition.id) || document.getElementById(definition.id)) continue;
-    const region = el("section", "", "page-section");
-    region.id = definition.id;
-    const heading = el("h2", definition.title);
-    heading.append(" ", arabic(definition.arabic));
+    if (!/^[a-z][a-z0-9-]*$/.test(definition.id)) continue;
+    let region = document.getElementById(definition.id);
+    if (!region) {
+      region = el("section", "", "page-section");
+      region.id = definition.id;
+      const heading = el("h2", definition.title);
+      heading.append(" ", arabic(definition.arabic));
+      const content = el("div");
+      content.dataset.sectionContent = "";
+      region.append(heading, content);
+      sections.append(region);
+    }
+    const body = region.querySelector("[data-section-content]");
+    if (!body || !sections.contains(region) || loaders.has(body)) continue;
     const terms = paragraph("", "quiet");
     for (const [id, label] of Object.entries(definition.glossary)) {
       terms.append(link(`${root}glossary/#${id}`, label), " ");
     }
-    const body = el("div");
-    region.append(heading, terms, body);
-    sections.append(region);
+    if (terms.childNodes.length) body.before(terms);
     mount(body, async () => {
       const rows = await lookup(definition.file, key);
       return element => renderSection(element, rows, definition, key);

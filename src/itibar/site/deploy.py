@@ -6,6 +6,7 @@ import json
 import re
 import shutil
 import tempfile
+from collections import defaultdict
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -44,6 +45,7 @@ def build(dest, local=None):
             raise ValueError(f"Checksum mismatch for {name}")
         return path
 
+    runtime = dataset.load_json(verified("site/runtime.json"))
     dest = dest.resolve()
     if dest.exists() and any(dest.iterdir()) and not (dest / ".nojekyll").is_file():
         raise ValueError(f"{dest} contains files and is not an itibar build directory")
@@ -61,7 +63,10 @@ def build(dest, local=None):
                     continue
                 path = staging / dataset.safe_path(row["path"])
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(row["content"])
+                content = row["content"]
+                if path.suffix == ".html" and b"data-pinned" not in content:
+                    content = content.replace(b"<body ", b"<body data-pinned ", 1)
+                path.write_bytes(content)
 
         shell_count = 0
         for batch in pq.ParquetFile(verified("site/shells.parquet")).iter_batches(batch_size=512):
@@ -74,16 +79,39 @@ def build(dest, local=None):
                 if template == "report.html":
                     summary = context["glance"]
                     summary["sentences"] = summary.get("shell_sentences", summary["sentences"])
-                renderer.page(route, template, row["title"], lazy=True, **context)
+                kind = template.removesuffix(".html")
+                renderer.page(route, template, row["title"], lazy=True, declared=runtime["sections"].get(kind, []), **context)
                 shell_count += 1
 
         remote = f"https://huggingface.co/datasets/{config['dataset']}"
-        revision_label = revision or "Local release preview"
+        revision_label = "Local release preview" if local is not None else revision
         file_url = f"{remote}/resolve/{revision}" if revision else f"{remote}/resolve/main"
+        core = []
+        collections = defaultdict(list)
+        for item in manifest["files"]:
+            name = item["file"]
+            if not name.endswith((".parquet", ".jsonl", ".json")) or name.endswith(".index.json"):
+                continue
+            if "/" in name:
+                collections[name.split("/")[0]].append(item)
+            else:
+                core.append(item)
+        labels = {"wording2": "Wording, round two", "identity_audit": "Identity audit",
+                  "audit_external": "Al-Mizzī audit", "ilal": "Critics’ case files",
+                  "site": "Site evidence and navigation"}
+        menu = []
+        for category, files in sorted(collections.items()):
+            dataset.safe_path(category)
+            label = labels.get(category, category.capitalize())
+            menu.append((category, label, len(files)))
+            page_size = 150
+            total_pages = (len(files) + page_size - 1) // page_size
+            for i, start in enumerate(range(0, len(files), page_size), 1):
+                renderer.page(f"downloads/files/{category}/{i}", "dataset_files.html", label,
+                              revision=revision_label, file_url=file_url, files=files[start:start + page_size],
+                              category=category, current=i, pages=total_pages)
         renderer.page("downloads", "dataset.html", "Dataset", repo_url=remote, file_url=file_url,
-                      revision=revision_label, manifest=manifest,
-                      files=[f for f in manifest["files"] if f["file"].endswith((".parquet", ".jsonl", ".json"))
-                             and not f["file"].endswith(".index.json")])
+                      revision=revision_label, manifest=manifest, files=core, collections=menu)
         renderer.page("evidence", "evidence.html", "Evidence rows")
         findings.pages(renderer, paths.REPORTS_DIR, verified("site/finding-series.parquet"),
                        manifest["itibar_commit"], file_url)

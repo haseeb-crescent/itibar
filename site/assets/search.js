@@ -22,7 +22,11 @@ let meta;
 function asset(path) {
   if (!cache.has(path)) {
     if (cache.size >= 96) cache.delete(cache.keys().next().value);
-    cache.set(path, readJson(`${root}search/index/${path}.json`).catch(error => {
+    const filename = `search/index/${path}.json`;
+    const data = path.includes("/") && document.body.hasAttribute("data-pinned")
+      ? import("./dataset.js").then(({ navigationAsset }) => navigationAsset(filename))
+      : readJson(root + filename);
+    cache.set(path, data.catch(error => {
       cache.delete(path);
       throw error;
     }));

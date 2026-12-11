@@ -78,3 +78,36 @@ class Presentation:
             not in {PurePosixPath("downloads/index.html"), PurePosixPath(".nojekyll")}
             and (path.relative_to(root).parts[0] != "assets" or path.name in {"books.json", "glossary.json"})
         ]), self.directory / "navigation.parquet", compression="zstd")
+
+
+def split_navigation(release):
+    """Keep paginated browse and search shards in the dataset."""
+    import gzip
+
+    site = release / "site"
+    source = site / "navigation.parquet"
+    static = site / ".navigation.parquet"
+    writer = Presentation(release)
+    keys = {}
+    try:
+        with pq.ParquetWriter(static, pq.ParquetFile(source).schema_arrow, compression="zstd") as local:
+            for batch in pq.ParquetFile(source).iter_batches(batch_size=128):
+                local_files = []
+                for row in batch.to_pylist():
+                    name = row["path"]
+                    browse = name.startswith("browse/") and name.endswith(".json.gz")
+                    search = name.startswith("search/index/") and len(PurePosixPath(name).parts) == 4
+                    if browse or search:
+                        keys[name] = len(keys)
+                        content = gzip.decompress(row["content"]) if browse else row["content"]
+                        writer.evidence("navigation-reader", keys[name], json.loads(content), key_column="asset_id")
+                    else:
+                        local_files.append(row)
+                if local_files:
+                    local.write_table(pa.Table.from_pylist(local_files, schema=local.schema))
+    finally:
+        writer.close()
+    static.replace(source)
+    if keys:
+        index(site / "navigation-reader.parquet", writer.keys["navigation-reader"])
+        (site / "navigation-keys.json").write_text(json.dumps(keys, separators=(",", ":")), encoding="utf-8")

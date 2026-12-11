@@ -95,6 +95,6 @@
   <ul class=sayings>{% for s in sayings %}<li class=saying><span class=critic-name>{% if s.critic %}{{ s.critic }}{% else %}{{ arab(s.critic_ar) }}{% endif %}</span><blockquote lang=ar dir=rtl>{{ s.text }}</blockquote></li>{% endfor %}</ul>
   {% else %}<p class="quiet">The dataset records no critic’s statement about him.</p>{% endif %}
 </section>
-{% if lazy %}<div data-sections></div>{% endif %}
+{% if lazy %}{% include 'sections.html' %}{% endif %}
 </article>
 {% endblock %}
