@@ -14,6 +14,10 @@ def restrict(data, critics, routes):
     complete = routes.path.map(
         lambda x: x is not None and len(x) > 1 and all(pd.notna(i) for i in x)
     )
+    # A settled last link is insufficient when it names a different speaker.
+    complete &= (routes.lvl == "P") | (
+        routes.speaker.notna() & routes.speaker.eq(routes.path.str[-1])
+    )
     eligible = firm.merge(
         routes.loc[complete, ["family", "sanad_id"]].drop_duplicates(), on="family"
     )

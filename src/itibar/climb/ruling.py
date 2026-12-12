@@ -16,6 +16,9 @@ from pathlib import Path
 
 import duckdb
 
+from itibar import config
+from itibar.climb.census import development
+
 BOOKS = {61, 62}
 TOKEN = re.compile(r"[\u0621-\u064a]+")
 
@@ -111,18 +114,12 @@ def load_memberships(
     return dict(by_record), meta
 
 
-def development(rid: int) -> bool:
-    digest = hashlib.blake2b(
-        ("climb:" + str(rid)).encode(), key=b"20261208", digest_size=8
-    ).digest()
-    return int.from_bytes(digest, "big") % 2 == 0
-
-
 def sample(
     memberships: Path,
     manifest: Path,
     parquet_dir: Path,
     output: Path,
+    texts_path: Path,
     n: int = 600,
     seed: int = 20261208,
 ) -> dict:
@@ -134,34 +131,70 @@ def sample(
         [str(parquet_dir / "hadiths.parquet")],
     ).fetchall()
     member, meta = load_memberships(memberships, manifest, locations)
-    rows = con.execute(
-        "SELECT id, book_id, no_inbook, matn_no, nass, matn_start, matn_end, group_id "
-        "FROM read_parquet(?) WHERE matn_no BETWEEN 0 AND 7",
-        [str(parquet_dir / "hadiths.parquet")],
-    ).fetchall()
-    allids = {
-        x[0]
-        for x in con.execute(
-            "SELECT id FROM read_parquet(?)", [str(parquet_dir / "hadiths.parquet")]
+    # P witnesses have their own group chapters. The independent intake is
+    # needed only on the stopped side, before choosing candidate groups.
+    con.read_parquet(str(parquet_dir / "topics.parquet")).create_view("topics")
+    con.read_parquet(str(parquet_dir / "hadiths.parquet")).create_view("h")
+    con.read_parquet(str(texts_path)).create_view("texts")
+    allowed = set(config.load("structure")["network"]["law_chapters"])
+    nested = con.sql("""
+          SELECT DISTINCT a.id,a.name,b.id,b.name,leaf.group_id
+          FROM topics b JOIN topics a ON a.id=b.parent_id
+          JOIN topics leaf ON leaf.tree_id=b.tree_id AND leaf.lft BETWEEN b.lft AND b.rgt
+          WHERE a.level=1 AND b.level=2 AND leaf.group_id IS NOT NULL
+          ORDER BY ALL
+    """).fetchall()
+    mapping = {}
+    group_chapters = defaultdict(set)
+    for first, name, second, title, gid in nested:
+        key = str(second)
+        mapping[key] = (str(first), title, name in allowed)
+        group_chapters[gid].add(key)
+    for entries in member.values():
+        for ch in entries:
+            if mapping.get(ch["chapter2_id"]) != (
+                ch["chapter1_id"],
+                ch["chapter2_name"],
+                ch["legal"],
+            ):
+                raise ValueError("chapter does not agree with topics and law_chapters")
+    permitted = {
+        r[0]
+        for r in con.sql(
+            "SELECT id FROM h WHERE matn_no IN (6,7) AND book_id IN (61,62)"
         ).fetchall()
     }
-    unknown = set(member) - allids
-    if unknown:
-        raise ValueError(
-            f"membership contains unknown hadith ids: {sorted(unknown)[:10]}"
-        )
-    records = {r[0]: r for r in rows if r[0] in member}
+    if set(member) - permitted:
+        raise ValueError("intake contains records outside the two stopped strata")
+    # Exclude copy-only witnesses and rank on text, without the isnad.
+    rows = con.sql("""
+      WITH passages AS (
+        SELECT hadith_id,string_agg(raw,' ' ORDER BY version_id) passage
+        FROM texts WHERE copy_of IS NULL AND kind IN ('full','partial')
+        GROUP BY hadith_id)
+      SELECT h.id,h.book_id,h.no_inbook,h.matn_no,p.passage,h.matn_start,h.matn_end,h.group_id
+      FROM h JOIN passages p ON h.id=p.hadith_id
+      WHERE h.matn_no BETWEEN 0 AND 7 ORDER BY h.id
+    """).fetchall()
+    records = {}
+    prophet = defaultdict(set)
 
     def text(r):
-        # Source offsets are not assumed to have a documented coordinate convention.
         return r[4] or ""
 
-    prophet = defaultdict(set)
-    for rid, r in records.items():
+    for r in rows:
+        rid = r[0]
         if r[3] <= 5 and r[7] is not None and text(r).strip():
-            for ch in member[rid]:
-                if ch["legal"]:
-                    prophet[ch["chapter2_id"]].add(rid)
+            for chapter in group_chapters[r[7]]:
+                if mapping[chapter][2]:
+                    prophet[chapter].add(rid)
+                    records[rid] = r
+        elif rid in member:
+            records[rid] = r
+    con.close()
+    eligible_chapters = {
+        ch for ch, ids in prophet.items() if len({records[x][7] for x in ids}) >= 3
+    }
     eligible = []
     for rid, r in records.items():
         if (
@@ -174,8 +207,7 @@ def sample(
         chs = [
             ch
             for ch in member[rid]
-            if ch["legal"]
-            and len({records[x][7] for x in prophet[ch["chapter2_id"]]}) >= 3
+            if ch["legal"] and ch["chapter2_id"] in eligible_chapters
         ]
         if chs:
             eligible.append((rid, sorted(chs, key=lambda c: c["chapter2_id"])))
@@ -220,11 +252,7 @@ def sample(
                     {
                         **item(records[cid]),
                         "lexical_jaccard": score,
-                        "membership_evidence": next(
-                            c["evidence"]
-                            for c in member[cid]
-                            if c["chapter2_id"] == chapter["chapter2_id"]
-                        ),
+                        "membership_evidence": f"topics group {records[cid][7]} in chapter {chapter['chapter2_id']}",
                     }
                     for score, cid in candidates[:3]
                 ],
@@ -256,13 +284,16 @@ def main():
     p.add_argument("--memberships", type=Path, required=True)
     p.add_argument("--manifest", type=Path, required=True)
     p.add_argument("--parquet-dir", type=Path, required=True)
+    p.add_argument("--texts", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--n", type=int, default=600)
     p.add_argument("--seed", type=int, default=20261208)
     a = p.parse_args()
     print(
         json.dumps(
-            sample(a.memberships, a.manifest, a.parquet_dir, a.output, a.n, a.seed),
+            sample(
+                a.memberships, a.manifest, a.parquet_dir, a.output, a.texts, a.n, a.seed
+            ),
             indent=2,
         )
     )

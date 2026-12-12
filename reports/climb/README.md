@@ -30,3 +30,8 @@ The CSV inventories and the five traces are committed. Rebuild the larger tables
   500-record floor in each condition. P, C and S are counts, sent counts explicit
   irsāl markers, self_attributed counts endpoint matches, and supported counts
   distinct teacher IDs linked by both high dictionary projections.
+* `coverage.csv` restricts lower witnesses by book and stratum. Prophetic witnesses
+  may come from any book. The copies-on rows are sensitivity counts only.
+  `disputes.csv` counts linked family–case–dispute combinations with aligned,
+  complete and assigned routes before horizon exclusions. These counts cannot
+  measure critic agreement or the fraction of raisings discussed.

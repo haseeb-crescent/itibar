@@ -7,6 +7,7 @@ from itibar import paths
 from itibar.climb import (
     census,
     controls,
+    coverage,
     examples,
     gates,
     ledger,
@@ -40,6 +41,7 @@ def main():
     ledger.run()
     network.run()
     controls.run()
+    coverage.run()
     examples.run()
     gates.run()
     for path in sorted((root / "tests").glob("controls-*.json")):
