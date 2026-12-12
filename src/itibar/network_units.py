@@ -280,7 +280,7 @@ def main(argv=None):
         write(tightened, dest, "tightened_flagged_links")
         for name, summary in breakdowns(tightened, con).items():
             write(summary, dest, "tightened_" + name)
-        print(f"{len(tightened):,} link occurrences under the tightened rule", flush=True)
+        print(f"{len(tightened):,} link occurrences under the dates screen", flush=True)
     if args.stage == "audit":
         return
     if args.stage == "score":

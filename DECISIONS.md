@@ -3128,13 +3128,11 @@ selected chain set. The worked cases use their committed wording and reference r
 framework. Score the unfiltered C/R variant and report the route removals descriptively. Keep the legacy
 network, wording and ʿilal outputs intact.
 
-**Tightened screen, after reading the first run.** Ibn Ḥajar's classes are
-biographical categories and do not count successive teacher–student generations. Retain D227 and all of
-its results as the rule fixed before the run. For the tightened screen, start with the same date and
-generation tests and clear every assigned teacher–student pair with a direct al-Mizzī receipt at the
-identity layer's existing confidence gate. This clearance takes precedence even for a recorded date
-conflict. The screen therefore retains an unlisted pair when its recorded dates leave no overlap or
-the generation gap is four or more. Keep the original flags and citations so that date conflicts
-among the cleared pairs remain visible. Missing list coverage cannot settle a pair. Use the tightened
-screen for the narrative and recompute κ and the chronology and combined removals, including in the
-three worked cases. The borrowing and critic screens keep their inputs and rules.
+**Dates screen, after reading the first run.** Keep D227 and its results as fixed before the run,
+but for the narrative set aside a chain only when D227's date bounds leave no possible hearing year
+and al-Mizzī does not list the assigned pair through the existing high-confidence identity links
+(24,089 occurrences in 22,859 chains).
+After clearing listed pairs even where dates conflict, 193,463 of 217,552 flags rested on class alone,
+and only 28,861 of the 217,552 had both names checkable in al-Mizzī.
+Ibn Ḥajar's classes describe biographies rather than successive generations, so even an ordinary
+link such as Anas to Ḥumayd al-Ṭawīl can span four classes.

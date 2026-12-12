@@ -31,7 +31,7 @@ def test_chronology_uses_both_independent_rules():
     assert rows == [(2, True, False), (3, False, True), (5, False, True), (7, True, False)]
 
 
-def test_tightened_chronology_clears_listed_pairs_even_with_date_flags():
+def test_dates_screen_keeps_only_unlisted_date_conflicts():
     flags = pd.DataFrame({
         "student": [1, 2, 3, 1, 4], "teacher": [5] * 5,
         "generation": [True, True, False, True, False],
@@ -40,7 +40,7 @@ def test_tightened_chronology_clears_listed_pairs_even_with_date_flags():
         "alternates": [[], ["different identity"], [], [], []],
     })
     result = tightened_flags(flags)
-    assert result.index.tolist() == [1, 2]
+    assert result.index.tolist() == [2]
     assert len(flags) == 5
 
 
@@ -80,7 +80,10 @@ def test_fixture_network_unit_outputs():
     assert len(compared) == len(moves) == len(tightened)
     assert (compared.n_removed_tight <= compared.n_removed_first).all()
     flags = pd.read_parquet(out / "flagged_links.parquet")
-    if not flags.listed_citations.map(len).gt(0).any():
+    dates = pd.read_parquet(out / "tightened_flagged_links.parquet")
+    expected = flags[flags.years & flags.listed_citations.map(len).eq(0)]
+    pd.testing.assert_frame_equal(dates.reset_index(drop=True), expected.reset_index(drop=True))
+    if set(flags.sanad_id) == set(dates.sanad_id):
         pd.testing.assert_frame_equal(moves, tightened)
     screened = pd.read_parquet(out / "chronology_units.parquet").query("scope == 'corpus'")
     after = screened.merge(units, on="unit_id", suffixes=("_after", "_before"))

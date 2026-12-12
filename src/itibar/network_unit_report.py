@@ -272,9 +272,9 @@ def headline_table(read):
 
 def audit_tables(read, prefix):
     flags = read(prefix + "flagged_links")
-    rule = "Tightened screen" if prefix else "Rule fixed before the run"
+    rule = "Dates screen" if prefix else "Rule fixed before the run"
     rows = []
-    for gen, years, label in ((True, False, "Generation only"), (False, True, "Dates only"),
+    for gen, years, label in ((True, False, "Class gap alone"), (False, True, "Dates only"),
                               (True, True, "Both")):
         subset = flags[flags.generation.eq(gen) & flags.years.eq(years)]
         rows.append([label, count(len(subset)), count(subset.sanad_id.nunique()),
@@ -288,15 +288,12 @@ def audit_tables(read, prefix):
     return "\n\n".join([f"### {rule}",
         f"This rule flags {count(len(flags))} adjacent link occurrences "
         f"in {count(flags.sanad_id.nunique())} parsed chains, including parsed records outside meaning groups. "
-        "Both screens check for a generation gap of at least four and whether the known bounds permit a year in which the "
-        "student is at least five and both people are alive. Missing years leave the corresponding bounds open. "
         "Position 0 is the book end. The written forms come from stable source offsets. A missing form is "
         "kept as missing, including the usual compiler position.",
         table(["Rule", "Occurrences", "Distinct chains", "Assigned pair listed", "Listed alternative"],
               rows),
         f"Both assigned IDs have a uniquely high-confidence al-Mizzī entry for {count(both_mapped)} occurrences. "
-        "A positive receipt can coexist with a generation flag. The four-generation screen applies to real "
-        "as well as spurious routes. A homonym candidate below shares the normalized written form, keeps the "
+        "A homonym candidate below shares the normalized written form, keeps the "
         "other endpoint fixed and has a positive list citation. The candidate can remain unresolved on the "
         "corpus side. Missing evidence can reflect coverage or an unresolved dictionary mention.",
         "#### Most flagged books",
@@ -321,15 +318,57 @@ def audit_tables(read, prefix):
 def chronology_overview(read):
     original = read("flagged_links")
     cleared = original[original.listed_citations.map(len).gt(0)]
-    pairs = cleared[["student", "teacher"]].drop_duplicates()
-    return (f"Al-Mizzī lists the assigned pair in {count(len(cleared))} of the first screen's flagged link "
-            f"occurrences, across {count(len(pairs))} distinct ordered pairs. "
-            "Ibn Ḥajar's biographical classes include men whose teaching years overlap, so a four-class gap is "
-            "weak evidence on its own. The tightened post hoc screen clears every positively listed pair through "
-            f"the existing high-confidence identity links, including {count(cleared.years.sum())} occurrences "
-            "with a recorded date conflict. The other pairs stay flagged if the dates rule out an encounter "
-            "or the gap is at least four classes. Sparseness or ambiguity in the lists limits what this screen "
-            "can settle. The first screen is the rule fixed before the run. [Decisions D227 and D229](../DECISIONS.md).")
+    gaps = original[original.generation]
+    names = read("flags_by_written_name").dropna(subset=["form"]).nlargest(8, "generation")
+    return "\n\n".join([
+        "The dates screen asks whether the teacher could have been alive in any year from the student's "
+        "fifth birthday through death. Both lifetimes use AH years. Unknown bounds stay open. We skip "
+        "placeholders, self-links and records with reversed dates. This is a floor. Only recorded years "
+        "on both sides can rule out a hearing. Some lives overlap only before the student turns five.",
+        f"Of {count(original.years.sum())} date conflicts, al-Mizzī lists the assigned teacher and student "
+        f"in {count(cleared.years.sum())} occurrences. We clear those pairs at the existing high-confidence "
+        "identity threshold. A missing citation can mean we could not check the names. The rule fixed before "
+        "the run counted either a date conflict or a class gap, even for listed pairs. "
+        "[Decisions D227 and D229](../DECISIONS.md).",
+        "### Class gaps for description",
+        "A gap of four or more Taqrīb classes cannot rule out a meeting because Ibn Ḥajar puts junior "
+        "Successors who met one or two Companions in class 5, four classes from those very teachers.",
+        table(["Student minus teacher", "Occurrences", "Listed by al-Mizzī", "Also a date conflict"],
+              [["At least four classes", count(len(gaps)), count(cleared.generation.sum()), count(gaps.years.sum())]]),
+        table(["Endpoint", "Written form", "Assigned ID", "Class-gap occurrences"],
+              ([r.end, r.form, f"r{r.rawi_id}", count(r.generation)] for r in names.itertuples(index=False))),
+    ])
+
+
+def date_positions(read):
+    flags = read("tightened_flagged_links")
+    books = pd.read_parquet(paths.PARQUET_DIR / "books.parquet", columns=["id", "tasnif", "author_death_year"])
+    late = books.author_death_year.gt(400)
+    genres = books.tasnif.eq("تراجم وتواريخ") | (books.tasnif.eq("معاجم ومشيخات") & late)
+
+    def cell(f):
+        return f"{count(len(f))} / {count(f.sanad_id.nunique())}"
+
+    def row(label, f):
+        end = f.student_pos.eq(0)
+        return [label, cell(f[end]), cell(f[~end]), cell(f)]
+
+    rows = [row("All books", flags)]
+    for mask, yes, no in [(genres, "Histories, biographies and late muʿjams or teachers’ registers", "Core (remaining books)"),
+                          (late, "All genres, compiler died after 400 AH", "All genres, through 400 AH")]:
+        selected = flags.book_id.isin(books.loc[mask, "id"])
+        rows.extend([row(yes, flags[selected]), row(no, flags[~selected])])
+    return "\n\n".join([
+        "### Where the dates fail",
+        "Each cell gives occurrences / distinct chains. A chain can appear in both positions. D200 grades "
+        "individual identities. For this descriptive split we use the catalogue genres and call a muʿjam "
+        "or register late if its compiler died after 400 AH. The last two rows split all genres by that date.",
+        table(["Books", "Compiler’s end (0)", "Inside the oral chain (1+)", "Either"], rows),
+        "An early namesake assigned to a late compiler’s teacher can break the first link, but dates alone "
+        "cannot establish that error. Most flags sit inside the chain, often still close to the book "
+        f"({count(flags.student_pos.isin([1, 2]).sum())} at positions 1 and 2), so even the core oral "
+        "count includes later transmission.",
+    ])
 
 
 def chronology_kappas(read, prefix):
@@ -351,14 +390,14 @@ def chronology_kappas(read, prefix):
 def compare_kappa(read):
     first = chronology_kappas(read, "")
     tightened = chronology_kappas(read, "tightened_")
-    return table(["Unit", "Threshold", "Face-value κ", "Fixed before run", "Tightened", "Share lost, first / tightened"],
+    return table(["Unit", "Threshold", "Face-value κ", "Fixed before run", "Dates screen", "Share lost, fixed / dates"],
                  ([u, t, count(before), count(after), count(tightened[u, t][1]),
                    f"{pct(1 - after / before)} / {pct(1 - tightened[u, t][1] / before)}"]
                   for (u, t), (before, after) in first.items()))
 
 
 def stray_tables(read, prefix):
-    rule = "Tightened screen" if prefix else "Rule fixed before the run"
+    rule = "Dates screen" if prefix else "Rule fixed before the run"
     filtered = read(prefix + "chronology_units").set_index(["scope", "unit_id"])
     moves = read(prefix + "link_moves")
     moves = moves[moves.unit.eq("C") | moves.companion.ge(0)].copy()
@@ -396,26 +435,29 @@ def stray_tables(read, prefix):
 
     context = {
         "innama_al_amal": (
-            "The six occurrences of «يحيى بن سعيد» assigned to al-Qaṭṭān have both flags. His recorded birth is "
-            "120 AH and al-Taymī's death is 119 AH. Al-Mizzī names Yaḥyā al-Anṣārī among al-Taymī's students, "
-            "and names al-Taymī among al-Anṣārī's teachers. Those mentions survive as unresolved names in the "
-            "identity layer, so they do not add a structured receipt for the assigned pair. "
-            "[Al-Taymī's entry](https://shamela.ws/book/3722/12815) · "
-            "[Al-Anṣārī's entry](https://shamela.ws/book/3722/16897).\n\n"
-            "The two chains bypassing ʿAlqama still run through ʿUmar. A borrowing screen anchored on the "
-            "face-value k = 2 link cannot identify those routes as dives. The chronology screen acts on a "
-            "larger set of chains and moves the link down to ʿAlqama at k = 2 and to al-Anṣārī at k = 3. "
-            "It removes both skips on both flags: al-Taymī was born after ʿUmar's recorded death."
+            "In c319-100 and its ʿUmar report, the dates screen sets aside 14 chains. At k = 2 the common "
+            "link moves from ʿUmar to ʿAlqama. Chains 349231 and 349232 skip ʿAlqama and put Muḥammad b. "
+            "Ibrāhīm al-Taymī (born 45 AH) directly after ʿUmar (died 23). Both still pass through ʿUmar, "
+            "so the borrowing screen sees no dive around him.\n\n"
+            "At k = 3 the link moves from Muḥammad b. Ibrāhīm to Yaḥyā b. Saʿīd al-Anṣārī. Chains "
+            "320050–320055 assign «يحيى بن سعيد» to al-Qaṭṭān (born 120), a year after al-Taymī died. "
+            "That reading creates an extra student. Al-Mizzī lists al-Anṣārī and al-Taymī in both directions. "
+            "Those names remain unresolved in the identity layer, and the lists do not clear al-Qaṭṭān. "
+            "[Al-Taymī’s entry](https://shamela.ws/book/3722/12815) · "
+            "[Al-Anṣārī’s entry](https://shamela.ws/book/3722/16897)."
         ),
         "man_kadhaba": (
-            "The largest cluster loses common links under the chronology screen at both k values and still "
-            "has several. In the largest named report the link stays at Anas. "
-            "At k = 3 borrowing changes one cluster and one named report in the case."
+            "Removing 60 chains from c1-10700 takes the k = 2 set from 36 to 35. It loses Yazīd b. Asad "
+            "al-Qasrī. Chain 502872 assigns Khālid b. ʿAbd Allāh al-Qasrī (died 126) as teacher of Aḥmad "
+            "b. Ṣāliḥ (born 170), although the written name starts Khālid b. Yaḥyā. At k = 3 the set falls "
+            "from 20 to 19, losing Sahl b. Abī Sahl al-Rāzī. Chain 533731 puts Ḥamza b. Yūsuf al-Sahmī "
+            "(died 427) before Ibrāhīm b. Muḥammad al-Shāfiʿī (born 450). The largest named report keeps "
+            "Anas at both values after losing 32 chains."
         ),
         "aisha_marital_age": (
-            "The largest cluster and the largest named report keep ʿĀʾisha at both k values under all three "
-            "screens. Hishām remains the hub of Little's wording reconstruction. The network's face-value "
-            "definition of a dive determines what the borrowing screen can consider."
+            "Both c333-363000 and its largest named report keep ʿĀʾisha at k = 2 and 3. The two chains "
+            "set aside (172508 and 446829) assign Ibn Durustawayh (died 334) as teacher of Ibn al-Faḍl (born 335). "
+            "Hishām remains the hub of Little’s wording reconstruction."
         ),
     }
     cases = []
@@ -426,7 +468,7 @@ def stray_tables(read, prefix):
         a = []
         for (u, k, reason), x in d.groupby(["unit", "k", "removal"]):
             a.append([u, k, reason, count(x.n_removed.sum()), f"{count(x.moves.ne('same').sum())} / {count(len(x))}"])
-        note = context[slug] + "\n\n" if not prefix else ""
+        note = context[slug] + "\n\n" if prefix else ""
         cases.append(f"#### {title}\n\n{note}[Worked case](cases/{slug}.md)\n\n" +
                      table(["Unit", "k", "Removal", "Chain memberships removed", "Link sets changed / units"], a))
         a = []
@@ -443,7 +485,14 @@ def stray_tables(read, prefix):
                      table(["Unit", "k", "Chains", "κ all", "κ trusted", "Face value", "Chronology",
                             "Borrowing", "Critic", "Combined"], a))
 
-    return "\n\n".join([f"### {rule}", overview, "#### Most frequent named transitions", transition,
+    summary = []
+    if prefix:
+        dates = corpus[corpus.removal.eq("chronology")]
+        changes = dates.moves.ne("same").groupby([dates.unit, dates.k]).mean()
+        summary.append("With dates alone, the common links change in "
+                       f"{pct(changes['C', 2])} of clusters and {pct(changes['R', 2])} of named reports at k = 2. "
+                       f"At k = 3 the shares are {pct(changes['C', 3])} and {pct(changes['R', 3])}.")
+    return "\n\n".join([f"### {rule}", *summary, overview, "#### Most frequent named transitions", transition,
         f"Every unit's old and new common and partial links and removed chain IDs are in `{prefix}link_moves.parquet`. "
         f"`{prefix}chronology_units.parquet` stores recomputed units that had flagged chains, plus the worked cases. "
         "Other corpus units use their face-value κ. The dated cutoff and open κ columns follow `units.parquet`.",
@@ -467,12 +516,13 @@ def strata_intro():
 
 def plain_chronology(read):
     kept = read("tightened_flagged_links")
-    first = read("flagged_links")
-    return ("The chronology figures in this summary use the tightened screen. Ibn Ḥajar's "
-            "biographical classes overlap, and al-Mizzī names some of the pairs the first screen "
-            f"flagged as teacher and student. Clearing those pairs leaves {count(len(kept))} flags "
-            f"out of {count(len(first))} under the rule fixed before the run. The comparison below "
-            "keeps both results.")
+    kappa = chronology_kappas(read, "tightened_")
+    c, r = (kappa[unit, "all"] for unit in ("C", "R"))
+    return ("We set aside a chain if the recorded dates leave no year for a hearing from age five "
+            "and al-Mizzī does not list the assigned pair. A class gap alone never removes a chain. "
+            f"The dates screen flags {count(len(kept))} links in {count(kept.sanad_id.nunique())} chains. "
+            f"Counting all narrators, clusters lose {pct(1 - c[1] / c[0])} of their independent lines "
+            f"and named reports lose {pct(1 - r[1] / r[0])}. Section 6 compares the rule fixed before the run.")
 
 
 def chronology_conclusion(read):
@@ -489,12 +539,12 @@ def chronology_conclusion(read):
     def links(nodes):
         return ", ".join(names.get(node, node) for node in nodes) or "no common link"
 
-    return (f"The tightened screen removes {pct(1 - c[1] / c[0])} of all cluster lines and "
+    return (f"The dates screen removes {pct(1 - c[1] / c[0])} of all cluster lines and "
             f"{pct(1 - r[1] / r[0])} of named report lines. At the strictest trust threshold the losses are "
             f"{pct(1 - ct[1] / ct[0])} and {pct(1 - rt[1] / rt[0])}. For ʿUmar's largest report in the "
             f"intentions case it leaves {links(umar.at[2, 'after'])} at k = 2 and "
-            f"{links(umar.at[3, 'after'])} at k = 3. These are sensitivity estimates. A retained "
-            "flag can still reflect a gap in al-Mizzī's lists or uncertain names and dates.")
+            f"{links(umar.at[3, 'after'])} at k = 3. These are sensitivity estimates. The dates test is a floor. "
+            "Missing years can hide conflicts, and a wrong name can create one.")
 
 
 def answer(chronology_conclusion):
@@ -541,7 +591,7 @@ def render(dest: Path):
     conclusion = plain_chronology(read)
     sections = ["# The network, one saying at a time", "**Post hoc robustness study**",
                 "## 1. In plain words", conclusion, mixing_tables(read), network_tables(read), scorecard(read),
-                headline_table(read), "## 5. Chronology and homonyms", chronology_overview(read),
+                headline_table(read), "## 5. Chronology and homonyms", chronology_overview(read), date_positions(read),
                 audit_tables(read, "tightened_"), audit_tables(read, ""),
                 "## 6. Common links after setting aside routes", strata_intro(), compare_kappa(read),
                 stray_tables(read, "tightened_"), stray_tables(read, ""), answer(chronology_conclusion(read))]

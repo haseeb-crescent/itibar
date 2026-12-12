@@ -124,8 +124,8 @@ def chronology(con, corpus, identity):
 
 
 def tightened_flags(flags):
-    """Retain pre-run candidates unless al-Mizzī lists the assigned pair."""
-    return flags.loc[flags.listed_citations.map(len).eq(0)].copy()
+    """Retain date conflicts unless al-Mizzī lists the assigned pair."""
+    return flags.loc[flags.years & flags.listed_citations.map(len).eq(0)].copy()
 
 
 def rejected_chains(con):
