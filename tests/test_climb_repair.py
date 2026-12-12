@@ -34,3 +34,24 @@ def test_overlap_with_ties_and_different_records(tmp_path, monkeypatch):
 
 def test_blind_agreement():
     assert agreement([(True, False), (False, True)])["kappa"] == -1
+
+
+def test_posting_union_and_nested_cuts(tmp_path, monkeypatch):
+    import struct
+
+    from itibar.climb import retrieval
+
+    monkeypatch.setattr(retrieval, "ROOT", tmp_path)
+    # 0 and 2 share a second key. 1 bridges to 3 but 0 and 3 have none.
+    docs = [[0, 1], [1, 2], [1, 3], [2, 4]]
+    with (tmp_path / "items.bin").open("wb") as f:
+        f.write(struct.pack("ii", 4, 9))
+        f.write(struct.pack("di", 1.0, 1) * 9)
+        for i, row in enumerate(docs):
+            f.write(struct.pack("5i", 2, 2, *row, 5 + i))
+    retrieval.tree()
+    edges = retrieval.packed("edges.bin")
+    assert {(a, b) for a, b, s in edges} == {(0, 1), (0, 2), (1, 2), (1, 3)}
+    assert (edges["score"] == 0.5).all()
+    assert retrieval.cut(4, 0.5).tolist() == [0, 0, 0, 3]
+    assert retrieval.cut(4, 0.55).tolist() == [0, 1, 2, 3]

@@ -210,15 +210,15 @@ def sample():
     )
 
 
-def evaluate():
+def evaluate(directory=OUT):
     sample = [
         json.loads(x)
-        for x in (OUT / "development.jsonl").read_text().splitlines()
+        for x in (directory / "development.jsonl").read_text().splitlines()
         if x.strip()
     ]
     labels = [
         json.loads(x)
-        for x in (OUT / "sonnet.jsonl").read_text().splitlines()
+        for x in (directory / "sonnet.jsonl").read_text().splitlines()
         if x.strip()
     ]
     byid = {r["pair_id"]: r for r in labels}
@@ -238,7 +238,7 @@ def evaluate():
         if any(type(byid[r["pair_id"]].get(key)) is not bool for r in sample):
             raise ValueError(f"{key} must be boolean")
         for step in range(1, 21):
-            threshold = step * 0.05
+            threshold = step / 20
             tp = fp = fn = 0.0
             for r in sample:
                 if byid[r["pair_id"]]["uncertainty"]:
@@ -340,7 +340,7 @@ def evaluate():
             intervals[key][metric] = (
                 [arr[int((len(arr) - 1) * q)] for q in (0.025, 0.975)] if arr else None
             )
-    (OUT / "calibration.json").write_text(
+    (directory / "calibration.json").write_text(
         json.dumps(
             {
                 "scope": "development candidate frame, excluding uncertain labels",

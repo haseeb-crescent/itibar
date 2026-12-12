@@ -524,3 +524,7 @@ cases:
 .PHONY: climb
 climb:
 	$(PY) -m itibar.climb.build
+
+.PHONY: climb-repair
+climb-repair:
+	$(PY) -m itibar.climb.reproduce

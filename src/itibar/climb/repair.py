@@ -52,7 +52,7 @@ def answer(text, last, context):
     return name, person if n >= 5 and n == sum(options.values()) else None
 
 
-def speakers(c):
+def speakers(c, family_frame=False):
     context = defaultdict(Counter)
     for (
         a,
@@ -65,14 +65,18 @@ def speakers(c):
         context[a, canonical(t)][b] += n
     print("Ata context", context[5223, "عطاء"])
     data = []
+    scope = "id in (select h from split)" if family_frame else "dev(id)"
     for i, sp, t in c.sql(
-        "select id,speaker,nass from records join h using(id) where code in (6,7) and dev(id) order by id"
+        f"select id,speaker,nass from records join h using(id) where code in (6,7) and {scope} order by id"
     ).fetchall():
         result = answer(t, sp, context)
         if result:
             name, new = result
             data.append({"id": i, "previous": sp, "respondent": name, "corrected": new})
-    pq.write_table(pa.Table.from_pylist(data), ROOT / "dialogues.parquet")
+    pq.write_table(
+        pa.Table.from_pylist(data),
+        ROOT / ("family_dialogues.parquet" if family_frame else "dialogues.parquet"),
+    )
     print(len(data), sum(x["corrected"] is not None for x in data))
 
 

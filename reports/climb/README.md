@@ -35,3 +35,39 @@ The CSV inventories and the five traces are committed. Rebuild the larger tables
   `disputes.csv` counts linked family–case–dispute combinations with aligned,
   complete and assigned routes before horizon exclusions. These counts cannot
   measure critic agreement or the fraction of raisings discussed.
+
+## Second development run
+
+The original paths above remain the Part 1 archive. With its shared inputs present,
+run `make climb-repair` from this worktree with the same two ITIBAR directory
+variables. This requires a C++17 compiler. It rebuilds the chapter, audit and
+source packets, verifies the frozen reader results and gold panel, and reproduces
+the second development gate. It never invokes a reader. The separate once-only
+batch launcher refuses to repeat any batch with a marker or a receipt.
+
+* `out/climb/repair/chapters.parquet` stores the nearest donor, distance and
+  nullable assignment. `alignment.parquet` maps main versions to supplemental
+  spans. `dialogues.parquet` uses the record split for audit and profile.
+  `family_dialogues.parquet` applies the same rule on family development IDs.
+* `items.bin`, `edges.bin` and `merges.bin` are native intermediate files.
+  The latter two contain pairs of 32-bit row offsets into `docs.parquet` followed
+  by the double-precision score. Only the label-free text pass crosses the split.
+  `split.parquet` fixes the anchor of every usable version before tuning.
+  `development.parquet` keeps edges with both endpoints in development.
+  The decimal subdirectories contain the two development ledgers.
+* [Receipts](../../labels/climb/repair/) use packet IDs for audit, chapter,
+  shortlist and source judgments, and version pairs for calibration.
+  The raw JSONL files ending in three digits wrap a batch response with its
+  ordered IDs, requested model, reasoning effort and process status.
+  `source_keys` identifies the disputes and page examples. `gold` is the
+  frozen panel. `gold_reserve` never enters the gate. In the panel, `extra`
+  identifies the accepted supplemental versions and `stopped` gives the
+  corresponding main versions, retaining mapping failures as nulls.
+  `ruling_keys` identifies the hidden control and candidate order.
+  `sample` records the conditional inclusion probabilities. The earlier
+  Sonnet rows retain their original metadata, with no effort inferred.
+* `gold_edges` records retrieval before calibration. In the resulting
+  `gates_*` files, gold counts families with at least one qualifying pair.
+  Shortlist counts compare individual pairs, with separate union and
+  intersection of the two readers’ same-text calls. An absent hit stays in
+  the denominator through all three stages. Controls are simulated draws.

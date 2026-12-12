@@ -46,7 +46,11 @@ def agreement(pairs):
 
 
 def gold(limit=None):
-    a,b = both("gold") if limit is None else (labels("gold","sonnet"),labels("gold","codex"))
+    a, b = (
+        both("gold")
+        if limit is None
+        else (labels("gold", "sonnet"), labels("gold", "codex"))
+    )
     keys = read(ROOT / "gold_keys.jsonl")
     c = connection()
     mapping = dict(
@@ -59,7 +63,8 @@ def gold(limit=None):
     choices = []
     for row, key in zip(read(ROOT / "gold.jsonl"), keys, strict=True):
         i = row["id"]
-        if limit and i>limit:break
+        if limit and i > limit:
+            break
 
         def chosen(r, side, row=row):
             ids = r.get(side)
@@ -94,9 +99,9 @@ def gold(limit=None):
         if i in (128, 129):
             print("Motzki", i, raised)
     print("accepted", len(selected), "first 30", sum(r["id"] <= 30 for r in selected))
-    assert len(selected)>=30
-    if (DEST/"gold.jsonl").exists():
-        assert read(DEST/"gold.jsonl")==selected[:30]
+    assert len(selected) >= 30
+    if (DEST / "gold.jsonl").exists():
+        assert read(DEST / "gold.jsonl") == selected[:30]
     write(DEST / "gold.jsonl", selected[:30])
     write(DEST / "gold_reserve.jsonl", selected[30:])
     return {
