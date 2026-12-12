@@ -12,7 +12,7 @@ CI_OUT  ?= .ci-out
 
 .PHONY: text text-report text-repro bench bench-params labels-pending labels-import labels-report
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
-.PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
+.PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-units network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
 .PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree ilal-check-frozen ilal-held-out
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
@@ -122,6 +122,13 @@ pools:
 network:
 	$(PY) -m itibar.network
 
+## make network-units: post hoc cluster/report network, writing only to ITIBAR_OUT_DIR/network_units.
+##   Takes the existing pipeline outputs as inputs. Set NETWORK_UNITS_WORKERS to limit parallel work.
+NETWORK_UNITS_WORKERS ?= 8
+network-units:
+	$(PY) -m itibar.network_units --workers $(NETWORK_UNITS_WORKERS)
+	$(PY) -m itibar.network_unit_report
+
 ## make network-variants: the same for every variant in config/structure.yaml -> out/network/variants/ (~40 min)
 network-variants:
 	$(PY) -m itibar.network --variant all
@@ -175,6 +182,7 @@ ci:
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.analysis2 --half development
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.ilal.names usage
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.cases all --skeleton --out $(CURDIR)/$(CI_OUT)/cases
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.network_units --fixture --workers 3
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PYTEST) -q
 
 ## The text layer (3a, DECISIONS D124-D158): versions tied to chains, text clusters and reports, the sites where
