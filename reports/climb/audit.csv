@@ -1,0 +1,11 @@
+stratum,position,records,settled,compared,contradictions,rate,eligible
+abd_al_razzaq,speaker,24,12,6,1,0.16666666666666666,False
+abd_al_razzaq,teacher,24,16,16,0,0.0,False
+commentaries,speaker,21,13,11,0,0.0,False
+commentaries,teacher,21,17,11,0,0.0,False
+histories,speaker,37,19,7,0,0.0,False
+histories,teacher,37,9,3,0,0.0,False
+ibn_abi_shayba,speaker,33,18,14,3,0.21428571428571427,False
+ibn_abi_shayba,teacher,33,18,17,0,0.0,False
+renunciation_manners,speaker,26,11,8,2,0.25,False
+renunciation_manners,teacher,26,18,5,1,0.2,False

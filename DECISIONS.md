@@ -3170,3 +3170,45 @@ of the teacher with each restored empty branching line and trace all-copy lines 
 Keep the registered comparison beside the extension. D220’s score, threshold and majority rule stay
 fixed. A feature still needs two distinct compilers on its branch. A restored single-compiler source
 therefore cannot flag. Calibration predates the eligibility change. These comparisons enter neither votes nor removals.
+
+**D232. Count stopped records by grade code.** The 312,422 outside 0–5 include 1,746
+with −1 or 8. Keep these visible but unassigned. Taking type instead would lose 87
+code 6/7 rows labelled qudsī. Count 6 and 7 even if no text or chain survives. Count
+versions for retrieval and never let their multiplicity inflate the record census.
+Muwaṭṭaʾ titles are 8, 25, 26 and 27, excluding the later Musnad of the Muwaṭṭaʾ.
+Retain the D199 book classes separately. The fixture generator now samples six per
+stopped code per Muṣannaf. Regeneration also picks up the eight text-gold groups
+already added to the source list since the last committed fixture.
+
+**D233. Split before tuning.** All-pairs retrieval is quadratic and connected components
+on common words can put unrelated texts in one split. Partition by rarest text word,
+lexical ties, numeric version order in chunks of 100, lexical minimum ID as hash anchor.
+Singletons use their own version ID. Score with IDF on words and adjacent pairs, D180’s
+recurrence exponent .5 on document frequency, and the larger of Dice and containment
+discounted by m/(m+4) for shorter length m. Full D180 conflict and change weights require
+aligned sites that the stopped material lacks. This partition loses cross-block matches.
+Within blocks require complete linkage, declining transitive joins with an unobserved
+or subthreshold pair. Evaluate only development. No result on missing counterparts
+can assume exhaustive retrieval. Incomplete reader outputs stay uncertain, preserving
+their original responses rather than spending a second reading.
+
+**D234. Endpoints and route coverage.** A record needs one unambiguous ID among
+high-confidence endpoint observations. A repeated compiler at the start supplies no
+teacher, so take the next position only when high. Count a fully parsed route when
+all its written links are high. Preserve holes in partial routes instead of manufacturing
+adjacencies. For supplemental version attachment require identical record, version and
+comparison text. Joining by record alone could attach a second block’s chain to the
+first. Treat the narrower attachment as a sensitivity limit. Branch cuts use the named
+shared narrator as source. Stopped level cuts are kept per identified speaker so two
+different speakers cannot become a single artificial source. The dates screen is only
+available on the baseline routes. Stopped copy detection is limited to recorded copy
+flags. All comparisons remain conditional on parser and family gates.
+
+**D235. Stop at development.** D199 is a position sample and does not supply enough
+independent endpoint comparisons in any registered stratum. The thirty ʿilal anchors
+are selected by count of distinct high-linked rafʿ disputes by case per group, then group
+ID, first case and dispute with raised and companion forms and a high pivot. They are
+lookup targets, not hand-built two-sided gold. No post-selection of successful examples
+can replace prospective gold. Keep T1 and T2 null checks separate from historical
+scores. Stop before the held-out run. Do not use Prophetic matches to define the legal
+denominator for the 600-record sample. A separately sourced chapter map is needed.

@@ -1643,3 +1643,17 @@ analysis (3b) are the baseline. See [D200](DECISIONS.md) for adoption of correct
 
 See [the identity report](reports/identity.md) and
 [the maintainer audit](reports/audit_upstream.md).
+
+### Did the sayings climb?
+
+The [development report](reports/climb.md) counts companion and successor records, tests
+the scope of the parser and reports a blind 800-pair calibration. Read the
+[prospective gates](reports/climb_predictions.md) before using the candidates. The family
+and endpoint checks did not license historical scores. There is no held-out run.
+
+With the source Parquet, text, network, network-units, identity (including D199 candidates),
+supplemental chains and ʿilal products available, `make climb` recreates the census,
+development retrieval and controls. It checks the regenerated sample against the
+[committed reading](labels/climb/README.md) before scoring and makes no model calls.
+`make ci` exercises the census on the extended fixture. The [output guide](reports/climb/README.md)
+describes joins, coverage and missing values.

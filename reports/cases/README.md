@@ -71,3 +71,13 @@ and commit its encoding, then use the command below. A catalogue ID alone cannot
 
 Shoemaker’s critique (`shoe`, Tier C) also awaits a file. The 2012 reply and the later critiques cannot
 supply his own claim rows. The Mawarda excerpt contains only the abstract and contents.
+
+## Cross-level comparisons awaiting completion
+
+The [climb pilot](../../labels/ilal/replication/climb/) includes page-checked examples from
+Schacht’s *Origins*, Motzki’s *Origins* and Juynboll’s *Muslim Tradition*. The two volumes
+of *Origins* were available online. Their complete inventories and edition concordances
+remain open. In particular, the record numbers in Motzki’s notes 471 and 473 on p. 184
+lead to different routes in the corpus edition. The catalogued extract of Motzki’s
+1991 JNES article supplies only the opening page. The complete article and Juynboll’s
+*Encyclopedia* remain on the waiting list. No source files are distributed.

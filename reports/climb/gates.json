@@ -1,0 +1,21 @@
+{
+  "status": "development only",
+  "paired_gold": "missing independent stopped anchors",
+  "held_out_run": false,
+  "threshold": 0.75,
+  "precision_pass": true,
+  "eligible_endpoints": [],
+  "controls": {
+    "0.75": {
+      "t1": true,
+      "t2": true
+    },
+    "0.80": {
+      "t1": true,
+      "t2": true
+    }
+  },
+  "sample_frozen": true,
+  "chapter_denominator": "unavailable",
+  "scores_released": []
+}
