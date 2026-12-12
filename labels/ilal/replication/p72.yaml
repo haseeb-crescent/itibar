@@ -5,11 +5,10 @@ citation: Mustafa Aydın, Tahiyyat Duası ile İlgili Rivâyetlerin İsnad ve Me
 file: 2023_aydin_tahiyyat.pdf
 hadith:
   matn: The prayer salutation taught as tashahhud, here the Ibn Masʿud recension.
-  search_ar:
+  search_ar: &id001
   - التحيات لله
 corpus: Sahihayn and al-Muwatta narrations selected for comparison; the study describes ten isnads for Abu Wail’s
-  Ibn Masʿud narration and two for Ibn Sahbere’s Ibn Masʿud narration (PDF p. 3). The match is group 50, one matched
-  hadith ID with 308 texts.
+  Ibn Masʿud narration and two for Ibn Sahbere’s Ibn Masʿud narration (PDF p. 3).
 depth: Compares four companion recensions (Ibn Masʿud, Ibn Abbas, Umar, Abu Musa), their isnads and wording; presents
   isnad diagrams and evaluates narrators. Physical PDF pp. 3–8 give report texts and diagrams; pp. 19–22 synthesize
   narrator and matn comparisons.
@@ -22,8 +21,7 @@ cases:
   match: 'PDF pp. 3–4: matches the Ibn Masʿud recension, with separate Abu Wail and Ibn Sahbere transmissions;
     Arabic search distinguishes this salutation from the other companion recensions. Other reports in the article
     are not this match.'
-  patterns:
-  - التحيات لله
+  patterns: *id001
   claims:
   - type: context
     page: 22

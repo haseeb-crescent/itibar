@@ -5,7 +5,7 @@ file: 2022_ay_fitra.pdf
 hadith:
   matn: Five practices of natural disposition, especially the elevated Abu Hurayra report listing circumcision,
     pubic hair removal, trimming the moustache and nails, and plucking the armpit hair.
-  search_ar:
+  search_ar: &id001
   - خمس من الفطره|الفطره خمس
 corpus: The author reports eighteen works by seventeen authors and fifty narrators counting compilers; one Companion
   source, Abu Hurayra, and six Successor-level transmitters. PDF pp. 8–23.
@@ -21,8 +21,7 @@ cases:
   match: PDF pp. 8–23 discuss the five-practices report, including the Abu Hurayra route through Saʿid b. al-Musayyab
     and al-Zuhri. The article also treats a second matn that substitutes the toothstick; keep this query restricted
     to the five-practices wording and do not merge that variant or unrelated cleanliness reports.
-  patterns:
-  - خمس من الفطره|الفطره خمس
+  patterns: *id001
   claims:
   - type: hub
     page: 3
@@ -34,7 +33,7 @@ cases:
     name: أبو هريرة الدوسي
     claim: The study distinguishes two formulations of the five-practices report, including a version that names
       the toothstick instead of the moustache trimming.
-    pattern: الفطره\s+خمس|خمس\s+من\s+الفطره
+    pattern: سواك
   slug: five
   title: Five practices of natural disposition
   examples:

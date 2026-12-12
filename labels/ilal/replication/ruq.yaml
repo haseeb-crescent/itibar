@@ -6,8 +6,8 @@ citation: 'Aisha Geissinger, “Will You Not Teach ruqyat al-namla to This (Woma
 file: 2020_sijpesteijn_islam250.pdf
 hadith:
   matn: The Prophet tells a woman to teach Hafsa the incantation against namla
-  search_ar:
-  - رقيه النمله
+  search_ar: &id001
+  - رقيه النمله|ترقي.*النمله.*علميها.*حفصه
 corpus: At least one version occurs in nine Sunni hadith compilations; the study groups the isnads into ruqya-only,
   writing, and later elaborated versions, but gives no total chain count. printed pp. 220–222.
 depth: Compares the isnads of the ruqya-only and writing categories, discussing regional circulation, common links,
@@ -19,8 +19,7 @@ cases:
 - groups:
   - 3287
   match: Teaching the namla incantation, with and without the writing comparison (PDF pp. 260–262).
-  patterns:
-  - رقيه النمله
+  patterns: *id001
   claims:
   - type: hub
     page: 260

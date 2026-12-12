@@ -5,7 +5,7 @@ citation: M. J. Kister, “You Shall Only Set Out for Three Mosques”. A Study 
 file: 1969_kister_mosques.pdf
 hadith:
   matn: 'You shall only set out for three mosques: the Sacred Mosque, the Prophet’s mosque, and al-Aqsa mosque.'
-  search_ar:
+  search_ar: &id001
   - (?:تشد|تعمل|تسافر).*ثلاثه مساجد
 corpus: Survey of versions and citations of the three-mosques tradition across hadith and later literature; no
   chain census or bounded corpus stated (PDF pp. 173–96).
@@ -21,8 +21,7 @@ cases:
   match: 'PDF pp. 174, 177–78: matches the three-mosques wording and discussion. Kister cites the Abu Hurayra/Basra
     b. Abi Basra report on travel to al-Tur and an Ibn Umar answer to Arfaja; the matched corpus may bundle variant
     routes. Filter to the three-mosques clause to exclude adjacent merit and sanctuary reports.'
-  patterns:
-  - (?:تشد|تعمل|تسافر).*ثلاثه مساجد
+  patterns: *id001
   claims:
   - type: wording
     page: 2
@@ -35,9 +34,6 @@ cases:
       pilgrimage destinations.
   - type: date
     page: 24
-    ah:
-    - 80
-    - 130
     claim: Kister characterizes the tradition as very early and places its general recognition after an internal
       struggle at the beginning of the second Islamic century.
   slug: trip

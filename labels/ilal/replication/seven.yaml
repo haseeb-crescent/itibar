@@ -6,7 +6,7 @@ file: 2025_faqhizadeh_ahruf.pdf
 hadith:
   matn: The Qur’an was revealed in seven aḥruf; in the focal reports ʿUmar challenges Hishām’s recitation of Sūrat
     al-Furqān.
-  search_ar:
+  search_ar: &id001
   - (?:هشام|الفرقان).*سبعه احرف
 corpus: Sunni hadith collections and jurisprudential sources, with Shiʿi sources also surveyed; report corpus
   not quantified. Discussion of the transmission network and textual forms, PDF pp. 29–36.
@@ -21,8 +21,7 @@ cases:
   - 162
   match: The short anchor 162219 lacks the dispute. Require Hishām or al-Furqān as well as the seven modes (PDF
     p. 4).
-  patterns:
-  - (?:هشام|الفرقان).*سبعه احرف
+  patterns: *id001
   claims:
   - type: hub
     page: 4
@@ -44,4 +43,4 @@ cases:
   slug: seven
   title: The seven modes of revelation
   examples:
-    162: 162219
+    162: 2252

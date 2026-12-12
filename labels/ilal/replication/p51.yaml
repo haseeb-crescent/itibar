@@ -6,12 +6,11 @@ file: 2021_hacioglu_umm-sulaym.pdf
 hadith:
   matn: Anas reports the death of the young son of Umm Sulaym and Abu Talha, and the events surrounding the couple
     that night.
-  search_ar:
+  search_ar: &id001
   - مات ابن لابي طلحه|اشتكي ابن لابي طلحه|ابو طلحه.*ما فعل ابني
 corpus: The study identifies 18 transmission paths in hadith sources, all ultimately from Anas; ten transmit through
   Thabit al-Bunani, four through Ibn Sirin, and the remaining paths through other pupils. PDF pp. 4–5.
-depth: 'Bundle: yes, gathers and compares the paths. Dives: yes, analyzes transmitters and route differences,
-  including attribution of narrative expansions. Texts: yes, compares matn variants. PDF pp. 4–24.'
+depth: Maps paths, weighs transmitter differences and compares expansions (PDF pp. 4–24).
 bundle: true
 dives: false
 texts: true
@@ -23,8 +22,7 @@ cases:
   match: PDF pp. 4–5 introduce the death of the child and the account of the night; pp. 22–23 compare fuller,
     abbreviated, and expanded forms. These records are textual variants of this episode, including the illness/death
     notice and the account of Abu Talha asking about his son. Exclude unrelated reports about Abu Umayr’s bird.
-  patterns:
-  - مات ابن لابي طلحه|اشتكي ابن لابي طلحه|ابو طلحه.*ما فعل ابني
+  patterns: *id001
   claims:
   - type: branch
     page: 4

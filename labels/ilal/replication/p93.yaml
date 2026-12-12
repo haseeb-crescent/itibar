@@ -5,14 +5,13 @@ citation: Maʿṣūma Rayyān and Muḥammad Kāẓim Raḥmān Sitāyesh, Tār�
 file: 2015_rayan_women.pdf
 hadith:
   matn: A people who appoint a woman to rule will not prosper.
-  search_ar:
+  search_ar: &id001
   - لن يفلح قوم
 corpus: The paper discusses two Companion attributions, Abū Bakra and Jābir b. Samura, and surveys Sunni collections
   plus a Jābir version in al-Ṭabarānī. The match 2627 returns 24 corpus hadith IDs, but the article does not give
   a count in that unit. PDF pp. 1, 3–7.
-depth: 'Bundle: compares the Abū Bakra and Jābir attributions and several proposed points of fabrication. Dives:
-  maps the Abū Bakra network, its main and subsidiary common links, and Basran transmitters. Texts: discusses
-  the Jābir wording as shorter and the Abū Bakra text variants and historical setting. PDF pp. 3–19.'
+depth: Compares Companion attributions, Basran branches and shorter forms against historical context (PDF pp.
+  3–19).
 bundle: true
 dives: false
 texts: true
@@ -23,8 +22,7 @@ cases:
     common link); the paper also treats a separate Jābir b. Samura attribution, which this candidate match does
     not cover. The article attributes the report to the Battle of the Camel context but proposes a later date
     of emergence.
-  patterns:
-  - لن يفلح قوم
+  patterns: *id001
   claims:
   - type: hub
     page: 5
