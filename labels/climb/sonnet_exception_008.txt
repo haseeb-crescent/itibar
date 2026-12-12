@@ -1,0 +1,20 @@
+{"pair_id": "25654700:38560500", "same_text": false, "inclusive": false, "uncertainty": true, "rationale": "Fragment 'permitted his divorce and flogged him' is too short to link to the Ali case."}
+{"pair_id": "21102700:40380300", "same_text": false, "inclusive": false, "uncertainty": true, "rationale": "Both fragments mention wudu but are too short to establish a shared report or ruling."}
+{"pair_id": "34468500:43816700", "same_text": true, "inclusive": true, "rationale": "Both give the same explanation that the counted days are the days of Tashriq; b is an excerpt of a."}
+{"pair_id": "44707800:47804000", "same_text": false, "inclusive": false, "uncertainty": false, "rationale": "Same verse, but different explanations (sperm vs egg), and no legal ruling."}
+{"pair_id": "42920100:44453700", "same_text": false, "inclusive": false, "uncertainty": false, "rationale": "Same verse with different explanations (before Jesus's death vs before the person's own death)."}
+{"pair_id": "67840600:70669900", "same_text": true, "inclusive": true, "rationale": "Same verse and same explanation: work for the hereafter in this life."}
+{"pair_id": "47150800:69082600", "same_text": true, "inclusive": true, "rationale": "Same verse and same explanation 'follow it as it should be followed'; a adds extra material."}
+{"pair_id": "43091100:50311400", "same_text": true, "inclusive": true, "rationale": "Same verse and same gloss that al-awwah is merciful."}
+{"pair_id": "1496100:69132100", "same_text": true, "inclusive": true, "rationale": "Same statement that only abandoning prayer was regarded as disbelief; a has extra commentary."}
+{"pair_id": "27896900:63902700", "same_text": false, "inclusive": false, "uncertainty": true, "rationale": "Identical but generic two-word phrase; not enough to identify a specific report."}
+{"pair_id": "2616800:59743500", "same_text": false, "inclusive": false, "uncertainty": false, "rationale": "Wearing white and shrouding the dead vs a saying of Solomon; unrelated."}
+{"pair_id": "21283300:30062800", "same_text": false, "inclusive": false, "uncertainty": false, "rationale": "No prostration for forgetfulness behind the imam vs none in the fear prayer; different rulings."}
+{"pair_id": "2545000:61324500", "same_text": false, "inclusive": false, "uncertainty": false, "rationale": "Permission regarding a loan vs a warning about reciting poetry after Isha; unrelated."}
+{"pair_id": "67259700:69744900", "same_text": false, "inclusive": false, "uncertainty": false, "rationale": "Sitting between adhan and iqama vs supplication not rejected between them; different content."}
+{"pair_id": "707500:47669800", "same_text": false, "inclusive": false, "uncertainty": false, "rationale": "Shahada hadith vs a gloss of a verse; only a shared phrase."}
+{"pair_id": "17991500:52821800", "same_text": true, "inclusive": true, "rationale": "b is an excerpt of the report on fasting David's way of alternate days."}
+{"pair_id": "67033900:69952600", "same_text": true, "inclusive": true, "rationale": "Same report that angels curse one who calls another by other than his name; minor wording variant."}
+{"pair_id": "16277400:38976000", "same_text": false, "inclusive": true, "uncertainty": false, "rationale": "Both state no zakat on vegetables; a is a prophetic hadith and b a view of a scholar, so a shared ruling rather than the same text."}
+{"pair_id": "34993402:60376700", "same_text": false, "inclusive": false, "uncertainty": false, "rationale": "Seeing the Lord vs a narrator-grading remark; unrelated."}
+{"pair_id": "6781900:43956400", "same_text": true, "inclusive": true, "rationale": "Same statement that the middle prayer is the Asr prayer."}

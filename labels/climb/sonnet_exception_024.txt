@@ -1,0 +1,20 @@
+{"pair_id":"25340900:27608700","same_text":false,"inclusive":false,"uncertainty":false,"rationale":"Greeting a woman vs. not looking at one's shadow in water; unrelated."}
+{"pair_id":"35827300:66901500","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Both warn against talawwun in God's religion; shared report on error/adhering to the community, variant wording."}
+{"pair_id":"30656500:40495400","same_text":false,"inclusive":false,"uncertainty":true,"rationale":"A states no prayer after iqama except obligatory; B only reports praying two rak'ahs when iqama was called, which may conflict or be a different report."}
+{"pair_id":"4144600:52541400","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"B is an excerpt of the Bilal/Ibn Umm Maktum adhan report in A."}
+{"pair_id":"2120800:6138000","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Both Aisha-style report of scraping semen from the Prophet's garment."}
+{"pair_id":"29191700:52541400","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"B is an excerpt of the eat and drink until Ibn Umm Maktum calls report in A."}
+{"pair_id":"22969100:56188900","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Same report that water is not made impure by anything, minor wording variant."}
+{"pair_id":"12158200:28241100","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Same wiping-over-socks durations for traveler and resident."}
+{"pair_id":"55650000:65537400","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Near-identical report of giving salam to right and left."}
+{"pair_id":"17542000:24013400","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Same saying: no marriage without a guardian."}
+{"pair_id":"25944200:36450900","same_text":false,"inclusive":false,"uncertainty":false,"rationale":"Both comment on 'samiyyan' verses but different exegetical statements and different verses (19:7 vs 19:65 plus others)."}
+{"pair_id":"7901600:60936700","same_text":false,"inclusive":false,"uncertainty":true,"rationale":"Both mention burial at al-Baqi at night/death of a companion, but A is a biography entry with different details; identity unclear."}
+{"pair_id":"45604600:45606500","same_text":false,"inclusive":false,"uncertainty":false,"rationale":"Interpretation of Kaf-Ha-Ya-Ain-Sad vs. a supplication using it; different content."}
+{"pair_id":"27948700:28029900","same_text":false,"inclusive":false,"uncertainty":false,"rationale":"Different lists of Ansar from Banu Zuraiq, different individuals and events (Uhud vs Badr)."}
+{"pair_id":"42755300:45170900","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Same tafsir of 11:108: not cut off."}
+{"pair_id":"45669800:45670200","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Same tafsir of 20:42: do not weaken."}
+{"pair_id":"45980000:45980600","same_text":true,"inclusive":false,"uncertainty":true,"rationale":"Same tafsir of two magicians backing each other, with variant identification (Moses/Muhammad vs Jesus/Muhammad); variants of one report."}
+{"pair_id":"67971800:69689000","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Same report on revelation of 42:27 concerning Ahl al-Suffa wishing for the world."}
+{"pair_id":"19166900:45547700","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Same report that 17:110 was revealed regarding supplication."}
+{"pair_id":"24329100:24329200","same_text":true,"inclusive":true,"uncertainty":false,"rationale":"Same ruling statement: upon entering the third menstrual period she is irrevocably divorced; B adds 'from him'."}
