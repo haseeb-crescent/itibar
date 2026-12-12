@@ -88,3 +88,32 @@ and one-sided permutation p ≤ .05 for directional differences. Secondary slice
     region separately, absent evidence unscored. S and R predict their respective examples,
     C no prediction. Require ≥75% agreement and ≥10 points over shuffled family IDs for replication.
     Waiting texts do not enter denominators.
+
+## 2026-12-12 · prospective amendment before the second development gate
+
+The single rarest word and arbitrary block cuts can lose an excerpt when the longer
+witness adds a rarer word. Index every telling word with document frequency ≤120,
+every adjacent telling bigram with frequency ≤300 and exact word sequences.
+Take the union without cutting posting lists. Keep the score and complete linkage.
+Before calibration require retrieval of ≥90% of development 3a within-cluster
+unordered version pairs with positive telling lengths and longer ≥1.5 × shorter.
+Report the independent gold retrieval rate alongside it.
+
+After label-free retrieval, form candidate families by descending complete linkage
+through the lowest grid point .05, breaking equal scores by ascending version pair.
+Every stricter cut refines this partition. Hash the minimum numeric ID as above.
+Force an entire family into development if it touches a Part 1 read pair or an
+independent reader packet (including gold). Keep the registered record split
+for standalone sampling. Never evaluate across halves. Add up to 400 new
+development pairs under the same stratification and reader contract.
+
+Freeze the first 30 distinct two-sided families accepted by both readers in target
+order, then supplementary source order, before testing recovery. Require ≥27/30
+co-clustered for T1, T4, T5 and T9. Require ≥70% exact named pivots among gold
+families with complete routes on both sides for T2, T3, T7 and T8. An empty
+denominator or incomplete panel cannot clear a gate. Other prerequisites stand.
+For T4 report observed coverage, corrected min(1, observed / total recall) with
+gold and independent shortlist sensitivities separately, and bounds from confirmed
+matches through all unresolved opportunities. Give retrieval, threshold survival,
+and final clustering as successive counts. No correction with zero or unknown
+recall. All other protocol provisions remain in force.
