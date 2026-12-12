@@ -384,3 +384,19 @@ td.n { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; 
   table.kappa th, table.kappa td { padding: .45rem .35rem; }
   .chain-strip li { margin-inline-end: .9rem; }
 }
+
+[data-evidence]:empty { min-block-size: 1.5rem; }
+[data-sections] h2 bdi { margin-inline-start: .45em; font-size: .85em; }
+.table-scroll { overflow-x: auto; }
+.reading-sites { min-width: 42rem; width: 100%; }
+.reading-sites th, .reading-sites td { padding: .6rem; vertical-align: top; }
+.reading-sites tbody tr { border-top: 1px solid var(--line); }
+.evidence-pagination { margin-block: .7rem; }
+.finding-figure { margin: 2rem 0; }
+.finding-figure img { width: 100%; max-width: 40rem; height: auto; }
+.checksum { overflow-wrap: anywhere; }
+#evidence-rows pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 450px) {
+  .site-header nav { gap: .55rem .7rem; font-size: .875rem; }
+}

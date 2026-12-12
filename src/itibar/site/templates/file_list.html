@@ -1,0 +1,6 @@
+{% macro table(files, file_url) %}
+<ul class=files>{% for file in files %}
+<li><div><a href="{{ file_url }}/{{ file.file }}">{{ file.file }}</a><small>{{ file.grain }} · {{ file.decision }}</small><small>SHA-256 <code class=checksum>{{ file.sha256 }}</code></small></div>
+<span class=quiet>{{ number(file.bytes) }} bytes{% if file.rows is defined %} · {{ number(file.rows) }} rows{% endif %}</span></li>
+{% endfor %}</ul>
+{% endmacro %}

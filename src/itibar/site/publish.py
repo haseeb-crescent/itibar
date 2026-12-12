@@ -1,0 +1,425 @@
+"""Package existing outputs. Upload only a verified release from a clean tree."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+import duckdb
+import pyarrow.parquet as pq
+from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
+from huggingface_hub.errors import EntryNotFoundError
+
+from itibar import paths
+from itibar.site import dataset
+from itibar.site.features import stage_sections
+from itibar.site.findings import table as findings_table
+from itibar.site.presentation import Presentation, split_navigation
+from itibar.site.repack import index, repack
+
+BUCKETS = {"network", "text", "wording", "wording2", "critics", "stages", "identity",
+           "identity_audit", "audit_external", "ilal", "climb"}
+KEYS = {
+    "records.parquet": "group_id", "chains.parquet": "group_id", "texts.parquet": "group_id",
+    "units.parquet": "group_id", "nodes.parquet": "group_id", "edges.parquet": "group_id",
+    "narrators.parquet": "rawi_id", "verdicts.parquet": "group_id",
+    "identity/cards.parquet": "rawi_id", "identity/links.parquet": "rawi_id",
+}
+REQUIRED = {
+    "records.parquet", "chains.parquet", "nodes.parquet", "edges.parquet", "words.parquet",
+    "narrators.parquet", "narrator_links.parquet", "books.parquet", "verdicts.parquet",
+    "unnamed_tops.parquet", "source_template.parquet", "texts.parquet", "units.parquet",
+    "sites.parquet", "coverage.parquet", "morph.parquet", "matn_tokens.parquet", "matn_vocab.parquet",
+    "chains_extra.parquet", "versions_extra.parquet", "wording2/nodes.parquet",
+    "wording2/entries.parquet", "wording2/telling.parquet", "identity/cards.parquet",
+    "identity/teachers_students.parquet", "audit_external/link_comparisons.jsonl", "audit_external/impact.jsonl",
+}
+GRAIN = {
+    "records": ("Meaning group", "D105, D107–D123"),
+    "chains": ("Recorded chain", "D97–D105, D123"),
+    "narrators": ("Narrator in the bundle census", "D97–D105"),
+    "narrator_links": ("Teacher and student pair in the corpus", "D97–D105"),
+    "nodes": ("Node in a report’s transmission graph", "D97–D105, D123"),
+    "edges": ("Directed link in a report’s transmission graph", "D97–D105, D123"),
+    "books": ("Book and its dated compiler", "D107–D108"),
+    "words": ("Transmission word at a position in a recorded chain", "D97–D105"),
+    "unnamed_tops": ("Chain with an unnamed person at its companion end", "PR 6 §1"),
+    "source_template": ("Chain and decomposition of its recorded grade", "PR 7 §1"),
+    "verdicts": ("Quoted critic’s claim and its comparison with the corpus", "PR 7 §4–5"),
+    "texts": ("Version or block in a book record", "D124–D133"),
+    "units": ("Version and companion assignment within a text cluster", "D134–D136"),
+    "sites": ("Aligned version at a place with differing readings", "D137–D140, D157, D176"),
+    "coverage": ("Aligned version and its covered span", "D137–D140, D157"),
+    "morph": ("Word type with morphology, roots, and lemmas", "D131"),
+    "matn_tokens": ("Hadith with token identifiers for wording overlap", "PR 5"),
+    "matn_vocab": ("Token and its inverse document frequency", "PR 5"),
+    "chains_extra": ("Supplemental decoded chain or attempt for an unparsed source record", "D185–D191, D200"),
+    "versions_extra": ("Supplemental block attributed to the decoded chains", "D185–D191, D200"),
+}
+FAMILIES = {
+    "network": ("Network measurement or comparison described by the table name", "D106–D121"),
+    "critics": ("Claim, candidate, or scored critic’s comparison described by the table name", "PR 7 §4–5"),
+    "stages": ("Report or chain under the named cumulative correction", "PRs 5–6"),
+    "wording": ("Wording and transmission measurement described by the table name", "D158–D173"),
+    "wording2": ("Round-two wording measurement described by the table name", "D174–D184"),
+    "identity": ("Dictionary entry, cited relationship, or corpus link described by the table name", "D192–D207"),
+    "identity_audit": ("Audit receipt after the identity revisions", "D200–D207"),
+    "audit_external": ("Al-Mizzī entry, occurrence, route comparison, or scratch bundle", "D185–D191"),
+    "ilal": ("Critic’s case, version, name, or corpus link described by the table name", "D208–D217"),
+    "climb": ("Saying, transmission, or family described by the table name", "See the climb report"),
+    "translations": ("Translated item or checked translation", "D101–D102, D122"),
+    "site": ("Keyed display input projected from the release, or navigation asset", "D222–D224"),
+}
+FIELDS = {
+    "group_id": "Source meaning-group identifier, the key of records.parquet",
+    "rawi_id": "Narrator identifier in the source corpus",
+    "sanad_id": "Recorded chain identifier in the source corpus",
+    "hadith_id": "Numbered record identifier in the source corpus",
+    "version_id": "Hadith identifier multiplied by 100, plus the block number",
+    "report_id": "Companion-specific textual report within a cluster",
+    "site_id": "Position of an aligned difference within a text cluster and alignment level",
+    "cluster_id": "Cluster of textually related versions",
+    "reading_id": "Reading number within a site. Zero is the alignment’s reference reading",
+    "entry_id": "Dictionary entry identifier, joining the identity tables",
+    "page": "Physical page identifier in the cited Shamela edition",
+    "citation": "Citation in the printed edition with a link to its Shamela page",
+    "reading_raw": "Reading as transcribed in the book, including vowel marks when present",
+    "reading_cmp": "Reading normalized for comparison",
+    "confidence": "Confidence category of the specific link or decoding method",
+    "n_chains": "Count of chains in the scope of the row",
+    "raw": "Text as written by the source",
+    "payload": "JSON-encoded, keyed viewing data, including the source fields used by the reader",
+}
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(paths.ROOT), *args], text=True).strip()
+
+
+def sha256(file):
+    with file.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def dump(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def entries(out, declared_buckets):
+    for root in sorted(out.iterdir()):
+        if root.is_file() and root.suffix == ".parquet":
+            yield root.name, root
+        elif root.is_dir() and root.name in BUCKETS | declared_buckets:
+            for file in sorted(root.rglob("*")):
+                rel = file.relative_to(out)
+                if ("scratch" not in rel.parts and file.is_file()
+                        and file.suffix in {".parquet", ".jsonl", ".json"}):
+                    yield rel.as_posix(), file
+    for file in sorted((paths.ROOT / "translations").glob("*.parquet")):
+        yield f"translations/{file.name}", file
+
+
+def stat(file, rel, source, provenance):
+    suffix = file.suffix
+    category = rel.split("/")[0]
+    grain, decision = FAMILIES.get(category, GRAIN.get(file.stem, ("Stored pipeline row", "See the technical summary")))
+    result = {"file": rel, "bytes": file.stat().st_size, "sha256": sha256(file),
+              "grain": grain, "decision": decision}
+    if suffix == ".parquet":
+        parquet = pq.ParquetFile(file)
+        result["rows"] = parquet.metadata.num_rows
+        result["columns"] = {
+            field.name: {"type": str(field.type), "meaning": FIELDS.get(field.name, field.name.replace("_", " "))}
+            for field in parquet.schema_arrow
+        }
+    elif suffix == ".jsonl":
+        with file.open("rb") as stream:
+            result["rows"] = sum(1 for line in stream if line.strip())
+    if source:
+        result["source"] = provenance[rel]
+    return result
+
+
+def card(manifest):
+    intro = f"""---
+license: cc-by-4.0
+pretty_name: Itibar Hadith Transmission
+tags:
+- hadith
+- network-analysis
+- arabic
+---
+
+# Itibar
+
+Itibar measures how reports reached the hadith collections. It merges the recorded
+chains of a report into one graph, ties each wording to its transmitting chain, and
+derives classical grades from recorded narrator ratings with receipts for each step.
+The project reports the evidence and its scope. It issues no verdicts.
+
+The tables are derived from [the Hadith Knowledge Graph (al-Jami’) by emadjumaah](https://huggingface.co/datasets/emadjumaah/hadith-kg),
+licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The derived data use the same licence. See [the data licence notice](DATA_LICENSE.md).
+Human translations retain their HadeethEnc.com attribution and terms in the translation
+table and the [project README](https://github.com/haseeb-crescent/itibar#the-site).
+
+Cite as Haseeb Chaudhry, *Itibar, Hadith Transmission*, Hugging Face dataset
+`HacCH/itibar`. Include the dataset revision, the file or report, and
+[the Itibar source commit](https://github.com/haseeb-crescent/itibar/commit/{manifest['itibar_commit']}).
+
+Start with `records.parquet` and join the chains and bundle graphs by `group_id`.
+Use `version_id` for wordings, `rawi_id` for the narrator census and identity cards,
+and `entry_id` for the classical dictionaries. The supplemental chains are separately
+scoped proposals. The audit files retain their own mapped-occurrence denominators.
+The keyed reader inputs are projections of these sources. [The machine-readable manifest](manifest.json)
+lists the row counts, SHA-256 checksums, and upstream provenance.
+
+## Files
+"""
+    bits = [intro]
+    for file in manifest["files"]:
+        if file["file"].endswith((".index", ".index.json")):
+            continue
+        bits.append(f"\n### `{file['file']}`\n\n{file['grain']}. Definitions: {file['decision']}.\n"
+                    f"\nRows: {file.get('rows', '—')} · bytes: {file['bytes']} · SHA-256: `{file['sha256']}`.\n")
+        if columns := file.get("columns"):
+            bits.append("\n| Column | Meaning |\n| --- | --- |\n")
+            for name, col in columns.items():
+                bits.append(f"| `{name}` | {col['meaning']} |\n")
+    return "".join(bits)
+
+
+def stage_keyed(src, target, key, source_hash, packing):
+    """Reuse finished checks after a retry or a subsequent release."""
+    cache_key = hashlib.sha256(json.dumps([src.name, key, source_hash, packing], sort_keys=True).encode()).hexdigest()
+    cache = paths.ROOT / "out" / ".publish-cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    entry = cache / cache_key
+    names = [target.name, target.with_suffix(".index").name, target.with_suffix(".index.json").name]
+    if not entry.is_dir():
+        with tempfile.TemporaryDirectory(dir=cache) as tmp:
+            packed = Path(tmp) / "verified"
+            packed.mkdir()
+            print(f"Repack {src.name}", flush=True)
+            index(packed / target.name, repack(src, packed / target.name, key))
+            if sha256(src) != source_hash:
+                raise ValueError(f"{src} changed while being repacked")
+            dump(packed / "checksums.json", {name: sha256(packed / name) for name in names})
+            try:
+                packed.rename(entry)
+            except OSError:
+                if not entry.is_dir():
+                    raise
+    checksums = dataset.load_json(entry / "checksums.json")
+    for name in names:
+        file = entry / name
+        if sha256(file) != checksums[name]:
+            raise ValueError(f"Staging cache checksum mismatch for {file}")
+        shutil.copyfile(file, target.with_name(name))
+
+
+def package(dest, *, fixture=False):
+    from itibar.site.__main__ import build
+    out = paths.OUT_DIR
+    provenance = {name: entry for file in sorted(out.glob(".publish-sources*.json"))
+                  for name, entry in dataset.load_json(file).items()}
+    names = {commit: name for file in sorted(out.glob(".publish-worktrees*.json"))
+             for commit, name in dataset.load_json(file).items()}
+    for entry in provenance.values():
+        entry["worktree"] = names.get(entry["commit"], entry["worktree"])
+    packing = {name: sha256(Path(__file__).with_name(name)) for name in ("repack.py", "index_parquet.mjs")}
+    config = dataset.settings()
+    registered = dataset.declarations()
+    declared_buckets = {section["file"].split("/")[0] for sections in registered.values()
+                        for section in sections if "/" in section["file"]} - {"site", "translations", "publish"}
+    sources = dict(entries(out, declared_buckets))
+    try:
+        source_head = subprocess.check_output(
+            ["git", "-C", str(out.parent), "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
+    except subprocess.CalledProcessError:
+        source_head = None
+    with tempfile.TemporaryDirectory(prefix=".publish-", dir=dest.parent) as tmp:
+        release = Path(tmp) / "release"
+        release.mkdir()
+        with duckdb.connect() as con:
+            for name in ("nodes", "edges"):
+                if f"{name}.parquet" in sources:
+                    continue
+                glob = str(out / "bundles" / name / "**" / "*.parquet")
+                relation = con.read_parquet(glob, hive_partitioning=False)
+                flat = Path(tmp) / f"{name}.parquet"
+                relation.write_parquet(str(flat), compression="zstd")
+                sources[flat.name] = flat
+        if not fixture and (missing := REQUIRED - sources.keys()):
+            raise ValueError("Missing release outputs:\n" + "\n".join(sorted(missing)))
+        publish_keys = {**KEYS, **{
+            section["file"]: section["key"] for sections in registered.values() for section in sections
+        }}
+        source_details = {}
+        for rel, src in sorted(sources.items()):
+            target = release / dataset.safe_path(rel)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            raw_hash = sha256(src)
+            if rel in provenance and provenance[rel]["sha256"] != raw_hash:
+                raise ValueError(f"{rel} has changed since its provenance check")
+            source_details[rel] = provenance.get(rel, {
+                "worktree": "source checkout" if not rel.startswith("translations/") else "publishing checkout",
+                "sha256": raw_hash, "checkout_commit": source_head if not rel.startswith("translations/") else git("rev-parse", "HEAD")})
+            if rel in publish_keys:
+                stage_keyed(src, target, publish_keys[rel], raw_hash, packing)
+            else:
+                shutil.copyfile(src, target)
+                if raw_hash != sha256(target):
+                    raise ValueError(f"{rel} changed while being copied")
+        publication = Presentation(release)
+        try:
+            build(Path(tmp) / "navigation", publication=publication)
+        finally:
+            publication.close()
+        split_navigation(release)
+        stage_sections(release, paths.PARQUET_DIR)
+        findings_table(release)
+        for sections in registered.values():
+            for section in sections:
+                file = section["file"]
+                if not (release / file).is_file():
+                    if fixture:
+                        continue
+                    raise ValueError(f"Missing declared section file: {file}")
+                if not (release / file).with_suffix(".index.json").is_file():
+                    raise ValueError(f"Section {section['id']} needs a key index for {file}")
+                columns = pq.ParquetFile(release / file).schema_arrow.names
+                expected = {section["key"], *(column["field"] for column in section.get("columns", []))}
+                if missing := expected - set(columns):
+                    raise ValueError(f"Section {section['id']} names missing columns {sorted(missing)}")
+        runtime = {"sections": {kind: [s for s in sections if (release / s["file"]).is_file()]
+                                for kind, sections in registered.items()},
+                   "files": {p.relative_to(release).as_posix().replace(".index.json", ".parquet"):
+                             p.relative_to(release).as_posix() for p in sorted(release.rglob("*.index.json"))}}
+        dump(release / "site/runtime.json", runtime)
+        shutil.copyfile(paths.ROOT / "DATA_LICENSE.md", release / "DATA_LICENSE.md")
+        decisions = re.findall(r"(?m)^\*\*D(\d+)\.", (paths.ROOT / "DECISIONS.md").read_text(encoding="utf-8"))
+        manifest = {"format": 1, "dataset": config["dataset"], "itibar_commit": git("rev-parse", "HEAD"),
+                    "decision_range": f"D1–D{max(map(int, decisions))}", "packing": packing, "files": []}
+        for file in sorted(release.rglob("*")):
+            if file.is_file():
+                rel = file.relative_to(release).as_posix()
+                entry = stat(file, rel, sources.get(rel), source_details)
+                if rel in publish_keys:
+                    entry["key"] = publish_keys[rel]
+                manifest["files"].append(entry)
+        dump(release / "manifest.json", manifest)
+        (release / "README.md").write_text(card(manifest), encoding="utf-8")
+        if dest.exists():
+            if not (dest / "manifest.json").is_file():
+                raise ValueError(f"{dest} is not a publication staging directory")
+            dest.rename(Path(tmp) / "previous")
+        try:
+            release.rename(dest)
+        except OSError:
+            previous = Path(tmp) / "previous"
+            if previous.exists():
+                previous.rename(dest)
+            raise
+    return manifest
+
+
+def clean_commit():
+    if git("status", "--porcelain", "--untracked-files=normal"):
+        raise SystemExit("Publication requires a clean Git tree.")
+    return git("rev-parse", "HEAD")
+
+
+def upload(dest, manifest):
+    if clean_commit() != manifest["itibar_commit"]:
+        raise SystemExit("The Git commit changed during publication.")
+    repository = manifest["dataset"]
+    api = HfApi()
+    info = api.repo_info(repository, repo_type="dataset")
+    if info.private or info.gated:
+        raise ValueError(f"{repository} must be public and ungated")
+    try:
+        previous = dataset.load_json(Path(hf_hub_download(repository, "manifest.json", repo_type="dataset", revision=info.sha)))
+    except EntryNotFoundError:
+        previous = {"files": []}
+    old = {entry["file"]: entry["sha256"] for entry in previous["files"]}
+    changed = [entry["file"] for entry in manifest["files"] if old.get(entry["file"]) != entry["sha256"]]
+    initial_catalog = "site/sections.json" not in {item.rfilename for item in info.siblings}
+    if changed or previous != manifest or initial_catalog:
+        ops = [CommitOperationAdd(path_or_fileobj=dest / name, path_in_repo=name)
+               for name in [*changed, "manifest.json", "README.md"]]
+        if initial_catalog:
+            ops.append(CommitOperationAdd(path_or_fileobj=b'{"format":1,"sections":{}}\n',
+                                          path_in_repo="site/sections.json"))
+        result = api.create_commit(repository, repo_type="dataset", operations=ops,
+                                   parent_commit=info.sha, commit_message=f"Itibar {manifest['itibar_commit'][:12]}")
+        revision = result.oid
+    else:
+        revision = info.sha
+    tags = git("tag", "--points-at", "HEAD").splitlines() or [f"itibar-{manifest['itibar_commit'][:12]}"]
+    existing = {tag.name: tag.target_commit for tag in api.list_repo_refs(repository, repo_type="dataset").tags}
+    for tag in tags:
+        if tag in existing and existing[tag] != revision:
+            raise ValueError(f"Dataset tag {tag} already points to {existing[tag]}")
+        if tag not in existing:
+            api.create_tag(repository, tag=tag, revision=revision, repo_type="dataset")
+    return revision
+
+
+def publish_sections(revision):
+    """Expose a declaration whose data already exists at an immutable revision."""
+    pin = dataset.settings()
+    if not pin["revision"] or not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Both the base site and the added section data need immutable dataset commits.")
+    repository = pin["dataset"]
+    def runtime(commit):
+        return dataset.load_json(Path(hf_hub_download(repository, "site/runtime.json", repo_type="dataset", revision=commit)))
+    base, additions = runtime(pin["revision"]), runtime(revision)
+    base_ids = {item["id"] for sections in base["sections"].values() for item in sections}
+    registry = {"format": 1, "base": pin["revision"], "revision": revision, "sections": {}, "files": {}}
+    for kind, sections in additions["sections"].items():
+        registry["sections"][kind] = [item for item in sections if item["id"] not in base_ids]
+        for item in registry["sections"][kind]:
+            name = item["file"]
+            if name in base["files"]:
+                raise ValueError(f"Give added evidence a new file path: {name}")
+            registry["files"][name] = additions["files"][name]
+    if not registry["files"]:
+        raise ValueError("The revision contains no added section declarations.")
+    api = HfApi()
+    head = api.repo_info(repository, repo_type="dataset").sha
+    content = json.dumps(registry, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    operation = CommitOperationAdd(path_or_fileobj=content, path_in_repo="site/sections.json")
+    return api.create_commit(repository, repo_type="dataset", operations=[operation], parent_commit=head,
+                             commit_message=f"Declare additional evidence for {pin['revision'][:12]}").oid
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prepare", action="store_true", help="stage and verify without uploading")
+    parser.add_argument("--fixture", action="store_true", help="stage partial fixture data without uploading")
+    parser.add_argument("--sections-from", help="declare new sections for the pinned site from this dataset SHA")
+    parser.add_argument("--dest", type=Path, default=paths.OUT_DIR / "publish")
+    args = parser.parse_args()
+    if args.sections_from:
+        clean_commit()
+        print(f"Published section catalog {publish_sections(args.sections_from)}")
+        return
+    args.dest = args.dest.resolve()
+    if not args.prepare and not args.fixture:
+        clean_commit()
+    args.dest.parent.mkdir(parents=True, exist_ok=True)
+    manifest = package(args.dest, fixture=args.fixture)
+    print(f"{len(manifest['files'])} files staged under {args.dest}")
+    if not args.prepare and not args.fixture:
+        print(f"Published Hugging Face revision {upload(args.dest, manifest)}")
+
+
+if __name__ == "__main__":
+    main()

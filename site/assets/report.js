@@ -2,17 +2,32 @@ import { arabic, el, link, readJson } from "./dom.js";
 import { mountGraph } from "./graph.js";
 import { mountStory } from "./story.js";
 import "./glossary.js";
+import { reader, rowLink } from "./dataset.js";
 
 const root = document.body.dataset.root;
 const group = Number(document.querySelector(".report").dataset.group);
+const published = Boolean(document.querySelector("[data-dataset-page]"));
+const evidence = (name, old) => published ? reader(name, group) : readJson(old);
+
 const LEVELS = ["", "Companion", "Highly trustworthy", "Trustworthy", "Truthful", "Truthful, errs", "Acceptable",
   "Unknown standing", "Weak", "Unknown", "Abandoned", "Accused of lying", "Liar"];
 
 const story = document.querySelector("[data-story]");
 if (story) {
-  mountStory(story, root).catch(() => {
+  if (published) {
+    const outline = el("details", "", "outline");
+    outline.append(el("summary", "Read the tree as a list"), el("ol"));
+    outline.hidden = true;
+    story.append(outline);
+  }
+  mountStory(story, root, evidence("story", "./story.json.gz")).catch(() => {
     story.querySelector("[data-story-canvas]").textContent = "The tree could not be drawn. The list below gives it in words.";
   });
+}
+
+function chainAnchor(id, gid = group) {
+  const path = gid === group ? "" : `${root}reports/${gid}/`;
+  return link(`${path}#chain-${id}`, `chain ${id}`);
 }
 
 // The specialists' tools: receipts and the full graph, built here because both need the script.
@@ -20,7 +35,10 @@ const RECEIPTS = [["all", "Independent lines and bottlenecks — everyone"], ["a
   ["saduq_up", "Independent lines and bottlenecks — truthful and above"], ["thiqa_up", "Independent lines and bottlenecks — trustworthy only"],
   ["structure", "Number class, common links and dates"], ["grade-v1", "Best single chain (no corroboration)"],
   ["ibn_hajar", "Grade with corroboration — Ibn Ḥajar’s reading"], ["ibn_al_salah", "Grade with corroboration — Ibn al-Ṣalāḥ’s reading"]];
+export function mountSpecialists() {
 const tools = document.querySelector("[data-specialist-tools]");
+if (!tools || tools.dataset.ready) return;
+tools.dataset.ready = "true";
 if (tools) {
   const kappas = [...document.querySelectorAll("table.kappa td.n:nth-of-type(1)")].map(td => td.textContent.trim());
   const labels = ["Everyone", "Excluding abandoned", "Truthful and above", "Trustworthy only"];
@@ -44,7 +62,7 @@ let graph;
 const graphPanel = document.querySelector("[data-graph]");
 graphPanel?.addEventListener("toggle", () => {
   if (!graphPanel.open || graph) return;
-  graph = readJson("./graph.json.gz");
+  graph = evidence("graph", "./graph.json.gz");
   mountGraph(graphPanel, graph).catch(() => {
     graphPanel.querySelector(".graph-message").textContent = "The graph could not load.";
   });
@@ -53,13 +71,8 @@ graphPanel?.addEventListener("toggle", () => {
 // Receipts: the stored steps, read from the report's record.
 let record;
 function readRecord() {
-  record ??= readJson("./record.json.gz");
+  record ??= evidence("record-reader", "./record.json.gz");
   return record;
-}
-
-function chainAnchor(id, gid = group) {
-  const path = gid === group ? "" : `${root}reports/${gid}/`;
-  return link(`${path}#chain-${id}`, `chain ${id}`);
 }
 
 function nodeName(id, names) {
@@ -139,7 +152,9 @@ for (const details of document.querySelectorAll("[data-receipt]")) {
 const download = document.querySelector("[data-download-record]");
 download?.addEventListener("click", async event => {
   event.preventDefault();
-  const data = await readRecord();
+  let data;
+  try { data = await readRecord(); }
+  catch { location.href = rowLink("site/record-reader.parquet", group); return; }
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const anchor = el("a");
   anchor.href = URL.createObjectURL(blob);
@@ -149,9 +164,22 @@ download?.addEventListener("click", async event => {
   setTimeout(() => { URL.revokeObjectURL(anchor.href); anchor.remove(); }, 1000);
 });
 
+}
+mountSpecialists();
+document.addEventListener("itibar:specialists", mountSpecialists);
+
 // All chains.
 const chains = document.querySelector("[data-chains]");
 if (chains) {
+  if (published) {
+    const controls = document.createElement("div");
+    controls.innerHTML = `<p class=lede>Each chain runs from the Prophet to a book. The badge shows the narrator’s rating, and the word between names shows how the narrator received it.</p><div class="chain-filters">
+    <label>Book <select data-book><option value="">All books</option></select></label>
+    <label>Companion <select data-companion><option value="">All companions</option></select></label></div>
+    <p class="chain-status quiet" role="status"></p><ol class="chain-rows"></ol>
+    <div class="chain-pagination" hidden><button data-prev type=button>Previous</button><span></span><button data-next type=button>Next</button></div>`;
+    chains.append(...controls.children);
+  }
   const bookFilter = chains.querySelector("[data-book]");
   const companionFilter = chains.querySelector("[data-companion]");
   const pages = chains.querySelector(".chain-pagination");
@@ -248,7 +276,7 @@ if (chains) {
 
   async function openChains(target) {
     if (!collection) status.textContent = "Loading the chains…";
-    request ??= Promise.all([readJson("./chains.json.gz"), fetch(`${root}assets/books.json`).then(r => r.json()).catch(() => ({}))]);
+    request ??= Promise.all([evidence("chain-reader", "./chains.json.gz"), fetch(`${root}assets/books.json`).then(r => r.json()).catch(() => ({}))]);
     try {
       [collection, books] = await request;
       if (!bookFilter.options[1]) fillFilters();

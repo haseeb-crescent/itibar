@@ -4,6 +4,7 @@ import json
 import shutil
 import subprocess
 from collections import defaultdict
+from pathlib import Path
 from types import SimpleNamespace
 
 import pyarrow as pa
@@ -162,3 +163,52 @@ def test_javascript_normalizer_matches_lists():
     run = subprocess.run(["node", "--input-type=module", "-e", script], input=json.dumps(texts),
                          check=True, capture_output=True, text=True)
     assert json.loads(run.stdout) == [lists.normalize(text) for text in texts]
+
+
+def test_keyed_parquet_preserves_rows_and_decodes_one_range(tmp_path):
+    from itibar.site.repack import index, repack
+
+    source, target = tmp_path / "input.parquet", tmp_path / "rows.parquet"
+    pq.write_table(pa.Table.from_pylist([
+        {"group_id": 319.0, "names": ["الأعمال", None]},
+        {"group_id": None, "names": ["Unlinked"]},
+        {"group_id": 1.0, "names": ["قول"]},
+        {"group_id": 319.0, "names": ["النيات"]},
+    ]), source)
+    keys = repack(source, target, "group_id")
+    assert keys == [1, 319]
+    index(target, keys)
+    actual = pq.read_table(target).to_pylist()
+    assert pq.ParquetFile(target).schema_arrow.field("group_id").type == pa.float64()
+    assert [row["group_id"] for row in actual] == [1.0, 319.0, 319.0, None]
+    assert [row["names"] for row in actual[1:3]] == [["الأعمال", None], ["النيات"]]
+
+    # Run the actual browser reader with a local HTTP range response contract.
+    script = tmp_path / "lookup.mjs"
+    renderer = (Path(__file__).resolve().parents[1] / "site/assets/dataset.js").as_uri()
+    script.write_text(f"const reader = {json.dumps(renderer)};\n" + """
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+globalThis.document = { body: { dataset: { root: "./" } } };
+const ranges = [];
+globalThis.fetch = async (url, request) => {
+  if (url.endsWith("assets/dataset.json")) return Response.json({ local: true });
+  if (url.endsWith("site/runtime.json")) return Response.json({ files: { "rows.parquet": "rows.index.json" } });
+  const bytes = await readFile(url.split("/").pop());
+  const range = request?.headers.Range;
+  if (!range) return new Response(bytes);
+  const [, a, b] = /^bytes=(\\d+)-(\\d+)$/.exec(range);
+  ranges.push(url);
+  return new Response(bytes.subarray(Number(a), Number(b) + 1), {
+    status: 206, headers: { "Content-Range": `bytes ${a}-${b}/${bytes.length}` },
+  });
+};
+const { lookup } = await import(reader);
+const rows = await lookup("rows.parquet", 319);
+assert.deepEqual(rows.map(row => row.names), [["الأعمال", null], ["النيات"]]);
+assert.equal(rows.length, 2);
+assert.deepEqual(ranges.map(url => url.split("/").pop()), ["rows.index", "rows.parquet"]);
+assert.deepEqual(await lookup("rows.parquet", 9999), []);
+assert.equal(ranges.length, 2);
+""", encoding="utf-8")
+    subprocess.run(["node", str(script)], cwd=tmp_path, check=True)

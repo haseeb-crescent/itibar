@@ -152,13 +152,14 @@ def markdown(text, origin, root):
 
 
 class Pages:
-    def __init__(self, dist: Path):
+    def __init__(self, dist: Path, publication=None):
         self.dist = dist
+        self.publication = publication
         self.templates = Environment(
             loader=FileSystemLoader(Path(__file__).parent / "templates"),
             autoescape=select_autoescape(), trim_blocks=True, lstrip_blocks=True,
         )
-        self.templates.globals.update(repo=REPOSITORY, arabic=show_arabic, number=lambda n: f"{n:,}",
+        self.templates.globals.update(show_findings=publication is not None, repo=REPOSITORY, arabic=show_arabic, number=lambda n: f"{n:,}",
                                       clean_url=clean_url, death_date=death_date, thresholds=THRESHOLDS)
 
     def page(self, route, template, title, **context):
@@ -190,15 +191,40 @@ class Pages:
         representative_book = view.book_view(corpus, representative["book_id"]) if representative.get("book_id") else None
         title_head, title_rest = split_title(title_en)
         title = title_head or opening or f"Report {gid}"
+        head = view.header(corpus, row, references)
+        groups = view.book_groups(corpus, references)
+        critics = critics_view(corpus.verdicts.get(gid, []), names)
+        specialist = view.specialist(row, steps, names, cases) if row["status"] == "ok" else None
+        if self.publication:
+            self.publication.shell(
+                f"reports/{gid}", title, report={key: row.get(key) for key in ("group_id", "status", "n_chains")},
+                opening=opening, title_en=title_en, title_head=title_head, title_rest=title_rest, head={**head, "chips": head["chips"][:2]},
+                title_source="human" if human and human.get("title") else ("machine" if machine_title else None),
+                human={"url": human["url"]} if human else None, glance=glance, why=serial_grade(why),
+                has_story=payload is not None, has_text=bool(representative.get("content")),
+                has_books=bool(groups), has_classical=bool(cases or critics), gold_cases=bool(cases),
+            )
+            self.publication.evidence("report-reader", gid, {
+                "fulltext": {"representative": representative, "book": representative_book,
+                             "machine": machine_text, "human": human},
+                "books": groups, "classical": {"cases": cases, "critics": critics},
+                "glance": glance["sentences"], "grade": serial_grade(why),
+                "specialists": specialist,
+            })
+            if row["status"] == "ok":
+                self.publication.evidence("story", gid, payload)
+                self.publication.evidence("graph", gid, graph_data(corpus, row, nodes, edges, route_narrators, steps))
+                self.publication.evidence("chain-reader", gid, chain_data(corpus, chains, route_narrators, names))
+                self.publication.evidence("record-reader", gid, view.record_json(row))
+            return
         folder = self.page(
             f"reports/{gid}", "report.html", title, report=row, opening=opening, title_en=title_en,
             title_head=title_head, title_rest=title_rest, has_story=payload is not None,
             title_source="human" if human and human.get("title") else ("machine" if machine_title else None),
             human=human, machine_text=machine_text, representative=representative,
-            representative_book=representative_book, head=view.header(corpus, row, references), glance=glance,
-            outline=outline, why=why, groups=view.book_groups(corpus, references),
-            spec=view.specialist(row, steps, names, cases) if row["status"] == "ok" else None,
-            gold_cases=cases, critics=critics_view(corpus.verdicts.get(gid, []), names),
+            representative_book=representative_book, head=head, glance=glance,
+            outline=outline, why=why, groups=groups, spec=specialist,
+            gold_cases=cases, critics=critics,
             thresholds=[(k, vocab.threshold(k)) for k in corpus.scale.thresholds],
             chain_books=sorted({c["book_id"] for c in chains}, key=lambda b: (b not in view.MAJOR, view.MAJOR.index(b) if b in view.MAJOR else b)),
             number_class=vocab.number_class(row.get("number_class")))
@@ -242,6 +268,25 @@ class Pages:
         lived = [corpus.place(p) or p for p in lived]
         died_at = " ".join((person.get("death_place") or "").split())
         died_at = corpus.place(died_at) or died_at
+        if self.publication:
+            self.publication.shell(
+                f"narrators/{rid}", short or en or ar, person=person, en=en, short=short, ar=ar,
+                level=vocab.level(person.get("rank_no")), generation=vocab.generation(person.get("tabaka")),
+                died=vocab.died(person.get("death_year"), person.get("death_year_raw")),
+                lived=lived, died_at=died_at, tier=tier, tier_words=vocab.tadlis_tier(tier),
+                tier_source=corpus.mudallis_sources.get(tier), has_rulings=bool(rulings), role_counts=role_counts,
+                has_people=bool(corpus.teachers[rid] or corpus.students[rid]))
+            self.publication.evidence("narrator-reader", rid, {
+                "roles": [{"label": ROUTE_LISTS[key], "rows": [
+                    [gid, catalog[gid]["title_en"], (catalog[gid]["opening"] or "")[:90]] for gid in gids
+                ]} for key, gids in role_lists.items() if gids],
+                "people": {"teachers": linked(corpus.teachers[rid], "teacher"),
+                           "students": linked(corpus.students[rid], "student"),
+                           "n_teachers": len(corpus.teachers[rid]), "n_students": len(corpus.students[rid])},
+                "sayings": sayings, "rulings": rulings,
+                "rating-extra": {"rank": person.get("rank"), "level": person.get("rank_no")},
+            }, key_column="rawi_id")
+            return
         folder = self.page(
             f"narrators/{rid}", "narrator.html", short or en or ar, person=person, en=en, short=short, ar=ar,
             level=vocab.level(person.get("rank_no")), generation=vocab.generation(person.get("tabaka")),
@@ -371,6 +416,16 @@ class Pages:
                 shutil.copy2(figures_dir / name, self.dist / "downloads" / name)
         for name in ("DATA_LICENSE.md", "LICENSE"):
             shutil.copy2(paths.ROOT / name, self.dist / "downloads" / name)
+
+
+def serial_grade(why):
+    if why is None:
+        return None
+    return {**why, "readings": [
+        {**{key: value for key, value in row.items() if key not in {"names", "weak"}},
+         "weak": sorted(node for node in row["weak"] if node is not None)}
+        for row in why["readings"]
+    ]}
 
 
 WORD_GLOSS = {"haddathana": "told us", "akhbarana": "informed us", "anbaana": "informed us", "samitu": "heard",

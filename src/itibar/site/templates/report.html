@@ -1,19 +1,19 @@
 {% extends 'base.html' %}
 {% from 'components.html' import arab, t, mt_label, rating, chain_strip, classical_case with context %}
-{% block head %}{% if report.status == 'ok' %}<script type="module" src="{{ root }}assets/report.js"></script>{% endif %}{% endblock %}
+{% block head %}{% if lazy %}<script type=module src="{{ root }}assets/report-page.js"></script>{% elif report.status == 'ok' %}<script type=module src="{{ root }}assets/report.js"></script>{% endif %}{% endblock %}
 {% block content %}
-<article class="report" data-group="{{ report.group_id }}">
+<article class="report" data-group="{{ report.group_id }}"{% if lazy %} data-dataset-page=report{% endif %}>
 <header class="report-head">
   <p class="crumb"><a href="{{ root }}search/">Reports</a> <span aria-hidden="true">/</span> Report {{ report.group_id }}{% if gold_cases %} <span class="tag">A classical example</span>{% endif %}</p>
   {% if title_en %}
-  <h1 class="title-en">{{ title_head }}{% if title_rest %}<span class="title-rest"> {{ title_rest }}</span>{% endif %}</h1>
-  <p class="opening" lang="ar" dir="rtl">{{ opening }}</p>
-  <p class="provenance">{% if title_source == 'human' %}Title from <a href="{{ human.url }}">HadeethEnc.com</a>{% else %}{{ mt_label() }}{% endif %}</p>
+  <h1 class="title-en">{{ title_head }}{% if title_rest and not lazy %}<span class="title-rest"> {{ title_rest }}</span>{% endif %}</h1>
+  <p class="opening" lang="ar" dir="rtl">{{ opening|truncate(180) if lazy else opening }}</p>
+  <p class="provenance">{% if title_source == 'human' %}Title from <a href="{{ human.url }}">HadeethEnc.com</a>{% elif lazy %}Machine translation{% else %}{{ mt_label() }}{% endif %}</p>
   {% else %}
-  <h1 class="opening opening-title" lang="ar" dir="rtl">{{ opening or ('Report ' ~ report.group_id) }}</h1>
+  <h1 class="opening opening-title" lang="ar" dir="rtl">{{ (opening|truncate(180) if lazy else opening) or ('Report ' ~ report.group_id) }}</h1>
   <p class="provenance quiet">English translation not yet available for this report.</p>
   {% endif %}
-  {% if head.chips or head.more %}
+  {% if not lazy and (head.chips or head.more) %}
   <div class="recorded-in">
     <span class="label">Recorded in</span>
     <ul class="chips">
@@ -22,7 +22,9 @@
     </ul>
   </div>
   {% endif %}
-  {% if representative.content %}
+  {% if lazy and has_text %}
+  <details class="fulltext" data-evidence-toggle><summary>Read the full text</summary><div data-evidence="fulltext"></div></details>
+  {% elif not lazy and representative.content %}
   <details class="fulltext">
     <summary>Read the full text{% if representative_book %} <span class="quiet">— {{ representative_book.short }}{% if representative.no_inbook %}, no. {{ representative.no_inbook }}{% endif %}</span>{% endif %}</summary>
     <div class="parallel">
@@ -42,15 +44,16 @@
 
 <section id="glance" class="glance">
   <h2>At a glance</h2>
-  {% if glance.tiles %}
+  {% if glance.tiles and not lazy %}
   <dl class="tiles">
     {% for tile in glance.tiles %}<div><dt><a href="{{ tile.href }}">{{ tile.label }}</a></dt><dd>{{ number(tile.n) }}</dd></div>{% endfor %}
   </dl>
   {% endif %}
   <div class="glance-text">{% for s in glance.sentences %}<p>{{ s }}</p>{% endfor %}</div>
+  {% if lazy and report.status == 'ok' %}<details data-evidence-toggle><summary>More about its transmission</summary><div data-evidence=glance></div></details>{% endif %}
 </section>
 
-{% if report.status == 'ok' and not has_story %}
+{% if not lazy %}{% if report.status == 'ok' and not has_story %}
 <section id=tree class=tree>
   <h2>How it reached the books</h2>
   <p>No chain in the dataset reaches the Prophet through a named companion without a break, so there is no line to draw from him to the books. <i>All chains</i> below lists every recorded chain, and the full graph in <i>For specialists</i> draws them.</p>
@@ -59,41 +62,62 @@
 {% if report.status == 'ok' and has_story %}
 <section id="tree" class="tree" data-story>
   <h2>How it reached the books</h2>
-  <p class="lede">Each row is a {{ t('generation', 'generation') }}, from the Prophet at the top to the books at the bottom. Thicker links carry more chains. Tap a name for who they were.</p>
+  {% if not lazy %}<p class="lede">Each row is a {{ t('generation', 'generation') }}, from the Prophet at the top to the books at the bottom. Thicker links carry more chains. Tap a name for who they were.</p>{% endif %}
   <div class="story" data-story-canvas><p class="quiet loading">Drawing the tree…</p></div>
-  <details class=outline hidden><summary>Read the tree as a list</summary><ol></ol></details>
-  <noscript><p>The tree needs JavaScript. <i>At a glance</i> above and <i>For specialists</i> below give its numbers in words.</p></noscript>
+  {% if not lazy %}<details class=outline hidden><summary>Read the tree as a list</summary><ol></ol></details>{% endif %}
+  <noscript><a href="{{ root }}downloads/">Tree data</a></noscript>
 </section>
 {% endif %}
 
+{% endif %}
 {% if why %}
 <section id="grade" class="grade">
   <h2>Why this grade</h2>
-  <p class="lede">The {{ t('classical-rules', 'classical rules') }} judge a chain by its weakest narrator and by whether it is unbroken, and let a second chain cover a light weakness. Of the report’s {{ number(why.n_chains) }} chains, the one the rules rate highest is shown, from the Prophet to the book.</p>
+  {% if not lazy %}<p class="lede">The {{ t('classical-rules', 'classical rules') }} judge a chain by its weakest narrator and by whether it is unbroken, and let a second chain cover a light weakness. Of the report’s {{ number(why.n_chains) }} chains, the one the rules rate highest is shown, from the Prophet to the book.</p>{% endif %}
   {% for reading in why.readings %}
   <div class="reading">
     {% if why.differ %}<h3>{{ reading.label }}’s reading</h3>{% endif %}
-    <p class="grade-line"><span class="attribution">By the classical rules, from the narrators’ ratings:</span> {{ reading.grade }}</p>
-    {% if reading.chain %}{{ chain_strip(reading.chain, reading.weak) }}{% endif %}
+    {% if not lazy %}<p class="grade-line"><span class="attribution">By the classical rules, from the narrators’ ratings:</span> {{ reading.grade }}</p>{% endif %}
+    {% if not lazy and reading.chain %}{{ chain_strip(reading.chain, reading.weak) }}{% endif %}
     <p>{{ reading.sentence }}</p>
-    {% for w in reading.witnesses %}
+    {% if not lazy %}{% for w in reading.witnesses %}
     <div class="witness">
       <h4>The second chain{% if w.kind %} — {{ t('corroboration', w.kind) }}{% endif %}</h4>
       <p class="quiet">It avoids {{ w.covers }}{% if w.gloss %}: {{ w.gloss }}{% endif %}.</p>
       {% if w.chain %}{{ chain_strip(w.chain, []) }}{% elif w.group %}<p><a href="{{ root }}reports/{{ w.group }}/#chain-{{ w.sanad }}">Chain {{ w.sanad }} in report {{ w.group }}</a></p>{% endif %}
     </div>
-    {% endfor %}
+    {% endfor %}{% endif %}
   </div>
   {% endfor %}
-  {% if not why.differ %}<p class="quiet">Ibn Ḥajar’s and Ibn al-Ṣalāḥ’s readings of the rules agree here.</p>{% endif %}
+  {% if lazy %}<details data-evidence-toggle><summary>See the highest-rated chain and any supporting chains</summary><div data-evidence=grade></div></details>{% endif %}
+  {% if not lazy and not why.differ %}<p class="quiet">Ibn Ḥajar’s and Ibn al-Ṣalāḥ’s readings of the rules agree here.</p>{% endif %}
   <div class="recorded-grade">
     <p><span class="attribution">{{ t('recorded-grade', 'Recorded in the dataset') }}:</span> {{ why.recorded }}</p>
-    <p class="quiet">This is the grade the dataset’s editors attached to the report. It is shown as they record it; itibar does not produce it.</p>
+    {% if not lazy %}<p class="quiet">This is the grade the dataset’s editors attached to the report. It is shown as they record it; itibar does not produce it.</p>{% endif %}
   </div>
 </section>
 {% endif %}
 
-{% if groups %}
+{% if lazy %}{% if report.status == 'ok' and not has_story %}
+<section id=tree class=tree>
+  <h2>How it reached the books</h2>
+  <p>No chain in the dataset reaches the Prophet through a named companion without a break, so there is no line to draw from him to the books. <i>All chains</i> below lists every recorded chain, and the full graph in <i>For specialists</i> draws them.</p>
+</section>
+{% endif %}
+{% if report.status == 'ok' and has_story %}
+<section id="tree" class="tree" data-story>
+  <h2>How it reached the books</h2>
+  {% if not lazy %}<p class="lede">Each row is a {{ t('generation', 'generation') }}, from the Prophet at the top to the books at the bottom. Thicker links carry more chains. Tap a name for who they were.</p>{% endif %}
+  <div class="story" data-story-canvas><p class="quiet loading">Drawing the tree…</p></div>
+  {% if not lazy %}<details class=outline hidden><summary>Read the tree as a list</summary><ol></ol></details>{% endif %}
+  <noscript><a href="{{ root }}downloads/">Tree data</a></noscript>
+</section>
+{% endif %}
+
+{% endif %}
+{% if lazy and has_books %}
+<section id=books class=books><h2>Where it is recorded</h2><div data-evidence=books></div></section>
+{% elif groups %}
 <section id="books" class="books">
   <h2>Where it is recorded</h2>
   {% for group in groups %}
@@ -113,19 +137,21 @@
 {% if report.status == 'ok' %}
 <section id="chains" class="chains" data-chains>
   <h2>All chains</h2>
-  <p class="lede">{{ number(report.n_chains) }} {{ t('chain', 'chains') }}, each from the Prophet to the book. The small word between two names is how the narrator received it ({{ t('transmission-words', 'transmission words') }}); the badge is the narrator’s {{ t('rating', 'rating') }}.</p>
-  <div class="chain-filters">
+  {% if not lazy %}<p class="lede">{{ number(report.n_chains) }} {{ t('chain', 'chains') }}, each from the Prophet to the book. The small word between two names is how the narrator received it ({{ t('transmission-words', 'transmission words') }}); the badge is the narrator’s {{ t('rating', 'rating') }}.</p>{% endif %}
+  {% if not lazy %}<div class="chain-filters">
     <label>Book <select data-book><option value="">All books</option></select></label>
     <label>Companion <select data-companion><option value="">All companions</option></select></label>
   </div>
   <p class="chain-status quiet" role="status"></p>
   <ol class="chain-rows"></ol>
   <div class="chain-pagination" hidden><button data-prev type="button">Previous</button><span></span><button data-next type="button">Next</button></div>
-  <noscript><p>The chain list needs JavaScript. Download the <a href="{{ root }}downloads/chains.parquet">chains Parquet</a>.</p></noscript>
+  {% endif %}<noscript><a href="{{ root }}downloads/{% if not lazy %}chains.parquet{% endif %}">Download the chains Parquet</a></noscript>
 </section>
 {% endif %}
 
-{% if gold_cases or critics %}
+{% if lazy and has_classical %}
+<section id=classical class=classical><h2>Classical notes</h2><div data-evidence=classical></div></section>
+{% elif gold_cases or critics %}
 <section id=classical class=classical>
   <h2>Classical notes</h2>
   {% for case in gold_cases %}{{ classical_case(case) }}{% endfor %}
@@ -144,7 +170,9 @@
 </section>
 {% endif %}
 
-{% if spec %}
+{% if lazy and report.status == 'ok' %}
+<section id=specialists class=specialists><h2>For specialists</h2><div data-evidence=specialists></div></section>
+{% elif spec %}
 <section id="specialists" class="specialists">
   <h2>For specialists</h2>
   <p class="lede">The numbers behind the sentences above, each with the steps that produced it. {{ t('kappa', 'κ') }} is the number of {{ t('independent-lines', 'independent lines') }}.</p>
@@ -168,5 +196,6 @@
   <p><a class=button href=record.json.gz data-download-record>Download this report’s record (JSON)</a> <span class=quiet>Every stored field and receipt, as in <code>out/records.parquet</code>.</span></p>
 </section>
 {% endif %}
+{% if lazy %}{% include 'sections.html' %}{% endif %}
 </article>
 {% endblock %}

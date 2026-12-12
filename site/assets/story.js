@@ -64,9 +64,9 @@ function controls(section, root) {
   return { canvas, sentence, legend: legendList, panel, toggle };
 }
 
-export async function mountStory(section, root) {
+export async function mountStory(section, root, dataPromise = readJson("./story.json.gz")) {
   const { canvas, sentence, legend, panel, toggle } = controls(section, root);
-  const data = await readJson("./story.json.gz");
+  const data = await dataPromise;
   const terms = await glossary(root).catch(() => null);
   const chips = [];
   let bit = 0;

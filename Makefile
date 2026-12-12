@@ -422,7 +422,16 @@ hadeethenc-fetch:
 hadeethenc:
 	$(PY) -m itibar.hadeethenc build
 
-## make site: build the static reader from existing pipeline outputs
+## make publish: package existing outputs and upload changed files to the public dataset
+.PHONY: publish publish-prepare publish-sections
+publish:
+	$(PY) -m itibar.site.publish
+publish-prepare:
+	$(PY) -m itibar.site.publish --prepare
+publish-sections:
+	$(PY) -m itibar.site.publish --sections-from "$(SECTION_REVISION)"
+
+## make site: build the static reader at config/site.yaml's pinned dataset revision
 site:
 	$(PY) -m itibar.site
 
@@ -432,7 +441,8 @@ site-check:
 ## make site-fixture: use the Parquet outputs from make ci
 site-fixture:
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(abspath $(CI_OUT)) $(PY) -c 'from itibar.narrators import build; build()'
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(abspath $(CI_OUT)) $(PY) -m itibar.site --dest $(CI_OUT)/site
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(abspath $(CI_OUT)) $(PY) -m itibar.site.publish --fixture
+	$(PY) -m itibar.site --published-dir $(CI_OUT)/publish --dest $(CI_OUT)/site
 	$(PY) -m itibar.site --check --dest $(CI_OUT)/site
 
 render-gold:

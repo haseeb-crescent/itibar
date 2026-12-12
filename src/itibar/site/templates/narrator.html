@@ -1,19 +1,19 @@
 {% extends 'base.html' %}
 {% from 'components.html' import arab, t, mt_label with context %}
-{% block head %}{% if more %}<script type="module" src="{{ root }}assets/narrator.js"></script>{% endif %}{% endblock %}
+{% block head %}{% if lazy %}<script type=module src="{{ root }}assets/evidence.js"></script>{% elif more %}<script type=module src="{{ root }}assets/narrator.js"></script>{% endif %}{% endblock %}
 {% macro report_item(gid) %}
 {% set r = catalog[gid] %}
 <li><a href="{{ root }}reports/{{ gid }}/">{% if r.title_en %}<span class=en>{{ r.title_en }}</span>{% else %}<span lang=ar dir=rtl>{{ (r.opening or 'Report')[:90] }}{% if (r.opening or '')|length > 90 %}…{% endif %}</span>{% endif %}</a></li>
 {% endmacro %}
 {% block content %}
-<article class="narrator">
+<article class="narrator"{% if lazy %} data-dataset-page=narrator data-rawi="{{ person.id }}"{% endif %}>
 <header class="person-head">
   <p class="crumb"><a href="{{ root }}browse/#narrators">Narrators</a> <span aria-hidden="true">/</span> {{ person.id }}</p>
   {% if en %}
   <h1>{{ short if short and short != en else en }}</h1>
-  {% if short and short != en %}<p class="short">{{ en }}</p>{% endif %}
+  {% if short and short != en %}<p class=short>{{ en }}</p>{% endif %}
   <p class="full-ar" lang="ar" dir="rtl">{{ person.name or ar }}</p>
-  {% if person.nickname and person.nickname != person.name %}<p class="quiet">Listed in the dataset as <bdi lang="ar" dir="rtl">{{ person.nickname }}</bdi>. <span class="provenance">{{ mt_label() }}</span></p>{% else %}<p class="provenance">{{ mt_label() }}</p>{% endif %}
+  {% if not lazy and person.nickname and person.nickname != person.name %}<p class="quiet">Listed in the dataset as <bdi lang="ar" dir="rtl">{{ person.nickname }}</bdi>. <span class="provenance">{{ mt_label() }}</span></p>{% else %}<p class=provenance>{% if lazy %}Machine translation{% else %}{{ mt_label() }}{% endif %}</p>{% endif %}
   {% else %}
   <h1 lang="ar" dir="rtl">{{ ar }}</h1>
   {% if person.name and person.name != ar %}<p class="full-ar" lang="ar" dir="rtl">{{ person.name }}</p>{% endif %}
@@ -31,29 +31,35 @@
   <h2>{{ t('rating', 'Rating') }}</h2>
   {% if level %}
   <p><span class="badge lv{{ level.n }}">{{ level.badge }}</span> <strong>Level {{ level.n }} of 12:</strong> {{ level.name }}. {{ level.meaning }}</p>
+  {% if lazy %}<div data-evidence=rating-extra></div>{% else %}
   <div class="scale lv{{ level.n }}" style="--lv:{{ level.n }}" role=img aria-label="Level {{ level.n }} on a scale from 1 (companion) to 12 (liar)"></div>
   <p class=scale-ends><span>1 · companion</span><span>12 · liar</span></p>
-  {% if person.rank %}<p>The label in the dataset: {{ arab(person.rank) }}</p>{% endif %}
+  {% if person.rank %}<p>The label in the dataset: {{ arab(person.rank) }}</p>{% endif %}{% endif %}
   {% else %}<p class="quiet">The dataset gives no rating.</p>{% endif %}
   {% if tier_words %}
   <p>{{ t('tadlis', 'Tadlīs') }}: Ibn Ḥajar places him in <a href="{{ tier_source }}">tier {{ tier }}</a> — {{ tier_words.name|lower }}. {{ tier_words.effect }}</p>
   {% elif person.has_tadlis %}<p>{{ t('tadlis', 'Tadlīs') }}: the dataset flags him as a mudallis; Ibn Ḥajar’s book does not list him, so he is treated as tier 3.</p>{% endif %}
-  {% for ruling in rulings %}
+  {% if lazy and has_rulings %}<div data-evidence=rulings></div>{% else %}{% for ruling in rulings %}
   <div class="ruling">
     <p><strong>{{ t('conditional-rating', ruling.words) }}</strong>: {{ ruling.effect_words }}.</p>
     <blockquote lang="ar" dir="rtl">{{ ruling.quote }}</blockquote>
     <p class="quiet"><span dir="auto">{{ ruling.source_book }}</span>{% if ruling.link %} · <a href="{{ ruling.link }}">source page</a>{% endif %}</p>
   </div>
-  {% endfor %}
+  {% endfor %}{% endif %}
 </section>
 
 <section class="page-section" id="role">
   <h2>His place in transmission</h2>
-  <dl class="role-counts">
-    <div><dt>{{ t('common-link', 'reports spread from him') }}</dt><dd>{{ number(role_counts.common) }}</dd></div>
-    <div><dt>{{ t('bottleneck', 'reports pass only through him') }}</dt><dd>{{ number(role_counts.cut) }}</dd></div>
+  {% if lazy %}
+  <p><b>{{ number(role_counts.common) }}</b> <a href="{{ root }}glossary/#common-link">reports spread from him</a>.
+  <b>{{ number(role_counts.cut) }}</b> <a href="{{ root }}glossary/#bottleneck">pass only through him</a>.
+  He carries <b>{{ number(role_counts.routes) }}</b> reports on a line.</p>
+  {% else %}<dl class="role-counts">
+    <div><dt><a href="{{ root }}glossary/#common-link">reports spread from him</a></dt><dd>{{ number(role_counts.common) }}</dd></div>
+    <div><dt><a href="{{ root }}glossary/#bottleneck">reports pass only through him</a></dt><dd>{{ number(role_counts.cut) }}</dd></div>
     <div><dt>reports he carries on a line</dt><dd>{{ number(role_counts.routes) }}</dd></div>
-  </dl>
+  </dl>{% endif %}
+  {% if lazy %}<div data-evidence=roles></div>{% else %}
   {% for key, label in roles.items() %}
   {% if lists[key] %}
   <h3>{{ label }} <span class=quiet>({{ number(role_counts[key]) }})</span></h3>
@@ -67,9 +73,12 @@
   {% endif %}
   {% endif %}
   {% endfor %}
+  {% endif %}
 </section>
 
-{% if teachers or students %}
+{% if lazy and has_people %}
+<section class=page-section id=people><h2>Teachers and students</h2><div data-evidence=people></div></section>
+{% elif teachers or students %}
 <section class="page-section" id="people">
   <h2>Teachers and students</h2>
   <p class="lede">Those he most often narrates from, and who most often narrate from him, across every report in the dataset (counted in reports).</p>
@@ -84,10 +93,12 @@
 
 <section class="page-section" id="critics">
   <h2>What the critics said</h2>
-  {% if sayings %}
+  {% if lazy %}<div data-evidence=sayings></div>
+  {% elif sayings %}
   <p class="lede">{{ number(sayings|length) }} {{ 'statement' if sayings|length == 1 else 'statements' }} in the dataset, earliest critic first, quoted in the original Arabic.</p>
   <ul class=sayings>{% for s in sayings %}<li class=saying><span class=critic-name>{% if s.critic %}{{ s.critic }}{% else %}{{ arab(s.critic_ar) }}{% endif %}</span><blockquote lang=ar dir=rtl>{{ s.text }}</blockquote></li>{% endfor %}</ul>
   {% else %}<p class="quiet">The dataset records no critic’s statement about him.</p>{% endif %}
 </section>
+{% if lazy %}{% include 'sections.html' %}{% endif %}
 </article>
 {% endblock %}

@@ -23,3 +23,6 @@ bench/wording2/stock/
 
 # the worked cases keep their data beside them (D221)
 !reports/cases/data/
+
+.env
+.ci-run.log
