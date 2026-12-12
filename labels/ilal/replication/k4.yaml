@@ -1,0 +1,43 @@
+study: k4
+kind: catalogue
+citation: M. J. Kister, “You Shall Only Set Out for Three Mosques”. A Study of an Early Tradition. Le Muséon 82
+  (1969), 173–196.
+file: 1969_kister_mosques.pdf
+hadith:
+  matn: 'You shall only set out for three mosques: the Sacred Mosque, the Prophet’s mosque, and al-Aqsa mosque.'
+  search_ar:
+  - (?:تشد|تعمل|تسافر).*ثلاثه مساجد
+corpus: Survey of versions and citations of the three-mosques tradition across hadith and later literature; no
+  chain census or bounded corpus stated (printed pp. 173–96).
+depth: Compares competing interpretations of the restriction and discusses early reports about travel to al-Tur
+  and competing sanctuaries; it does not trace transmitter bundles or compare full report texts by isnad (printed
+  pp. 174–95).
+bundle: false
+dives: false
+texts: true
+cases:
+- groups:
+  - 300
+  match: 'printed pp. 174, 177–78: matches the three-mosques wording and discussion. Kister cites the Abu Hurayra/Basra
+    b. Abi Basra report on travel to al-Tur and an Ibn Umar answer to Arfaja; the matched corpus may bundle variant
+    routes. Filter to the three-mosques clause to exclude adjacent merit and sanctuary reports.'
+  patterns:
+  - (?:تشد|تعمل|تسافر).*ثلاثه مساجد
+  claims:
+  - type: wording
+    page: 2
+    pattern: لا تشد الرحال.{0,80}ثلاثه مساجد
+    claim: 'Kister presents the tradition as a restriction whose scope was disputed: whether travel was prohibited
+      to every destination beyond the three mosques or only to other mosques.'
+  - type: context
+    page: 5
+    claim: Kister connects the report to early disputes over journeys to al-Tur and the sanctity of competing
+      pilgrimage destinations.
+  - type: date
+    page: 24
+    claim: Kister characterizes the tradition as very early and places its general recognition after an internal
+      struggle at the beginning of the second Islamic century.
+  slug: trip
+  title: Journeys to three mosques
+  examples:
+    300: 304011

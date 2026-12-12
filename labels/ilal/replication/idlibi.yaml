@@ -1,0 +1,51 @@
+study: idlibi
+kind: catalogue
+citation: Ṣalāḥ al-Dīn al-Idlibī, عمر السيدة عائشة يوم العقد ويوم الزواج (2013, revised 2014–15), translated and
+  introduced by Arnold Yasin Mol, The Case for an Older Age of ʿĀisha in Traditionalist Sunni Scholarship. Yaqeen
+  Institute, 2018.
+file: 2018_mol_idlibi-age.pdf
+hadith:
+  matn: ʿĀʾisha reports her marriage contract at six or seven and consummation at nine; another variant mentions
+    her playing with dolls.
+  search_ar:
+  - (?:تزوج|نكح|زوج|بني|دخل).{0,120}تسع|بنت (ست|سبع).*تسع
+corpus: Bukhārī, Muslim, Aḥmad and Ibn Abī Shayba among others (PDF p. 16). No enumerated chain census.
+depth: Contrasts several attributed lines and their age forms without a drawn bundle or a dive test (PDF p. 16).
+bundle: false
+dives: false
+texts: true
+cases:
+- groups:
+  - 333
+  - 2431
+  - 2408
+  match: Contract, consummation and nine-only variants in Mol’s translation (PDF p. 16). Retain dolls as an optional
+    detail.
+  claims:
+  - type: branch
+    page: 16
+    claim: Hishām reports through his father.
+    name: هشام بن عروة
+    via: عروة بن الزبير
+  - type: independent
+    page: 16
+    claim: The Maʿmar route through al-Zuhrī and ʿUrwa counters a sole Hishām attribution.
+    name: ابن شهاب الزهري
+    via: عروة بن الزبير
+  - type: independent
+    page: 16
+    claim: The al-Aswad route from ʿĀʾisha also bypasses Hishām.
+    name: الأسود بن يزيد
+    via: عائشة
+  - type: wording
+    page: 16
+    claim: The al-Aswad version in Ibn Abī Shayba gives nine and eighteen.
+    pattern: تسع.*ثماني عشر
+  slug: age
+  title: ʿĀʾisha’s age at marriage and consummation
+  patterns:
+  - (?:تزوج|نكح|زوج|بني|دخل).{0,120}تسع|بنت (ست|سبع).*تسع
+  examples:
+    333: 24135
+    2431: 24257
+    2408: 203517

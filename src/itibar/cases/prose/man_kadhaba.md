@@ -89,9 +89,8 @@ names the companions whose versions are in the two Ṣaḥīḥs and those sound
 
 - **A verdict.** The case sets the classical claim of mass transmission beside the network's count of separate
   lines. It does not judge the report or any companion's version of it.
-- **Juynboll's reading.** His reading of this hadith (Muslim Tradition, ch. 3, and the Encyclopedia) is listed as
-  pending in the encoding. It waits for the text and is not encoded from memory. The convergence table is the
-  measure that comparison would read.
+- **Juynboll’s reading.** The [catalogue comparison](#catalogue-comparison--whoever-deliberately-lies-about-me)
+  below adds the chapter from *Muslim Tradition*. The *Encyclopedia* still awaits a file.
 - **The counts' sources.** The classical counts draw on books and oral lists the corpus does not hold. A companion
   missing from our chains is missing from the corpus, not shown to be absent.
 - **The groups.** The report's meaning groups hold other hadiths: group 167 is the farewell sermon, 1081 «حدثوا عن

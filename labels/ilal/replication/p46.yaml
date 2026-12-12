@@ -1,0 +1,69 @@
+study: p46
+kind: catalogue
+citation: Rabia Zahide Damar, Câbir b. Abdullah’ın Devesi İle İlgili Rivayetlerin (Leyletü’l-Ba‘Îr) İsnad-Metin
+  Analizi, Dinbilimleri Akademik Araştırma Dergisi 25 (2), 1343–1373 (2025).
+file: 2025_damar_camel.pdf
+hadith:
+  matn: Jābir reports that his exhausted, slow camel fell behind during a campaign; the Prophet intervened and
+    it accelerated. The report also includes their conversation and sale of the camel.
+  search_ar:
+  - جمل.*اعيا|جملا.*اعيا
+corpus: The article assembles versions in the major hadith collections and other early compilations, tracing thirteen
+  Successor transmitters from Jābir and comparing their routes and wording. Its route schematics and transmitter
+  discussion are on PDF pp. 8–22; source enumeration begins on pp. 5–6.
+depth: Isnād schematics are separated by versions describing physical intervention and versions attributing acceleration
+  to prayer or blessing. The author compares variant wording and argues that prayer/blessing language entered
+  some partial routes through later transmitters; discussion and tables on PDF pp. 8–22, conclusion p. 29.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 307
+  match: This is the Jābir camel report, including the slow or exhausted camel and the Prophet’s intervention.
+    The study compares the route families and notes that prayer/blessing explanations occur only in partial routes
+    associated with three Successor transmitters; exclude unrelated camel reports and reports about other events
+    in Jābir’s life.
+  patterns:
+  - جمل.*اعيا|جملا.*اعيا
+  claims:
+  - type: branch
+    page: 8
+    name: سالم بن أبي الجعد
+    claim: The article places the route through Sālim b. Abī al-Jaʿd among versions in which the Prophet physically
+      intervenes and the camel speeds up.
+  - type: branch
+    page: 10
+    name: وهب بن كيسان
+    claim: 'The article describes Vehb b. Keysān’s route as a physical intervention version: the Prophet prods
+      the exhausted camel with a stick.'
+  - type: branch
+    page: 11
+    name: عطاء بن أبي رباح
+    claim: The article describes ʿAṭāʾ b. Abī Rabāḥ’s route as a physical intervention version, with the Prophet
+      striking, prodding, and reprimanding the camel.
+  - type: branch
+    page: 14
+    name: أبو الزبير
+    claim: The article identifies partial routes through Abū al-Zubayr in the set that attributes the camel’s
+      acceleration to the Prophet’s prayer or blessing.
+  - type: branch
+    page: 17
+    name: أبو المتوكل
+    claim: The article identifies partial routes through Abū al-Mutawakkil in the set that attributes the camel’s
+      acceleration to prayer or blessing.
+  - type: branch
+    page: 20
+    name: عامر الشعبي
+    claim: The article identifies partial routes through ʿĀmir al-Shaʿbī in the set that attributes the camel’s
+      acceleration to prayer or blessing.
+  - type: wording
+    page: 29
+    name: جابر بن عبد الله الأنصاري
+    claim: The conclusion distinguishes reports that simply describe intervention and acceleration from partial
+      variants that explain the acceleration through prayer and blessing, and judges the latter addition to be
+      later transmitter intervention.
+  slug: camel
+  title: Jābir’s exhausted camel
+  examples:
+    307: 8207

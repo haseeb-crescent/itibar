@@ -1,0 +1,58 @@
+study: adul
+kind: catalogue
+citation: Pavel Pavlovitch, “Early Development of the Tradition of the Self-Confessed Adulterer in Islam. An Isnād
+  and Matn Analysis,” Al-Qanṭara 31.2 (2010), 371–410.
+file: 2010_pavlovitch_adulterer.pdf
+hadith:
+  matn: A man confesses adultery to the Prophet and is ultimately ordered stoned.
+  search_ar:
+  - ماعز.*(زني|طهرني|رجم)|(?:رجل|اتي).*اسلم.*(?:زني|رجم)|شهد علي نفسه اربع.*رجم
+corpus: The article compares report families in early ḥadīth collections, principally the al-Zuhrī, Ibn Jurayj,
+  and Maʿmar transmissions and later regional versions; diagrams and source references, PDF pp. 8–37 (printed
+  pp. 378–407). Counts and a complete corpus inventory are not stated.
+depth: Isnād and matn comparison across report families, including regional variants and two disputed al-Ṭayālisī
+  / ʿAbd al-Razzāq accounts; conclusion PDF pp. 38–40 (printed pp. 408–410).
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 73
+  match: 'Candidate match: normalized excerpt is a named Māʿiz report with two confessions, return, and stoning.
+    The study also treats anonymous self-confession versions and variants with fourfold confession, sanity, and
+    iḥṣān, so this single query does not capture the whole dossier. Keep the ʿUbāda legal dictum (group 730) separate.
+    PDF pp. 8–37.'
+  patterns:
+  - ماعز.*(زني|طهرني|رجم)|(?:رجل|اتي).*اسلم.*(?:زني|رجم)|شهد علي نفسه اربع.*رجم
+  claims:
+  - type: hub
+    page: 38
+    name: ابن شهاب الزهري
+    claim: Pavlovitch locates the earliest version in al-Zuhrī’s circulation in the first quarter of the second
+      Islamic century; he reconstructs it as an anonymous confession report without the later name and other stipulations.
+  - type: wording
+    page: 38
+    name: عبد الرزاق الصنعاني
+    claim: He attributes the expanded conditions of sanity and iḥṣān in the long version to ʿAbd al-Razzāq.
+    pattern: محصن.*عاقل|عاقل.*محصن
+  - type: wording
+    page: 39
+    name: عبد الرزاق الصنعاني
+    claim: In the controversy over the number of confessions, the account attributed to ʿAbd al-Razzāq has two
+      confessions, a dismissal and return, then two more before stoning.
+    pattern: مرتين.*رده.*مرتين.*اربعا
+  - type: wording
+    page: 40
+    name: أبو داود الطيالسي
+    claim: Pavlovitch describes al-Ṭayālisī’s version as requiring two confessions, and ʿAbd al-Razzāq’s versions
+      as rebuttals.
+  - type: date
+    page: 38
+    ah:
+    - 101
+    - 125
+    claim: First quarter of the second century AH for the Zuhrī circulation.
+  slug: adul
+  title: A man confesses adultery
+  examples:
+    73: 56642

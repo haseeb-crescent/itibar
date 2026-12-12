@@ -1,0 +1,45 @@
+study: k12
+kind: catalogue
+citation: 'Pavel Pavlovitch, “Some Sunni Ḥadīth on the Qurʾānic Term Kalāla: An Attempt at Historical Reconstruction,”
+  Islamic Law and Society 19 (2012), 86–159.'
+file: Pavlovitch-SunniadthQurnic-2012.pdf
+hadith:
+  matn: The summer-verse tradition in which ʿUmar asks about kalāla and is directed to the verse revealed at the
+    end of Sūrat al-Nisāʾ.
+  search_ar:
+  - الكلاله.*الصيف|الصيف.*الكلاله
+corpus: Diagram 4 and variants in Ibn Ḥanbal, Ibn Māja, al-Ṭabarī and others (PDF pp. 36–43).
+depth: Isnād-cum-matn comparison of summer-verse variants, including diagrams and discussion of their narrative
+  clauses and proposed chronology; PDF pp. 35–44, 69–72.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 2444
+  - 9135
+  match: Both sufficiency formulas concern the summer verse. Other kalāla reports are outside this test (PDF pp.
+    36–43).
+  claims:
+  - type: wording
+    page: 42
+    claim: The advice to consult the summer verse is the stable element. The sermon frame is later.
+    pattern: ايه الصيف
+  - type: partial
+    page: 38
+    claim: Ibn ʿUlayya is a partial link for a question and answer.
+    name: إسماعيل بن علية
+  - type: context
+    page: 42
+    claim: Attribution to Ibn Abī ʿArūba is tentative and Qatāda still less certain.
+  - type: wording
+    page: 43
+    claim: Yaḥyā al-Qaṭṭān adds the proposed decree.
+    name: يحيى بن سعيد القطان
+  slug: kal
+  title: Does the summer verse suffice for kalāla?
+  patterns:
+  - الكلاله.*الصيف|الصيف.*الكلاله
+  examples:
+    2444: 54406
+    9135: 185774

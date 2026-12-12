@@ -1,0 +1,62 @@
+study: lie
+kind: catalogue
+citation: G.H.A. Juynboll, The man kadhaba tradition and the prohibition of lamenting the dead. An investigation
+  into the concept of mutawātir. Muslim Tradition, CUP, 1983, ch. 3, 96–133.
+file: man_kadhaba_tradition_and_the_prohibition_of_lamenting_the_dead_an_investigation_into_mutawatir_traditions.pdf
+hadith:
+  matn: Whoever deliberately lies about me
+  search_ar:
+  - من كذب علي متعمدا
+  - (?:يعذب|تعذب).*(?:بكاء|بني[اح]|نوح)|(?:يبكون|تبكون).*تعذب
+corpus: Regional surveys and al-Ṭayālisī material (PDF pp. 30–37), alongside the mourning dossier (pp. 2–13).
+depth: Compares wording and isnāds, preambles/sequels, regional collection presence/absence, and transmitters;
+  argues composite forms are later, dates Iraqi circulation to the second half of the second century AH, and identifies
+  Iraqi Sunni traditionist circles as the likely breeding ground (PDF pp. 30–38).
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 1
+  match: 'PDF pp. 1–38 (book pp. 96–133): matches the chapter’s man kadhaba tradition; Juynboll surveys multiple
+    wordings and routes. Do not conflate its adjacent lamentation material or unrelated hadiths.'
+  patterns:
+  - من كذب علي متعمدا
+  claims:
+  - type: context
+    page: 33
+    claim: Juynboll examines Shuʿba’s part in the Iraqi transmission in al-Ṭayālisī.
+    name: شعبة بن الحجاج
+  - type: date
+    page: 33
+    ah:
+    - 150
+    - 200
+    claim: Juynboll places circulation of the dictum in Iraq in the second half of the second century AH.
+  - type: place
+    page: 37
+    city: العراق
+    claim: Juynboll concludes that Iraqi Sunni traditionist circles in the second half of the second century were
+      the likely breeding ground of the saying.
+  slug: lie
+  title: Whoever deliberately lies about me
+  examples:
+    1: 181960
+- groups:
+  - 217
+  match: PDF p. 2 gives the punishment maxim with weeping or lamentation. Groups 933 and 1172 concern other actions
+    or sanctions, outside this maxim.
+  claims:
+  - type: wording
+    page: 2
+    claim: The maxim circulates alone and with narrative frames, with both weeping and lamentation terms.
+    pattern: ببكاء|بنكاء|بنياحه
+  - type: context
+    page: 12
+    claim: Juynboll distinguishes Medinan weeping reports from predominantly Iraqi lamentation material.
+  slug: cry
+  title: The dead suffer from the living’s weeping
+  patterns:
+  - (?:يعذب|تعذب).*(?:بكاء|بني[اح]|نوح)|(?:يبكون|تبكون).*تعذب
+  examples:
+    217: 127019

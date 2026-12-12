@@ -1,0 +1,41 @@
+study: kesgin
+kind: catalogue
+citation: Salih Kesgin, “(Hastalıkta) Bulaşıcılık Yoktur” Hadisinin İsnad ve Metin Açısından Tahlili, Hitit Üniversitesi
+  İlahiyat Fakültesi Dergisi 13.26 (2014), 83–120.
+file: 2014_kesgin_contagion.pdf
+hadith:
+  matn: There is no contagion (in disease); the report is discussed with related clauses denying omens.
+  search_ar:
+  - لا عدوي
+corpus: Kutub al-Sittah; 29 routes attributed to six Companions; PDF pp. 3–5 (printed 85–87)
+depth: Examines the isnads of the collected variants, then compares their wording and interpretations; discusses
+  the omen/contagion clause and related reports. PDF pp. 3–35 (printed 85–117).
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 135
+  match: 'PDF pp. 12–15 (printed 94–97) and 33–35 (printed 115–117): the study examines the no-contagion report
+    and its variants, including the interpretation of the phrase. Filter to reports containing لا عدوى; related
+    clauses may vary.'
+  patterns:
+  - لا عدوي
+  claims:
+  - type: wording
+    page: 12
+    end: 15
+    claim: Compares variants of the no-contagion wording and analyzes a possible omen-related clause insertion
+      in the relevant Yunus b. Yazid routes.
+    pattern: لا\s*عدوي
+  - type: context
+    page: 33
+    end: 34
+    name: Meaning of no contagion
+    claim: Concludes the phrase rejects belief in contagion as an autonomous force, while allowing disease transmission
+      by divine will.
+  slug: contagion
+  title: No contagion and added omen clauses
+  examples:
+    135: 72286
+chain_count: 29

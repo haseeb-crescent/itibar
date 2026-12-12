@@ -1,0 +1,57 @@
+study: p38
+kind: catalogue
+citation: 'Bilal Ahmad, “Traditions about the Murder of Ibn Abī al-Ḥuqayq: Harald Motzki’s Isnād cum Matan Analysis
+  Revisited,” Al-‘Ulūm Journal of Islamic Studies 4 (2) (2023), 13–42.'
+file: 2023_ahmad_murder.pdf
+hadith:
+  matn: The expedition led by ʿAbd Allāh b. ʿAtīk to kill Abū Rāfiʿ (Ibn Abī al-Ḥuqayq), including the reports
+    describing the entry, killing, and injured foot.
+  search_ar:
+  - (?:ابي رافع|ابا رافع|ابن ابي الحقيق).*(?:يهود|قتل|حصن)
+corpus: The paper surveys Motzki’s source collection and chain groupings for the Abū Rāfiʿ murder reports, including
+  al-Barāʾ, Ibn Kaʿb, ʿAbd Allāh b. Unays, and the Ibn Lahīʿa/ʿUrwa attribution. Candidate group 1927 matches
+  the al-Barāʾ detailed report in Bukhārī; paper discussion and source citations chiefly PDF pp. 3–27.
+depth: Explains Motzki’s chain grouping and common links, then compares report wording within and across bundles
+  and assesses the resulting historical kernel. Sustained discussion PDF pp. 3–27; later evaluation and conclusion
+  PDF pp. 27–29.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 1927
+  match: PDF p. 1 matched text is the al-Barāʾ report beginning with the Prophet sending Anṣār to Abū Rāfiʿ; the
+    paper explicitly discusses the detailed al-Barāʾ versions and Abū Isḥāq bundle (PDF pp. 3–5). Search phrase
+    distinguishes this report; variants with عبد الله بن عتيك versus the database placeholder فلان may not match.
+  patterns:
+  - (?:ابي رافع|ابا رافع|ابن ابي الحقيق).*(?:يهود|قتل|حصن)
+  claims:
+  - type: context
+    page: 5
+    name: أبو إسحاق
+    claim: Ahmad reports Motzki’s analysis that Abū Isḥāq is the common link for the detailed al-Barāʾ versions,
+      while distinguishing the brief versions.
+  - type: context
+    page: 5
+    name: إسرائيل
+    claim: Ahmad reports Motzki’s identification of Isrāʾīl as a partial common link among several detailed versions.
+  - type: context
+    page: 13
+    name: متن رواية البراء
+    claim: Ahmad compares the presence of keys and the staircase details across accounts.
+    pattern: مفتاح|مفاتيح|سلم|درجه|رجله|قدمه
+  - type: context
+    page: 26
+    name: الخلاصة التاريخية
+    claim: 'Ahmad reports Motzki’s minimal historical kernel: a mission under Ibn ʿAtīk to kill Abū Rāfiʿ, with
+      an injury during descent and confirmation of the victim’s death.'
+  - type: context
+    page: 24
+    claim: Ahmad objects to the weight given to al-Wāqidī without a fuller treatment of earlier criticism.
+  - type: context
+    page: 27
+    claim: He questions the treatment of transmission before the common link.
+  slug: murder
+  title: The mission against Abū Rāfiʿ, Ibn Abī l-Ḥuqayq
+  examples:
+    1927: 137048

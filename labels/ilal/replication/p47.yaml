@@ -1,0 +1,49 @@
+study: p47
+kind: catalogue
+citation: Ayşe Yasemin Saitoğulları, Hz. Aişe’nin itirazı bağlamında ölünün arkasından ağlamayla ilgili rivayetlerin
+  isnad-metin analizi (Yıldırım Beyazıt Üniversitesi, MA thesis, 2018).
+file: 2018_saitogullari_weeping.pdf
+hadith:
+  matn: The dead are punished because the living weep for them; ʿĀʾisha corrects Ibn ʿUmar’s report by recalling
+    the Prophet’s statement about a Jewish woman whose family wept for her.
+  search_ar:
+  - (?:يعذب|تعذب).*(?:بكاء|بني[اح]|نوح)|(?:يبكون|تبكون).*تعذب
+corpus: Collects lamentation reports and analyzes chains and matns, including the Ibn ʿUmar report challenged
+  by ʿĀʾisha. The comparison of Qutayba’s transmission from Mālik across Muslim, al-Tirmidhī, al-Nasāʾī, and Abū
+  Nuʿaym appears on PDF pp. 133–134 (printed 119–120); a broad matn comparison is tabulated on PDF pp. 153–154
+  (printed 139–140).
+depth: The thesis catalogs routes, evaluates transmitters, diagrams isnāds, and compares report elements and wording
+  across source variants. It distinguishes the ʿĀʾisha correction reports from other lamentation material and
+  notes that some Companion routes differ too much for direct matn comparison. PDF pp. 18–20, 133–154.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 217
+  match: The candidate is the report that the dead are punished for living people’s weeping, including ʿĀʾisha’s
+    correction and the Jewish-woman episode. The thesis compares Qutayba’s routes from Mālik in four named collections
+    and then Mālik routes in additional collections (PDF pp. 133–137); it later compares ʿĀʾisha variants in tables.
+    Exclude other lamentation reports and distinct matns without the punishment-and-correction structure.
+  patterns:
+  - (?:يعذب|تعذب).*(?:بكاء|بني[اح]|نوح)|(?:يبكون|تبكون).*تعذب
+  claims:
+  - type: branch
+    page: 133
+    name: مالك بن أنس
+    claim: The thesis identifies the shared route through Mālik and Qutayba in its comparison of versions in Muslim,
+      al-Tirmidhī, al-Nasāʾī, and Abū Nuʿaym.
+  - type: wording
+    page: 133
+    name: مالك بن أنس
+    claim: The compared versions largely agree in structure while varying in small details, including the presence
+      of عليه, قال versus omitted wording, يغفر/غفر/عفى, رسول الله/النبي, and في قبرها.
+  - type: wording
+    page: 154
+    name: عائشة بنت أبي بكر الصديق
+    claim: The thesis tabulates report elements across the ʿĀʾisha variants, including attribution of Ibn ʿUmar’s
+      statement, the correction, the Jewish woman episode, and punishment in the grave.
+  slug: cry
+  title: The dead suffer from the living’s weeping
+  examples:
+    217: 127019

@@ -1,0 +1,51 @@
+study: p15
+kind: catalogue
+citation: 'Arif Budiman, Fathul Mu’in, and Qurrota A’yun, “Dating of Hadith About Riba; The Reflection Theory
+  of Isnad Cum Matn Analyzed by Harald Motzki,” Takwil: Journal of Quran and Hadith Studies 1, no. 1 (2022): 1–15.'
+file: 2022_budiman_riba.pdf
+hadith:
+  matn: Usury has seventy-three doors; its least degree is likened to intercourse with one’s mother.
+  search_ar:
+  - الربا.*ثلاثه وسبعون بابا
+corpus: The authors collate reports in the Musannaf of ʿAbd al-Razzaq, Mustadrak al-Hakim, Shuʿab al-Iman, Musnad
+  al-Bazzar, and Sunan Ibn Majah, among others; their combined sanad diagram spans PDF pp. 8–9. No corpus-wide
+  chain count is stated.
+depth: The article gives a combined isnad bundle, identifies proposed common and partial common links, compares
+  several matn versions, and discusses dating; PDF pp. 6–12. Its exact wording match is the Ibn Majah version
+  on p. 11.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 1847
+  match: PDF p. 11, the Ibn Majah quotation has the matching wording and the chain runs through Shuʿba → Zubayd
+    → Ibrahim → Masruq → ʿAbd Allah; the adjacent al-Bazzar and al-Bayhaqi texts on pp. 11–12 are distinct wordings
+    and should not be included by this exact phrase filter.
+  patterns:
+  - الربا.*ثلاثه وسبعون بابا
+  claims:
+  - type: hub
+    page: 10
+    name: عبد الله بن مسعود
+    claim: The authors propose Ibn Masʿud as the common link because his transmission bundle is broad.
+  - type: partial
+    page: 10
+    name: عبد الرحمن بن يزيد
+    claim: The authors identify Ibn Masʿud’s pupils, including ʿAbd al-Rahman b. Yazid, as partial common links.
+  - type: partial
+    page: 10
+    name: مسروق
+    claim: The authors identify Masruq among Ibn Masʿud’s pupils and partial common links.
+  - type: partial
+    page: 10
+    name: أبو سلمة
+    claim: The authors include Abu Salama among the partial common links.
+  - type: wording
+    page: 11
+    pattern: الربا.*ثلاثه وسبعون بابا
+    claim: The Ibn Majah wording says usury has seventy-three doors.
+  slug: riba
+  title: Usury has many degrees
+  examples:
+    1847: 28872
