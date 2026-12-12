@@ -1,0 +1,47 @@
+study: p49
+kind: catalogue
+citation: Fatih Çimen, İstikâmet Hadisinin İsnad ve Metin Analizi, Hadis Tetkikleri Dergisi 15.1 (2017), 103–123.
+file: 2017_cimen_steadfastness.pdf
+hadith:
+  matn: Sufyān b. ʿAbd Allāh asks for concise counsel; the Prophet instructs him to affirm God as Lord and remain
+    upright, then identifies the tongue as a chief concern.
+  search_ar:
+  - (?:امنت بالله|ربي الله).*استقم
+corpus: The study lists the report in 21 works by 19 authors and counts 91 transmitters including compilers, with
+  one Companion and seven Successor-level transmitters; its source list ends with al-Ṭabarānī (printed pp. 106–107).
+depth: Maps and compares the isnāds and their matn variants, concentrating on the three Successor branches through
+  al-Zuhrī, Yaʿlā b. ʿAṭāʾ, and Hishām b. ʿUrwa, then compares the earliest listed source with a later one (printed
+  pp. 107–122).
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 1133
+  match: The match captures Sufyān b. ʿAbd Allāh’s uprightness report. The article analyzes the connected counsel
+    and tongue material as one report, while noting variant wording and routes (printed pp. 105–107, 122).
+  patterns:
+  - (?:امنت بالله|ربي الله).*استقم
+  claims:
+  - type: hub
+    page: 5
+    name: ابن شهاب الزهري
+    claim: The article identifies al-Zuhrī as the principal transmitter branch and describes the report as reaching
+      him through multiple Successor routes.
+  - type: branch
+    page: 5
+    name: يعلى بن عطاء
+    claim: One of three later Successor routes in the survey.
+  - type: branch
+    page: 5
+    name: هشام بن عروة
+    claim: One of three later Successor routes in the survey.
+  - type: wording
+    page: 20
+    name: ابن وهب
+    claim: The source-centered comparison finds close agreement between the version in Ibn Wahb and the later
+      version in al-Ṭabarānī.
+  slug: straight
+  title: Profess faith and stand firm
+  examples:
+    1133: 110110

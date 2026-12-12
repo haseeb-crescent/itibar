@@ -1,0 +1,48 @@
+study: p87
+kind: catalogue
+citation: Nancy Saki, Zohreh Babaahmadi Milani, Mina Shamkhi, and Sima Albooghobysh, “Dating the Ḥadīth ‘Thawbī
+  Yā Ḥajar’ through Combined Isnād and Matn Analysis,” Comparative Hadith Sciences 12 (23) (2025), 45–68.
+file: 2026_saki_stone.pdf
+hadith:
+  matn: Moses calls to the stone for his garment
+  search_ar:
+  - ثوبي.*حجر
+corpus: All recorded transmissions in Sunni hadith and exegetical sources through the fourth century AH; PDF pp.
+  2–4, 11–12.
+depth: The authors diagram transmission chains, identify Abū Hurayra as the principal common link and ʿAwf b.
+  Abī Jamīla as a later pivotal transmitter, and compare narrative structure, wording, verse placement, and added
+  details. PDF pp. 2–5, 11–12.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 2131
+  match: 'PDF pp. 2–4, 11–12: the study explicitly analyzes the Moses garment-and-stone report; the matching corpus
+    item is the Abū Hurayra report. Filter on the distinctive call to the stone, not generic Moses material.'
+  patterns:
+  - ثوبي.*حجر
+  claims:
+  - type: hub
+    page: 4
+    name: أبو هريرة
+    claim: The chains converge principally on Abū Hurayra, whom the authors identify as the primary common link
+      and earliest identifiable source.
+  - type: branch
+    page: 4
+    name: عوف بن أبي جميلة
+    claim: The authors describe ʿAwf as pivotal in onward transmission through al-Hasan, Khallas, and Ibn Sirin.
+  - type: wording
+    page: 5
+    claim: The core narrative remains stable despite minor wording differences; variants include different counts
+      of blows, placement of Q 33:69, and later narrative additions.
+    pattern: ثوبي.*حجر
+  - type: context
+    page: 5
+    name: Q 33:69
+    claim: The report becomes increasingly attached to Q 33:69 as exegesis or occasion of revelation in later
+      versions.
+  slug: stone
+  title: Moses calls to the stone for his garment
+  examples:
+    2131: 319248

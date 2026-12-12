@@ -1,0 +1,65 @@
+study: unw
+kind: catalogue
+citation: Nicolet Boekhoff-van der Voort, “Untangling the ‘Unwritten Documents’ of the Prophet Muḥammad. An Isnād-cum-Matn
+  Analysis of Interwoven Traditions.” Religions 12.8 (2021), 579.
+file: 2021_boekhoff_unwritten.pdf
+hadith:
+  matn: The Prophet asks for writing materials to dictate a document so the community will not go astray; accounts
+    differ over those present and the document’s contents.
+  search_ar:
+  - اءتوني.*اكتب.*تضلوا|هلم.*اكتب.*تضلوا
+corpus: Compares isnād and matn variants of the deathbed writing request and the women’s intervention across hadith
+  and biographical collections; no corpus-wide chain count. Main analysis and appendices, PDF pp. 5–9, 17–21,
+  24–25.
+depth: 'Substantial bundle and text comparison: separates the interwoven request, discord, ʿUmar and women motifs,
+  and discusses their transmission and regional distribution. PDF pp. 5–9, 17–21.'
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 747
+  - 1686
+  match: Both matches concern the distinctive request for writing materials and a document that prevents the community
+    from going astray; the article compares versions of this motif and related discord and women motifs. Filter
+    on the writing request and prevention clause. Exclude reports about other written instructions or documents
+    without this request.
+  patterns:
+  - اءتوني.*اكتب.*تضلوا|هلم.*اكتب.*تضلوا
+  claims:
+  - type: branch
+    page: 21
+    name: هشام بن سعد
+    claim: The women motif occurs in both of his traditions from ʿUmar and is traced to him; his version is treated
+      as secondary in relation to the Ibn ʿAbbās and Abū l-Zubayr versions.
+  - type: date
+    page: 21
+    name: هشام بن سعد
+    claim: The women motif in his traditions is dated to the second quarter or middle of the second Islamic century,
+      consistent with his death in 160 AH.
+    ah:
+    - 125
+    - 160
+  - type: wording
+    page: 21
+    name: ليث بن أبي سليم
+    claim: His Ibn ʿAbbās versions include a woman rebuking those present for not following the Prophet’s instruction;
+      the wording differs from Hishām’s but conveys a similar rebuke.
+    pattern: يا ويلكم.*امر رسول الله
+  - type: date
+    page: 21
+    name: ليث بن أبي سليم
+    claim: The woman motif in his traditions is dated to the second quarter of the second Islamic century.
+    ah:
+    - 125
+    - 150
+  - type: wording
+    page: 21
+    name: أبو الزبير
+    claim: His version shares the discord motif with Ibn ʿAbbās versions, while the ʿUmar motif is described as
+      occurring in Hijazi-origin versions.
+  slug: unw
+  title: Bring writing materials for a final document
+  examples:
+    747: 87168
+    1686: 503953

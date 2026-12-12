@@ -1,0 +1,39 @@
+study: k3
+kind: catalogue
+citation: M. J. Kister, Sanctity Joint and Divided. On Holy Places in the Islamic Tradition. Jerusalem Studies
+  in Arabic and Islam 20 (1996), 18–65.
+file: 1996_kister_sanctity.pdf
+hadith:
+  matn: 'You should undertake journeys only to the three mosques: the Sacred Mosque, the Prophet’s Mosque, and
+    al-Aqsa Mosque.'
+  search_ar:
+  - (?:تشد|تعمل|تسافر).*ثلاثه مساجد
+corpus: Selected traditions cited in notes; no chain count or complete corpus specified. Discussion at printed
+  pp. 18–19 (physical PDF pp. 1–2).
+depth: Opening discussion summarizes the emergence and acceptance of the three-mosque restriction; it does not
+  provide a bundle analysis or compare full Arabic recensions. Printed pp. 18–19 (physical PDF pp. 1–2).
+bundle: false
+dives: false
+texts: true
+cases:
+- groups:
+  - 300
+  match: Physical PDF pp. 1–2 (printed pp. 18–19) discuss the utterance restricting journeys to three mosques
+    and its eventual acceptance. This is a topical match, but the passage supplies no Arabic wording or isnad
+    analysis; it cites Kister 1969 and several versions in secondary references. Filter on the core restriction
+    wording, excluding reports merely about the merits of an individual mosque.
+  patterns:
+  - (?:تشد|تعمل|تسافر).*ثلاثه مساجد
+  claims:
+  - type: context
+    page: 1
+    claim: Kister presents the three-mosque utterance as attaining broad orthodox acceptance only after a period
+      of juristic discussion and scrutiny of prophetic traditions.
+  - type: context
+    page: 2
+    claim: Kister describes the three-mosque restriction as a later extension of an earlier recommendation centered
+      on Mecca and Medina, in a setting of opposition to journeys to other sanctuaries.
+  slug: trip
+  title: Journeys to three mosques
+  examples:
+    300: 304011

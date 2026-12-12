@@ -1,0 +1,61 @@
+study: ubada
+kind: catalogue
+citation: Pavel Pavlovitch, The ʿUbāda b. al-Ṣāmit Tradition at the Crossroads of Methodology. Journal of Arabic
+  and Islamic Studies 11 (2011), 137–235.
+file: 2011_pavlovitch_ubada.pdf
+hadith:
+  matn: 'Take this ruling from me: God has made a way for them; the unmarried offender is flogged and banished,
+    and the married offender flogged and stoned.'
+  search_ar:
+  - خذوا عني.*سبيلا
+corpus: Compares exegetical works and hadith collections, reconstructing non-revelation and revelation clusters
+  through isnad-cum-matn analysis; no corpus-wide count. Diagrams 1–5, PDF pp. 30, 39, 48, 54, 56.
+depth: Substantial bundle and matn comparison, with separate reconstruction of the penalty maxim and revelation
+  preamble. Synthesis and literary comparison, PDF pp. 94–99.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 730
+  match: Matches the ʿUbāda dual-penalty tradition through Qatāda, al-Ḥasan, Ḥiṭṭān and ʿUbāda. The article analyzes
+    both the non-revelation penalty maxim and expanded revelation narratives; it argues these components originated
+    separately. Filter on the distinctive instruction and way clause; exclude reports about zinā penalties lacking
+    this wording. Diagram 5 concerns the revelation cluster (PDF p. 56).
+  patterns:
+  - خذوا عني.*سبيلا
+  claims:
+  - type: context
+    page: 94
+    name: الحسن البصري
+    claim: Likely circulated an early short exegetical report concerning Qurʾan 4:15, not the dual-penalty maxim.
+  - type: hub
+    page: 95
+    name: شعبة بن الحجاج
+    claim: Presented as the earliest disseminator of the non-revelation penalty tradition; the report known through
+      him lacks the revelation preamble.
+    exclude: انزل|الوحي|اوحي
+  - type: wording
+    page: 95
+    name: مقاتل بن سليمان
+    claim: His non-revelation version has an unusual opening and paraphrases the scriptural way clause; it may
+      reflect a distinct or earlier formulation.
+  - type: wording
+    page: 87
+    name: الطيالسي
+    claim: The revelation preamble and penalty maxim were joined in this transmission; the article argues the
+      two elements were originally independent.
+  - type: wording
+    page: 88
+    name: أبو عبيد
+    claim: Preserves an early distinctive opening to the prophetic dictum and both non-revelation and revelation
+      forms.
+  - type: date
+    page: 88
+    name: عبد الرزاق
+    claim: By the early third century AH, expanded revelation versions and the penalty tradition had been combined
+      and attributed back to earlier transmitters.
+  slug: ubada
+  title: Take this ruling from me, a way has been made for them
+  examples:
+    730: 412410

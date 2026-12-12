@@ -1,0 +1,54 @@
+study: ruq
+kind: catalogue
+citation: 'Aisha Geissinger, “Will You Not Teach ruqyat al-namla to This (Woman) …?” Notes on a Hadith’s Historical
+  Uncertainties and Its Role in Translations of Muḥammad. In Petra M. Sijpesteijn and Camilla Adang, eds., Islam
+  at 250: Studies in Memory of G.H.A. Juynboll, Brill, 2020, 207–234.'
+file: 2020_sijpesteijn_islam250.pdf
+hadith:
+  matn: The Prophet tells a woman to teach Hafsa the incantation against namla
+  search_ar:
+  - رقيه النمله|ترقي.*النمله.*علميها.*حفصه
+corpus: At least one version occurs in nine Sunni hadith compilations; the study groups the isnads into ruqya-only,
+  writing, and later elaborated versions, but gives no total chain count. printed pp. 220–222.
+depth: Compares the isnads of the ruqya-only and writing categories, discussing regional circulation, common links,
+  and partial common links. The analysis does not cover the later elaborated category. printed pp. 220–223.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 3287
+  match: Teaching the namla incantation, with and without the writing comparison (PDF pp. 260–262).
+  patterns:
+  - رقيه النمله|ترقي.*النمله.*علميها.*حفصه
+  claims:
+  - type: hub
+    page: 260
+    name: سفيان الثوري
+    claim: The author identifies Sufyan al-Thawri as the common link in most isnads of the ruqya-only category
+      and associates its circulation with southern Iraq.
+    exclude: الكتاب|الخط
+  - type: partial
+    page: 262
+    name: محمد بن المنكدر
+    claim: The author identifies Muhammad al-Munkadir as a Medinan partial common link for the ruqya-only versions.
+    exclude: الكتاب|الخط
+  - type: partial
+    page: 262
+    name: صالح بن كيسان
+    claim: Ṣāliḥ b. Kaysān is a Medinan partial link for the writing forms.
+    require: الكتاب|الخط
+  - type: branch
+    page: 262
+    claim: One of two proposed Syrian links for the writing form.
+    name: عبد العزيز بن عمر
+    require: الكتاب|الخط
+  - type: branch
+    page: 262
+    claim: One of two proposed Syrian links for the writing form.
+    name: ابن شهاب الزهري
+    require: الكتاب|الخط
+  slug: ruq
+  title: Teach her the namla incantation
+  examples:
+    3287: 548978

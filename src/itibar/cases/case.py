@@ -116,6 +116,9 @@ def report_matcher(rule: dict | None, st: dict):
     """The test a text must pass to carry the report (config/cases.yaml `case.report`; without a rule, T7's test on
     the study's phrases), on normal-form text."""
     if rule:
+        if "patterns" in rule:
+            pattern = re.compile("|".join(f"(?:{x})" for x in rule["patterns"]))
+            return lambda s: bool(pattern.search(s))
         any_ = [N.normalize_text(x) for x in rule["any"]]
         and_ = [N.normalize_text(x) for x in rule.get("and_any", [])]
 
@@ -1333,6 +1336,16 @@ def render(data: dict, md: dict, prose: str | None) -> str:
     return re.sub(r"\{\{\s*([\w.\-]+)\s*(?:\|\s*(\w+))?\s*\}\}", sub_value, out)
 
 
+def _with_catalogue(dest: Path, text: str) -> str:
+    # A refresh of the original worked example keeps the full-text comparison.
+    if dest.parent == REPORTS and dest.exists():
+        marker = "\n## Catalogue comparison"
+        _, sep, appendix = dest.read_text(encoding="utf-8").partition(marker)
+        if sep:
+            text = text.rstrip() + "\n" + sep + appendix
+    return text
+
+
 def write(name: str, out_dir: Path | None = None, skeleton: bool = False) -> Path:
     """The case as markdown and its data as JSON. The prose (src/itibar/cases/prose/<slug>.md) is written for the
     corpus run; `skeleton` leaves it out (the fixture's run under `make ci`), as does a run with no group."""
@@ -1350,6 +1363,7 @@ def write(name: str, out_dir: Path | None = None, skeleton: bool = False) -> Pat
         dest, jd = Path(out_dir) / f"{slug}.md", Path(out_dir) / f"{slug}.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     jd.parent.mkdir(parents=True, exist_ok=True)
+    text = _with_catalogue(dest, text)
     dest.write_text(text.rstrip() + "\n", encoding="utf-8")
     jd.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
     return dest
@@ -1363,6 +1377,7 @@ def rerender(name: str) -> Path:
     p = PROSE / f"{slug}.md"
     text = render(c["data"], c["md"], p.read_text(encoding="utf-8") if p.exists() else None)
     dest = REPORTS / f"{slug}.md"
+    text = _with_catalogue(dest, text)
     dest.write_text(text.rstrip() + "\n", encoding="utf-8")
     return dest
 
@@ -1374,6 +1389,10 @@ def main(argv=None) -> None:
     ap.add_argument("--skeleton", action="store_true", help="the generated sections only, without the case's prose")
     ap.add_argument("--render", action="store_true", help="re-render the prose on the last build's cached sections")
     a = ap.parse_args(argv)
+    if a.study == "catalogue" or (a.study != "all" and encoding(a.study).get("kind") == "catalogue"):
+        from itibar.cases.catalogue import run
+        run(a.study, Path(a.out) if a.out else REPORTS)
+        return
     names = encodings() if a.study == "all" else [a.study]
     for n in names:
         print(n, rerender(n) if a.render else write(n, Path(a.out) if a.out else None, skeleton=a.skeleton))

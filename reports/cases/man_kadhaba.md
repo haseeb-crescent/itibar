@@ -482,9 +482,8 @@ The chains decoded for records the corpus left unparsed count here only at posit
 
 - **A verdict.** The case sets the classical claim of mass transmission beside the network's count of separate
   lines. It does not judge the report or any companion's version of it.
-- **Juynboll's reading.** His reading of this hadith (Muslim Tradition, ch. 3, and the Encyclopedia) is listed as
-  pending in the encoding. It waits for the text and is not encoded from memory. The convergence table is the
-  measure that comparison would read.
+- **Juynboll’s reading.** The [catalogue comparison](#catalogue-comparison--whoever-deliberately-lies-about-me)
+  below adds the chapter from *Muslim Tradition*. The *Encyclopedia* still awaits a file.
 - **The counts' sources.** The classical counts draw on books and oral lists the corpus does not hold. A companion
   missing from our chains is missing from the corpus, not shown to be absent.
 - **The groups.** The report's meaning groups hold other hadiths: group 167 is the farewell sermon, 1081 «حدثوا عن
@@ -492,3 +491,96 @@ The chains decoded for records the corpus left unparsed count here only at posit
   The network's counts on each whole group, shown beside ours, include them.
 - **The supplemental chains.** Records the corpus left unparsed add 69 chains at settled
   positions, and several companions gain students with them. Every measure above is without them (D200).
+
+## Catalogue comparison · Whoever deliberately lies about me
+
+Of 1210 candidate versions, 738 carry the selected report. Their 1007 distinct chains give **شعبة بن الحجاج العتكي (r3795)** as the leading branching narrator (137 chains). The unfiltered pool gives شعبة بن الحجاج العتكي (r3795).
+
+Filtering removes 62 distinct chains (dates 61, critic 0, borrowed 1, overlaps counted once). The remaining 945 give **شعبة بن الحجاج العتكي (r3795)**.
+
+Within the Six Books, 17 chains give شريك بن عبد الله القاضي (r3792). The wider search adds 990 chains from other books.
+
+Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
+
+| Group | Candidates | Kept | Chains | Leading branch | Example | Kept? |
+|---|---|---|---|---|---|---|
+| 1 | 1210 | 738 | 1007 | شعبة بن الحجاج العتكي (r3795) | 181960 | yes |
+
+### Claims side by side
+
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| lie | 33 | context | شعبة بن الحجاج · Juynboll examines Shuʿba’s part in the Iraqi transmission in al-Ṭayālisī. | open | No equivalent test | — |
+| lie | 33 | date | Juynboll places circulation of the dictum in Iraq in the second half of the second century AH. | bound | Earliest book bound 154 AH vs 150–200 AH | — |
+| lie | 37 | place | Juynboll concludes that Iraqi Sunni traditionist circles in the second half of the second century were the likely breeding ground of the saying. | residence | البصرة ، واسط | — |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r22251 (1), r29539 (4), r46623 (3).
+
+### Branches and places
+
+Direct pupils of the leading narrator, up to fifteen by chain count. Locations are recorded residences.
+
+| Pupil | Chains | Next pupils | First book AH | Places |
+|---|---|---|---|---|
+| أبو داود الطيالسي (r3585) | 30 | 8 | 241 | البصرة ، أصبهان |
+| حرمي بن عمارة العتكي (r2349) | 22 | 6 | 241 | البصرة |
+| روح بن عبادة القيسي (r2969) | 17 | 9 | 241 | البصرة ، بغداد |
+| محمد بن جعفر الهذلي (r6904) | 11 | 4 | 235 | البصرة |
+| سعيد بن الربيع الحرشي (r3294) | 7 | 2 | 360 | البصرة |
+| عبد الرحمن بن مهدي العنبري (r4493) | 6 | 3 | 360 | البصرة |
+| عثمان بن عمر العبدي (r5544) | 6 | 3 | 307 |  |
+| علي بن الجعد الجوهري (r5730) | 5 | 3 | 317 | بغداد ، الكوفة |
+| عمرو بن مرزوق الباهلي (r6200) | 4 | 3 | 360 | البصرة |
+| وهب بن جرير الأزدي (r8169) | 4 | 3 | 241 | البصرة |
+| سليمان بن داود القرشي (r3587) | 3 | 1 | 368 | بغداد |
+| عاصم بن علي الواسطي (r4071) | 2 | 1 | 360 | واسط |
+| مسلم بن إبراهيم الفراهيدي (r7455) | 2 | 1 | 335 | البصرة |
+| هشام بن عبد الملك الباهلي (r8053) | 2 | 1 | 351 | البصرة |
+| يزيد بن هارون الواسطي (r8488) | 2 | 1 | 241 | العراق ، واسط ، بخارى |
+
+### People and critical discussions
+
+| ID | Display name | Residence | Death AH | Dictionary entries |
+|---|---|---|---|---|
+| r3795 | شعبة بن الحجاج العتكي | البصرة ، واسط | 160 | [تهذيب الكمال في أسماء الرجال (١٢/ ٤٧٩)](https://shamela.ws/book/3722/6253) |
+
+On 18 selected links the recorded teacher death precedes the pupil’s birth. r576 → r6805, r1022 → r21885, r1427 → r4950, r2665 → r452, r3260 → r1734, r3294 → r41400, r6563 → r848, r6795 → r11603, r8145 → r7232, r8145 → r8053, r8287 → r25084, r9927 → r46516, r9927 → r75503, r15878 → r63430, r29539 → r13215, r29740 → r24124, r46140 → r63232, r77740 → r65126
+
+| Case | Work | Citation | Link | Recorded preference | Local versions |
+|---|---|---|---|---|---|
+| dq:0044 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (١/ ٢٤٣)](https://shamela.ws/book/9082/235) | high | See entry | v1 أَبُو عُثْمَانَ عَمْرُو بْنُ مَالِكٍ الرَّاسِبِيُّ raised, connected · v2 مُحَمَّدُ بن إسحاق اللؤلؤي raised, connected, extra_narrator · v3  raised, connected · v4  raised, connected · v5  raised, connected · v6  raised, connected · v7  raised, connected |
+| dq:0290 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٣/ ٧١)](https://shamela.ws/book/9082/618) | ambiguous | v1 over v2 | v1 سُلَيْمَانُ الْأَعْمَشُ، أَبُو خَالِدٍ الدَّالَانِيُّ، شَيْبَانُ النَّحْوِيُّ، إِسْرَائِيلُ بْنُ يُونُسَ، أَبُو بَكْرِ بْنُ عَيَّاشٍ، سَلَّامُ أَبُو الْمُنْذِرِ، حَمَّادُ بْنُ سَلَمَةَ، أَبَانُ بْنُ يَزِيدَ الْعَطَّارِ، أَبُو عَوَانَةَ، عَمْرُو بْنُ أَبِي قَيْسٍ other · v2 هَمَّامُ بْنُ يَحْيَى other |
+| dq:0443 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٤/ ٨٨)](https://shamela.ws/book/9082/917) | high | v3 over v1، v2 | v1 أَبِي مُعَاوِيَةَ raised, connected · v2 يُونُسُ بْنُ بُكَيْرٍ raised, connected · v3  disconnected, raised |
+| dq:0455 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٤/ ١٠٣)](https://shamela.ws/book/9082/933) | ambiguous | v1، v2 over v3 | v1 جَرِيرٌ stopped_companion, connected · v2 سعيد بن حازم، سعيد بن حازم أبو عبد الله التميمي other · v3 عَمْرُو بْنُ الْقَاسِمِ بْنِ حَبِيبٍ التَّمَّارُ stopped_companion, connected |
+| dq:0489 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٤/ ١٦٥)](https://shamela.ws/book/9082/1004) | medium | v2 over v1 | v1 أَصْحَابُ الْأَعْمَشِ stopped_companion, connected · v2 فُضَيْلُ بْنُ عِيَاضٍ، أَبُو حَمْزَةَ السُّكَّرِيُّ extra_narrator, stopped_companion |
+| dq:0603 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٤/ ٣٣١)](https://shamela.ws/book/9082/1180) | high | See entry | v1 أَبُو دَاوُدَ الْحَفَرِيُّ raised, connected |
+| dq:0706 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٥/ ٦١)](https://shamela.ws/book/9082/1367) | high | See entry | v1 حَمَّادُ بْنُ سَلَمَةَ، حَمَّادُ بْنُ زَيْدٍ، أَبُو بَكْرِ بْنُ عَيَّاشٍ، أَبُو عَوَانَةَ، أَبُو حَمْزَةَ السُّكَّرِيُّ، زَائِدَةُ، شَيْبَانُ، جَرِيرُ بْنُ حَازِمٍ، حَفْصُ بْنُ سُلَيْمَانَ، الثَّوْرِيُّ، شَرِيكٍ، الْأَعْمَشِ، فُلَيْحٍ raised, connected · v2 أَبَانُ الْعَطَّارُ، هَيْثَمُ بْنُ جَهْمٍ، الْوَلِيدُ بْنُ أَبِي ثَوْرٍ raised, connected · v3 عَمْرُو بْنُ أَبِي قَيْسٍ raised, connected |
+| dq:0832 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٥/ ٢١٩)](https://shamela.ws/book/9082/1553) | high | v4 over v1، v2، v3، v5 / v2 over v1 | v1 يُونُسُ بْنُ بُكَيْرٍ raised, connected · v2 يُونُسُ بْنُ بُكَيْرٍ raised, connected, extra_narrator · v3 أَبِي مُعَاوِيَةَ raised, connected · v4 أَبُو مُعَاوِيَةَ، وَكِيعٌ، فُضَيْلُ بْنُ عِيَاضٍ، زُهَيْرُ بْنُ مُعَاوِيَةَ raised, disconnected · v5  raised, connected · v1  raised, connected · v2 مُحَمَّدِ بْنِ جَعْفَرٍ الْكَلْبِيِّ raised, connected, extra_narrator · v1 يَحْيَى بْنُ طَلْحَةَ raised, connected · v2  raised, disconnected |
+| dq:1045 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٦/ ١٦٣)](https://shamela.ws/book/9082/1896) | high | v2 over v1 | v1 إِبْرَاهِيمُ بْنُ طَهْمَانَ، أَبُو شِهَابٍ عَبْدُ رَبِّهِ بْنُ نَافِعٍ، مُحَمَّدُ بْنُ عُبَيْدٍ الطَّنَافِسِيُّ raised, connected · v2 أَبُو شِهَابٍ عَبْدُ رَبِّهِ بْنُ نَافِعٍ، مُحَمَّدُ بْنُ عُبَيْدٍ الطَّنَافِسِيُّ raised, connected · v1 سَعِيدُ بْنُ سُلَيْمَانَ raised, connected · v2 دَاوُدُ بْنُ عَمْرٍو الضَّبِّيُّ، سَعِيدُ بْنُ مَنْصُورٍ، أَبُو الرَّبِيعِ الزَّهْرَانِيُّ raised, connected · v1 يَعْقُوبُ الدَّوْرَقِيُّ raised · v2 أَبُو هِشَامٍ الرِّفَاعِيُّ raised · v1  raised, connected, extra_narrator · v2  raised, connected |
+| dq:1218 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٧/ ٦٦)](https://shamela.ws/book/9082/2139) | high | v2 over v1 | v1 رَوْحُ بْنُ عُبَادَةَ raised, connected · v2 عُثْمَانُ بْنُ جَبَلَةَ، عَبْدُ الرَّحْمَنِ بْنُ مَهْدِيٍّ، عَمْرُو بْنُ حَكَّامٍ raised, connected, extra_narrator |
+| dq:1254 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٧/ ١٣١)](https://shamela.ws/book/9082/2202) | high | v2 over v1 | v1 عَلِيِّ بْنِ مُسْهِرٍ raised, connected · v2  raised, connected |
+| dq:1256 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٧/ ١٣٣)](https://shamela.ws/book/9082/2204) | high | v1 over v2 | v1 الثَّوْرِيُّ، شُعْبَةُ، قَيْسُ بْنُ الرَّبِيعِ raised, connected · v2 الثَّوْرِيُّ، شُعْبَةُ raised, connected |
+| dq:2479 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (١٢/ ١٠٢)](https://shamela.ws/book/9082/4253) | ambiguous | v2 over v1 | v1 هارون، أبو معاوية، هارون بن حيان raised, connected · v2 ابن المبارك، أبو معاوية، أبو معاوية الضرير stopped_companion, connected |
+| dq:2483 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (١٢/ ١٠٤)](https://shamela.ws/book/9082/4257) | high | See entry | v1 أبو معاوية الضرير، أبو الأحوص raised, connected · v2 أبو إسماعيل المؤدب raised, connected, extra_narrator · v1  raised, connected, extra_narrator · v2 إسحاق بن كعب raised, connected, extra_narrator |
+| dq:2659 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (١٢/ ٢٣٢)](https://shamela.ws/book/9082/4462) | high | v2 over v1، v3 | v1 أبي صالح الحراني raised, disconnected · v2  raised, connected · v3  raised, connected |
+| dq:3283 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (١٣/ ٣٩٠)](https://shamela.ws/book/9082/5319) | high | v2 over v1 | v1 إسماعيل بن شعيب السمان raised, connected · v2 غيره raised, connected |
+| dq:3793 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (١٤/ ٤٤٣)](https://shamela.ws/book/9082/6087) | ambiguous | v1 over v2 | v1  other · v2 عمار بن رزيق other |
+| iah:1700 | ibn_abi_hatim | [العلل لابن أبي حاتم ت الحميد (٤/ ٦٤٣)](https://shamela.ws/book/1350/2598) | ambiguous | v2 over v1 | v1 يَحْيَى بْنُ سَلَمة بْنِ كُهَيل stopped_companion, connected · v2 عَمْرِو بْنِ قَيْسٍ stopped_successor |
+| iah:2188 | ibn_abi_hatim | [العلل لابن أبي حاتم ت الحميد (٥/ ٥٧٥)](https://shamela.ws/book/1350/3237) | high | v2 over v1 | v1 شَرِيكٌ raised, connected · v2 حمَّاد بْنُ سَلَمة raised, disconnected |
+| iah:2350 | ibn_abi_hatim | [العلل لابن أبي حاتم ت الحميد (٦/ ٩٥)](https://shamela.ws/book/1350/3448) | ambiguous | v2 over v1 | v1 مَسْلَمة بْنُ عُلَيّ stopped_successor, connected · v2  stopped_successor, connected |
+| tk:0291 | tirmidhi_kabir | [العلل الكبير للترمذي = ترتيب علل الترمذي الكبير (ص ١٦٧)](https://shamela.ws/book/13131/355) | ambiguous | v1 over v2 | v1 ابْنِ أَبِي مُلَيْكَةَ raised, connected · v2 مُحَمَّدِ بْنِ دِينَارٍ connected, extra_narrator, raised |
+| tk:0631 | tirmidhi_kabir | [العلل الكبير للترمذي = ترتيب علل الترمذي الكبير (ص ٣٤٠)](https://shamela.ws/book/13131/814) | medium | See entry |  |
+
+### Sources and scope
+
+**lie** · G.H.A. Juynboll, The man kadhaba tradition and the prohibition of lamenting the dead. An investigation into the concept of mutawātir. Muslim Tradition, CUP, 1983, ch. 3, 96–133.
+
+Regional surveys and al-Ṭayālisī material (PDF pp. 30–37), alongside the mourning dossier (pp. 2–13).
+
+**Bundle.** Compares wording and isnāds, preambles/sequels, regional collection presence/absence, and transmitters; argues composite forms are later, dates Iraqi circulation to the second half of the second century AH, and identifies Iraqi Sunni traditionist circles as the likely breeding ground (PDF pp. 30–38).
+
+PDF pp. 1–38 (book pp. 96–133): matches the chapter’s man kadhaba tradition; Juynboll surveys multiple wordings and routes. Do not conflate its adjacent lamentation material or unrelated hadiths.
+
+[Scoring rules and cross-case results](replication.md)

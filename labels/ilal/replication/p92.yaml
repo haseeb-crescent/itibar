@@ -1,0 +1,42 @@
+study: p92
+kind: catalogue
+citation: فهیمه غلامی‌نژاد and حسین ستار, تاریخ‌گذاری روایت «إِنِّی أُوتِیتُ الْکِتَابَ وَمِثْلَهُ مَعَهُ» با
+  تکیه بر روش «تحلیل اسناد و متن», Journal of Religion & The Contemporary World 10, no. 1 (2023), 19–38.
+file: 2024_gholaminejad_book.pdf
+hadith:
+  matn: I have been given the Book and its like; the report associates al-Miqdam b. Maʿdikarib with the wording
+    that the Prophet received the Book and an equivalent alongside it.
+  search_ar:
+  - اوتيت الكتاب ومثله
+corpus: Five selected textual witnesses are collated and compared, mainly from Sunni hadith collections; the study
+  traces the report through al-Miqdam and discusses its transmission in Syria. PDF pp. 8–17.
+depth: 'Bundle: yes, five textual witnesses and multiple routes are assembled. Dives: yes, isnad diagrams and
+  transmission-layer discussion identify al-Miqdam as the common link, with later Syrian transmission. Texts:
+  yes, wording differences and later additions are compared. PDF pp. 8–17.'
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 715
+  match: PDF pp. 8–17 examine the al-Miqdam report and its textual forms, including the Musnad Ahmad witness represented
+    by group 715. The report variant with ومثله معه is the target; exclude the unrelated surrounding legal argument
+    and reports without this phrase.
+  patterns:
+  - اوتيت الكتاب ومثله
+  claims:
+  - type: hub
+    page: 12
+    name: المقدام بن معدي كرب
+    claim: The article identifies al-Miqdam as the common transmitter of the report and traces the early transmission
+      through him.
+  - type: wording
+    page: 17
+    name: المقدام بن معدي كرب
+    claim: The article compares witnesses that say ومثله معه with forms that add explanatory wording about the
+      Quran and its equivalent.
+    pattern: اوتيت\s+الكتاب\s+ومثله\s+معه
+  slug: book
+  title: I received the Book and its like
+  examples:
+    715: 343658

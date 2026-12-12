@@ -1,0 +1,120 @@
+study: corpus
+kind: catalogue
+citation: 'Andreas Görke and Gregor Schoeler, The Earliest Writings on the Life of Muḥammad: The ʿUrwa Corpus
+  and the Non-Muslim Sources (Gerlach Press, 2024 English edition).'
+file: cambridge-core_the-earliest-writings-on-the-life-of-mu-ammad_12Dec2026/07.0_pp_17_30_The_Beginning_of_Revelation.pdf
+hadith:
+  matn: Selected reports on the beginning of revelation, the slander against ʿĀʾisha, the migration, and the treaty
+    of al-Ḥudaybiya.
+  search_ar:
+  - اول ما بد.*الوحي
+  - اهل الافك
+  - لم اعقل ابوي|اذن لي في الخروج
+  - خرج.*زمن الحديبيه.*(القصواء|سهيل بن عمرو|عروه بن مسعود)
+corpus: The book surveys the ʿUrwa corpus by episode and transmitter. Revelation chapter PDF pp. 1–14; slander
+  pp. 1–14; migration chapter pp. 1–30; Ḥudaybiya pp. 1–28.
+depth: 'Compares transmitter bundles and recensions, summarizes matn structures and distinctive wording, and evaluates
+  which material can be attributed to ʿUrwa. Relevant episode summaries: revelation PDF pp. 1–14, slander pp.
+  1–14, migration pp. 1–30, Ḥudaybiya pp. 24–28.'
+bundle: true
+dives: true
+texts: true
+cases:
+- groups:
+  - 1752
+  - 784
+  match: Beginning-of-revelation reports. Chapter distinguishes the al-Zuhrī long recensions, abbreviated forms,
+    and sparse Hishām fragments; avoid treating every revelation narrative as the same wording.
+  patterns:
+  - اول ما بد.*الوحي
+  claims:
+  - type: hub
+    page: 4
+    name: ابن شهاب الزهري
+    claim: The chapter identifies al-Zuhrī as the source of the best attested and most detailed recension, transmitted
+      in multiple versions.
+  - type: independent
+    page: 6
+    name: هشام بن عروة
+    via: عروة بن الزبير
+    claim: Hishām’s short fragments have distinct content and an isnād ending at ʿUrwa, which the authors take
+      as evidence of an independent transmission.
+  - type: wording
+    page: 5
+    name: ابن شهاب الزهري
+    claim: The two long versions differ in wording and arrangement; the distinctive response mā aqraʾu marks one
+      version against mā anā bi-qāriʾ.
+    pattern: ما اقرء|ما انا بقارء
+  file: cambridge-core_the-earliest-writings-on-the-life-of-mu-ammad_12Dec2026/07.0_pp_17_30_The_Beginning_of_Revelation.pdf
+  slug: iqra
+  title: The beginning of revelation
+  examples:
+    1752: 7266
+    784: 355285
+- groups:
+  - 203
+  match: The ʿĀʾisha slander episode. Filter on the accusation wording; chapter discusses multiple distinct recensions,
+    not other accusation reports.
+  patterns:
+  - اهل الافك
+  claims:
+  - type: independent
+    page: 1
+    name: هشام بن عروة
+    via: عروة بن الزبير
+    claim: The chapter distinguishes Hishām’s transmission complex from al-Zuhrī’s and analyzes their separate
+      routes and textual forms.
+  file: cambridge-core_the-earliest-writings-on-the-life-of-mu-ammad_12Dec2026/11.0_pp_113_126_The_Slander_Against_isa.pdf
+  slug: ifk
+  title: The slander against ʿĀʾisha
+  examples:
+    203: 608139
+- groups:
+  - 215
+  match: ʿĀʾisha’s recollection about her parents and the migration to Medina; this wording identifies the migration
+    report rather than all hijra narratives.
+  patterns:
+  - لم اعقل ابوي|اذن لي في الخروج
+  claims:
+  - type: context
+    page: 1
+    name: عروة بن الزبير
+    claim: The migration material is treated within the ʿUrwa corpus and compared across its transmitted accounts.
+  file: cambridge-core_the-earliest-writings-on-the-life-of-mu-ammad_12Dec2026/08.0_pp_31_60_From_the_Persecutions_in_Mecca_to_the_Hira.pdf
+  slug: hijra
+  title: ʿĀʾisha on the emigration to Medina
+  examples:
+    215: 355593
+- groups:
+  - 113
+  - 176
+  - 8340
+  match: 'Al-Ḥudaybiya reports: expedition/treaty, the ʿUrwa b. Masʿūd encounter, and al-Mughīra episode are distinct
+    report units. Patterns restrict matching to their identifying scene details.'
+  patterns:
+  - خرج.*زمن الحديبيه.*(القصواء|سهيل بن عمرو|عروه بن مسعود)
+  claims:
+  - type: independent
+    page: 24
+    name: هشام بن عروة
+    via: عروة بن الزبير
+    claim: The authors find evidence that at least the first part of Hishām’s treaty narrative is independent
+      of al-Zuhrī’s version.
+  - type: hub
+    page: 24
+    name: ابن شهاب الزهري
+    claim: The al-Zuhrī transmission contains several recensions whose shared content is closer to each other
+      than to Hishām’s version.
+  - type: wording
+    page: 27
+    name: عروة بن الزبير
+    claim: Distinctive treaty expressions recur across versions and are used to argue that wording as well as
+      narrative content can be reconstructed.
+    pattern: عيبه مكفوفه|لا اسلال ولا اغلال
+  file: cambridge-core_the-earliest-writings-on-the-life-of-mu-ammad_12Dec2026/13.0_pp_147_174_The_Treaty_of_al-udaybiya.pdf
+  slug: hud
+  title: The expedition and negotiations at Ḥudaybiya
+  examples:
+    113: 168279
+    176: 20360
+    8340: 129734

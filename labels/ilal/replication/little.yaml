@@ -1,0 +1,79 @@
+study: little
+kind: catalogue
+citation: 'Joshua J. Little, The Hadith of ʿĀʾišah’s Marital Age: A Study in the Evolution of Early Islamic Historical
+  Memory (Oxford DPhil thesis, 2022).'
+file: 2022_little_age.pdf
+hadith:
+  matn: ʿĀʾisha’s marriage at six or seven and consummation at nine; several redactions include dolls or other
+    biographical details.
+  search_ar:
+  - (?:تزوج|نكح|زوج|بني|دخل).{0,120}تسع|بنت (ست|سبع).*تسع
+corpus: Over 200 reports across hadith, historical and legal collections (PDF p. 523), including Ibn Saʿd (p.
+  422) and al-Ṭabarānī (pp. 404–405).
+depth: Reconstructs recensions, weighs individual bypasses and compares forms and regions (PDF pp. 404–405, 422–425,
+  480, 523–525). Critique of al-Idlibī on PDF p. 22, printed p. 14.
+bundle: true
+dives: true
+texts: true
+cases:
+- groups:
+  - 333
+  - 2431
+  - 2408
+  match: Six or seven at contract, nine at consummation, with or without dolls. Include the contracted nine-only
+    form (PDF pp. 424, 523). Group IDs do not identify routes.
+  patterns:
+  - (?:تزوج|نكح|زوج|بني|دخل).{0,120}تسع|بنت (ست|سبع).*تسع
+  claims:
+  - type: hub
+    page: 480
+    claim: Hishām is the dominant common link across recensions.
+    name: هشام بن عروة
+  - type: date
+    page: 480
+    claim: Little proposes 754–765 CE.
+    ah:
+    - 136
+    - 148
+  - type: place
+    page: 480
+    claim: Little locates initial circulation in Kufa.
+    city: الكوفة
+  - type: wording
+    page: 424
+    claim: Hishām’s first form best explains development of the age variants, including conflation at nine.
+    pattern: بنت (ست|سبع).*تسع
+  - type: context
+    page: 22
+    claim: Little questions the assumed independence of the lines cited by al-Idlibī.
+  - type: borrowed
+    page: 404
+    claim: Elaborate narrative via Abū Salama and Yaḥyā, likely from Hishām’s fourth version.
+    name: محمد بن عمرو
+    source: هشام بن عروة
+  - type: borrowed
+    page: 404
+    claim: Likely dependence on al-Aʿmash via the Muṭarrif line.
+    name: عبثر بن القاسم
+    source: الأعمش
+  - type: borrowed
+    page: 404
+    claim: The Nasāʾī route may reflect Wuhayb’s recension or Muḥammad b. ʿAmr.
+    name: عمارة بن غزية
+    source: هشام بن عروة
+  - type: borrowed
+    page: 405
+    claim: The Ṭabarānī line may draw on Jarīr or Ḥammād.
+    name: شريك بن عبد الله
+    source: هشام بن عروة
+  - type: borrowed
+    page: 405
+    claim: Ṭabarānī’s line through Ibn Abī al-Zinād may depend on the second Hishām version.
+    name: أبو الزناد
+    source: هشام بن عروة
+  slug: age
+  title: ʿĀʾisha’s age at marriage and consummation
+  examples:
+    333: 24135
+    2431: 24257
+    2408: 203517

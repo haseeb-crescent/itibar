@@ -1,0 +1,66 @@
+study: fly
+kind: catalogue
+citation: 'Abdul Mufid, Abdul Sattar and Idris Ahmad Rifai, Track Dating Hadith Fly Wings: A Study of Harald Motzki’s
+  Isnad-cum-Matn Method and Science, Esensia 24.1 (2023), 15–29.'
+file: 2023_mufid_fly.pdf
+hadith:
+  matn: If a fly falls into a drink, immerse it and discard it, for one wing carries disease and the other a cure.
+  search_ar:
+  - اذا وقع الذباب
+corpus: The authors report collecting fly reports from 21 hadith books and discuss versions in canonical, pre-canonical
+  and post-canonical sources. Their isnad bundle discussion names Musnad Ahmad, Sahih al-Bukhari, Sunan Ibn Majah
+  and other collections; printed pp. 24–26.
+depth: Builds an isnad bundle, examines three alleged pupils of ʿUtba b. Muslim, and compares matn variants. The
+  study identifies ʿUtba as common link, Sulayman b. Bilal and Ismaʿil b. Jaʿfar as partial common links, and
+  dates dissemination to the first quarter of the second century AH; printed pp. 24–28.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 1341
+  match: printed pp. 24–28 discuss the fly-in-drink report and the routes attributed to ʿUtba b. Muslim, including
+    the version mentioning a drink. Match the distinctive fly immersion/disease-and-cure wording; exclude other
+    fly reports or narrations that only mention flies without this instruction.
+  patterns:
+  - اذا وقع الذباب
+  claims:
+  - type: hub
+    page: 11
+    name: عتبة بن مسلم
+    claim: The authors identify ʿUtba b. Muslim as the common link in the combined fly-report bundle.
+  - type: partial
+    page: 11
+    name: سليمان بن بلال
+    via: عتبة بن مسلم
+    claim: The authors identify Sulayman b. Bilal as a partial common link, transmitting to Khalid b. Makhlad
+      and ʿAbd Allah b. Maslama.
+  - type: partial
+    page: 11
+    name: إسماعيل بن جعفر
+    via: عتبة بن مسلم
+    claim: The authors identify Ismaʿil b. Jaʿfar as a partial common link, transmitting to Qutayba and Sulayman
+      b. Dawud.
+  - type: branch
+    page: 11
+    name: مسلم بن خالد
+    via: عتبة بن مسلم
+    claim: The authors describe Muslim b. Khalid’s branch as a single strand, with no further pupil branching
+      in their analysis.
+  - type: wording
+    page: 12
+    name: عتبة بن مسلم
+    claim: The authors compare textual variants attributed to ʿUtba and report similar core wording across versions,
+      including the immersion instruction and the disease/cure contrast.
+  - type: date
+    page: 11
+    name: عتبة بن مسلم
+    claim: The authors date dissemination of the report to the first quarter of the second century AH, around
+      the lifetime of ʿUtba’s teacher ʿUbayd b. Hunayn.
+    ah:
+    - 100
+    - 125
+  slug: fly
+  title: If a fly falls into a drink
+  examples:
+    1341: 30109

@@ -1,0 +1,40 @@
+study: p20
+kind: catalogue
+citation: 'Bilal Ahmad Qureshi, Isnād cum Matn Analysis of Zakāt al-Fiṭr Traditions: An Analysis of Harald Motzki’s
+  Method. Hamdard Islamicus 44.4 (2021), 59–76.'
+file: 2021_qureshi_fitr.pdf
+hadith:
+  matn: The Prophet prescribed the end-of-Ramadan alms
+  search_ar:
+  - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
+corpus: Five bundles of zakāt al-fiṭr reports; the paper discusses Motzki’s selected reports and routes from Nāfiʿ,
+  with additional secondary reporters. PDF pp. 8–15.
+depth: Critique of Motzki’s source selection and isnād-cum-matn comparisons, including variants associated with
+  Mālik, ʿUbayd Allāh, ʿAbd Allāh, Ibn Abī Laylā, and secondary reporters; conclusions on PDF pp. 15–16.
+bundle: false
+dives: false
+texts: true
+cases:
+- groups:
+  - 44
+  match: PDF p. 1 identifies the zakāt al-fiṭr tradition. The matched report is the Ibn ʿUmar wording through
+    Nāfiʿ and Mālik; the article discusses this complex across PDF pp. 4–15. Its argument critiques Motzki’s selection
+    and proposed textual amalgams, and does not establish a new transmission verdict. Include both obligation
+    and command verbs with a quantity. Compare the narrower obligation-only search separately.
+  patterns:
+  - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
+  claims:
+  - type: wording
+    page: 10
+    claim: Qureshi disputes the inference that extra detail makes Mālik’s formulation later than Ayyūb’s. Neither
+      dependence nor direction follows from length alone.
+  - type: context
+    page: 15
+    claim: He contests Motzki’s explanation of Ibn Abī Rawwād’s mixed version and the selection of biographical
+      evidence.
+    name: عبد العزيز بن أبي رواد
+  slug: fitr
+  title: The Prophet prescribed the end-of-Ramadan alms
+  examples:
+    44: 17697
+  companion: 4967

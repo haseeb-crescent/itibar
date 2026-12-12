@@ -1,0 +1,47 @@
+study: scheiner
+kind: catalogue
+citation: 'Jens Scheiner, Isnād-cum-matn Analysis and Kalāla: Some Critical Reflections. Journal of the American
+  Oriental Society 139.2 (2019), 479–486.'
+file: 2019_scheiner_kalala.pdf
+hadith:
+  matn: The summer verse will suffice for you regarding kalāla
+  search_ar:
+  - الكلاله.*الصيف|الصيف.*الكلاله
+corpus: Review of Pavlovitch’s monograph on kalāla traditions across the first three centuries AH; Scheiner surveys
+  its method and conclusions rather than independently assembling a hadith corpus. PDF pp. 1–7.
+depth: Evaluates eight methodological adaptations and the book’s historical reconstruction, including single strands,
+  regional attribution, and the summer-verse traditions; PDF pp. 1–7.
+bundle: false
+dives: false
+texts: true
+cases:
+- groups:
+  - 2444
+  - 9135
+  match: PDF pp. 4–5 (journal pp. 482–483) discuss the summer-verse kalāla narratives and Pavlovitch’s proposed
+    shift in association from Q 4:12 to Q 4:176. Both matched formulations express the distinctive sufficiency-of-the-summer-verse
+    statement; retain the two wording variants together. This thematic match does not cover the whole kalāla corpus.
+  patterns:
+  - الكلاله.*الصيف|الصيف.*الكلاله
+  claims:
+  - type: wording
+    page: 5
+    claim: Scheiner summarizes Pavlovitch’s account that the summer-verse tag was initially associated with Q
+      4:12 and later transferred to Q 4:176, while noting uncertainty about what the Prophet’s alleged statement
+      refers to.
+    pattern: تكفيك ايه الصيف|يكفيك ايه الصيف
+  - type: context
+    page: 5
+    name: الكلالة
+    claim: Scheiner reports Pavlovitch’s reconstruction that the summer-verse linguistic tag moved to Q 4:176
+      around the middle of the second century AH, possibly in connection with the Quranic codex and exegetical
+      context.
+  - type: context
+    page: 3
+    claim: Scheiner argues that even isolated strands may identify a candidate teacher whose contact with the
+      link should be tested.
+  slug: kal
+  title: Does the summer verse suffice for kalāla?
+  examples:
+    2444: 54406
+    9135: 185774

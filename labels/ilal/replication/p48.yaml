@@ -1,0 +1,42 @@
+study: p48
+kind: catalogue
+citation: Ali Fuat Futsi, “Hz. Peygamber’in ‘Arkamdan da Görüyorum’ İfadesinin Yer Aldığı Rivayetler (Kütüb-i
+  Sitte Öncesi Kaynaklar Özelinde Bir İsnad-Metin Analizi),” Düzce İlahiyat Dergisi 9/1 (2025), 313–338.
+file: 2025_futsi_prayer.pdf
+hadith:
+  matn: The Prophet tells worshippers to straighten their rows because he sees them behind his back.
+  search_ar:
+  - اراكم من ورا
+corpus: 'Five pre-Kutub al-Sittah works: Muwattaʾ, Musannaf Ibn Abi Shayba, Musnad Ahmad, Ali b. Hujr’s hadith
+  collection from Ismaʿil b. Jaʿfar, and al-Muntakhab of ʿAbd b. Humayd; multiple isnads and textual variants.
+  Physical PDF pp. 7–10, 13–17.'
+depth: Bundles the report family, traces transmission paths and compares wording, additions, ordering, and occasional
+  differing event details. Physical PDF pp. 7–10, 13–17, conclusion pp. 23–24.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 377
+  match: 'Physical PDF pp. 7–10 and 13–17: the article treats the shared report that the Prophet saw worshippers
+    behind him during prayer, alongside variants about row arrangement and related details. Exclude merely similar
+    reports lacking the behind-the-back wording.'
+  patterns:
+  - اراكم من ورا
+  claims:
+  - type: wording
+    page: 9
+    claim: The article compares variants of the instruction to straighten rows and the statement that the Prophet
+      sees worshippers behind his back.
+    pattern: اراكم من ورا
+  - type: context
+    page: 8
+    name: Corpus scope
+    claim: The study limits its transmission analysis to five works predating the six canonical collections.
+  - type: wording
+    page: 23
+    claim: The author concludes that variant wording and additions do not undermine the report’s shared meaning.
+  slug: see
+  title: I see you behind me during prayer
+  examples:
+    377: 90359

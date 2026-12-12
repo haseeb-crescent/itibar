@@ -1,0 +1,37 @@
+study: nagel
+kind: catalogue
+citation: Andreas Görke and Harald Motzki, “Tilman Nagels Kritik an der Isnad-cum-matn-Analyse. Eine Replik,”
+  Asiatische Studien 68.2 (2014), 497–518.
+file: 2014_gorke_nagel.pdf
+hadith:
+  matn: ʿĀʾisha recounts the slander against her; the reply invokes this as an example of the difference between
+    attribution to an early transmitter and historical accuracy.
+  search_ar:
+  - اهل الافك
+corpus: No new report corpus or chain count. The authors discuss earlier studies of the ʿUrwa corpus and cite
+  the slander narrative as an example. PDF pp. 5–6.
+depth: Methodological reply distinguishing transmission history and attribution from event historicity; brief
+  reference to ʿĀʾisha’s slander narrative, PDF pp. 5–6. Wider method discussion and Ḥudaybiya example, PDF pp.
+  8–14.
+bundle: false
+dives: false
+texts: true
+cases:
+- groups:
+  - 203
+  match: The article explicitly cites the claim that ʿĀʾisha had told the story of her slander in a sense similar
+    to the version later transmitted by her nephew ʿUrwa (PDF p. 6). The paper uses this as an illustration of
+    a report attributed to ʿĀʾisha and ʿUrwa; it does not analyze the report’s individual transmission routes.
+  patterns:
+  - اهل الافك
+  claims:
+  - type: context
+    page: 6
+    name: عروة بن الزبير
+    claim: The authors distinguish whether a report can be traced to ʿUrwa from whether its account of the event
+      is historically accurate.
+  slug: ifk
+  title: The slander against ʿĀʾisha
+  examples:
+    203: 608139
+excluded: 1752 and 784 lack a report-specific comparison.
