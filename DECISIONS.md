@@ -3136,3 +3136,22 @@ After clearing listed pairs even where dates conflict, 193,463 of 217,552 flags 
 and only 28,861 of the 217,552 had both names checkable in al-Mizzī.
 Ibn Ḥajar's classes describe biographies rather than successive generations, so even an ordinary
 link such as Anas to Ḥumayd al-Ṭawīl can span four classes.
+**D230. Register the publications, compare by episode.** The shelf census is external. The page-based
+labels in `labels/ilal/replication` use catalogue IDs, with physical PDF pages counted from one in the
+named file. No PDF is needed to reproduce the measures. The English ʿUrwa edition stands for the
+corpus entry only. A partial translation, a review or a reply cannot stand for an unavailable original.
+The historical T7 sample remains frozen. Separate publications may test the same claim. The unit of
+the scoreboard is a claim in a study about a report, with context rows excluded. One study can supply
+several episodes. One episode has one selection across all readers. A refresh keeps the original
+three worked examples and appends the full-text comparison where applicable.
+
+**D231. State what can be compared.** D221’s rule for resolved references follows a positive wording
+match. A specified Companion constrains the selected chains, including on multi-chain versions.
+Counts use distinct sanad IDs. The face-value leader uses D220’s branching order on those chains,
+with compiler positions removed and no terminal vote. A local partial link needs two named pupils
+on the specified line. An attributed branch is a presence test. It cannot prove independence.
+The D220 borrowing instrument uses report-restricted evidence within each text cluster. A split
+and no reading stay outside the binary count. Failure to flag is not contrary evidence. The
+Six Books comparison holds the selection fixed and varies book coverage only. A compiler-death
+bound, a residence and a wording match cannot establish origin. No filtered network results are
+imputed while PR 27 is absent from the base. See [the scoreboard](reports/cases/replication.md).
