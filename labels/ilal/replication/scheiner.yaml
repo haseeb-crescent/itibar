@@ -18,24 +18,28 @@ cases:
 - groups:
   - 2444
   - 9135
-  match: PDF pp. 3–4 (journal pp. 481–482) discuss the summer-verse kalāla narratives and Pavlovitch’s proposed
+  match: PDF pp. 4–5 (journal pp. 482–483) discuss the summer-verse kalāla narratives and Pavlovitch’s proposed
     shift in association from Q 4:12 to Q 4:176. Both matched formulations express the distinctive sufficiency-of-the-summer-verse
     statement; retain the two wording variants together. This thematic match does not cover the whole kalāla corpus.
   patterns:
   - الكلاله.*الصيف|الصيف.*الكلاله
   claims:
   - type: wording
-    page: 3
+    page: 5
     claim: Scheiner summarizes Pavlovitch’s account that the summer-verse tag was initially associated with Q
       4:12 and later transferred to Q 4:176, while noting uncertainty about what the Prophet’s alleged statement
       refers to.
     pattern: تكفيك ايه الصيف|يكفيك ايه الصيف
   - type: context
-    page: 3
+    page: 5
     name: الكلالة
     claim: Scheiner reports Pavlovitch’s reconstruction that the summer-verse linguistic tag moved to Q 4:176
       around the middle of the second century AH, possibly in connection with the Quranic codex and exegetical
       context.
+  - type: context
+    page: 3
+    claim: Scheiner argues that even isolated strands may identify a candidate teacher whose contact with the
+      link should be tested.
   slug: kal
   title: Does the summer verse suffice for kalāla?
   examples:

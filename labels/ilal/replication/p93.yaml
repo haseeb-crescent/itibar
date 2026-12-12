@@ -5,7 +5,7 @@ citation: Maʿṣūma Rayyān and Muḥammad Kāẓim Raḥmān Sitāyesh, Tār�
 file: 2015_rayan_women.pdf
 hadith:
   matn: A people who appoint a woman to rule will not prosper.
-  search_ar: &id001
+  search_ar:
   - لن يفلح قوم
 corpus: The paper discusses two Companion attributions, Abū Bakra and Jābir b. Samura, and surveys Sunni collections
   plus a Jābir version in al-Ṭabarānī. The match 2627 returns 24 corpus hadith IDs, but the article does not give
@@ -22,24 +22,25 @@ cases:
     common link); the paper also treats a separate Jābir b. Samura attribution, which this candidate match does
     not cover. The article attributes the report to the Battle of the Camel context but proposes a later date
     of emergence.
-  patterns: *id001
+  patterns:
+  - لن يفلح قوم
   claims:
   - type: hub
-    page: 5
+    page: 19
     name: أبو بكرة
     claim: The authors identify Abū Bakra as the principal common link and earliest narrator in the mapped network.
   - type: place
-    page: 6
+    page: 19
     city: البصرة
     claim: The authors characterize the transmission network as Basran and argue that the report spread especially
       in Basra.
   - type: context
-    page: 1
+    page: 19
     name: Battle of the Camel
     claim: The authors present Abū Bakra’s report as connected to his explanation for not taking part in the Battle
       of the Camel.
   - type: date
-    page: 18
+    page: 19
     ah:
     - 50
     - 100
@@ -49,3 +50,4 @@ cases:
   title: A people appointing a woman to rule
   examples:
     2627: 56201
+  companion: 7929

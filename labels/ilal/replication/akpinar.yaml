@@ -5,7 +5,7 @@ citation: Ömer Faruk Akpınar, G.H.A. Juynboll’ün Nâfi’ Hakkındaki İddi
 file: 2013_akpinar_nafi.pdf
 hadith:
   matn: The Prophet prescribed zakāt al-fiṭr, one ṣāʿ of dates.
-  search_ar: &id001
+  search_ar:
   - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
 corpus: Discussion compares Juynboll and Motzki on the zakāt al-fiṭr report from Nāfiʿ via Ibn ʿUmar; Akpınar
   adds further early and later source routes. His appended route tables and source lists span PDF pp. 15–20 (printed
@@ -23,7 +23,8 @@ cases:
     and tables concern this report; he explicitly distinguishes related payment-before-prayer variants (PDF pp.
     12, 17–19) and other Companion reports (PDF pp. 14–15, 20). Include both obligation and command verbs with
     a quantity. Compare the narrower obligation-only search separately.
-  patterns: *id001
+  patterns:
+  - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
   claims:
   - type: context
     page: 11
@@ -60,3 +61,4 @@ cases:
   title: The Prophet prescribed the end-of-Ramadan alms
   examples:
     44: 17697
+  companion: 4967

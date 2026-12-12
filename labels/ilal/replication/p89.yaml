@@ -7,7 +7,7 @@ file: 2025_shahpasand_syria.pdf
 hadith:
   matn: Zayd b. Thabit reports that they were compiling the Qur’an from parchments in the Prophet’s presence,
     followed by his praise of Syria and its angels.
-  search_ar: &id001
+  search_ar:
   - نءلف القران|طوبي للشام.*ملاءكه
 corpus: Three textual versions (combined compilation and Syria praise, compilation alone, and Syria praise alone),
   traced through multiple Sunni hadith sources and chains; no aggregate chain count stated. PDF pp. 8–12 (printed
@@ -25,7 +25,8 @@ cases:
   match: Compare the combined and separate forms, including the praise without the compilation preface (PDF pp.
     8–12). Raw chains 16317 and 57242 spell out Yazīd b. Abī Ḥabīb. The dictionary name and nickname for r8366
     both differ. Withhold automatic identity agreement.
-  patterns: *id001
+  patterns:
+  - نءلف القران|طوبي للشام.*ملاءكه
   claims:
   - type: hub
     page: 14

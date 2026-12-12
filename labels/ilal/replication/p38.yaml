@@ -27,25 +27,30 @@ cases:
   - (?:ابي رافع|ابا رافع|ابن ابي الحقيق).*(?:يهود|قتل|حصن)
   claims:
   - type: context
-    page: 4
+    page: 5
     name: أبو إسحاق
     claim: Ahmad reports Motzki’s analysis that Abū Isḥāq is the common link for the detailed al-Barāʾ versions,
       while distinguishing the brief versions.
   - type: context
-    page: 4
+    page: 5
     name: إسرائيل
     claim: Ahmad reports Motzki’s identification of Isrāʾīl as a partial common link among several detailed versions.
   - type: context
-    page: 23
+    page: 13
     name: متن رواية البراء
-    claim: The paper reproduces the detailed version and compares textual variants, including differences in the
-      gate key, descent, and injury details.
+    claim: Ahmad compares the presence of keys and the staircase details across accounts.
     pattern: مفتاح|مفاتيح|سلم|درجه|رجله|قدمه
   - type: context
-    page: 27
+    page: 26
     name: الخلاصة التاريخية
     claim: 'Ahmad reports Motzki’s minimal historical kernel: a mission under Ibn ʿAtīk to kill Abū Rāfiʿ, with
       an injury during descent and confirmation of the victim’s death.'
+  - type: context
+    page: 24
+    claim: Ahmad objects to the weight given to al-Wāqidī without a fuller treatment of earlier criticism.
+  - type: context
+    page: 27
+    claim: He questions the treatment of transmission before the common link.
   slug: murder
   title: The mission against Abū Rāfiʿ, Ibn Abī l-Ḥuqayq
   examples:

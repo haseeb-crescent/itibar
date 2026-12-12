@@ -6,7 +6,7 @@ citation: 'Aisha Geissinger, “Will You Not Teach ruqyat al-namla to This (Woma
 file: 2020_sijpesteijn_islam250.pdf
 hadith:
   matn: The Prophet tells a woman to teach Hafsa the incantation against namla
-  search_ar: &id001
+  search_ar:
   - رقيه النمله|ترقي.*النمله.*علميها.*حفصه
 corpus: At least one version occurs in nine Sunni hadith compilations; the study groups the isnads into ruqya-only,
   writing, and later elaborated versions, but gives no total chain count. printed pp. 220–222.
@@ -19,7 +19,8 @@ cases:
 - groups:
   - 3287
   match: Teaching the namla incantation, with and without the writing comparison (PDF pp. 260–262).
-  patterns: *id001
+  patterns:
+  - رقيه النمله|ترقي.*النمله.*علميها.*حفصه
   claims:
   - type: hub
     page: 260
@@ -35,8 +36,7 @@ cases:
   - type: partial
     page: 262
     name: صالح بن كيسان
-    claim: The author identifies Salih b. Kaysan as a Medinan partial common link for the writing versions, a
-      category not established by this candidate wording.
+    claim: Ṣāliḥ b. Kaysān is a Medinan partial link for the writing forms.
     require: الكتاب|الخط
   - type: branch
     page: 262

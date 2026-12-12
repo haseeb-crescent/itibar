@@ -95,7 +95,7 @@ cases:
   - خرج.*زمن الحديبيه.*(القصواء|سهيل بن عمرو|عروه بن مسعود)
   claims:
   - type: independent
-    page: 25
+    page: 24
     name: هشام بن عروة
     via: عروة بن الزبير
     claim: The authors find evidence that at least the first part of Hishām’s treaty narrative is independent

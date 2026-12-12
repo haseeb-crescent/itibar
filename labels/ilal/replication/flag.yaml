@@ -25,11 +25,11 @@ cases:
   - رايه.*سوداء.*لوا
   claims:
   - type: hub
-    page: 17
+    page: 1
     name: حيان بن عبيد الله
     claim: The authors identify al-Ḥayyān as the real common link in the flag-report transmission.
   - type: partial
-    page: 17
+    page: 25
     name: عبد الغفار بن داود
     via: حيان بن عبيد الله
     claim: The authors describe ʿAbd al-Ghaffār as a partial common link, with the inscription variant in his

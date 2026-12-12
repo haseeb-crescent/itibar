@@ -34,6 +34,7 @@ cases:
     name: شعبة بن الحجاج
     claim: Presented as the earliest disseminator of the non-revelation penalty tradition; the report known through
       him lacks the revelation preamble.
+    exclude: انزل|الوحي|اوحي
   - type: wording
     page: 95
     name: مقاتل بن سليمان

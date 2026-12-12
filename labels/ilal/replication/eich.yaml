@@ -27,10 +27,10 @@ cases:
   - (?:النطفه|نطفه).*(?:الملك|ملكا|اربعين|اربعون)
   claims:
   - type: branch
-    page: 18
+    page: 19
     name: محمد بن مسلم الطائفي
-    claim: Treats the report’s clusters separately, including a partial common-link cluster attributed to Muḥammad
-      b. Muslim al-Ṭāʾifī; analyzes its structural features and text.
+    claim: Eich questions the three late non-Kufan strands through al-Ṭāʾifī and the strength of his partial-link
+      position.
   - type: branch
     page: 21
     name: عبد الله بن وهب
@@ -46,7 +46,7 @@ cases:
     claim: Finds the Rubayʿiya material textually incoherent and unsuitable for reconstructing the report’s earlier
       development.
   - type: branch
-    page: 19
+    page: 18
     name: أبو الزبير
     claim: Treats Abū al-Zubayr’s Meccan cluster as one of the principal clusters in Muslim’s collected material
       and compares its transmission and matn.
@@ -64,7 +64,35 @@ cases:
     name: Muslim’s Qadar chapter
     claim: Connects Muslim’s placement of the Ḥudhayfa report to the interpretation that ensoulment on the fortieth
       day remained a live early position.
+  - type: branch
+    page: 18
+    name: عمرو بن دينار
+    claim: One of three local common links for clusters represented in Muslim.
+  - type: branch
+    page: 18
+    name: أبو الزبير
+    claim: One of three local common links for clusters represented in Muslim.
+  - type: branch
+    page: 18
+    name: يحيى بن أبي بكير
+    claim: One of three local common links for clusters represented in Muslim.
+  - type: partial
+    page: 18
+    name: سفيان بن عيينة
+    via: عمرو بن دينار
+    claim: Eich maps this branching point in the Ḥudhayfa material.
+  - type: partial
+    page: 18
+    name: ابن جريج
+    via: أبو الزبير
+    claim: Eich maps this branching point in the Ḥudhayfa material.
+  - type: partial
+    page: 18
+    name: عبد الله بن وهب
+    via: عمرو بن الحارث
+    claim: Eich maps this branching point in the Ḥudhayfa material.
   slug: unborn
   title: Ḥudhayfa b. Asīd on prenatal destiny
   examples:
     187: 270552
+  companion: 2323

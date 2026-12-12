@@ -5,7 +5,7 @@ citation: 'Bilal Ahmad Qureshi, Isnād cum Matn Analysis of Zakāt al-Fiṭr Tra
 file: 2021_qureshi_fitr.pdf
 hadith:
   matn: The Prophet prescribed the end-of-Ramadan alms
-  search_ar: &id001
+  search_ar:
   - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
 corpus: Five bundles of zakāt al-fiṭr reports; the paper discusses Motzki’s selected reports and routes from Nāfiʿ,
   with additional secondary reporters. PDF pp. 8–15.
@@ -21,7 +21,8 @@ cases:
     Nāfiʿ and Mālik; the article discusses this complex across PDF pp. 4–15. Its argument critiques Motzki’s selection
     and proposed textual amalgams, and does not establish a new transmission verdict. Include both obligation
     and command verbs with a quantity. Compare the narrower obligation-only search separately.
-  patterns: *id001
+  patterns:
+  - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
   claims:
   - type: wording
     page: 10
@@ -36,3 +37,4 @@ cases:
   title: The Prophet prescribed the end-of-Ramadan alms
   examples:
     44: 17697
+  companion: 4967
