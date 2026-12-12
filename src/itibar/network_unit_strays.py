@@ -15,7 +15,7 @@ from itibar.wording import core
 CASE_ORDER = ("classical_innama", "classical_man_kadhaba", "little_2022")
 REMOVALS = ("chronology", "borrowed", "critic", "combined")
 W = None
-FLAGGED = frozenset()
+FLAGGED = {}
 REJECTED = {}
 
 
@@ -91,7 +91,7 @@ def movement(before, after, tree):
 
 def variants(job):
     scope, c, vids = job
-    rows, kappas, evidence = [], [], []
+    rows, kappas, evidence = defaultdict(list), defaultdict(list), []
     case_sids = set().union(*(c.sids_by_version[vid] for vid in vids if vid in c.sids_by_version))
     for unit, uid, comp, corpus_chains in scopes(c):
         chains = [ch for ch in corpus_chains if ch.sanad_id in case_sids]
@@ -103,7 +103,6 @@ def variants(job):
         face = link_sets(c.key, recs, W)
         tree = oral_branch(c.key, recs, W).sub
         sids = {ch.sanad_id for ch in chains}
-        bad = FLAGGED & sids
         rejected = REJECTED.get(c.cluster_id, set()) & sids
         cache = {frozenset(): face}
 
@@ -115,10 +114,12 @@ def variants(job):
                 cache[key] = link_sets(c.key, sub, W)
             return cache[key]
 
-        if bad or scope != "corpus":
-            clean = [ch for ch in chains if ch.sanad_id not in bad]
-            clean_recs = N.prepare(c.key, clean, W.corpus, W.tl, W.passage)
-            kappas.append(N.unit_row(b, c.key, clean_recs, W, source, full=False))
+        bad_by_screen = {screen: flagged & sids for screen, flagged in FLAGGED.items()}
+        for screen, bad in bad_by_screen.items():
+            if bad or scope != "corpus":
+                clean = [ch for ch in chains if ch.sanad_id not in bad]
+                clean_recs = N.prepare(c.key, clean, W.corpus, W.tl, W.passage)
+                kappas[screen].append(N.unit_row(b, c.key, clean_recs, W, source, full=False))
         for k, (links, partial) in face.items():
             hub = {int(v[1:]) for v in links if v.startswith("r")}
             br = set()
@@ -127,11 +128,13 @@ def variants(job):
                 sel = vids if unit == "C" else {vid for vid in vids if c.sids_by_version.get(vid, set()) & sids}
                 br, read = borrowed_routes(c.cluster_id, sel, recs, dives, hub, W)
                 evidence.extend({**b, "k": k, **r} for r in read)
-            for name, drop in zip(REMOVALS, (bad, br, rejected, bad | br | rejected)):
-                after, af_partial = after_without(drop)[k]
-                rows.append({**b, "k": k, "removal": name, "n_chains": len(chains), "n_removed": len(drop),
-                             "before": links, "after": after, "partial_before": partial, "partial_after": af_partial,
-                             "moves": movement(links, after, tree), "removed_sanads": sorted(drop)})
+            for screen, bad in bad_by_screen.items():
+                for name, drop in zip(REMOVALS, (bad, br, rejected, bad | br | rejected)):
+                    after, af_partial = after_without(drop)[k]
+                    rows[screen].append({**b, "k": k, "removal": name, "n_chains": len(chains), "n_removed": len(drop),
+                                         "before": links, "after": after, "partial_before": partial,
+                                         "partial_after": af_partial, "moves": movement(links, after, tree),
+                                         "removed_sanads": sorted(drop)})
     return rows, kappas, evidence
 
 
@@ -163,10 +166,12 @@ def run_jobs(jobs, workers):
             yield from pool.imap(variants, jobs, chunksize=20)
 
 
-def strays(clusters, world, dest, workers, fixture):
+def strays(clusters, world, dest, workers, fixture, tightened_only=False):
     global W, FLAGGED, REJECTED
     W = world
-    FLAGGED = frozenset(pd.read_parquet(dest / "flagged_links.parquet", columns=["sanad_id"])["sanad_id"])
+    screens = ("tightened_",) if tightened_only else ("", "tightened_")
+    FLAGGED = {screen: frozenset(pd.read_parquet(dest / f"{screen}flagged_links.parquet", columns=["sanad_id"])["sanad_id"])
+               for screen in screens}
     REJECTED = defaultdict(set)
     if not fixture:
         critic = pd.read_parquet(dest / "critic_rejections.parquet")
@@ -186,14 +191,17 @@ def strays(clusters, world, dest, workers, fixture):
     # dict_keys cannot be serialized by multiprocessing.
     jobs = [(scope, c, set(vids)) for scope, c, vids in jobs]
     jobs.extend(worked_cases(clusters))
-    rows, filtered, evidence = [], [], []
-    for i, (a, b, c) in enumerate(run_jobs(jobs, workers), 1):
-        rows.extend(a)
-        filtered.extend(b)
-        evidence.extend(c)
+    rows, filtered, evidence = defaultdict(list), defaultdict(list), []
+    for i, (moves, kappas, readings) in enumerate(run_jobs(jobs, workers), 1):
+        for screen in screens:
+            rows[screen].extend(moves[screen])
+            filtered[screen].extend(kappas[screen])
+        if not tightened_only:
+            evidence.extend(readings)
         if i % 5000 == 0:
             print(f"  stray routes: {i:,}/{len(jobs):,} clusters", flush=True)
-    moves = pd.DataFrame(rows)
-    write(moves, dest, "link_moves")
-    write(pd.DataFrame(evidence), dest, "borrowing_evidence")
-    write(pd.DataFrame(filtered), dest, "chronology_units")
+    for screen in screens:
+        write(pd.DataFrame(rows[screen]), dest, screen + "link_moves")
+        write(pd.DataFrame(filtered[screen]), dest, screen + "chronology_units")
+    if not tightened_only:
+        write(pd.DataFrame(evidence), dest, "borrowing_evidence")

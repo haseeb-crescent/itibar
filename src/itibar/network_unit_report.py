@@ -57,7 +57,7 @@ def mixing_tables(read):
     holding = pd.read_parquet(paths.OUT_DIR / "units.parquet", columns=["version_id"],
                               filters=[("cluster_id", "=", focal.largest_cluster)]).drop_duplicates()
     phrase_versions = phrase.merge(holding).cmp_text.str.contains(r"(?:^| )ف?من كذب علي(?: |$)", na=False).sum()
-    case = read("link_moves").query(
+    case = read("tightened_link_moves").query(
         "scope == 'man_kadhaba' and group_id == 167 and unit == 'C' and k == 2 and removal == 'combined'"
     )
     case_chains = case.loc[case.cluster_id.eq(focal.largest_cluster), "n_chains"].sum()
@@ -270,8 +270,9 @@ def headline_table(read):
         table(["Component", "G", "K", "C", "R", "G→C / K→R"], rows)])
 
 
-def audit_tables(read):
-    flags = read("flagged_links")
+def audit_tables(read, prefix):
+    flags = read(prefix + "flagged_links")
+    rule = "Tightened screen" if prefix else "Rule fixed before the run"
     rows = []
     for gen, years, label in ((True, False, "Generation only"), (False, True, "Dates only"),
                               (True, True, "Both")):
@@ -279,15 +280,15 @@ def audit_tables(read):
         rows.append([label, count(len(subset)), count(subset.sanad_id.nunique()),
                      count(subset.listed_citations.map(len).gt(0).sum()),
                      count(subset.alternates.map(len).gt(0).sum())])
-    position = read("flags_by_position").sort_values("student_pos")
-    book = read("flags_by_book").head(12)
-    hom = read("homonym_pairs").head(12)
-    names = read("flags_by_written_name").dropna(subset=["form"]).head(12)
+    position = read(prefix + "flags_by_position").sort_values("student_pos")
+    book = read(prefix + "flags_by_book").head(12)
+    hom = read(prefix + "homonym_pairs").head(12)
+    names = read(prefix + "flags_by_written_name").dropna(subset=["form"]).head(12)
     both_mapped = (flags.student_in_dictionary & flags.teacher_in_dictionary).sum()
-    return "\n\n".join(["## 5. Chronology and homonyms",
-        f"The pre-run rule ([D222](../DECISIONS.md)) flags {count(len(flags))} adjacent link occurrences "
+    return "\n\n".join([f"### {rule}",
+        f"This rule flags {count(len(flags))} adjacent link occurrences "
         f"in {count(flags.sanad_id.nunique())} parsed chains, including parsed records outside meaning groups. "
-        "It checks a generation gap of at least four and whether the known bounds permit a year in which the "
+        "Both screens check for a generation gap of at least four and whether the known bounds permit a year in which the "
         "student is at least five and both people are alive. Missing years leave the corresponding bounds open. "
         "Position 0 is the book end. The written forms come from stable source offsets. A missing form is "
         "kept as missing, including the usual compiler position.",
@@ -298,40 +299,68 @@ def audit_tables(read):
         "as well as spurious routes. A homonym candidate below shares the normalized written form, keeps the "
         "other endpoint fixed and has a positive list citation. The candidate can remain unresolved on the "
         "corpus side. Missing evidence can reflect coverage or an unresolved dictionary mention.",
-        "### Most flagged books",
+        "#### Most flagged books",
         table(["Book", "Occurrences", "Date flags", "Listed assigned pair"],
               ([r.book, count(r.occurrences), count(r.years), count(r.listed)] for r in book.itertuples(index=False))),
-        "### Position in the chain",
+        "#### Position in the chain",
         table(["Student position", "Occurrences", "Date flags"],
               ([r.student_pos, count(r.occurrences), count(r.years)] for r in position.itertuples(index=False))),
-        "### Most frequent identified written forms",
+        "#### Most frequent identified written forms",
         table(["Endpoint", "Written form", "Assigned narrator", "Occurrences"],
               ([r.end, r.form, f"{r.nickname} (r{r.rawi_id})", count(r.occurrences)]
                for r in names.itertuples(index=False))),
-        "### Most frequent homonym alternatives with a positive receipt",
+        "#### Most frequent homonym alternatives with a positive receipt",
         table(["Endpoint", "Written form", "Assigned narrator", "Listed alternative", "Occurrences"],
               ([r.end, r.form, f"{r.assigned_name} (r{r.assigned_id})", r.alternate_name, count(r.occurrences)]
                for r in hom.itertuples(index=False))),
-        "All positions, books, names and ordered pairs are counted in `flags_by_*.parquet`. "
-        "`flagged_links.parquet` records the evidence for each occurrence and `homonym_pairs.parquet` "
+        f"All positions, books, names and ordered pairs are counted in `{prefix}flags_by_*.parquet`. "
+        f"`{prefix}flagged_links.parquet` records the evidence for each occurrence and `{prefix}homonym_pairs.parquet` "
         "gives the full table of alternatives. One occurrence may have more than one alternative."])
 
 
-def stray_tables(read):
+def chronology_overview(read):
+    original = read("flagged_links")
+    cleared = original[original.listed_citations.map(len).gt(0)]
+    pairs = cleared[["student", "teacher"]].drop_duplicates()
+    return (f"Al-Mizzī lists the assigned pair in {count(len(cleared))} of the first screen's flagged link "
+            f"occurrences, across {count(len(pairs))} distinct ordered pairs. "
+            "Ibn Ḥajar's biographical classes include men whose teaching years overlap, so a four-class gap is "
+            "weak evidence on its own. The tightened post hoc screen clears every positively listed pair through "
+            f"the existing high-confidence identity links, including {count(cleared.years.sum())} occurrences "
+            "with a recorded date conflict. The other pairs stay flagged if the dates rule out an encounter "
+            "or the gap is at least four classes. Sparseness or ambiguity in the lists limits what this screen "
+            "can settle. The first screen is the rule fixed before the run. [Decisions D227 and D229](../DECISIONS.md).")
+
+
+def chronology_kappas(read, prefix):
     units = read("units")
     units = units[units.unit.eq("C") | units.companion.ge(0)]
-    filtered = read("chronology_units").query("scope == 'corpus'")
+    filtered = read(prefix + "chronology_units").query("scope == 'corpus'")
     filtered = filtered[filtered.unit.eq("C") | filtered.companion.ge(0)]
-    uncertain = units[~units.unit_id.isin(filtered.unit_id)]
-    rows = []
+    intact = units[~units.unit_id.isin(filtered.unit_id)]
+    rows = {}
     for u in ("C", "R"):
         for t in N.load_thresholds():
             key = "k_" + t + "_all"
             before = units.loc[units.unit.eq(u), key].sum()
-            after = filtered.loc[filtered.unit.eq(u), key].sum() + uncertain.loc[uncertain.unit.eq(u), key].sum()
-            rows.append([u, t, count(before), count(after), pct((before - after) / before)])
-    kappa = table(["Unit", "Threshold", "Face-value κ", "Chronology-screened κ", "Share lost"], rows)
-    moves = read("link_moves")
+            after = filtered.loc[filtered.unit.eq(u), key].sum() + intact.loc[intact.unit.eq(u), key].sum()
+            rows[u, t] = before, after
+    return rows
+
+
+def compare_kappa(read):
+    first = chronology_kappas(read, "")
+    tightened = chronology_kappas(read, "tightened_")
+    return table(["Unit", "Threshold", "Face-value κ", "Fixed before run", "Tightened", "Share lost, first / tightened"],
+                 ([u, t, count(before), count(after), count(tightened[u, t][1]),
+                   f"{pct(1 - after / before)} / {pct(1 - tightened[u, t][1] / before)}"]
+                  for (u, t), (before, after) in first.items()))
+
+
+def stray_tables(read, prefix):
+    rule = "Tightened screen" if prefix else "Rule fixed before the run"
+    filtered = read(prefix + "chronology_units").set_index(["scope", "unit_id"])
+    moves = read(prefix + "link_moves")
     moves = moves[moves.unit.eq("C") | moves.companion.ge(0)].copy()
     corpus = moves[moves.scope.eq("corpus")]
     rows = []
@@ -397,43 +426,79 @@ def stray_tables(read):
         a = []
         for (u, k, reason), x in d.groupby(["unit", "k", "removal"]):
             a.append([u, k, reason, count(x.n_removed.sum()), f"{count(x.moves.ne('same').sum())} / {count(len(x))}"])
-        cases.append(f"### {title}\n\n{context[slug]}\n\n[Worked case](cases/{slug}.md)\n\n" +
+        note = context[slug] + "\n\n" if not prefix else ""
+        cases.append(f"#### {title}\n\n{note}[Worked case](cases/{slug}.md)\n\n" +
                      table(["Unit", "k", "Removal", "Chain memberships removed", "Link sets changed / units"], a))
         a = []
         largest = (d[d.removal.eq("combined") & d.k.eq(2)].sort_values(["n_chains", "unit_id"], ascending=[False, True])
                    .drop_duplicates("unit").unit_id)
         for (uid, k), x in d[d.unit_id.isin(largest)].groupby(["unit_id", "k"]):
             x = x.set_index("removal")
-            a.append([uid, k, count(x.n_chains.iloc[0]), show(x.before.iloc[0]),
+            f = filtered.loc[(slug, uid)]
+            a.append([uid, k, count(x.n_chains.iloc[0]), count(f.k_all_all), count(f.k_thiqa_up_all), show(x.before.iloc[0]),
                       *(f"{show(x.at[r, 'after'])} [{count(x.at[r, 'n_removed'])}]" for r in
                         ("chronology", "borrowed", "critic", "combined"))])
-        cases.append("Largest C and named R in the case. Brackets count removed chains.\n\n" +
-                     table(["Unit", "k", "Chains", "Face value", "Chronology", "Borrowing", "Critic", "Combined"], a))
+        cases.append("Largest C and named R in the case. κ is after the chronology screen. "
+                     "Brackets count removed chains.\n\n" +
+                     table(["Unit", "k", "Chains", "κ all", "κ trusted", "Face value", "Chronology",
+                            "Borrowing", "Critic", "Combined"], a))
 
-    return "\n\n".join(["## 6. Common links after setting aside routes",
-        "Each screen starts with the face-value unit. The chronology screen sets aside whole chains that "
-        "contain a flagged adjacency. The borrowing screen applies [D220](cases/borrowing.md) to network dives "
-        "around the face-value common links at the specified k. It sets aside all copies of a distinct oral route "
-        "when most of its scored versions read as borrowed. The critic screen takes unambiguous exact or full "
-        "corpus-version matches to a rejection in a high- or medium-confidence linked `final` case. When the "
-        "case identifies a cluster, the removal applies there. The combined screen takes the union once, then "
-        "the network recomputes the book cuts and links. Dates in each retained chain use the original rules.",
-        "### κ after the chronology screen", kappa,
-        "`chronology_units.parquet` stores recomputed units that had flagged chains, plus the worked cases. "
-        "Other corpus units use their face-value values. The dated cutoff and open κ columns use the same "
-        "layout as `units.parquet`.",
-        "### How often links move", overview,
-        "A move is any change in the set of common-link nodes. Direction is relative to reachability on "
-        "the original oral graph. The other column includes changes in the size of a multi-link set or "
-        "replacements in different branches. Losing or gaining a link is counted separately.",
-        "### Most frequent named transitions", transition,
-        "Every unit's old and new common and partial links and removed chain IDs are in `link_moves.parquet`. "
-        "Version-level borrowing evidence is in `borrowing_evidence.parquet`. The case comparisons below "
-        "use the worked cases' wording and reference rules within their identified clusters.", *cases])
+    return "\n\n".join([f"### {rule}", overview, "#### Most frequent named transitions", transition,
+        f"Every unit's old and new common and partial links and removed chain IDs are in `{prefix}link_moves.parquet`. "
+        f"`{prefix}chronology_units.parquet` stores recomputed units that had flagged chains, plus the worked cases. "
+        "Other corpus units use their face-value κ. The dated cutoff and open κ columns follow `units.parquet`.",
+        *cases])
 
 
-def answer():
-    return """## 7. What changes about the paper's first answer
+def strata_intro():
+    return ("Each screen starts with the face-value unit. The chronology screens set aside whole chains "
+            "that contain a flagged adjacency. The borrowing screen applies [D220](cases/borrowing.md) to "
+            "network dives around the face-value common links at the specified k. It sets aside all copies "
+            "of a distinct oral route when most of its scored versions read as borrowed. The critic screen "
+            "takes unambiguous exact or full corpus-version matches to a rejection in a high- or "
+            "medium-confidence linked `final` case. When the case identifies a cluster, the removal applies "
+            "there. Each combined screen takes the union once, then the network recomputes the book cuts and "
+            "links. Dates in each retained chain use the original rules. A move is any change in the set of "
+            "common-link nodes. Upstream and downstream are relative to reachability on the original oral "
+            "graph. The other column includes changes in the size of a multi-link set and replacements in "
+            "different branches. Version-level borrowing evidence is in `borrowing_evidence.parquet`. "
+            "The cases use the worked cases' wording and reference rules within their identified clusters.")
+
+
+def plain_chronology(read):
+    kept = read("tightened_flagged_links")
+    first = read("flagged_links")
+    return ("The chronology figures in this summary use the tightened screen. Ibn Ḥajar's "
+            "biographical classes overlap, and al-Mizzī names some of the pairs the first screen "
+            f"flagged as teacher and student. Clearing those pairs leaves {count(len(kept))} flags "
+            f"out of {count(len(first))} under the rule fixed before the run. The comparison below "
+            "keeps both results.")
+
+
+def chronology_conclusion(read):
+    kappa = chronology_kappas(read, "tightened_")
+    c, r = (kappa[unit, "all"] for unit in ("C", "R"))
+    ct, rt = (kappa[unit, "thiqa_up"] for unit in ("C", "R"))
+    moves = read("tightened_link_moves")
+    umar = moves.query("scope == 'innama_al_amal' and unit == 'R' and companion == 5913 and removal == 'chronology'")
+    umar = (umar.sort_values(["n_chains", "unit_id"], ascending=[False, True]).drop_duplicates("k").set_index("k"))
+    names = {
+        "r5719": "ʿAlqama", "r6796": "al-Taymī", "r8272": "Yaḥyā al-Anṣārī", "r5913": "ʿUmar",
+    }
+
+    def links(nodes):
+        return ", ".join(names.get(node, node) for node in nodes) or "no common link"
+
+    return (f"The tightened screen removes {pct(1 - c[1] / c[0])} of all cluster lines and "
+            f"{pct(1 - r[1] / r[0])} of named report lines. At the strictest trust threshold the losses are "
+            f"{pct(1 - ct[1] / ct[0])} and {pct(1 - rt[1] / rt[0])}. For ʿUmar's largest report in the "
+            f"intentions case it leaves {links(umar.at[2, 'after'])} at k = 2 and "
+            f"{links(umar.at[3, 'after'])} at k = 3. These are sensitivity estimates. A retained "
+            "flag can still reflect a gap in al-Mizzī's lists or uncertain names and dates.")
+
+
+def answer(chronology_conclusion):
+    return f"""## 7. What changes about the paper's first answer
 
 The network still looks like a record in which real transmission and copying account for much of the observed
 growth, with weak and sometimes impossible routes alongside them. Splitting by words changes how much evidence
@@ -459,13 +524,7 @@ there is for particular explanations. No single account fits every scored test.
   changes. A distrusted narrator occurs on about half of C dives and fewer than half of R dives. The named
   books still have higher dive rates than their contemporaries. The rating-and-network test still misses
   its predictions, and the confirmed list sample remains below the floor.
-- **How literally to read the graph.** The chronology variant removes roughly one third of the independent
-  lines even at the strictest trust threshold. The listed teacher–student pairs caught by the screen show
-  why a four-generation gap is a poor stand-alone test of a route. Local links can be precarious even when
-  corpus averages are stable. In the intentions case the chronology screen moves the link onto the
-  classical line, while the same technique leaves ʿĀʾisha as the common link of the largest marital-age
-  cluster. The borrowing and critic variants answer narrower questions about evidence that actually maps
-  onto a specific route.
+- **How literally to read the graph.** {chronology_conclusion}
 
 The wording studies already use clusters. Their finding that wording follows identifiable lines of transmission
 still supplies the independent check. A common link identifies where the surviving graph branches. Earliest
@@ -479,9 +538,13 @@ def render(dest: Path):
     def read(name):
         return pd.read_parquet(dest / f"{name}.parquet")
 
+    conclusion = plain_chronology(read)
     sections = ["# The network, one saying at a time", "**Post hoc robustness study**",
-                "## 1. In plain words", mixing_tables(read), network_tables(read), scorecard(read),
-                headline_table(read), audit_tables(read), stray_tables(read), answer()]
+                "## 1. In plain words", conclusion, mixing_tables(read), network_tables(read), scorecard(read),
+                headline_table(read), "## 5. Chronology and homonyms", chronology_overview(read),
+                audit_tables(read, "tightened_"), audit_tables(read, ""),
+                "## 6. Common links after setting aside routes", strata_intro(), compare_kappa(read),
+                stray_tables(read, "tightened_"), stray_tables(read, ""), answer(chronology_conclusion(read))]
     return "\n\n".join(sections).rstrip() + "\n"
 
 

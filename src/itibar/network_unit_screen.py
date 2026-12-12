@@ -1,4 +1,4 @@
-"""The post hoc chronology and linked-critic screens (DECISIONS D222)."""
+"""The post hoc chronology and linked-critic screens (DECISIONS D227)."""
 
 from collections import defaultdict
 
@@ -121,6 +121,11 @@ def chronology(con, corpus, identity):
         "student_written", "teacher_written", "listed_citations", "alternates",
         "student_in_dictionary", "teacher_in_dictionary",
     ]))
+
+
+def tightened_flags(flags):
+    """Retain pre-run candidates unless al-Mizzī lists the assigned pair."""
+    return flags.loc[flags.listed_citations.map(len).eq(0)].copy()
 
 
 def rejected_chains(con):

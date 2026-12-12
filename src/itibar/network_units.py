@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 import pandas as pd
 
 from itibar import data, load, network as N, network_stats as S, paths, structure
-from itibar.network_unit_screen import breakdowns, chronology, rejected_chains
+from itibar.network_unit_screen import breakdowns, chronology, rejected_chains, tightened_flags
 from itibar.wording2 import split
 
 
@@ -88,7 +88,7 @@ def link_sets(gid, recs, world):
     return out
 
 
-SCORE_TABLES = ("units", "links", "joins", "draws", "gains", "routes", "solitude", "tabarani")
+SCORE_TABLES = ("links", "joins", "draws", "gains", "routes", "solitude", "tabarani")
 
 WORLD = None
 AMBIGUOUS_BREAKERS = frozenset()
@@ -173,6 +173,28 @@ def baseline_links(by_group, world, workers):
         return pd.DataFrame([row for rows in results for row in rows])
 
 
+def listed_units(units, selected, thresholds):
+    """Sum each cluster's κ components inside the original list-matched groups."""
+    kappa = [f"{kind}_{threshold}_{year}" for threshold in thresholds
+             for kind in ("k", "o") for year in ("261", "all")]
+    c = units.loc[units.unit.eq("C") & units.cluster_key.isin(selected.index)
+                  & units.group_id.isin(S.list_groups()), ["group_id", *kappa]]
+    return c.groupby("group_id", as_index=False)[kappa].sum().assign(unit="G")
+
+
+def replace_cut_rate(stats, run, counts):
+    """Use C's cut counts for the two descriptive P11 estimates."""
+    f = S.filter_table(run)
+    f["cut_rate"] = counts.groups_cut_all / counts.groups_on_path
+    slot = next(i for i, r in enumerate(stats) if r["test"] == "P11" and r["stat"] == "ρ(level, solitude_partial)")
+    rows = []
+    for control, label in ((None, "cut_rate"), ("log_reports", "cut_rate_partial")):
+        e = S.rho(f, "rank_no", "cut_rate", control)
+        rows.append({**stats[slot], "stat": f"ρ(level, {label})", "point": e.point, "lo": e.lo, "hi": e.hi, "n": e.n})
+    stats[:] = [r for r in stats if r["test"] != "P11" or not r["stat"].startswith("ρ(level, cut_rate")]
+    stats[slot + 1:slot + 1] = rows
+
+
 def score_units(con, corpus, frames):
     """Adapters to the existing score functions' G and K slots."""
     meta = S.report_meta(con)
@@ -182,7 +204,6 @@ def score_units(con, corpus, frames):
     cm = units.loc[units.unit.eq("C"), ["group_id", "cluster_key"]].set_index("cluster_key")
     m = cm.join(meta, on="group_id")
     m["half"] = m["group_id"].map(split.assignment(m.group_id.unique()).set_index("group_id")["half"])
-    listed = m.loc[m.group_id.isin(S.list_groups()), "group_id"].to_dict()
     thresholds = list(corpus.scale.thresholds)
     tables = {}
     for name in SCORE_TABLES:
@@ -206,8 +227,12 @@ def score_units(con, corpus, frames):
         cuts = frames["narrator_cut"]
         n = (cuts[cuts.cluster_key.isin(take.index)].groupby("rawi_id")["cut"]
              .agg(groups_on_path="size", groups_cut_all="sum"))
-        run = S.Run("post_hoc", t, take.drop(columns=["group_id", "half"]), rawi, books, thresholds, listed, n)
+        # The unscoped evaluator reads the units table only for P12. Its
+        # confirmed matches and sample floor are at source-group grain.
+        t["units"] = listed_units(units, take, thresholds)
+        run = S.Run("post_hoc", t, take.drop(columns=["group_id", "half"]), rawi, books, thresholds)
         stats, scores = S.evaluate(run)
+        replace_cut_rate(stats, run, n)
         print(f"  scores ({half}): {len(scores)}", flush=True)
         all_stats.extend({**r, "half": half, "unit": {"G": "C", "K": "R"}.get(r["unit"], r["unit"])} for r in stats)
         all_scores.extend({**r, "half": half} for r in scores)
@@ -223,7 +248,7 @@ def write(df, dest, name):
 
 def write_scores(con, corpus, dest):
     frames = {name: pd.read_parquet(dest / f"{name}.parquet")
-              for name in (*SCORE_TABLES, "narrator_cut") if (dest / f"{name}.parquet").exists()}
+              for name in (*SCORE_TABLES, "units", "narrator_cut") if (dest / f"{name}.parquet").exists()}
     for name, df in zip(("stats", "scores"), score_units(con, corpus, frames)):
         write(df, dest, name)
 
@@ -231,7 +256,7 @@ def write_scores(con, corpus, dest):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=8)
-    parser.add_argument("--stage", choices=["all", "network", "score", "audit", "mixing", "strays", "baseline"], default="all")
+    parser.add_argument("--stage", choices=["all", "network", "score", "audit", "mixing", "strays", "baseline", "tighten"], default="all")
     parser.add_argument("--fixture", action="store_true", help="Allow fixture inputs without identity and ʿilal tables")
     args = parser.parse_args(argv)
     if args.workers < 1:
@@ -248,6 +273,14 @@ def main(argv=None):
         if not args.fixture:
             write(rejected_chains(con), dest, "critic_rejections")
         print(f"{len(flags):,} flagged link occurrences", flush=True)
+    if args.stage in ("all", "audit", "tighten"):
+        if args.stage == "tighten":
+            flags = pd.read_parquet(dest / "flagged_links.parquet")
+        tightened = tightened_flags(flags)
+        write(tightened, dest, "tightened_flagged_links")
+        for name, summary in breakdowns(tightened, con).items():
+            write(summary, dest, "tightened_" + name)
+        print(f"{len(tightened):,} link occurrences under the tightened rule", flush=True)
     if args.stage == "audit":
         return
     if args.stage == "score":
@@ -269,9 +302,9 @@ def main(argv=None):
     if args.stage in ("all", "mixing"):
         from itibar.network_unit_mixing import mixing
         mixing(con, clusters, by_group, world, dest, args.workers)
-    if args.stage in ("all", "strays"):
+    if args.stage in ("all", "strays", "tighten"):
         from itibar.network_unit_strays import strays
-        strays(clusters, world, dest, args.workers, args.fixture)
+        strays(clusters, world, dest, args.workers, args.fixture, tightened_only=args.stage == "tighten")
 
 
 if __name__ == "__main__":

@@ -3101,7 +3101,7 @@ evidence that two men never met. In the filtered graph, drop an attested chain c
 adjacency as a whole, so that removing a link cannot splice a new chain. The same rule applies when a
 flag falls outside the oral segment. Keep every committed output and score.
 
-**D223. Clusters and reports as network units, post hoc.** C is the text layer's cluster and R its report
+**D228. Clusters and reports as network units, post hoc.** C is the text layer's cluster and R its report
 (one endpoint under the cluster). Keep the original network's universe of parsed chains in source meaning
 groups. Use the text layer's designated chains where present and its version chain list otherwise, counting
 each sanad once per unit. Respect the source group's assignment when a reference takes a text to a cluster
@@ -3118,8 +3118,8 @@ family consensuses to the largest cluster's anchor family with the text layer's 
 fixed threshold. Compute book and collection-class κ on their own chains. Sum committed G κ within chapters,
 where membership can overlap. Preserve the observed G/K scores byte for byte.
 
-**D224. Common links with routes set aside, post hoc.** Start from each face-value network at k = 2 and 3.
-Screen the links in D222, D220-borrowed dives around that network's common links, and recorded rejections in
+**D229. Common links with routes set aside, post hoc.** Start from each face-value network at k = 2 and 3.
+Screen the links in D227, D220-borrowed dives around that network's common links, and recorded rejections in
 the linked final ʿilal cases independently. Use the exact and full version assignments with no tie and keep
 a linked cluster when supplied. A rejected version can be rejected by one critic and preferred by another.
 For a borrowing removal, count each scored version once within a distinct oral route and remove all its
@@ -3127,3 +3127,14 @@ parsed occurrences. A combined variant removes the union once. Re-apply the dati
 selected chain set. The worked cases use their committed wording and reference rules in the same C/R
 framework. Score the unfiltered C/R variant and report the route removals descriptively. Keep the legacy
 network, wording and ʿilal outputs intact.
+
+**Tightened screen, after reading the first run.** Ibn Ḥajar's classes are
+biographical categories and do not count successive teacher–student generations. Retain D227 and all of
+its results as the rule fixed before the run. For the tightened screen, start with the same date and
+generation tests and clear every assigned teacher–student pair with a direct al-Mizzī receipt at the
+identity layer's existing confidence gate. This clearance takes precedence even for a recorded date
+conflict. The screen therefore retains an unlisted pair when its recorded dates leave no overlap or
+the generation gap is four or more. Keep the original flags and citations so that date conflicts
+among the cleared pairs remain visible. Missing list coverage cannot settle a pair. Use the tightened
+screen for the narrative and recompute κ and the chronology and combined removals, including in the
+three worked cases. The borrowing and critic screens keep their inputs and rules.

@@ -158,8 +158,6 @@ class Run:
     rawi: pd.DataFrame
     books: pd.DataFrame
     thresholds: list[str] = field(default_factory=list)
-    listed: dict[int, int] | None = None    # cluster key -> confirmed source group (P12)
-    narrator_counts: pd.DataFrame | None = None
 
     def unit(self, table: str, unit: str) -> pd.DataFrame:
         d = self.t[table]
@@ -220,7 +218,7 @@ def load_runs() -> list[Run]:
 def link_pairs(run: Run, unit: str, variant: str = "base", min_chains: int = 0) -> pd.DataFrame:
     """(unit, common link) pairs with the link's death year, generation, level, region and the report's class."""
     d = run.unit("links", unit)
-    d = d[(d["variant"] == variant) & d["node"].str.startswith("r", na=False)].copy()
+    d = d[(d["variant"] == variant) & d["node"].str.startswith("r")].copy()
     if min_chains:
         u = run.unit("units", unit)
         keep = u.loc[u["n_dated"] >= min_chains, N.KEY]
@@ -299,7 +297,7 @@ def p13_distrusted(run: Run) -> Est:
     """Among chains that first attach a companion after 261, to a report attested by 261: those that carry a
     distrusted narrator."""
     j = run.unit("joins", "G")
-    j = j[j["new_companion"].astype(bool) & (j["year"] > 261) & (j["first_year"] <= 261) & j["chain_distrusted"].notna()]
+    j = j[j["new_companion"] & (j["year"] > 261) & (j["first_year"] <= 261) & j["chain_distrusted"].notna()]
     return share(j["chain_distrusted"].astype(bool), j)
 
 
@@ -521,10 +519,8 @@ def filter_table(run: Run) -> pd.DataFrame:
     out["log_reports"] = np.log(out["reports"])
     out = out.join(run.rawi[["rank_no", "tabaka", "is_companion", "nickname"]])
     p = paths.OUT_DIR / "narrators.parquet"
-    n = run.narrator_counts
-    if n is None and p.exists():
+    if p.exists():
         n = pd.read_parquet(p, columns=["rawi_id", "groups_on_path", "groups_cut_all"]).set_index("rawi_id")
-    if n is not None:
         out["cut_rate"] = n["groups_cut_all"] / n["groups_on_path"].where(n["groups_on_path"] > 0)
     out = out[~out["is_companion"].fillna(True).astype(bool) & out["rank_no"].between(2, 12) & (out["reports"] >= 5)]
     return out
@@ -576,11 +572,8 @@ def lists_waiting() -> list[tuple[str, str]]:
 
 def p12(run: Run) -> dict:
     u = run.unit("units", "G")
-    if run.listed is None:
-        u = u[u["group_id"].isin(list_groups())]
-    else:
-        u = u[u["group_id"].isin(run.listed)].assign(group_id=lambda d: d["group_id"].map(run.listed))
-    out: dict = {"n": u["group_id"].nunique()}
+    u = u[u["group_id"].isin(list_groups())]
+    out: dict = {"n": len(u)}
     if not len(u):
         return {**out, "lost_saduq": NAN, "lost_thiqa": NAN, "by261": {}, "by261_cut": {}}
     for k in ("saduq", "thiqa"):

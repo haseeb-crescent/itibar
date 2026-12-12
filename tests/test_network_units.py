@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from itibar import paths
-from itibar.network_unit_screen import FLAG_SQL, written_positions
+from itibar.network_unit_screen import FLAG_SQL, tightened_flags, written_positions
 from itibar.network_unit_strays import movement
 
 
@@ -29,6 +29,19 @@ def test_chronology_uses_both_independent_rules():
     """)
     rows = con.sql("SELECT sanad_id, generation, years FROM (" + FLAG_SQL + ")").fetchall()
     assert rows == [(2, True, False), (3, False, True), (5, False, True), (7, True, False)]
+
+
+def test_tightened_chronology_clears_listed_pairs_even_with_date_flags():
+    flags = pd.DataFrame({
+        "student": [1, 2, 3, 1, 4], "teacher": [5] * 5,
+        "generation": [True, True, False, True, False],
+        "years": [False, False, True, True, True],
+        "listed_citations": [["teacher list"], [], [], ["student list"], ["student list"]],
+        "alternates": [[], ["different identity"], [], [], []],
+    })
+    result = tightened_flags(flags)
+    assert result.index.tolist() == [1, 2]
+    assert len(flags) == 5
 
 
 def test_stable_written_name_uses_offsets_and_skips_ambiguous_repeats():
@@ -62,6 +75,13 @@ def test_fixture_network_unit_outputs():
     assert set(moves.k) == {2, 3}
     assert moves.groupby(["unit_id", "k"]).size().eq(4).all()
     assert moves.loc[moves.n_removed.eq(0), "moves"].eq("same").all()
+    tightened = pd.read_parquet(out / "tightened_link_moves.parquet").query("scope == 'corpus'")
+    compared = moves.merge(tightened, on=["unit_id", "k", "removal"], suffixes=("_first", "_tight"))
+    assert len(compared) == len(moves) == len(tightened)
+    assert (compared.n_removed_tight <= compared.n_removed_first).all()
+    flags = pd.read_parquet(out / "flagged_links.parquet")
+    if not flags.listed_citations.map(len).gt(0).any():
+        pd.testing.assert_frame_equal(moves, tightened)
     screened = pd.read_parquet(out / "chronology_units.parquet").query("scope == 'corpus'")
     after = screened.merge(units, on="unit_id", suffixes=("_after", "_before"))
     assert after.n_chains_after.lt(after.n_chains_before).all()
