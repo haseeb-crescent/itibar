@@ -3212,3 +3212,29 @@ lookup targets, not hand-built two-sided gold. No post-selection of successful e
 can replace prospective gold. Keep T1 and T2 null checks separate from historical
 scores. Stop before the held-out run. Do not use Prophetic matches to define the legal
 denominator for the 600-record sample. A separately sourced chapter map is needed.
+
+## Climb development repair
+
+**D232 · 2026-12-12.** Index all telling items under the frequency caps and exact
+sequences in the dated climb amendment. Keep complete linkage nested by admitting
+edges in descending score order, linking two groups only when all cross edges
+reach the current score. Force exposed families into development. Conditional
+on the frozen Part 1 reading, its in-frame rows are known with certainty.
+Weight the remaining stratified draw by residual population over sample size.
+The old frame's inverse probabilities do not describe the expanded population.
+
+**D233 · 2026-12-12.** Separate the respondent from the last transmitter. In
+explicit قلت ل, سألت and سئل frames, including فقال قلت ل, extract the named
+addressee. Resolve a new ID only with five or more unanimous high adjacency
+observations for the transmitter and normalized name. A changed or uncertain
+endpoint cannot extend a route. Retain the printed name for descriptive counts.
+Compare normalized written names on independently agreed audit positions.
+A print match cannot rule out a namesake.
+
+**D234 · 2026-12-12.** Use unique maximum positive character overlap within
+record for supplemental spans. Neither ties nor absent spans supply a route.
+For chapter transfer use the nearest numbered donor within five in the same
+book, requiring one level-two topic across ties. Keep missing and ambiguous
+chapters unknown. For the independent shortlist rank non-copy texts by raw
+Arabic bag-of-words Jaccard, best witness per source group, plus one randomly
+ordered comparison from the remaining groups.
