@@ -36,3 +36,14 @@ cases:
   claims:
   - {type: order, page: 178, printed: 167, order: [C, P], claim: Schacht treats the attribution of the instructions to ʿUmar as prior to projection to the Prophet.}
   - {type: place, page: 178, printed: 167, place: Medina, claim: The Ibn ʿUmar strand is described as Medinese.}
+- episode: friday-bathing
+  patterns: ['توضأ.*الجمعة.*اغتسل']
+  match: The specific concession that ablution suffices but bathing is preferable
+  claims:
+  - {type: order, page: 156, printed: 145, order: [S, P], tier: ruling, claim: Schacht places Ibrāhīm’s ruling before the Prophetic formulation known to al-Shāfiʿī.}
+- episode: exchange-compensation
+  patterns: ['الدية.*دنانير|الدية.*دراهم']
+  match: Distinguish the ten-dirham conversion from other rates
+  claims:
+  - {type: order, page: 156, printed: 145, order: [C, P], tier: ruling, claim: Schacht places the Iraqi exchange rate attributed to ʿUmar before Prophetic parallels in later collections.}
+  - {type: place, page: 156, printed: 145, place: Iraq, claim: The ten-dirham rate is specifically Iraqi.}
