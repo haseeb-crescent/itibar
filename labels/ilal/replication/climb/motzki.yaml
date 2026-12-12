@@ -1,0 +1,22 @@
+study: motzki_climb
+kind: catalogue
+citation: Harald Motzki, The Origins of Islamic Jurisprudence (2002), pp. 184–185
+file: mo.pdf
+hadith: {matn: Two chains from ʿAmr b. Dīnār}
+corpus: ʿAbd al-Razzāq as cited in notes 471 and 473
+depth: Missing links within the Prophetic attribution
+bundle: true
+dives: false
+texts: false
+cases:
+- episode: amr-abu-jafar
+  source_numbers: [13266, 13267]
+  match: Muṣannaf volume 7, neither recension reaches a named companion
+  claims:
+  - {type: context, page: 203, printed: 184, claim: Ibn ʿUyayna includes Abū Jaʿfar above ʿAmr where Ibn Jurayj does not. Both forms remain incomplete.}
+- episode: amr-abu-salama
+  source_numbers: [10754, 10755]
+  match: Muṣannaf volume 6, ʿAmr from Abū Salama
+  claims:
+  - {type: levels, page: 203, printed: 184, levels: [mursal, connected], claim: Abū Hurayra occurs above Abū Salama on Ibn ʿUyayna’s side only.}
+  - {type: context, page: 204, printed: 185, claim: The two forms occur in the same compilation. Motzki separates chain completion from projection of a text.}

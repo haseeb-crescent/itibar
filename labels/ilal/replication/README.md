@@ -39,3 +39,13 @@ typed.
 `source/fath_1673.jsonl` and `source/salah_22870.jsonl` are the Shamela pages the encodings quote, fetched once through
 the public read-only endpoint (https://mcp.shamela.ws), one JSON line per page (book, page id, printed citation, text,
 footnotes).
+
+The climb pilot in `climb/` uses the same catalogue cases and physical PDF pages.
+The subdirectory isolates these from the frozen T7 and PR 28 discovery glob.
+`levels` lists coexisting forms, `order` is earliest first, and `tier: ruling` cannot
+supply a text match. Printed locators accompany physical locators. Search patterns
+and source numbers are leads until anchored to specific corpus versions. Run
+`python -m itibar.climb.pages ~/Documents/itibar-pdfs work` with the cited editions
+named s.pdf and mo.pdf under work. For the scanned Schacht pages provide s.ocr
+with each page preceded by PAGE and its physical number. The check accepts a
+capital I read by OCR for the digit 1. No PDF or OCR is distributed.

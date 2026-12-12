@@ -1,0 +1,18 @@
+study: juynboll_climb
+kind: catalogue
+citation: G.H.A. Juynboll, Muslim Tradition (1983), pp. 69–70
+file: cambridge-core_muslim-tradition_12Dec2026/06.0_pp_9_76_A_tentative_chronology_of_the_origins_of_Muslim_tradition.pdf
+hadith: {matn: Seeking knowledge}
+corpus: The Kufan strand through Ṣafwān, kept separate from the Syrian strand
+depth: Reported forms and transmitters
+bundle: true
+dives: false
+texts: true
+cases:
+- episode: seeking-knowledge-safwan
+  patterns: ['طلب العلم|طالب العلم|يطلب.*علما']
+  match: Require Ṣafwān b. ʿAssāl and distinguish Abū al-Dardāʾ
+  claims:
+  - {type: hub, page: 61, printed: 69, name: عاصم بن بهدلة, claim: The Kufan line passes through ʿĀṣim b. Bahdala and Zirr.}
+  - {type: place, page: 61, printed: 69, place: Kufa, claim: The Ṣafwān strand is associated with Kufa.}
+  - {type: levels, page: 62, printed: 70, levels: [C, P], tier: text, claim: Juynboll reports both the saying of Ṣafwān and a Prophetic version.}
