@@ -1,0 +1,65 @@
+study: p100
+kind: catalogue
+citation: 'Hüseyin Kandemir, An Examination of the Hadith of Shadd al-Rihāl with Respect to Isnād and Matn: Historical
+  and Modern Perspectives. Batman Akademi Dergisi 9.2 (2025), 407–436.'
+file: 2025_kandemir_mosques.pdf
+hadith:
+  matn: No special journey should be undertaken except to the three mosques
+  search_ar:
+  - (?:تشد|تعمل|تسافر).*ثلاثه مساجد
+corpus: Survey of fifty reports across ten transmission routes from early hadith collections, representing seven
+  Companions, two Successors, and one later transmitter; PDF pp. 12–13. The article also notes additional routes
+  outside its scope.
+depth: Presents route diagrams and evaluates isnād reliability, then compares wording variants and discusses legal
+  and modern interpretations; PDF pp. 8–26. The conclusion regards most routes as sound and weaker lines as strengthened
+  by corroboration.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 300
+  match: PDF pp. 1, 12–15 identify and analyze the three-mosque journey report across multiple Companion routes
+    and wording forms. The match is the general prohibition/exception report; exclude unrelated reports about
+    mosque virtues, prayer reward, and travel unless they contain this distinctive journey wording.
+  patterns:
+  - (?:تشد|تعمل|تسافر).*ثلاثه مساجد
+  claims:
+  - type: branch
+    page: 12
+    name: أبو سعيد الخدري
+    claim: The author identifies this Companion route as the largest represented in the surveyed corpus, with
+      reports in nine sources.
+  - type: branch
+    page: 12
+    name: أبو هريرة الدوسي
+    claim: The author identifies this Companion route as the second largest represented, with reports in eleven
+      sources.
+  - type: branch
+    page: 12
+    name: أبو بصرة الغفاري
+    claim: The author treats Abū Baṣra as a distinct Companion route and summarizes reports attributed to him
+      in three sources.
+  - type: branch
+    page: 12
+    name: عبد الله بن عمر
+    claim: The author treats Ibn ʿUmar as a distinct Companion route and summarizes four reports in three sources.
+  - type: branch
+    page: 12
+    name: عبد الله بن عمرو بن العاص
+    claim: The author lists a distinct route attributed to ʿAbd Allāh b. ʿAmr in two sources.
+  - type: wording
+    page: 15
+    claim: The article compares active and passive formulations and variations in the ordering and naming of the
+      three mosques, while judging the semantic core stable.
+    pattern: لا تشد الرحال|تشد الرحال
+  - type: context
+    page: 25
+    name: ابن شهاب الزهري
+    claim: The article reports Goldziher’s claim that the three-mosque report was politically fabricated through
+      al-Zuhrī, then presents Muslim scholarly rebuttals; this is a cited debate rather than the author’s independent
+      route analysis.
+  slug: trip
+  title: Journeys to three mosques
+  examples:
+    300: 304011

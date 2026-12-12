@@ -1,0 +1,52 @@
+study: kaya
+kind: catalogue
+citation: Mustafa Kaya and Mohammad Zuhair Al-Mohammad, “Oryantalistlerin Hz. Muhammed’in Hayatıyla İlgili Hadislere
+  Yaklaşımı. Stephen Shoemaker Örneği,” Akif 53.2 (2023), 295–315.
+file: 2023_kaya_shoemaker.pdf
+hadith:
+  matn: ʿĀʾisha on the emigration to Medina; the beginning of revelation
+  search_ar:
+  - لم اعقل ابوي|اذن لي في الخروج
+  - اول ما بد.*الوحي
+corpus: Study treats seven reports in Shoemaker; relevant discussion of ʿĀʾisha migration report and revelation
+  reports, pp. 304–310.
+depth: Secondary critique of Shoemaker, summarizing his comparison of versions and transmission paths, then arguing
+  against his source-critical conclusions; pp. 304–310.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 215
+  match: The study discusses ʿĀʾisha’s migration report and Shoemaker’s concern about its chronology and variant
+    versions; distinguishes the report about the emigration from the adjacent account of Abū Bakr’s attempted
+    emigration to Abyssinia (pp. 303–304).
+  patterns:
+  - لم اعقل ابوي|اذن لي في الخروج
+  claims:
+  - type: wording
+    page: 11
+    claim: Kaya and Al-Mohammad summarize Shoemaker’s comparison of the report forms and dispute the inference
+      drawn from their differences.
+  slug: hijra
+  title: ʿĀʾisha on the emigration to Medina
+  examples:
+    215: 355593
+- groups:
+  - 1752
+  - 784
+  match: Discussion of the beginning of revelation report; the authors distinguish the full ʿĀʾisha version transmitted
+    through Maʿmar, Yūnus, and ʿUqayl from shortened versions attributed via al-Wāqidī, and summarize Shoemaker’s
+    criticism of comparing them (pp. 304–306).
+  patterns:
+  - اول ما بد.*الوحي
+  claims:
+  - type: wording
+    page: 11
+    claim: The authors report Shoemaker’s concern that abbreviated forms should not be plotted alongside fuller
+      versions as equivalent textual witnesses; they reject this methodological objection.
+  slug: iqra
+  title: The beginning of revelation
+  examples:
+    1752: 7266
+    784: 355285

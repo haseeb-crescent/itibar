@@ -1,0 +1,43 @@
+study: dye
+kind: catalogue
+citation: Ahmed El Shamsy, The Curious Case of Early Muslim Hair Dyeing. In P. M. Sijpesteijn and C. Adang, eds.,
+  Islam at 250. Studies in Memory of G.H.A. Juynboll, Brill, 2020, 187–206.
+file: 2020_sijpesteijn_islam250.pdf
+hadith:
+  matn: Change grey hair and do not imitate the Jews
+  search_ar:
+  - غيروا الشيب.*اليهود
+corpus: Discusses variants of the exhortation in Aḥmad, al-Tirmidhī, al-Bazzār, al-Nasāʾī and other collections;
+  Table 9.1 and its references are on printed p. 198 (PDF p. 237), with the transmission diagram on printed p.
+  200 (PDF p. 239).
+depth: Uses selected chains for the shared exhortation to identify ʿUrwa b. al-Zubayr and Abū Salama b. ʿAbd al-Raḥmān
+  as second-generation partial common links; discussion printed p. 199 and Figure 9.1 printed p. 200 (PDF pp.
+  238–239). The article also compares related dyeing reports and their social interpretation, but these are distinct
+  reports.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 378
+  match: The cited report is the exhortation to change grey hair and avoid imitating Jews. Table 9.1 includes
+    a version adding Christians and another adding avoidance of black; retain only versions containing the core
+    exhortation and Jewish differentiation, excluding the separate reports about dyeing agents or Jewish and Christian
+    practice generally.
+  patterns:
+  - غيروا الشيب.*اليهود
+  claims:
+  - type: partial
+    page: 238
+    name: عروة بن الزبير
+    claim: The article identifies ʿUrwa b. al-Zubayr as a second-generation partial common link in the transmission
+      of this exhortation.
+  - type: partial
+    page: 238
+    name: أبو سلمة بن عبد الرحمن
+    claim: The article identifies Abū Salama b. ʿAbd al-Raḥmān as a second-generation partial common link in the
+      transmission of this exhortation.
+  slug: dye
+  title: Change grey hair and avoid imitating the Jews
+  examples:
+    378: 25926

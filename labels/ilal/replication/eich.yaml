@@ -1,0 +1,70 @@
+study: eich
+kind: catalogue
+citation: Thomas Eich, The Topos of the Unborn in Early Islamic Predestination Debates. A Study of the ḥadīṯ of
+  Ḥuḏayfa Ibn Asīd in Ṣaḥīḥ Muslim, Rocznik Orientalistyczny 74.1 (2021), 5–57.
+file: 2021_eich_unborn.pdf
+hadith:
+  matn: Ḥudhayfa b. Asīd reports that an angel visits the embryo and records its sex, provision, lifespan, and
+    destiny; the article compares this report’s framing story and textual components across transmission clusters.
+  search_ar:
+  - (?:النطفه|نطفه).*(?:الملك|ملكا|اربعين|اربعون)
+corpus: The article surveys the Ḥudhayfa report across multiple collections and clusters, with focused comparison
+  of its isnāds and matns; its main Muslim corpus is Ṣaḥīḥ Muslim, Qadar chapter (PDF pp. 3–50), supplemented
+  by other collections and tables (PDF pp. 51–54).
+depth: 'Substantial isnād-cum-matn analysis: separates three matn elements, evaluates several common-link and
+  partial-common-link clusters, transmission structure and biographical dating, then compares Muslim’s arrangement
+  and its theological effect (PDF pp. 18–50).'
+bundle: true
+dives: true
+texts: true
+cases:
+- groups:
+  - 187
+  match: 'PDF pp. 18–50: the study analyzes the Ḥudhayfa b. Asīd prenatal-destiny report, matching the distinguishing
+    semen/uterus and angel-writing matn. Search substrings distinguish this report family; the article also treats
+    variants with a framing story and component variants.'
+  patterns:
+  - (?:النطفه|نطفه).*(?:الملك|ملكا|اربعين|اربعون)
+  claims:
+  - type: branch
+    page: 18
+    name: محمد بن مسلم الطائفي
+    claim: Treats the report’s clusters separately, including a partial common-link cluster attributed to Muḥammad
+      b. Muslim al-Ṭāʾifī; analyzes its structural features and text.
+  - type: branch
+    page: 21
+    name: عبد الله بن وهب
+    claim: Analyzes the Ibn Wahb cluster and identifies limits of its matn and transmission evidence.
+  - type: branch
+    page: 15
+    name: عزرة بن ثابت
+    claim: Argues the extant ʿAzra material reflects a late redaction, with dating safely limited to the lifetime
+      of Abū Masʿūd al-Jaḥdarī.
+  - type: branch
+    page: 16
+    name: ربيعة بن كلثوم
+    claim: Finds the Rubayʿiya material textually incoherent and unsuitable for reconstructing the report’s earlier
+      development.
+  - type: branch
+    page: 19
+    name: أبو الزبير
+    claim: Treats Abū al-Zubayr’s Meccan cluster as one of the principal clusters in Muslim’s collected material
+      and compares its transmission and matn.
+  - type: wording
+    page: 25
+    claim: Compares the report’s component elements across clusters, including the framing narrative, embryo description,
+      and angelic inscription of destiny.
+  - type: context
+    page: 45
+    name: Muslim’s Qadar chapter
+    claim: Argues that Muslim’s sequencing of Ibn Masʿūd, Ḥudhayfa, and Anas material creates a coherent impression
+      about stages of embryonic development and predestination.
+  - type: context
+    page: 46
+    name: Muslim’s Qadar chapter
+    claim: Connects Muslim’s placement of the Ḥudhayfa report to the interpretation that ensoulment on the fortieth
+      day remained a live early position.
+  slug: unborn
+  title: Ḥudhayfa b. Asīd on prenatal destiny
+  examples:
+    187: 270552

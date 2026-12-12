@@ -1,0 +1,53 @@
+study: p93
+kind: catalogue
+citation: Maʿṣūma Rayyān and Muḥammad Kāẓim Raḥmān Sitāyesh, Tārīkhguzārī-yi ḥadīth-i “lan yaflaḥ qawm wallaw
+  amrahum imraʾatan” bar asās-i ravish-i taḥlīl-i matn va asnād, ʿUlūm-i Ḥadīth 20 (75) (2015), 20–42.
+file: 2015_rayan_women.pdf
+hadith:
+  matn: A people who appoint a woman to rule will not prosper.
+  search_ar:
+  - لن يفلح قوم
+corpus: The paper discusses two Companion attributions, Abū Bakra and Jābir b. Samura, and surveys Sunni collections
+  plus a Jābir version in al-Ṭabarānī. The match 2627 returns 24 corpus hadith IDs, but the article does not give
+  a count in that unit. PDF pp. 1, 3–7.
+depth: 'Bundle: compares the Abū Bakra and Jābir attributions and several proposed points of fabrication. Dives:
+  maps the Abū Bakra network, its main and subsidiary common links, and Basran transmitters. Texts: discusses
+  the Jābir wording as shorter and the Abū Bakra text variants and historical setting. PDF pp. 3–19.'
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 2627
+  match: PDF pp. 1–7, 18–19. Match 2627 is the Abū Bakra branch (the article identifies Abū Bakra as the main
+    common link); the paper also treats a separate Jābir b. Samura attribution, which this candidate match does
+    not cover. The article attributes the report to the Battle of the Camel context but proposes a later date
+    of emergence.
+  patterns:
+  - لن يفلح قوم
+  claims:
+  - type: hub
+    page: 5
+    name: أبو بكرة
+    claim: The authors identify Abū Bakra as the principal common link and earliest narrator in the mapped network.
+  - type: place
+    page: 6
+    city: البصرة
+    claim: The authors characterize the transmission network as Basran and argue that the report spread especially
+      in Basra.
+  - type: context
+    page: 1
+    name: Battle of the Camel
+    claim: The authors present Abū Bakra’s report as connected to his explanation for not taking part in the Battle
+      of the Camel.
+  - type: date
+    page: 18
+    ah:
+    - 50
+    - 100
+    claim: The authors tentatively place the report’s emergence in the second half of the first Islamic century,
+      relating it to Abū Bakra’s later self-justification.
+  slug: rule
+  title: A people appointing a woman to rule
+  examples:
+    2627: 56201

@@ -1,0 +1,47 @@
+study: seven
+kind: catalogue
+citation: Abdulhadi Faqhi Zadeh and Fatemeh Dastranj, Dating the Ḥadīth of “Seven Aḥruf (Letters)” Based on the
+  Combined Isnād-Text Analysis Method, Studies of Quran Reading 13.24 (2025), 7–42.
+file: 2025_faqhizadeh_ahruf.pdf
+hadith:
+  matn: The Qur’an was revealed in seven aḥruf; in the focal reports ʿUmar challenges Hishām’s recitation of Sūrat
+    al-Furqān.
+  search_ar:
+  - (?:هشام|الفرقان).*سبعه احرف
+corpus: Sunni hadith collections and jurisprudential sources, with Shiʿi sources also surveyed; report corpus
+  not quantified. Discussion of the transmission network and textual forms, PDF pp. 29–36.
+depth: The study collects variant versions, maps their isnads, compares their wording, and combines textual observations
+  with chain structure. Its main common-link conclusion is restricted to the ʿUmar–Hishām dispute reports; other
+  seven-aḥruf reports are largely isolated. PDF pp. 29–36.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 162
+  match: The short anchor 162219 lacks the dispute. Require Hishām or al-Furqān as well as the seven modes (PDF
+    p. 4).
+  patterns:
+  - (?:هشام|الفرقان).*سبعه احرف
+  claims:
+  - type: hub
+    page: 4
+    name: ابن شهاب الزهري
+    claim: The focal ʿUmar–Hishām dispute reports identify al-Zuhrī as the primary common link.
+  - type: partial
+    page: 4
+    name: مالك بن أنس
+    claim: Mālik is identified as a secondary common link in the focal dispute reports.
+  - type: partial
+    page: 4
+    name: الليث بن سعد
+    claim: Al-Layth is identified as a secondary common link in the focal dispute reports.
+  - type: context
+    page: 4
+    name: عمر بن الخطاب; هشام بن حكيم
+    claim: The report places their recitation disagreement over Sūrat al-Furqān in the Prophet’s lifetime; the
+      authors argue the companions’ reaction suggests formal qirāʾāt differences were not yet widespread.
+  slug: seven
+  title: The seven modes of revelation
+  examples:
+    162: 162219

@@ -1,0 +1,62 @@
+study: akpinar
+kind: catalogue
+citation: Ömer Faruk Akpınar, G.H.A. Juynboll’ün Nâfi’ Hakkındaki İddialarına H. Motzki’nin Verdiği Yanıtın Değerlendirilmesi,
+  Marife 13.3 (2013), 33–54.
+file: 2013_akpinar_nafi.pdf
+hadith:
+  matn: The Prophet prescribed zakāt al-fiṭr, one ṣāʿ of dates.
+  search_ar:
+  - فرض.*(?:زكاه|صدقه).*الفطر
+corpus: Discussion compares Juynboll and Motzki on the zakāt al-fiṭr report from Nāfiʿ via Ibn ʿUmar; Akpınar
+  adds further early and later source routes. His appended route tables and source lists span PDF pp. 15–20 (printed
+  47–52).
+depth: Reviews Motzki’s route and wording analysis, then adds omitted Nāfiʿ routes and diagrams them. The table
+  notes list parallel transmitters, source collections, and distinct branches; reports on the timing of payment
+  and other Companions are separately identified. PDF pp. 10–20.
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 44
+  match: The target is the Ibn ʿUmar/Nāfiʿ report about the prescribed amount of zakāt al-fiṭr. Akpınar’s analysis
+    and tables concern this report; he explicitly distinguishes related payment-before-prayer variants (PDF pp.
+    12, 17–19) and other Companion reports (PDF pp. 14–15, 20).
+  patterns:
+  - فرض.*(?:زكاه|صدقه).*الفطر
+  claims:
+  - type: context
+    page: 11
+    name: نافع مولى ابن عمر
+    claim: Summarizing Motzki, Akpınar treats Nāfiʿ as a genuine transmitter hub and says multiple pupils’ differing
+      wordings with overlapping content support the attribution.
+  - type: partial
+    page: 15
+    name: مالك بن أنس
+    via: نافع مولى ابن عمر
+    claim: Table 1 lists multiple Mālik pupils and their source routes for the report.
+  - type: partial
+    page: 16
+    name: عبيد الله بن عمر
+    via: نافع مولى ابن عمر
+    claim: Table 2 lists multiple pupils transmitting the report from ʿUbayd Allāh.
+  - type: partial
+    page: 16
+    name: أيوب السختياني
+    via: نافع مولى ابن عمر
+    claim: Table 3 lists multiple pupils transmitting the report from Ayyūb.
+  - type: context
+    page: 17
+    name: موسى بن عقبة
+    via: نافع مولى ابن عمر
+    claim: Table 4 lists multiple pupils transmitting from Mūsā; Akpınar notes these versions chiefly concern
+      payment before prayer, so they are adjacent variants rather than the target wording.
+  - type: wording
+    page: 11
+    name: نافع مولى ابن عمر
+    claim: Akpınar reports that the pupils’ wordings differ while their contents overlap; he cautions that the
+      original wording cannot be established definitively.
+  slug: fitr
+  title: The Prophet prescribed the end-of-Ramadan alms
+  examples:
+    44: 17697

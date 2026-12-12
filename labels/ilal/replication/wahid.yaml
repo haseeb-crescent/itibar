@@ -1,0 +1,53 @@
+study: wahid
+kind: catalogue
+citation: Abdul Hakim Wahid, The Authenticity of Hadith Narrated by Nafi’ the Mawla of Ibn ‘Umar. ICQHS 2017,
+  ASSEHR 137 (2018), 27–32.
+file: 2018_wahid_nafi.pdf
+hadith:
+  matn: The Prophet prescribed the end-of-Ramadan alms
+  search_ar:
+  - فرض.*(?:زكاه|صدقه).*الفطر
+corpus: Six-book alms diagram, distinct from the 66 of 188 reports sampled in Bukhārī and Muslim (PDF pp. 3–5).
+depth: Builds isnad bundles for the sample, applying a modified common-link test requiring two pupils who themselves
+  have multiple pupils. Discusses the alms bundle and routes through al-Layth, ʿUbayd Allah b. ʿUmar and Ayyub;
+  PDF pp. 3–4.
+bundle: true
+dives: true
+texts: false
+cases:
+- groups:
+  - 44
+  match: The six-book diagram on PDF p. 3 identifies the prescription via Nāfiʿ. Exclude the separate prayer example
+    on p. 5.
+  patterns:
+  - فرض.*(?:زكاه|صدقه).*الفطر
+  claims:
+  - type: hub
+    page: 3
+    name: نافع مولى ابن عمر
+    claim: The author argues that Nāfiʿ qualifies as a common link in the alms bundle under the study’s modified
+      test.
+  - type: partial
+    page: 3
+    name: الليث بن سعد
+    via: نافع مولى ابن عمر
+    claim: The author treats al-Layth as a partial common link through multiple pupils.
+  - type: partial
+    page: 4
+    name: عبيد الله بن عمر
+    via: نافع مولى ابن عمر
+    claim: The author argues this route includes multiple pupils who meet the study’s partial-common-link criterion.
+  - type: partial
+    page: 4
+    name: أيوب السختياني
+    via: نافع مولى ابن عمر
+    claim: The author argues that Ayyub’s route meets the partial-common-link criterion.
+  - type: independent
+    page: 4
+    claim: Different delivery formulas support distinct hearings by Qutayba and Ibn Rumḥ from al-Layth.
+    name: محمد بن رمح
+    via: الليث بن سعد
+  slug: fitr
+  title: The Prophet prescribed the end-of-Ramadan alms
+  examples:
+    44: 17697

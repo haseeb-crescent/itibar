@@ -1,0 +1,140 @@
+study: debate
+kind: catalogue
+citation: Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad?
+  A Debate,” Der Islam 89 (2012), 2–59.
+file: 2012_gorke_debate.pdf
+hadith:
+  matn: Selected ʿUrwa sīra traditions and the reports on the murder of Ibn Abī l-Ḥuqayq.
+  search_ar:
+  - اول ما بد.*الوحي
+  - اهل الافك
+  - لم اعقل ابوي|اذن لي في الخروج
+  - خرج.*زمن الحديبيه.*(القصواء|سهيل بن عمرو|عروه بن مسعود)
+  - (?:ابي رافع|ابا رافع|ابن ابي الحقيق).*(?:يهود|قتل|حصن)
+corpus: Debate synthesizes earlier corpus studies rather than presenting a new corpus count; relevant ʿUrwa discussions
+  use al-Zuhrī and Hishām recensions. PDF pp. 23–42. Murder traditions compared across al-Zuhrī, Abū Isḥāq, and
+  ʿAbd Allāh b. Unays; PDF pp. 46–56.
+depth: Compares isnāds and matns, including bundle reconstruction, recension comparison, structural and wording
+  comparison, and transmission-history arguments. First revelation pp. 23–33; scandal pp. 33–36; migration and
+  Ḥudaybiya pp. 37–42; murder pp. 46–56.
+bundle: true
+dives: true
+texts: true
+cases:
+- groups:
+  - 1752
+  - 784
+  match: Both catalogue IDs map to the beginning-of-revelation report; the paper debates short and long al-Zuhrī-related
+    recensions and Hishām material. PDF pp. 23–33.
+  patterns:
+  - اول ما بد.*الوحي
+  claims:
+  - type: hub
+    page: 26
+    name: عروة بن الزبير
+    claim: The authors argue that Hishām transmissions preserve several elements also found in the comprehensive
+      al-Zuhrī account, supporting attribution of substantial revelation material to ʿUrwa.
+  - type: wording
+    page: 24
+    name: اختصار رواية الزهري
+    claim: The authors argue that Ibn Isḥāq and Ibn Saʿd abridged the long version in distinct ways, rather than
+      independently transmitting identical short originals.
+    pattern: فجاءه الملك فقال اقرا
+  slug: iqra
+  title: The beginning of revelation
+  examples:
+    1752: 7266
+    784: 355285
+- groups:
+  - 203
+  match: Matches the ʿĀʾisha slander report discussed as a transmission complex; do not extend this pattern to
+    other reports about accusations.
+  patterns:
+  - اهل الافك
+  claims:
+  - type: hub
+    page: 35
+    name: عروة بن الزبير
+    claim: The authors argue that the al-Zuhrī and Hishām complexes share ʿUrwa as a source, with matn differences
+      indicating distinct transmission histories.
+  - type: independent
+    page: 35
+    name: هشام بن عروة
+    via: عروة بن الزبير
+    claim: Hishām transmits the shorter recension and the short letter concerning the scandal; its distinctive
+      contents are used to distinguish it from al-Zuhrī’s fuller account.
+  slug: ifk
+  title: The slander against ʿĀʾisha
+  examples:
+    203: 608139
+- groups:
+  - 215
+  match: This match captures ʿĀʾisha’s recollection about her parents and the emigration; it does not represent
+    every hijra episode attributed to ʿUrwa.
+  patterns:
+  - لم اعقل ابوي|اذن لي في الخروج
+  claims:
+  - type: context
+    page: 22
+    name: عروة بن الزبير
+    via: عائشة بنت أبي بكر
+    claim: The authors defend the ʿUrwa migration narrative as comparatively restrained in its legendary content
+      and distinguish it from a later mythological version attributed to Wahb.
+  slug: hijra
+  title: ʿĀʾisha on the emigration to Medina
+  examples:
+    215: 355593
+- groups:
+  - 113
+  - 176
+  - 8340
+  match: 'These IDs are Ḥudaybiya reports with distinct narrative coverage: the treaty expedition and delegates,
+    ʿUrwa b. Masʿūd, and al-Mughīra episode. Discussed as differing Hishām and al-Zuhrī recensions, not a single
+    identical matn.'
+  patterns:
+  - خرج.*زمن الحديبيه.*(القصواء|سهيل بن عمرو|عروه بن مسعود)
+  claims:
+  - type: independent
+    page: 40
+    name: هشام بن عروة
+    via: عروة بن الزبير
+    claim: The authors argue that the Hishām recension is structurally and verbally distinct from al-Zuhrī’s recensions,
+      including a briefer delegate sequence and distinctive details.
+  - type: hub
+    page: 40
+    name: ابن شهاب الزهري
+    claim: The authors compare several al-Zuhrī recensions, noting their shared structure and wording despite
+      differences in detail.
+  slug: hud
+  title: The expedition and negotiations at Ḥudaybiya
+  examples:
+    113: 168279
+    176: 20360
+    8340: 129734
+- groups:
+  - 1927
+  match: Matches the Abū Rāfiʿ murder report. The paper discusses multiple distinct accounts and expressly treats
+    ʿAbd Allāh b. Unays accounts as largely independent; do not merge them with the al-Zuhrī or Abū Isḥāq reports.
+  patterns:
+  - (?:ابي رافع|ابا رافع|ابن ابي الحقيق).*(?:يهود|قتل|حصن)
+  claims:
+  - type: hub
+    page: 46
+    name: ابن شهاب الزهري
+    claim: The authors accept al-Zuhrī as the common link and common source of one murder narrative, while treating
+      the underlying source question separately.
+  - type: hub
+    page: 51
+    name: أبو إسحاق السبيعي
+    claim: The authors argue that combining isnād and matn variants supports treating Abū Isḥāq as a real common
+      link for a distinct murder version.
+  - type: context
+    page: 53
+    name: عبد الله بن أنيس
+    via: عبد الله بن أنيس وأولاده
+    claim: The authors describe the two extant Ibn Unays accounts as largely independent narratives with a shared
+      structural core, possibly traceable through his children.
+  slug: murder
+  title: The mission against Abū Rāfiʿ, Ibn Abī l-Ḥuqayq
+  examples:
+    1927: 137048

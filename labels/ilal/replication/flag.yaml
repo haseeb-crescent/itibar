@@ -1,0 +1,56 @@
+study: flag
+kind: catalogue
+citation: Abdul Muiz Amir, Akbar, Faiq Ainurrofiq and Muhamad Widus Sempo, Analizing Isnad-cum-Matn of Tauḥid
+  Phrase on Prophet’s Flag Hadith. Jurnal Studi Ilmu-Ilmu al-Qur’an dan Hadis 22.1 (2021), 67–92.
+file: 2021_amir_flag.pdf
+hadith:
+  matn: The Prophet’s standard was black and his banner white, with an inscription variant
+  search_ar:
+  - رايه.*سوداء.*لوا
+corpus: The authors compare flag reports in Ibn Mājah, al-Tirmidhī, al-Bayhaqī, al-Ṭabarānī, Abū Yaʿlā and al-Ḥākim;
+  the isnād chart and matn comparison are on printed pp. 83–85 (PDF pp. 17–19).
+depth: Charts route variants through al-Ḥayyān b. ʿUbayd Allāh and distinguishes a base-colour report from a single
+  inscription addition; it also proposes an Egyptian and Basran transmission context, printed pp. 83–89 (PDF pp.
+  17–23).
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 455
+  match: The report concerns the Prophet’s black rāya and white liwāʾ. The authors compare the colour-only wording
+    across collections with the inscription wording in one al-Ṭabarānī route; filter on the black-standard/white-banner
+    wording and its inscription addition, not other reports about flags.
+  patterns:
+  - رايه.*سوداء.*لوا
+  claims:
+  - type: hub
+    page: 17
+    name: حيان بن عبيد الله
+    claim: The authors identify al-Ḥayyān as the real common link in the flag-report transmission.
+  - type: partial
+    page: 17
+    name: عبد الغفار بن داود
+    via: حيان بن عبيد الله
+    claim: The authors describe ʿAbd al-Ghaffār as a partial common link, with the inscription variant in his
+      route.
+  - type: wording
+    page: 18
+    pattern: مكتوب.*عليه.*لا.*اله.*الا.*الله
+    claim: The authors locate the tauḥīd inscription in the al-Ṭabarānī transmission and treat it as an addition
+      absent from the compared colour-only versions.
+  - type: branch
+    page: 20
+    name: إبراهيم بن حجاج
+    via: حيان بن عبيد الله
+    claim: The authors contrast the Basran pupil Ibrāhīm b. Ḥajjāj’s colour-only wording with ʿAbd al-Ghaffār’s
+      inscription route.
+  - type: context
+    page: 22
+    name: مصر
+    claim: The authors associate the inscription transmission through ʿAbd al-Ghaffār with Egypt and contrast
+      it with Ibrāhīm’s Basran location.
+  slug: flag
+  title: Black standard and white banner, with or without inscription
+  examples:
+    455: 170584

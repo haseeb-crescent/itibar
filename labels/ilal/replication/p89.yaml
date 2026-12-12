@@ -1,0 +1,48 @@
+study: p89
+kind: catalogue
+citation: Elaheh Shahpasand and Zahra Mollaei Eshqabad, “Analysis of the text and references in the Report Attributed
+  to Zayd ibn Thabit on the Compilation of the Qur’an and the Merit of al-Sham,” Journal of Ketab-e Qayyem 15.2
+  (2025), 147–166.
+file: 2025_shahpasand_syria.pdf
+hadith:
+  matn: Zayd b. Thabit reports that they were compiling the Qur’an from parchments in the Prophet’s presence,
+    followed by his praise of Syria and its angels.
+  search_ar:
+  - نءلف القران|طوبي للشام.*ملاءكه
+corpus: Three textual versions (combined compilation and Syria praise, compilation alone, and Syria praise alone),
+  traced through multiple Sunni hadith sources and chains; no aggregate chain count stated. PDF pp. 8–12 (printed
+  pp. 154–158) list the isnads and sources.
+depth: The study groups versions by their textual components, compares isnad routes and wording, and presents
+  group diagrams and an overall diagram. It argues the shared Syria-praise motif is the stable core, while the
+  compilation preface occurs in Iraqi versions and frames the praise; the candidate compilation wording is discussed
+  on PDF pp. 8–9 and 13–14 (printed pp. 154–155, 159–160).
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 3535
+  match: Compare the combined and separate forms, including the praise without the compilation preface (PDF pp.
+    8–12).
+  patterns:
+  - نءلف القران|طوبي للشام.*ملاءكه
+  claims:
+  - type: hub
+    page: 14
+    name: يزيد بن أبي حبيب
+    claim: Identifies Yazid b. Abi Habib (d. 128 AH) as the principal common link across the versions and infers
+      Egyptian circulation before his death.
+  - type: wording
+    page: 9
+    pattern: نءلف القران
+    claim: The combined versions transmitted through Yahya b. Ayyub use the compilation wording; the study treats
+      this component as a preface to the Syria-praise motif and associates its occurrence with Iraqi versions.
+  - type: context
+    page: 14
+    name: فضل الشام
+    claim: Interprets the Syria-praise motif in the political setting of Umayyad rule and the Abbasid challenge,
+      as potentially serving Umayyad support and encouraging migration to Syria.
+  slug: syria
+  title: Compiling scripture and praising Syria
+  examples:
+    3535: 16317
