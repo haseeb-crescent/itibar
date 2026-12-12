@@ -2,6 +2,8 @@
 
 Of 201 candidate versions, 49 carry the selected report. Their 70 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (70 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
+Filtering removes 3 distinct chains (dates 3, critic 0, borrowed 0, overlaps counted once). The remaining 67 give **محمد بن شهاب الزهري (r7272)**.
+
 Within the Six Books, 8 chains give محمد بن شهاب الزهري (r7272). The wider search adds 62 chains from other books.
 
 Earliest book bound **211 AH** · مصنف عبد الرزاق.
@@ -13,19 +15,23 @@ Earliest book bound **211 AH** · مصنف عبد الرزاق.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| corpus | 4 | hub | ابن شهاب الزهري · The chapter identifies al-Zuhrī as the source of the best attested and most detailed recension, transmitted in multiple versions. | agree | r7272 · chains 70 · pupils 7 |
-| corpus | 6 | independent | عروة بن الزبير → هشام بن عروة · Hishām’s short fragments have distinct content and an isnād ending at ʿUrwa, which the authors take as evidence of an independent transmission. | open | No unique route match |
-| corpus | 5 | wording | ابن شهاب الزهري · The two long versions differ in wording and arrangement; the distinctive response mā aqraʾu marks one version against mā anā bi-qāriʾ. | observed | 29/46 texts contain the marker |
-| debate | 26 | hub | عروة بن الزبير · The authors argue that Hishām transmissions preserve several elements also found in the comprehensive al-Zuhrī account, supporting attribution of substantial revelation material to ʿUrwa. | different | r5594 · chains 69 · pupils 1 |
-| debate | 24 | wording | اختصار رواية الزهري · The authors argue that Ibn Isḥāq and Ibn Saʿd abridged the long version in distinct ways, rather than independently transmitting identical short originals. | observed | 14/46 texts contain the marker |
-| kaya | 11 | wording | The authors report Shoemaker’s concern that abbreviated forms should not be plotted alongside fuller versions as equivalent textual witnesses; they reject this methodological objection. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| corpus | 4 | hub | ابن شهاب الزهري · The chapter identifies al-Zuhrī as the source of the best attested and most detailed recension, transmitted in multiple versions. | agree | r7272 · chains 70 · pupils 7 | agree r7272 · chains 67 · pupils 7 |
+| corpus | 6 | independent | عروة بن الزبير → هشام بن عروة · Hishām’s short fragments have distinct content and an isnād ending at ʿUrwa, which the authors take as evidence of an independent transmission. | open | No unique route match | open No unique route match |
+| corpus | 5 | wording | ابن شهاب الزهري · The two long versions differ in wording and arrangement; the distinctive response mā aqraʾu marks one version against mā anā bi-qāriʾ. | observed | 29/46 texts contain the marker | observed 27/42 texts contain the marker |
+| debate | 26 | hub | عروة بن الزبير · The authors argue that Hishām transmissions preserve several elements also found in the comprehensive al-Zuhrī account, supporting attribution of substantial revelation material to ʿUrwa. | different | r5594 · chains 69 · pupils 1 | different r5594 · chains 66 · pupils 1 |
+| debate | 24 | wording | اختصار رواية الزهري · The authors argue that Ibn Isḥāq and Ibn Saʿd abridged the long version in distinct ways, rather than independently transmitting identical short originals. | observed | 14/46 texts contain the marker | observed 14/42 texts contain the marker |
+| kaya | 11 | wording | The authors report Shoemaker’s concern that abbreviated forms should not be plotted alongside fuller versions as equivalent textual witnesses; they reject this methodological objection. | open | No equivalent test | open No equivalent test |
 
 | Selected route | Chains |
 |---|---|
 | ʿUrwa → al-Zuhrī | 69 |
 | ʿUrwa → Hishām | 0 |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r918 (4), r7323 (3).
 
 ### Branches and places
 

@@ -2,6 +2,8 @@
 
 Of 429 candidate versions, 332 carry the selected report. Their 434 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (109 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
+Filtering removes 15 distinct chains (dates 8, critic 7, borrowed 0, overlaps counted once). The remaining 419 give **محمد بن شهاب الزهري (r7272)**.
+
 Within the Six Books, 54 chains give محمد بن شهاب الزهري (r7272). The wider search adds 380 chains from other books.
 
 Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
@@ -12,10 +14,69 @@ Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| kesgin | 12 | wording | Compares variants of the no-contagion wording and analyzes a possible omen-related clause insertion in the relevant Yunus b. Yazid routes. | observed | 313/317 texts contain the marker |
-| kesgin | 33 | context | Meaning of no contagion · Concludes the phrase rejects belief in contagion as an autonomous force, while allowing disease transmission by divine will. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| kesgin | 12 | wording | Compares variants of the no-contagion wording and analyzes a possible omen-related clause insertion in the relevant Yunus b. Yazid routes. | observed | 313/317 texts contain the marker | observed 301/305 texts contain the marker |
+| kesgin | 33 | context | Meaning of no contagion · Concludes the phrase rejects belief in contagion as an autonomous force, while allowing disease transmission by divine will. | open | No equivalent test | — |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r2346 (5), r4533 (4), r4657 (6), r26337 (2), r46125 (4), r62448 (2).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r1003 → r488 | 3766600, 4628700 | يعقوب بن إبراهيم العبدي (r8514) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1003 → r488 | 3766600, 4628700 | ابن أبي شيبة العبسي (r5049) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r1382 → r488 | 5158700 | عبد الله بن عبد الرحمن الدارمي (r4900) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r1382 → r488 | 5158700 | إبراهيم بن أبي داود الأسدي (r11508) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r1382 → r488 | 5158700 | إبراهيم بن سعيد الجوهري (r824) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1382 → r488 | 5158700 | أحمد بن عبد الرحيم الحوطي (r9915) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1382 → r488 | 5158700 | أبو زرعة الدمشقي (r20850) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1382 → r488 | 5158700 | علي بن محمد الجكاني (r24792) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1526 → r1012 | 31076300 | عبد العزيز بن محمد الدراوردي (r4591) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r1526 → r1012 | 31076300 | عبد العزيز بن أبي حازم المخزومي (r4553) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1973 → r488 | 4871300 | أحمد بن إبراهيم الدورقي (r407) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1973 → r488 | 4871300 | عبد الله بن هاشم العبدي (r5132) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r2969 → r488 | 5098000 | محمد بن حاتم السمين (r6912) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r4493 → r488 | 4022800 | محمد بن بشار العبدي (r6879) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5049 → r10084 | 34818000 | إسماعيل بن قتيبة السلمي (r12510) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r5544 → r488 | 4239900 | محمد بن المثنى العنزي (r6861) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r5544 → r488 | 4239900 | يعقوب بن إبراهيم العبدي (r8514) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5544 → r488 | 4239900 | عبد الله بن روح المدائني (r22222) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r5544 → r488 | 4239900 | زهير بن حرب الحرشي (r3036) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5544 → r488 | 4239900 | عبد الله بن محمد الجعفي (r5060) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5544 → r488 | 4239900 | محمد بن بشار العبدي (r6879) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5653 → r488 | 3908600 | الحسين بن الفضل البجلي (r15200) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r5653 → r488 | 3908600 | محمد بن إسماعيل البخاري (r6817) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5653 → r488 | 3908600 | إسحاق بن الحسن الحربي (r12002) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r6460 → r488 | 4306700 | محمد بن عبد الله الرازي (r29727) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6904 → r488 | 4826800, 4981600 | محمد بن المثنى العنزي (r6861) | 5 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r6904 → r488 | 4826800, 4981600 | محمد بن بشار العبدي (r6879) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6904 → r488 | 4826800, 4981600 | محمد بن الوليد البسري (r6876) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7272 → r7633 | 26554900 | يونس بن يزيد الأيلي (r8621) | 45 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 7 readable |
+| r7272 → r7633 | 26554900 | شعيب بن أبي حمزة الأموي (r3801) | 18 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 14 readable |
+| r7272 → r7633 | 26554900 | صالح بن كيسان الدوسي (r3891) | 7 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r7272 → r7633 | 26554900 | مالك بن أنس الأصبحي (r6659) | 7 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7272 → r7633 | 26554900 | سفيان بن عيينة الهلالي (r3443) | 5 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7272 → r7633 | 26554900 | محمد بن الوليد الزبيدي (r6875) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r7272 → r7633 | 26554900 | يونس بن عبيد العبدي (r8616) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7272 → r7633 | 26554900 | إسحاق بن راشد الرقي (r941) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7272 → r7633 | 26554900 | جعفر بن برقان الكلابي (r2143) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7272 → r7633 | 26554900 | شعبة بن الحجاج العتكي (r3795) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7272 → r7633 | 26554900 | عبد الرحمن بن إسحاق العامري (r4295) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7272 → r7633 | 26554900 | ابن جريج المكي (r5223) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7272 → r7633 | 26554900 | عبيد الله بن أبي زياد الرصافي (r5366) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7272 → r7633 | 26554900 | عقيل بن خالد الأيلي (r5688) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7272 → r7633 | 26554900 | محمد بن عبد الله التيمي (r7091) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7272 → r7633 | 26554900 | محمد بن عبد الله الزهري (r7133) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8160 → r488 | 4080900 | ابن أبي شيبة العبسي (r5049) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r8160 → r488 | 4080900 | علي بن محمد الكوفي (r5811) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8160 → r488 | 4080900 | محمد بن العلاء الهمداني (r6852) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8271 → r488 | 4557300, 4984400 | مسدد بن مسرهد الأسدي (r7426) | 6 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r10025 → r28588 | 30574900 | محمد بن أبي جعفر النحوي (r28230) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r10025 → r28588 | 30574900 | محمد بن جعفر الوراق (r28860) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 
 ### Branches and places
 

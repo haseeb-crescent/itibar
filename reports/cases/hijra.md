@@ -2,6 +2,8 @@
 
 Of 299 candidate versions, 30 carry the selected report. Their 35 distinct chains give **عروة بن الزبير الأسدي (r5594)** as the leading branching narrator (33 chains). The unfiltered pool gives ثابت بن أسلم البناني (r2009).
 
+Filtering removes 0 distinct chains (dates 0, critic 0, borrowed 0, overlaps counted once). The remaining 35 give **عروة بن الزبير الأسدي (r5594)**.
+
 Within the Six Books, 5 chains give عروة بن الزبير الأسدي (r5594). The wider search adds 30 chains from other books.
 
 Earliest book bound **238 AH** · مسند إسحاق بن راهويه.
@@ -12,16 +14,31 @@ Earliest book bound **238 AH** · مسند إسحاق بن راهويه.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| corpus | 1 | context | عروة بن الزبير · The migration material is treated within the ʿUrwa corpus and compared across its transmitted accounts. | open | No equivalent test |
-| debate | 22 | context | عائشة بنت أبي بكر → عروة بن الزبير · The authors defend the ʿUrwa migration narrative as comparatively restrained in its legendary content and distinguish it from a later mythological version attributed to Wahb. | open | No equivalent test |
-| kaya | 11 | wording | Kaya and Al-Mohammad summarize Shoemaker’s comparison of the report forms and dispute the inference drawn from their differences. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| corpus | 1 | context | عروة بن الزبير · The migration material is treated within the ʿUrwa corpus and compared across its transmitted accounts. | open | No equivalent test | — |
+| debate | 22 | context | عائشة بنت أبي بكر → عروة بن الزبير · The authors defend the ʿUrwa migration narrative as comparatively restrained in its legendary content and distinguish it from a later mythological version attributed to Wahb. | open | No equivalent test | — |
+| kaya | 11 | wording | Kaya and Al-Mohammad summarize Shoemaker’s comparison of the report forms and dispute the inference drawn from their differences. | open | No equivalent test | open No equivalent test |
 
 | Selected route | Chains |
 |---|---|
 | ʿUrwa → al-Zuhrī | 28 |
 | ʿUrwa → Hishām | 4 |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r31066 (4).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r4533 → r927 | 15342600, 15350000 | محمد بن يحيى الذهلي (r7323) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r4533 → r927 | 15342600, 15350000 | محمد بن أبي عمر العدني (r7317) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r4533 → r927 | 15342600, 15350000 | إسحاق بن إبراهيم الدبري (r918) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r4533 → r927 | 15342600, 15350000 | محمد بن المتوكل القرشي (r6860) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r4864 → r6817 | 34765800 | محمد بن أبي عمر العدني (r7317) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8297 → r6817 | 364100 | عبيد بن عبد الواحد البزار (r40712) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 
 ### Branches and places
 

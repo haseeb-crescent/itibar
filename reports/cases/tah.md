@@ -2,6 +2,8 @@
 
 Of 644 candidate versions, 353 carry the selected report. Their 640 distinct chains give **شقيق بن سلمة الأسدي (r3825)** as the leading branching narrator (302 chains). The unfiltered pool gives شقيق بن سلمة الأسدي (r3825).
 
+Filtering removes 63 distinct chains (dates 11, critic 55, borrowed 0, overlaps counted once). The remaining 577 give **شقيق بن سلمة الأسدي (r3825)**.
+
 Within the Six Books, 74 chains give شقيق بن سلمة الأسدي (r3825). The wider search adds 566 chains from other books.
 
 Earliest book bound **179 AH** · موطأ مالك برواية محمد بن الحسن الشيباني.
@@ -12,10 +14,70 @@ Earliest book bound **179 AH** · موطأ مالك برواية محمد بن �
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| p72 | 22 | context | عبد الله بن مسعود · The author assesses the Ibn Masʿud recension as the strongest among the compared versions, citing its presence in both Sahih collections, its larger number of isnads and narrator reliability. | open | No equivalent test |
-| p72 | 21 | wording | The author reports no substantial semantic disagreement among the four recensions, describing the differences in the salutation as small additions, letters or word order changes. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| p72 | 22 | context | عبد الله بن مسعود · The author assesses the Ibn Masʿud recension as the strongest among the compared versions, citing its presence in both Sahih collections, its larger number of isnads and narrator reliability. | open | No equivalent test | — |
+| p72 | 21 | wording | The author reports no substantial semantic disagreement among the four recensions, describing the differences in the salutation as small additions, letters or word order changes. | open | No equivalent test | open No equivalent test |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r14876 (2), r22975 (3), r23074 (2), r46623 (1), r62453 (1).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r1339 → r5049 | 16111300, 23111700, 23111801 | العباس بن محمد الدوري (r4185) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | سعيد بن بحر القراطيسي (r17904) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | أحمد بن الفرات الضبي (r420) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | أحمد بن محمد القطان (r492) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | أحمد بن منصور الرمادي (r493) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | إبراهيم بن سعيد الجوهري (r824) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | إسحاق بن راهويه المروزي (r927) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | الحسن بن علي العامري (r1283) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | بشر بن خالد العسكري (r1873) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | عبد بن حميد الكشي (r4232) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | علي بن حرب الطائي (r5758) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | محمد بن العلاء الهمداني (r6852) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | مرداس بن محمد الأشعري (r9002) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | أحمد بن منصور الحنظلى (r10611) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1339 → r5049 | 16111300, 23111700, 23111801 | محمد بن عاصم الثقفي (r29409) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | بشر بن موسى الأسدي (r12862) | 8 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r1548 → r5049 | 16122700, 23112000 | علي بن عبد العزيز البغوي (r24433) | 5 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r1548 → r5049 | 16122700, 23112000 | أحمد بن حازم الغفاري (r9799) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1548 → r5049 | 16122700, 23112000 | إسحاق بن راهويه المروزي (r927) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r1548 → r5049 | 16122700, 23112000 | زهير بن حرب الحرشي (r3036) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1548 → r5049 | 16122700, 23112000 | الحارث بن أبي أسامة التميمي (r14244) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1548 → r5049 | 16122700, 23112000 | محمد بن الحسن الحضرمي (r27609) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r1548 → r5049 | 16122700, 23112000 | أحمد بن يونس التميمي (r465) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | محمد بن إسحاق الصاغاني (r6807) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | أحمد بن خليد الكندي (r9827) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | أحمد بن أبي خيثمة النسائي (r9844) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | إسماعيل بن عبد الله العبدي (r12476) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | الحسين بن نصر البغدادي (r15391) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | فهد بن سليمان النحاس (r26553) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | محمد بن إبراهيم الخزاعي (r28612) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | محمد بن إسماعيل الصائغ (r28723) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1548 → r5049 | 16122700, 23112000 | حمدان بن علي الوراق (r30140) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | إدريس بن بكر (r40402) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1548 → r5049 | 16122700, 23112000 | الحسين بن الحكم الحبري (r41319) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1548 → r5049 | 16122700, 23112000 | إسحاق بن إبراهيم الترمذي (r44011) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1734 → r34174 | 38179200, 38179300 | الضحاك بن مسافر الشامي (r19753) | 9 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r1734 → r34174 | 38179200, 38179300 | زفر بن الهذيل العنبري (r17207) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r1734 → r34174 | 38179200, 38179300 | شعيب بن إسحاق القرشي (r3803) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r1734 → r34174 | 38179200, 38179300 | عبد الله بن بزيع الأنصاري (r21991) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3580 → r5049 | 23112300 | عبد الله بن سعيد الكندي (r4836) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7237 → r5049 | 23112100 | عبد الله بن سعيد الكندي (r4836) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7237 → r5049 | 23112100 | هارون بن إسحاق الهمداني (r7971) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8160 → r5049 | 16114800, 23111800 | أحمد بن محمد الثغري (r489) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8160 → r5049 | 16114800, 23111800 | سلم بن جنادة السوائي (r3470) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8192 → r5049 | 16133100, 16133200 | إسحاق بن راهويه المروزي (r927) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8192 → r5049 | 16133100, 16133200 | محمد بن العلاء الهمداني (r6852) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r9927 → r10034 | 57189500 | الحسن بن أحمد الأصبهاني (r14761) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r9927 → r10034 | 57189500 | يوسف بن الحسن الزنجاني (r34301) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r12530 → r24549 | 11529700 | عبد الله بن يحيى السكرى (r23390) | 7 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r12530 → r24549 | 11529700 | علي بن محمد الأموي (r24752) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r12862 → r8994 | 31425000 | محمد بن أحمد الصواف (r28131) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
 
 ### Branches and places
 

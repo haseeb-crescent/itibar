@@ -4,6 +4,7 @@ import itertools
 import json
 import re
 from collections import Counter, defaultdict
+from dataclasses import replace
 from functools import cached_property
 
 import pandas as pd
@@ -54,12 +55,26 @@ class Inputs:
         self.names = {
             r: normalize_text(x.name or "") + " | " + normalize_text(x.nickname or "") for r, x in self.raw.items()
         }
+        # D229 publishes all occurrences of each rejected or borrowed route, including
+        # duplicates absent from borrowing_evidence. Retain its cluster assignment.
+        self.dates = set(read("network_units/tightened_flagged_links", "sanad_id").sanad_id)
+        self.removals = defaultdict(lambda: defaultdict(set))
+        moves = read(
+            "network_units/tightened_link_moves",
+            "cluster_id, removal, removed_sanads",
+            condition + " and scope='corpus' and removal in ('borrowed','critic') and n_removed>0",
+        )
+        for row in moves.itertuples():
+            self.removals[row.cluster_id][row.removal].update(row.removed_sanads)
+        self.compilers = {}
         self.paths = {}
         con.register("catalogue_chains", self.chains)
         for sid, ids, drop in con.sql("""
             select s.sanad_id, list(s.rawi_id order by pos), c.compiler_at_pos0
             from sanad_rawis s join catalogue_chains c using (sanad_id) group by all
         """).fetchall():
+            if drop and ids[0] is not None:
+                self.compilers[sid] = ids[0]
             ids = [v for v in ids if v is not None][int(bool(drop)) :]
             if ids:
                 self.paths[sid] = (
@@ -96,6 +111,34 @@ def narrow(path, r, teacher=None):
     return r in path if teacher is None else (teacher, r) in itertools.pairwise(path)
 
 
+def screened(paths_by_id, screens):
+    removed = set().union(*screens.values())
+    return {s: p for s, p in paths_by_id.items() if s not in removed}
+
+
+def compiler_items(items, own):
+    """Move the eligible book item in place. Never admit a copy or duplicate a witness."""
+    for item in items:
+        compiler = own.get((item.vid, item.path))
+        if compiler and compiler not in item.path and item.full:
+            yield replace(item, path=(*item.path, compiler))
+        else:
+            yield item
+
+
+def power():
+    summary = K.borrowing_summary()
+    ip, b = summary["instrument_power"], summary["bench"]
+    return (
+        f"Round 2 detected {ip['detected']}/{ip['planted']} planted dives. At m3 = {B.m3():.3f}, "
+        f"[D220](borrowing.md) flagged {b['looks_borrowed_of_planted']:.1%} of planted dives "
+        f"({b['looks_borrowed_of_with_evidence']:.1%} with evidence) and "
+        f"{b['honest_looks_borrowed']:.1%} of honest bypasses. "
+        "That calibration predates this eligibility change. A flag gives weak support for borrowing. "
+        "A negative reading cannot establish independence."
+    )
+
+
 class Episode(K.Case):
     def __init__(self, inputs, studies):
         self.inputs = inputs
@@ -129,6 +172,41 @@ class Episode(K.Case):
         self.book = dict(zip(ch.sanad_id, ch.book_id))
         self.top = hub(self.path)
         self.people = set()
+        self.comparisons_log = []
+        self.screens = {"dates": inputs.dates.intersection(self.path), "critic": set(), "borrowed": set()}
+        by_version = dict(zip(self.texts.version_id, self.texts.chains))
+        for u in inputs.units[inputs.units.version_id.isin(self.report_vids)].itertuples():
+            for screen, removed in inputs.removals[u.cluster_id].items():
+                self.screens[screen].update(removed.intersection(by_version[u.version_id], self.path))
+        self.kept = screened(self.path, self.screens)
+        self.filtered_texts = self.texts.copy()
+        self.filtered_texts["chains"] = self.texts.chains.map(lambda ids: [s for s in ids if s in self.kept])
+        self.filtered_texts = self.filtered_texts[self.filtered_texts.chains.map(bool)]
+
+    def filter_note(self):
+        top = hub(self.kept)
+        counts = ", ".join(f"{name} {len(ids)}" for name, ids in self.screens.items())
+        note = (
+            f"Filtering removes {len(self.path) - len(self.kept)} distinct chains ({counts}, overlaps counted once). "
+            f"The remaining {len(self.kept)} give **{self.label_for(top)}**."
+        )
+        if top != self.top:
+            for n in range(1, 4):
+                causes = [
+                    " + ".join(names)
+                    for names in itertools.combinations(self.screens, n)
+                    if hub(screened(self.path, {k: self.screens[k] for k in names})) == top
+                ]
+                if causes:
+                    cause = (
+                        " or ".join(causes)
+                        .replace("critic", "critic rejections")
+                        .replace("dates", "date conflicts")
+                        .replace("borrowed", "borrowed routes")
+                    )
+                    note += f" Removing {cause} alone moves the lead from {self.label_for(self.top)} to {self.label_for(top)}."
+                    break
+        return note
 
     def paths_for(self, texts):
         return {int(s): self.inputs.paths[s] for chains in texts.chains for s in chains if s in self.inputs.paths}
@@ -157,18 +235,26 @@ class Episode(K.Case):
             for cid in sorted(set(u[u.version_id.isin(self.report_vids)].cluster_id.dropna()))
         ]
 
-    def borrowing(self, target, source, teacher=None):
+    @cached_property
+    def retained_clusters(self):
+        def retained(i):
+            ev = K.core.evidence(i.vid, str(i.companion), i.wk, Counter())
+            return ev and any(s in self.kept for s in ev.sids)
+
+        return [B.Cluster(c.cid, [i for i in c.items if retained(i)]) for c in self.clusters]
+
+    def borrowing(self, target, source, teacher=None, clusters=None):
         rows = []
-        for cl in self.clusters:
+        for cl in self.clusters if clusters is None else clusters:
             idx = [i for i, p in enumerate(cl.paths) if narrow(p, target, teacher) and source not in p]
             rows.extend(cl.score(idx, frozenset([source])))
         reads = [B.read_version(x["D_hub"], B.m3()) for x in rows]
         count = len(reads) - reads.count("no_reading")
         return B.read_route(reads), f"{reads.count('looks_borrowed')} flags / {count} readable"
 
-    def measure(self, a):
+    def measure(self, a, filtered=False):
         kind = a["type"]
-        texts = self.texts
+        texts = self.filtered_texts if filtered else self.texts
         for key in ("require", "exclude"):
             if key in a:
                 texts = texts[texts.cmp_text.fillna("").str.contains(a[key]) == (key == "require")]
@@ -189,7 +275,9 @@ class Episode(K.Case):
                 source = self.resolve_one(a["source"])
                 if not source:
                     return "open", "Source unresolved"
-                reading, detail = self.borrowing(r, source)
+                reading, detail = self.borrowing(
+                    r, source, clusters=self.retained_clusters if filtered else self.clusters
+                )
                 return reading, evidence + " · " + detail
             if kind == "hub":
                 if any(p[1] == r for p in matched.values()):
@@ -266,10 +354,13 @@ class Episode(K.Case):
         return rows
 
     def analyze(self):
-        results, notes, groups = [], [], []
+        results, notes, groups, filtered = [], [], [], []
         for d, c in self.studies:
             for a in c["claims"]:
                 state, detail = self.measure(a)
+                filtered.append(
+                    self.measure(a, filtered=True) if a["type"] not in {"date", "place", "context"} else ("—", "")
+                )
                 subject = " → ".join(x for x in (a.get("via"), a.get("name")) if x)
                 results.append(
                     [
@@ -328,6 +419,11 @@ class Episode(K.Case):
             "title": self.case["title"],
             "groups": groups,
             "claims": results,
+            "filtered": filtered,
+            "filter_note": self.filter_note(),
+            "filtered_top": self.label_for(hub(self.kept)),
+            "extension": self.extension(),
+            "witness_rows": self.comparisons_log,
             "notes": notes,
             "scope": (
                 f"Of {len(self.unrestricted)} chains selected by wording, keep only those starting "
@@ -357,6 +453,102 @@ class Episode(K.Case):
         person = self.inputs.raw[r]
         return f"{person.nickname or person.name} (r{r})"
 
+    @cached_property
+    def witnessed(self):
+        own = {}
+        for t in self.texts.itertuples():
+            if pd.notna(t.copy_of):
+                continue
+            for sid in t.chains:
+                compiler = self.inputs.compilers.get(sid)
+                if compiler in self.on and sid in self.path:
+                    own[t.version_id, self.path[sid]] = compiler
+        return [B.Cluster(c.cid, list(compiler_items(c.items, own))) for c in self.clusters]
+
+    def comparisons(self, teacher, source):
+        rows = [
+            [
+                self.label_for(v),
+                n,
+                *self.borrowing(v, source, teacher),
+                *self.borrowing(v, source, teacher, self.witnessed),
+            ]
+            for v, n in sorted(self.students(teacher).items(), key=lambda t: (-t[1], t[0]))
+            if v != source
+        ]
+        for line in rows:
+            self.comparisons_log.append([self.slug, self.label_for(teacher), self.label_for(source), *line])
+        return rows
+
+    def extension(self):
+        """Audit every empty local branching node as well as the report leader."""
+        seen = {r for c in self.clusters for p in c.paths for r in p}
+        empty = {r for r in self.on - seen if r == self.top or len(self.students(r)) >= 2}
+        restored = defaultdict(set)
+        for old, new in zip(self.clusters, self.witnessed, strict=True):
+            for i, j in zip(old.items, new.items, strict=True):
+                if i.path != j.path:
+                    restored[i.path[-1], j.path[-1]].add(i.vid)
+        unavailable = []
+        sources = set(empty)
+        for r in sorted(empty):
+            direct = [
+                t
+                for t in self.texts.itertuples()
+                if t.kind in ("full", "partial") and any(r in self.path.get(s, ()) for s in t.chains)
+            ]
+            if direct and all(pd.notna(t.copy_of) for t in direct):
+                originals = {int(t.copy_of) for t in direct}
+                sources.update(src for (_, src), vids in restored.items() if originals & vids)
+                if not any(src == r for _, src in restored):
+                    unavailable.append(f"r{r} ({len(direct)})")
+        rows = []
+        for (teacher, source), vids in sorted(restored.items()):
+            if (
+                source not in sources
+                or source in seen
+                or teacher <= 0
+                or (self.slug == "fitr" and (teacher, source) == (7863, 6659))
+            ):
+                continue
+            for line in self.comparisons(teacher, source):
+                rows.append([f"r{teacher} → r{source}", ", ".join(map(str, sorted(vids))), *line])
+        parts = []
+        if self.slug == "stone":
+            parts.append(
+                "ʿAbd al-Razzāq’s own tafsīr version 43211500 points to Hammām’s Ṣaḥīfa (31040900). "
+                "The witness enters at Hammām (r8095). Assigning it again to ʿAbd al-Razzāq (r4533) "
+                "would count a copy. His line still gives no_reading (0 flags / 0 readable) under both rules."
+            )
+        if unavailable:
+            parts.append(
+                "Every full or partial version on these branching lines is a copy, with no eligible "
+                "book witness at that node. Both readings remain no_reading (0 flags / 0 readable). "
+                "Counts in parentheses give versions. " + ", ".join(unavailable) + "."
+            )
+        if rows:
+            parts.extend(
+                [
+                    "Each row compares another pupil of the same teacher with a restored compiler line. "
+                    "The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. "
+                    + power(),
+                    K.table(
+                        [
+                            "Source",
+                            "Book versions",
+                            "Other pupil",
+                            "Chains",
+                            "D220",
+                            "Versions",
+                            "Post hoc",
+                            "Versions",
+                        ],
+                        rows,
+                    ),
+                ]
+            )
+        return "\n\n".join(["### Compiler witnesses · post hoc", *parts]) if parts else ""
+
     def diagnostics(self):
         def subset(pattern):
             sub = self.texts[self.texts.cmp_text.fillna("").str.contains(pattern)]
@@ -378,11 +570,7 @@ class Episode(K.Case):
             ]
             full = malik[malik.kind.isin(["full", "partial"])]
             surviving = sum(6659 in p for cl in self.clusters for p in cl.paths)
-            tests = [
-                [self.label_for(v), n, *self.borrowing(v, 6659, teacher=7863)]
-                for v, n in sorted(self.students(7863).items(), key=lambda item: (-item[1], item[0]))
-                if v != 6659
-            ]
+            tests = self.comparisons(7863, 6659)
             return (
                 K.table(["Form", "Chains", "Mālik", "ʿUbayd Allāh", "Ayyūb", "al-Layth"], rows)
                 + "\n\n### Do the other pupil lines resemble Mālik’s?\n\n"
@@ -393,7 +581,18 @@ class Episode(K.Case):
                 + f"{full.copy_of.notna().sum()} have a copy link. The instrument retains {surviving} paths "
                 + "containing Mālik after its eligibility checks. Version 3497000 has Mālik in the compiler position."
                 + "\n\n"
-                + K.table(["Pupil of Nāfiʿ", "Chains", "Reading", "Versions"], tests)
+                + "The post hoc column puts the two Muwaṭṭaʾ recensions (3497000 and 14783100) at Mālik’s node. "
+                + "The copies supply no extra witnesses. **A positive flag is impossible here.** Both recensions "
+                + "have the same compiler. D220 requires a diagnostic feature to occur under two distinct "
+                + "compilers on the source branch. A finite score here means the comparison ran. "
+                + "It cannot show that a pupil did or did not borrow from Mālik. "
+                + power()
+                + "\n\n"
+                + K.table(["Pupil of Nāfiʿ", "Chains", "D220", "Versions", "Post hoc", "Versions"], tests)
+                + "\n\nMālik’s 84 chains all use فرض and none use أمر. Ten of al-Layth’s 13 use أمر. "
+                + "That verb contrast distinguishes the lines. Separately, D220 with the compiler witnesses "
+                + "flags none of six readable al-Layth versions or of 89 readable pupil versions overall. "
+                + "Sixteen lines give no sign and four remain unreadable. Neither observation proves independent transmission."
             )
         if self.slug == "trip":
             return K.table(
@@ -494,6 +693,7 @@ def render(row, studies):
             f"({r['through']} chains). The unfiltered pool gives {r['raw_top']}."
         ),
         r["scope"],
+        r["filter_note"],
         (
             (
                 f"Within the Six Books, {r['six']} chains give {r['six_top']}. "
@@ -508,8 +708,15 @@ def render(row, studies):
         else "No dated book in the selection.",
         K.table(["Group", "Candidates", "Kept", "Chains", "Leading branch", "Example", "Kept?"], r["groups"]),
         "### Claims side by side",
-        K.table(["Study", "PDF p.", "Claim type", "Scholar’s account", "Comparison", "Measure"], r["claims"]),
+        K.table(
+            ["Study", "PDF p.", "Claim type", "Scholar’s account", "Comparison", "Measure", "Filtered"],
+            [
+                a + [f"{state} {detail}".strip()]
+                for a, (state, detail) in zip(r["claims"], r["filtered"], strict=True)
+            ],
+        ),
         r["extra"],
+        r["extension"],
         "### Branches and places",
         "Direct pupils of the leading narrator, up to fifteen by chain count. Locations are recorded residences.",
         K.table(["Pupil", "Chains", "Next pupils", "First book AH", "Places"], r["branches"]),
@@ -568,6 +775,22 @@ def run(study, dest):
         page.write_text(text)
         print(slug, row["chains"], row["top"], flush=True)
     if study == "catalogue":
+        data_dir = dest / "data"
+        data_dir.mkdir(exist_ok=True)
+        pd.DataFrame(
+            [line for row in rows for line in row["witness_rows"]],
+            columns=[
+                "case",
+                "teacher",
+                "compiler",
+                "other pupil",
+                "chains",
+                "D220",
+                "registered versions",
+                "post hoc",
+                "post hoc versions",
+            ],
+        ).to_csv(data_dir / "compiler_witnesses.csv", index=False)
         studies_by_id = {d["study"]: d for entries in selected.values() for d, _ in entries}
         (dest / "replication.md").write_text(scoreboard(rows, studies_by_id))
 
@@ -588,13 +811,17 @@ def score_tables(rows, studies):
     ]:
         counts = Counter(a[4] for a in claims if a[2] == kind)
         n = counts[yes] + counts[no]
+        after = Counter(
+            f[0] for row in rows for a, f in zip(row["claims"], row["filtered"], strict=True) if a[2] == kind
+        )
+        scored = after[yes] + after[no]
         totals.append(
             [
                 label,
                 sum(counts.values()),
                 f"{counts[yes]}/{n}" if n else "No equivalent test",
                 sum(counts.values()) - n,
-                "Unavailable",
+                f"{after[yes]}/{scored}" if scored else "No equivalent test",
             ]
         )
     levels = []

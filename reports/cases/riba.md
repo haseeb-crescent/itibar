@@ -2,6 +2,8 @@
 
 Of 28 candidate versions, 4 carry the selected report. Their 5 distinct chains give **مسروق بن الأجدع الهمداني (r7430)** as the leading branching narrator (5 chains). The unfiltered pool gives يحيى بن أبي كثير الطائي (r8208).
 
+Filtering removes 1 distinct chains (dates 1, critic 0, borrowed 0, overlaps counted once). The remaining 4 give **مسروق بن الأجدع الهمداني (r7430)**.
+
 One chain in the Six Books gives no branching hub. The wider search adds 4 chains from other books.
 
 Earliest book bound **275 AH** · سنن ابن ماجه.
@@ -12,13 +14,13 @@ Earliest book bound **275 AH** · سنن ابن ماجه.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| p15 | 10 | hub | عبد الله بن مسعود · The authors propose Ibn Masʿud as the common link because his transmission bundle is broad. | open | r5079 · chains 5 · pupils 1 · Companion position |
-| p15 | 10 | partial | عبد الرحمن بن يزيد · The authors identify Ibn Masʿud’s pupils, including ʿAbd al-Rahman b. Yazid, as partial common links. | open | No unique route match |
-| p15 | 10 | partial | مسروق · The authors identify Masruq among Ibn Masʿud’s pupils and partial common links. | agree | r7430 · chains 5 · pupils 2 |
-| p15 | 10 | partial | أبو سلمة · The authors include Abu Salama among the partial common links. | open | No unique route match |
-| p15 | 11 | wording | The Ibn Majah wording says usury has seventy-three doors. | observed | 4/4 texts contain the marker |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| p15 | 10 | hub | عبد الله بن مسعود · The authors propose Ibn Masʿud as the common link because his transmission bundle is broad. | open | r5079 · chains 5 · pupils 1 · Companion position | open r5079 · chains 4 · pupils 1 · Companion position |
+| p15 | 10 | partial | عبد الرحمن بن يزيد · The authors identify Ibn Masʿud’s pupils, including ʿAbd al-Rahman b. Yazid, as partial common links. | open | No unique route match | open No unique route match |
+| p15 | 10 | partial | مسروق · The authors identify Masruq among Ibn Masʿud’s pupils and partial common links. | agree | r7430 · chains 5 · pupils 2 | agree r7430 · chains 4 · pupils 2 |
+| p15 | 10 | partial | أبو سلمة · The authors include Abu Salama among the partial common links. | open | No unique route match | open No unique route match |
+| p15 | 11 | wording | The Ibn Majah wording says usury has seventy-three doors. | observed | 4/4 texts contain the marker | observed 4/4 texts contain the marker |
 
 ### Branches and places
 

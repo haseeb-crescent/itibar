@@ -2,6 +2,8 @@
 
 Of 277 candidate versions, 174 carry the selected report. Their 241 distinct chains give **عبد الله بن أبي مليكة القرشي (r4932)** as the leading branching narrator (63 chains). The unfiltered pool gives عبد الله بن أبي مليكة القرشي (r4932).
 
+Filtering removes 5 distinct chains (dates 5, critic 0, borrowed 0, overlaps counted once). The remaining 236 give **عبد الله بن أبي مليكة القرشي (r4932)**.
+
 Within the Six Books, 49 chains give عبد الله بن أبي مليكة القرشي (r4932). The wider search adds 192 chains from other books.
 
 Earliest book bound **179 AH** · موطأ مالك رواية يحيى الليثي.
@@ -12,13 +14,53 @@ Earliest book bound **179 AH** · موطأ مالك رواية يحيى اللي
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| lie | 2 | wording | The maxim circulates alone and with narrative frames, with both weeping and lamentation terms. | observed | 155/169 texts contain the marker |
-| lie | 12 | context | Juynboll distinguishes Medinan weeping reports from predominantly Iraqi lamentation material. | open | No equivalent test |
-| p47 | 133 | branch | مالك بن أنس · The thesis identifies the shared route through Mālik and Qutayba in its comparison of versions in Muslim, al-Tirmidhī, al-Nasāʾī, and Abū Nuʿaym. | present | r6659 · chains 29 · pupils 10 |
-| p47 | 133 | wording | مالك بن أنس · The compared versions largely agree in structure while varying in small details, including the presence of عليه, قال versus omitted wording, يغفر/غفر/عفى, رسول الله/النبي, and في قبرها. | open | No equivalent test |
-| p47 | 154 | wording | عائشة بنت أبي بكر الصديق · The thesis tabulates report elements across the ʿĀʾisha variants, including attribution of Ibn ʿUmar’s statement, the correction, the Jewish woman episode, and punishment in the grave. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| lie | 2 | wording | The maxim circulates alone and with narrative frames, with both weeping and lamentation terms. | observed | 155/169 texts contain the marker | observed 151/165 texts contain the marker |
+| lie | 12 | context | Juynboll distinguishes Medinan weeping reports from predominantly Iraqi lamentation material. | open | No equivalent test | — |
+| p47 | 133 | branch | مالك بن أنس · The thesis identifies the shared route through Mālik and Qutayba in its comparison of versions in Muslim, al-Tirmidhī, al-Nasāʾī, and Abū Nuʿaym. | present | r6659 · chains 29 · pupils 10 | present r6659 · chains 29 · pupils 10 |
+| p47 | 133 | wording | مالك بن أنس · The compared versions largely agree in structure while varying in small details, including the presence of عليه, قال versus omitted wording, يغفر/غفر/عفى, رسول الله/النبي, and في قبرها. | open | No equivalent test | open No equivalent test |
+| p47 | 154 | wording | عائشة بنت أبي بكر الصديق · The thesis tabulates report elements across the ʿĀʾisha variants, including attribution of Ibn ʿUmar’s statement, the correction, the Jewish woman episode, and punishment in the grave. | open | No equivalent test | open No equivalent test |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r4657 (2), r5085 (3), r9598 (4), r26604 (1).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r3443 → r488 | 5973800 | الحسن بن محمد الزعفراني (r1296) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r3443 → r488 | 5973800 | الحميدي عبد الله بن الزبير (r4698) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r3443 → r488 | 5973800 | إبراهيم بن بشار الرمادي (r809) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r488 | 5973800 | عبد الأعلى بن حماد الباهلي (r4205) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r488 | 5973800 | عثمان بن أبي شيبة العبسي (r5551) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r488 | 5973800 | هشام بن عمار السلمي (r8056) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15516100, 15516200 | الحسن بن محمد الزعفراني (r1296) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r3443 → r4698 | 15516100, 15516200 | إبراهيم بن بشار الرمادي (r809) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15516100, 15516200 | عبد الأعلى بن حماد الباهلي (r4205) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15516100, 15516200 | عثمان بن أبي شيبة العبسي (r5551) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15516100, 15516200 | هشام بن عمار السلمي (r8056) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r4968 → r4533 | 21596100 | سالم بن نوح البصري (r3201) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r5223 → r4533 | 21594500 | عبد المجيد بن عبد العزيز العتكي (r5184) | 16 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r5223 → r4533 | 21594500 | الحجاج بن محمد المصيصي (r2304) | 4 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r5223 → r4533 | 21594500 | عبد الله بن المبارك الحنظلي (r4716) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5231 → r488 | 5545000 | محمد بن بشار العبدي (r6879) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5231 → r488 | 5545000 | محمد بن عبد الله الحراني (r51134) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6904 → r488 | 5564500 | ابن أبي شيبة العبسي (r5049) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r6904 → r488 | 5564500 | محمد بن بشار العبدي (r6879) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r6904 → r488 | 5564500 | أبو داود الطيالسي (r3585) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6904 → r488 | 5564500 | محمد بن المثنى العنزي (r6861) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8160 → r488 | 3655000, 6068900, 6135600 | ابن أبي شيبة العبسي (r5049) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8271 → r488 | 3642100 | زهير بن حرب الحرشي (r3036) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8271 → r488 | 3642100 | عبيد الله بن سعيد اليشكري (r5390) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8271 → r488 | 3642100 | عبيد الله بن عمر الجشمي (r5422) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8271 → r488 | 3642100 | العباس بن الوليد النرسي (r4167) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8271 → r488 | 3642100 | عبد الرحمن بن محمد الحارثي (r20955) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8513 → r488 | 3646000, 4218700 | سليمان بن سيف الطائي (r3598) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8513 → r488 | 3646000, 4218700 | عبد الله بن أبي زياد القطواني (r4693) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8513 → r488 | 3646000, 4218700 | محمد بن يحيى الذهلي (r7323) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8513 → r488 | 3646000, 4218700 | محمد بن سعد العوفي (r29197) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 
 ### Branches and places
 

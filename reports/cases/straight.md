@@ -2,6 +2,8 @@
 
 Of 83 candidate versions, 77 carry the selected report. Their 112 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (48 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
+Filtering removes 30 distinct chains (dates 2, critic 28, borrowed 0, overlaps counted once). The remaining 82 give **عروة بن الزبير الأسدي (r5594)**. Removing critic rejections alone moves the lead from محمد بن شهاب الزهري (r7272) to عروة بن الزبير الأسدي (r5594).
+
 Within the Six Books, 2 chains give محمد بن شهاب الزهري (r7272). The wider search adds 110 chains from other books.
 
 Earliest book bound **197 AH** · الجامع في الحديث لابن وهب.
@@ -12,12 +14,37 @@ Earliest book bound **197 AH** · الجامع في الحديث لابن وهب
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| p49 | 5 | hub | ابن شهاب الزهري · The article identifies al-Zuhrī as the principal transmitter branch and describes the report as reaching him through multiple Successor routes. | agree | r7272 · chains 48 · pupils 7 |
-| p49 | 5 | branch | يعلى بن عطاء · One of three later Successor routes in the survey. | present | r8550 · chains 21 · pupils 2 |
-| p49 | 5 | branch | هشام بن عروة · One of three later Successor routes in the survey. | present | r8055 · chains 39 · pupils 15 |
-| p49 | 20 | wording | ابن وهب · The source-centered comparison finds close agreement between the version in Ibn Wahb and the later version in al-Ṭabarānī. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| p49 | 5 | hub | ابن شهاب الزهري · The article identifies al-Zuhrī as the principal transmitter branch and describes the report as reaching him through multiple Successor routes. | agree | r7272 · chains 48 · pupils 7 | different r7272 · chains 19 · pupils 5 |
+| p49 | 5 | branch | يعلى بن عطاء · One of three later Successor routes in the survey. | present | r8550 · chains 21 · pupils 2 | present r8550 · chains 21 · pupils 2 |
+| p49 | 5 | branch | هشام بن عروة · One of three later Successor routes in the survey. | present | r8055 · chains 39 · pupils 15 | present r8055 · chains 38 · pupils 15 |
+| p49 | 20 | wording | ابن وهب · The source-centered comparison finds close agreement between the version in Ibn Wahb and the later version in al-Ṭabarānī. | open | No equivalent test | open No equivalent test |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r46427 (3), r62448 (1).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r823 → r3585 | 15120300 | محمد بن جعفر الوركاني (r6908) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r823 → r3585 | 15120300 | يزيد بن هارون الواسطي (r8488) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r823 → r3585 | 15120300 | يعقوب بن كاسب المدني (r8521) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r823 → r3585 | 15120300 | عاصم بن علي الواسطي (r4071) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r823 → r3585 | 15120300 | عبد الله بن صالح الجهني (r4864) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r823 → r3585 | 15120300 | عبد الله بن مسلمة الحارثي (r5085) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r823 → r3585 | 15120300 | محمد بن عثمان القرشي (r7167) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r823 → r3585 | 15120300 | مظفر بن مدرك الخراساني (r7542) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r823 → r3585 | 15120300 | نعيم بن حماد الخزاعي (r7912) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r823 → r3585 | 15120300 | هشام بن عبد الملك الباهلي (r8053) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r823 → r3585 | 15120300 | يحيى بن يحيى النيسابوري (r8350) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r823 → r3585 | 15120300 | أحمد بن أبان القرشي (r41210) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6904 → r488 | 5128600 | محمد بن بشار العبدي (r6879) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8062 → r488 | 5517100 | عبد الله بن محمد القضاعي (r5064) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8062 → r488 | 5517100 | عبيد الله بن عمر الجشمي (r5422) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8062 → r488 | 5517100 | محمد بن عبيد بن سفيان (r29945) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 
 ### Branches and places
 

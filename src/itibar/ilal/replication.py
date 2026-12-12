@@ -32,7 +32,7 @@ DIR = paths.ROOT / "labels" / "ilal" / "replication"
 
 
 def studies() -> list[dict]:
-    """Frozen T7 studies only. Classical and catalogue readings run through itibar.cases (D218, D227)."""
+    """Frozen T7 studies only. Classical and catalogue readings run through itibar.cases (D218, D230)."""
     out = [yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(DIR.glob("*.yaml"))]
     return [s for s in out if s.get("kind", "study") == "study"]
 

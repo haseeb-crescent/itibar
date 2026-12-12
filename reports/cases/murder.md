@@ -2,6 +2,8 @@
 
 Of 43 candidate versions, 24 carry the selected report. Their 29 distinct chains give **أبو إسحاق السبيعي (r6155)** as the leading branching narrator (18 chains). The unfiltered pool gives أبو إسحاق السبيعي (r6155).
 
+Filtering removes 2 distinct chains (dates 1, critic 0, borrowed 1, overlaps counted once). The remaining 27 give **أبو إسحاق السبيعي (r6155)**.
+
 Within the Six Books, 5 chains give أبو إسحاق السبيعي (r6155). The wider search adds 24 chains from other books.
 
 Earliest book bound **224 AH** · الأموال للقاسم بن سلام.
@@ -12,17 +14,17 @@ Earliest book bound **224 AH** · الأموال للقاسم بن سلام.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| debate | 46 | hub | ابن شهاب الزهري · The authors accept al-Zuhrī as the common link and common source of one murder narrative, while treating the underlying source question separately. | different | r7272 · chains 5 · pupils 3 |
-| debate | 51 | hub | أبو إسحاق السبيعي · The authors argue that combining isnād and matn variants supports treating Abū Isḥāq as a real common link for a distinct murder version. | agree | r6155 · chains 18 · pupils 4 |
-| debate | 53 | context | عبد الله بن أنيس وأولاده → عبد الله بن أنيس · The authors describe the two extant Ibn Unays accounts as largely independent narratives with a shared structural core, possibly traceable through his children. | open | No equivalent test |
-| p38 | 5 | context | أبو إسحاق · Ahmad reports Motzki’s analysis that Abū Isḥāq is the common link for the detailed al-Barāʾ versions, while distinguishing the brief versions. | open | No equivalent test |
-| p38 | 5 | context | إسرائيل · Ahmad reports Motzki’s identification of Isrāʾīl as a partial common link among several detailed versions. | open | No equivalent test |
-| p38 | 13 | context | متن رواية البراء · Ahmad compares the presence of keys and the staircase details across accounts. | open | No equivalent test |
-| p38 | 26 | context | الخلاصة التاريخية · Ahmad reports Motzki’s minimal historical kernel: a mission under Ibn ʿAtīk to kill Abū Rāfiʿ, with an injury during descent and confirmation of the victim’s death. | open | No equivalent test |
-| p38 | 24 | context | Ahmad objects to the weight given to al-Wāqidī without a fuller treatment of earlier criticism. | open | No equivalent test |
-| p38 | 27 | context | He questions the treatment of transmission before the common link. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| debate | 46 | hub | ابن شهاب الزهري · The authors accept al-Zuhrī as the common link and common source of one murder narrative, while treating the underlying source question separately. | different | r7272 · chains 5 · pupils 3 | different r7272 · chains 5 · pupils 3 |
+| debate | 51 | hub | أبو إسحاق السبيعي · The authors argue that combining isnād and matn variants supports treating Abū Isḥāq as a real common link for a distinct murder version. | agree | r6155 · chains 18 · pupils 4 | agree r6155 · chains 16 · pupils 4 |
+| debate | 53 | context | عبد الله بن أنيس وأولاده → عبد الله بن أنيس · The authors describe the two extant Ibn Unays accounts as largely independent narratives with a shared structural core, possibly traceable through his children. | open | No equivalent test | — |
+| p38 | 5 | context | أبو إسحاق · Ahmad reports Motzki’s analysis that Abū Isḥāq is the common link for the detailed al-Barāʾ versions, while distinguishing the brief versions. | open | No equivalent test | — |
+| p38 | 5 | context | إسرائيل · Ahmad reports Motzki’s identification of Isrāʾīl as a partial common link among several detailed versions. | open | No equivalent test | — |
+| p38 | 13 | context | متن رواية البراء · Ahmad compares the presence of keys and the staircase details across accounts. | open | No equivalent test | — |
+| p38 | 26 | context | الخلاصة التاريخية · Ahmad reports Motzki’s minimal historical kernel: a mission under Ibn ʿAtīk to kill Abū Rāfiʿ, with an injury during descent and confirmation of the victim’s death. | open | No equivalent test | — |
+| p38 | 24 | context | Ahmad objects to the weight given to al-Wāqidī without a fuller treatment of earlier criticism. | open | No equivalent test | — |
+| p38 | 27 | context | He questions the treatment of transmission before the common link. | open | No equivalent test | — |
 
 The Kufan Abū Isḥāq and Medinan al-Zuhrī bundles are distinct. Sīra-only material may be missing.
 

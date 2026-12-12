@@ -8,30 +8,36 @@ In [group 44](fitr.md), a search for the verb meaning *prescribed* finds just on
 
 The group contains 573 versions. The prescription and quantity test gives 327 chains across all attributions. Restricting the comparison to Ibn ʿUmar leaves **250 chains from 178 versions**. Nāfiʿ appears in 246. Mālik has 84 direct chains from him, ʿUbayd Allāh 58 and Ayyūb 23. All three branch again. The Six Books alone give 28 chains and the same leading transmitter.
 
-That branching fits Wahid’s test and the patterns in Akpınar’s tables. Is the wording borrowed? **All 20 other pupil lines lack a usable comparison with Mālik.** The text measure sets copies aside. All 53 full or partial versions on the direct Mālik line carry copy links. In source version 3497000, Mālik is the compiler, a position left off the path. The graph can show substantial branching even when the wording measure has no eligible Mālik path.
+That branching fits Wahid’s test and the patterns in Akpınar’s tables. Is the wording borrowed? **Under registered D220, all 20 other pupil lines lack a usable comparison with Mālik.** The text measure sets copies aside. All 53 full or partial versions on the direct Mālik line carry copy links. In source version 3497000, Mālik is the compiler, a position left off the path. The graph can show substantial branching even when the wording measure has no eligible Mālik path.
+
+In a separate **post hoc** comparison we put Mālik’s own two Muwaṭṭaʾ recensions at his node and still count no copies. Sixteen pupil lines become readable. None of 89 readable versions flags. **Both recensions have the same compiler.** D220 needs two distinct compilers on the source line for a feature to count in its favour, so these scores cannot cross the positive threshold. The verb split tells us that the lines differ in one word. The instrument asks whether a version shares diagnostic readings with Mālik more than with its own line. Neither test proves independence. D220’s calibration predates this change in eligibility. [Group 44](fitr.md) gives the power figures and both readings for every pupil.
 
 Qureshi objects to dating the more detailed version later on length alone. The confession case below shows why that matters. Juynboll’s 1993 article and Motzki’s reply still [await full text](README.md#waiting-for-full-text). Accounts of their positions in other papers receive no votes in their names.
 
 ## What agrees
 
-Across **32 reports and 39 publications**, the leading branching narrator matches **9 of 18** comparable hub claims. A proposed partial hub has at least two observed pupils in **19 of 20** comparable claims. The two tests ask different questions. Several narrators can branch in one report, but only one can lead the count.
+Across **32 reports and 39 publications**, the leading branching narrator matches **9 of 18** comparable hub claims. A proposed partial hub has at least two observed pupils in **19 of 20** comparable claims. The two tests ask different questions. Several narrators can branch in one report, but only one can lead the count. **Filtering costs one hub agreement (8 of 18) and leaves partial hubs at 19 of 20.**
 
 | Measure | Claims | Face value | Unscored | Filtered |
 |---|---|---|---|---|
-| Leading hub | 23 | 9/18 | 5 | Unavailable |
-| Partial hub | 22 | 19/20 | 2 | Unavailable |
-| Named branch present | 30 | 26/26 | 4 | Unavailable |
-| Claimed independent route present | 8 | 5/5 | 3 | Unavailable |
-| Borrowing flag | 5 | 1/4 | 1 | Unavailable |
-| Wording marker found | 42 | 18/24 | 18 | Unavailable |
-| Origin date | 9 | No equivalent test | 9 | Unavailable |
-| Origin place | 3 | No equivalent test | 3 | Unavailable |
+| Leading hub | 23 | 9/18 | 5 | 8/18 |
+| Partial hub | 22 | 19/20 | 2 | 19/20 |
+| Named branch present | 30 | 26/26 | 4 | 25/26 |
+| Claimed independent route present | 8 | 5/5 | 3 | 5/5 |
+| Borrowing flag | 5 | 1/4 | 1 | 2/5 |
+| Wording marker found | 42 | 18/24 | 18 | 18/24 |
+| Origin date | 9 | No equivalent test | 9 | No equivalent test |
+| Origin place | 3 | No equivalent test | 3 | No equivalent test |
 
 Each row counts claims, including separate scholarly readings of one report. The 35 contextual observations carry no score. Four hub proposals are at the Companion level and one has a name conflict. Two proposed partial links lack a unique match. A match on a branch means the named path is present. Names are resolved among people on the selected chains, so the branch rows measure coverage conditional on resolution. They are unsuitable as accuracy rates. The five observed paths claimed as independent remain **unresolved as to independence**. The borrowing row counts a flag among decisive instrument readings. Three show no sign and one further route splits. A negative reading cannot establish that a route was independent. See the [instrument and its limited sensitivity](borrowing.md).
 
 The wording row tests only the presence of a specified marker. Six searches found no marker, including narrow Arabic formulations that may miss paraphrases. None of the 42 wording claims receives an automatic vote for **originality**. The nine date claims include seven numerical comparisons with the earliest compiler-death bound. That bound can exclude an origin later than the book, but cannot identify the first telling. Place comparisons use recorded residences only. One leading narrator lacks a recorded residence. For example, Shuʿba’s Basra and Wāsiṭ are consistent with Juynboll’s Iraqi account, and the earliest book bound of 154 AH falls inside his proposed interval. Neither observation locates the first telling.
 
-The filtered column is unavailable. At the recorded base, PR 27 had not reached main. No substitute filter or second set of totals was used. Face value still requires the correct report. Removing unrelated words and removing doubtful routes are separate operations.
+**What filtering changes.** D230–D231 keep the report, names and claim restrictions fixed. We remove the union once. D229’s dates screen requires impossible hearing dates and no listing by al-Mizzī. The other two sets come from the linked final critic rejections and D220 borrowed routes. We use the corpus removals in the selected clusters at either published branching threshold (2 or 3), across cluster and report networks. Every recorded occurrence of a flagged route goes. We then repeat the tests on surviving chains and their versions. The unscored count describes face value. The post hoc compiler comparison never feeds the screens.
+
+Critic rejections alone move both leaders. In [standing firm](straight.md), ʿUrwa overtakes al-Zuhrī, costing the agreement. In [dyeing grey hair](dye.md), Abū Salama overtakes Hishām without a scored hub claim. The critics’ screen also removes all 14 selected chains through Ibn ʿAmr in [the three mosques](trip.md). It leaves one of two readable Sharīk versions in [the marital-age comparison](aisha_marital_age.md). The one flag remains, so a split becomes a flag without any new positive evidence.
+
+**Compiler audit.** Across all 32 reports we checked the leader and every narrator with at least two named pupils whose line lacked eligible wording. We also traced copies to their originating compiler where available. [All pupil comparisons](data/compiler_witnesses.csv) give registered and post hoc readings side by side. Of 397 comparisons, 254 across 18 cases now return scores. The rest lack a reading. A single compiler on the restored side cannot supply a positive diagnostic feature. In [the stone case](stone.md) even ʿAbd al-Razzāq’s book points to Hammām’s text. The witness belongs at Hammām. The five comparisons there remain unreadable.
 
 ## How much work went into the comparison
 
@@ -106,6 +112,6 @@ The 116-entry census contains 62 Tier A records. These tables cover the 34 avail
 | 3287 | [Teach her the namla incantation](ruq.md) | ruq | 34 | أبو بكر بن سليمان العدوي (r117) | 33 | — |
 | 3535 | [Compiling scripture and praising Syria](syria.md) | p89 | 36 | يزيد بن قيس الأزدي (r8366) | 35 | — |
 
-Run `make case STUDY=catalogue` to rebuild all cases and tables. An individual study ID rebuilds its shared cases. The prose describes this snapshot and needs review when the shelf or pipeline changes. See the [waiting list](README.md#waiting-for-full-text) and [schema](../../labels/ilal/replication/README.md).
+With the full `make network-units` outputs in place, run `make case STUDY=catalogue` to rebuild all cases and tables. An individual study ID rebuilds its shared cases. The prose describes this snapshot and needs review when the shelf or pipeline changes. See the [waiting list](README.md#waiting-for-full-text) and [schema](../../labels/ilal/replication/README.md).
 
-The comparison uses one vote per distinct chain ID, keeping resolved references to retained versions. It drops a compiler at position zero when marked and assigns gaps chain-specific IDs. Among narrators below the first transmitter with at least two named next pupils, the largest chain count wins, then the shallower position, then the smaller ID. A Companion-level proposal is outside that test. A partial claim uses the named teacher edge when specified. The comparison measures branching at face value. It does not reproduce the full network cut calculation in the first three worked examples. Dictionary links require high confidence. Critical entries must link to a selected version or match the report’s words within a linked group. An empty row only describes available annotations.
+The comparison uses one vote per distinct chain ID, keeping resolved references to retained versions. It drops a compiler at position zero when marked and assigns gaps chain-specific IDs. Among narrators below the first transmitter with at least two named next pupils, the largest chain count wins, then the shallower position, then the smaller ID. A Companion-level proposal is outside that test. A partial claim uses the named teacher edge when specified. The comparison measures branching at face value and again after the three screens. It does not reproduce the full network cut calculation in the first three worked examples. Dictionary links require high confidence. Critical entries must link to a selected version or match the report’s words within a linked group. An empty row only describes available annotations.

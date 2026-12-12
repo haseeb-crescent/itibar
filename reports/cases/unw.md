@@ -2,6 +2,8 @@
 
 Of 206 candidate versions, 48 carry the selected report. Their 68 distinct chains give **سعيد بن جبير الأسدي (r3307)** as the leading branching narrator (35 chains). The unfiltered pool gives محمد بن مسلم القرشي (r7270).
 
+Filtering removes 2 distinct chains (dates 2, critic 0, borrowed 0, overlaps counted once). The remaining 66 give **سعيد بن جبير الأسدي (r3307)**.
+
 Within the Six Books, 15 chains give سعيد بن جبير الأسدي (r3307). The wider search adds 53 chains from other books.
 
 Earliest book bound **211 AH** · مصنف عبد الرزاق.
@@ -13,13 +15,36 @@ Earliest book bound **211 AH** · مصنف عبد الرزاق.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| unw | 21 | branch | هشام بن سعد · The women motif occurs in both of his traditions from ʿUmar and is traced to him; his version is treated as secondary in relation to the Ibn ʿAbbās and Abū l-Zubayr versions. | open | No unique route match |
-| unw | 21 | date | هشام بن سعد · The women motif in his traditions is dated to the second quarter or middle of the second Islamic century, consistent with his death in 160 AH. | bound | Earliest book bound 211 AH vs 125–160 AH |
-| unw | 21 | wording | ليث بن أبي سليم · His Ibn ʿAbbās versions include a woman rebuking those present for not following the Prophet’s instruction; the wording differs from Hishām’s but conveys a similar rebuke. | unseen | 0/46 texts contain the marker |
-| unw | 21 | date | ليث بن أبي سليم · The woman motif in his traditions is dated to the second quarter of the second Islamic century. | bound | Earliest book bound 211 AH vs 125–150 AH |
-| unw | 21 | wording | أبو الزبير · His version shares the discord motif with Ibn ʿAbbās versions, while the ʿUmar motif is described as occurring in Hijazi-origin versions. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| unw | 21 | branch | هشام بن سعد · The women motif occurs in both of his traditions from ʿUmar and is traced to him; his version is treated as secondary in relation to the Ibn ʿAbbās and Abū l-Zubayr versions. | open | No unique route match | open No unique route match |
+| unw | 21 | date | هشام بن سعد · The women motif in his traditions is dated to the second quarter or middle of the second Islamic century, consistent with his death in 160 AH. | bound | Earliest book bound 211 AH vs 125–160 AH | — |
+| unw | 21 | wording | ليث بن أبي سليم · His Ibn ʿAbbās versions include a woman rebuking those present for not following the Prophet’s instruction; the wording differs from Hishām’s but conveys a similar rebuke. | unseen | 0/46 texts contain the marker | unseen 0/45 texts contain the marker |
+| unw | 21 | date | ليث بن أبي سليم · The woman motif in his traditions is dated to the second quarter of the second Islamic century. | bound | Earliest book bound 211 AH vs 125–150 AH | — |
+| unw | 21 | wording | أبو الزبير · His version shares the discord motif with Ibn ʿAbbās versions, while the ʿUmar motif is described as occurring in Hijazi-origin versions. | open | No equivalent test | open No equivalent test |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r1540 (2), r9711 (1), r14872 (1), r27712 (1), r27809 (1).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r3443 → r4533 | 21919900, 22817300 | قتيبة بن سعيد الثقفي (r6460) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21919900, 22817300 | الحسن بن محمد الزعفراني (r1296) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r3443 → r4533 | 21919900, 22817300 | قبيصة بن عقبة السوائي (r6454) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21919900, 22817300 | سعيد بن منصور الخراساني (r3401) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21919900, 22817300 | عبد الجبار بن العلاء العطار (r4214) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4533 | 21919900, 22817300 | ابن أبي شيبة العبسي (r5049) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4533 | 21919900, 22817300 | علي بن المديني (r5792) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4533 | 21919900, 22817300 | عمرو بن محمد الناقد (r6195) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4533 | 21919900, 22817300 | محمد بن سلام البيكندي (r6995) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21919900, 22817300 | محمد بن منصور الخزاعي (r7289) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21919900, 22817300 | محمد بن أبي عمر العدني (r7317) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4533 | 21919900, 22817300 | يحيى بن آدم الأموي (r8192) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21919900, 22817300 | يونس بن عبد الأعلي الصدفي (r8613) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21919900, 22817300 | أحمد بن حماد الدولابي (r9811) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 
 ### Branches and places
 

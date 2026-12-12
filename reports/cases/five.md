@@ -4,6 +4,8 @@ Of 169 candidate versions, 80 carry the selected report. Their 114 distinct chai
 
 Of 115 chains selected by wording, keep only those starting at أبو هريرة الدوسي (r4396).
 
+Filtering removes 5 distinct chains (dates 2, critic 3, borrowed 0, overlaps counted once). The remaining 109 give **محمد بن شهاب الزهري (r7272)**.
+
 Within the Six Books, 17 chains give محمد بن شهاب الزهري (r7272). The wider search adds 97 chains from other books.
 
 Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
@@ -14,17 +16,45 @@ Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| p50 | 2 | hub | ابن شهاب الزهري · The abstract describes a single-transmitter bottleneck in the first three layers up to al-Zuhri, followed by an increase in transmitters. | agree | r7272 · chains 94 · pupils 8 |
-| p50 | 23 | wording | أبو هريرة الدوسي · The study distinguishes two formulations of the five-practices report, including a version that names the toothstick instead of the moustache trimming. | observed | 5/80 texts contain the marker |
-| p50 | 2 | context | Ay compares forms stopping at Abū Hurayra with those attributed to the Prophet. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| p50 | 2 | hub | ابن شهاب الزهري · The abstract describes a single-transmitter bottleneck in the first three layers up to al-Zuhri, followed by an increase in transmitters. | agree | r7272 · chains 94 · pupils 8 | agree r7272 · chains 92 · pupils 7 |
+| p50 | 23 | wording | أبو هريرة الدوسي · The study distinguishes two formulations of the five-practices report, including a version that names the toothstick instead of the moustache trimming. | observed | 5/80 texts contain the marker | observed 5/76 texts contain the marker |
+| p50 | 2 | context | Ay compares forms stopping at Abū Hurayra with those attributed to the Prophet. | open | No equivalent test | — |
 
 The source index classifies every record in group 516 as raised. It offers no separate stopped sample for Ay’s contrast.
 
 | Chain endpoint | Chains |
 |---|---|
 | أبو هريرة الدوسي (r4396) | 114 |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r4533 (4), r63472 (1).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r3443 → r4698 | 15585500 | زكريا بن يحيى المروزي (r17273) | 14 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 6 readable |
+| r3443 → r4698 | 15585500 | ابن أبي شيبة العبسي (r5049) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r3443 → r4698 | 15585500 | عمرو بن محمد الناقد (r6195) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15585500 | محمد بن عبد الله المقرئ (r7137) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r3443 → r4698 | 15585500 | مسدد بن مسرهد الأسدي (r7426) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r3443 → r4698 | 15585500 | إسحاق بن راهويه المروزي (r927) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15585500 | زهير بن حرب الحرشي (r3036) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15585500 | سريح بن يونس المروروذي (r3220) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15585500 | علي بن المديني (r5792) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15585500 | محمد بن زياد الزيادي (r6975) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15585500 | محمد بن نمير الهمداني (r7136) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15585500 | إبراهيم بن الأشعث البخاري (r11213) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7272 → r7633 | 26630800 | سفيان بن عيينة الهلالي (r3443) | 38 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 20 readable |
+| r7272 → r7633 | 26630800 | يونس بن يزيد الأيلي (r8621) | 26 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 12 readable |
+| r7272 → r7633 | 26630800 | إبراهيم بن سعد الزهري (r823) | 8 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 6 readable |
+| r7272 → r7633 | 26630800 | عبد الرحمن بن نمر اليحصبي (r4502) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7272 → r7633 | 26630800 | محمد بن أبي حفصة البصري (r6765) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7272 → r7633 | 26630800 | زمعة بن صالح اليماني (r3028) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7272 → r7633 | 26630800 | يونس بن عبيد العبدي (r8616) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 
 ### Branches and places
 

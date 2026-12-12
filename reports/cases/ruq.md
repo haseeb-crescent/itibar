@@ -2,6 +2,8 @@
 
 Of 32 candidate versions, 28 carry the selected report. Their 34 distinct chains give **أبو بكر بن سليمان العدوي (r117)** as the leading branching narrator (28 chains). The unfiltered pool gives أبو بكر بن سليمان العدوي (r117).
 
+Filtering removes 0 distinct chains (dates 0, critic 0, borrowed 0, overlaps counted once). The remaining 34 give **أبو بكر بن سليمان العدوي (r117)**.
+
 One chain in the Six Books gives no branching hub. The wider search adds 33 chains from other books.
 
 Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
@@ -12,13 +14,13 @@ Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| ruq | 260 | hub | سفيان الثوري · The author identifies Sufyan al-Thawri as the common link in most isnads of the ruqya-only category and associates its circulation with southern Iraq. | different | r3436 · chains 11 · pupils 6 |
-| ruq | 262 | partial | محمد بن المنكدر · The author identifies Muhammad al-Munkadir as a Medinan partial common link for the ruqya-only versions. | agree | r6864 · chains 13 · pupils 2 |
-| ruq | 262 | partial | صالح بن كيسان · Ṣāliḥ b. Kaysān is a Medinan partial link for the writing forms. | agree | r3891 · chains 14 · pupils 2 |
-| ruq | 262 | branch | عبد العزيز بن عمر · One of two proposed Syrian links for the writing form. | present | r4586 · chains 13 · pupils 5 |
-| ruq | 262 | branch | ابن شهاب الزهري · One of two proposed Syrian links for the writing form. | present | r7272 · chains 3 · pupils 2 |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| ruq | 260 | hub | سفيان الثوري · The author identifies Sufyan al-Thawri as the common link in most isnads of the ruqya-only category and associates its circulation with southern Iraq. | different | r3436 · chains 11 · pupils 6 | different r3436 · chains 11 · pupils 6 |
+| ruq | 262 | partial | محمد بن المنكدر · The author identifies Muhammad al-Munkadir as a Medinan partial common link for the ruqya-only versions. | agree | r6864 · chains 13 · pupils 2 | agree r6864 · chains 13 · pupils 2 |
+| ruq | 262 | partial | صالح بن كيسان · Ṣāliḥ b. Kaysān is a Medinan partial link for the writing forms. | agree | r3891 · chains 14 · pupils 2 | agree r3891 · chains 14 · pupils 2 |
+| ruq | 262 | branch | عبد العزيز بن عمر · One of two proposed Syrian links for the writing form. | present | r4586 · chains 13 · pupils 5 | present r4586 · chains 13 · pupils 5 |
+| ruq | 262 | branch | ابن شهاب الزهري · One of two proposed Syrian links for the writing form. | present | r7272 · chains 3 · pupils 2 | present r7272 · chains 3 · pupils 2 |
 
 ### Branches and places
 

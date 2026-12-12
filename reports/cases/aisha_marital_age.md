@@ -504,6 +504,8 @@ The chains decoded for records the corpus left unparsed count here only at posit
 
 Of 366 candidate versions, 162 carry the selected report. Their 200 distinct chains give **عروة بن الزبير الأسدي (r5594)** as the leading branching narrator (132 chains). The unfiltered pool gives عروة بن الزبير الأسدي (r5594).
 
+Filtering removes 4 distinct chains (dates 1, critic 3, borrowed 0, overlaps counted once). The remaining 196 give **عروة بن الزبير الأسدي (r5594)**.
+
 Within the Six Books, 30 chains give عروة بن الزبير الأسدي (r5594). The wider search adds 170 chains from other books.
 
 Earliest book bound **197 AH** · موطأ عبد الله بن وهب.
@@ -516,28 +518,58 @@ Earliest book bound **197 AH** · موطأ عبد الله بن وهب.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| idlibi | 16 | branch | عروة بن الزبير → هشام بن عروة · Hishām reports through his father. | present | r8055 · chains 117 · pupils 22 |
-| idlibi | 16 | independent | عروة بن الزبير → ابن شهاب الزهري · The Maʿmar route through al-Zuhrī and ʿUrwa counters a sole Hishām attribution. | present | r7272 · chains 14 · pupils 1 |
-| idlibi | 16 | independent | عائشة → الأسود بن يزيد · The al-Aswad route from ʿĀʾisha also bypasses Hishām. | present | r1146 · chains 29 · pupils 2 |
-| idlibi | 16 | wording | The al-Aswad version in Ibn Abī Shayba gives nine and eighteen. | observed | 17/158 texts contain the marker |
-| little | 480 | hub | هشام بن عروة · Hishām is the dominant common link across recensions. | different | r8055 · chains 119 · pupils 22 |
-| little | 480 | date | Little proposes 754–765 CE. | bound | Earliest book bound 197 AH vs 136–148 AH |
-| little | 480 | place | Little locates initial circulation in Kufa. | residence | Unknown |
-| little | 424 | wording | Hishām’s first form best explains development of the age variants, including conflation at nine. | observed | 88/158 texts contain the marker |
-| little | 22 | context | Little questions the assumed independence of the lines cited by al-Idlibī. | open | No equivalent test |
-| little | 404 | borrowed | محمد بن عمرو · Elaborate narrative via Abū Salama and Yaḥyā, likely from Hishām’s fourth version. | no_sign | r7225 · chains 4 · pupils 4 · 0 flags / 2 readable |
-| little | 404 | borrowed | عبثر بن القاسم · Likely dependence on al-Aʿmash via the Muṭarrif line. | no_sign | r4189 · chains 3 · pupils 2 · 0 flags / 3 readable |
-| little | 404 | borrowed | عمارة بن غزية · The Nasāʾī route may reflect Wuhayb’s recension or Muḥammad b. ʿAmr. | no_sign | r5887 · chains 2 · pupils 1 · 0 flags / 2 readable |
-| little | 405 | borrowed | شريك بن عبد الله · The Ṭabarānī line may draw on Jarīr or Ḥammād. | split | r3792 · chains 2 · pupils 2 · 1 flags / 2 readable |
-| little | 405 | borrowed | أبو الزناد · Ṭabarānī’s line through Ibn Abī al-Zinād may depend on the second Hishām version. | looks_borrowed | r4798 · chains 1 · pupils 1 · 1 flags / 1 readable |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| idlibi | 16 | branch | عروة بن الزبير → هشام بن عروة · Hishām reports through his father. | present | r8055 · chains 117 · pupils 22 | present r8055 · chains 117 · pupils 22 |
+| idlibi | 16 | independent | عروة بن الزبير → ابن شهاب الزهري · The Maʿmar route through al-Zuhrī and ʿUrwa counters a sole Hishām attribution. | present | r7272 · chains 14 · pupils 1 | present r7272 · chains 14 · pupils 1 |
+| idlibi | 16 | independent | عائشة → الأسود بن يزيد · The al-Aswad route from ʿĀʾisha also bypasses Hishām. | present | r1146 · chains 29 · pupils 2 | present r1146 · chains 29 · pupils 2 |
+| idlibi | 16 | wording | The al-Aswad version in Ibn Abī Shayba gives nine and eighteen. | observed | 17/158 texts contain the marker | observed 16/154 texts contain the marker |
+| little | 480 | hub | هشام بن عروة · Hishām is the dominant common link across recensions. | different | r8055 · chains 119 · pupils 22 | different r8055 · chains 119 · pupils 22 |
+| little | 480 | date | Little proposes 754–765 CE. | bound | Earliest book bound 197 AH vs 136–148 AH | — |
+| little | 480 | place | Little locates initial circulation in Kufa. | residence | Unknown | — |
+| little | 424 | wording | Hishām’s first form best explains development of the age variants, including conflation at nine. | observed | 88/158 texts contain the marker | observed 85/154 texts contain the marker |
+| little | 22 | context | Little questions the assumed independence of the lines cited by al-Idlibī. | open | No equivalent test | — |
+| little | 404 | borrowed | محمد بن عمرو · Elaborate narrative via Abū Salama and Yaḥyā, likely from Hishām’s fourth version. | no_sign | r7225 · chains 4 · pupils 4 · 0 flags / 2 readable | no_sign r7225 · chains 4 · pupils 4 · 0 flags / 2 readable |
+| little | 404 | borrowed | عبثر بن القاسم · Likely dependence on al-Aʿmash via the Muṭarrif line. | no_sign | r4189 · chains 3 · pupils 2 · 0 flags / 3 readable | no_sign r4189 · chains 3 · pupils 2 · 0 flags / 3 readable |
+| little | 404 | borrowed | عمارة بن غزية · The Nasāʾī route may reflect Wuhayb’s recension or Muḥammad b. ʿAmr. | no_sign | r5887 · chains 2 · pupils 1 · 0 flags / 2 readable | no_sign r5887 · chains 2 · pupils 1 · 0 flags / 2 readable |
+| little | 405 | borrowed | شريك بن عبد الله · The Ṭabarānī line may draw on Jarīr or Ḥammād. | split | r3792 · chains 2 · pupils 2 · 1 flags / 2 readable | looks_borrowed r3792 · chains 1 · pupils 1 · 1 flags / 1 readable |
+| little | 405 | borrowed | أبو الزناد · Ṭabarānī’s line through Ibn Abī al-Zinād may depend on the second Hishām version. | looks_borrowed | r4798 · chains 1 · pupils 1 · 1 flags / 1 readable | looks_borrowed r4798 · chains 1 · pupils 1 · 1 flags / 1 readable |
 
 | Marker | Chains | Through Hishām |
 |---|---|---|
 | Six | 80 | 49 |
 | Seven | 33 | 19 |
 | Dolls | 28 | 27 |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r918 (3), r4533 (12), r9598 (3).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r3443 → r6805 | 16001700, 16046800, 32792600, 38505400, 38520100 | الحميدي عبد الله بن الزبير (r4698) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r6805 | 16001700, 16046800, 32792600, 38505400, 38520100 | عمر بن محمد الأسدي (r6002) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r6805 | 16001700, 16046800, 32792600, 38505400, 38520100 | محمد بن أبي عمر العدني (r7317) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r6805 | 16001700, 16046800, 32792600, 38505400, 38520100 | محمد بن يوسف البخاري (r7341) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r6805 | 16001700, 16046800, 32792600, 38505400, 38520100 | محمد بن يوسف الفريابي (r7345) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r5288 → r5049 | 26145200 | هارون بن إسحاق الهمداني (r7971) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5288 → r5049 | 26145200 | محمد بن آدم الجهني (r6747) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r5288 → r5049 | 26145200 | عمرو بن محمد الناقد (r6195) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5288 → r5049 | 26145200 | محمد بن سوار الأزدي (r7013) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r5288 → r5049 | 26145200 | محمد بن نمير الهمداني (r7136) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r5288 → r5049 | 26145200 | هناد بن السري التميمي (r8098) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6936 → r5049 | 24141800, 26139000 | إسحاق بن راهويه المروزي (r927) | 5 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6936 → r5049 | 24141800, 26139000 | محمد بن العلاء الهمداني (r6852) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6936 → r5049 | 24141800, 26139000 | يحيى بن يحيى النيسابوري (r8350) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6936 → r5049 | 24141800, 26139000 | محمد بن نمير الهمداني (r7136) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6936 → r5049 | 24141800, 26139000 | هناد بن السري التميمي (r8098) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r6936 → r5049 | 24141800, 26139000 | أحمد بن حرب الطائي (r437) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r6936 → r5049 | 24141800, 26139000 | أحمد بن حنبل الشيباني (r488) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6936 → r5049 | 24141800, 26139000 | إبراهيم بن محمد السعدي (r875) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6936 → r5049 | 24141800, 26139000 | محمد بن المثنى العنزي (r6861) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6936 → r5049 | 24141800, 26139000 | يحيى بن عبد الحميد الحماني (r8287) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 
 ### Branches and places
 

@@ -2,6 +2,8 @@
 
 Of 142 candidate versions, 100 carry the selected report. Their 123 distinct chains give **الحسن البصري (r1239)** as the leading branching narrator (117 chains). The unfiltered pool gives الحسن البصري (r1239).
 
+Filtering removes 5 distinct chains (dates 2, critic 3, borrowed 0, overlaps counted once). The remaining 118 give **الحسن البصري (r1239)**.
+
 Within the Six Books, 13 chains give الحسن البصري (r1239). The wider search adds 110 chains from other books.
 
 Earliest book bound **204 AH** · اختلاف الحديث للشافعي.
@@ -12,14 +14,34 @@ Earliest book bound **204 AH** · اختلاف الحديث للشافعي.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| ubada | 94 | context | الحسن البصري · Likely circulated an early short exegetical report concerning Qurʾan 4:15, not the dual-penalty maxim. | open | No equivalent test |
-| ubada | 95 | hub | شعبة بن الحجاج · Presented as the earliest disseminator of the non-revelation penalty tradition; the report known through him lacks the revelation preamble. | different | r3795 · chains 25 · pupils 9 |
-| ubada | 95 | wording | مقاتل بن سليمان · His non-revelation version has an unusual opening and paraphrases the scriptural way clause; it may reflect a distinct or earlier formulation. | open | No equivalent test |
-| ubada | 87 | wording | الطيالسي · The revelation preamble and penalty maxim were joined in this transmission; the article argues the two elements were originally independent. | open | No equivalent test |
-| ubada | 88 | wording | أبو عبيد · Preserves an early distinctive opening to the prophetic dictum and both non-revelation and revelation forms. | open | No equivalent test |
-| ubada | 88 | date | عبد الرزاق · By the early third century AH, expanded revelation versions and the penalty tradition had been combined and attributed back to earlier transmitters. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| ubada | 94 | context | الحسن البصري · Likely circulated an early short exegetical report concerning Qurʾan 4:15, not the dual-penalty maxim. | open | No equivalent test | — |
+| ubada | 95 | hub | شعبة بن الحجاج · Presented as the earliest disseminator of the non-revelation penalty tradition; the report known through him lacks the revelation preamble. | different | r3795 · chains 25 · pupils 9 | different r3795 · chains 25 · pupils 9 |
+| ubada | 95 | wording | مقاتل بن سليمان · His non-revelation version has an unusual opening and paraphrases the scriptural way clause; it may reflect a distinct or earlier formulation. | open | No equivalent test | open No equivalent test |
+| ubada | 87 | wording | الطيالسي · The revelation preamble and penalty maxim were joined in this transmission; the article argues the two elements were originally independent. | open | No equivalent test | open No equivalent test |
+| ubada | 88 | wording | أبو عبيد · Preserves an early distinctive opening to the prophetic dictum and both non-revelation and revelation forms. | open | No equivalent test | open No equivalent test |
+| ubada | 88 | date | عبد الرزاق · By the early third century AH, expanded revelation versions and the penalty tradition had been combined and attributed back to earlier transmitters. | open | No equivalent test | — |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r28790 (2).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r7426 → r3567 | 2015800 | بكر بن حماد التاهرتي (r46158) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8062 → r3401 | 43403900 | قتيبة بن سعيد الثقفي (r6460) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r8062 → r3401 | 43403900 | يحيى بن يحيى النيسابوري (r8350) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8062 → r3401 | 43403900 | عمرو بن عون السلمي (r6177) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8062 → r3401 | 43403900 | يعقوب بن إبراهيم العبدي (r8514) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8062 → r3401 | 43403900 | سريج بن النعمان الجوهري (r3219) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8062 → r3401 | 43403900 | عبد الله بن محمد القضاعي (r5064) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8062 → r3401 | 43403900 | عمرو بن رافع البجلي (r6126) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8062 → r3401 | 43403900 | عمرو بن محمد الناقد (r6195) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8062 → r3401 | 43403900 | محمد بن الصباح الجرجرائي (r6847) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8062 → r3401 | 43403900 | وهبان بن بقية الواسطي (r8166) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 
 ### Branches and places
 

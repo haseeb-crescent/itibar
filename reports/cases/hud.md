@@ -2,6 +2,8 @@
 
 Of 735 candidate versions, 10 carry the selected report. Their 19 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (19 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
+Filtering removes 0 distinct chains (dates 0, critic 0, borrowed 0, overlaps counted once). The remaining 19 give **محمد بن شهاب الزهري (r7272)**.
+
 Within the Six Books, 4 chains give معمر بن أبي عمرو الأزدي (r7633). The wider search adds 15 chains from other books.
 
 Earliest book bound **256 AH** · صحيح البخاري.
@@ -14,13 +16,13 @@ Earliest book bound **256 AH** · صحيح البخاري.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| corpus | 24 | independent | عروة بن الزبير → هشام بن عروة · The authors find evidence that at least the first part of Hishām’s treaty narrative is independent of al-Zuhrī’s version. | open | No unique route match |
-| corpus | 24 | hub | ابن شهاب الزهري · The al-Zuhrī transmission contains several recensions whose shared content is closer to each other than to Hishām’s version. | agree | r7272 · chains 19 · pupils 2 |
-| corpus | 27 | wording | عروة بن الزبير · Distinctive treaty expressions recur across versions and are used to argue that wording as well as narrative content can be reconstructed. | unseen | 0/10 texts contain the marker |
-| debate | 40 | independent | عروة بن الزبير → هشام بن عروة · The authors argue that the Hishām recension is structurally and verbally distinct from al-Zuhrī’s recensions, including a briefer delegate sequence and distinctive details. | open | No unique route match |
-| debate | 40 | hub | ابن شهاب الزهري · The authors compare several al-Zuhrī recensions, noting their shared structure and wording despite differences in detail. | agree | r7272 · chains 19 · pupils 2 |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| corpus | 24 | independent | عروة بن الزبير → هشام بن عروة · The authors find evidence that at least the first part of Hishām’s treaty narrative is independent of al-Zuhrī’s version. | open | No unique route match | open No unique route match |
+| corpus | 24 | hub | ابن شهاب الزهري · The al-Zuhrī transmission contains several recensions whose shared content is closer to each other than to Hishām’s version. | agree | r7272 · chains 19 · pupils 2 | agree r7272 · chains 19 · pupils 2 |
+| corpus | 27 | wording | عروة بن الزبير · Distinctive treaty expressions recur across versions and are used to argue that wording as well as narrative content can be reconstructed. | unseen | 0/10 texts contain the marker | unseen 0/10 texts contain the marker |
+| debate | 40 | independent | عروة بن الزبير → هشام بن عروة · The authors argue that the Hishām recension is structurally and verbally distinct from al-Zuhrī’s recensions, including a briefer delegate sequence and distinctive details. | open | No unique route match | open No unique route match |
+| debate | 40 | hub | ابن شهاب الزهري · The authors compare several al-Zuhrī recensions, noting their shared structure and wording despite differences in detail. | agree | r7272 · chains 19 · pupils 2 | agree r7272 · chains 19 · pupils 2 |
 
 | Selected route | Chains |
 |---|---|

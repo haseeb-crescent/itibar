@@ -2,6 +2,8 @@
 
 Of 384 candidate versions, 56 carry the selected report. Their 102 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (101 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
+Filtering removes 0 distinct chains (dates 0, critic 0, borrowed 0, overlaps counted once). The remaining 102 give **محمد بن شهاب الزهري (r7272)**.
+
 Within the Six Books, 18 chains give محمد بن شهاب الزهري (r7272). The wider search adds 84 chains from other books.
 
 Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
@@ -12,12 +14,29 @@ Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| seven | 4 | hub | ابن شهاب الزهري · The focal ʿUmar–Hishām dispute reports identify al-Zuhrī as the primary common link. | agree | r7272 · chains 101 · pupils 9 |
-| seven | 4 | partial | مالك بن أنس · Mālik is identified as a secondary common link in the focal dispute reports. | agree | r6659 · chains 28 · pupils 11 |
-| seven | 4 | partial | الليث بن سعد · Al-Layth is identified as a secondary common link in the focal dispute reports. | agree | r6641 · chains 16 · pupils 3 |
-| seven | 4 | context | عمر بن الخطاب; هشام بن حكيم · The report places their recitation disagreement over Sūrat al-Furqān in the Prophet’s lifetime; the authors argue the companions’ reaction suggests formal qirāʾāt differences were not yet widespread. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| seven | 4 | hub | ابن شهاب الزهري · The focal ʿUmar–Hishām dispute reports identify al-Zuhrī as the primary common link. | agree | r7272 · chains 101 · pupils 9 | agree r7272 · chains 101 · pupils 9 |
+| seven | 4 | partial | مالك بن أنس · Mālik is identified as a secondary common link in the focal dispute reports. | agree | r6659 · chains 28 · pupils 11 | agree r6659 · chains 28 · pupils 11 |
+| seven | 4 | partial | الليث بن سعد · Al-Layth is identified as a secondary common link in the focal dispute reports. | agree | r6641 · chains 16 · pupils 3 | agree r6641 · chains 16 · pupils 3 |
+| seven | 4 | context | عمر بن الخطاب; هشام بن حكيم · The report places their recitation disagreement over Sūrat al-Furqān in the Prophet’s lifetime; the authors argue the companions’ reaction suggests formal qirāʾāt differences were not yet widespread. | open | No equivalent test | — |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r4207 (5), r4311 (4), r4493 (4), r4533 (7), r4864 (1), r5085 (4), r7633 (12), r8043 (1), r8994 (1).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r7272 → r6659 | 3482000, 14753300 | معمر بن أبي عمرو الأزدي (r7633) | 20 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7272 → r6659 | 3482000, 14753300 | يونس بن يزيد الأيلي (r8621) | 17 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 6 readable |
+| r7272 → r6659 | 3482000, 14753300 | عقيل بن خالد الأيلي (r5688) | 12 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r7272 → r6659 | 3482000, 14753300 | شعيب بن أبي حمزة الأموي (r3801) | 10 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 5 readable |
+| r7272 → r6659 | 3482000, 14753300 | فليح بن سليمان الأسلمي (r6437) | 3 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7272 → r6659 | 3482000, 14753300 | محمد بن عبد الله الزهري (r7133) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r7272 → r6659 | 3482000, 14753300 | عبد الرحمن بن أبي الزناد القرشي (r4264) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7272 → r6659 | 3482000, 14753300 | عبد الرحيم بن عبد العزيز (r21056) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 
 ### Branches and places
 

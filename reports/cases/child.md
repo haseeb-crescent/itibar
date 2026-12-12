@@ -2,6 +2,8 @@
 
 Of 70 candidate versions, 20 carry the selected report. Their 21 distinct chains give **عبد الله بن عون المزني (r4997)** as the leading branching narrator (9 chains). The unfiltered pool gives ثابت بن أسلم البناني (r2009).
 
+Filtering removes 1 distinct chains (dates 1, critic 0, borrowed 0, overlaps counted once). The remaining 20 give **عبد الله بن عون المزني (r4997)**.
+
 Within the Six Books, 7 chains give عبد الله بن عون المزني (r4997). The wider search adds 14 chains from other books.
 
 Earliest book bound **230 AH** · الطبقات الكبرى لابن سعد.
@@ -14,10 +16,10 @@ Earliest book bound **230 AH** · الطبقات الكبرى لابن سعد.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| p51 | 4 | branch | أنس بن مالك · Anas is identified as the sole Companion transmitter; most paths pass through Thabit al-Bunani or Ibn Sirin. | present | r720 · chains 18 · pupils 6 |
-| p51 | 22 | wording | سليمان بن المغيرة · The study associates expanded descriptions of Umm Sulaym adorning herself with routes containing Sulayman b. al-Mughira; the earliest Maʿmar route lacks that embellishment. | unseen | 0/18 texts contain the marker |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| p51 | 4 | branch | أنس بن مالك · Anas is identified as the sole Companion transmitter; most paths pass through Thabit al-Bunani or Ibn Sirin. | present | r720 · chains 18 · pupils 6 | present r720 · chains 17 · pupils 5 |
+| p51 | 22 | wording | سليمان بن المغيرة · The study associates expanded descriptions of Umm Sulaym adorning herself with routes containing Sulayman b. al-Mughira; the earliest Maʿmar route lacks that embellishment. | unseen | 0/18 texts contain the marker | unseen 0/17 texts contain the marker |
 
 ### Branches and places
 

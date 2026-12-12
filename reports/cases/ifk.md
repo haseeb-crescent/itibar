@@ -2,6 +2,8 @@
 
 Of 303 candidate versions, 88 carry the selected report. Their 453 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (405 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
+Filtering removes 6 distinct chains (dates 6, critic 0, borrowed 0, overlaps counted once). The remaining 447 give **محمد بن شهاب الزهري (r7272)**.
+
 Within the Six Books, 82 chains give محمد بن شهاب الزهري (r7272). The wider search adds 371 chains from other books.
 
 Earliest book bound **211 AH** · مصنف عبد الرزاق.
@@ -12,17 +14,27 @@ Earliest book bound **211 AH** · مصنف عبد الرزاق.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| corpus | 1 | independent | عروة بن الزبير → هشام بن عروة · The chapter distinguishes Hishām’s transmission complex from al-Zuhrī’s and analyzes their separate routes and textual forms. | present | r8055 · chains 17 · pupils 3 |
-| debate | 35 | hub | عروة بن الزبير · The authors argue that the al-Zuhrī and Hishām complexes share ʿUrwa as a source, with matn differences indicating distinct transmission histories. | different | r5594 · chains 126 · pupils 3 |
-| debate | 35 | independent | عروة بن الزبير → هشام بن عروة · Hishām transmits the shorter recension and the short letter concerning the scandal; its distinctive contents are used to distinguish it from al-Zuhrī’s fuller account. | present | r8055 · chains 17 · pupils 3 |
-| nagel | 6 | context | عروة بن الزبير · The authors distinguish whether a report can be traced to ʿUrwa from whether its account of the event is historically accurate. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| corpus | 1 | independent | عروة بن الزبير → هشام بن عروة · The chapter distinguishes Hishām’s transmission complex from al-Zuhrī’s and analyzes their separate routes and textual forms. | present | r8055 · chains 17 · pupils 3 | present r8055 · chains 15 · pupils 3 |
+| debate | 35 | hub | عروة بن الزبير · The authors argue that the al-Zuhrī and Hishām complexes share ʿUrwa as a source, with matn differences indicating distinct transmission histories. | different | r5594 · chains 126 · pupils 3 | different r5594 · chains 124 · pupils 3 |
+| debate | 35 | independent | عروة بن الزبير → هشام بن عروة · Hishām transmits the shorter recension and the short letter concerning the scandal; its distinctive contents are used to distinguish it from al-Zuhrī’s fuller account. | present | r8055 · chains 17 · pupils 3 | present r8055 · chains 15 · pupils 3 |
+| nagel | 6 | context | عروة بن الزبير · The authors distinguish whether a report can be traced to ʿUrwa from whether its account of the event is historically accurate. | open | No equivalent test | — |
 
 | Selected route | Chains |
 |---|---|
 | ʿUrwa → al-Zuhrī | 108 |
 | ʿUrwa → Hishām | 17 |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r6964 (2), r27059 (2).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r8192 → r927 | 15428500 | الحسين بن الأسود العجلي (r1337) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 
 ### Branches and places
 

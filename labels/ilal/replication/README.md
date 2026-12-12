@@ -6,7 +6,7 @@ branches judged independent, where the wording changed, and the dating. Verdicts
 
 The [case index and waiting list](../../../reports/cases/README.md) track full-text access.
 `little_2022.yaml` preserves the historical summary-based T7 comparison. The full-text pass uses
-`little.yaml` and `idlibi.yaml`. For this second pass `kind: catalogue` keeps T7 frozen and extends
+`little.yaml` and `idlibi.yaml`. Under D230–D231 `kind: catalogue` keeps T7 frozen and extends
 the study, citation and hadith fields with corpus, depth, bundle, dives, texts and a list of cases.
 Each case has an episode slug, groups, sample hadith IDs, comparison-text regexes, a match rationale
 and page-specific claims. All studies sharing a slug must use the same groups and filters.

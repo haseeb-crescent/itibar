@@ -58,6 +58,7 @@ def test_no_sign_and_unresolved_names_are_not_disagreements():
     rows = [
         {
             "slug": "x",
+            "filtered": [("open", ""), ("agree", ""), ("no_sign", "")],
             "groups": [[1]],
             "studies": ["x"],
             "chains": 1,
@@ -90,3 +91,91 @@ def test_shelf_page_checks_are_literal_and_reject_long_phrases():
         check_claim("   ", {})
     with pytest.raises(ValueError):
         check_claim("a " * 11, {"quote": "a " * 11})
+
+
+def test_compiler_witness_preserves_d220_and_excludes_copies(monkeypatch):
+    from types import SimpleNamespace
+
+    from itibar.cases import borrow as B
+
+    # One original and two downstream versions with explicit copy links.
+    core = case.core
+    monkeypatch.setattr(
+        core,
+        "G",
+        SimpleNamespace(
+            units={"c": [(v, "r", "1", "", 1.0) for v in (10, 11, 12)]},
+            texts={
+                v: ("full", "single", [v], [v], [], None, ["1"], None if v == 10 else 10, "book", None)
+                for v in (10, 11, 12)
+            },
+            path={10: (1, 2), 11: (1, 2, 3, 4), 12: (1, 2, 3, 5)},
+            family={},
+        ),
+    )
+    monkeypatch.setattr(core, "O", core.default_opts())
+    registered = B.items_of("c")
+    post = list(catalogue.compiler_items(registered, {(10, (0, 1, 2)): 3}))
+    assert [(i.vid, i.path) for i in registered] == [(10, (0, 1, 2))]
+    assert [(i.vid, i.path) for i in post] == [(10, (0, 1, 2, 3))]
+    assert post[0].compiler == registered[0].compiler
+
+
+def test_one_union_recomputes_leader_and_partial(monkeypatch):
+    paths = {1: (0, 1, 2, 3), 2: (0, 1, 2, 4), 3: (0, 1, 2, 5), 4: (0, 1, 6, 7), 5: (0, 1, 6, 8)}
+    after = catalogue.screened(paths, {"dates": {1}, "critic": {1, 2}, "borrowed": {3}})
+    assert set(after) == {4, 5}
+    assert (catalogue.hub(paths), catalogue.hub(after)) == (2, 6)
+    e = object.__new__(catalogue.Episode)
+    e.texts = pd.DataFrame({"chains": [[s] for s in paths]})
+    e.filtered_texts = e.texts.iloc[3:]
+    monkeypatch.setattr(e, "resolve_one", lambda x: 2 if x else None)
+    monkeypatch.setattr(e, "paths_for", lambda texts: {s: paths[s] for ids in texts.chains for s in ids})
+    for kind in ("hub", "partial"):
+        claim = {"type": kind, "name": "pupil"}
+        assert e.measure(claim)[0] == "agree"
+        assert e.measure(claim, filtered=True)[0] == "different"
+
+
+def test_network_fixture_recomputes_on_the_combined_chain_set():
+    import pytest
+
+    from itibar import paths
+
+    directory = paths.OUT_DIR / "network_units"
+    if not (directory / "tightened_link_moves.parquet").exists():
+        pytest.skip("make ci supplies the network-unit fixture")
+    moves = pd.read_parquet(
+        directory / "tightened_link_moves.parquet",
+        filters=[("scope", "=", "corpus"), ("unit", "=", "C"), ("k", "=", 2)],
+    )
+    changed = moves[(moves.removal == "combined") & (moves.n_removed > 0)]
+    cluster = changed.sort_values("n_chains", ascending=False).iloc[0].cluster_id
+    drops = {row.removal: set(row.removed_sanads) for row in moves[moves.cluster_id == cluster].itertuples()}
+    combined = drops.pop("combined")
+    ids = pd.read_parquet(
+        directory / "chains.parquet",
+        columns=["sanad_id"],
+        filters=[("cluster_id", "=", cluster), ("unit", "=", "C")],
+    ).sanad_id
+    paths_by_id = case.core._paths(paths.PARQUET_DIR, paths.OUT_DIR / "network")
+    face = {s: (0, *paths_by_id[s]) for s in ids if s in paths_by_id}
+    expected = {s: p for s, p in face.items() if s not in combined}
+    actual = catalogue.screened(face, drops)
+    assert actual == expected and len(actual) < len(face)
+    assert catalogue.hub(actual) == catalogue.hub(expected)
+
+
+def test_two_recensions_of_one_compiler_cannot_supply_a_diagnostic():
+    import numpy as np
+
+    from itibar.cases import borrow as B
+
+    features = np.ones((3, 1))
+    labels = np.array([0, 0, 1])
+
+    def score(second):
+        return B.branch_scores(features, np.array([2.0]), labels, np.array([1, second, 3]), 2, 0.5)[0]
+
+    assert score(1) == 0
+    assert score(2) > B.m3()

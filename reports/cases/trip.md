@@ -2,6 +2,8 @@
 
 Of 212 candidate versions, 152 carry the selected report. Their 214 distinct chains give **قزعة بن يحيى البصري (r6488)** as the leading branching narrator (79 chains). The unfiltered pool gives قزعة بن يحيى البصري (r6488).
 
+Filtering removes 21 distinct chains (dates 6, critic 15, borrowed 0, overlaps counted once). The remaining 193 give **قزعة بن يحيى البصري (r6488)**.
+
 Within the Six Books, 14 chains give محمد بن شهاب الزهري (r7272). The wider search adds 200 chains from other books.
 
 Earliest book bound **179 AH** · موطأ مالك رواية يحيى الليثي.
@@ -12,20 +14,20 @@ Earliest book bound **179 AH** · موطأ مالك رواية يحيى اللي
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| k3 | 1 | context | Kister presents the three-mosque utterance as attaining broad orthodox acceptance only after a period of juristic discussion and scrutiny of prophetic traditions. | open | No equivalent test |
-| k3 | 2 | context | Kister describes the three-mosque restriction as a later extension of an earlier recommendation centered on Mecca and Medina, in a setting of opposition to journeys to other sanctuaries. | open | No equivalent test |
-| k4 | 2 | wording | Kister presents the tradition as a restriction whose scope was disputed: whether travel was prohibited to every destination beyond the three mosques or only to other mosques. | observed | 80/144 texts contain the marker |
-| k4 | 5 | context | Kister connects the report to early disputes over journeys to al-Tur and the sanctity of competing pilgrimage destinations. | open | No equivalent test |
-| k4 | 24 | date | Kister characterizes the tradition as very early and places its general recognition after an internal struggle at the beginning of the second Islamic century. | open | No equivalent test |
-| p100 | 12 | branch | أبو سعيد الخدري · The author identifies this Companion route as the largest represented in the surveyed corpus, with reports in nine sources. | present | r3260 · chains 74 · pupils 5 |
-| p100 | 12 | branch | أبو هريرة الدوسي · The author identifies this Companion route as the second largest represented, with reports in eleven sources. | present | r4396 · chains 89 · pupils 6 |
-| p100 | 12 | branch | أبو بصرة الغفاري · The author treats Abū Baṣra as a distinct Companion route and summarizes reports attributed to him in three sources. | present | r2561 · chains 11 · pupils 3 |
-| p100 | 12 | branch | عبد الله بن عمر · The author treats Ibn ʿUmar as a distinct Companion route and summarizes four reports in three sources. | present | r4967 · chains 11 · pupils 4 |
-| p100 | 12 | branch | عبد الله بن عمرو بن العاص · The author lists a distinct route attributed to ʿAbd Allāh b. ʿAmr in two sources. | present | r4980 · chains 14 · pupils 1 |
-| p100 | 15 | wording | The article compares active and passive formulations and variations in the ordering and naming of the three mosques, while judging the semantic core stable. | observed | 97/144 texts contain the marker |
-| p100 | 25 | context | ابن شهاب الزهري · The article reports Goldziher’s claim that the three-mosque report was politically fabricated through al-Zuhrī, then presents Muslim scholarly rebuttals; this is a cited debate rather than the author’s independent route analysis. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| k3 | 1 | context | Kister presents the three-mosque utterance as attaining broad orthodox acceptance only after a period of juristic discussion and scrutiny of prophetic traditions. | open | No equivalent test | — |
+| k3 | 2 | context | Kister describes the three-mosque restriction as a later extension of an earlier recommendation centered on Mecca and Medina, in a setting of opposition to journeys to other sanctuaries. | open | No equivalent test | — |
+| k4 | 2 | wording | Kister presents the tradition as a restriction whose scope was disputed: whether travel was prohibited to every destination beyond the three mosques or only to other mosques. | observed | 80/144 texts contain the marker | observed 76/137 texts contain the marker |
+| k4 | 5 | context | Kister connects the report to early disputes over journeys to al-Tur and the sanctity of competing pilgrimage destinations. | open | No equivalent test | — |
+| k4 | 24 | date | Kister characterizes the tradition as very early and places its general recognition after an internal struggle at the beginning of the second Islamic century. | open | No equivalent test | — |
+| p100 | 12 | branch | أبو سعيد الخدري · The author identifies this Companion route as the largest represented in the surveyed corpus, with reports in nine sources. | present | r3260 · chains 74 · pupils 5 | present r3260 · chains 73 · pupils 5 |
+| p100 | 12 | branch | أبو هريرة الدوسي · The author identifies this Companion route as the second largest represented, with reports in eleven sources. | present | r4396 · chains 89 · pupils 6 | present r4396 · chains 86 · pupils 6 |
+| p100 | 12 | branch | أبو بصرة الغفاري · The author treats Abū Baṣra as a distinct Companion route and summarizes reports attributed to him in three sources. | present | r2561 · chains 11 · pupils 3 | present r2561 · chains 11 · pupils 3 |
+| p100 | 12 | branch | عبد الله بن عمر · The author treats Ibn ʿUmar as a distinct Companion route and summarizes four reports in three sources. | present | r4967 · chains 11 · pupils 4 | present r4967 · chains 10 · pupils 3 |
+| p100 | 12 | branch | عبد الله بن عمرو بن العاص · The author lists a distinct route attributed to ʿAbd Allāh b. ʿAmr in two sources. | present | r4980 · chains 14 · pupils 1 | absent r4980 · chains 0 · pupils 0 |
+| p100 | 15 | wording | The article compares active and passive formulations and variations in the ordering and naming of the three mosques, while judging the semantic core stable. | observed | 97/144 texts contain the marker | observed 91/137 texts contain the marker |
+| p100 | 25 | context | ابن شهاب الزهري · The article reports Goldziher’s claim that the three-mosque report was politically fabricated through al-Zuhrī, then presents Muslim scholarly rebuttals; this is a cited debate rather than the author’s independent route analysis. | open | No equivalent test | — |
 
 | Companion position | Chains |
 |---|---|
@@ -39,6 +41,50 @@ Earliest book bound **179 AH** · موطأ مالك رواية يحيى اللي
 | عمر بن الخطاب العدوي (r5913) | 2 |
 | علي بن أبي طالب الهاشمي (r5722) | 2 |
 | أبو سلمة بن عبد الرحمن الزهري (r4903) | 1 |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r402 (3), r5085 (5), r11560 (1), r21505 (1), r25365 (3), r66143 (2).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r3443 → r4533 | 21840000 | محمد بن منصور الخزاعي (r7289) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r3443 → r4533 | 21840000 | محمد بن أبي عمر العدني (r7317) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r3443 → r4533 | 21840000 | مسدد بن مسرهد الأسدي (r7426) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r3443 → r4533 | 21840000 | أحمد بن محمد الغساني (r485) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r3443 → r4533 | 21840000 | علي بن المديني (r5792) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4533 | 21840000 | عمرو بن محمد الناقد (r6195) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21840000 | إبراهيم بن بشار الرمادي (r809) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21840000 | زهير بن حرب الحرشي (r3036) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4533 | 21840000 | محمد بن عبد الله المقرئ (r7137) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4533 | 21840000 | سماعة بن حماد الأواني (r18763) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21840000 | محمود بن آدم المروزي (r31121) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4533 | 21840000 | يحيى بن ربيع بن يسار (r45503) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4533 | 21840000 | يحيى بن الربيع المكي (r46955) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15566800, 15586300 | محمد بن منصور الخزاعي (r7289) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r3443 → r4698 | 15566800, 15586300 | محمد بن أبي عمر العدني (r7317) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r3443 → r4698 | 15566800, 15586300 | مسدد بن مسرهد الأسدي (r7426) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r3443 → r4698 | 15566800, 15586300 | أحمد بن محمد الغساني (r485) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r3443 → r4698 | 15566800, 15586300 | علي بن المديني (r5792) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15566800, 15586300 | عمرو بن محمد الناقد (r6195) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15566800, 15586300 | إبراهيم بن بشار الرمادي (r809) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15566800, 15586300 | زهير بن حرب الحرشي (r3036) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15566800, 15586300 | محمد بن عبد الله المقرئ (r7137) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15566800, 15586300 | سماعة بن حماد الأواني (r18763) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15566800, 15586300 | محمود بن آدم المروزي (r31121) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15566800, 15586300 | يحيى بن ربيع بن يسار (r45503) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15566800, 15586300 | يحيى بن الربيع المكي (r46955) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r4553 → r4698 | 15586400 | محمد بن زنبور المكي (r6970) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6460 → r9880 | 2233000, 10057600 | محمد بن الحسين الآجري (r27715) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7633 → r4533 | 21838700 | عبد الأعلى بن عبد الأعلى القرشي (r4207) | 5 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8452 → r6659 | 3458900 | الليث بن سعد الفهمي (r6641) | 6 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8452 → r6659 | 3458900 | بكر بن مضر القرشي (r1940) | 5 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8452 → r6659 | 3458900 | عبد العزيز بن أبي حازم المخزومي (r4553) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8452 → r6659 | 3458900 | نافع بن يزيد الكلاعي (r7787) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8452 → r6659 | 3458900 | عبد العزيز بن محمد الدراوردي (r4591) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8452 → r6659 | 3458900 | عبد الله بن جعفر الزهري (r4763) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 
 ### Branches and places
 

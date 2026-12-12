@@ -2,6 +2,8 @@
 
 Of 74 candidate versions, 53 carry the selected report. Their 68 distinct chains give **محمد بن عجلان القرشي (r7172)** as the leading branching narrator (18 chains). The unfiltered pool gives محمد بن أبي ذئب العامري (r7063).
 
+Filtering removes 6 distinct chains (dates 2, critic 4, borrowed 0, overlaps counted once). The remaining 62 give **محمد بن عجلان القرشي (r7172)**.
+
 Within the Six Books, 4 chains give عتبة بن أبي عتبة التميمي (r5462). The wider search adds 64 chains from other books.
 
 Earliest book bound **180 AH** · حديث إسماعيل بن جعفر.
@@ -12,14 +14,14 @@ Earliest book bound **180 AH** · حديث إسماعيل بن جعفر.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| fly | 11 | hub | عتبة بن مسلم · The authors identify ʿUtba b. Muslim as the common link in the combined fly-report bundle. | different | r5462 · chains 12 · pupils 4 |
-| fly | 11 | partial | عتبة بن مسلم → سليمان بن بلال · The authors identify Sulayman b. Bilal as a partial common link, transmitting to Khalid b. Makhlad and ʿAbd Allah b. Maslama. | agree | r3574 · chains 4 · pupils 2 |
-| fly | 11 | partial | عتبة بن مسلم → إسماعيل بن جعفر · The authors identify Ismaʿil b. Jaʿfar as a partial common link, transmitting to Qutayba and Sulayman b. Dawud. | agree | r1012 · chains 3 · pupils 3 |
-| fly | 11 | branch | عتبة بن مسلم → مسلم بن خالد · The authors describe Muslim b. Khalid’s branch as a single strand, with no further pupil branching in their analysis. | present | r7465 · chains 1 · pupils 1 |
-| fly | 12 | wording | عتبة بن مسلم · The authors compare textual variants attributed to ʿUtba and report similar core wording across versions, including the immersion instruction and the disease/cure contrast. | open | No equivalent test |
-| fly | 11 | date | عتبة بن مسلم · The authors date dissemination of the report to the first quarter of the second century AH, around the lifetime of ʿUtba’s teacher ʿUbayd b. Hunayn. | bound | Earliest book bound 180 AH vs 100–125 AH |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| fly | 11 | hub | عتبة بن مسلم · The authors identify ʿUtba b. Muslim as the common link in the combined fly-report bundle. | different | r5462 · chains 12 · pupils 4 | different r5462 · chains 12 · pupils 4 |
+| fly | 11 | partial | عتبة بن مسلم → سليمان بن بلال · The authors identify Sulayman b. Bilal as a partial common link, transmitting to Khalid b. Makhlad and ʿAbd Allah b. Maslama. | agree | r3574 · chains 4 · pupils 2 | agree r3574 · chains 4 · pupils 2 |
+| fly | 11 | partial | عتبة بن مسلم → إسماعيل بن جعفر · The authors identify Ismaʿil b. Jaʿfar as a partial common link, transmitting to Qutayba and Sulayman b. Dawud. | agree | r1012 · chains 3 · pupils 3 | agree r1012 · chains 3 · pupils 3 |
+| fly | 11 | branch | عتبة بن مسلم → مسلم بن خالد · The authors describe Muslim b. Khalid’s branch as a single strand, with no further pupil branching in their analysis. | present | r7465 · chains 1 · pupils 1 | present r7465 · chains 1 · pupils 1 |
+| fly | 12 | wording | عتبة بن مسلم · The authors compare textual variants attributed to ʿUtba and report similar core wording across versions, including the immersion instruction and the disease/cure contrast. | open | No equivalent test | open No equivalent test |
+| fly | 11 | date | عتبة بن مسلم · The authors date dissemination of the report to the first quarter of the second century AH, around the lifetime of ʿUtba’s teacher ʿUbayd b. Hunayn. | bound | Earliest book bound 180 AH vs 100–125 AH | — |
 
 Hadith 30109 names ʿUtba b. Muslim. The name field for r5462 agrees, although the display nickname differs.
 

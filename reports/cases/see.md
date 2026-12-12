@@ -2,6 +2,8 @@
 
 Of 181 candidate versions, 64 carry the selected report. Their 73 distinct chains give **حميد بن أبي حميد الطويل (r2531)** as the leading branching narrator (39 chains). The unfiltered pool gives حميد بن أبي حميد الطويل (r2531).
 
+Filtering removes 2 distinct chains (dates 0, critic 0, borrowed 2, overlaps counted once). The remaining 71 give **حميد بن أبي حميد الطويل (r2531)**.
+
 Within the Six Books, 6 chains give حميد بن أبي حميد الطويل (r2531). The wider search adds 67 chains from other books.
 
 Earliest book bound **179 AH** · موطأ مالك رواية يحيى الليثي.
@@ -12,11 +14,38 @@ Earliest book bound **179 AH** · موطأ مالك رواية يحيى اللي
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| p48 | 9 | wording | The article compares variants of the instruction to straighten rows and the statement that the Prophet sees worshippers behind his back. | observed | 64/64 texts contain the marker |
-| p48 | 8 | context | Corpus scope · The study limits its transmission analysis to five works predating the six canonical collections. | open | No equivalent test |
-| p48 | 23 | wording | The author concludes that variant wording and additions do not undermine the report’s shared meaning. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| p48 | 9 | wording | The article compares variants of the instruction to straighten rows and the statement that the Prophet sees worshippers behind his back. | observed | 64/64 texts contain the marker | observed 63/63 texts contain the marker |
+| p48 | 8 | context | Corpus scope · The study limits its transmission analysis to five works predating the six canonical collections. | open | No equivalent test | — |
+| p48 | 23 | wording | The author concludes that variant wording and additions do not undermine the report’s shared meaning. | open | No equivalent test | open No equivalent test |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r402 (4), r5085 (2).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r2531 → r1012 | 31054000 | هشيم بن بشير السلمي (r8062) | 9 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 5 readable |
+| r2531 → r1012 | 31054000 | يزيد بن هارون الواسطي (r8488) | 9 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 6 readable |
+| r2531 → r1012 | 31054000 | زائدة بن قدامة الثقفي (r2980) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r2531 → r1012 | 31054000 | سليمان بن حيان الجعفري (r3580) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r2531 → r1012 | 31054000 | إسماعيل بن علية الأسدي (r1003) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r2531 → r1012 | 31054000 | عبد الله بن بكر الباهلي (r4746) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r2531 → r1012 | 31054000 | خالد بن الحارث الهجيمي (r2625) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r2531 → r1012 | 31054000 | زهير بن معاوية الجعفي (r3044) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r2531 → r1012 | 31054000 | سهل بن يوسف الأنماطي (r3681) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r2531 → r1012 | 31054000 | محمد بن إبراهيم السلمي (r6795) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r2531 → r1012 | 31054000 | محمد بن جعفر الأنصاري (r6905) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r4746 → r488 | 4968200 | علي بن معبد المصري (r24848) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r4798 → r6659 | 3475000, 14775000 | شعيب بن أبي حمزة الأموي (r3801) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r4798 → r6659 | 3475000, 14775000 | عبد الرحمن بن أبي الزناد القرشي (r4264) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r4798 → r6659 | 3475000, 14775000 | ورقاء بن عمر اليشكري (r8149) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r6795 → r488 | 4796500 | محمد بن المثنى العنزي (r6861) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7589 → r488 | 4968300 | أحمد بن أبي رجاء الهروي (r459) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7589 → r488 | 4968300 | محمد بن أحمد الأزدي (r28164) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 
 ### Branches and places
 

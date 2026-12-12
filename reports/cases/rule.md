@@ -4,6 +4,8 @@ Of 38 candidate versions, 22 carry the selected report. Their 23 distinct chains
 
 Of 27 chains selected by wording, keep only those starting at نفيع بن مسروح الثقفي (r7929).
 
+Filtering removes 0 distinct chains (dates 0, critic 0, borrowed 0, overlaps counted once). The remaining 23 give **الحسن البصري (r1239)**.
+
 Within the Six Books, 4 chains give الحسن البصري (r1239). The wider search adds 19 chains from other books.
 
 Earliest book bound **200 AH** · تفسير يحيى بن سلام.
@@ -14,12 +16,12 @@ Earliest book bound **200 AH** · تفسير يحيى بن سلام.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| p93 | 19 | hub | أبو بكرة · The authors identify Abū Bakra as the principal common link and earliest narrator in the mapped network. | open | r7929 · chains 23 · pupils 3 · Companion position |
-| p93 | 19 | place | The authors characterize the transmission network as Basran and argue that the report spread especially in Basra. | residence | البصرة |
-| p93 | 19 | context | Battle of the Camel · The authors present Abū Bakra’s report as connected to his explanation for not taking part in the Battle of the Camel. | open | No equivalent test |
-| p93 | 19 | date | The authors tentatively place the report’s emergence in the second half of the first Islamic century, relating it to Abū Bakra’s later self-justification. | bound | Earliest book bound 200 AH vs 50–100 AH |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| p93 | 19 | hub | أبو بكرة · The authors identify Abū Bakra as the principal common link and earliest narrator in the mapped network. | open | r7929 · chains 23 · pupils 3 · Companion position | open r7929 · chains 23 · pupils 3 · Companion position |
+| p93 | 19 | place | The authors characterize the transmission network as Basran and argue that the report spread especially in Basra. | residence | البصرة | — |
+| p93 | 19 | context | Battle of the Camel · The authors present Abū Bakra’s report as connected to his explanation for not taking part in the Battle of the Camel. | open | No equivalent test | — |
+| p93 | 19 | date | The authors tentatively place the report’s emergence in the second half of the first Islamic century, relating it to Abū Bakra’s later self-justification. | bound | Earliest book bound 200 AH vs 50–100 AH | — |
 
 ### Branches and places
 

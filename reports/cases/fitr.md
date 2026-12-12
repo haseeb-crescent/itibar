@@ -4,6 +4,8 @@ Of 573 candidate versions, 178 carry the selected report. Their 250 distinct cha
 
 Of 327 chains selected by wording, keep only those starting at عبد الله بن عمر العدوي (r4967).
 
+Filtering removes 10 distinct chains (dates 10, critic 0, borrowed 0, overlaps counted once). The remaining 240 give **نافع مولى ابن عمر (r7863)**.
+
 Within the Six Books, 28 chains give نافع مولى ابن عمر (r7863). The wider search adds 222 chains from other books.
 
 Earliest book bound **179 AH** · موطأ مالك رواية يحيى الليثي.
@@ -14,21 +16,21 @@ Earliest book bound **179 AH** · موطأ مالك رواية يحيى اللي
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| akpinar | 11 | context | نافع مولى ابن عمر · Summarizing Motzki, Akpınar treats Nāfiʿ as a genuine transmitter hub and says multiple pupils’ differing wordings with overlapping content support the attribution. | open | No equivalent test |
-| akpinar | 15 | partial | نافع مولى ابن عمر → مالك بن أنس · Table 1 lists multiple Mālik pupils and their source routes for the report. | agree | r6659 · chains 84 · pupils 17 |
-| akpinar | 16 | partial | نافع مولى ابن عمر → عبيد الله بن عمر · Table 2 lists multiple pupils transmitting the report from ʿUbayd Allāh. | agree | r5421 · chains 58 · pupils 14 |
-| akpinar | 16 | partial | نافع مولى ابن عمر → أيوب السختياني · Table 3 lists multiple pupils transmitting the report from Ayyūb. | agree | r746 · chains 23 · pupils 6 |
-| akpinar | 17 | context | نافع مولى ابن عمر → موسى بن عقبة · Table 4 lists multiple pupils transmitting from Mūsā; Akpınar notes these versions chiefly concern payment before prayer, so they are adjacent variants rather than the target wording. | open | No equivalent test |
-| akpinar | 11 | wording | نافع مولى ابن عمر · Akpınar reports that the pupils’ wordings differ while their contents overlap; he cautions that the original wording cannot be established definitively. | open | No equivalent test |
-| p20 | 10 | wording | Qureshi disputes the inference that extra detail makes Mālik’s formulation later than Ayyūb’s. Neither dependence nor direction follows from length alone. | open | No equivalent test |
-| p20 | 15 | context | عبد العزيز بن أبي رواد · He contests Motzki’s explanation of Ibn Abī Rawwād’s mixed version and the selection of biographical evidence. | open | No equivalent test |
-| wahid | 3 | hub | نافع مولى ابن عمر · The author argues that Nāfiʿ qualifies as a common link in the alms bundle under the study’s modified test. | agree | r7863 · chains 246 · pupils 21 |
-| wahid | 3 | partial | نافع مولى ابن عمر → الليث بن سعد · The author treats al-Layth as a partial common link through multiple pupils. | agree | r6641 · chains 13 · pupils 6 |
-| wahid | 4 | partial | نافع مولى ابن عمر → عبيد الله بن عمر · The author argues this route includes multiple pupils who meet the study’s partial-common-link criterion. | agree | r5421 · chains 58 · pupils 14 |
-| wahid | 4 | partial | نافع مولى ابن عمر → أيوب السختياني · The author argues that Ayyub’s route meets the partial-common-link criterion. | agree | r746 · chains 23 · pupils 6 |
-| wahid | 4 | independent | الليث بن سعد → محمد بن رمح · Different delivery formulas support distinct hearings by Qutayba and Ibn Rumḥ from al-Layth. | present | r6968 · chains 2 · pupils 0 |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| akpinar | 11 | context | نافع مولى ابن عمر · Summarizing Motzki, Akpınar treats Nāfiʿ as a genuine transmitter hub and says multiple pupils’ differing wordings with overlapping content support the attribution. | open | No equivalent test | — |
+| akpinar | 15 | partial | نافع مولى ابن عمر → مالك بن أنس · Table 1 lists multiple Mālik pupils and their source routes for the report. | agree | r6659 · chains 84 · pupils 17 | agree r6659 · chains 81 · pupils 16 |
+| akpinar | 16 | partial | نافع مولى ابن عمر → عبيد الله بن عمر · Table 2 lists multiple pupils transmitting the report from ʿUbayd Allāh. | agree | r5421 · chains 58 · pupils 14 | agree r5421 · chains 57 · pupils 14 |
+| akpinar | 16 | partial | نافع مولى ابن عمر → أيوب السختياني · Table 3 lists multiple pupils transmitting the report from Ayyūb. | agree | r746 · chains 23 · pupils 6 | agree r746 · chains 23 · pupils 6 |
+| akpinar | 17 | context | نافع مولى ابن عمر → موسى بن عقبة · Table 4 lists multiple pupils transmitting from Mūsā; Akpınar notes these versions chiefly concern payment before prayer, so they are adjacent variants rather than the target wording. | open | No equivalent test | — |
+| akpinar | 11 | wording | نافع مولى ابن عمر · Akpınar reports that the pupils’ wordings differ while their contents overlap; he cautions that the original wording cannot be established definitively. | open | No equivalent test | open No equivalent test |
+| p20 | 10 | wording | Qureshi disputes the inference that extra detail makes Mālik’s formulation later than Ayyūb’s. Neither dependence nor direction follows from length alone. | open | No equivalent test | open No equivalent test |
+| p20 | 15 | context | عبد العزيز بن أبي رواد · He contests Motzki’s explanation of Ibn Abī Rawwād’s mixed version and the selection of biographical evidence. | open | No equivalent test | — |
+| wahid | 3 | hub | نافع مولى ابن عمر · The author argues that Nāfiʿ qualifies as a common link in the alms bundle under the study’s modified test. | agree | r7863 · chains 246 · pupils 21 | agree r7863 · chains 236 · pupils 21 |
+| wahid | 3 | partial | نافع مولى ابن عمر → الليث بن سعد · The author treats al-Layth as a partial common link through multiple pupils. | agree | r6641 · chains 13 · pupils 6 | agree r6641 · chains 13 · pupils 6 |
+| wahid | 4 | partial | نافع مولى ابن عمر → عبيد الله بن عمر · The author argues this route includes multiple pupils who meet the study’s partial-common-link criterion. | agree | r5421 · chains 58 · pupils 14 | agree r5421 · chains 57 · pupils 14 |
+| wahid | 4 | partial | نافع مولى ابن عمر → أيوب السختياني · The author argues that Ayyub’s route meets the partial-common-link criterion. | agree | r746 · chains 23 · pupils 6 | agree r746 · chains 23 · pupils 6 |
+| wahid | 4 | independent | الليث بن سعد → محمد بن رمح · Different delivery formulas support distinct hearings by Qutayba and Ibn Rumḥ from al-Layth. | present | r6968 · chains 2 · pupils 0 | present r6968 · chains 2 · pupils 0 |
 
 | Form | Chains | Mālik | ʿUbayd Allāh | Ayyūb | al-Layth |
 |---|---|---|---|---|---|
@@ -42,28 +44,48 @@ D220 compares each available non-Mālik pupil line with Mālik and alternative b
 
 Of 53 full or partial versions on the direct Mālik line, 53 have a copy link. The instrument retains 0 paths containing Mālik after its eligibility checks. Version 3497000 has Mālik in the compiler position.
 
-| Pupil of Nāfiʿ | Chains | Reading | Versions |
-|---|---|---|---|
-| عبيد الله بن عمر العدوي (r5421) | 58 | no_reading | 0 flags / 0 readable |
-| أيوب السختياني (r746) | 23 | no_reading | 0 flags / 0 readable |
-| عمر بن نافع القرشي (r6013) | 14 | no_reading | 0 flags / 0 readable |
-| الليث بن سعد الفهمي (r6641) | 13 | no_reading | 0 flags / 0 readable |
-| الضحاك بن عثمان الحزامي (r1490) | 11 | no_reading | 0 flags / 0 readable |
-| عبد الله بن عمر العدوي (r4968) | 10 | no_reading | 0 flags / 0 readable |
-| محمد بن عبد الرحمن الأنصاري (r7057) | 5 | no_reading | 0 flags / 0 readable |
-| يونس بن يزيد الأيلي (r8621) | 4 | no_reading | 0 flags / 0 readable |
-| أيوب بن موسى القرشي (r774) | 3 | no_reading | 0 flags / 0 readable |
-| نجيح بن عبد الرحمن السندي (r7877) | 3 | no_reading | 0 flags / 0 readable |
-| سليمان بن طرخان التيمي (r3601) | 2 | no_reading | 0 flags / 0 readable |
-| سليمان بن موسى القرشي (r3630) | 2 | no_reading | 0 flags / 0 readable |
-| شعيب بن أبي حمزة الأموي (r3801) | 2 | no_reading | 0 flags / 0 readable |
-| يحيى بن سعيد الأنصاري (r8272) | 2 | no_reading | 0 flags / 0 readable |
-| المعلى بن إسماعيل المدني (r31898) | 2 | no_reading | 0 flags / 0 readable |
-| المعلى بن إسماعيل (r31899) | 2 | no_reading | 0 flags / 0 readable |
-| سفيان بن عيينة الهلالي (r3443) | 1 | no_reading | 0 flags / 0 readable |
-| سليمان بن موسى القرشي (r3631) | 1 | no_reading | 0 flags / 0 readable |
-| ابن إسحاق القرشي (r6811) | 1 | no_reading | 0 flags / 0 readable |
-| يونس بن عبيد العبدي (r8616) | 1 | no_reading | 0 flags / 0 readable |
+The post hoc column puts the two Muwaṭṭaʾ recensions (3497000 and 14783100) at Mālik’s node. The copies supply no extra witnesses. **A positive flag is impossible here.** Both recensions have the same compiler. D220 requires a diagnostic feature to occur under two distinct compilers on the source branch. A finite score here means the comparison ran. It cannot show that a pupil did or did not borrow from Mālik. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Pupil of Nāfiʿ | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|
+| عبيد الله بن عمر العدوي (r5421) | 58 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 27 readable |
+| أيوب السختياني (r746) | 23 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 17 readable |
+| عمر بن نافع القرشي (r6013) | 14 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 12 readable |
+| الليث بن سعد الفهمي (r6641) | 13 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 6 readable |
+| الضحاك بن عثمان الحزامي (r1490) | 11 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 8 readable |
+| عبد الله بن عمر العدوي (r4968) | 10 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 4 readable |
+| محمد بن عبد الرحمن الأنصاري (r7057) | 5 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| يونس بن يزيد الأيلي (r8621) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| أيوب بن موسى القرشي (r774) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| نجيح بن عبد الرحمن السندي (r7877) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| سليمان بن طرخان التيمي (r3601) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| سليمان بن موسى القرشي (r3630) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| شعيب بن أبي حمزة الأموي (r3801) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| يحيى بن سعيد الأنصاري (r8272) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| المعلى بن إسماعيل المدني (r31898) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| المعلى بن إسماعيل (r31899) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| سفيان بن عيينة الهلالي (r3443) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| سليمان بن موسى القرشي (r3631) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| ابن إسحاق القرشي (r6811) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| يونس بن عبيد العبدي (r8616) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+
+Mālik’s 84 chains all use فرض and none use أمر. Ten of al-Layth’s 13 use أمر. That verb contrast distinguishes the lines. Separately, D220 with the compiler witnesses flags none of six readable al-Layth versions or of 89 readable pupil versions overall. Sixteen lines give no sign and four remain unreadable. Neither observation proves independent transmission.
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r402 (2), r918 (4), r1885 (2), r4311 (3), r5128 (1), r5147 (7), r8297 (2), r8350 (2), r10210 (2), r12565 (6), r27857 (5), r46215 (1), r62441 (1).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r3443 → r6805 | 14962300 | عبد الجبار بن العلاء العطار (r4214) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r5223 → r4533 | 21505600 | محمد بن شرحبيل الصنعاني (r29338) | 3 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r5223 → r4533 | 21505600 | محمد بن شرحبيل اليماني (r29344) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r9880 → r10306 | 41136400, 41139700 | محمد بن معاوية الأموي (r30697) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r9880 → r10306 | 41136400, 41139700 | جعفر بن محمد الفريابي (r13810) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r9880 → r10306 | 41136400, 41139700 | الحسن بن خضر الأسيوطي (r14726) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r9880 → r10306 | 41136400, 41139700 | حمزة بن محمد الكناني (r15867) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 
 ### Branches and places
 

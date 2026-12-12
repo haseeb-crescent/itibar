@@ -2,6 +2,8 @@
 
 Of 234 candidate versions, 23 carry the selected report. Their 31 distinct chains give **لاحق بن حميد السدوسي (r6629)** as the leading branching narrator (23 chains). The unfiltered pool gives محمد بن مسلم القرشي (r7270).
 
+Filtering removes 2 distinct chains (dates 2, critic 0, borrowed 0, overlaps counted once). The remaining 29 give **لاحق بن حميد السدوسي (r6629)**.
+
 Within the Six Books, 2 chains give يحيى بن إسحاق البجلي (r8215). The wider search adds 29 chains from other books.
 
 Earliest book bound **275 AH** · سنن ابن ماجه.
@@ -12,13 +14,17 @@ Earliest book bound **275 AH** · سنن ابن ماجه.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| flag | 1 | hub | حيان بن عبيد الله · The authors identify al-Ḥayyān as the real common link in the flag-report transmission. | different | r16050 · chains 20 · pupils 3 |
-| flag | 25 | partial | حيان بن عبيد الله → عبد الغفار بن داود · The authors describe ʿAbd al-Ghaffār as a partial common link, with the inscription variant in his route. | different | r4598 · chains 1 · pupils 1 |
-| flag | 18 | wording | The authors locate the tauḥīd inscription in the al-Ṭabarānī transmission and treat it as an addition absent from the compared colour-only versions. | observed | 1/21 texts contain the marker |
-| flag | 20 | branch | حيان بن عبيد الله → إبراهيم بن حجاج · The authors contrast the Basran pupil Ibrāhīm b. Ḥajjāj’s colour-only wording with ʿAbd al-Ghaffār’s inscription route. | present | r800 · chains 17 · pupils 4 |
-| flag | 22 | context | مصر · The authors associate the inscription transmission through ʿAbd al-Ghaffār with Egypt and contrast it with Ibrāhīm’s Basran location. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| flag | 1 | hub | حيان بن عبيد الله · The authors identify al-Ḥayyān as the real common link in the flag-report transmission. | different | r16050 · chains 20 · pupils 3 | different r16050 · chains 19 · pupils 3 |
+| flag | 25 | partial | حيان بن عبيد الله → عبد الغفار بن داود · The authors describe ʿAbd al-Ghaffār as a partial common link, with the inscription variant in his route. | different | r4598 · chains 1 · pupils 1 | different r4598 · chains 1 · pupils 1 |
+| flag | 18 | wording | The authors locate the tauḥīd inscription in the al-Ṭabarānī transmission and treat it as an addition absent from the compared colour-only versions. | observed | 1/21 texts contain the marker | observed 1/20 texts contain the marker |
+| flag | 20 | branch | حيان بن عبيد الله → إبراهيم بن حجاج · The authors contrast the Basran pupil Ibrāhīm b. Ḥajjāj’s colour-only wording with ʿAbd al-Ghaffār’s inscription route. | present | r800 · chains 17 · pupils 4 | present r800 · chains 16 · pupils 4 |
+| flag | 22 | context | مصر · The authors associate the inscription transmission through ʿAbd al-Ghaffār with Egypt and contrast it with Ibrāhīm’s Basran location. | open | No equivalent test | — |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r10025 (5).
 
 ### Branches and places
 

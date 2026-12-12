@@ -2,6 +2,8 @@
 
 Of 132 candidate versions, 15 carry the selected report. Their 26 distinct chains give **عبد الرحمن بن أبي عوف القاضي (r4282)** as the leading branching narrator (25 chains). The unfiltered pool gives عبيد الله بن أسلم المدني (r5364).
 
+Filtering removes 4 distinct chains (dates 4, critic 0, borrowed 0, overlaps counted once). The remaining 22 give **عبد الرحمن بن أبي عوف القاضي (r4282)**.
+
 One chain in the Six Books gives no branching hub. The wider search adds 25 chains from other books.
 
 Earliest book bound **241 AH** · مسند أحمد بن حنبل.
@@ -12,10 +14,20 @@ Earliest book bound **241 AH** · مسند أحمد بن حنبل.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| p92 | 12 | hub | المقدام بن معدي كرب · The article identifies al-Miqdam as the common transmitter of the report and traces the early transmission through him. | open | r1686 · chains 24 · pupils 1 · Companion position |
-| p92 | 17 | wording | المقدام بن معدي كرب · The article compares witnesses that say ومثله معه with forms that add explanatory wording about the Quran and its equivalent. | observed | 13/15 texts contain the marker |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| p92 | 12 | hub | المقدام بن معدي كرب · The article identifies al-Miqdam as the common transmitter of the report and traces the early transmission through him. | open | r1686 · chains 24 · pupils 1 · Companion position | open r1686 · chains 21 · pupils 1 · Companion position |
+| p92 | 17 | wording | المقدام بن معدي كرب · The article compares witnesses that say ومثله معه with forms that add explanatory wording about the Quran and its equivalent. | observed | 13/15 texts contain the marker | observed 10/12 texts contain the marker |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r28790 (2), r62448 (1).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r8488 → r488 | 5301800 | عبيد الله بن سعيد اليشكري (r5390) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
 
 ### Branches and places
 

@@ -2,6 +2,8 @@
 
 Of 36 candidate versions, 26 carry the selected report. Their 40 distinct chains give **عبد الرزاق بن همام الحميري (r4533)** as the leading branching narrator (15 chains). The unfiltered pool gives عوف بن أبي جميلة الأعرابي (r6256).
 
+Filtering removes 4 distinct chains (dates 1, critic 3, borrowed 0, overlaps counted once). The remaining 36 give **عبد الرزاق بن همام الحميري (r4533)**.
+
 Within the Six Books, 9 chains give روح بن عبادة القيسي (r2969). The wider search adds 31 chains from other books.
 
 Earliest book bound **135 AH** · صحيفة همام بن منبه.
@@ -12,12 +14,28 @@ Earliest book bound **135 AH** · صحيفة همام بن منبه.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| p87 | 4 | hub | أبو هريرة · The chains converge principally on Abū Hurayra, whom the authors identify as the primary common link and earliest identifiable source. | open | r4396 · chains 39 · pupils 6 · Companion position |
-| p87 | 4 | branch | عوف بن أبي جميلة · The authors describe ʿAwf as pivotal in onward transmission through al-Hasan, Khallas, and Ibn Sirin. | present | r6256 · chains 11 · pupils 2 |
-| p87 | 5 | wording | The core narrative remains stable despite minor wording differences; variants include different counts of blows, placement of Q 33:69, and later narrative additions. | observed | 25/26 texts contain the marker |
-| p87 | 5 | context | Q 33:69 · The report becomes increasingly attached to Q 33:69 as exegesis or occasion of revelation in later versions. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| p87 | 4 | hub | أبو هريرة · The chains converge principally on Abū Hurayra, whom the authors identify as the primary common link and earliest identifiable source. | open | r4396 · chains 39 · pupils 6 · Companion position | open r4396 · chains 35 · pupils 5 · Companion position |
+| p87 | 4 | branch | عوف بن أبي جميلة · The authors describe ʿAwf as pivotal in onward transmission through al-Hasan, Khallas, and Ibn Sirin. | present | r6256 · chains 11 · pupils 2 | present r6256 · chains 8 · pupils 2 |
+| p87 | 5 | wording | The core narrative remains stable despite minor wording differences; variants include different counts of blows, placement of Q 33:69, and later narrative additions. | observed | 25/26 texts contain the marker | observed 24/25 texts contain the marker |
+| p87 | 5 | context | Q 33:69 · The report becomes increasingly attached to Q 33:69 as exegesis or occasion of revelation in later versions. | open | No equivalent test | — |
+
+### Compiler witnesses · post hoc
+
+ʿAbd al-Razzāq’s own tafsīr version 43211500 points to Hammām’s Ṣaḥīfa (31040900). The witness enters at Hammām (r8095). Assigning it again to ʿAbd al-Razzāq (r4533) would count a copy. His line still gives no_reading (0 flags / 0 readable) under both rules.
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r4533 (13), r27677 (2), r31066 (2).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r4396 → r8095 | 31040900 | حبيب بن سالم الأنصاري (r2263) | 5 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r4396 → r8095 | 31040900 | محمد بن سيرين الأنصاري (r7016) | 4 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r4396 → r8095 | 31040900 | خلاس بن عمرو الهجري (r2727) | 3 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r4396 → r8095 | 31040900 | الحسن بن عبد الرحمن الشامي (r14903) | 3 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r4396 → r8095 | 31040900 | الحسن البصري (r1239) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 
 ### Branches and places
 

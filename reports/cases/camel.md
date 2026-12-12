@@ -2,6 +2,8 @@
 
 Of 253 candidate versions, 25 carry the selected report. Their 29 distinct chains give **زكريا بن أبي زائدة الوادعي (r3010)** as the leading branching narrator (17 chains). The unfiltered pool gives عامر الشعبي (r4099).
 
+Filtering removes 1 distinct chains (dates 1, critic 0, borrowed 0, overlaps counted once). The remaining 28 give **زكريا بن أبي زائدة الوادعي (r3010)**.
+
 Within the Six Books, 7 chains give زكريا بن أبي زائدة الوادعي (r3010). The wider search adds 22 chains from other books.
 
 Earliest book bound **241 AH** · مسند أحمد بن حنبل.
@@ -12,15 +14,15 @@ Earliest book bound **241 AH** · مسند أحمد بن حنبل.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure |
-|---|---|---|---|---|---|
-| p46 | 8 | branch | سالم بن أبي الجعد · The article places the route through Sālim b. Abī al-Jaʿd among versions in which the Prophet physically intervenes and the camel speeds up. | present | r3182 · chains 3 · pupils 1 |
-| p46 | 10 | branch | وهب بن كيسان · The article describes Vehb b. Keysān’s route as a physical intervention version: the Prophet prods the exhausted camel with a stick. | present | r8181 · chains 9 · pupils 1 |
-| p46 | 11 | branch | عطاء بن أبي رباح · The article describes ʿAṭāʾ b. Abī Rabāḥ’s route as a physical intervention version, with the Prophet striking, prodding, and reprimanding the camel. | open | No unique route match |
-| p46 | 14 | branch | أبو الزبير · The article identifies partial routes through Abū al-Zubayr in the set that attributes the camel’s acceleration to the Prophet’s prayer or blessing. | open | No unique route match |
-| p46 | 17 | branch | أبو المتوكل · The article identifies partial routes through Abū al-Mutawakkil in the set that attributes the camel’s acceleration to prayer or blessing. | open | No unique route match |
-| p46 | 20 | branch | عامر الشعبي · The article identifies partial routes through ʿĀmir al-Shaʿbī in the set that attributes the camel’s acceleration to prayer or blessing. | present | r4099 · chains 17 · pupils 1 |
-| p46 | 29 | wording | جابر بن عبد الله الأنصاري · The conclusion distinguishes reports that simply describe intervention and acceleration from partial variants that explain the acceleration through prayer and blessing, and judges the latter addition to be later transmitter intervention. | open | No equivalent test |
+| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| p46 | 8 | branch | سالم بن أبي الجعد · The article places the route through Sālim b. Abī al-Jaʿd among versions in which the Prophet physically intervenes and the camel speeds up. | present | r3182 · chains 3 · pupils 1 | present r3182 · chains 3 · pupils 1 |
+| p46 | 10 | branch | وهب بن كيسان · The article describes Vehb b. Keysān’s route as a physical intervention version: the Prophet prods the exhausted camel with a stick. | present | r8181 · chains 9 · pupils 1 | present r8181 · chains 9 · pupils 1 |
+| p46 | 11 | branch | عطاء بن أبي رباح · The article describes ʿAṭāʾ b. Abī Rabāḥ’s route as a physical intervention version, with the Prophet striking, prodding, and reprimanding the camel. | open | No unique route match | open No unique route match |
+| p46 | 14 | branch | أبو الزبير · The article identifies partial routes through Abū al-Zubayr in the set that attributes the camel’s acceleration to the Prophet’s prayer or blessing. | open | No unique route match | open No unique route match |
+| p46 | 17 | branch | أبو المتوكل · The article identifies partial routes through Abū al-Mutawakkil in the set that attributes the camel’s acceleration to prayer or blessing. | open | No unique route match | open No unique route match |
+| p46 | 20 | branch | عامر الشعبي · The article identifies partial routes through ʿĀmir al-Shaʿbī in the set that attributes the camel’s acceleration to prayer or blessing. | present | r4099 · chains 17 · pupils 1 | present r4099 · chains 16 · pupils 1 |
+| p46 | 29 | wording | جابر بن عبد الله الأنصاري · The conclusion distinguishes reports that simply describe intervention and acceleration from partial variants that explain the acceleration through prayer and blessing, and judges the latter addition to be later transmitter intervention. | open | No equivalent test | open No equivalent test |
 
 ### Branches and places
 
