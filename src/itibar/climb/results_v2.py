@@ -36,6 +36,37 @@ def votes(task):
     return a, b, dict(claude=n, openai=m)
 
 
+def routes(task):
+    by_id = {}
+    for path in SAVE.glob(f"{task}-claude-*.jsonl"):
+        (r,) = read(path)
+        for i in r["ids"]:
+            by_id[i] = (r["route"], r["effort"])
+    return by_id
+
+
+def summarize(calls, stats):
+    totals = defaultdict(list)
+    by_route = defaultdict(lambda: defaultdict(list))
+    by_effort = {}
+    for (route, effort), fields in stats.items():
+        for name, pairs in fields.items():
+            totals[name].extend(pairs)
+            by_route[route][name].extend(pairs)
+        by_effort[route + "-" + effort] = {
+            k: agreement(v) for k, v in fields.items() if v
+        }
+    return dict(
+        calls=calls,
+        agreement={k: agreement(v) for k, v in totals.items() if v},
+        by_route={
+            route: {k: agreement(v) for k, v in fields.items() if v}
+            for route, fields in by_route.items()
+        },
+        by_effort=by_effort,
+    )
+
+
 def legal(v):
     return v if type(v) is bool else None
 
@@ -48,7 +79,8 @@ def field(r, k, j):
 def a_results(task):
     a, b, calls = votes(task)
     rows = []
-    stats = defaultdict(list)
+    grouped = defaultdict(lambda: defaultdict(list))
+    source = routes(task)
     for r in read(SAVE / (task + "-keys.jsonl")):
         i = r["id"]
         out = dict(
@@ -62,6 +94,7 @@ def a_results(task):
         rows.append(out)
         if not r["send"]:
             continue
+        stats = grouped[source[i]]
         both = [True, True]
         for side in ("raised", "stopped"):
             allowed = {h["v"] for h in r[side]}
@@ -83,9 +116,7 @@ def a_results(task):
                 stats["law"].append((x, y))
                 out["law"][v] = x if x == y else None
         stats["family"].append(tuple(both))
-    return rows, dict(
-        calls=calls, agreement={k: agreement(v) for k, v in stats.items() if v}
-    )
+    return rows, summarize(calls, grouped)
 
 
 def reading(r, j):
@@ -101,7 +132,8 @@ def reading(r, j):
 
 def b_results(task, sample):
     a, b, calls = votes(task)
-    stats = defaultdict(list)
+    grouped = defaultdict(lambda: defaultdict(list))
+    source = routes(task)
     results = []
     groups = defaultdict(list)
     for r, base in zip(
@@ -110,6 +142,7 @@ def b_results(task, sample):
         strict=True,
     ):
         i = r["id"]
+        stats = grouped[source[i]]
         assert r["base"] == base["v"]
         x, y = a[i], b[i]
         row = dict(**base, id=i, up=r["up"], **twins(r, x, y))
@@ -135,9 +168,7 @@ def b_results(task, sample):
                 stats[("base_" if j == "base" else "candidate_") + name].append((u, v))
                 if j == "base":
                     row[name] = u if u == v else None
-    summary = dict(
-        calls=calls, agreement={k: agreement(v) for k, v in stats.items() if v}
-    )
+    summary = summarize(calls, grouped)
     for direction, keys in (
         ("up", ["razzaq", "shayba", "other"]),
         ("down", ["legal", "rest"]),
