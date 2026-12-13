@@ -2,9 +2,10 @@
 
 import hashlib
 from collections import defaultdict
+
 from itibar import config, paths
-from itibar.climb.bakeoff import SAVE, OUT
-from itibar.climb.blind import read, write, ROOT, DEST
+from itibar.climb.bakeoff import OUT, SAVE
+from itibar.climb.blind import DEST, ROOT, read, write
 from itibar.climb.packets import connection
 
 

@@ -1,0 +1,991 @@
+{"case": "dq:0006", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0020", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0026", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0028", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6458": 2, "8295": 8}, "rejected": {"34355": 7}, "G": 0.0}
+{"case": "dq:0028", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3795": 2, "3443": 2}, "G": null}
+{"case": "dq:0032", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8153": 2, "2288": 5, "2531": 3}, "rejected": {"6999": 5}, "G": 0.6666666666666666}
+{"case": "dq:0032", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8200": 3}, "G": null}
+{"case": "dq:0032", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5443": 4, "3349": 3}, "G": null}
+{"case": "dq:0033", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2491": 2, "2492": 3, "7103": 3, "5611": 3}, "rejected": {"7912": 5, "7050": 3}, "G": 0.625}
+{"case": "dq:0048", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6300": 8}, "rejected": {"1980": 2}, "G": -1.0}
+{"case": "dq:0048", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1523": 4}, "rejected": {"8603": 6, "6211": 6}, "G": 1.0}
+{"case": "dq:0054", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6936": 3, "8062": 3, "5128": 2, "3436": 2}, "rejected": {"2288": 5}, "G": 1.0}
+{"case": "dq:0055", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"15597": 10}, "G": null}
+{"case": "dq:0057", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2122": 3, "718": 3, "3792": 5, "3436": 2, "6676": 4}, "rejected": {"7053": 5}, "G": 0.8}
+{"case": "dq:0061", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3044": 2, "4716": 2, "5298": 3, "6659": 2, "5824": 5}, "rejected": {}, "G": null}
+{"case": "dq:0061", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3124": 4}, "G": null}
+{"case": "dq:0068", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"4863": 3}, "rejected": {"3281": 2}, "G": -1.0}
+{"case": "dq:0078", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6343": 2}, "G": null}
+{"case": "dq:0090", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {}, "rejected": {"1059": 10}, "G": null}
+{"case": "dq:0092", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0092", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0092", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0092", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0092", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0092", "dispute": "d9", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0092", "dispute": "d10", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0092", "dispute": "d11", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0092", "dispute": "d12", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0094", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2, "3792": 5}, "rejected": {"746": 2, "6659": 2, "5128": 2, "2492": 3}, "G": -0.375}
+{"case": "dq:0098", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7863": 2}, "rejected": {}, "G": null}
+{"case": "dq:0098", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4593": 3, "4765": 8}, "G": null}
+{"case": "dq:0101", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0101", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0102", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0102", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2492": 3, "8062": 3, "6881": 2, "5128": 2}, "rejected": {"6936": 3}, "G": 0.5}
+{"case": "dq:0108", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6123": 2, "7863": 2}, "rejected": {}, "G": null}
+{"case": "dq:0108", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5437": 3}, "G": null}
+{"case": "dq:0109", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0109", "dispute": "d6", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0109", "dispute": "d8", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0136", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7633": 2}, "rejected": {}, "G": null}
+{"case": "dq:0136", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2201": 3, "5123": 4, "7643": 2, "4533": 2}, "rejected": {"1494": 2}, "G": -0.5}
+{"case": "dq:0138", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"746": 2, "4997": 2, "8042": 2, "4457": 2, "3912": 4, "3443": 2, "6641": 2}, "rejected": {"399": 6}, "G": 1.0}
+{"case": "dq:0143", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0145", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0159", "dispute": "d1", "critics": ["daraqutni", "other"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0159", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0165", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"902": 3}, "rejected": {"6155": 3}, "G": 0.0}
+{"case": "dq:0201", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2980": 2, "3044": 2, "5298": 3, "5437": 3, "7302": 3, "8271": 2, "7237": 5, "3443": 2, "8488": 2, "8549": 3}, "rejected": {"3795": 2}, "G": -0.5}
+{"case": "dq:0201", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0210", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2, "6936": 3}, "rejected": {"3436": 2}, "G": -0.5}
+{"case": "dq:0210", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"2725": 4}, "G": null}
+{"case": "dq:0217", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"7272": 2}, "rejected": {"2244": 3}, "G": 1.0}
+{"case": "dq:0221", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0232", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0233", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3443": 2}, "G": null}
+{"case": "dq:0257", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7199": 4}, "rejected": {"8469": 10}, "G": 1.0}
+{"case": "dq:0267", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0267", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"1327": 3, "3839": 3}, "rejected": {}, "G": null}
+{"case": "dq:0283", "dispute": "d5", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3044": 2}, "G": null}
+{"case": "dq:0287", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6904": 3}, "rejected": {"2306": 8}, "G": 1.0}
+{"case": "dq:0291", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7237": 5, "8160": 2}, "rejected": {"2119": 3, "5850": 3}, "G": 0.0}
+{"case": "dq:0311", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0311", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0311", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0311", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0316", "dispute": "d3", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {}, "rejected": {"5193": 3}, "G": null}
+{"case": "dq:0324", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"982": 3}, "rejected": {"6811": 4, "399": 6}, "G": 1.0}
+{"case": "dq:0324", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8539": 11}, "G": null}
+{"case": "dq:0331", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"982": 3}, "rejected": {"19560": 11}, "G": 1.0}
+{"case": "dq:0341", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6171": 2}, "G": null}
+{"case": "dq:0342", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0343", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5471": 3}, "rejected": {}, "G": null}
+{"case": "dq:0343", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1254": 4}, "G": null}
+{"case": "dq:0344", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1548": 2}, "rejected": {}, "G": null}
+{"case": "dq:0344", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3119": 2}, "rejected": {"6171": 2, "7901": 2}, "G": 0.0}
+{"case": "dq:0345", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3792": 5}, "rejected": {"3580": 4}, "G": -1.0}
+{"case": "dq:0350", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4493": 2}, "rejected": {}, "G": null}
+{"case": "dq:0350", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3446": 6}, "G": null}
+{"case": "dq:0353", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3559": 3, "7673": 2}, "rejected": {"7057": 8}, "G": 1.0}
+{"case": "dq:0354", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0354", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5786": 10}, "G": null}
+{"case": "dq:0354", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8062": 3}, "G": null}
+{"case": "dq:0359", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"26566": 6}, "G": null}
+{"case": "dq:0369", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0379", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0379", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0379", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6185": 2, "3115": 3, "5211": 3, "8442": 5, "1571": 3, "909": 3, "3629": 2, "7158": 10, "2288": 5, "3795": 2}, "rejected": {"399": 6, "6693": 2, "1734": 6, "6638": 8}, "G": 0.425}
+{"case": "dq:0379", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0379", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0379", "dispute": "d7", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0379", "dispute": "d8", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0379", "dispute": "d9", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0379", "dispute": "d10", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0379", "dispute": "d11", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0379", "dispute": "d12", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0387", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6343": 2, "2448": 3}, "rejected": {"3457": 2, "6293": 8, "2185": 8, "7237": 5}, "G": 0.625}
+{"case": "dq:0390", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4424": 3, "2": 3}, "G": null}
+{"case": "dq:0391", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6185": 2, "8368": 8}, "rejected": {"25531": 10}, "G": 1.0}
+{"case": "dq:0392", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8368": 8}, "rejected": {"5770": 8, "955": 3, "4606": 10, "2531": 3}, "G": -0.25}
+{"case": "dq:0398", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3795": 2, "4597": 10}, "rejected": {"3629": 2}, "G": -0.5}
+{"case": "dq:0398", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0398", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6795": 3, "5157": 3}, "G": null}
+{"case": "dq:0398", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0436", "dispute": "d1", "critics": ["ahmad", "daraqutni"], "verdict": "rejected", "preferred": {"3436": 2}, "rejected": {}, "G": null}
+{"case": "dq:0438", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3795": 2, "576": 8, "5782": 3, "130": 4}, "rejected": {"753": 8, "3436": 2, "1286": 10, "7633": 2}, "G": 0.0625}
+{"case": "dq:0438", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"7100": 2}, "G": null}
+{"case": "dq:0438", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0457", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4493": 2, "7732": 3, "465": 2}, "rejected": {"4526": 2}, "G": -0.3333333333333333}
+{"case": "dq:0467", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"7584": 5}, "rejected": {}, "G": null}
+{"case": "dq:0467", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8452": 3, "4207": 3, "823": 2}, "rejected": {}, "G": null}
+{"case": "dq:0473", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2491": 2}, "rejected": {"7633": 2, "3436": 2}, "G": 0.0}
+{"case": "dq:0473", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7248": 3}, "rejected": {"764": 8}, "G": 1.0}
+{"case": "dq:0488", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3044": 2, "8062": 3, "1003": 2, "2122": 3, "538": 3, "4476": 3, "2492": 3, "1927": 8}, "rejected": {"5223": 3}, "G": 0.125}
+{"case": "dq:0488", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2969": 3}, "rejected": {"4533": 2, "8050": 6, "2304": 2}, "G": -0.3333333333333333}
+{"case": "dq:0490", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8192": 2}, "G": null}
+{"case": "dq:0490", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"927": 2}, "G": null}
+{"case": "dq:0495", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0495", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0499", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3436": 2}, "rejected": {"6514": 5}, "G": 1.0}
+{"case": "dq:0502", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0502", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0502", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2491": 2}, "rejected": {"25897": 8, "8327": 10}, "G": 1.0}
+{"case": "dq:0532", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2491": 2, "3436": 2, "2158": 3}, "rejected": {"3443": 2}, "G": -0.3333333333333333}
+{"case": "dq:0532", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3401": 3}, "rejected": {}, "G": null}
+{"case": "dq:0546", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"8621": 3, "5688": 2}, "rejected": {"823": 2, "8047": 5, "4514": 10, "6765": 5, "796": 8, "7063": 2}, "G": 0.5}
+{"case": "dq:0580", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0591", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"31654": 10, "2514": 3, "4911": 8, "15577": 10}, "G": null}
+{"case": "dq:0592", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4023": 3, "3638": 5, "4059": 4}, "rejected": {"5698": 8}, "G": 1.0}
+{"case": "dq:0593", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7561": 2, "6904": 3, "3585": 2}, "rejected": {"3474": 3}, "G": 0.6666666666666666}
+{"case": "dq:0600", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7433": 2}, "rejected": {"8153": 2}, "G": 0.0}
+{"case": "dq:0620", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0641", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0641", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2663": 2}, "rejected": {"3585": 2, "8282": 4}, "G": 0.5}
+{"case": "dq:0642", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6904": 3}, "rejected": {"1919": 5}, "G": 1.0}
+{"case": "dq:0642", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2980": 2, "3044": 2, "8062": 3, "3443": 2, "2663": 2, "8271": 2, "7408": 2, "7302": 3}, "rejected": {"6936": 3}, "G": 0.75}
+{"case": "dq:0680", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0690", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2980": 2}, "rejected": {"982": 3, "6936": 3, "6293": 8}, "G": 1.0}
+{"case": "dq:0695", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"7594": 5}, "G": null}
+{"case": "dq:0699", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"16932": 8}, "G": null}
+{"case": "dq:0700", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3795": 2, "7433": 2, "8153": 2, "2492": 3, "3115": 3}, "rejected": {"40056": 6}, "G": 1.0}
+{"case": "dq:0703", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0704", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3839": 3, "7302": 3, "3436": 2, "6514": 5}, "rejected": {"3795": 2}, "G": -0.75}
+{"case": "dq:0708", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"8200": 3}, "G": null}
+{"case": "dq:0714", "dispute": "d1", "critics": ["daraqutni", "other"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0714", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0718", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2491": 2}, "rejected": {"5698": 8}, "G": 1.0}
+{"case": "dq:0718", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6177": 2, "33046": 5}, "G": null}
+{"case": "dq:0720", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2122": 3}, "rejected": {"982": 3}, "G": 0.0}
+{"case": "dq:0723", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3044": 2, "5816": 3, "6343": 2, "6936": 3, "5128": 2, "6293": 8, "7433": 2}, "rejected": {"8153": 2, "8149": 3, "753": 8}, "G": 0.2857142857142857}
+{"case": "dq:0723", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"51318": 9}, "G": null}
+{"case": "dq:0723", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"11430": 3}, "G": null}
+{"case": "dq:0724", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6277": 3}, "G": null}
+{"case": "dq:0724", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7666": 3}, "rejected": {"979": 2}, "G": -1.0}
+{"case": "dq:0724", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8271": 2}, "G": null}
+{"case": "dq:0729", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3436": 2}, "G": null}
+{"case": "dq:0731", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0731", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2122": 3, "5850": 3}, "rejected": {"3092": 4}, "G": 1.0}
+{"case": "dq:0731", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3585": 2}, "G": null}
+{"case": "dq:0732", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0736", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8271": 2, "8160": 2, "7148": 2, "4795": 3, "6676": 4, "3436": 2, "6936": 3, "5816": 3}, "rejected": {}, "G": null}
+{"case": "dq:0736", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0738", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3044": 2, "7607": 3}, "rejected": {"2663": 2}, "G": -0.5}
+{"case": "dq:0746", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8153": 2}, "rejected": {"5207": 8}, "G": 1.0}
+{"case": "dq:0747", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3795": 2}, "G": null}
+{"case": "dq:0748", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"31892": 6}, "rejected": {"1401": 10, "4672": 4}, "G": 0.0}
+{"case": "dq:0756", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"34264": 7}, "G": null}
+{"case": "dq:0761", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3436": 2}, "rejected": {}, "G": null}
+{"case": "dq:0761", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"2306": 8, "8053": 2}, "G": null}
+{"case": "dq:0766", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3436": 2, "2514": 3, "893": 4, "1734": 6, "8035": 2}, "rejected": {"8368": 8, "5654": 10, "3281": 2, "2395": 2, "7806": 8, "3629": 2}, "G": 0.2}
+{"case": "dq:0768", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3629": 2}, "rejected": {"3635": 8, "7481": 10, "7302": 3, "1675": 3, "4023": 3, "7673": 2, "2395": 2, "8368": 8}, "G": 0.75}
+{"case": "dq:0786", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0786", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"24608": 12}, "G": null}
+{"case": "dq:0789", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3541": 6}, "rejected": {"6521": 9}, "G": 1.0}
+{"case": "dq:0789", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5629": 4}, "G": null}
+{"case": "dq:0791", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4672": 4, "6676": 4}, "G": null}
+{"case": "dq:0791", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3585": 2}, "G": null}
+{"case": "dq:0791", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8271": 2}, "G": null}
+{"case": "dq:0792", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"753": 8}, "G": null}
+{"case": "dq:0796", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3436": 2, "982": 3}, "rejected": {}, "G": null}
+{"case": "dq:0798", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0803", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"3436": 2}, "G": null}
+{"case": "dq:0813", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0813", "dispute": "d5", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {}, "rejected": {"8600": 4}, "G": null}
+{"case": "dq:0816", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0821", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"6070": 4, "4425": 4}, "G": null}
+{"case": "dq:0837", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7237": 5, "8149": 3}, "rejected": {"5445": 5}, "G": 0.5}
+{"case": "dq:0847", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2, "5816": 3}, "rejected": {"5298": 3, "3518": 3}, "G": 0.5}
+{"case": "dq:0853", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"33599": 8}, "G": null}
+{"case": "dq:0854", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"8442": 5}, "rejected": {"4202": 10, "909": 3, "3629": 2}, "G": -0.3333333333333333}
+{"case": "dq:0856", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8153": 2}, "rejected": {"8097": 3}, "G": 1.0}
+{"case": "dq:0858", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4526": 2, "8062": 3, "8264": 2}, "rejected": {"8271": 2}, "G": -0.3333333333333333}
+{"case": "dq:0859", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"6936": 3, "8160": 2}, "rejected": {}, "G": null}
+{"case": "dq:0859", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0863", "dispute": "d2", "critics": ["other"], "verdict": "unresolved", "preferred": {}, "rejected": {"7673": 2}, "G": null}
+{"case": "dq:0867", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2075": 10, "3559": 3, "989": 2, "2772": 2}, "rejected": {"5629": 4}, "G": 0.5}
+{"case": "dq:0868", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0868", "dispute": "d7", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0872", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7038": 5, "3044": 2}, "rejected": {"4361": 6, "2514": 3}, "G": 0.5}
+{"case": "dq:0872", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4493": 2, "7248": 3}, "rejected": {"6343": 2}, "G": -0.5}
+{"case": "dq:0877", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"538": 3, "5260": 3, "2663": 2}, "rejected": {"5298": 3}, "G": 0.3333333333333333}
+{"case": "dq:0883", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6185": 2, "3436": 2}, "G": null}
+{"case": "dq:0894", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"982": 3, "5785": 8, "2320": 6}, "G": null}
+{"case": "dq:0895", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0897", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6514": 5, "982": 3, "8153": 2, "4425": 4}, "rejected": {"5850": 3, "4961": 5, "3115": 3, "3795": 2}, "G": -0.125}
+{"case": "dq:0897", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"33584": 6}, "G": null}
+{"case": "dq:0899", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0900", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3081": 3, "5704": 3, "833": 3}, "G": null}
+{"case": "dq:0900", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4493": 2, "8271": 2, "7100": 2}, "rejected": {"7770": 5}, "G": 1.0}
+{"case": "dq:0905", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"6458": 2, "2553": 3, "6155": 3}, "rejected": {}, "G": null}
+{"case": "dq:0905", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"982": 3}, "rejected": {}, "G": null}
+{"case": "dq:0905", "dispute": "d4", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6146": 4}, "G": null}
+{"case": "dq:0906", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5233": 4}, "rejected": {"41173": 7}, "G": 1.0}
+{"case": "dq:0906", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5786": 10, "3795": 2}, "G": null}
+{"case": "dq:0907", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6904": 3}, "rejected": {"2969": 3, "8053": 2}, "G": -0.5}
+{"case": "dq:0913", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6904": 3}, "rejected": {"31820": 4, "1919": 5}, "G": 1.0}
+{"case": "dq:0914", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3115": 3}, "G": null}
+{"case": "dq:0915", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2, "7770": 5}, "rejected": {"3124": 4}, "G": 0.0}
+{"case": "dq:0916", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3795": 2, "982": 3}, "rejected": {"909": 3, "7756": 3}, "G": 0.5}
+{"case": "dq:0918", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"886": 8}, "G": null}
+{"case": "dq:0918", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"130": 4}, "G": null}
+{"case": "dq:0918", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6706": 5}, "G": null}
+{"case": "dq:0919", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4059": 4, "886": 8, "2009": 3, "3518": 3, "3795": 2, "2491": 2, "2122": 3, "8035": 2, "2151": 5, "7237": 5, "6433": 4}, "rejected": {"5716": 3}, "G": -0.18181818181818182}
+{"case": "dq:0919", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1494": 2}, "G": null}
+{"case": "dq:0922", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5551": 2, "7971": 3}, "rejected": {"8287": 8}, "G": 1.0}
+{"case": "dq:0927", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0928", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3436": 2, "3443": 2, "8097": 3, "2663": 2}, "rejected": {"8186": 2, "3329": 4}, "G": 0.375}
+{"case": "dq:0928", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3585": 2}, "rejected": {}, "G": null}
+{"case": "dq:0929", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"7607": 3}, "rejected": {}, "G": null}
+{"case": "dq:0935", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0935", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"8271": 2, "6343": 2}, "rejected": {"4716": 2, "6904": 3, "29129": 4}, "G": 0.6666666666666666}
+{"case": "dq:0945", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6458": 2, "2531": 3}, "rejected": {"5770": 8}, "G": 1.0}
+{"case": "dq:0958", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"887": 6, "765": 4, "1734": 6, "3436": 2}, "rejected": {}, "G": null}
+{"case": "dq:0979", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3044": 2, "6641": 2, "8271": 2, "5280": 3, "3443": 2}, "rejected": {"5298": 3}, "G": 0.8}
+{"case": "dq:0980", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6641": 2}, "rejected": {"6659": 2}, "G": 0.0}
+{"case": "dq:0982", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4672": 4}, "rejected": {"3580": 4}, "G": 0.0}
+{"case": "dq:0982", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:0999", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2663": 2, "8062": 3}, "rejected": {"6693": 2}, "G": -0.5}
+{"case": "dq:1005", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1005", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1005", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2491": 2, "1003": 2, "4207": 3, "4533": 2}, "rejected": {"5572": 10}, "G": 1.0}
+{"case": "dq:1005", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1008", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"4626": 3}, "rejected": {"2772": 2, "7057": 8, "989": 2}, "G": -0.3333333333333333}
+{"case": "dq:1008", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1008", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1008", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1009", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1010", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1044", "dispute": "d4", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"6547": 1}, "rejected": {}, "G": null}
+{"case": "dq:1051", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1066", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"982": 3, "3792": 5, "6514": 5}, "rejected": {"51338": 8}, "G": 1.0}
+{"case": "dq:1073", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2151": 5}, "rejected": {"33524": 10}, "G": 1.0}
+{"case": "dq:1074", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3436": 2, "3443": 2}, "rejected": {}, "G": null}
+{"case": "dq:1074", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8153": 2}, "rejected": {"2980": 2}, "G": 0.0}
+{"case": "dq:1074", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6904": 3}, "rejected": {"7445": 4}, "G": 1.0}
+{"case": "dq:1084", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6576": 3}, "rejected": {}, "G": null}
+{"case": "dq:1089", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4907": 6}, "rejected": {}, "G": null}
+{"case": "dq:1090", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1609": 3, "7248": 3}, "rejected": {"25319": 11}, "G": 1.0}
+{"case": "dq:1112", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3443": 2}, "rejected": {"5223": 3}, "G": 1.0}
+{"case": "dq:1121", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1122", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8097": 3}, "rejected": {"7433": 2}, "G": -1.0}
+{"case": "dq:1123", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6641": 2}, "rejected": {}, "G": null}
+{"case": "dq:1123", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8271": 2}, "G": null}
+{"case": "dq:1133", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7237": 5}, "rejected": {"1674": 4}, "G": -1.0}
+{"case": "dq:1159", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4493": 2, "7561": 2, "5544": 3}, "rejected": {}, "G": null}
+{"case": "dq:1170", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1170", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"979": 2, "7237": 5}, "rejected": {"2448": 3, "8488": 2}, "G": -0.25}
+{"case": "dq:1207", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6080": 2}, "rejected": {}, "G": null}
+{"case": "dq:1207", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"2625": 2, "8271": 2}, "rejected": {"6904": 3, "7561": 2, "2484": 2, "8169": 3}, "G": 0.5}
+{"case": "dq:1226", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3670": 4}, "G": null}
+{"case": "dq:1290", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"7433": 2}, "G": null}
+{"case": "dq:1307", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4059": 4}, "rejected": {"3629": 2}, "G": -1.0}
+{"case": "dq:1312", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6676": 4, "3436": 2, "3795": 2}, "G": null}
+{"case": "dq:1323", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5281": 4, "4438": 8, "6795": 3, "2531": 3}, "rejected": {"2969": 3, "4207": 3}, "G": -0.5}
+{"case": "dq:1325", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6936": 3}, "rejected": {"538": 3}, "G": 0.0}
+{"case": "dq:1327", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7561": 2, "700": 3}, "rejected": {"6649": 5}, "G": 1.0}
+{"case": "dq:1329", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"24104": 3}, "G": null}
+{"case": "dq:1331", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"24311": 6, "6458": 2}, "G": null}
+{"case": "dq:1333", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1973": 2, "1716": 2}, "G": null}
+{"case": "dq:1340", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6659": 2, "4814": 11, "7063": 2, "4916": 6, "8272": 2, "6811": 4, "6437": 5, "4531": 10}, "rejected": {"941": 4, "5995": 10, "3849": 8}, "G": 0.3333333333333333}
+{"case": "dq:1349", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"8418": 2, "4207": 3, "582": 3, "8488": 2, "8264": 2, "3795": 2, "2776": 10}, "rejected": {"2491": 2, "2492": 3, "2663": 2, "1868": 2}, "G": -0.21428571428571427}
+{"case": "dq:1349", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1354", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1364", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8341": 2}, "rejected": {"10297": 7}, "G": 1.0}
+{"case": "dq:1365", "dispute": "d3", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"1494": 2, "6886": 3, "4533": 2}, "rejected": {"2304": 2}, "G": -0.3333333333333333}
+{"case": "dq:1365", "dispute": "d4", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {}, "rejected": {"415": 4}, "G": null}
+{"case": "dq:1367", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"5688": 2}, "rejected": {}, "G": null}
+{"case": "dq:1368", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1368", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1380", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3443": 2, "1012": 3, "6343": 2, "7172": 4}, "rejected": {"25625": 10}, "G": 1.0}
+{"case": "dq:1380", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5085": 3}, "rejected": {"2445": 10}, "G": 1.0}
+{"case": "dq:1394", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"1726": 3}, "rejected": {"7770": 5}, "G": 1.0}
+{"case": "dq:1401", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"11402": 11, "8428": 8}, "G": null}
+{"case": "dq:1408", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3839": 3, "5702": 5}, "rejected": {"4457": 2}, "G": -1.0}
+{"case": "dq:1426", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1426", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1426", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1426", "dispute": "d7", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1431", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1431", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"2119": 3}, "rejected": {}, "G": null}
+{"case": "dq:1434", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1434", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1441", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8042": 2, "2682": 3}, "rejected": {}, "G": null}
+{"case": "dq:1441", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1442", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1442", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1442", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1442", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1443", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"746": 2}, "rejected": {}, "G": null}
+{"case": "dq:1443", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5231": 3, "7455": 2}, "rejected": {"1494": 2}, "G": -0.5}
+{"case": "dq:1443", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1446", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1446", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1446", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1447", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1449", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1449", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1449", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1451", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"746": 2, "8042": 2}, "rejected": {"4718": 3}, "G": 1.0}
+{"case": "dq:1458", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1458", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1460", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3341": 2}, "rejected": {"16386": 4}, "G": 1.0}
+{"case": "dq:1461", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1885": 3, "8271": 2}, "G": null}
+{"case": "dq:1467", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1468", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"530": 5, "4605": 3}, "rejected": {"4230": 3}, "G": -0.5}
+{"case": "dq:1473", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1477", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"65672": 7}, "G": null}
+{"case": "dq:1486", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2491": 2}, "rejected": {}, "G": null}
+{"case": "dq:1486", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4548": 3, "5412": 3}, "G": null}
+{"case": "dq:1488", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1488", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3795": 2}, "rejected": {"31735": 3, "8360": 5}, "G": 1.0}
+{"case": "dq:1493", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3792": 5, "2980": 2, "5972": 3, "2122": 3, "6426": 2, "8160": 2, "8153": 2, "6936": 3}, "rejected": {"7989": 3, "24357": 4}, "G": 0.5625}
+{"case": "dq:1493", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1493", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1505", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5526": 2}, "G": null}
+{"case": "dq:1511", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2, "1868": 2, "7103": 3, "7607": 3}, "rejected": {"5281": 4}, "G": 1.0}
+{"case": "dq:1512", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"130": 4, "6936": 3, "17689": 4}, "rejected": {}, "G": null}
+{"case": "dq:1513", "dispute": "d1", "critics": ["ahmad", "daraqutni"], "verdict": "rejected", "preferred": {"8186": 2}, "rejected": {"7756": 3, "3574": 3, "4073": 8, "1050": 5}, "G": 1.0}
+{"case": "dq:1516", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8153": 2}, "G": null}
+{"case": "dq:1519", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"18": 3, "8097": 3}, "G": null}
+{"case": "dq:1519", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"2306": 8}, "G": null}
+{"case": "dq:1521", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8598": 3}, "G": null}
+{"case": "dq:1523", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"5859": 3, "3436": 2, "8153": 2, "4591": 4, "6659": 2, "4577": 3, "5704": 3, "8527": 3}, "rejected": {}, "G": null}
+{"case": "dq:1523", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8200": 3}, "rejected": {}, "G": null}
+{"case": "dq:1525", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2}, "rejected": {"4420": 5}, "G": 1.0}
+{"case": "dq:1534", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1494": 2}, "G": null}
+{"case": "dq:1545", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1551", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1551", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1556", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"7525": 5}, "rejected": {}, "G": null}
+{"case": "dq:1580", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"7276": 6}, "G": null}
+{"case": "dq:1585", "dispute": "d3", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"4716": 2, "5544": 3}, "rejected": {"5147": 2, "3749": 4}, "G": 0.25}
+{"case": "dq:1592", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1592", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"7715": 3}, "G": null}
+{"case": "dq:1596", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1602", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1603", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6904": 3}, "rejected": {"1716": 2, "3474": 3}, "G": -0.5}
+{"case": "dq:1615", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1620", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2, "7408": 2, "7302": 3, "8304": 3}, "rejected": {"3443": 2, "7237": 5, "7704": 6, "3436": 2}, "G": 0.25}
+{"case": "dq:1630", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1630", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1630", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1632", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2, "3801": 2}, "rejected": {}, "G": null}
+{"case": "dq:1644", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8160": 2}, "rejected": {"2448": 3}, "G": 1.0}
+{"case": "dq:1644", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7336": 8}, "rejected": {"5049": 2}, "G": -1.0}
+{"case": "dq:1648", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1003": 2}, "rejected": {"2663": 2}, "G": 0.0}
+{"case": "dq:1649", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1649", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1649", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5414": 2, "8271": 2}, "rejected": {"25734": 10}, "G": 1.0}
+{"case": "dq:1657", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"8035": 2, "1394": 8}, "rejected": {"3795": 2, "1370": 8}, "G": 0.0}
+{"case": "dq:1657", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"7563": 4, "6795": 3}, "rejected": {"8271": 2, "1003": 2, "7455": 2}, "G": -1.0}
+{"case": "dq:1661", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3436": 2}, "G": null}
+{"case": "dq:1662", "dispute": "d5", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3349": 3}, "G": null}
+{"case": "dq:1663", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7673": 2}, "rejected": {"3629": 2, "6425": 3, "2138": 3}, "G": 0.6666666666666666}
+{"case": "dq:1663", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2980": 2, "3092": 4}, "rejected": {"5850": 3}, "G": 0.0}
+{"case": "dq:1674", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"7633": 2}, "rejected": {}, "G": null}
+{"case": "dq:1690", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"6256": 5, "746": 2, "8616": 2, "6458": 2, "6999": 5, "7012": 4}, "rejected": {"4997": 2, "8387": 2}, "G": -0.5}
+{"case": "dq:1690", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1724", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3436": 2, "6659": 2, "2980": 2, "2491": 2, "3044": 2, "2492": 3, "5816": 3, "8271": 2, "6936": 3, "3443": 2, "8062": 3}, "rejected": {"3795": 2}, "G": -0.36363636363636365}
+{"case": "dq:1724", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1141": 3}, "G": null}
+{"case": "dq:1729", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8272": 2}, "rejected": {"2772": 2, "29452": 10}, "G": 0.5}
+{"case": "dq:1763", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {}, "rejected": {"6171": 2, "6795": 3}, "G": null}
+{"case": "dq:1787", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1794", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1816", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6875": 2}, "rejected": {}, "G": null}
+{"case": "dq:1820", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"2119": 3, "25477": 10}, "rejected": {}, "G": null}
+{"case": "dq:1829", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"2491": 2, "25477": 10, "6256": 5, "8616": 2, "746": 2, "2214": 3, "6458": 2, "3281": 2}, "rejected": {}, "G": null}
+{"case": "dq:1830", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8616": 2, "8042": 2, "2682": 3, "8062": 3, "746": 2}, "rejected": {}, "G": null}
+{"case": "dq:1831", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"4997": 2, "8042": 2, "746": 2, "2682": 3, "25477": 10}, "rejected": {}, "G": null}
+{"case": "dq:1831", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"979": 2, "8488": 2, "12976": 8}, "rejected": {}, "G": null}
+{"case": "dq:1831", "dispute": "d3", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8488": 2, "8062": 3, "5786": 10, "2491": 2}, "rejected": {}, "G": null}
+{"case": "dq:1831", "dispute": "d4", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"2491": 2, "5280": 3, "5270": 2}, "rejected": {}, "G": null}
+{"case": "dq:1832", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2484": 2}, "rejected": {"2980": 2}, "G": 0.0}
+{"case": "dq:1833", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"746": 2, "6458": 2, "6473": 2, "3193": 8, "8616": 2, "8042": 2, "6256": 5}, "rejected": {}, "G": null}
+{"case": "dq:1833", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1833", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1834", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1834", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1834", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1836", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1836", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1840", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1849", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"4997": 2}, "rejected": {"746": 2, "2257": 2}, "G": 0.0}
+{"case": "dq:1849", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1849", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1856", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"6049": 3}, "rejected": {}, "G": null}
+{"case": "dq:1862", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"4457": 2, "6473": 2, "7525": 5, "746": 2, "8042": 2, "2257": 2, "27370": 4}, "rejected": {}, "G": null}
+{"case": "dq:1862", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6177": 2}, "G": null}
+{"case": "dq:1866", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"21946": 3}, "rejected": {"7232": 3, "24563": 3}, "G": 0.0}
+{"case": "dq:1866", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1867", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1867", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1872", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1875", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"4457": 2, "8035": 2}, "rejected": {}, "G": null}
+{"case": "dq:1881", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"7272": 2, "6905": 3, "4591": 4}, "rejected": {}, "G": null}
+{"case": "dq:1881", "dispute": "d4", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5147": 2, "5085": 3}, "rejected": {}, "G": null}
+{"case": "dq:1881", "dispute": "d6", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1882", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"7643": 2, "8200": 3}, "G": null}
+{"case": "dq:1884", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3629": 2, "1637": 3}, "rejected": {}, "G": null}
+{"case": "dq:1884", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"121": 11}, "G": null}
+{"case": "dq:1884", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5085": 3, "8350": 2}, "rejected": {"5147": 2}, "G": -0.5}
+{"case": "dq:1884", "dispute": "d4", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4698": 2}, "G": null}
+{"case": "dq:1884", "dispute": "d5", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4597": 10}, "G": null}
+{"case": "dq:1884", "dispute": "d6", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1831": 3, "7561": 2, "6200": 3}, "rejected": {"33584": 6}, "G": 1.0}
+{"case": "dq:1888", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1888", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4493": 2}, "rejected": {"8360": 5, "7594": 5}, "G": 1.0}
+{"case": "dq:1891", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1903", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3436": 2, "8062": 3, "7237": 5, "2122": 3}, "rejected": {"6343": 2}, "G": -0.75}
+{"case": "dq:1903", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8169": 3}, "G": null}
+{"case": "dq:1903", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1903", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1903", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1903", "dispute": "d6", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1904", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1909", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6936": 3}, "rejected": {"816": 3}, "G": 0.0}
+{"case": "dq:1910", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1913", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2964": 2, "3574": 3, "4563": 3, "4591": 4, "4553": 3, "8186": 2}, "rejected": {"1951": 3}, "G": 0.16666666666666666}
+{"case": "dq:1933", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1933", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1935", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"15577": 10, "31654": 10, "4911": 8}, "G": null}
+{"case": "dq:1936", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6343": 2}, "G": null}
+{"case": "dq:1940", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6426": 2}, "rejected": {"7302": 3}, "G": 1.0}
+{"case": "dq:1941", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5352": 3}, "G": null}
+{"case": "dq:1946", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2}, "rejected": {"4420": 5}, "G": 1.0}
+{"case": "dq:1950", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2980": 2, "3115": 3}, "rejected": {}, "G": null}
+{"case": "dq:1950", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6904": 3}, "rejected": {"3474": 3, "4548": 3}, "G": 0.0}
+{"case": "dq:1951", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"130": 4}, "rejected": {}, "G": null}
+{"case": "dq:1952", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3443": 2, "2492": 3, "34099": 6}, "rejected": {"3436": 2}, "G": -0.6666666666666666}
+{"case": "dq:1958", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"31654": 10}, "G": null}
+{"case": "dq:1959", "dispute": "d1", "critics": ["ali_ibn_al_madini", "daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1326": 4}, "G": null}
+{"case": "dq:1960", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:1960", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6904": 3}, "rejected": {"3585": 2}, "G": -1.0}
+{"case": "dq:1973", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"2122": 3, "4667": 2}, "rejected": {}, "G": null}
+{"case": "dq:1983", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"5223": 3}, "rejected": {}, "G": null}
+{"case": "dq:1983", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2431": 4}, "rejected": {"26244": 7}, "G": 1.0}
+{"case": "dq:1987", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3362": 2}, "rejected": {"4514": 10}, "G": 1.0}
+{"case": "dq:1994", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2}, "rejected": {"796": 8, "7133": 5}, "G": 1.0}
+{"case": "dq:2001", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2003", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2004", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7561": 2, "6200": 3, "6904": 3}, "rejected": {"8329": 3}, "G": 0.3333333333333333}
+{"case": "dq:2011", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8055": 2}, "rejected": {}, "G": null}
+{"case": "dq:2011", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6811": 4}, "G": null}
+{"case": "dq:2019", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3585": 2}, "G": null}
+{"case": "dq:2036", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"7248": 3}, "G": null}
+{"case": "dq:2037", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1052": 4, "3436": 2}, "G": null}
+{"case": "dq:2039", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2041", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2042", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2046", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"1494": 2, "6641": 2, "7633": 2, "8271": 2, "4591": 4, "4716": 2}, "rejected": {}, "G": null}
+{"case": "dq:2046", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2052", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2}, "rejected": {"7063": 2, "4295": 4}, "G": 0.5}
+{"case": "dq:2059", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2066", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5421": 2}, "rejected": {"7172": 4}, "G": 1.0}
+{"case": "dq:2070", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7643": 2, "5085": 3, "5147": 2}, "rejected": {"4533": 2}, "G": -0.3333333333333333}
+{"case": "dq:2076", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2081", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1018": 10}, "G": null}
+{"case": "dq:2081", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6822": 4}, "rejected": {"18982": 4}, "G": 0.0}
+{"case": "dq:2089", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1003": 2}, "rejected": {}, "G": null}
+{"case": "dq:2089", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6904": 3}, "rejected": {"3585": 2}, "G": -1.0}
+{"case": "dq:2109", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"891": 2}, "rejected": {"6715": 2, "1302": 3}, "G": 0.5}
+{"case": "dq:2109", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5223": 3, "3443": 2}, "rejected": {"5995": 10}, "G": 1.0}
+{"case": "dq:2109", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"2969": 3}, "G": null}
+{"case": "dq:2115", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3436": 2, "3629": 2}, "rejected": {}, "G": null}
+{"case": "dq:2115", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2725": 4, "6936": 3, "7512": 4}, "rejected": {}, "G": null}
+{"case": "dq:2117", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"8360": 5}, "G": null}
+{"case": "dq:2122", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"8272": 2, "3891": 2, "1802": 3}, "rejected": {"941": 4, "7673": 2, "3443": 2, "5688": 2, "7133": 5, "6875": 2, "4457": 2}, "G": 0.047619047619047616}
+{"case": "dq:2138", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2139", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2139", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2139", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2139", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2139", "dispute": "d6", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2139", "dispute": "d7", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2139", "dispute": "d8", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2139", "dispute": "d9", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2146", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8181": 3}, "rejected": {"7224": 3}, "G": 0.0}
+{"case": "dq:2147", "dispute": "d1", "critics": ["other"], "verdict": "unresolved", "preferred": {"3938": 3}, "rejected": {"8085": 3}, "G": 0.0}
+{"case": "dq:2148", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6693": 2}, "rejected": {"3792": 5}, "G": 1.0}
+{"case": "dq:2152", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2153", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8278": 3}, "G": null}
+{"case": "dq:2160", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8616": 2}, "rejected": {"5770": 8}, "G": 1.0}
+{"case": "dq:2164", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2165", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2291": 3, "3219": 3, "5913": 1}, "rejected": {"1716": 2, "8488": 2}, "G": -0.3333333333333333}
+{"case": "dq:2176", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6458": 2}, "rejected": {"7525": 5}, "G": 1.0}
+{"case": "dq:2184", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2491": 2}, "rejected": {"7633": 2}, "G": 0.0}
+{"case": "dq:2184", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6896": 3}, "rejected": {"4533": 2}, "G": -1.0}
+{"case": "dq:2184", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3436": 2, "2492": 3, "2772": 2, "8160": 2, "4746": 3, "1003": 2, "4207": 3, "2293": 3}, "rejected": {"5281": 4, "2491": 2}, "G": 0.25}
+{"case": "dq:2184", "dispute": "d5", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8169": 3}, "rejected": {"5280": 3, "4207": 3}, "G": 0.0}
+{"case": "dq:2186", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4593": 3, "6649": 5}, "G": null}
+{"case": "dq:2188", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5551": 2}, "rejected": {"1548": 2}, "G": 0.0}
+{"case": "dq:2189", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2189", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2189", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1807": 3}, "G": null}
+{"case": "dq:2190", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"28831": 8}, "G": null}
+{"case": "dq:2191", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"1494": 2, "7100": 2}, "G": null}
+{"case": "dq:2195", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"1012": 3, "5544": 3}, "rejected": {}, "G": null}
+{"case": "dq:2199", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2202", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3803": 3, "7345": 3}, "rejected": {"3979": 3}, "G": 0.0}
+{"case": "dq:2208", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3436": 2, "3795": 2}, "rejected": {"3044": 2, "6426": 2, "5857": 3, "1223": 10}, "G": 0.5}
+{"case": "dq:2208", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"979": 2, "1609": 3}, "rejected": {"1141": 3}, "G": 0.5}
+{"case": "dq:2209", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2248", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3923": 3}, "rejected": {}, "G": null}
+{"case": "dq:2261", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"2514": 3}, "rejected": {}, "G": null}
+{"case": "dq:2261", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"4533": 2}, "rejected": {"4716": 2}, "G": 0.0}
+{"case": "dq:2267", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3443": 2}, "rejected": {"870": 10, "1003": 2}, "G": 0.5}
+{"case": "dq:2289", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2297", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2298", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7561": 2}, "rejected": {"3474": 3, "1716": 2, "17723": 4}, "G": 0.6666666666666666}
+{"case": "dq:2298", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3115": 3, "3795": 2, "4213": 5}, "G": null}
+{"case": "dq:2300", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2303", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"2734": 4, "3436": 2, "7237": 5}, "G": null}
+{"case": "dq:2303", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4533": 2}, "G": null}
+{"case": "dq:2330", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"979": 2, "5414": 2}, "rejected": {}, "G": null}
+{"case": "dq:2330", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"7607": 3, "5298": 3}, "rejected": {}, "G": null}
+{"case": "dq:2330", "dispute": "d3", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"1141": 3}, "rejected": {}, "G": null}
+{"case": "dq:2337", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2, "2969": 3, "2491": 2}, "rejected": {"1716": 2, "1560": 2, "3436": 2, "8360": 5}, "G": 0.0}
+{"case": "dq:2338", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2339", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3792": 5, "4533": 2}, "rejected": {"3436": 2}, "G": -0.5}
+{"case": "dq:2339", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1647": 3}, "G": null}
+{"case": "dq:2364", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8160": 2, "25453": 8}, "G": null}
+{"case": "dq:2389", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4238": 8}, "G": null}
+{"case": "dq:2394", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7408": 2, "8488": 2}, "rejected": {"6811": 4, "5281": 4, "8062": 3}, "G": 1.0}
+{"case": "dq:2402", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2402", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2402", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4214": 4}, "G": null}
+{"case": "dq:2403", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6855": 2, "3579": 2}, "rejected": {"2786": 3, "800": 3, "4598": 3, "1304": 3, "2304": 2, "8016": 3}, "G": 0.8333333333333334}
+{"case": "dq:2405", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2, "7607": 3}, "rejected": {"3431": 5, "2492": 3}, "G": 0.75}
+{"case": "dq:2414", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7561": 2}, "rejected": {"4716": 2, "8213": 4, "7231": 4}, "G": 0.6666666666666666}
+{"case": "dq:2416", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"1012": 3, "1868": 2, "3580": 4, "7607": 3, "5445": 5, "3430": 3, "8213": 4, "7408": 2, "8488": 2}, "rejected": {"6659": 2, "4591": 4}, "G": -0.05555555555555555}
+{"case": "dq:2416", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"815": 3, "33726": 5}, "rejected": {"7045": 4}, "G": 0.0}
+{"case": "dq:2417", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3436": 2}, "G": null}
+{"case": "dq:2421", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8616": 2}, "rejected": {"6706": 5, "7525": 5}, "G": 1.0}
+{"case": "dq:2433", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4147": 8}, "rejected": {"1989": 8}, "G": 0.0}
+{"case": "dq:2454", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3574": 3, "6659": 2, "4591": 4}, "rejected": {"833": 3, "12391": 8, "6423": 5}, "G": 0.6666666666666666}
+{"case": "dq:2460", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6094": 4, "8271": 2, "2122": 3, "2033": 2}, "G": null}
+{"case": "dq:2460", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2234": 3}, "rejected": {"566": 10}, "G": 1.0}
+{"case": "dq:2470", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3670": 4}, "rejected": {"3882": 9}, "G": 1.0}
+{"case": "dq:2473", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3044": 2}, "rejected": {"2033": 2}, "G": 0.0}
+{"case": "dq:2475", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3585": 2}, "rejected": {"2291": 3}, "G": 1.0}
+{"case": "dq:2476", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5816": 3, "2033": 2}, "rejected": {"4672": 4, "24209": 10}, "G": 1.0}
+{"case": "dq:2478", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5816": 3, "2033": 2, "3044": 2, "19918": 4}, "rejected": {"5298": 3, "6039": 5}, "G": 0.625}
+{"case": "dq:2490", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2513", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2539", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8097": 3, "3281": 2}, "rejected": {"6014": 8}, "G": 1.0}
+{"case": "dq:2542", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2542", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8200": 3, "6200": 3}, "G": null}
+{"case": "dq:2542", "dispute": "d4", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5412": 3}, "G": null}
+{"case": "dq:2542", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6999": 5}, "G": null}
+{"case": "dq:2574", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2582", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8621": 3, "6641": 2, "3801": 2, "7633": 2, "8272": 2, "1735": 8, "7133": 5, "784": 3, "6080": 2, "1805": 10, "13554": 10}, "rejected": {"6659": 2}, "G": -0.5454545454545454}
+{"case": "dq:2582", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2629", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3401": 3, "3220": 3, "1276": 4}, "rejected": {"8166": 3}, "G": -0.3333333333333333}
+{"case": "dq:2641", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2, "3443": 2, "8186": 2, "8271": 2, "6080": 2, "5280": 3, "4593": 3, "17207": 3, "8062": 3, "20559": 7, "4591": 4, "7302": 3, "5288": 2}, "rejected": {"1046": 3}, "G": 0.3076923076923077}
+{"case": "dq:2651", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6343": 2}, "G": null}
+{"case": "dq:2669", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2670", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2491": 2}, "rejected": {"1401": 10}, "G": 1.0}
+{"case": "dq:2671", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2680", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3443": 2, "2291": 3}, "rejected": {"32861": 3}, "G": 0.5}
+{"case": "dq:2687", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5816": 3}, "rejected": {"3457": 2}, "G": -1.0}
+{"case": "dq:2687", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1141": 3}, "rejected": {"7345": 3}, "G": 0.0}
+{"case": "dq:2712", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2715", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5688": 2, "23724": 11}, "G": null}
+{"case": "dq:2715", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4207": 3}, "G": null}
+{"case": "dq:2716", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7091": 6, "7756": 3, "8272": 2, "5688": 2}, "rejected": {"7633": 2, "3443": 2, "7673": 2, "1941": 4, "3086": 2, "5995": 10, "6659": 2, "13554": 10, "3115": 3, "8193": 10, "25976": 6, "6437": 5}, "G": 0.20833333333333334}
+{"case": "dq:2716", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4533": 2, "6886": 3, "2878": 3}, "rejected": {"8060": 3, "1003": 2, "7465": 5, "5786": 10, "2158": 3, "1494": 2}, "G": 0.2222222222222222}
+{"case": "dq:2716", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"488": 2, "8575": 2}, "rejected": {"452": 2}, "G": 0.0}
+{"case": "dq:2716", "dispute": "d4", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4591": 4}, "rejected": {"823": 2}, "G": -1.0}
+{"case": "dq:2716", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2716", "dispute": "d6", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1877": 3}, "rejected": {}, "G": null}
+{"case": "dq:2716", "dispute": "d7", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"9653": 4}, "rejected": {"6567": 3}, "G": -1.0}
+{"case": "dq:2716", "dispute": "d8", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3749": 4, "1596": 4}, "rejected": {"5147": 2, "6886": 3}, "G": -1.0}
+{"case": "dq:2716", "dispute": "d10", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2720", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2, "3443": 2, "1288": 3, "7633": 2}, "rejected": {"23724": 11, "5688": 2}, "G": 0.375}
+{"case": "dq:2723", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3431": 5, "3565": 10, "3621": 4}, "G": null}
+{"case": "dq:2723", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2725", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3436": 2}, "rejected": {}, "G": null}
+{"case": "dq:2726", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7863": 2}, "rejected": {"3194": 2}, "G": 0.0}
+{"case": "dq:2727", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2492": 3}, "rejected": {"6609": 10, "2126": 8, "1454": 3}, "G": 0.6666666666666666}
+{"case": "dq:2737", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2738", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2448": 3, "5288": 2, "6881": 2, "6936": 3, "3436": 2}, "rejected": {"5784": 10, "18643": 10}, "G": 1.0}
+{"case": "dq:2740", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2741", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2741", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2741", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2749", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6881": 2}, "rejected": {"3358": 3}, "G": 1.0}
+{"case": "dq:2752", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7136": 2, "4836": 3}, "rejected": {"6852": 2, "7431": 4, "8211": 5, "42429": 7, "34389": 7}, "G": 0.7}
+{"case": "dq:2774", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2776", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7302": 3, "6275": 3}, "rejected": {}, "G": null}
+{"case": "dq:2776", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5964": 3}, "G": null}
+{"case": "dq:2785", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4602": 3}, "rejected": {"4231": 5}, "G": 1.0}
+{"case": "dq:2786", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"7863": 2}, "G": null}
+{"case": "dq:2792", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2793", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8488": 2}, "G": null}
+{"case": "dq:2798", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2800", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4716": 2}, "G": null}
+{"case": "dq:2803", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2807", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5782": 3}, "rejected": {"7756": 3}, "G": 0.0}
+{"case": "dq:2821", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3443": 2}, "rejected": {}, "G": null}
+{"case": "dq:2826", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"896": 2}, "G": null}
+{"case": "dq:2840", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6343": 2}, "G": null}
+{"case": "dq:2843", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3220": 3}, "rejected": {}, "G": null}
+{"case": "dq:2846", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8160": 2}, "rejected": {"8271": 2}, "G": 0.0}
+{"case": "dq:2857", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2862", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2864", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"746": 2}, "G": null}
+{"case": "dq:2864", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3444": 4}, "G": null}
+{"case": "dq:2864", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"746": 2}, "rejected": {"523": 3}, "G": 1.0}
+{"case": "dq:2870", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5246": 3}, "rejected": {"2980": 2}, "G": -1.0}
+{"case": "dq:2870", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"6430": 4}, "rejected": {}, "G": null}
+{"case": "dq:2879", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2881", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8062": 3, "4223": 10}, "rejected": {"2971": 8}, "G": 0.0}
+{"case": "dq:2897", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5421": 2, "6659": 2}, "rejected": {}, "G": null}
+{"case": "dq:2898", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"1490": 4, "8039": 3, "1834": 4, "2715": 5, "4876": 8, "1658": 10, "774": 3, "5421": 2, "7172": 4}, "G": null}
+{"case": "dq:2898", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2902", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"4207": 3}, "rejected": {"1919": 5, "6881": 2, "5280": 3}, "G": 0.0}
+{"case": "dq:2902", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8271": 2, "5123": 4, "2680": 6, "2791": 4}, "G": null}
+{"case": "dq:2902", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2491": 2}, "rejected": {"833": 3, "2492": 3}, "G": 1.0}
+{"case": "dq:2902", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2902", "dispute": "d5", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"990": 2, "6641": 2, "3159": 3}, "rejected": {"6005": 3}, "G": 0.6666666666666666}
+{"case": "dq:2902", "dispute": "d6", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2903", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6641": 2}, "rejected": {"5755": 3, "2005": 3, "2075": 10, "7756": 3, "5223": 3, "6811": 4, "6013": 3}, "G": 1.0}
+{"case": "dq:2903", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"2491": 2, "1003": 2}, "rejected": {"3281": 2}, "G": 0.0}
+{"case": "dq:2903", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2904", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"2609": 10}, "G": null}
+{"case": "dq:2904", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"488": 2}, "rejected": {"18831": 10}, "G": 1.0}
+{"case": "dq:2904", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5816": 3}, "G": null}
+{"case": "dq:2904", "dispute": "d4", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1780": 3}, "rejected": {"3711": 5}, "G": 1.0}
+{"case": "dq:2906", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2911", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5421": 2}, "rejected": {"746": 2}, "G": 0.0}
+{"case": "dq:2912", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5347": 4}, "rejected": {"5147": 2, "586": 3}, "G": -1.0}
+{"case": "dq:2913", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3358": 3}, "G": null}
+{"case": "dq:2923", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"746": 2, "3512": 3, "8621": 3, "5421": 2, "530": 5, "3795": 2}, "rejected": {"5642": 5}, "G": 0.8333333333333334}
+{"case": "dq:2923", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"3673": 3, "4321": 3}, "G": null}
+{"case": "dq:2926", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5128": 2, "7148": 2}, "rejected": {"3792": 5, "3580": 4, "7607": 3}, "G": 1.0}
+{"case": "dq:2927", "dispute": "d4", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2}, "rejected": {"41825": 7}, "G": 1.0}
+{"case": "dq:2927", "dispute": "d5", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8160": 2}, "rejected": {"27627": 8}, "G": 1.0}
+{"case": "dq:2931", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2931", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2933", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5275": 3}, "rejected": {"7057": 8}, "G": 1.0}
+{"case": "dq:2935", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3194": 2, "5421": 2, "746": 2, "6659": 2, "6811": 4, "5223": 3, "4997": 2, "7272": 2}, "rejected": {"2143": 3}, "G": 0.625}
+{"case": "dq:2937", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1548": 2}, "rejected": {"20125": 6, "8321": 8}, "G": 1.0}
+{"case": "dq:2940", "dispute": "d1", "critics": ["daraqutni", "other"], "verdict": "rejected", "preferred": {}, "rejected": {"5421": 2}, "G": null}
+{"case": "dq:2943", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4002": 2}, "rejected": {"7863": 2}, "G": 0.0}
+{"case": "dq:2944", "dispute": "d1", "critics": ["daraqutni", "other"], "verdict": "rejected", "preferred": {"893": 4}, "rejected": {"12695": 8, "5421": 2}, "G": 0.0}
+{"case": "dq:2950", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2}, "rejected": {"8055": 2}, "G": 0.0}
+{"case": "dq:2954", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"990": 2, "26208": 12, "8208": 2, "4555": 5}, "G": null}
+{"case": "dq:2954", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6715": 2}, "G": null}
+{"case": "dq:2961", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1494": 2, "2304": 2, "4533": 2}, "rejected": {"7667": 10, "8268": 3}, "G": 1.0}
+{"case": "dq:2963", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"29065": 10}, "G": null}
+{"case": "dq:2968", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3457": 2, "3436": 2, "3795": 2}, "rejected": {"7667": 10}, "G": 1.0}
+{"case": "dq:2973", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4526": 2, "5389": 8}, "G": null}
+{"case": "dq:2976", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"746": 2, "5223": 3, "6693": 2, "5755": 3}, "rejected": {"774": 3, "8469": 10, "2715": 5}, "G": 0.8333333333333334}
+{"case": "dq:2976", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2976", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2976", "dispute": "d4", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2976", "dispute": "d5", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"22936": 11}, "G": null}
+{"case": "dq:2977", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2}, "rejected": {"990": 2}, "G": 0.0}
+{"case": "dq:2983", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6005": 3, "4553": 3}, "rejected": {"6659": 2, "3499": 3}, "G": -0.5}
+{"case": "dq:2983", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"4553": 3}, "rejected": {"3018": 8}, "G": 1.0}
+{"case": "dq:2983", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2990", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6706": 5}, "G": null}
+{"case": "dq:2992", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2992", "dispute": "d8", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:2993", "dispute": "d5", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"7272": 2, "3938": 3, "5974": 2, "3559": 3, "746": 2, "2075": 10, "2715": 5}, "rejected": {}, "G": null}
+{"case": "dq:2995", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"6123": 2, "3443": 2, "7863": 2, "4797": 3, "8621": 3, "3132": 3}, "rejected": {}, "G": null}
+{"case": "dq:3001", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7756": 3}, "rejected": {"1454": 3}, "G": 0.0}
+{"case": "dq:3006", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3443": 2, "7863": 2}, "rejected": {"7675": 8}, "G": 1.0}
+{"case": "dq:3007", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"8621": 3}, "rejected": {"3849": 8, "4457": 2, "6123": 2, "7633": 2, "25190": 8, "4410": 6, "7133": 5}, "G": 0.14285714285714285}
+{"case": "dq:3010", "dispute": null, "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3019", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2, "3801": 2, "3443": 2, "7863": 2}, "rejected": {"4457": 2}, "G": 0.0}
+{"case": "dq:3022", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7863": 2, "7172": 4}, "rejected": {"7272": 2, "7633": 2, "7091": 6}, "G": 0.0}
+{"case": "dq:3033", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3601": 3, "7673": 2, "7433": 2, "3436": 2, "6433": 4, "2514": 3}, "rejected": {"3559": 3, "4770": 3}, "G": 0.3333333333333333}
+{"case": "dq:3044", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3044", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3044", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3047", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3066", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3072", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3074", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3074", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3081", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3083", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2, "1012": 3}, "rejected": {"4593": 3, "4765": 8}, "G": 0.75}
+{"case": "dq:3083", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3084", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3099", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8616": 2, "4997": 2, "3193": 8, "746": 2}, "rejected": {}, "G": null}
+{"case": "dq:3099", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3102", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6005": 3}, "rejected": {}, "G": null}
+{"case": "dq:3108", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3795": 2, "2244": 3}, "rejected": {"5938": 3, "8340": 3, "3629": 2}, "G": 0.16666666666666666}
+{"case": "dq:3109", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3112", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6047": 5, "1322": 3, "2492": 3}, "G": null}
+{"case": "dq:3117", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"2244": 3, "3256": 3, "5704": 3, "6197": 3}, "rejected": {}, "G": null}
+{"case": "dq:3163", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1647": 3, "27627": 8}, "rejected": {"2484": 2}, "G": -1.0}
+{"case": "dq:3164", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4100": 6}, "G": null}
+{"case": "dq:3167", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3397": 3}, "rejected": {"6433": 4}, "G": 1.0}
+{"case": "dq:3170", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2980": 2, "4189": 3}, "rejected": {"7237": 5}, "G": 1.0}
+{"case": "dq:3221", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3221", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"488": 2}, "rejected": {"18831": 10}, "G": 1.0}
+{"case": "dq:3232", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2492": 3, "8062": 3, "5280": 3, "1050": 5}, "rejected": {}, "G": null}
+{"case": "dq:3235", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"7213": 5}, "G": null}
+{"case": "dq:3254", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"6760": 3}, "rejected": {}, "G": null}
+{"case": "dq:3264", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2}, "rejected": {"5499": 8}, "G": 1.0}
+{"case": "dq:3281", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5085": 3, "7643": 2}, "rejected": {"33719": 5, "33878": 8}, "G": 1.0}
+{"case": "dq:3282", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2}, "rejected": {}, "G": null}
+{"case": "dq:3303", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2980": 2, "982": 3, "3795": 2}, "rejected": {"6514": 5}, "G": 1.0}
+{"case": "dq:3310", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8153": 2, "538": 3, "4223": 10}, "rejected": {"5425": 3, "3443": 2}, "G": -0.3333333333333333}
+{"case": "dq:3336", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"7698": 3, "6936": 3}, "G": null}
+{"case": "dq:3354", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2, "8549": 3}, "rejected": {"15512": 4, "3436": 2}, "G": 0.25}
+{"case": "dq:3369", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8488": 2}, "rejected": {}, "G": null}
+{"case": "dq:3375", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7673": 2, "3629": 2}, "rejected": {"8368": 8}, "G": 1.0}
+{"case": "dq:3400", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"2448": 3, "7148": 2}, "rejected": {"8271": 2, "7408": 2, "8549": 3, "8304": 3}, "G": 0.0}
+{"case": "dq:3412", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3450", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6875": 2, "3801": 2, "4514": 10}, "rejected": {"1834": 4, "7621": 4, "7633": 2, "7063": 2, "3443": 2}, "G": -0.06666666666666667}
+{"case": "dq:3476", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8254": 3, "1807": 3}, "rejected": {"4166": 3}, "G": 0.0}
+{"case": "dq:3484", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3484", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"8160": 2, "5824": 5, "6965": 4, "3392": 8, "2484": 2, "4795": 3, "6726": 4, "4240": 4, "5128": 2, "2448": 3, "5481": 3, "538": 3}, "G": null}
+{"case": "dq:3486", "dispute": null, "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3489", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3502", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3506", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2, "1681": 3, "6641": 2, "6936": 3, "3436": 2, "1716": 2, "6080": 2, "3358": 3}, "rejected": {"7053": 5}, "G": 1.0}
+{"case": "dq:3522", "dispute": "d1", "critics": ["ahmad"], "verdict": "rejected", "preferred": {}, "rejected": {"8287": 8}, "G": null}
+{"case": "dq:3524", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3524", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"5544": 3}, "G": null}
+{"case": "dq:3544", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"2484": 2}, "rejected": {}, "G": null}
+{"case": "dq:3552", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"4910": 8}, "G": null}
+{"case": "dq:3560", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8055": 2}, "rejected": {"6907": 3}, "G": 1.0}
+{"case": "dq:3571", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5223": 3, "6487": 8}, "rejected": {"7021": 3, "900": 10}, "G": 0.25}
+{"case": "dq:3590", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"4017": 3}, "rejected": {"746": 2}, "G": -1.0}
+{"case": "dq:3597", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"1806": 2, "4602": 3}, "rejected": {"5983": 3, "3923": 3}, "G": 0.5}
+{"case": "dq:3600", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"7673": 2}, "rejected": {"1675": 3, "4023": 3, "3629": 2, "2075": 10}, "G": 0.75}
+{"case": "dq:3600", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3600", "dispute": "d6", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8271": 2}, "rejected": {}, "G": null}
+{"case": "dq:3600", "dispute": "d7", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3600", "dispute": "d8", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3616", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"3436": 2}, "G": null}
+{"case": "dq:3663", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3924": 4}, "rejected": {"1524": 4}, "G": 0.0}
+{"case": "dq:3669", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2553": 3}, "rejected": {"7673": 2}, "G": -1.0}
+{"case": "dq:3679", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3690", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"982": 3, "3792": 5, "3044": 2}, "G": null}
+{"case": "dq:3698", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3705", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {"746": 2, "5223": 3, "5495": 2, "6998": 3, "3875": 5, "2875": 6, "2360": 8, "2500": 4, "4215": 3, "8272": 2, "5995": 10}, "G": null}
+{"case": "dq:3708", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3723", "dispute": "d2", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3723", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3795": 2, "5466": 6, "2663": 2, "1868": 2, "5786": 10}, "rejected": {"4716": 2, "8062": 3}, "G": -0.1}
+{"case": "dq:3754", "dispute": "d4", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"8488": 2, "2491": 2, "6641": 2, "2789": 3, "3795": 2, "5280": 3, "3436": 2, "4716": 2, "2492": 3, "6437": 5, "18": 3, "3281": 2}, "rejected": {}, "G": null}
+{"case": "dq:3754", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3754", "dispute": null, "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3756", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3243": 5, "2219": 8, "8272": 2}, "rejected": {"3436": 2}, "G": -0.6666666666666666}
+{"case": "dq:3783", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3784", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5128": 2, "7148": 2, "6293": 8, "3839": 3}, "rejected": {"34174": 4}, "G": 0.5}
+{"case": "dq:3784", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3712": 8}, "rejected": {}, "G": null}
+{"case": "dq:3787", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5033": 8, "6659": 2, "4591": 4, "1012": 3}, "rejected": {"4420": 5}, "G": 0.5}
+{"case": "dq:3794", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3795": 2, "3436": 2, "6514": 5}, "rejected": {"6041": 6, "7433": 2, "823": 2}, "G": 0.1111111111111111}
+{"case": "dq:3794", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"5421": 2, "746": 2, "4413": 3, "6659": 2, "4848": 6, "990": 2, "6013": 3, "3912": 4, "6641": 2, "2201": 3}, "rejected": {"8039": 3, "2715": 5, "1490": 4, "4876": 8, "1834": 4, "2119": 3, "7172": 4, "4555": 5}, "G": 0.6625}
+{"case": "dq:3799", "dispute": "d1", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"5688": 2, "6811": 4}, "rejected": {}, "G": null}
+{"case": "dq:3803", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"3436": 2, "5421": 2, "1022": 4, "8271": 2, "1681": 3, "6641": 2, "5128": 2, "5288": 2, "8202": 8, "8160": 2, "3443": 2, "2492": 3, "718": 3, "1490": 4}, "rejected": {"5223": 3, "6936": 3}, "G": 0.35714285714285715}
+{"case": "dq:3803", "dispute": "d6", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"1327": 3}, "G": null}
+{"case": "dq:3807", "dispute": "d4", "critics": ["daraqutni"], "verdict": "preferred", "preferred": {"3795": 2}, "rejected": {}, "G": null}
+{"case": "dq:3807", "dispute": "d5", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3816", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"2489": 3}, "rejected": {"1866": 2}, "G": -1.0}
+{"case": "dq:3828", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"27606": 12, "7324": 3}, "G": null}
+{"case": "dq:3829", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3832", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"6659": 2, "6811": 4}, "rejected": {"3436": 2, "6676": 4, "3792": 5, "4795": 3, "2484": 2, "2534": 4, "2980": 2}, "G": 0.07142857142857142}
+{"case": "dq:3882", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3882", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3882", "dispute": "d4", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dq:3904", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5223": 3, "3443": 2, "2122": 3, "3044": 2}, "rejected": {"6811": 4}, "G": 1.0}
+{"case": "dq:3927", "dispute": "d3", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7331": 2}, "rejected": {"3712": 8}, "G": 1.0}
+{"case": "dq:3927", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"21256": 8, "5995": 10, "8469": 10}, "rejected": {"5688": 2, "5223": 3}, "G": -1.0}
+{"case": "dq:3971", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"2682": 3}, "rejected": {"8208": 2, "746": 2}, "G": -1.0}
+{"case": "dq:4000", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"7063": 2, "5033": 8, "7278": 3, "1012": 3, "4591": 4}, "rejected": {"4420": 5, "8047": 5}, "G": 0.6}
+{"case": "dq:4000", "dispute": "d2", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"5147": 2}, "rejected": {"6676": 4}, "G": 1.0}
+{"case": "dq:4003", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"8271": 2}, "rejected": {"8153": 2}, "G": 0.0}
+{"case": "dq:4063", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6659": 2}, "rejected": {"7133": 5}, "G": 1.0}
+{"case": "dt:0014", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dt:0027", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dt:0039", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dt:0040", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"6155": 3, "8118": 2, "6712": 8}, "rejected": {}, "G": null}
+{"case": "dt:0040", "dispute": "d2", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"8271": 2}, "rejected": {"1738": 3}, "G": 1.0}
+{"case": "dt:0076", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dt:0087", "dispute": "d1", "critics": ["bukhari"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dt:0093", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {"3436": 2}, "rejected": {}, "G": null}
+{"case": "dt:0102", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6693": 2, "6185": 2, "2514": 3, "3115": 3, "6638": 8, "7057": 8, "6454": 3}, "G": null}
+{"case": "dt:0120", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dt:0130", "dispute": "d3", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dt:0138", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {"4698": 2, "5792": 2, "5085": 3, "488": 2, "927": 2, "5049": 2, "3036": 2, "7317": 3, "6460": 2, "7633": 2, "8613": 3, "7133": 5}, "rejected": {"4214": 4}, "G": 0.8333333333333334}
+{"case": "dt:0148", "dispute": "d1", "critics": ["daraqutni"], "verdict": "rejected", "preferred": {}, "rejected": {"6220": 3}, "G": null}
+{"case": "dt:0156", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "dt:0165", "dispute": "d1", "critics": ["daraqutni"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0015", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0027", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"1548": 2}, "rejected": {"1494": 2}, "G": 0.0}
+{"case": "iah:0032", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {"3792": 5}, "G": null}
+{"case": "iah:0040", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {"8153": 2, "8149": 3}, "rejected": {"5786": 10, "2122": 3}, "G": 0.75}
+{"case": "iah:0048", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"6811": 4}, "rejected": {}, "G": null}
+{"case": "iah:0049", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"2772": 2}, "G": null}
+{"case": "iah:0059", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"1228": 3, "5135": 3}, "G": null}
+{"case": "iah:0121", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0191", "dispute": "d1", "critics": ["abu_hatim", "ibn_abi_hatim"], "verdict": "rejected", "preferred": {"7633": 2}, "rejected": {"5688": 2}, "G": 0.0}
+{"case": "iah:0195", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"5298": 3}, "G": null}
+{"case": "iah:0215", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"6423": 5}, "rejected": {"4672": 4}, "G": -1.0}
+{"case": "iah:0224", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0231", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"3431": 5}, "G": null}
+{"case": "iah:0238", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"4591": 4}, "rejected": {"4916": 6}, "G": 1.0}
+{"case": "iah:0273", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"7237": 5}, "G": null}
+{"case": "iah:0279", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0293", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {"6659": 2}, "rejected": {}, "G": null}
+{"case": "iah:0301", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0308", "dispute": "d2", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"746": 2, "4555": 5}, "G": null}
+{"case": "iah:0334", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"2969": 3, "6855": 2, "8215": 3}, "G": null}
+{"case": "iah:0339", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"6760": 3}, "G": null}
+{"case": "iah:0340", "dispute": "d2", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"2492": 3}, "G": null}
+{"case": "iah:0342", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"6039": 5}, "G": null}
+{"case": "iah:0384", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"4189": 3, "2122": 3}, "rejected": {"3808": 4, "30352": 6, "3436": 2}, "G": 0.3333333333333333}
+{"case": "iah:0402", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"3436": 2, "2122": 3, "130": 4}, "rejected": {"30352": 6, "3808": 4}, "G": 0.8333333333333334}
+{"case": "iah:0403", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"7666": 3}, "G": null}
+{"case": "iah:0521", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {"3792": 5}, "G": null}
+{"case": "iah:0527", "dispute": "d2", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {"6454": 3}, "rejected": {"7248": 3}, "G": 0.0}
+{"case": "iah:0528", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {"7062": 10}, "G": null}
+{"case": "iah:0536", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {"5698": 8}, "G": null}
+{"case": "iah:0542", "dispute": "d1", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {}, "rejected": {"8621": 3}, "G": null}
+{"case": "iah:0551", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0561", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {"3436": 2, "2492": 3, "130": 4}, "rejected": {"7057": 8, "909": 3}, "G": 0.5}
+{"case": "iah:0574", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {"3474": 3}, "G": null}
+{"case": "iah:0579", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"4457": 2}, "G": null}
+{"case": "iah:0595", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {"768": 8}, "G": null}
+{"case": "iah:0599", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"4515": 3}, "rejected": {"2492": 3}, "G": 0.0}
+{"case": "iah:0600", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"4457": 2}, "G": null}
+{"case": "iah:0617", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"7026": 4, "8621": 3, "4457": 2, "5688": 2}, "G": null}
+{"case": "iah:0628", "dispute": "d2", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0630", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"1355": 4}, "rejected": {"1898": 6}, "G": 1.0}
+{"case": "iah:0632", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"7272": 2}, "rejected": {"8454": 3}, "G": 1.0}
+{"case": "iah:0647", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {"8488": 2}, "G": null}
+{"case": "iah:0654", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"940": 4, "8213": 4}, "G": null}
+{"case": "iah:0664", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"2492": 3}, "rejected": {"3436": 2}, "G": -1.0}
+{"case": "iah:0717", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0734", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"3280": 3}, "G": null}
+{"case": "iah:0743", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {"32679": 10}, "rejected": {}, "G": null}
+{"case": "iah:0750", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {}, "rejected": {"3115": 3}, "G": null}
+{"case": "iah:0759", "dispute": "d2", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"5847": 3}, "G": null}
+{"case": "iah:0760", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0768", "dispute": "d1", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {"4886": 3, "3284": 2, "4864": 6, "1718": 3}, "rejected": {"5147": 2, "6120": 3}, "G": -0.375}
+{"case": "iah:0797", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {"8360": 5}, "G": null}
+{"case": "iah:0814", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"3795": 2, "6080": 2}, "rejected": {"25082": 6}, "G": 1.0}
+{"case": "iah:0842", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"982": 3}, "rejected": {"3044": 2}, "G": -1.0}
+{"case": "iah:0869", "dispute": "d2", "critics": ["abu_hatim", "abu_zura"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0874", "dispute": "d2", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"7863": 2}, "G": null}
+{"case": "iah:0879", "dispute": null, "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0884", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {"858": 3}, "G": null}
+{"case": "iah:0927", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"1807": 3}, "rejected": {"8064": 3, "6210": 4}, "G": 0.5}
+{"case": "iah:0931", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:0937", "dispute": "d1", "critics": ["abu_zura"], "verdict": "preferred", "preferred": {"5147": 2}, "rejected": {"3124": 4}, "G": 1.0}
+{"case": "iah:0946", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {"982": 3, "3044": 2}, "rejected": {"3115": 3, "8566": 3}, "G": 0.5}
+{"case": "iah:1007", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1062", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"746": 2}, "rejected": {"4718": 3}, "G": 1.0}
+{"case": "iah:1105", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"4457": 2}, "rejected": {"5702": 5}, "G": 1.0}
+{"case": "iah:1113", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1130", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "unresolved", "preferred": {}, "rejected": {"718": 3}, "G": null}
+{"case": "iah:1135", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"3044": 2}, "G": null}
+{"case": "iah:1158", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"3226": 4}, "G": null}
+{"case": "iah:1179", "dispute": "d1", "critics": ["abu_zura"], "verdict": "preferred", "preferred": {}, "rejected": {"3795": 2}, "G": null}
+{"case": "iah:1188", "dispute": "d1", "critics": ["abu_hatim", "other"], "verdict": "rejected", "preferred": {}, "rejected": {"7057": 8}, "G": null}
+{"case": "iah:1245", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1326", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {"8160": 2}, "rejected": {"8521": 5}, "G": 1.0}
+{"case": "iah:1331", "dispute": "d1", "critics": ["other"], "verdict": "rejected", "preferred": {}, "rejected": {"1561": 3}, "G": null}
+{"case": "iah:1336", "dispute": "d1", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1351", "dispute": "d2", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1351", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"2492": 3}, "rejected": {"2491": 2}, "G": -1.0}
+{"case": "iah:1375", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"3792": 5}, "G": null}
+{"case": "iah:1405", "dispute": "d2", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1418", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"8271": 2}, "rejected": {}, "G": null}
+{"case": "iah:1471", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"3792": 5}, "G": null}
+{"case": "iah:1480", "dispute": "d1", "critics": ["unnamed"], "verdict": "rejected", "preferred": {}, "rejected": {"399": 6}, "G": null}
+{"case": "iah:1504", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {"6454": 3}, "rejected": {"5331": 3}, "G": 0.0}
+{"case": "iah:1562", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"3583": 3, "4716": 2}, "rejected": {"3579": 2}, "G": -0.5}
+{"case": "iah:1577", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1619", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {"1548": 2}, "rejected": {"8200": 3}, "G": 1.0}
+{"case": "iah:1632", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {"3580": 4}, "rejected": {"4476": 3}, "G": -1.0}
+{"case": "iah:1649", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {"6641": 2}, "rejected": {"5033": 8}, "G": 1.0}
+{"case": "iah:1657", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"33584": 6}, "G": null}
+{"case": "iah:1669", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1679", "dispute": "d1", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1680", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"2491": 2}, "rejected": {"3686": 8}, "G": 1.0}
+{"case": "iah:1681", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"1401": 10}, "G": null}
+{"case": "iah:1702", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"7771": 3}, "G": null}
+{"case": "iah:1708", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"4864": 6}, "rejected": {"6641": 2}, "G": -1.0}
+{"case": "iah:1728", "dispute": "d1", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1759", "dispute": "d1", "critics": ["abu_zura"], "verdict": "preferred", "preferred": {"4548": 3, "7248": 3}, "rejected": {"7721": 2}, "G": -1.0}
+{"case": "iah:1762", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1763", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {"1003": 2}, "rejected": {"3443": 2, "8469": 10}, "G": 0.5}
+{"case": "iah:1792", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"2438": 2}, "rejected": {"7455": 2}, "G": 0.0}
+{"case": "iah:1800", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1804", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {"5770": 8}, "rejected": {"7723": 4}, "G": -1.0}
+{"case": "iah:1814", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1827", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"4716": 2}, "rejected": {}, "G": null}
+{"case": "iah:1828", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"3629": 2, "6425": 3}, "rejected": {}, "G": null}
+{"case": "iah:1842", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"8056": 4}, "G": null}
+{"case": "iah:1843", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"8056": 4}, "G": null}
+{"case": "iah:1864", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:1898", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"1548": 2}, "rejected": {}, "G": null}
+{"case": "iah:1899", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"989": 2}, "G": null}
+{"case": "iah:1917", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"18595": 4}, "G": null}
+{"case": "iah:1980", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"30693": 11}, "G": null}
+{"case": "iah:1993", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"4718": 3}, "G": null}
+{"case": "iah:1996", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"7673": 2, "6433": 4}, "rejected": {"2395": 2}, "G": -0.5}
+{"case": "iah:2002", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"8488": 2, "7123": 3}, "G": null}
+{"case": "iah:2045", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"7525": 5}, "G": null}
+{"case": "iah:2048", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"1548": 2}, "rejected": {"22392": 3}, "G": 1.0}
+{"case": "iah:2051", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"2492": 3}, "rejected": {"34374": 11}, "G": 1.0}
+{"case": "iah:2057", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"7673": 2, "6433": 4}, "rejected": {"2395": 2}, "G": -0.5}
+{"case": "iah:2078", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "rejected", "preferred": {"8186": 2}, "rejected": {"7756": 3}, "G": 1.0}
+{"case": "iah:2078", "dispute": "d2", "critics": ["ibn_abi_hatim"], "verdict": "rejected", "preferred": {"6080": 2}, "rejected": {"4280": 6}, "G": 1.0}
+{"case": "iah:2089", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"2058": 2}, "G": null}
+{"case": "iah:2119", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"1290": 3, "6433": 4, "3629": 2}, "rejected": {}, "G": null}
+{"case": "iah:2132", "dispute": "d1", "critics": ["abu_hatim", "ibn_abi_hatim"], "verdict": "preferred", "preferred": {"4698": 2, "7137": 3, "2227": 2}, "rejected": {"7232": 3}, "G": 0.6666666666666666}
+{"case": "iah:2136", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"7561": 2}, "rejected": {"6343": 2}, "G": 0.0}
+{"case": "iah:2140", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"4718": 3}, "G": null}
+{"case": "iah:2141", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"3579": 2}, "rejected": {"8488": 2}, "G": 0.0}
+{"case": "iah:2152", "dispute": "d1", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2154", "dispute": "d1", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {"8160": 2}, "rejected": {"7667": 10}, "G": 1.0}
+{"case": "iah:2155", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"4716": 2}, "G": null}
+{"case": "iah:2166", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {"2306": 8}, "G": null}
+{"case": "iah:2177", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"2532": 3}, "G": null}
+{"case": "iah:2184", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"1548": 2}, "rejected": {"577": 4}, "G": 1.0}
+{"case": "iah:2192", "dispute": "d1", "critics": ["abu_hatim", "abu_zura"], "verdict": "preferred", "preferred": {}, "rejected": {"4806": 3, "3670": 4}, "G": null}
+{"case": "iah:2204", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2206", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2220", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"2151": 5}, "rejected": {"9574": 6}, "G": 1.0}
+{"case": "iah:2236", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"3795": 2}, "G": null}
+{"case": "iah:2265", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"3579": 2}, "rejected": {"6649": 5}, "G": 1.0}
+{"case": "iah:2265", "dispute": "d2", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"6649": 5}, "rejected": {}, "G": null}
+{"case": "iah:2272", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2285", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"1779": 3}, "G": null}
+{"case": "iah:2315", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {"3629": 2, "4059": 4}, "rejected": {}, "G": null}
+{"case": "iah:2345", "dispute": "d2", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2370", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {"2368": 8}, "G": null}
+{"case": "iah:2376", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2393", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"3795": 2}, "G": null}
+{"case": "iah:2402", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "preferred", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2445", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"3803": 3}, "G": null}
+{"case": "iah:2486", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2497", "dispute": "d1", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2503", "dispute": "d1", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2626", "dispute": "d1", "critics": ["abu_zura"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "iah:2773", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {"1355": 4}, "rejected": {"1898": 6}, "G": 1.0}
+{"case": "iah:2776", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "rejected", "preferred": {}, "rejected": {"5702": 5}, "G": null}
+{"case": "iah:2796", "dispute": "d1", "critics": ["abu_hatim"], "verdict": "unresolved", "preferred": {"539": 5}, "rejected": {"6070": 4}, "G": -1.0}
+{"case": "iah:2822", "dispute": "d1", "critics": ["abu_zura"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0032", "dispute": "d2", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0058", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {"6460": 2}, "G": null}
+{"case": "tk:0083", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {"7237": 5}, "G": null}
+{"case": "tk:0089", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0099", "dispute": "d1", "critics": ["bukhari"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0119", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {"130": 4}, "G": null}
+{"case": "tk:0124", "dispute": "d1", "critics": ["tirmidhi"], "verdict": "preferred", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0151", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {"8368": 8}, "G": null}
+{"case": "tk:0188", "dispute": null, "critics": ["bukhari"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0191", "dispute": "d1", "critics": ["bukhari"], "verdict": "unresolved", "preferred": {"3457": 2}, "rejected": {}, "G": null}
+{"case": "tk:0256", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {"3092": 4, "6773": 3}, "G": null}
+{"case": "tk:0303", "dispute": "d1", "critics": ["bukhari"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0408", "dispute": "d1", "critics": ["tirmidhi"], "verdict": "rejected", "preferred": {}, "rejected": {"2119": 3}, "G": null}
+{"case": "tk:0413", "dispute": "d1", "critics": ["tirmidhi"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0413", "dispute": "d2", "critics": ["tirmidhi"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0429", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0447", "dispute": "d1", "critics": ["bukhari"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0476", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {"24986": 4}, "G": null}
+{"case": "tk:0490", "dispute": "d1", "critics": ["bukhari"], "verdict": "preferred", "preferred": {"7187": 3}, "rejected": {"8489": 3}, "G": 0.0}
+{"case": "tk:0513", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {"3739": 8}, "G": null}
+{"case": "tk:0521", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {"1146": 2}, "G": null}
+{"case": "tk:0579", "dispute": "d1", "critics": ["tirmidhi"], "verdict": "unresolved", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0595", "dispute": "d1", "critics": ["bukhari", "tirmidhi"], "verdict": "preferred", "preferred": {"2491": 2, "2492": 3}, "rejected": {}, "G": null}
+{"case": "tk:0629", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}
+{"case": "tk:0636", "dispute": "d1", "critics": ["bukhari"], "verdict": "rejected", "preferred": {}, "rejected": {}, "G": null}

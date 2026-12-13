@@ -1,0 +1,2 @@
+Read the critic's source and this particular dispute once. Require compatible participants, the specified pivot route and identifiable shared wording. Return every supplied version ID clearly belonging to that side of this dispute. Leave unresolved sides empty. For each accepted witness also mark whether it states a legal rule in ritual, transactions, family, penal, judicial, food and drink, or oaths. Use null when unclear. Output only one JSON line per packet with integer IDs and exactly these fields
+{"id":1,"raised":[123],"stopped":[456],"law":{"123":true,"456":false}}
