@@ -1,0 +1,1 @@
+Read once without tools or external sources. A Prophetic frame, question, story or companion's or successor's comment around the core does not change the saying. Same text requires the same core statement allowing normal wording variation. The same rule or practice expressed as a distinct saying is same ruling only. Shared topic alone is no.
