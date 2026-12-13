@@ -72,6 +72,18 @@ def targets():
 class Index:
     def __init__(self):
         c = connection()
+        self.routes = defaultdict(set)
+        for case, d, p in c.sql(
+            "select case_id,dispute,rawi_id from names where labelset='final' and confidence='high' and role in ('route','carrier','pivot')"
+        ).fetchall():
+            self.routes[case, d].add(p)
+        self.linked = defaultdict(list)
+        for (
+            g,
+            i,
+        ) in c.sql(f"""with docs as (select v,lv,row_number() over(order by v)-1 i from '{OUT}/frame.parquet')
+        select group_id,i from docs join texts on version_id=v where lv='P' and group_id is not null order by v""").fetchall():
+            self.linked[g].append(i)
         self.words = sqlite3.connect(OUT / "words.sqlite")
         self.freq = dict(self.words.execute("select term,doc from vocab"))
         self.people = {
@@ -126,6 +138,18 @@ class Index:
             else:
                 order = np.argsort(-metric[choices], kind="stable")
             methods[name] = {j: k for k, j in enumerate(choices[order[:100]])}
+        anchors = []
+        if raised and r.get("link") and r.get("group"):
+            shared = np.zeros(len(words), dtype=np.int16)
+            for p in self.routes[r["case"], r["dispute"]]:
+                if p in self.people:
+                    shared[self.people[p]] += 1
+            candidates = [i for i in self.linked[r["group"]] if persons[i] > 0]
+            anchors = sorted(
+                candidates, key=lambda i: (-int(shared[i]), -int(link[i]), i)
+            )[:3]
+            for i in anchors:
+                methods["people"].setdefault(i, len(methods["people"]))
         pool = set().union(*methods.values())
 
         def rank(i):
@@ -144,7 +168,9 @@ class Index:
                     persons[i] or i in methods["meaning"] and i in methods["words"]
                 ):
                     first.setdefault(self.book[i], i)
-        chosen = sorted(set(first.values()) | set(best[:1]), key=rank)
+        chosen = list(
+            dict.fromkeys(best[:1] + anchors + sorted(first.values(), key=rank))
+        )
         chosen.extend(i for i in best if i not in chosen)
         return [
             dict(
