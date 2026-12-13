@@ -3283,3 +3283,13 @@ returning it. Preserve the failure receipt, assign no positives to items
 587–589 for that reader, and never repeat the batch. Save stderr as bytes
 going forward. Stdout still requires UTF-8. Contracts, input bytes, batch
 boundaries, scores and effort are unchanged.
+
+**D245 · 2026-12-13.** At the owner's request, send only unread Sonnet
+batches to Antigravity CLI 1.5.30, claude-sonnet-5-5-medium at medium.
+Earlier CLI receipts identify the alias sonnet, so exact model equality
+cannot be established. Preserve prior responses. The first Antigravity
+call was B batch 82, a single item. B batches 0–33 used Claude CLI. All
+remaining B and held-out A Sonnet calls use Antigravity. Astra stays on
+Codex CLI at low. Keep two concurrent batches total. Report route-specific
+agreement without attributing differences to the CLI, since routing is
+not randomized.
