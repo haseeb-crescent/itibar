@@ -1,0 +1,1 @@
+Read the Arabic once. Does the report fit the proposed subject at each level? Judge independently of any surrounding text. Return only one JSON line per record {"id":1,"broad":true,"chapter":true}. Use false for disagreement and null for insufficient information. No external information or tools.

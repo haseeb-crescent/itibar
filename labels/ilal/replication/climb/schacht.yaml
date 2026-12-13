@@ -1,0 +1,49 @@
+study: schacht_climb
+kind: catalogue
+citation: Joseph Schacht, The Origins of Muhammadan Jurisprudence (1950), pp. 161–167
+file: s.pdf
+hadith: {matn: Examples of attribution and completion}
+corpus: Legal collections cited individually in the source
+depth: Explicit level and regional comparisons only
+bundle: false
+dives: false
+texts: true
+cases:
+- episode: conversion-patronage
+  patterns: ['أسلم على يدي?']
+  match: Patronage arising specifically from conversion
+  claims:
+  - {type: levels, page: 172, printed: 161, levels: [C, P], tier: ruling, claim: Abū Ḥanīfa cites support for conversion patronage from ʿUmar and Ibn Masʿūd as well as the Prophet.}
+- episode: mosque-penalties
+  patterns: ['حدود?.*المساجد|حد.*المسجد']
+  match: The location of the penalty, excluding general statements about mosques
+  claims:
+  - {type: levels, page: 173, printed: 162, levels: [S, C, P], tier: ruling, claim: Schacht places Mujāhid’s report of disapproval before attributions to Ibrāhīm and then ʿAlī and the Prophet.}
+  - {type: place, page: 173, printed: 162, place: Iraq, claim: The disagreement is situated in Iraq.}
+- episode: prayer-at-grave
+  patterns: ['صلى على قبر']
+  match: Separate the poor woman from Sahl’s own funeral
+  claims:
+  - {type: order, page: 176, printed: 165, order: [mursal, connected], claim: The report through Abū Umāma b. Sahl later names Sahl in the chain.}
+- episode: killer-inheritance
+  patterns: ['القاتل.*ميراث|يرث.*قاتل']
+  match: A killer inheriting from the person killed
+  claims:
+  - {type: levels, page: 177, printed: 166, levels: [C, P], tier: ruling, claim: Compare the decision of ʿUmar containing an allusion with Ibn Māja’s explicit extended formulation.}
+- episode: zakat-instructions
+  patterns: ['كتاب.*الصدقة|فريضة الصدقة']
+  match: Written tax schedule, excluding individual tax questions
+  claims:
+  - {type: order, page: 178, printed: 167, order: [C, P], claim: Schacht treats the attribution of the instructions to ʿUmar as prior to projection to the Prophet.}
+  - {type: place, page: 178, printed: 167, place: Medina, claim: The Ibn ʿUmar strand is described as Medinese.}
+- episode: friday-bathing
+  patterns: ['توضأ.*الجمعة.*اغتسل']
+  match: The specific concession that ablution suffices but bathing is preferable
+  claims:
+  - {type: order, page: 156, printed: 145, order: [S, P], tier: ruling, claim: Schacht places Ibrāhīm’s ruling before the Prophetic formulation known to al-Shāfiʿī.}
+- episode: exchange-compensation
+  patterns: ['الدية.*دنانير|الدية.*دراهم']
+  match: Distinguish the ten-dirham conversion from other rates
+  claims:
+  - {type: order, page: 156, printed: 145, order: [C, P], tier: ruling, claim: Schacht places the Iraqi exchange rate attributed to ʿUmar before Prophetic parallels in later collections.}
+  - {type: place, page: 156, printed: 145, place: Iraq, claim: The ten-dirham rate is specifically Iraqi.}

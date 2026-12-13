@@ -568,3 +568,11 @@ The verdicts whose preferred version no counted ground favours (T2's residual: n
 | Codex, held-out | some ground | 695 | 26% | +0.0 [-2.7, +2.7] | -2.5 [-6.7, +2.0] | 629 | +1.6 [-1.1, +4.3] |
 
 This is the closest the data come to asking whether the critics knew something beyond counting. If they did, the verdicts our counts cannot explain should be followed by more later agreement than chance. They are not, or not measurably: beyond the placebo +3.2 [-4.6, +11.3] points against +2.1 [-0.7, +4.7] for the explained verdicts (holdable, final, held-out). The intervals overlap, and the residual one includes zero. With the frozen residual's definition the holdable residual verdicts are +1.0 [-6.3, +8.7]. The excess column has little room to move here: more than half the residual verdicts go against the majority, so within them the placebo's minority picks are mostly the critics' own. Beyond the placebo is the informative figure.
+
+## Reproduction note
+
+The climb rebuild reproduced every headline. On the final reference half, supplemental
+T3 has 1,006 cases against 1,007, T4(b) is 14.0% against 15.9% (two of 107 phrases),
+and the Claude T1 base differs by one. Rebuilt shared inputs, particularly the
+supplemental chains and identity layer, are the likely cause. All conclusions and
+pass/fail results are unchanged. The [committed tables](ilal/tests/) remain the record.
