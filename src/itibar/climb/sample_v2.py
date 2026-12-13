@@ -1,4 +1,4 @@
-"""Pilot only. Draw records, and one representative of each eligible C unit."""
+"""Draw records, and one representative of each eligible C unit."""
 
 import hashlib
 from collections import defaultdict
@@ -27,7 +27,7 @@ def frame():
     return c
 
 
-def exposures(c):
+def exposures(c, held=False):
     records = {
         r["id"] for t in ("audit", "chapters") for r in read(ROOT / f"{t}.jsonl")
     }
@@ -39,6 +39,15 @@ def exposures(c):
     }
     for r in read(ROOT / "ruling_keys.jsonl"):
         versions.update([r["version"], *r["candidates"]])
+    if held:
+        for r in read(SAVE / "a-dev-keys.jsonl"):
+            if r["send"]:
+                versions.update(
+                    h["v"] for side in ("raised", "stopped") for h in r[side]
+                )
+        for r in read(SAVE / "b-pilot-keys.jsonl"):
+            versions.add(r["base"])
+            versions.update(h["v"] for h in r["candidates"])
     gold = read(ROOT / "gold.jsonl")
     versions.update(int(i) for r in gold for i in r["raised"])
     extra = [int(i) for r in gold for i in r["stopped"]]
@@ -59,15 +68,26 @@ def exposures(c):
     return records
 
 
-def pilot():
+def pilot(held=False):
+    tag = "sealed" if held else "pilot"
+    if held:
+        from itibar.climb.read_v2 import committed
+
+        committed(SAVE / "freeze.json")
+        for task in ("a-dev", "b-pilot"):
+            committed(SAVE / (task + "-summary.json"))
+        if (SAVE / "sealed.jsonl").exists():
+            raise FileExistsError("Already sampled")
     c = frame()
-    c.execute("create temp table seen as select unnest(?) h", [sorted(exposures(c))])
-    rows = c.sql("""with eligible as (select h from split left join seen using(h) group by h having bool_and(development) and count(seen.h)=0)
+    c.execute(
+        "create temp table seen as select unnest(?) h", [sorted(exposures(c, held))]
+    )
+    rows = c.sql(f"""with eligible as (select h from split left join seen using(h) group by h having bool_and(development={not held}) and count(seen.h)=0)
     select if(f.book_id=61,'razzaq',if(f.book_id=62,'shayba','other')),f.h,v
     from corpus f join eligible using(h) join texts on version_id=v where lv!='P'
     qualify row_number() over(partition by h order by len(raw) desc,v)=1""").fetchall()
-    rows += c.sql("""with eligible as (select cluster_id from units join split on v=version_id left join seen using(h)
-    where lv='P' group by cluster_id having bool_and(development) and count(seen.h)=0)
+    rows += c.sql(f"""with eligible as (select cluster_id from units join split on v=version_id left join seen using(h)
+    where lv='P' group by cluster_id having bool_and(development={not held}) and count(seen.h)=0)
     select if(legal,'legal','rest'),u.cluster_id,v from units u join eligible using(cluster_id)
     join network using(cluster_id) join corpus on v=u.version_id left join law on law.group_id=u.group_id
     join records on id=h where lv='P'
@@ -76,18 +96,23 @@ def pilot():
     for s, i, v in rows:
         groups[s].append((i, v))
     chosen = []
-    for s, n in dict(razzaq=27, shayba=27, other=26, legal=24, rest=16).items():
+    allocation = (
+        dict(razzaq=200, shayba=200, other=200, legal=300, rest=200)
+        if held
+        else dict(razzaq=27, shayba=27, other=26, legal=24, rest=16)
+    )
+    for s, n in allocation.items():
         pool = sorted(
             groups[s],
             key=lambda r: hashlib.sha256(
-                f"20261213:pilot:{s}:{r[0]}".encode()
+                f"20261213:{tag}:{s}:{r[0]}".encode()
             ).digest(),
         )
         assert len(pool) >= n
         chosen.extend(
             dict(stratum=s, unit=i, v=v, N=len(pool), n=n) for i, v in pool[:n]
         )
-    write(SAVE / "pilot.jsonl", chosen)
+    write(SAVE / f"{tag}.jsonl", chosen)
 
 
 if __name__ == "__main__":

@@ -26,10 +26,10 @@ def inputs(idx, rows, model, source):
         yield from zip(part, scores, strict=True)
 
 
-def cases(idx, model, floor):
-    rows = read(OUT / "dev.jsonl")
+def cases(idx, model, floor, tag="dev"):
+    rows = read(OUT / f"{tag}.jsonl")
     seen = {identity(x) for x in read(DEST / "source_keys.jsonl")}
-    for i, (r, scores) in enumerate(inputs(idx, rows, model, "dev"), 1):
+    for i, (r, scores) in enumerate(inputs(idx, rows, model, tag), 1):
         if identity(r) in seen:
             continue
         if not r["query"]:
@@ -42,9 +42,9 @@ def cases(idx, model, floor):
         yield dict(id=i, case=r["case"], dispute=r["dispute"], send=send, **sides)
 
 
-def pilot(idx, model):
+def pilot(idx, model, sample="pilot"):
     rng = random.Random(20261213)
-    rows = read(SAVE / "pilot.jsonl")
+    rows = read(SAVE / f"{sample}.jsonl")
     pos = {r["v"]: int(np.searchsorted(idx.v, r["v"])) for r in rows}
     people = defaultdict(list)
     for p, hits in idx.people.items():
@@ -79,7 +79,13 @@ def packets(task, keys):
             c.sql("select case_id,text from cases where labelset='final'").fetchall()
         )
         disputes = {
-            (r["case_id"], d["id"]): d["pivot"]
+            (r["case_id"], d["id"]): dict(
+                pivot=d["pivot"],
+                branches=[
+                    {k: v[k] for k in ("carriers", "route", "wording")}
+                    for v in d["versions"]
+                ],
+            )
             for f in sorted((DEST.parents[1] / "ilal/final").glob("*.jsonl"))
             for r in read(f)
             for d in r["disputes"]
@@ -102,7 +108,7 @@ def packets(task, keys):
             if not r["send"]:
                 continue
             packet = dict(
-                id=r["id"], source=source[r["case"]], pivot=disputes.get(identity(r))
+                id=r["id"], source=source[r["case"]], target=disputes.get(identity(r))
             )
             for side in ("raised", "stopped"):
                 ids = [h["v"] for h in r[side]]

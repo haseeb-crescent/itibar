@@ -31,7 +31,10 @@ def jobs(task):
     size = 0
     for line in rows:
         length = len(line.encode())
-        if batch and (size + length > 135000 or len(batch) >= 8):
+        if batch and (
+            size + length > (205000 if task.startswith("a") else 135000)
+            or len(batch) >= 8
+        ):
             yield (
                 contract + "\n" + "\n".join(batch),
                 [json.loads(s)["id"] for s in batch],

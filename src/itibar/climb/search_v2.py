@@ -34,7 +34,8 @@ def index():
         db.execute("create virtual table vocab using fts5vocab(words,'row')")
 
 
-def targets():
+def targets(tag="dev"):
+    half = {"dev": "development", "held": "held_out"}[tag]
     c = connection()
     queries = []
     opening = dict(
@@ -53,7 +54,7 @@ def targets():
     and (list_contains(form,'stopped_companion') or list_contains(form,'stopped_successor')))))""").fetchall():
         people[case, d][role].add(p)
     for r in read(SAVE / "cases.jsonl"):
-        if r["half"] != "development":
+        if r["half"] != half:
             continue
         case, d = r["case"], r["dispute"]
         q = norm(" ".join([opening[case] or "", *wording[case, d]]))
@@ -65,8 +66,8 @@ def targets():
                 query=q,
             )
         )
-    write(OUT / "dev.jsonl", queries)
-    (OUT / "dev").write_text("".join((r["query"] or "ـ") + "\n" for r in queries))
+    write(OUT / f"{tag}.jsonl", queries)
+    (OUT / tag).write_text("".join((r["query"] or "ـ") + "\n" for r in queries))
 
 
 class Index:
