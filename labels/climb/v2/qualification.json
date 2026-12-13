@@ -1,0 +1,142 @@
+{
+  "pairs": {
+    "baseline": {
+      "n": 300,
+      "agree": 255,
+      "rate": 0.85,
+      "kappa": 0.7439350543426718
+    },
+    "haiku": {
+      "consensus": 255,
+      "matches": 237,
+      "positive": 130,
+      "hits": 122,
+      "invalid": 0,
+      "sonnet": {
+        "n": 300,
+        "agree": 251,
+        "rate": 0.8366666666666667,
+        "kappa": 0.7185417783564372
+      },
+      "codex": {
+        "n": 300,
+        "agree": 265,
+        "rate": 0.8833333333333333,
+        "kappa": 0.795890597360185
+      }
+    },
+    "gpt-6-luna": {
+      "consensus": 255,
+      "matches": 231,
+      "positive": 130,
+      "hits": 117,
+      "invalid": 0,
+      "sonnet": {
+        "n": 300,
+        "agree": 249,
+        "rate": 0.83,
+        "kappa": 0.7137511693171188
+      },
+      "codex": {
+        "n": 300,
+        "agree": 255,
+        "rate": 0.85,
+        "kappa": 0.7443956376855497
+      }
+    }
+  },
+  "gold": {
+    "baseline": {
+      "n": 240,
+      "agree": 237,
+      "rate": 0.9875,
+      "kappa": 0.9746835443037976
+    },
+    "haiku": {
+      "consensus": 237,
+      "matches": 200,
+      "positive": 105,
+      "hits": 86,
+      "invalid": 19,
+      "sonnet": {
+        "n": 240,
+        "agree": 201,
+        "rate": 0.8375,
+        "kappa": 0.6939676311917607
+      },
+      "codex": {
+        "n": 240,
+        "agree": 202,
+        "rate": 0.8416666666666667,
+        "kappa": 0.7027766914352758
+      }
+    },
+    "gpt-6-luna": {
+      "consensus": 237,
+      "matches": 209,
+      "positive": 105,
+      "hits": 77,
+      "invalid": 0,
+      "sonnet": {
+        "n": 240,
+        "agree": 212,
+        "rate": 0.8833333333333333,
+        "kappa": 0.7557251908396946
+      },
+      "codex": {
+        "n": 240,
+        "agree": 209,
+        "rate": 0.8708333333333333,
+        "kappa": 0.7320656871218669
+      }
+    }
+  },
+  "audit": {
+    "baseline": {
+      "n": 120,
+      "agree": 102,
+      "rate": 0.85,
+      "kappa": 0.8468410976388002
+    },
+    "haiku": {
+      "consensus": 102,
+      "matches": 99,
+      "positive": 0,
+      "hits": 0,
+      "invalid": 0,
+      "sonnet": {
+        "n": 120,
+        "agree": 115,
+        "rate": 0.9583333333333334,
+        "kappa": 0.9575491722088582
+      },
+      "codex": {
+        "n": 120,
+        "agree": 100,
+        "rate": 0.8333333333333334,
+        "kappa": 0.8298475717830557
+      }
+    },
+    "gpt-6-luna": {
+      "consensus": 102,
+      "matches": 71,
+      "positive": 0,
+      "hits": 0,
+      "invalid": 0,
+      "sonnet": {
+        "n": 120,
+        "agree": 82,
+        "rate": 0.6833333333333333,
+        "kappa": 0.6783976302983286
+      },
+      "codex": {
+        "n": 120,
+        "agree": 74,
+        "rate": 0.6166666666666667,
+        "kappa": 0.6099215603137588
+      }
+    }
+  },
+  "haiku": false,
+  "gpt-6-luna": false
+}
