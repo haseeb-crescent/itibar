@@ -3270,3 +3270,9 @@ development batches 0–49. From batch 50, including both sealed sets, it
 uses low. The only change to the frozen reader script is the Sonnet effort
 argument. Keep previous answers, report agreement separately by effort
 and do not use sealed answers to adjust retrieval or reading contracts.
+
+**D243 · 2026-12-13.** The owner restored the original settings while A
+development was running. D242 applies only to zero-based A development
+batches 50–55. Keep those six Sonnet readings at low, with no repeats.
+Resume Sonnet medium at batch 56. Both sealed samples and held-out A
+use the registered efforts. Astra remains low throughout.
