@@ -74,8 +74,8 @@ def pilot(held=False):
         from itibar.climb.read_v2 import committed
 
         committed(SAVE / "freeze.json")
-        for task in ("a-dev", "b-pilot"):
-            committed(SAVE / (task + "-summary.json"))
+        committed(SAVE / "b-pilot-summary.json")
+        committed(SAVE / "a-dev-manifest.jsonl")
         if (SAVE / "sealed.jsonl").exists():
             raise FileExistsError("Already sampled")
     c = frame()

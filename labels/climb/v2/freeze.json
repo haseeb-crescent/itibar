@@ -1,0 +1,13 @@
+{
+  "src/itibar/climb/search_v2.py": "0ff4241414fb51b3396489a218eb92cdd9e44e30bb76cb1e31df6941bac1e5fb",
+  "src/itibar/climb/sample_v2.py": "2739b8dee794c0572fed454872b788443e3e3ca5f6fcb99a6398099eed64073d",
+  "src/itibar/climb/pack_v2.py": "595f060a58819a22eb400c27942af52d4125b652342ae0faf73b121b3b54dccb",
+  "src/itibar/climb/read_v2.py": "e76a721d6e6d5d3ad8e89cdc88f523db36856a1d6c9ca08bf91ba663bb349adc",
+  "src/itibar/climb/measure_v2.py": "39a7c214e5f281e670a38f9af32092fd72a6fafbd07aeed10f816c07c643a804",
+  "docs/prompts/climb_v2_b.md": "982e984d816b80177472853374a537272ecf083c7542ece3a32eaf76cd4dbc17",
+  "docs/prompts/climb_frame.md": "d5b732453edb07481cb7f7396e456a3fa67b9322751173033c9fe4874b0d2cd6",
+  "labels/climb/v2/retrieval.json": "709f8f7437cf6853aa625f5e1c6bde283784ac43f7b9287b880878ddea7edc38",
+  "labels/climb/v2/qualification.json": "eb54b67699e26b049e8befdc583d0099504b9f11f2f9fb53bd7ac96f3c39e4d5",
+  "labels/climb/v2/a-dev-keys.jsonl": "a70bab9d8f28b19ef82d6c8f3a978a62a9717c85752ca405604105d269b55527",
+  "labels/climb/v2/b-pilot-summary.json": "72a11eee58686185e14530583f54aa94f19f94dc413854a003eb009d6e9607ce"
+}

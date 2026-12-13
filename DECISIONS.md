@@ -3243,3 +3243,22 @@ ordered comparison from the remaining groups.
 before measuring development. Separate critic-selected disputes from
 probability samples. Preserve the old exposure boundary and require a
 committed packet manifest before each independent reading.
+
+**D240 · 2026-12-13.** Freeze B after its 120 pilot readings. Exclude every
+previously shown record, including all sent A development candidates, before
+drawing. Require all split members of each sampled record or C unit to be
+held out. Use the longest non-copy excerpt for an up record and earliest
+dated non-copy version for a down unit, breaking ties by version ID.
+Use the unchanged pilot search and reader contracts. The B frame depends on
+A development exposures, which are committed, and does not use A decisions.
+A confirmation awaits the A development results.
+
+**D241 · 2026-12-13.** Select multilingual E5 by both-side witness recovery
+on 67 in-scope development families. For high-confidence linked groups
+reserve up to three raised positions through the pivot ranked by shared
+named route members. After the highest-ranked hit and those positions,
+prioritize the first candidate per early book with a person match or both
+word and meaning support, in rank order to the side cap. The highest
+plausibility floor keeping 95% is 1.0 because all 67 have a matching
+person on each side. This effectively selects named cases and limits
+coverage for unidentified pivots.
