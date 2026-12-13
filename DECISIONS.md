@@ -3276,3 +3276,10 @@ development was running. D242 applies only to zero-based A development
 batches 50–55. Keep those six Sonnet readings at low, with no repeats.
 Resume Sonnet medium at batch 56. Both sealed samples and held-out A
 use the registered efforts. Astra remains low throughout.
+
+**D244 · 2026-12-13.** The CLI diagnostic stream contained invalid UTF-8
+in B Astra batch 135 (zero-based). Python discarded the response before
+returning it. Preserve the failure receipt, assign no positives to items
+587–589 for that reader, and never repeat the batch. Save stderr as bytes
+going forward. Stdout still requires UTF-8. Contracts, input bytes, batch
+boundaries, scores and effort are unchanged.

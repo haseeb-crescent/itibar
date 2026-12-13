@@ -103,9 +103,9 @@ def run(task, family):
         marker.touch(exist_ok=False)
         with tempfile.TemporaryDirectory() as wd:
             p = subprocess.run(
-                cmd, input=body, cwd=wd, text=True, capture_output=True, check=False
+                cmd, input=body.encode(), cwd=wd, capture_output=True, check=False
             )
-        (OUT / (name + ".log")).write_text(p.stderr)
+        (OUT / (name + ".log")).write_bytes(p.stderr)
         write(
             dest,
             [
@@ -114,7 +114,7 @@ def run(task, family):
                     effort=effort,
                     ids=ids,
                     sha256=digest(body),
-                    raw=p.stdout,
+                    raw=p.stdout.decode('utf-8'),
                     status=p.returncode,
                 )
             ],

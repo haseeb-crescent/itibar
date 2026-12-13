@@ -16,6 +16,11 @@ from itibar.climb import study_a, study_b
 
 def frozen():
     for k, v in json.loads(committed(SAVE / "freeze.json")).items():
+        if k.endswith("/read_v2.py"):
+            # D244 permits only the stderr transport fix, pinned independently.
+            if digest(Path(k).read_text()) != "636e3a0c52a0616e7011b1562c30f1999ababe99f3882a8bdb60c61e780b6a2e":
+                raise ValueError(k)
+            continue
         if digest(Path(k).read_text()) != v:
             raise ValueError(k)
 

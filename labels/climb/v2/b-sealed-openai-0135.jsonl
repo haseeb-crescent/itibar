@@ -1,0 +1,1 @@
+{"model": "gpt-6.3-astra", "effort": "low", "ids": [587, 588, 589], "sha256": "ba73f5578a40c26e5f798a89b891265da87aecd1f7f5bc037c87262538d36ac4", "raw": "", "status": -1, "error": "Python failed to decode subprocess stderr at byte 66415 before returning stdout. No response recoverable. Not reread."}
