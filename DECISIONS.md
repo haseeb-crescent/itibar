@@ -3262,3 +3262,11 @@ word and meaning support, in rank order to the side cap. The highest
 plausibility floor keeping 95% is 1.0 because all 67 have a matching
 person on each side. This effectively selects named cases and limits
 coverage for unidentified pivots.
+
+**D242 · 2026-12-13.** At the owner's request to conserve quota, keep the
+selected model families and use low effort on both for remaining readings.
+Astra was already low. Sonnet used medium for the B pilot and zero-based A
+development batches 0–49. From batch 50, including both sealed sets, it
+uses low. The only change to the frozen reader script is the Sonnet effort
+argument. Keep previous answers, report agreement separately by effort
+and do not use sealed answers to adjust retrieval or reading contracts.

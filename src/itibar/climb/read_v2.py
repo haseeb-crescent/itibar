@@ -51,7 +51,7 @@ def command(family):
     q = json.loads(committed(SAVE / "qualification.json"))
     if family == "claude":
         model = "haiku" if q["haiku"] else "sonnet"
-        effort = "default" if model == "haiku" else "medium"
+        effort = "default" if model == "haiku" else "low"
         cmd = [
             "claude",
             "-p",
