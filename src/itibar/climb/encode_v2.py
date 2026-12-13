@@ -68,5 +68,5 @@ def encode(model, source):
 
 
 if __name__ == "__main__":
-    for name in MODELS:
+    for name in (sys.argv[2:] or MODELS):
         encode(name, sys.argv[1])
