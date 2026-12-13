@@ -3238,3 +3238,8 @@ book, requiring one level-two topic across ties. Keep missing and ambiguous
 chapters unknown. For the independent shortlist rank non-copy texts by raw
 Arabic bag-of-words Jaccard, best witness per source group, plus one randomly
 ordered comparison from the remaining groups.
+
+**D239 · 2026-12-13.** Register [climb v2](reports/climb_v2_predictions.md)
+before measuring development. Separate critic-selected disputes from
+probability samples. Preserve the old exposure boundary and require a
+committed packet manifest before each independent reading.
