@@ -226,9 +226,15 @@ def analyse(tag):
             groups["all"].append(j)
             for k in ("verdict", "legal", "narrow", "confirmed"):
                 groups[f"{k}={r[k]}"].append(j)
+            if r["confirmed"] is not None and r["legal"] == r["confirmed"]:
+                groups[f"confirmed_legal={r['legal']}"].append(j)
+            if r["confirmed"] is not None and r["narrow"] == r["confirmed"]:
+                groups[f"confirmed_narrow={r['narrow']}"].append(j)
             year = r[level + "_first"]
             if year:
-                groups["through204" if year <= 204 else "after204"].append(j)
+                period = "through204" if year <= 204 else "after204"
+                groups[period].append(j)
+                groups[period + "_" + r["verdict"]].append(j)
             r[level + "_gap"] = int(gaps[0, j]) if np.isfinite(gaps[0, j]) else None
         summary[level] = {
             k: describe(gaps[:, ids], [found[j] for j in ids])

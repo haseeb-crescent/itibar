@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 import json
 import numpy as np
+from itibar import paths
 from itibar.climb.bakeoff import SAVE
 from itibar.climb.blind import ROOT, read, write
 from itibar.climb.receipts import agreement
@@ -118,12 +119,26 @@ def analyse(task):
         "select distinct cluster_id,companion from units where cluster_id is not null"
     ).fetchall():
         comp[g].add(p)
+    rejections = {
+        int(v)
+        for (v,) in c.sql(f"""
+    with flagged as (select distinct z.sanad_id,z.linked_cluster
+    from '{paths.OUT_DIR}/network_units/critic_rejections.parquet' z
+    join versions v using(case_id,dispute,version)
+    join '{paths.OUT_DIR}/ilal/verdicts.parquet' d using(case_id,dispute,verdict_no,labelset)
+    where z.confidence='high' and v.labelset='final' and list_contains(v.form,'raised')
+    and list_contains(d.defects,'raf_waqf') and list_contains(d.rejected,z.version)),
+    mapped as (select version_id,unnest(chains) sanad_id from texts)
+    select distinct version_id from mapped join flagged using(sanad_id)
+    join units using(version_id) where cluster_id=linked_cluster""").fetchall()
+    }
     families = []
     for r in rows:
         hits = {h["v"] for group in r["hits"].values() for h in group}
         if not r["up"]:
             r["companion"] = "|".join(sorted(str(p) for p in comp[r["unit"]]))
         p = hits if r["up"] else members[r["unit"]]
+        r["linked_rejection"] = bool(p & rejections)
         s = {r["v"]} if r["up"] else hits
         families.append((p | s) if hits else set())
     gaps = order(families, dates)
@@ -143,6 +158,7 @@ def analyse(task):
     for i, r in enumerate(rows):
         d = "up" if r["up"] else "down"
         sets[d].append(i)
+        sets[d + ("_rejected" if r["linked_rejection"] else "_other")].append(i)
         sets[r["stratum"]].append(i)
         if r["up"] and r["law"] is True:
             sets["up_law"].append(i)
