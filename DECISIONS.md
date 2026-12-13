@@ -3293,3 +3293,8 @@ remaining B and held-out A Sonnet calls use Antigravity. Astra stays on
 Codex CLI at low. Keep two concurrent batches total. Report route-specific
 agreement without attributing differences to the CLI, since routing is
 not randomized.
+
+**D246 · 2026-12-13.** The owner lifted the shared two-process limit for
+the rest of the run. Increase concurrent independent batches subject to
+local load and service limits. Keep the model, route, effort, input bytes,
+single-use markers and analysis fixed.

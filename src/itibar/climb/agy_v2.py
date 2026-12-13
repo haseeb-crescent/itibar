@@ -155,15 +155,25 @@ def queue():
                     q.append((task, n, job))
     print({k: len(v) for k, v in queues.items()}, flush=True)
     pending = {}
-    with ThreadPoolExecutor(2) as pool:
+
+    def available():
+        path = OUT / "concurrency.json"
+        caps = (
+            json.loads(path.read_text())
+            if path.exists()
+            else {"claude": 4, "openai": 4}
+        )
+        return [
+            k
+            for k, q in queues.items()
+            if q and list(pending.values()).count(k) < caps[k]
+        ]
+
+    with ThreadPoolExecutor(20) as pool:
         while pending or any(queues.values()):
-            while (
-                len(pending) < 2
-                and any(queues.values())
-                and not (OUT / "PAUSED").exists()
-            ):
+            while len(pending) < 20 and available() and not (OUT / "PAUSED").exists():
                 family = min(
-                    (k for k, v in queues.items() if v),
+                    available(),
                     key=lambda k: list(pending.values()).count(k),
                 )
                 q = queues[family]
