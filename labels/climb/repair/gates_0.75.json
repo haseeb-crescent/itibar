@@ -1,0 +1,42 @@
+{
+  "gold": {
+    "n": 30,
+    "retrieved": 22,
+    "threshold": 1,
+    "family": 1
+  },
+  "complete": 15,
+  "exact": 10,
+  "either": {
+    "n": 102,
+    "retrieved": 94,
+    "threshold": 10,
+    "family": 7
+  },
+  "both": {
+    "n": 48,
+    "retrieved": 46,
+    "threshold": 10,
+    "family": 7
+  },
+  "diagnostic_only": true,
+  "t1": {
+    "pseudo_observed": 0.3357196349466255,
+    "placebo": 0.33537040112808536,
+    "excess": 0.0003492338185401289,
+    "pass": true,
+    "null_interval": [
+      0.33117812415120196,
+      0.3396224133986647
+    ]
+  },
+  "t2": {
+    "eligible": 771,
+    "pseudo_shared": 0.13488975356679636,
+    "null_shared": 0.13901579919738155,
+    "pseudo_top20": 0.6923076923076923,
+    "null_top20": 0.6440555035500701,
+    "pass": true
+  },
+  "end_to_end_exact": 0
+}

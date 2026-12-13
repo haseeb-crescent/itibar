@@ -1,5 +1,231 @@
 # Did the sayings climb?
 
+**Second development run · 12 December 2026 · held-out half sealed.** The
+expanded search found 60.35% of the length-different comparisons inside 3a
+clusters. The [registered minimum](climb_predictions.md) was 90%. Even before
+thresholding, at most 22 of 30 independently documented disputes could be
+recovered. The family gate requires 27. A missing match remains difficult to
+interpret. We cannot estimate how often a saying acquired a higher attribution.
+
+## Where pairs disappeared
+
+We indexed all telling words present in at most 120 versions, all adjacent
+telling bigrams present in at most 300, and exact word sequences. Two reports
+can now meet through a shared phrase even when their rarest words differ.
+A longer report can still lose every key shared with a short one when their
+common phrases occur frequently.
+
+There were 300,041,684 distinct candidate edges among 730,207 usable versions.
+The complete-linkage tree through .05 defines the candidate families. We
+assigned whole families by the minimum version ID and forced reader-exposed
+families into development. No anchor straddles the halves, and no exposed
+record with an eligible version appears outside development. Development
+contains 410,607 versions across 56,160 candidate families and 93,167,712
+edges with both endpoints in that half.
+
+Among unique development pairs in one 3a cluster with longer telling length
+at least 1.5 times the shorter, [2,205,434 of 3,654,111](../labels/climb/repair/retrieval.jsonl)
+shared a retrieval key. Among [gold witnesses](../labels/climb/repair/gold_edges.jsonl),
+packets 8, 30, 46, 54, 68, 69, 75 and 87 lacked even one retrieved pair.
+These losses precede any choice of θ.
+
+All 800 earlier pairs enter reader agreement. Of them, 689 were in the expanded
+frame. Their scores reproduce to within 5 × 10⁻¹⁶. Conditional on this known set,
+each enters once with unit weight. The other 111 fall outside the new support.
+The 400 new pairs cover all 30 level-by-score strata, weighted by residual
+population divided by draw size. The two readers saw no scores or strata.
+
+
+### Calibration and total recall
+
+The [four-way reading](../labels/climb/repair/pairs_agreement.json) agreed on
+1,030/1,200 (85.8%, κ .768). **No same-text θ met 97% weighted precision.**
+The maximum was 91.96% at .80. The [grid](../labels/climb/repair/calibration.json)
+excludes 59 uncertain Sonnet rows in the 1,089 in-frame comparisons. Text or
+ruling met its separate target at .55, with 91.68% precision (fixed-threshold
+95% interval 86.81–95.64%) and 11.94% conditional recall (8.00–18.13%).
+Counting uncertainty as misses gives 91.08% and 11.07%. That broader label
+cannot form a textual family.
+
+With no qualifying threshold, the following are **diagnostics at the original
+two cuts**. Each column retains the initial denominator. One pair suffices
+within a gold family. Each shortlist row counts candidate pairs, excluding
+random controls. The union charges the matcher for any same-text hit identified
+by either reader.
+
+| Sample | Cut | Retrieved | Above or at cut | Together after clustering | Total recall |
+|---|---:|---:|---:|---:|---:|
+| Gold families | .75 | 22/30 | 1/30 | 1/30 | 3.3% |
+| Gold families | .80 | 22/30 | 1/30 | 1/30 | 3.3% |
+| Shortlist, either | .75 | 94/102 | 10/102 | 7/102 | 6.9% |
+| Shortlist, either | .80 | 94/102 | 8/102 | 7/102 | 6.9% |
+| Shortlist, both | .75 | 46/48 | 10/48 | 7/48 | 14.6% |
+| Shortlist, both | .80 | 46/48 | 8/48 | 7/48 | 14.6% |
+
+At the lowest grid point .05, 13/30 gold families co-clustered. The
+[full loss grid](../labels/climb/repair/loss_grid.jsonl) shows that changing
+the cut alone could never meet the family requirement. At .75 the score
+discarded 21 of 22 reachable gold families. The remaining family, packet 108,
+lacked a complete route on both sides.
+
+**Pivot recovery separately.** Given the independent routes directly, the
+nearest shared noncompiler equalled the named pivot in 10/15 complete cases
+(66.7%, below 70%). The other 15 families lacked complete evidence on at least
+one side. Requiring both co-clustering and the exact pivot gives 0/15. The
+direct route check measures what the route procedure can do when handed the
+right witnesses.
+
+**Both negative controls passed at both cuts.** The within-book pseudo-observation
+minus the mean of 999 further shuffles was +0.035 percentage points at
+[.75](../labels/climb/repair/gates_0.75.json) and −0.092 at
+[.80](../labels/climb/repair/gates_0.80.json). In 771 and 593 exchangeable
+families respectively, shuffled sharing was 13.49% and 15.35%, against means
+of 13.90% and 14.40%. Neither met the concentration programme. These are
+shuffled data only.
+
+
+### What the independent readers saw
+
+Both processes received only the contract and the current packet in a fresh directory.
+Sonnet ran at medium effort and Codex used gpt-6.3-astra at low reasoning. The ʿilal
+Codex reader used gpt-6.2-sol. We retained the 800 earlier Sonnet judgments, including
+their nine conservative exceptions. No second pass or author adjudication was used.
+The [batch receipts](../labels/climb/repair/) keep each new model, effort, input IDs
+and unedited response together. Missing, malformed and duplicate decisions cannot
+supply positive evidence.
+
+The [gold panel](../labels/climb/repair/gold.jsonl) was committed at **8385211**.
+We started with the 30 named targets. Five supplied jointly accepted witnesses
+on both sides. We continued through linked disputes in source-group order, searching
+the Arabic independently with keywords and named carriers, routes and pivots.
+Both readers had to identify the same raised ID and the same supplemental stopped
+ID. The thirtieth qualifying group was packet 113. In the first 117 packets the
+two readers agreed on accepting or declining both sides in 113 (κ .916) and on
+900 of 936 individual witnesses (κ .888). This is a selected panel of identifiable
+disputes. Its recovery need not represent the corpus. Across all 219 packets,
+including the pilot and reserve searches, agreement was 197/219 on two-sided
+acceptance (κ .790) and 1,707/1,854 on witnesses (κ .826). Seventy-five had
+a shared pair. The extra 45 never entered the gate.
+
+Two Schacht examples had a pair of accepted witnesses, conversion patronage (p. 161)
+and Friday bathing (p. 145). The other five did not. Motzki pp. 184–85 correspond
+to this edition’s nos. 12898–99 (versions 22233800, 22233900) and 10487–88
+(21992700, 21992800). Both readers accepted both pairs. They concern a change
+within Prophetic attribution and cannot fill a stopped slot. These pilot checks
+supply no replication percentage.
+
+### Was the endpoint written there?
+
+We sampled by development record ID before comparing the parsers. The two readers
+agreed on 246/280 speaker strings (κ .875) and 243/280 teacher strings (κ .864)
+after Arabic normalization, including joint unknowns. Only agreed, nonempty names
+with an observed high parser endpoint enter the table. Each cell gives contradictions
+over comparisons. Name differences count conservatively as contradictions. Matching
+a written name cannot by itself distinguish namesakes.
+
+| Stratum | Speaker before | Speaker after | Compiler’s teacher |
+|---|---:|---:|---:|
+| ʿAbd al-Razzāq | 7/17 | 4/14 | **1/38** |
+| Ibn Abī Shayba | 4/13 | 3/13 | **1/24** |
+| Muwaṭṭaʾ titles | 4/14 | 4/14 | 11/19 |
+| Commentaries | 4/25 | 4/25 | 1/18 |
+| Renunciation and manners | 4/13 | 3/12 | **1/21** |
+| Histories | 5/15 | 4/14 | 2/9 |
+| Other | 5/19 | 5/19 | 2/10 |
+
+Only bold positions clear both requirements. The [audit](../labels/climb/repair/audit_scores.jsonl)
+moves from 33/116 to 27/111 speaker contradictions. Some apparent improvement
+comes from abstention. Counting printed respondents even without an ID gives
+33/122. No stratum clears the speaker gate.
+
+For the same 7,598 Part 1 stopped versions, unique largest positive span overlap
+within record finds a nonempty chain list for **7,588 (99.9%)**, up from 3,797
+(50.0%). It retains all 3,797 earlier links. Ten remain without a list. Finding
+a chain neither settles its positions nor certifies its speaker.
+
+### ʿAṭāʾ’s answers through Ibn Jurayj
+
+The question in 209441 addresses ʿAṭāʾ. The new rule keeps the answer separate
+from Ibn Jurayj’s last parsed position. Across development records we found 8,828
+candidate frames. Only 840 had at least five unanimous high-confidence adjacency
+observations for the name in context. For bare ʿAṭāʾ following Ibn Jurayj, the
+counts split 59, nine and six among three IDs. We therefore retain the written
+name and withhold the identity join.
+
+In ʿAbd al-Razzāq, 154 non-copy development answers have Ibn Jurayj as the
+settled teacher and previous endpoint, a named ʿAṭāʾ addressee and a following
+answer marker. [Explicit cues](../labels/climb/repair/ata.jsonl) in the answer
+give these overlapping record shares.
+
+| Reference | Answer records | Share | Motzki p. 140 |
+|---|---:|---:|---:|
+| Companions | 8 | 5.2% | 15% |
+| Qurʾān | 7 | 4.5% | 10% |
+| Prophet | 2 | 1.3% | 5% |
+| Anonymous | 9 | 5.8% | 3% |
+| Contemporaries | 8 | 5.2% | 1.5% |
+
+These are surface counts in a selected dialogue subset. A named person can be
+mentioned without being cited. The short cue lists miss implicit citations and
+unmarked scripture. A record can mention several authorities and still have only
+one attribution code. Motzki counts references across dicta and answers. Neither
+the source codes nor these cues reconstruct his denominator.
+
+### Chapter transfer and the independent shortlist
+
+A donor within five numbers in the same book had to supply a unique level-two
+chapter across all nearest ties. Of 155,224 development stopped records, 33,565
+had an assignment, 15,788 broad law and 2,478 narrow law. The 121,659 unknowns
+remain separate. In the two Muṣannafs, 1,755/7,320 and 3,310/14,439 received a
+chapter. The readers agreed on the broad fit for 126/150 (κ .689) and on the
+level-two fit for 134/150 (κ .796). **Only 57/150 received two yeses at level
+two.** In 74 both readers said no. Broad fit drew 73 joint yeses and 50 joint
+noes. Nearby material often has a different subject.
+
+We sampled 600 of 3,941 eligible records. For each, three distinct groups ranked
+by raw word-set overlap were mixed with a random remaining group in the same
+chapter. The readers agreed on 2,177/2,400 comparisons (κ .582). Among the
+top three, 43 records had a joint same-text hit and 58 had a joint ruling-only
+hit. Three had both. The additional 55/600 (9.2 points) compare with 1/600
+for the random comparison. The shortlist has three chances against one. This
+describes the [sample](../labels/climb/repair/shortlist.jsonl) under noisy
+chapter assignment. It cannot supply a legal-corpus prevalence.
+
+## What the gates allow
+
+| Test | Status after the second run |
+|---|---|
+| T1 · order | Shuffled control only. Retrieval and family recovery fail. |
+| T2 · common transmitter | Shuffled control only. No speaker stratum clears the audit. |
+| T3 · critic comparisons | No joint route and date comparison. The [ʿilal study](ilal.md) stands separately. |
+| T4 · counterparts | Sample and recall diagnostics only. The registered correction and prevalence bounds need an eligible observed rate. No such rate was computed. |
+| T5 · change around 204 | Depends on T1. |
+| T6 · connected later | No cleared text comparison. The two Motzki episodes are located above. |
+| T7 · profiles | Descriptive dialogue counts only. Three teacher endpoints clear the audit. Chapter assignment remains unreliable. |
+| T8 · geography | Suppressed with the speaker comparisons. |
+| T9 · new readings | Family gate fails. No cross-level opportunity denominator. |
+| T10 · replication | Pilot locations only. No complete preregistered catalogue for a replication contrast. |
+
+**In plain words.** We can now attach nearly every previously matched stopped
+version to a chain. That solves a problem that arises after two texts meet.
+Many independently identified versions never meet at all. Even when they do,
+a chain can end with the person asking a question. Those losses prevent this
+experiment from separating backward growth, parallel reporting and ordinary
+error. The [five earlier traces](climb/traces.md) remain illustrations.
+
+### What we did not think to ask
+
+Can two readers agree because a proposed chapter is plainly wrong? In this
+sample they jointly declined more level-two assignments than they endorsed.
+Reader agreement alone would hide that result.
+
+---
+
+## Part 1 archive
+
+The following development report, its original cutoffs, missing readings and
+links describe the first run. The second run above supersedes its gate status.
+
 **Development report · no held-out score.** The source credits 310,676 records to companions or successors. In the development half, 3,343 candidate families cross an attribution boundary after removing copies. A stricter cutoff leaves 2,865. The instrument misses too many known comparisons to estimate how often sayings moved, identify who moved them, or measure how often critics noticed. The counts below describe the surviving records and the limits of matching them.
 
 ## 1. What the books contain

@@ -32,6 +32,7 @@ def main():
     assert frozen == read(DEST / "sample.jsonl")
     receipts.calibrate()
     regate.main()
+    regate.loss_grid()
 
 
 if __name__ == "__main__":

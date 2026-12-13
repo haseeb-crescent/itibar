@@ -71,3 +71,7 @@ batch launcher refuses to repeat any batch with a marker or a receipt.
   Shortlist counts compare individual pairs, with separate union and
   intersection of the two readers’ same-text calls. An absent hit stays in
   the denominator through all three stages. Controls are simulated draws.
+* `loss_grid.jsonl` gives [retrieved, at or above cut, co-clustered] counts
+  for each sample. `exact` isolates pivot identification given the gold routes.
+  `end_to_end_exact` also requires recovery by the text stage. No text cut
+  qualified, so .75 and .80 reproduce the original diagnostic settings only.

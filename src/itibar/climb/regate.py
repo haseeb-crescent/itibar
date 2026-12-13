@@ -94,7 +94,8 @@ def score(c, theta):
                 "family": bool(same),
                 "eligible": eligible,
                 "pivot": pivot,
-                "exact": eligible and bool(same) and pivot == g["pivot"],
+                "end_to_end_exact": eligible and bool(same) and pivot == g["pivot"],
+                "exact": eligible and pivot == g["pivot"],
             }
         )
     write(DEST / f"gold_{theta:.2f}.jsonl", results)
@@ -127,6 +128,7 @@ def score(c, theta):
         "gold": counts(results),
         "complete": sum(r["eligible"] for r in results),
         "exact": sum(r["exact"] for r in results),
+        "end_to_end_exact": sum(r["end_to_end_exact"] for r in results),
         "either": counts(rows),
         "both": counts([r for r in rows if r["sonnet"] == r["codex"]]),
     }
@@ -136,18 +138,20 @@ def main():
     choice = json.loads((DEST / "calibration.json").read_text())["selected"][
         "same_text"
     ]
-    if not choice:
-        return
-    for theta in (choice["threshold"], round(choice["threshold"] + 0.05, 2)):
+    # Without a qualifying threshold, retain the two original cuts strictly
+    # for negative controls and loss accounting. They enable no inference.
+    baseline = choice["threshold"] if choice else 0.75
+    for theta in (baseline, round(baseline + 0.05, 2)):
         if theta > 1:
             continue
         dest = ROOT / f"{theta:.2f}"
         dest.mkdir(exist_ok=True)
         c = development_db()
-        if theta == choice["threshold"]:
+        if theta == baseline:
             speakers(c, family_frame=True)
         build(c, theta, dest)
         result = score(c, theta)
+        result["diagnostic_only"] = choice is None
         print(result, flush=True)
         c.close()
         members, multi, rs = [
@@ -163,3 +167,54 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def loss_grid():
+    """Loss accounting at every registered point, without choosing another cut."""
+    from itibar.climb.retrieval import packed
+
+    gold = read(DEST / "gold_edges.jsonl")
+    short = read(min(DEST.glob("shortlist_0.*.jsonl")))
+    docs = pq.read_table(ROOT / "split.parquet")
+    versions = docs["v"].to_numpy()
+    ids = set(versions[docs["development"].to_numpy()])
+    parent = {}
+
+    def root(x):
+        while x in parent:
+            x = parent[x]
+        return x
+
+    def stages(rows, a, b, key):
+        retrieved = {key(r) for r in rows if r["score"] is not None}
+        passed = [r for r in rows if r["score"] is not None and r["score"] >= threshold]
+        clustered = {
+            key(r)
+            for r in passed
+            if r[a] in ids and r[b] in ids and root(r[a]) == root(r[b])
+        }
+        return [len(retrieved), len({key(r) for r in passed}), len(clustered)]
+
+    merges = packed("merges.bin")
+    pos = 0
+    out = []
+    for i in range(20, 0, -1):
+        threshold = i / 20
+        while pos < len(merges) and merges[pos]["score"] >= threshold:
+            x, y, _ = merges[pos]
+            if versions[x] in ids:
+                parent[versions[y]] = versions[x]
+            pos += 1
+        row = {
+            "threshold": threshold,
+            "gold": stages(gold, "a", "b", lambda r: r["id"]),
+        }
+        for group, rows in [
+            ("either", short),
+            ("both", [r for r in short if r["sonnet"] == r["codex"]]),
+        ]:
+            row[group] = stages(
+                rows, "base", "candidate", lambda r: (r["base"], r["candidate"])
+            )
+        out.append(row)
+    write(DEST / "loss_grid.jsonl", out)
