@@ -45,7 +45,7 @@ def release(f):
             model=MODEL,
             model_slug=MODEL,
             agy_version=VERSION,
-            effort="medium",
+            effort="low",
             timestamp=datetime.fromtimestamp(
                 f.stat().st_mtime, timezone.utc
             ).isoformat(),

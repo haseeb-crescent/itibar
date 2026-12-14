@@ -52,6 +52,7 @@ def audit(task):
             if family == "openai":
                 assert r["route"] == "codex-cli" and r["effort"] == "low"
             elif task == "a-held" or task == "b-sealed" and n >= 34:
+                effort = "low" if task == "a-held" or n >= 192 else "medium"
                 assert (
                     r["route"],
                     r["model_slug"],
@@ -60,8 +61,8 @@ def audit(task):
                     r["agy_status"],
                 ) == (
                     "antigravity",
-                    "claude-sonnet-5-5-medium",
-                    "medium",
+                    "claude-sonnet-5-5-" + effort,
+                    effort,
                     "1.5.30",
                     "SUCCESS",
                 )

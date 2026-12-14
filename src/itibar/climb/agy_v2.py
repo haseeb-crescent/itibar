@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 from itibar.climb.read_v2 import OUT, SAVE, digest, jobs, read, write
 
-MODEL = "claude-sonnet-5-5-medium"
+MODEL = "claude-sonnet-5-5-low"
 VERSION = "1.5.30"
 
 
@@ -28,7 +28,7 @@ def attempt(task, n, job, pty=False):
         "--model",
         MODEL,
         "--effort",
-        "medium",
+        "low",
         "--sandbox",
         "--output-format",
         "json",
@@ -74,7 +74,7 @@ def attempt(task, n, job, pty=False):
                 route="antigravity",
                 model=MODEL,
                 model_slug=MODEL,
-                effort="medium",
+                effort="low",
                 agy_version=VERSION,
                 ids=ids,
                 sha256=digest(body),

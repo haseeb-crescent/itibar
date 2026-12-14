@@ -3298,3 +3298,11 @@ not randomized.
 the rest of the run. Increase concurrent independent batches subject to
 local load and service limits. Keep the model, route, effort, input bytes,
 single-use markers and analysis fixed.
+
+**D247 · 2026-12-13.** On resuming after the Antigravity reset, the owner
+requested low effort for the remaining Sonnet batches. Stop dispatch while
+the medium requests finish. Use Antigravity claude-sonnet-5-5-low with
+explicit low effort from zero-based B batch 192 through 250 and for all
+87 A confirmation batches. Preserve B batches 34–191 at medium. Keep Astra,
+contracts, inputs and scoring unchanged. No new Haiku calls. Report the
+effort deviation and agreement by route and effort.
