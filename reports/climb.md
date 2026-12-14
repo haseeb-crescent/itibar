@@ -2,10 +2,18 @@
 
 ## In plain words
 
-**Development results only.** We do not yet know what fraction of stopped
-records have a Prophetic counterpart, or how often a Prophetic legal saying
-has an earlier stopped counterpart. The critics selected disputes. Counting
-their cases cannot answer either question about the corpus.
+**Study B is complete. Study A confirmation is pending.** In the sealed
+sample, the readers found a Prophetic counterpart for 24.8% of stopped
+records. Of the Prophetic legal units, 26.7% had a stopped counterpart in
+an earlier surviving book. Counting only the same core text gives fewer
+matches than allowing the same ruling in another saying. Neither comparison
+tells us that one person derived a saying from another.
+
+In the critics’ development disputes, 237 of 991 had both forms jointly
+located. The raised form appeared later in 147 of 237 comparisons on the
+disputed route, but in just 63 when we allowed other routes in the raised
+text cluster. This is a development result. The two dates answer different
+questions about the same family.
 
 We can already compare the carriers they named. Of 991 development disputes,
 340 have a named, confidently identified and graded carrier on each side of
@@ -21,9 +29,9 @@ in attribution.
 
 | Account | Order and carriers | Fair samples | Evidence available |
 |---|---|---|---|
-| S · backward growth | Raised later ≥10 points above shuffle in every verdict group, concentrated pivots, absolute grade contrast ≤5 | Earlier twin for ≥25% of legal P units, ≥10 point up gap by law | Development grade contrast exceeds the band. Other tests pending. |
-| R · parallel statements | Order within five points, majority within a generation, absolute grade contrast ≤5 | Inclusive twin rates ≤⅓ with little order | Development grade contrast exceeds the band. Other tests pending. |
-| C · transmission error | Rejected P excess ≥10 points above preferred P, grade contrast ≥10, dispersed pivots | Little excess outside linked rejections | Development grade contrast meets the margin. Other tests pending. |
+| S · backward growth | Raised later ≥10 points above shuffle in every verdict group, concentrated pivots, absolute grade contrast ≤5 | Earlier twin for ≥25% of legal P units, ≥10 point up gap by law | Development grade contrast exceeds the band. A confirmation pending. |
+| R · parallel statements | Order within five points, majority within a generation, absolute grade contrast ≤5 | Inclusive twin rates ≤⅓ with little order | Development grade contrast exceeds the band. A confirmation pending. |
+| C · transmission error | Rejected P excess ≥10 points above preferred P, grade contrast ≥10, dispersed pivots | Little excess outside linked rejections | Development grade contrast meets the margin. A confirmation pending. |
 
 ## Reader selection
 
@@ -82,6 +90,12 @@ We counted a missing or invalid match as no positive evidence. One pilot
 Sonnet item was missing. An Astra diagnostic decoding error lost the answers
 for three sealed B-up items (587–589). They remain in the denominator.
 We did not ask either reader to resolve a disagreement.
+
+Across 17,600 sealed B candidate decisions, readers agreed on 16,762
+(95.2%, κ .760). Claude CLI agreement was 95.0% (κ .716) over 2,608
+decisions. Antigravity agreement was 95.3% (κ .767) over 14,992. Its
+medium and low subsets gave κ .775 and .738 respectively. See the
+[route and effort tables](climb/v2-tables.md) for the other fields.
 
 ### Search and the development check
 
@@ -198,12 +212,119 @@ neither route. This packet contributes no family. It was never reread.
 
 ## Study B
 
-The [development pilot](../labels/climb/v2/pilot.jsonl) contains 27 records
-from ʿAbd al-Razzāq, 27 from Ibn Abī Shayba and 26 from other books.
-Its 40 Prophetic C units divide into 24 legal and 16 other units. These
-are training samples for the procedure. They contribute no population
-estimate. B-up samples records, so a saying recorded in several independent records has more
-chances of selection than one recorded only once. B-down samples text clusters.
+### B1 · How often did readers find a twin?
+
+For every base record or C unit, two readers independently compared 15
+candidates and one hidden control. A twin requires agreement on the same
+candidate and the same positive category. A text match takes precedence
+over a separate ruling match within the same search. "Neither" includes
+unresolved searches. The last column accepts a positive from either reader.
+
+| Starting point | Sample | Same core text | Same ruling only | Neither | Either kind, 95% interval | Either reader |
+|---|---:|---:|---:|---:|---:|---:|
+| Stopped records | 600 | 16.2% | 8.7% | 75.2% | 24.8% (19.7–30.1) | 35.9% |
+| Prophetic C units | 500 | 24.5% | 12.8% | 62.7% | 37.3% (33.2–41.8) | 51.7% |
+
+These are weighted shares of the eligible sealed populations. The
+[draw](../labels/climb/v2/sealed.jsonl) excluded earlier reader exposures
+and mixed splits. Upwards, we drew 200 each from 6,214 records in
+ʿAbd al-Razzāq, 12,199 in Ibn Abī Shayba and 121,013 elsewhere. Uniform
+record sampling in the third stratum gives each book a chance proportional
+to its size. Downwards, we drew 300 of 8,299 legal units and 200 of 6,296
+others. Each observation represents its stratum size divided by the number
+sampled. Intervals resample within strata 1,999 times. The [pilot](../labels/climb/v2/pilot.jsonl)
+contributes no observations to these estimates.
+
+| Group | Sample | Text | Ruling only | Any twin |
+|---|---:|---:|---:|---:|
+| ʿAbd al-Razzāq | 200 | 13.0% | 17.0% | 30.0% |
+| Ibn Abī Shayba | 200 | 14.5% | 16.0% | 30.5% |
+| Other books | 200 | 16.5% | 7.5% | 24.0% |
+| Companion speaker | 189 | 39.8% | 13.9% | 53.7% |
+| Successor speaker | 290 | 4.8% | 6.6% | 11.4% |
+| Level unresolved | 121 | 7.7% | 6.4% | 14.1% |
+| Stopped legal statement | 372 | 21.2% | 22.3% | 43.5% |
+| Stopped non-legal statement | 189 | 13.8% | 1.0% | 14.8% |
+| Law unresolved | 39 | 15.2% | 14.3% | 29.6% |
+| Prophetic legal chapter | 300 | 23.0% | 18.0% | 41.0% |
+| Other Prophetic chapter | 200 | 26.5% | 6.0% | 32.5% |
+
+The legal contrast changes with the question. In B-up the inclusive gap
+is 28.7 points, but the text-only gap is 7.4. In B-down legal chapters
+have *fewer* text matches and more ruling-only matches. A ruling match
+cannot by itself show a saying changed speakers. The [companion breakdown](climb/v2-tables.md)
+keeps multi-companion units together and shows the small denominators.
+
+### B2 · Which form appears earlier?
+
+Of 300 legal units, 123 had a stopped counterpart. **80 of 300 (26.7%,
+95% interval 22.0–31.7%)** had one in an earlier surviving book. The
+Prophetic witness came first for 38, four tied and one pair lacked a
+date. Among the 122 dated legal twins the raised form came later in 65.6%,
+against 50.6% under the book shuffle. That is +15.0 points (6.9 to 23.3).
+
+| Starting point | Dated twins | Weighted raised later | Book shuffle | Excess in points (95% interval) |
+|---|---:|---:|---:|---:|
+| Stopped record | 168 | 30.1% | 45.6% | −15.5 (−25.3 to −4.7) |
+| Stopped legal statement | 120 | 36.3% | 50.9% | −14.6 (−27.4 to +0.5) |
+| Prophetic C unit | 187 | 61.1% | 50.1% | +11.0 (+4.1 to +17.8) |
+| Other Prophetic chapter | 65 | 53.8% | 49.3% | +4.5 (−8.4 to +16.4) |
+
+Starting with a stopped record fixes one stopped date and allows multiple
+raised hits. Starting with a Prophetic unit uses the earliest date in that
+cluster and allows multiple stopped hits. The two samples also give different
+weights to frequently transmitted sayings. The other-books stratum accounts
+for 87% of the eligible up records. Only 11 of its 48 dated twins had the
+raised form later. These differences make the two clocks sensitive to the
+starting population and search design.
+
+Only three B-up twins and no B-down units met the high-confidence test for
+an explicitly linked raised rejection. That leaves too few to estimate a
+separate rejection effect. Outside those three, B-up excess was −15.9
+points. B-down remained +11.0.
+
+### B3 · What could the search have missed?
+
+No hidden random control received a joint positive label in 1,100
+searches. A random control is easier to dismiss than a close alternative.
+The [overlap counts](climb/v2-tables.md) record all seven combinations
+of meaning, words and people. We counted positive queries once per method,
+applied the Chapman estimate to each pair within each stratum, bounded
+estimates by the observed union and stratum size, then weighted the lower
+and upper estimates. A pair with zero overlap cannot estimate the missing
+share.
+
+| Search | Found | Pairwise capture estimates |
+|---|---:|---:|
+| Up | 24.8% | 24.9–25.4% |
+| Down | 37.3% | 37.7–38.6% |
+
+These narrow spans are sensitivity estimates. They assume independent
+captures and equally detectable cases within each stratum. All three
+methods share a capped list, and prominent transmitters and distinctive
+words may make the same cases easy to retrieve. Cases that all three miss
+cannot appear in their overlaps. The ranges do not bound that error.
+
+The up search recovered a raised witness in 180 of 237 previously located
+development families (76.0%, below the 85% target). It succeeded for
+409 of 561 searchable stopped witnesses. An additional 18 lacked a
+unique searchable alignment. [Witness-level checks](../labels/climb/v2/b-recall-dev.jsonl)
+
+### B4 · Whose statement was it?
+
+The readers agreed on the written speaker in 517 of 600 records (κ .859)
+and on level in 536 (κ .819). They supplied the same usable speaker in
+505. Common normalized strings included ʿAṭāʾ and Ibn ʿUmar (32 each),
+Ibrāhīm (30), Ibn ʿAbbās (29) and al-Ḥasan (19). These are unweighted
+counts of names. A name need not resolve to one individual.
+The parser matched the joint reading in 170 of 245 comparable records
+(69.4%, κ .688). [Speaker counts and parser comparison](../labels/climb/v2/b-sealed-analysis.json)
+
+In ʿAbd al-Razzāq, 26 sampled answers named ʿAṭāʾ with Ibn Jurayj as
+teacher. Motzki’s p. 140 comparison needs a defined set of answers and
+the authorities each answer cites. The reader contract supplied names,
+level and law, without classifying citations within answers or resolving
+namesakes. Those 26 cannot supply that denominator.
 
 ## Where the earlier tests went
 
