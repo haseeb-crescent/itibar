@@ -2,23 +2,39 @@
 
 ## In plain words
 
-The readers found a Prophetic counterpart for **24.8%** of sampled
-companion and successor records after weighting. In the other direction,
-**26.7%** of Prophetic legal sayings had a companion or successor counterpart
-in an earlier surviving book. Both figures include different sayings that
-express the same rule. A match cannot establish who borrowed from whom.
+*Post hoc interpretation of the registered results*
 
-In the critics’ held-out disputes, both readers located both forms in
-**146 of 672**. The Prophetic form appeared later in 97 of those 146
-on the disputed route. When we included other routes for the same Prophetic
-text, the count fell to 57. A particular route can appear late even when
-another book already preserves the saying with a Prophetic attribution.
+**A route can acquire a Prophetic attribution late while the saying already
+circulates with it elsewhere.** In the 146 held-out disputes where both
+forms were found, the Prophetic form appeared later than the stopped form
+**11.5 percentage points more often** than expected after shuffling
+attributions within books. Including other routes for the same Prophetic
+saying brought that difference to **−0.5 points**, close to zero.
 
-The critics often singled out carriers whom Ibn Ḥajar ranked lower than
-those carrying the form they preferred. The same transmitters recurred at
-the point of disagreement. Twenty accounted for nearly half of the
-identified pivots. A pivot marks where accounts diverge. These comparisons
-cannot tell us who changed the attribution.
+**Companions’ statements had Prophetic counterparts much more often than
+Successors’ statements.** Where both readers agreed on the speaker’s level,
+they found the same core text in **39.8%** of Companion records and **4.8%**
+of Successor records. Including different sayings expressing the same ruling
+raised those shares to **53.7%** and **11.4%**.
+
+In 205 disputes with comparable carriers, Ibn Ḥajar ranked the carrier of
+the rejected form lower **39.9 percentage points** more often than the reverse.
+Because Ibn Ḥajar’s grades summarize the same critics’ judgments, A3
+shows agreement between their case verdicts and their judgments of people
+without independently confirming either ([ʿIlal T6](ilal.md#10-t6-trusted-against-distrusted-lines-in-trees-of-the-same-shape)
+uses wording as an independent check).
+
+**The fair samples cannot tell us which form generally came first.**
+Starting with a stopped statement and searching upward gave the opposite
+answer to starting with a Prophetic saying and searching downward.
+
+| How often the Prophetic form appeared later, relative to the shuffle | Up from a stopped record | Down from a Prophetic saying |
+|---|---:|---:|
+| All dated twins | −15.5 points | +11.0 points |
+| Legal subset | −14.6 points | +15.0 points |
+
+The dates tell us which surviving book records a form first. A shared
+text or ruling cannot establish who borrowed from whom.
 
 ## Registered comparisons
 
@@ -191,6 +207,11 @@ and +4.8. The size of the verdict contrast varied between samples.
 
 ### A3 · Who carried the rejected form?
 
+**Post hoc interpretation.** Because Ibn Ḥajar’s grades summarize the same critics’ judgments, A3
+shows agreement between their case verdicts and their judgments of people
+without independently confirming either ([ʿIlal T6](ilal.md#10-t6-trusted-against-distrusted-lines-in-trees-of-the-same-shape)
+uses wording as an independent check).
+
 Restrict identities to high confidence and use positive Ibn Ḥajar rank
 numbers. Remove a person named on both sides of the same dispute. A tie adds
 zero. Intervals resample whole critic cases 1,999 times. A direction is
@@ -343,6 +364,33 @@ have *fewer* text matches and more ruling-only matches. A ruling match
 cannot by itself show a saying changed speakers. The [companion breakdown](climb/v2-tables.md)
 keeps multi-companion units together and shows the small denominators.
 
+#### Post hoc · Whose stopped statement did B-down find?
+
+The 188 Prophetic units with a joint match yielded 623 accepted pairs.
+Each pair carries the sampled unit’s population weight (8,299/300 in
+legal chapters and 6,296/200 elsewhere). Each row divides by the total
+weight of its accepted pairs. The source codes the stopped version as
+Companion (C) or Successor (S). B-up above uses the readers’ judgments
+instead. A ruling-only pair can occur alongside a separate text match.
+
+| Chapter | Joint match | Pairs | Companion | Successor |
+|---|---|---:|---:|---:|
+| All | Either | 623 | 73.7% | 26.3% |
+| All | Same text | 364 | 74.6% | 25.4% |
+| All | Same ruling only | 259 | 72.3% | 27.7% |
+| Legal | Either | 415 | 77.6% | 22.4% |
+| Legal | Same text | 191 | 80.6% | 19.4% |
+| Legal | Same ruling only | 224 | 75.0% | 25.0% |
+| Other | Either | 208 | 66.8% | 33.2% |
+| Other | Same text | 173 | 68.8% | 31.2% |
+| Other | Same ruling only | 35 | 57.1% | 42.9% |
+
+Counting each sampled unit once instead, B1 gives text priority over
+ruling. Within that category, 57.7% of matched units had only Companion
+witnesses, 23.2% only Successor witnesses and 19.0% both, after weighting.
+The [post hoc breakdown](../labels/climb/v2/b-posthoc.json) gives both
+denominators by chapter and match type.
+
 ### B2 · Which form appears earlier?
 
 Of 300 legal units, 123 had a stopped counterpart. **80 of 300 (26.7%,
@@ -370,6 +418,35 @@ Only three B-up twins and no B-down units met the high-confidence test for
 an explicitly linked raised rejection. That leaves too few to estimate a
 separate rejection effect. Outside those three, B-up excess was −15.9
 points. B-down remained +11.0.
+
+#### Post hoc · One version on each side
+
+We kept the version presented for each sampled item and the single
+highest-ranked jointly accepted twin across both match types. We reversed
+the blind presentation shuffle using its seed and verified the hidden
+control in all 1,100 packets. We used retrieval rank before presentation,
+without choosing by date. We compared only those two non-copy versions’
+book dates, expanding neither side. One B-down pair lacked a date.
+We kept B2’s design weights, legal subsets, 999 within-book shuffles and
+1,999 stratified bootstrap resamples.
+
+| Starting point | Dated pairs | Prophetic later | Shuffle | Difference in points (95% interval) |
+|---|---:|---:|---:|---:|
+| Up, all | 168 | 41.7% | 48.2% | −6.5 (−17.4 to +5.0) |
+| Down, all | 187 | 38.9% | 54.6% | −15.7 (−22.3 to −9.0) |
+| Up, legal | 120 | 46.8% | 50.6% | −3.8 (−17.7 to +12.3) |
+| Down, legal | 122 | 41.0% | 57.4% | −16.4 (−24.7 to −8.2) |
+
+**The directions now agree in sign.** The Prophetic form appeared later
+less often than expected in all four comparisons. Both upward intervals
+include zero. The downward sample already starts with the earliest eligible
+Prophetic version of a cluster. Limiting it to one stopped match removes
+the chance to take the earliest of several stopped dates. The two samples
+still start from different populations. The change of sign in B-down shows
+why the chronology depends on the comparison rule.
+
+[Post hoc pair ledger](../labels/climb/v2/b-posthoc-pairs.jsonl) ·
+[Post hoc calculation](../src/itibar/climb/posthoc_v2.py)
 
 ### B3 · What could the search have missed?
 
