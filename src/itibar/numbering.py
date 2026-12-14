@@ -154,17 +154,18 @@ def align(a, b):
     seeds = [(i, positions[t]) for i, t in enumerate(a) if t in positions]
     # A crossing exact match can be a repeated passage split differently.
     # Leave both competing placements for the interval optimizer.
-    conflicts = set()
-    for (i, j), (p, q) in zip(seeds, seeds[1:]):
-        if j > q:
-            conflicts.update((i, p))
-    keep = increasing((i, j) for i, j in seeds if i not in conflicts)
-    start = (0, 0)
+    # Removing one adjacent crossing can expose another.
+    ordered = []
     for i, j in seeds:
-        if i in keep:
-            yield from interval(a, b, start, (i, j))
-            yield range(i, i+1), range(j, j+1), 1., "anchor"
-            start = i+1, j+1
+        if ordered and ordered[-1][1] > j:
+            ordered.pop()
+        else:
+            ordered.append((i, j))
+    start = (0, 0)
+    for i, j in ordered:
+        yield from interval(a, b, start, (i, j))
+        yield range(i, i+1), range(j, j+1), 1., "anchor"
+        start = i+1, j+1
     yield from interval(a, b, start, (len(a), len(b)))
 
 
