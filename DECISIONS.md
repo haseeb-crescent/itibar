@@ -3306,3 +3306,10 @@ explicit low effort from zero-based B batch 192 through 250 and for all
 87 A confirmation batches. Preserve B batches 34–191 at medium. Keep Astra,
 contracts, inputs and scoring unchanged. No new Haiku calls. Report the
 effort deviation and agreement by route and effort.
+
+**D248 · 2026-12-13.** After Antigravity's weekly limit, the owner
+authorized the remaining 50 unread A packets through Claude Max via
+Claude CLI with Sonnet low. Keep the first 37 Antigravity low readings
+unchanged. The rejected quota request for zero-based batch 37 received no
+response and used zero tokens. Record the routes separately and preserve
+the registered packets, reader pairing and scoring.

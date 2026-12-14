@@ -55,6 +55,13 @@ def audit(task):
             assert r["model_slug"] == r["model"]
             if family == "openai":
                 assert r["route"] == "codex-cli" and r["effort"] == "low"
+            elif task == "a-held" and n >= 37:
+                assert (r["route"], r["model_slug"], r["effort"], r["agy_version"]) == (
+                    "claude-cli",
+                    "sonnet",
+                    "low",
+                    None,
+                )
             elif task == "a-held" or task == "b-sealed" and n >= 34:
                 effort = "low" if task == "a-held" or n >= 192 else "medium"
                 assert (
