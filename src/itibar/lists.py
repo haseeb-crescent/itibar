@@ -360,11 +360,15 @@ def _cfg() -> dict:
     return config.load("structure")["lists"]
 
 
-def matn_table(con, normalizer=normalize):
+def matn_table(con, normalizer=normalize, sayings=False):
     """One row per hadith with a group: normalized matn tokens (deduplicated), and
     the group's own nass as a pseudo-matn (hadith_id = -group_id)."""
     import pyarrow as pa
     rows = con.sql("""SELECT id, group_id, nass, matn_start, matn_end FROM hadiths WHERE group_id IS NOT NULL""").fetchall()
+    if sayings:
+        rows = con.sql(f"""SELECT DISTINCT t.version_id,r.cluster_key,t.raw,NULL,NULL
+            FROM '{paths.OUT_DIR}/texts.parquet' t JOIN '{paths.OUT_DIR}/units.parquet' u USING(version_id)
+            JOIN '{paths.OUT_DIR}/sayings/records.parquet' r USING(cluster_id) WHERE r.unit='C'""").fetchall()
     hid, gid, toks, text = [], [], [], []
     for h, g, nass, a, b in rows:
         m = nass[a:b] if (nass and a is not None and b is not None and b > a) else (nass or "")
@@ -372,7 +376,7 @@ def matn_table(con, normalizer=normalize):
         hid.append(h)
         gid.append(g)
         text.append(t)
-    for g, nass in con.sql("SELECT id, nass FROM meaning_groups").fetchall():
+    for g, nass in ([] if sayings else con.sql("SELECT id, nass FROM meaning_groups").fetchall()):
         hid.append(-int(g))
         gid.append(int(g))
         text.append(normalizer(nass))
@@ -381,7 +385,7 @@ def matn_table(con, normalizer=normalize):
     return pa.table({"hadith_id": hid, "group_id": gid, "text": text, "toks": toks})
 
 
-def match(entries_by_list: dict[str, list[dict]], con=None, normalizer=normalize) -> list[dict]:
+def match(entries_by_list: dict[str, list[dict]], con=None, normalizer=normalize, *, sayings=False) -> list[dict]:
     """Top-k candidate groups per entry. Score = w_contain * containment
     + w_opening * opening + w_support * relative support, where
       containment  max over member matns (and the group nass) of the idf-weighted
@@ -393,7 +397,7 @@ def match(entries_by_list: dict[str, list[dict]], con=None, normalizer=normalize
     con = con or data.views()
     cfg = _cfg()
     t0 = time.time()
-    mt = matn_table(con, normalizer)
+    mt = matn_table(con, normalizer, sayings)
     con.register("mt", mt)
     con.execute("CREATE OR REPLACE TEMP TABLE mtok AS SELECT hadith_id, group_id, unnest(toks) AS tok FROM mt")
     n_docs = con.sql("SELECT count(*) FROM mt").fetchall()[0][0]
@@ -548,6 +552,13 @@ def join(con=None) -> list[dict]:
             review[(r["list"], str(r["entry"]))] = r["status"]
     all_g = sorted({g for v in conf.values() for g in v})
     by_group = load.chains_by_group(con, all_g) if all_g else {}
+    units = pd.read_parquet(paths.OUT_DIR / "sayings/records.parquet",
+        columns=["cluster_key", "group_id", "cluster_id", "kappa_all", "kappa_thiqa_up", "companions"],
+        filters=[("unit", "=", "C")]).set_index("cluster_key")
+    candidates = match({name: [e for e in load_list(name) if e["kind"] == "wording"]
+                        for name in ("kattani", "suyuti")}, con, sayings=True)
+    matched = {(r["list"], str(r["entry"])): units.loc[r["group_id"]] for r in auto_rows(candidates)
+               if r.get("group_id")}
     rows = []
     suy_by_k = {str(e["kattani_index"]): e for e in load_list("suyuti")}
     for lst in ("kattani", "suyuti"):
@@ -586,7 +597,12 @@ def join(con=None) -> list[dict]:
             })
             single = row["best_kappa_all"] is not None and row["best_kappa_all"] >= N
             pooled = (P.get("kappa_all") or 0) >= N
-            row["bin"] = "wording" if single else ("meaning_only" if pooled else "below_threshold_in_this_data")
+            row["legacy"] = single
+            saying = matched.get((lst, key_idx))
+            if e["kind"] == "wording" and saying is not None and saying.group_id in gids:
+                row.update(cluster=saying.cluster_id, wording_all=saying.kappa_all,
+                           wording_thiqa=saying.kappa_thiqa_up, wording_companions=saying.companions)
+            row["bin"] = "wording" if row.get("wording_all", 0) >= N else ("meaning_only" if pooled else "below_threshold_in_this_data")
             rows.append(row)
     return rows
 
@@ -608,8 +624,8 @@ def report(rows: list[dict] | None = None) -> str:
          (f"pass the documented rule, score ≥ {cfg['auto_min_score']}, margin ≥ {cfg['auto_min_margin']}, ≥ "
           f"{cfg['auto_min_tokens']} tokens and ≥ {cfg['auto_min_support']} supporting matns; `human`"),
          "rows are filled by a reviewer, never by the pipeline).", "",
-         f"Bins (tawatur_n = {N}, κ at the `all` threshold): **wording** — a single matched group has κ_all ≥ {N};",
-         "**meaning_only** — only the pooled bundle of all matched groups does; **below_threshold_in_this_data** —",
+         f"Bins (tawatur_n = {N}, κ at the `all` threshold): **wording** — a matched saying has κ_all ≥ {N};",
+         "**meaning_only** — the theme or pool reaches the bar without a confirmed wording above it; **below_threshold_in_this_data** —",
          "matched, neither reaches it; **unmatched** — no confirmed group (auto rule not met and no human row yet).",
          "A pool mixes distinct reports: pooled κ measures tawātur in meaning at the granularity of the entry.", ""]
     L += ["## Bins", "", "| list | entries | " + " | ".join(BINS) + " | pending review |",
@@ -618,14 +634,16 @@ def report(rows: list[dict] | None = None) -> str:
         d = df[df["list"] == lst]
         L.append(f"| {lst} | {len(d)} | " + " | ".join(str(int((d['bin'] == b).sum())) for b in BINS)
                  + f" | {int((d['review'] == 'needs_review').sum())} |")
-    L += ["", "The auto rule confirms one group per entry, so a pool equals its single group until a reviewer adds",
-          "groups; `meaning_only` can only arise from multi-group (human) mappings.", "",
+    L += ["", "Wording entries use the same auto rule on version texts, with no theme pseudo-text. "
+          "The winning saying must be inside the confirmed theme. A blank is unresolved, never a zero. "
+          "Meaning entries use only the theme or pool. The original single-theme counts at κ ≥ 10 were "
+          + ", ".join(f"{name} {int(g.legacy.sum())}" for name, g in df.groupby("list")) + ".", "",
           "## Entries with a confirmed group", "",
           "Author's count: al-Kattānī's numbered list (his own count, al-Suyūṭī's included) or, for `suyuti`, the count",
           "al-Suyūṭī states as al-Kattānī reports it; the al-Suyūṭī column repeats that count beside al-Kattānī's rows.",
           "Ours: companions narrating from the Prophet on an unbroken route to a book, and κ.", "",
-          "| list | entry | wording | author's count | al-Suyūṭī | groups | best group | κ all (best) | κ thiqa+ (best) | companions (best) | κ all (pool) | κ thiqa+ (pool) | companions (pool) | bin |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| list | entry | wording | author's count | al-Suyūṭī | saying | κ wording | κ wording thiqa+ | companions in wording | groups | best group | κ all (best) | κ thiqa+ (best) | companions (best) | κ all (pool) | κ thiqa+ (pool) | companions (pool) | bin |",
+          "|"+ "---|" * 18]
     df["_k"] = df["entry"].map(entry_sort_key)
     m = df[df["bin"] != "unmatched"].sort_values(["list", "_k"])
     def f(v) -> str:
@@ -635,6 +653,7 @@ def report(rows: list[dict] | None = None) -> str:
 
     for r in m.itertuples(index=False):
         L.append(f"| {r.list} | {r.entry} | {str(r.wording)[:60]} | {f(r.author_count)} | {f(r.suyuti_count)} | "
+                 f"{f(r.cluster)} | {f(r.wording_all)} | {f(r.wording_thiqa)} | {f(r.wording_companions)} | "
                  f"{', '.join(map(str, r.groups))} | {f(r.best_group)} | {f(r.best_kappa_all)} | {f(r.best_kappa_thiqa_up)} | "
                  f"{f(r.best_companions)} | {f(r.pool_kappa_all)} | {f(r.pool_kappa_thiqa_up)} | {f(r.pool_companions)} | {r.bin} |")
     L += ["", "## Unmatched entries (pending review or no candidate)", "",
@@ -662,7 +681,7 @@ def _fig3(df) -> None:
     import pandas as pd
     pd.DataFrame([{"list": k, **dict(zip(BINS, v))} for k, v in counts.items()]).to_csv(
         out_dir / "fig3_lists_bins.csv", index=False)
-    labels = {"wording": "one group reaches\ntawatur_n", "meaning_only": "only the pool\nreaches it",
+    labels = {"wording": "one saying reaches\ntawatur_n", "meaning_only": "theme or pool\nreaches it",
               "below_threshold_in_this_data": "matched, below\ntawatur_n", "unmatched": "no confirmed\ngroup"}
     colors = [F.BLUE[650], F.BLUE[450], F.BLUE[250], F.GRID]
     fig, ax = plt.subplots(figsize=(8.5, 2.9))

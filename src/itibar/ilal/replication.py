@@ -37,12 +37,16 @@ def studies() -> list[dict]:
     return [s for s in out if s.get("kind", "study") == "study"]
 
 
-def groups_of(st: dict, min_texts: int = 3) -> dict[int, int]:
+def groups_of(st: dict, min_texts: int = 3, *, sayings=False) -> dict[int, int]:
     """Meaning groups whose texts hold the study's phrases: the first phrase or the second, and the last."""
     ph = [N.normalize_text(x) for x in st["hadith"]["search_ar"]]
     con = data.views()
     t = con.sql(f"SELECT group_id, cmp_text FROM read_parquet('{paths.OUT_DIR / 'texts.parquet'}') "
                 "WHERE group_id IS NOT NULL").df()
+    if sayings:
+        t = con.sql(f"""SELECT DISTINCT version_id, cluster_key AS group_id, cmp_text
+            FROM '{paths.OUT_DIR}/texts.parquet' JOIN '{paths.OUT_DIR}/units.parquet' USING(version_id)
+            JOIN '{paths.OUT_DIR}/network_units/units.parquet' USING(cluster_id) WHERE unit='C'""").df()
     head, last = ph[:-1], ph[-1]
     hit = t[t["cmp_text"].fillna("").map(lambda s: any(h in s for h in head) and last in s)]
     n = Counter(hit["group_id"].astype(int))
@@ -83,7 +87,7 @@ def resolve(name: str, on: set[int], names: dict[int, str]) -> list[int]:
     return [r for r in on if any(f.startswith(want) for f in names.get(r, "").split(" | "))]
 
 
-def context() -> dict:
+def context(*, sayings=False) -> dict:
     """What T7 reads once for every study (and itibar.cases for one)."""
     con = data.views()
     rw = con.sql("SELECT id, name, nickname, death_year FROM rawis").df()
@@ -95,13 +99,23 @@ def context() -> dict:
     rec = rec.set_index("group_id")
     chains = pd.read_parquet(paths.OUT_DIR / "network" / "chains.parquet", columns=["group_id", "first_written"])
     first = chains.groupby("group_id")["first_written"].min()
-    return {"con": con, "names": names, "death": death, "links": links, "rec": rec, "first": first}
+    if sayings:
+        links = con.sql(f"""SELECT * REPLACE(cluster_key AS group_id) FROM
+            '{paths.OUT_DIR}/network_units/links.parquet' WHERE unit='C'""").df()
+        rec = con.sql(f"""SELECT r.cluster_key, r.cluster_id, b.partial pcl_k2, r.kappa_all,r.n_chains
+            FROM '{paths.OUT_DIR}/sayings/records.parquet' r
+            JOIN '{paths.OUT_DIR}/network_units/branching.parquet' b USING(unit_id)
+            WHERE r.unit='C' AND b.k=2""").df().set_index("cluster_key")
+        con.execute(f"""CREATE TEMP VIEW rep_sanads AS SELECT sanad_id id,cluster_key group_id,first_written
+            FROM '{paths.OUT_DIR}/network_units/chains.parquet' WHERE unit='C'""")
+        first = con.sql("SELECT group_id,min(first_written) yr FROM rep_sanads GROUP BY 1").df().set_index("group_id").yr
+    return {"sayings": sayings, "con": con, "names": names, "death": death, "links": links, "rec": rec, "first": first}
 
 
-def run() -> dict:
-    ctx = context()
+def run(*, sayings=False) -> dict:
+    ctx = context(sayings=sayings)
     out = {"studies": [assess(st, ctx) for st in studies()]}
-    p = C.out_dir() / "tests" / "replication.json"
+    p = C.out_dir() / "tests" / ("sayings/replication.json" if sayings else "replication.json")
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return out
@@ -110,16 +124,18 @@ def run() -> dict:
 def assess(st: dict, ctx: dict, gs: dict | None = None) -> dict:
     """T7 for one study: its encoded conclusions against our structure on its meaning groups."""
     con, names, death, links, rec, first = (ctx[k] for k in ("con", "names", "death", "links", "rec", "first"))
-    gs = groups_of(st) if gs is None else gs
+    sayings = ctx.get("sayings", False)
+    source = "rep_sanads" if sayings else "sanads"
+    gs = groups_of(st, sayings=sayings) if gs is None else gs
     con.register("rep_groups", pd.DataFrame({"g": sorted(gs)}))
-    on = {int(r) for (r,) in con.sql("""SELECT DISTINCT sr.rawi_id FROM sanads s JOIN sanad_rawis sr
+    on = {int(r) for (r,) in con.sql(f"""SELECT DISTINCT sr.rawi_id FROM {source} s JOIN sanad_rawis sr
                                         ON sr.sanad_id = s.id WHERE s.group_id IN (SELECT g FROM rep_groups)""").fetchall()}
     comp = set(resolve(st["hadith"]["companion"], on, names))
     cl = defaultdict(set)              # the companion's report (unit K); the meaning group (G) as a variant
     for u, g, cp, v, node in zip(links["unit"], links["group_id"], links["companion"], links["variant"],
                                  links["node"]):
         if int(g) in gs and v in ("base", "full") and str(node).startswith("r"):
-            if u == "K" and int(cp) in comp:
+            if u == "C" or (u == "K" and int(cp) in comp):
                 cl[v].add(int(str(node)[1:]))
             elif u == "G":
                 cl["G_" + v].add(int(str(node)[1:]))
@@ -145,7 +161,7 @@ def assess(st: dict, ctx: dict, gs: dict | None = None) -> dict:
     kap = {int(g): int(rec.at[g, "kappa_all"]) for g in gs if g in rec.index and pd.notna(rec.at[g, "kappa_all"])}
     ours_dead = sorted({int(death[r]) for r in ours_cl if r in death and not pd.isna(death[r])})
     hub_ids = set(hub[0]["rawi_ids"])
-    wording = wording_entries(gs, st, on, names)
+    wording = wording_entries(gs, st, on, names, clusters=[rec.at[g, "cluster_id"] for g in gs] if sayings else None)
     res = {
         "study": st["study"], "groups": {int(g): int(n) for g, n in sorted(gs.items(), key=lambda x: -x[1])},
         "chains": int(sum(rec.at[g, "n_chains"] for g in gs if g in rec.index)),
@@ -165,16 +181,18 @@ def assess(st: dict, ctx: dict, gs: dict | None = None) -> dict:
                    "our_common_link_deaths": ours_dead,
                    "hub_death": [int(death[r]) for r in hub_ids if r in death]},
     }
+    if sayings:
+        res["clusters"] = {int(g): rec.at[g, "cluster_id"] for g in gs}
     return res
 
 
-def wording_entries(gs: dict, st: dict, on: set[int], names: dict[int, str]) -> dict:
+def wording_entries(gs: dict, st: dict, on: set[int], names: dict[int, str], clusters=None) -> dict:
     """Where 3b's entries enter for readings that carry one of the study's phrase words (the numbers, here)."""
     w = st["conclusions"]["wording"]
     words = {tokens(x)[0] for x in st["hadith"]["search_ar"]}
     e = pq.read_table(paths.OUT_DIR / "wording2" / "entries.parquet",
                       columns=["group_id", "site_id", "reading_id", "narrator", "cls"],
-                      filters=[("group_id", "in", sorted(gs))]).to_pandas()
+                      filters=[("cluster_id", "in", clusters)] if clusters is not None else [("group_id", "in", sorted(gs))]).to_pandas()
     if e.empty:
         return {"claim": w["claim"], "entries": 0}
     con = data.views()

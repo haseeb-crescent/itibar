@@ -144,7 +144,7 @@ function reportCard(hit, doc) {
     item.append(ar);
   }
   const info = el("p", "", "meta");
-  if (hit.book) info.append(el("span", `${meta.books[hit.book] || "Book " + hit.book} no. ${hit.number}`));
+  if (hit.book) info.append(el("span", `${meta.books[hit.book] || "Book " + hit.book} hadith-kg no. ${hit.number}`));
   if (chips.length) info.append(el("span", chips.map(b => meta.books[b]).join(" · ") + (nBooks > chips.length ? ` +${nBooks - chips.length} more` : "")));
   const linesText = el("span");
   linesText.append(el("b", String(lines ?? 0)), ` independent ${lines === 1 ? "line" : "lines"}`);

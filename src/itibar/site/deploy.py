@@ -72,7 +72,7 @@ def build(dest, local=None):
         for batch in pq.ParquetFile(verified("site/shells.parquet")).iter_batches(batch_size=512):
             for row in batch.to_pylist():
                 route = row["route"]
-                if not re.fullmatch(r"(?:reports|narrators)/\d+", route):
+                if not re.fullmatch(r"(?:reports/\d+(?:/\d+)?|narrators/\d+)", route):
                     raise ValueError(f"Invalid shell route {route}")
                 template = "report.html" if route.startswith("reports/") else "narrator.html"
                 context = unpack(json.loads(row["context"]))
@@ -88,7 +88,10 @@ def build(dest, local=None):
                         and "begins to spread" not in sentence and "connects this report" not in sentence
                     ]
                 kind = template.removesuffix(".html")
-                renderer.page(route, template, row["title"], lazy=True, declared=runtime["sections"].get(kind, []), **context)
+                declared = runtime["sections"].get(kind, [])
+                if context.get("report", {}).get("cluster_key"):
+                    declared = [s for s in declared if s["key"] == "cluster_key"]
+                renderer.page(route, template, row["title"], lazy=True, declared=declared, **context)
                 shell_count += 1
 
         remote = f"https://huggingface.co/datasets/{config['dataset']}"

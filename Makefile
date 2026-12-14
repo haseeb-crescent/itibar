@@ -18,7 +18,7 @@ CI_OUT  ?= .ci-out
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
 .PHONY: cases-borrow case cases
 
-all: data conditional bundles stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
+all: data conditional bundles text sayings saying-english stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
 
 setup:
 	$(UV) sync
@@ -174,6 +174,7 @@ ci:
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.climb --fixture
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.morph
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.units
+	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.sayings
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.align
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording.run
 	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording.analysis
@@ -528,3 +529,17 @@ climb:
 .PHONY: climb-repair
 climb-repair:
 	$(PY) -m itibar.climb.reproduce
+
+.PHONY: sayings saying-english saying-ilal gold-membership
+# Requires bundles and text. Does not recompute the corpus network.
+sayings:
+	$(PY) -m itibar.sayings
+
+saying-english:
+	$(PY) -c 'from itibar import hadeethenc as h; h.build(output=h.paths.OUT_DIR/"sayings/hadeethenc.parquet", sayings=True)'
+
+saying-ilal:
+	$(PY) -m itibar.ilal.sayings
+
+gold-membership:
+	$(PY) -c 'from itibar.gold import freeze_membership; freeze_membership()'

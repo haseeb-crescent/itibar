@@ -57,7 +57,7 @@ function fulltext(target, { representative, book, machine, human }) {
     parallel.append(english);
   }
   target.append(parallel);
-  if (book) target.prepend(paragraph(`${book.short || book.title}, no. ${representative.no_inbook ?? "—"}`, "quiet"));
+  if (book) target.prepend(paragraph(`${book.short || book.title}, hadith-kg no. ${representative.no_inbook ?? "—"}`, "quiet"));
   if (human?.text) {
     const translation = el("div", "", "human-translation");
     const credit = paragraph("From ", "provenance");
@@ -139,7 +139,7 @@ function books(target, groups) {
       const row = el("li");
       row.id = `book-${book.id}`;
       row.append(el("b", book.title || book.en || ""), " ", arabic(book.ar));
-      if (book.numbers.length) row.append(el("span", `nos. ${book.numbers.slice(0, 16).join(", ")}${book.numbers.length > 16 ? ` and ${book.numbers.length - 16} more` : ""}`, "nums"));
+      if (book.numbers.length) row.append(el("span", `hadith-kg no. ${book.numbers.slice(0, 16).join(", ")}${book.numbers.length > 16 ? ` and ${book.numbers.length - 16} more` : ""}`, "nums"));
       items.append(row);
     }
     const collection = details(`${group.label} · ${number(group.books.length)} books`, items);
@@ -374,9 +374,12 @@ function addDeclarations(definitions) {
   }
 }
 dataset().then(async config => {
-  addDeclarations(config.sections[kind]);
+  // Group-keyed extensions must never use a cluster key.
+
+  const scoped = items => page.hasAttribute("data-saying") ? items?.filter(s => s.key === "cluster_key") : items;
+  addDeclarations(scoped(config.sections[kind]));
   const more = await addedSections();
-  addDeclarations(more?.sections[kind]);
+  addDeclarations(scoped(more?.sections[kind]));
 }).catch(() => {
   sections.append(paragraph("Additional evidence could not load.", "quiet"), link(`${root}downloads/`, "Open the dataset"));
 });

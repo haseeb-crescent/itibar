@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<article class="report" id="theme-list">
+<header class="report-head">
+<p class="crumb"><a href="{{ root }}search/">Search sayings</a> / Theme {{ theme.group_id }}</p>
+<h1>{{ rows|length }} sayings</h1>
+<p>{{ theme.kappa_all or 0 }} independent lines in meaning (κ), {{ theme.kappa_thiqa_up or 0 }} with trustworthy narrators only. {{ theme.unplaced }} chains could not be placed in a saying.</p>
+{% if theme.number_class %}<p>Number class in meaning · {{ theme.number_class|replace('_', ' ') }}</p>{% endif %}
+{% if theme.matn_no_group is not none %}<p>Source grade code for the theme · {{ theme.matn_no_group }}</p>{% endif %}
+</header>
+<ol class="report-list">
+{% for row in rows %}
+<li><h2 lang="ar" dir="rtl"><a href="{{ root }}reports/{{ row.group_id }}/">{{ row.opening }}</a></h2>
+<p>{{ row.n_chains }} chains · κ in wording {{ row.kappa_all or 0 }}</p>
+<p dir="auto">{{ companions[row.group_id]|join('، ') or 'No companion identified' }}</p></li>
+{% endfor %}
+</ol></article>
+{% endblock %}

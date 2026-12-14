@@ -23,9 +23,10 @@ from itibar.site.findings import table as findings_table
 from itibar.site.presentation import Presentation, split_navigation
 from itibar.site.repack import index, repack
 
-BUCKETS = {"network", "text", "wording", "wording2", "critics", "stages", "identity",
+BUCKETS = {"sayings", "network", "text", "wording", "wording2", "critics", "stages", "identity",
            "identity_audit", "audit_external", "ilal", "climb"}
 KEYS = {
+    **{f"sayings/{name}.parquet": "cluster_key" for name in ("records", "chains", "nodes", "edges")},
     "records.parquet": "group_id", "chains.parquet": "group_id", "texts.parquet": "group_id",
     "units.parquet": "group_id", "nodes.parquet": "group_id", "edges.parquet": "group_id",
     "narrators.parquet": "rawi_id", "verdicts.parquet": "group_id",
@@ -41,6 +42,7 @@ REQUIRED = {
     "identity/teachers_students.parquet", "audit_external/link_comparisons.jsonl", "audit_external/impact.jsonl",
 }
 GRAIN = {
+    "sayings": ("Text cluster (C) or companion report (R)", "D249–D252"),
     "records": ("Meaning group", "D105, D107–D123"),
     "chains": ("Recorded chain", "D97–D105, D123"),
     "narrators": ("Narrator in the bundle census", "D97–D105"),
@@ -173,7 +175,7 @@ Cite as Haseeb Chaudhry, *Itibar, Hadith Transmission*, Hugging Face dataset
 `HacCH/itibar`. Include the dataset revision, the file or report, and
 [the Itibar source commit](https://github.com/haseeb-crescent/itibar/commit/{manifest['itibar_commit']}).
 
-Start with `records.parquet` and join the chains and bundle graphs by `group_id`.
+Start with `sayings/records.parquet` (C), joined on `unit_id`. For themes use `records.parquet` and join the chains and bundle graphs by `group_id`.
 Use `version_id` for wordings, `rawi_id` for the narrator census and identity cards,
 and `entry_id` for the classical dictionaries. The supplemental chains are separately
 scoped proposals. The audit files retain their own mapped-occurrence denominators.
@@ -236,6 +238,10 @@ def package(dest, *, fixture=False):
     packing = {name: sha256(Path(__file__).with_name(name)) for name in ("repack.py", "index_parquet.mjs")}
     config = dataset.settings()
     registered = dataset.declarations()
+    if (out / "sayings/records.parquet").exists():
+        for section in registered["report"]:
+            if section["id"] == "wording":
+                section["key"] = "cluster_key"
     declared_buckets = {section["file"].split("/")[0] for sections in registered.values()
                         for section in sections if "/" in section["file"]} - {"site", "translations", "publish"}
     sources = dict(entries(out, declared_buckets))

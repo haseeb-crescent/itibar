@@ -170,6 +170,15 @@ class Pages:
         (folder / "index.html").write_text(minify(TAG_INDENT.sub("", page).replace(view.ROOT, root)), encoding="utf-8")
         return folder
 
+    def themes(self, corpus, catalog):
+        for gid, theme in corpus.themes.items():
+            urls = corpus.members[gid]
+            if len(urls) == 1:
+                continue
+            rows = sorted((catalog[u] for u in urls), key=lambda r: (-r["n_chains"], r["group_id"]))
+            self.page(f"reports/{gid}", "theme.html", f"Theme {gid}", theme=theme, rows=rows,
+                      companions=corpus.companions)
+
     def report(self, corpus, row, nodes, edges, references, representative, chains, route_narrators):
         gid = row["group_id"]
         names = view.Names(corpus, route_narrators)
@@ -195,16 +204,20 @@ class Pages:
         groups = view.book_groups(corpus, references)
         critics = critics_view(corpus.verdicts.get(gid, []), names)
         specialist = view.specialist(row, steps, names, cases) if row["status"] == "ok" else None
+        key_id = row.get("cluster_key", gid)
+        single = "theme" in row and len(corpus.members[row["theme"]]) == 1
         if self.publication:
             self.publication.shell(
-                f"reports/{gid}", title, report={key: row.get(key) for key in ("group_id", "status", "n_chains")},
+                f"reports/{gid}", title, report={key: row.get(key) for key in ("group_id", "status", "n_chains", "cluster_key", "theme", "parent", "kappa_all")},
                 opening=opening, title_en=title_en, title_head=title_head, title_rest=title_rest, head={**head, "chips": head["chips"][:2]},
                 title_source="human" if human and human.get("title") else ("machine" if machine_title else None),
                 human={"url": human["url"]} if human else None, glance=glance, why=serial_grade(why),
                 has_story=payload is not None, has_text=bool(representative.get("content")),
                 has_books=bool(groups), has_classical=bool(cases or critics), gold_cases=bool(cases),
             )
-            self.publication.evidence("report-reader", gid, {
+            if single:
+                self.publication.shells.append(dict(self.publication.shells[-1], route=f"reports/{row['theme']}"))
+            self.publication.evidence("report-reader", key_id, {
                 "fulltext": {"representative": representative, "book": representative_book,
                              "machine": machine_text, "human": human},
                 "books": groups, "classical": {"cases": cases, "critics": critics},
@@ -212,10 +225,10 @@ class Pages:
                 "specialists": specialist,
             })
             if row["status"] == "ok":
-                self.publication.evidence("story", gid, payload)
-                self.publication.evidence("graph", gid, graph_data(corpus, row, nodes, edges, route_narrators, steps))
-                self.publication.evidence("chain-reader", gid, chain_data(corpus, chains, route_narrators, names))
-                self.publication.evidence("record-reader", gid, view.record_json(row))
+                self.publication.evidence("story", key_id, payload)
+                self.publication.evidence("graph", key_id, graph_data(corpus, row, nodes, edges, route_narrators, steps))
+                self.publication.evidence("chain-reader", key_id, chain_data(corpus, chains, route_narrators, names))
+                self.publication.evidence("record-reader", key_id, view.record_json(row))
             return
         folder = self.page(
             f"reports/{gid}", "report.html", title, report=row, opening=opening, title_en=title_en,
@@ -234,6 +247,12 @@ class Pages:
             save_json(folder / "chains.json.gz", chain_data(corpus, chains, route_narrators, names))
             if payload is not None:
                 save_json(folder / "story.json.gz", payload)
+
+        if single:
+            parent = folder.parent
+            (parent / "index.html").write_text((folder / "index.html").read_text().replace("../../../", "../../"))
+            for asset in folder.glob("*.json.gz"):
+                (parent / asset.name).write_bytes(asset.read_bytes())
 
     def narrator(self, corpus, rid, membership, census, catalog, routes=None):
         person = corpus.people[rid]

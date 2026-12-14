@@ -135,7 +135,7 @@ def structure_receipt(B: bundle_mod.Bundle, S: structure.Structure, rec: dict, s
 
 
 def analyse_group(gid: int, chains: list[load.Chain], corpus: load.Corpus, mg: dict,
-                  sibling_idx: siblings.SiblingIndex | None = None) -> dict:
+                  sibling_idx: siblings.SiblingIndex | None = None, *, unit_params=None, lenders=None) -> dict:
     """Returns {'record': {...}, 'nodes': [...], 'edges': [...], 'chains': [...]}."""
     _load_side_tables()
     scale, nar = corpus.scale, corpus.narrators
@@ -167,10 +167,14 @@ def analyse_group(gid: int, chains: list[load.Chain], corpus: load.Corpus, mg: d
     cgr = [derive.grade_chain(c, info_by[c.sanad_id], corpus) for c in chains]
     best, fell_back = derive.best_chain(cgr)
     steps = derive.receipt(B, corpus, chains, cgr, best, fell_back, mg.get("matn_no"))
+    if unit_params:
+        steps[0]["rule"] = "Assigned chains in this " + unit_params["ibn_hajar"].shahid_scope
+        if best:
+            steps[-1]["data"] = {"minimum recorded chain code (D85)": mg.get("matn_no")}
     # ---- derived grade v2 (corroboration), every ruleset and variant
-    params = corroborate.rulesets()
+    params = unit_params or corroborate.rulesets()
     classes = corroborate.classify_group(B, corpus, chains, cgr, params)
-    v2 = corroborate.grade_group(B, corpus, chains, cgr, params, siblings=sibling_idx, classes=classes)
+    v2 = corroborate.grade_group(B, corpus, chains, cgr, params, siblings=sibling_idx, classes=classes, lenders=lenders)
     infos = [info_by[c.sanad_id] for c in chains]
     v2_rec: dict = {}
     v2_receipts: dict = {}

@@ -1,7 +1,7 @@
 # Gold set: hadith whose isnad structure is classically documented.
 #
 # Each entry states a structural expectation, the classical source for it, and
-# the scope it is evaluated on. A scope selects chains of the meaning group
+# the scope it is evaluated on. A scope selects chains of the pinned saying
 # (never edits them):
 #   companion: rawi id   keep chains whose last narrator is this companion
 #   threshold: name      evaluate kappa / cut vertices on that threshold subgraph
@@ -37,6 +37,7 @@ entries:
 
 - id: innama-al-amal
   group_id: 319
+  cluster_id: c319-100
   title: "إنما الأعمال بالنيات — through 'Umar"
   class: gharib
   source:
@@ -68,6 +69,7 @@ entries:
 
 - id: bay-al-wala
   group_id: 276
+  cluster_id: c276-236200
   title: "نهى عن بيع الولاء وعن هبته — through Ibn 'Umar"
   class: gharib
   source:
@@ -81,18 +83,15 @@ entries:
   deviation_key: [r4967, r4797]
   known_deviations:
     - reason: "route via Nafi' (r7863), mostly through 'Ubaydullah b. 'Umar and Yahya b. Sulaym al-Ta'ifi (r8274) — the route al-Tirmidhi names as an error"
-      sanad_ids: [23860, 25097, 43994, 102306, 110942, 110946, 179776, 179778, 206562, 206564, 258323, 272060, 272061,
+      sanad_ids: [25097, 43994, 102306, 110942, 110946, 179776, 206562, 206564, 272060, 272061,
                   311188, 311762, 312116, 312117, 416876, 483195, 483196, 486213, 530179, 537458, 537476, 537477,
                   537478, 537479]
     - reason: "'Ubaydullah b. 'Umar directly from Ibn 'Umar (Nafi' absent: dropped link)"
       sanad_ids: [537473]
     - reason: "route via 'Amr b. Dinar (r6123) in place of 'Abdullah b. Dinar"
-      sanad_ids: [247434, 247435, 270696, 294947, 294949, 469954, 506092, 506095]
-    - reason: "'Abdullah b. Dinar resolved to al-Bahrani (r4796, layer 6) instead of al-Qurashi (r4797): homonym misresolution"
-      sanad_ids: [494475, 494476]
-      misresolution: {resolved: r4796, intended: r4797}
+      sanad_ids: [247434, 247435, 294947, 469954, 506092, 506095]
     - reason: "other single routes: 'Ata' b. Yasar (Musnad Abi Hanifa), Hamza b. Waqid (r41818, Taqrib level 9), Hisham b. 'Urwa (Tarikh Dimashq)"
-      sanad_ids: [240476, 506093, 506094, 519732, 519733]
+      sanad_ids: [506093, 506094, 519732, 519733]
   expect:
     kappa_eq: {all: 1}
     cut_vertices_eq: {all: [r4967, r4797]}
@@ -100,6 +99,7 @@ entries:
 
 - id: al-din-al-nasiha
   group_id: 397
+  cluster_id: c397-711600
   title: "الدين النصيحة — through Tamim al-Dari"
   class: gharib
   source:
@@ -119,6 +119,7 @@ entries:
 
 - id: kalimatan-khafifatan
   group_id: 2852
+  cluster_id: c2852-595400
   title: "كلمتان خفيفتان على اللسان — the last hadith of al-Bukhari"
   class: gharib
   source:
@@ -148,6 +149,7 @@ entries:
 
 - id: la-yuminu-ahadukum
   group_id: 1581
+  cluster_id: c1581-1300
   title: "لا يؤمن أحدكم حتى أكون أحب إليه من والده وولده"
   class: aziz
   source:
@@ -173,6 +175,7 @@ entries:
 
 - id: buniya-al-islam
   group_id: 523
+  cluster_id: c523-700
   title: "بني الإسلام على خمس — through Ibn 'Umar"
   class: mashhur
   source:
@@ -188,6 +191,7 @@ entries:
 
 - id: mighfar-mutabaat
   group_id: 376
+  cluster_id: c376-172400
   title: "دخل مكة وعلى رأسه المغفر — Malik's tafarrud from al-Zuhri, and its mutaba'at"
   class: gharib-with-mutabaat
   source:
@@ -204,6 +208,7 @@ entries:
 
 - id: man-kadhaba
   group_id: 1
+  cluster_id: c1-10700
   title: "من كذب علي متعمدا"
   class: mutawatir
   source:
@@ -216,59 +221,59 @@ entries:
     kappa_ge: {all: 20, thiqa_up: 10}
     companions_ge: 50
 
-- {id: mash-alal-khuffayn, group_id: 3, title: "المسح على الخفين (wudu' descriptions with mash)", class: mutawatir,
+- {id: mash-alal-khuffayn, group_id: 3, cluster_id: c3-19800, title: "المسح على الخفين (wudu' descriptions with mash)", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
-- {id: raf-al-yadayn, group_id: 31, title: "رفع اليدين (in du'a; the prayer reports are folded into group 4)", class: mutawatir,
+- {id: raf-al-yadayn, group_id: 31, cluster_id: c31-88500, title: "رفع اليدين (in du'a; the prayer reports are folded into group 4)", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: medium, claim: "raf' al-yadayn listed, in prayer and in du'a"}],
-   scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
+   scope: {threshold: all}, expect: {kappa_eq: {all: 2}, companions_eq: 2, theme_companions_ge: 10}}
 
-- {id: al-hawd, group_id: 55, title: "الحوض (إني فرط لكم ... أنظر إلى حوضي)", class: mutawatir,
+- {id: al-hawd, group_id: 55, cluster_id: c55-611700, title: "الحوض (إني فرط لكم ... أنظر إلى حوضي)", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
-- {id: al-shafaa, group_id: 145, title: "الشفاعة (يخرج من النار بالشفاعة)", class: mutawatir,
+- {id: al-shafaa, group_id: 145, cluster_id: c145-610100, title: "الشفاعة (يخرج من النار بالشفاعة)", class: mutawatir,
+   source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
+   scope: {threshold: all}, expect: {kappa_eq: {all: 3}, companions_eq: 4, theme_companions_ge: 10}}
+
+- {id: ruyat-allah, group_id: 771, cluster_id: c771-76700, title: "رؤية الله (هل تضارون في رؤية الشمس)", class: mutawatir,
+   source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
+   scope: {threshold: all}, expect: {kappa_eq: {all: 4}, companions_eq: 4, theme_companions_ge: 10}}
+
+- {id: sabat-ahruf, group_id: 162, cluster_id: c162-225200, title: "أنزل القرآن على سبعة أحرف", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
-- {id: ruyat-allah, group_id: 771, title: "رؤية الله (هل تضارون في رؤية الشمس)", class: mutawatir,
+- {id: man-bana-masjidan, group_id: 338, cluster_id: c338-43400, title: "من بنى مسجدا", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
-- {id: sabat-ahruf, group_id: 162, title: "أنزل القرآن على سبعة أحرف", class: mutawatir,
+- {id: nadara-allah, group_id: 206, cluster_id: c206-1499700, title: "نضر الله امرأ سمع منا حديثا", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
-- {id: man-bana-masjidan, group_id: 338, title: "من بنى مسجدا", class: mutawatir,
-   source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
-   scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
-
-- {id: nadara-allah, group_id: 206, title: "نضر الله امرأ سمع منا حديثا", class: mutawatir,
-   source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
-   scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
-
-- {id: al-mar-maa-man-ahabba, group_id: 78, title: "المرء مع من أحب (أنت مع من أحببت)", class: mutawatir,
+- {id: al-mar-maa-man-ahabba, group_id: 78, cluster_id: c78-572900, title: "المرء مع من أحب (أنت مع من أحببت)", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: medium, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
-- {id: al-dajjal, group_id: 28, title: "ما من نبي إلا قد أنذر قومه الدجال", class: mutawatir,
+- {id: al-dajjal, group_id: 28, cluster_id: c28-284500, title: "ما من نبي إلا قد أنذر قومه الدجال", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "reports of the Dajjal listed"}],
-   scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
+   scope: {threshold: all}, expect: {kappa_eq: {all: 4}, companions_eq: 4, theme_companions_ge: 10}}
 
-- {id: adhab-al-qabr, group_id: 189, title: "الاستعاذة من عذاب القبر", class: mutawatir,
+- {id: adhab-al-qabr, group_id: 189, cluster_id: c189-129400, title: "الاستعاذة من عذاب القبر", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "'adhab al-qabr listed"}],
-   scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
+   scope: {threshold: all}, expect: {kappa_eq: {all: 8}, companions_eq: 9, theme_companions_ge: 10}}
 
-- {id: al-walad-lil-firash, group_id: 185, title: "الولد للفراش وللعاهر الحجر", class: mutawatir,
+- {id: al-walad-lil-firash, group_id: 185, cluster_id: c185-628100, title: "الولد للفراش وللعاهر الحجر", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
-- {id: man-hamala-alayna-al-silah, group_id: 588, title: "من حمل علينا السلاح فليس منا", class: mutawatir,
+- {id: man-hamala-alayna-al-silah, group_id: 588, cluster_id: c588-718000, title: "من حمل علينا السلاح فليس منا", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: medium, claim: "listed"}],
-   scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
+   scope: {threshold: all}, expect: {kappa_eq: {all: 2}, companions_eq: 2, theme_companions_ge: 10}}
 
-- {id: bada-al-islam-gharib, group_id: 497, title: "بدأ الإسلام غريبا", class: mutawatir,
+- {id: bada-al-islam-gharib, group_id: 497, cluster_id: c497-724300, title: "بدأ الإسلام غريبا", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: medium, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
@@ -286,6 +291,7 @@ entries:
 
 - id: siwak-muhammad-b-amr
   group_id: 121
+  cluster_id: c121-84300
   title: "لولا أن أشق على أمتي لأمرتهم بالسواك — through Muhammad b. 'Amr b. 'Alqama"
   class: hasan-raised-by-other-routes
   source:
@@ -309,6 +315,7 @@ entries:
 
 - id: sandals-asim-b-ubaydallah
   group_id: 2031
+  cluster_id: c2031-1342500
   title: "أرضيت من نفسك ومالك بنعلين — through 'Asim b. 'Ubaydallah"
   class: hasan-li-ghayrihi-witnesses-outside-the-group
   source:
@@ -346,6 +353,7 @@ entries:
 
 - id: maqbul-repaired
   group_id: 3487
+  cluster_id: c3487-1352400
   title: "التاجر الصدوق الأمين مع النبيين والصديقين والشهداء — a maqbul narrator followed"
   class: maqbul-with-mutabaa
   source:
@@ -372,6 +380,7 @@ entries:
 
 - id: fatal-not-repaired
   group_id: 7688
+  cluster_id: c7688-18161700
   title: "لكل شيء آلة وعدة وآلة المؤمن وعدته العقل — the Kitab al-'Aql chains"
   class: fatal-weakness
   source:
@@ -383,7 +392,7 @@ entries:
        claim: "not every weakness is removed by multiple routes: not the weakness of a narrator accused of lying"}
   scope: {threshold: all}
   expect:
-    kappa_eq: {all: 2, above_matruk: 0}
+    kappa_eq: {all: 1, above_matruk: 0}
     no_upgrade: true
     v2:
       ibn_hajar: {code: 5, rule: fatal}
@@ -398,6 +407,7 @@ entries:
 
 - id: innama-number-class
   group_id: 319
+  cluster_id: c319-100
   scope_from: innama-al-amal
   title: "إنما الأعمال بالنيات — gharib mutlaq"
   class: gharib
@@ -412,6 +422,7 @@ entries:
 
 - id: la-yuminu-number-class
   group_id: 1581
+  cluster_id: c1581-1300
   title: "لا يؤمن أحدكم — 'aziz, Ibn Hajar's own example"
   class: aziz
   source:
@@ -429,6 +440,7 @@ entries:
 
 - id: man-kadhaba-number-class
   group_id: 1
+  cluster_id: c1-10700
   title: "من كذب علي متعمدا — mutawatir by count"
   class: mutawatir
   source:
@@ -442,6 +454,7 @@ entries:
 
 - id: mashhur-al-muslim
   group_id: 218
+  cluster_id: c218-900
   title: "المسلم من سلم المسلمون من لسانه ويده — mashhur"
   class: mashhur
   source:
@@ -449,18 +462,13 @@ entries:
        url: "https://shamela.ws/book/22870/263", claim: "مشهور بين أهل الحديث وغيرهم: المسلم من سلم المسلمون من لسانه ويده"}
   scope: {threshold: all}
   expect:
-    number_class_width_eq: mashhur
-    number_class_eq: mutawatir_count        # kappa_all = 19 (structure version 4: the class is read on kappa)
-  notes: >
-    Ibn al-Salah's mashhur is fame; Ibn Hajar's is a count (more than two at every layer, short of
-    tawatur). By width the narrowest Taqrib layer has 9 narrators (mashhur at N = 10); kappa_all is
-    19, so the class on kappa (the default since structure version 4, D60) is mutawatir_count, and
-    al-Kattani lists it as mutawatir (entry 10). The width assertion is kept as the diagnostic.
-
-# ---------------------------------------------------------------- qara'in
+    number_class_width_eq: aziz
+    number_class_eq: mashhur
+  notes: "The saying has five independent lines. The theme has nineteen."
 
 - id: innama-qarain
   group_id: 319
+  cluster_id: c319-100
   scope_from: innama-al-amal
   title: "إنما الأعمال بالنيات — in the Sahihayn"
   class: qarain
@@ -472,6 +480,7 @@ entries:
 
 - id: gharib-not-in-sahihayn
   group_id: 3487
+  cluster_id: c3487-1352400
   title: "التاجر الصدوق الأمين — gharib, not in the Sahihayn"
   class: qarain
   source:
@@ -486,6 +495,8 @@ entries:
 
 - id: muanan-tier-2-in-muslim
   group_id: 3
+  cluster_id: c3-19800
+  report_companion: 2123
   title: "Jarir's mash on the khuffayn in Muslim — al-A'mash 'an Ibrahim, a tier-2 mudallis's 'an"
   class: tadlis-tier-2
   source:
@@ -493,11 +504,11 @@ entries:
        url: "https://shamela.ws/book/1186/9",
        claim: "tier 2: من احتمل الائمة تدليسه وأخرجوا له في الصحيح لامامته وقلة تدليسه في جنب ما روى; al-A'mash (سليمان بن مهران الاعمش) is in it"}
     - {work: "Sahih Muslim, Kitab al-Tahara (Jarir's mash)", author: "Muslim", confidence: high,
-       claim: "Muslim <- Muhammad b. al-'Ala' <- Abu Mu'awiya <- al-A'mash 'an Ibrahim 'an Hammam: Jarir urinated, made wudu' and wiped over his khuffayn"}
+       claim: "Muslim <- Yahya b. Yahya <- Abu Mu'awiya <- al-A'mash 'an Ibrahim 'an Hammam: Jarir urinated, made wudu' and wiped over his khuffayn"}
   scope: {threshold: all}
   expect:
     chain_check:
-      sanad_id: 9756                       # Muslim <- Ibn al-'Ala' <- Abu Mu'awiya <- al-A'mash 'an Ibrahim <- Hammam <- Jarir
+      sanad_id: 9754                       # Muslim <- Yahya b. Yahya <- Abu Mu'awiya <- al-A'mash 'an Ibrahim <- Hammam <- Jarir
       ibn_hajar: {rule: sahih_li_dhatihi, code: 0, defects_eq: [], notes_include: [muanan_accepted_tier_2]}
       ibn_al_salah: {rule: sahih_li_dhatihi, code: 0, defects_eq: []}
   notes: >
@@ -508,6 +519,8 @@ entries:
 
 - id: muanan-tier-3-covered-by-tasrih
   group_id: 7
+  cluster_id: c7-12600
+  report_companion: 7547
   title: "من مات وهو يشهد أن لا إله إلا الله — Qatada 'an Anas in the Musnad, hearing stated in the Sahihayn's chains"
   class: tadlis-tier-3-tasrih
   source:
@@ -533,6 +546,8 @@ entries:
 
 - id: unnamed-companion-humayd-himyari
   group_id: 6524
+  cluster_id: c6524-1634800
+  report_companion: -2
   title: "نهى أن تغتسل المرأة بفضل الرجل — Humayd al-Himyari «لقيت رجلا صحب النبي ﷺ»"
   class: unnamed-companion
   source:
@@ -551,7 +566,7 @@ entries:
       unnamed_companion: true
       ibn_hajar: {defects_eq: [], notes_include: [unnamed_companion_companion]}
       ibn_al_salah: {defects_eq: []}
-      alt_unnamed_top_mursal: {code: 1}    # PR 5's reading: mursal, repaired by the named chains
+      alt_unnamed_top_mursal: {code: 2}    # No repair in this saying.
   notes: >
     The designation read from the text is «رجلا صحب النبي ﷺ كما صحبه أبو هريرة رضي الله عنه أربع سنين»
     (class companion, phrase «صحب النبي»). PR 5 read the unnamed top as mursal (D36). Two chains of the group
@@ -560,6 +575,8 @@ entries:
 
 - id: ibn-lahia-via-ibn-al-mubarak
   group_id: 3555
+  cluster_id: c3555-1401500
+  report_companion: 1190
   title: "يمن الخيل في الشقر — Ibn Lahi'a through 'Abdallah b. al-Mubarak, one of the 'Abadila (al-Tirmidhi's chain)"
   class: conditional-via-student
   source:
@@ -581,6 +598,8 @@ entries:
 
 - id: ibn-lahia-via-another-student
   group_id: 2
+  cluster_id: c2-18100
+  report_companion: 4818
   title: "Wudu' (one handful for mouth and nose) — Ibn Lahi'a through Yahya b. Hassan, outside the 'Abadila (al-Darimi)"
   class: conditional-via-student
   source:
@@ -594,6 +613,8 @@ entries:
 
 - id: ismail-b-ayyash-from-a-hijazi
   group_id: 1990
+  cluster_id: c1990-1251900
+  report_companion: 4967
   title: "لا تقرأ الحائض ولا الجنب شيئا من القرآن — Isma'il b. 'Ayyash from Musa b. 'Uqba (Madinan)"
   class: conditional-region
   source:
@@ -610,6 +631,8 @@ entries:
 
 - id: ismail-b-ayyash-from-a-syrian
   group_id: 458
+  cluster_id: c458-1444400
+  report_companion: 3929
   title: "إن الله قد أعطى كل ذي حق حقه فلا وصية لوارث — Isma'il b. 'Ayyash from Shurahbil b. Muslim (Syrian)"
   class: conditional-region
   source:
@@ -622,11 +645,13 @@ entries:
   expect:
     chain_check:
       sanad_id: 25090                      # al-Tirmidhi <- 'Ali b. Hujr <- Isma'il b. 'Ayyash <- Shurahbil b. Muslim <- Abu Umama
-      ibn_hajar: {rule: sahih_li_ghayrihi, code: 0, defects_eq: [], rulings_include: [region_of_shaykh]}
+      ibn_hajar: {rule: hasan_li_dhatihi, code: 1, defects_eq: [], rulings_include: [region_of_shaykh]}
       alt_conditional_off: {code: 1}       # his own level 5 (light) without the ruling
 
 - id: ikhtilat-said-b-abi-aruba
   group_id: 13
+  cluster_id: c13-95200
+  report_companion: 720
   title: "قنت رسول الله شهرا — Sa'id b. Abi 'Aruba through Waki': heard after the confusion"
   class: conditional-ikhtilat
   source:
@@ -644,6 +669,8 @@ entries:
 
 - id: ikhtilat-said-b-abi-aruba-before
   group_id: 13
+  cluster_id: c13-95200
+  report_companion: 720
   title: "قنت رسول الله شهرا — Sa'id b. Abi 'Aruba through Yazid b. Zuray': heard before the confusion"
   class: conditional-ikhtilat
   source:
@@ -657,6 +684,8 @@ entries:
 
 - id: simak-from-ikrima
   group_id: 407
+  cluster_id: c407-1245800
+  report_companion: 4883
   title: "الماء لا يجنب — Simak b. Harb from 'Ikrima"
   class: conditional-from-shaykh
   source:
@@ -673,6 +702,8 @@ entries:
 
 - id: muanan-tier-4-covered-ibn-ishaq
   group_id: 37
+  cluster_id: c37-1268400
+  report_companion: 4153
   title: "لا صلاة لمن لم يقرأ بفاتحة الكتاب — Ibn Ishaq 'an Makhul in al-Tirmidhi, «حدثني مكحول» elsewhere in the report"
   class: tadlis-tier-4-tasrih
   source:
@@ -702,6 +733,7 @@ entries:
 
 - id: kattani-man-kadhaba
   group_id: 1
+  cluster_id: c1-10700
   title: "al-Kattani, Nazm al-Mutanathir entry 2 — من كذب علي متعمدا"
   class: list-match
   source:
@@ -718,6 +750,7 @@ entries:
 
 - id: tabarani-tafarrud-nafi-ibn-ishaq
   group_id: 12641
+  cluster_id: c12641-27665400
   title: "اغد معه يا أبا بكر — al-Tabarani: «لم يرو هذا الحديث عن نافع إلا محمد بن إسحاق»"
   class: critic-tafarrud
   source:
@@ -739,6 +772,7 @@ entries:
 
 - id: tabarani-tafarrud-ibn-suqa-hafs
   group_id: 10011
+  cluster_id: c10011-27320200
   title: "إن الله ليدفع بالمسلم الصالح عن مائة أهل بيت — al-Tabarani: «لم يرو هذا الحديث عن محمد بن سوقة إلا حفص بن سليمان»"
   class: critic-tafarrud
   source:
@@ -761,6 +795,7 @@ entries:
 
 - id: tabarani-tafarrud-broken-by-later-book
   group_id: 11754
+  cluster_id: c11754-8142200
   title: "من ذكر الله ففاضت عيناه — al-Tabarani: «لم يرو هذا الحديث عن أبي جعفر الرازي إلا محمد بن سليمان بن أبي داود»; al-Mustadrak has another"
   class: critic-tafarrud
   source:
@@ -786,6 +821,7 @@ entries:
 
 - id: tirmidhi-hasan-gharib-kappa
   group_id: 11435
+  cluster_id: c11435-1293500
   title: "إياك والالتفات في الصلاة — al-Tirmidhi: «هذا حديث حسن غريب»"
   class: critic-tirmidhi
   source:
@@ -804,6 +840,7 @@ entries:
 
 - id: tirmidhi-hasan-sahih-kappa
   group_id: 14519
+  cluster_id: c14519-1327400
   title: "رمي الرعاء يوم النحر — al-Tirmidhi: «هذا حديث حسن صحيح»"
   class: critic-tirmidhi
   source:
@@ -820,6 +857,7 @@ entries:
 
 - id: tirmidhi-wafi-al-bab-siblings
   group_id: 9736
+  cluster_id: c9736-1261400
   title: "إذا كنا ثلاثة أن يتقدمنا أحدنا — al-Tirmidhi: «وفي الباب عن ابن مسعود وجابر وأنس بن مالك»"
   class: critic-wafi
   source:
@@ -839,6 +877,7 @@ entries:
 
 - id: hakim-shart-shaykhayn-holds
   group_id: 13468
+  cluster_id: c13468-6424100
   title: "من حافظ على هؤلاء الصلوات المكتوبات لم يكتب من الغافلين — al-Hakim: «صحيح على شرط الشيخين»"
   class: critic-shart
   source:
@@ -853,6 +892,7 @@ entries:
 
 - id: hakim-shart-corrected-by-dhahabi
   group_id: 437
+  cluster_id: c437-1819900
   title: "لا طلاق ولا عتاق في إغلاق — al-Hakim: «صحيح على شرط مسلم»; al-Dhahabi: Muhammad b. 'Ubayd «لم يحتج به مسلم»"
   class: critic-shart
   source:
@@ -889,6 +929,7 @@ entries:
 
 - id: network-innama-outside-umar
   group_id: 319
+  cluster_id: c319-100
   title: "إنما الأعمال بالنيات — the routes not through 'Umar"
   class: network
   source:
@@ -902,6 +943,7 @@ entries:
        confidence: medium, url: "https://shamela.ws/book/5979/220", claim: "blames 'Abd al-Majid"}
   scope: {threshold: all}
   expect:
+    kappa_eq: {all: 4}
     network:
       earliest: 179
       companions_first: {5913: 179, 3260: 430, 4883: 570, 720: 571}   # 'Umar, Abu Sa'id, Ibn 'Abbas, Anas
@@ -917,6 +959,7 @@ entries:
 
 - id: network-talab-al-ilm
   group_id: 392
+  cluster_id: c392-2682500
   title: "طلب العلم فريضة على كل مسلم — many weak routes"
   class: network
   source:
@@ -925,6 +968,7 @@ entries:
        claim: "هذا حديث متنه مشهور، وإسناده ضعيف. وقد روي من أوجه كلها ضعيف"}
   scope: {threshold: all}
   expect:
+    kappa_eq: {all: 10}
     network:
       earliest: 275
       companions_first: {720: 275, 5079: 307, 3260: 340, 1336: 360, 4883: 360, 396: 379, 2069: 381, 4967: 402, 660: 430, 5722: 463, 4396: 650}
@@ -933,6 +977,7 @@ entries:
 
 - id: network-man-kadhaba-by-261
   group_id: 1
+  cluster_id: c1-10700
   title: "من كذب علي متعمدا — kappa in the books dated by 261"
   class: network
   source:
@@ -940,12 +985,14 @@ entries:
        url: "https://shamela.ws/book/7016/27", claim: "listed as mutawatir"}
   scope: {threshold: all}
   expect:
+    kappa_eq: {all: 53}
     network:
       kappa_by: {261: {all: 17, thiqa_up: 10}}
       attested_kappa_by: {261: {all: 17, thiqa_up: 8}}
 
 - id: network-juynboll-ayyub-dive
   group_id: 44
+  cluster_id: c44-141300
   title: "زكاة الفطر — Juynboll's dive, Nafi' -> Ayyub -> Hammad b. Zayd"
   class: network
   source:
@@ -957,6 +1004,7 @@ entries:
        Ibn 'Uyayna (al-Humaydi), Ibn 'Ulayya (Ahmad)"}
   scope: {threshold: all}
   expect:
+    kappa_eq: {all: 11}
     network:
       earliest: 179
       students_first: {of: 746, above: 7863, years: {7633: 211, 3443: 219, 1003: 241, 2491: 256}}
@@ -966,6 +1014,7 @@ entries:
 
 - id: network-cook-la-taktubu
   group_id: 1855
+  cluster_id: c1855-1236100
   title: "لا تكتبوا عني — Cook's example, Hammam b. Yahya or Zayd b. Aslam"
   class: network
   source:
@@ -975,6 +1024,7 @@ entries:
        tradition as one of three variants of one, finds Zayd"}
   scope: {threshold: all}
   expect:
+    kappa_eq: {all: 1}
     network:
       earliest: 241
       links_by: {303: [r8097], 360: [r8097], 405: [r8097], 458: [r3122]}

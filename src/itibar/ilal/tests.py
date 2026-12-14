@@ -145,7 +145,8 @@ COUNT_VARIANTS = {"base": BASE, "extra": Opt(extra=True), "exclusions_off": Opt(
 class Corpus:
     """What every label set reads from the corpus: narrators, the pivots' students and teachers, chapters."""
 
-    def __init__(self, con=None):
+    def __init__(self, con=None, *, sayings=False):
+        self.sayings = sayings
         self.con = con or data.views()
         r = self.con.sql("SELECT id, rank_no, iqama FROM rawis").df()
         self.rank = {int(i): int(k) for i, k in zip(r["id"], r["rank_no"]) if pd.notna(k) and int(k) > 0}
@@ -158,6 +159,16 @@ class Corpus:
         self.student_share: dict[tuple[int, int], float] = {}
         self.top_teacher: dict[int, int] = {}
         self._pivots: set[int] = set()
+        if sayings:
+            self.con.execute(f"""CREATE TEMP VIEW saying_sanads AS SELECT sanad_id id, cluster_key group_id
+                FROM '{paths.OUT_DIR}/network_units/chains.parquet' WHERE unit='C'""")
+            units = self.con.sql(f"""SELECT cluster_id, cluster_key, group_id FROM
+                '{paths.OUT_DIR}/network_units/units.parquet' WHERE unit='C'""").df()
+            self.keys = dict(zip(units.cluster_id, units.cluster_key))
+            # Topics are assigned only to themes. Each C inherits its parent's chapter leaves.
+            for attr in ("law", "law_narrow"):
+                flags = getattr(self, attr)
+                setattr(self, attr, {k: flags[g] for k, g in zip(units.cluster_key, units.group_id) if g in flags})
 
     def pivots(self, pivots: set[int]) -> None:
         """For each pivot: the share of his reports (meaning groups) each student carries, and his most frequent
@@ -166,19 +177,21 @@ class Corpus:
         if not new:
             return
         self.con.register("ilal_pivots", pd.DataFrame({"p": new}))
-        base = """FROM sanad_rawis a JOIN sanads s ON s.id = a.sanad_id
+        source = "saying_sanads" if self.sayings else "sanads"
+        base = """FROM sanad_rawis a JOIN {source} s ON s.id = a.sanad_id
                   JOIN sanad_rawis b ON b.sanad_id = a.sanad_id AND b.pos = a.pos {} 1
                   WHERE a.rawi_id IN (SELECT p FROM ilal_pivots) AND s.group_id IS NOT NULL"""
-        tot = dict(self.con.sql("""SELECT a.rawi_id, count(DISTINCT s.group_id) FROM sanad_rawis a
-                                   JOIN sanads s ON s.id = a.sanad_id WHERE a.rawi_id IN (SELECT p FROM ilal_pivots)
+        tot = dict(self.con.sql(f"""SELECT a.rawi_id, count(DISTINCT s.group_id) FROM sanad_rawis a
+                                   JOIN {source} s ON s.id = a.sanad_id WHERE a.rawi_id IN (SELECT p FROM ilal_pivots)
                                    AND s.group_id IS NOT NULL GROUP BY 1""").fetchall())
         for p, s, n in self.con.sql("SELECT a.rawi_id, b.rawi_id, count(DISTINCT s.group_id) "
-                                    + base.format("-") + " GROUP BY 1, 2").fetchall():
+                                    + base.format("-", source=source) + " GROUP BY 1, 2").fetchall():
             if tot.get(p):
                 self.student_share[(int(p), int(s))] = n / tot[p]
         best: dict[int, tuple[int, int]] = {}
         for p, t, n in self.con.sql("SELECT a.rawi_id, b.rawi_id, count(DISTINCT s.group_id) "
-                                    + base.format("+") + " GROUP BY 1, 2").fetchall():
+                                    + base.format("+", source=source) + " GROUP BY 1, 2"
+                                    + (" ORDER BY 1,2" if self.sayings else "")).fetchall():
             if n > best.get(int(p), (0, 0))[0]:
                 best[int(p)] = (n, int(t))
         self.top_teacher.update({p: t for p, (n, t) in best.items()})
@@ -206,6 +219,11 @@ class Data:
         lk = lk[lk["case_id"].isin(keep)]
         self.links = lk.set_index("case_id")
         self.linked = set(lk.loc[lk["confidence"].isin(M.mcfg()["link_confidence"]), "case_id"])
+        if corpus.sayings:
+            self.links["theme_id"] = self.links["group_id"]
+            self.links["group_id"] = self.links.cluster_id.map(corpus.keys)
+            self.unplaced = self.linked - set(self.links.group_id.dropna().index)
+            self.linked -= self.unplaced
         self.cases = C.read("cases", labelset).pipe(lambda d: d[d["case_id"].isin(keep)]).set_index("case_id")
         self.verdicts = C.read("verdicts", labelset).pipe(lambda d: d[d["case_id"].isin(keep)]).reset_index(drop=True)
         self.versions = C.read("versions", labelset).pipe(lambda d: d[d["case_id"].isin(keep)]).reset_index(drop=True)
@@ -444,9 +462,10 @@ def g3(d: Data) -> dict:
 
 # ------------------------------------------------------------------------------------------------ T1
 
-def corpus_chains(con, groups: set[int]) -> dict[int, list[tuple[int, ...]]]:
+def corpus_chains(con, groups: set[int], sayings=False) -> dict[int, list[tuple[int, ...]]]:
     con.register("ilal_t1_groups", pd.DataFrame({"g": sorted(groups)}))
-    rows = con.sql("""SELECT s.group_id, s.id, list(sr.rawi_id ORDER BY sr.pos) FROM sanads s
+    source = "saying_sanads" if sayings else "sanads"
+    rows = con.sql(f"""SELECT s.group_id, s.id, list(sr.rawi_id ORDER BY sr.pos) FROM {source} s
                       JOIN sanad_rawis sr ON sr.sanad_id = s.id WHERE s.group_id IN (SELECT g FROM ilal_t1_groups)
                       GROUP BY 1, 2""").fetchall()
     out: dict[int, list[tuple[int, ...]]] = defaultdict(list)
@@ -496,19 +515,26 @@ def t1(d: Data, con, chains_cache: dict) -> tuple[pd.DataFrame, dict]:
     piv = d.names[(d.names["role"] == "pivot")]
     pv = {(c, ds): int(r) for c, ds, r, w in zip(piv["case_id"], piv["dispute"], piv["rawi_id"], piv["within"])
           if not isinstance(w, str)}
-    links = pd.read_parquet(paths.OUT_DIR / "network" / "links.parquet")
+    if d.cp.sayings:
+        links = pd.read_parquet(paths.OUT_DIR / "network_units/links.parquet", filters=[("unit", "=", "C")])
+        links["group_id"] = links.cluster_key
+        rec = pd.read_parquet(paths.OUT_DIR / "network_units/branching.parquet",
+                              columns=["cluster_key", "partial"], filters=[("unit", "=", "C"), ("k", "=", 2)])
+        rec = rec.rename(columns={"cluster_key": "group_id", "partial": "pcl_k2"})
+    else:
+        links = pd.read_parquet(paths.OUT_DIR / "network/links.parquet")
+        rec = pd.read_parquet(paths.records_path(), columns=["group_id", "pcl_k2"])
     lk = defaultdict(set)
     for u, g, c, var, node in zip(links["unit"], links["group_id"], links["companion"], links["variant"],
                                   links["node"]):
         if var in ("base", "full") and isinstance(node, str) and node.startswith("r"):
             lk[(u, int(g), int(c), var)].add(int(node[1:]))
-    rec = pd.read_parquet(paths.records_path(), columns=["group_id", "pcl_k2"])
     pcl = {int(g): {int(x[1:]) for x in (p if p is not None else []) if str(x).startswith("r")}
            for g, p in zip(rec["group_id"], rec["pcl_k2"])}
     groups = {int(d.links.at[c, "group_id"]) for c in top["case_id"]}
     need = groups - set(chains_cache)
     if need:
-        chains_cache.update(corpus_chains(con, need))
+        chains_cache.update(corpus_chains(con, need, d.cp.sayings))
     rows = []
     for c, ds in zip(top["case_id"], top["dispute"]):
         p = pv.get((c, ds))
@@ -517,6 +543,8 @@ def t1(d: Data, con, chains_cache: dict) -> tuple[pd.DataFrame, dict]:
         g = int(d.links.at[c, "group_id"])
         comp = d.links.at[c, "companion_rawi"]
         unit, cmp_ = ("K", int(comp)) if pd.notna(comp) else ("G", -1)
+        if d.cp.sayings:
+            unit, cmp_ = "C", -1
         ch = chains_cache.get(g, [])
         if unit == "K":
             ch = [x for x in ch if x and x[-1] == cmp_] or ch
@@ -762,10 +790,15 @@ def find(tokens: list[str], ph: list[str]) -> list[int]:
 class TextWorld:
     """The linked groups' texts, 3a's sites and 3b's entries, for T4."""
 
-    def __init__(self, groups: set[int]):
+    def __init__(self, groups: set[int], keys=None):
         cols = ["version_id", "group_id", "kind", "tok_cmp", "tok_seg", "chains", "attrib_chains", "alt_chains"]
         t = pq.read_table(paths.OUT_DIR / "texts.parquet", columns=cols,
                           filters=[("group_id", "in", sorted(groups))]).to_pandas() if groups else pd.DataFrame(columns=cols)
+        if keys:
+            units = pq.read_table(paths.OUT_DIR / "units.parquet", columns=["version_id", "cluster_id"],
+                                  filters=[("group_id", "in", sorted(groups))]).to_pandas()
+            t = t.merge(units.drop_duplicates(), on="version_id")
+            t["group_id"] = t.cluster_id.map(keys)
         t["tok_cmp"] = t["tok_cmp"].map(lambda x: list(x) if x is not None else [])
         t["tok_seg"] = t["tok_seg"].map(lambda x: list(x) if x is not None else [])
         self.texts = {int(g): s.reset_index(drop=True) for g, s in t.groupby("group_id")}
@@ -777,8 +810,10 @@ class TextWorld:
                         AND version_id IN (SELECT v FROM ilal_t4_v)""").df()
         self.sites = {int(v): g for v, g in s.groupby("version_id")}
         e = pq.read_table(paths.OUT_DIR / "wording2" / "entries.parquet",
-                          columns=["group_id", "site_id", "reading_id", "narrator"],
+                          columns=["group_id", "cluster_id", "site_id", "reading_id", "narrator"],
                           filters=[("group_id", "in", sorted(groups))]).to_pandas() if groups else pd.DataFrame()
+        if keys and len(e):
+            e["group_id"] = e.cluster_id.map(keys)
         self.entry_groups = set(e["group_id"].astype(int)) if len(e) else set()
         self.entries: dict[tuple[str, int], set[int]] = defaultdict(set)
         for si, ri, nn in zip(e.get("site_id", []), e.get("reading_id", []), e.get("narrator", [])):
@@ -1143,6 +1178,9 @@ def run_set(labelset: str, half: str, cp: Corpus, tw: TextWorld | None, chains_c
     d = Data(labelset, half, cp, cases)
     v = between(d)
     res: dict = {"labelset": labelset, "half": half, "verdicts_between": int(len(v))}
+    if cp.sayings:
+        res["theme_only"] = len(d.unplaced)
+        res["placed"] = len(d.linked)
     tabs: dict[str, pd.DataFrame] = {}
     t1t, res["T1"] = t1(d, cp.con, chains_cache)
     tabs["t1"] = t1t
@@ -1150,11 +1188,17 @@ def run_set(labelset: str, half: str, cp: Corpus, tw: TextWorld | None, chains_c
     tabs["t3"] = base
     res["T3"] = t3(d, base)
     res["T3"]["variants"] = variants_t3(d, v, base)
-    t2t, res["T2"] = t2(d, v)
+    # Keep the carrier sample intact. Only the prominence covariates change in T2.
+    if cp.sayings:
+        d.linked.update(d.unplaced)
+        d.links["group_id"] = d.links.group_id.fillna(d.links.theme_id)
+    t2t, res["T2"] = t2(d, between(d) if cp.sayings else v)
     tabs["t2"] = t2t
     tabs["t2_scored"] = pd.DataFrame(res["T2"]["scored"].pop("cases", []))
     res["T2"]["variants"] = {k: {x: y for x, y in t2_scored(d, o).items() if x != "cases"}
                              for k, o in (("extra", Opt(extra=True)), ("raw_chains", Opt(raw=True)))}
+    if cp.sayings:
+        d.linked -= d.unplaced
     if tw is not None:
         t4t, res["T4"] = t4(d, tw)
         tabs["t4"] = t4t
@@ -1189,9 +1233,9 @@ def clean(x):
     return x
 
 
-def run(half: str, sets: list[str] | None = None, cases=None, t6_too: bool = True) -> dict:
+def run(half: str, sets: list[str] | None = None, cases=None, t6_too: bool = True, *, sayings=False) -> dict:
     sets = sets or C.labelsets()
-    cp = Corpus()
+    cp = Corpus(sayings=sayings)
     groups = set()
     for s in sets:
         lk = L.read(s)
@@ -1203,14 +1247,18 @@ def run(half: str, sets: list[str] | None = None, cases=None, t6_too: bool = Tru
         vd = C.read("verdicts", s)
         cw = set(vd.loc[vd["concerns_words"].fillna(False).astype(bool), "case_id"])
         groups |= set(lk.loc[lk["case_id"].isin(cw), "group_id"].astype(int))
-    tw = TextWorld(groups)
+    tw = TextWorld(groups, cp.keys if sayings else None)
     chains_cache: dict = {}
     out = {"half": half, "sets": {}, "headline": C.cfg().get("headline_labelset", "final")}
     od = out_dir(half if cases is None else f"{half}_subset")
+    if sayings:
+        od = out_dir("sayings/" + half)
     for s in sets:
         res, tabs = run_set(s, half, cp, tw, chains_cache, cases, gates=(half == DEV))
         out["sets"][s] = res
         for k, t in tabs.items():
+            if sayings and "group_id" in t:
+                t["cluster_id"] = t.pop("group_id").map({v: k for k, v in cp.keys.items()})
             t.assign(labelset=s).to_parquet(od / f"{k}_{s}.parquet", index=False)
     if t6_too:
         out["T6"] = t6()

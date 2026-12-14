@@ -65,6 +65,7 @@ def write() -> str:
       "is tested as it is stated — a relative claim as relative. **A failed claim is reported with what breaks it, "
       "never as the critic being wrong**: a route in a later book, a misresolved name and a route the critic did "
       "not accept are different findings and are kept apart.\n")
+    w(comparison())
     # ---- 1. survey
     w("## 1. The survey: what the authors write after the matn\n")
     w("For every book whose author comments, the most frequent 3–5 token n-grams in the text after `matn_end` "
@@ -455,3 +456,51 @@ def fig7(taf, words) -> None:
     for ext in ("png", "svg"):
         fig.savefig(paths.FIGURES_DIR / f"fig7_critics.{ext}", dpi=160)
     plt.close(fig)
+
+
+def comparison():
+    """Re-use the registered denominators, including all claims for attribution."""
+    from itibar.critics import tirmidhi_class
+
+    def rates(folder):
+        def read(name):
+            return pd.read_parquet(paths.OUT_DIR / folder / f"{name}.parquet")
+
+        def rate(s):
+            n = s.count()
+            return f"{int(s.sum()):,}/{n:,} ({s.mean():.1%})" if n else "–"
+
+        t = read("tafarrud")
+        tested = t[t.status.isin(["holds", "fails"])]
+        out = {"Tafarrud, all": rate(tested.status.eq("holds"))}
+        for name, rows in tested.groupby("critic_of_claim"):
+            out[name] = rate(rows.status.eq("holds"))
+        for name, rows in t[t.status.eq("fails")].groupby("break_kind"):
+            out[f"Breaks • {name}"] = f"{len(rows):,}"
+        gh = read("gharib")
+        out["Absolute gharīb, κ = 1"] = rate(gh.absolute_holds.dropna().astype(bool))
+        out["Relative gharīb, one student"] = rate(gh.relative_holds.dropna().astype(bool))
+        attr = read("attribution")
+        out["Ṣaḥīḥ teacher found, all claims"] = rate(attr.attr_status.eq("teacher_found"))
+        out["Attributions without placement"] = f"{attr.attr_status.eq('no_group').sum():,}"
+        words = read("words")
+        tw = words[words.family.eq("tirmidhi_verdict")]
+        for name, rows in tw.groupby(tw.grade.map(tirmidhi_class)):
+            for th in ("all", "above_matruk", "saduq_up", "thiqa_up"):
+                k = rows["kappa_" + th].dropna()
+                out[f"{name} • {th}, κ = 1"] = rate(k.eq(1))
+            for col in ("group_recorded", "group_v2_ibn_hajar_classical", "group_v2_ibn_hajar_source"):
+                grades = rows[col].dropna()
+                out[f"{name} • {col.removeprefix('group_')} (0 / 1 / 2+)"] = (
+                    f"{grades.eq(0).sum()} / {grades.eq(1).sum()} / {grades.ge(2).sum()}")
+        return out
+
+    a, b = rates("critics"), rates("sayings")
+    return "\n".join(["## Claims about a saying", "",
+        "Read the right column for a claim about this hadith. Relative gharīb uses the companion’s report. "
+        "A record must identify a unique placed saying, and a unique report for the relative test. "
+        "Rates use testable cases except for the all-claims attribution measure. The recorded saying code "
+        "is the minimum chain code (D85). The original theme analyses and figure follow. "
+        "«وفي الباب» still searches the theme and siblings. Al-Ḥākim’s conditions still concern chains.", "",
+        "| Test | Theme | Saying or relative report |", "|---|---:|---:|",
+        *(f"| {k} | {a.get(k, '–')} | {b.get(k, '–')} |" for k in dict.fromkeys([*a, *b])), ""])

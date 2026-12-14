@@ -10,7 +10,8 @@ called *i'tibar*, to see whether it reached the books through many independent l
 a single person. They did this by hand, one report at a time.
 
 itibar does it for the whole corpus: 715,790 narrations with 577,024 recorded chains through
-49,844 narrators. For each of the 20,745 reports it merges every chain into one graph and measures it:
+49,844 narrators. It groups the words into **43,243 sayings** within 20,745 themes.
+For each saying it merges the chains carrying that text into one graph and measures it.
 
 - **Independent routes (κ).** How many lines of transmission share no narrator at all, computed
   exactly as a minimum vertex cut (Menger's theorem). It is recomputed at each level of the
@@ -21,8 +22,7 @@ itibar does it for the whole corpus: 715,790 narrations with 577,024 recorded ch
   step written out.
 
 The machinery issues no verdicts of its own and uses no machine learning. Every number traces to
-the source data. The whole corpus runs in about 25 seconds on a laptop, deterministically, from
-open data.
+the source data. The corpus inputs and rules are open.
 
 ### Checked against the classical scholars
 
@@ -37,15 +37,20 @@ The gold set holds 22 structural cases like this from the classical literature: 
 classical works trace through specific narrators, and *mutawatir* reports carried by ten or more
 companions; 22 more test the corroborated grade, the number class, the classical lists, the rules
 on tadlīs, the unnamed companion and narrators whose standing depends on the link; 8 more are the critics' own claims
-quoted from the texts quoted from the texts (al-Ṭabarānī's tafarrud, al-Tirmidhī's ḥasan gharīb, ḥasan ṣaḥīḥ and «وفي الباب», al-Ḥākim's
+quoted from the texts (al-Ṭabarānī's tafarrud, al-Tirmidhī's ḥasan gharīb, ḥasan ṣaḥīḥ and «وفي الباب», al-Ḥākim's
 «على شرط» and al-Dhahabī's correction of it); 5 more check the network over time, two of them against a dispute in
 Western scholarship. The test suite asserts every one, the narrow cases down to the exact narrators.
 
 ### What it finds
 
-Of the 20,282 reports with chains, 55% pass through a single person somewhere on every route
-(κ = 1). 511 have ten or more fully independent routes; keeping only narrators rated *thiqa*
-(trustworthy), 49 still do. Full results are [below](#results-at-a-glance-full-corpus).
+**In wording**, 28,456 of 43,066 sayings with chains (66.1%) pass through a single person (κ = 1).
+214 have ten or more independent routes, including 10 with only trustworthy narrators.
+**In meaning**, the corresponding counts are 11,224 of 20,282 themes (55.3%), 511 and 49.
+
+D134 builds clusters from words alone. A split can leave routes out, so use the saying as a
+working floor for a particular wording and its theme as a ceiling. These are practical bounds
+within the recorded material. A mistaken merge can still mix texts. The denominators differ
+because a theme can contain many sayings. [Full counts](#results-at-a-glance-full-corpus).
 
 Corroboration, the classical number class and the corpus checks of the mutawātir lists and the common
 links are in; PR 5 made the corroborated grade follow the classical rules more exactly (attested
@@ -70,7 +75,7 @@ end products are an open dataset, a paper, and a queryable site.
 
 ## Technical summary
 
-Corpus-scale isnad-bundle analysis. For every report (meaning group) in a 715,790-hadith corpus,
+Corpus-scale isnad-bundle analysis. For every saying, companion report and theme in a 715,790-hadith corpus,
 itibar overlays every chain into one graph from the Prophet to the books — the *isnad bundle* —
 and computes its structure (width by generation, vertex connectivity at narrator-grade
 thresholds, cut vertices, single strands, partial and common links, continuity), a mechanically
@@ -129,13 +134,15 @@ DECISIONS D97–D105, D122).
   transmission, his main teachers and students, and what the critics said about him.
 * **The glossary** defines every term the site uses, in plain English with the Arabic and its source; every
   term on a page shows its definition on hover or tap.
-* **English.** Titles, texts, names, places and book titles in English come from `translations/` (D102), always
-  beside the Arabic and labelled as machine translation; human translations from HadeethEnc.com take precedence
-  where they match a report (D101). Every report and narrator on the
-  site is translated (D122): each row records the model that made it; the items the translators were unsure of are
-  listed in `translations/unsure.jsonl`, and two second-pass samples in `translations/checks.parquet`. If the
-  source changes, `make translate-pending` lists what is missing or stale and `make translate-import` adds it
-  (`make translate` is an optional API path).
+* **English.** A saying can use a HadeethEnc match of its own or an existing translation
+  of its exact Arabic opening. Otherwise the reader sees Arabic alone. 1,438 sayings match
+  HadeethEnc. 39,409 saying openings have no machine translation (38,796 distinct strings).
+  The separate translation queue is `out/sayings/missing_openings.parquet`. No translations were commissioned.
+* **Links.** `/reports/<gid>/` lists sayings by chain count, their companions, κ in meaning and unplaced chains.
+  A lone saying also appears there. `/reports/<gid>/<anchor>/` identifies `c<gid>-<anchor>`.
+  “Read the full text” uses the version carrying the best single chain, starting at the companion’s narrative.
+  Book references use the source’s own hadith-kg numbering. The published revision remains pinned
+  until the next site release. The screenshots below show the earlier theme reader.
 
 | Report 319 at a glance | The tree, trustworthy narrators only, independent lines drawn | Why this grade (a corroborated chain) |
 |---|---|---|
@@ -168,6 +175,16 @@ declares its display columns as `{field, title, arabic}` entries. Publish the ne
 `make publish-sections SECTION_REVISION=<new dataset SHA>` to let the already deployed reader
 show additional sections against that immutable release. See the [reading-layer brief](docs/prompts/site-ux.md)
 and [DECISIONS](DECISIONS.md#site).
+
+## Rebuilding the saying layer
+
+After `make bundles text`, run `make sayings saying-english verdicts lists gold`.
+The English step matches the committed HadeethEnc data locally. With PR 27 and the existing
+ʿilal and wording outputs present, `make saying-ilal` regenerates the post hoc comparisons.
+None of these targets runs the full network. `make ci` exercises the pipeline on a sample.
+Its text frequencies differ from the corpus, so `make gold-membership` freezes only gold chain
+assignments from the full run. CI recomputes every assertion and separately compares the sample
+builder’s assignments with its own network units.
 
 ## Reproduce from scratch
 
@@ -1326,6 +1343,9 @@ A case states what each method concludes and why they part. It gives no verdict 
 
 | file | content |
 |---|---|
+| `out/sayings/records.parquet` | one row per saying (C) or companion report (R), keyed by `unit_id`, with structure and grade receipts. `recorded_grade` is the lowest recorded chain code in that unit (D85). |
+| `out/sayings/{chains,nodes,edges}.parquet` | join on `unit_id`. `cluster_id` connects C and R, `group_id` identifies the theme. |
+| `out/sayings/unplaced.parquet` | chains with no C assignment, by theme (absent means zero) |
 | `out/records.parquet` | one row per meaning group (20,745; `status = no_chains` for the 463 without chains); `kappa_node_θ` keeps each trust threshold's count under the node rule of structure version 5 (D123; not in the site's record JSON) |
 | `out/chains.parquet` | one row per chain: flags, chain grade, weakest link, max_rank comparison, v2 verdicts per ruleset |
 | `out/bundles/nodes`, `out/bundles/edges` | the bundle graphs, Hive-partitioned by `bucket` (nodes carry `in_bypass`) |
@@ -1449,6 +1469,50 @@ A case states what each method concludes and why they part. It gives no verdict 
   untouched; no verdict words (receipts v1 and v2 included).
 
 ## Results at a glance (full corpus)
+
+The original group files and historical studies below measure themes. The new structural
+records use the same builder at all three levels. The 577,020 grouped chains include 563,600
+placed in a saying and 13,420 retained only at theme level. The 76,091 companion reports
+include 74,026 with assigned chains.
+
+| Measure | In meaning (theme) | In wording (saying) |
+|---|---:|---:|
+| Units / with chains | 20,745 / 20,282 | 43,243 / 43,066 |
+| κ = 0 among units with chains | 2,874 | 6,853 |
+| κ = 1 | 11,224 | 28,456 |
+| κ = 2–4 | 4,510 | 6,425 |
+| κ = 5–9 | 1,163 | 1,118 |
+| κ ≥ 10, everyone | 511 | 214 |
+| κ ≥ 10, above matrūk | 361 | 128 |
+| κ ≥ 10, ṣadūq and above | 99 | 26 |
+| κ ≥ 10, thiqa and above | 49 | 10 |
+| κ_lower ≥ 10, everyone / thiqa | 457 / 44 | 187 / 8 |
+| κ_lower below κ / years alone lower κ | 2,447 / 734 | 3,882 / 1,230 |
+| Gharīb muṭlaq / nisbī | 10,449 / 775 | 26,891 / 1,565 |
+| ʿAzīz / mashhūr | 2,691 / 2,982 | 4,150 / 3,393 |
+| In Ṣaḥīḥayn / sound routes / ḥuffāẓ / all three | 2,690 / 1,333 / 1,195 / 618 | 4,532 / 1,174 / 1,365 / 501 |
+| Upgrades | 2,312 | 3,383 |
+| Shāhid / complete mutābaʿa / partial / waṣl | 1,343 / 569 / 297 / 103 | 1,761 / 912 / 530 / 180 |
+| v1 agreement, classical / source map | 72.67% / 83.87% | 80.13% / 91.75% |
+| v2 Ibn Ḥajar agreement | 71.53% / 76.55% | 78.85% / 85.55% |
+| v2 Ibn al-Ṣalāḥ agreement | 72.75% / 75.73% | 81.07% / 84.93% |
+| Source template agreement | 86.55% | 97.02% |
+| Tafarrud holds, testable | 61.2% | 68.4% |
+| Absolute / relative gharīb holds | 24.4% / 29.1% | 38.3% / 38.4% (relative by companion) |
+| Ṣaḥīḥ teacher identified | 54.2% | 50.7% |
+| Al-Kattānī / al-Suyūṭī reaching ten | 71 / 46 | 33 / 22 |
+
+The 214 sayings belong to 191 themes. PR 27 used dated chains and node filtering.
+Of the original 511 and 49 themes, 187 and 16 respectively contain a qualifying PR 27
+cluster. The table counts individual sayings on all assigned chains under D123.
+Grade agreement compares with the source’s editorial theme code on the left and the
+within-unit D85 minimum on the right. The change therefore includes a change of comparator.
+Only another companion in the same saying supplies a default shāhid. A mutābaʿa stays in
+the companion’s report. Allowing a shāhid from the parent theme changes 9,433 saying grades
+(`code_v2_alt_group`). See [verdicts](reports/verdicts.md), [lists](reports/lists.md)
+and [ʿilal](reports/ilal.md#saying-level-comparison-post-hoc) for paired results.
+
+### Historical theme results
 
 ![κ across 20,282 meaning groups by narrator-grade threshold, and the share of groups by κ](figures/fig1_kappa.png)
 

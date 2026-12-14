@@ -70,7 +70,7 @@
   <li class=link-prophet>the Prophet</li>
   {% for p in chain.people %}<li{% if p.node in weak %} class=weak{% endif %}>{{ p.html }} {% if p.role == 'book' %}<span class="badge compiler">compiler</span>{% elif p.role != 'gap' %}{{ rating(p.level, p.label) }}{% endif %}{% if p.node in weak %} <span class=weak-mark>weak point</span>{% endif %}</li>
   {% endfor %}
-  <li class=link-book>{{ chain.book }}{% if chain.number %} <span class=quiet>no. {{ chain.number }}</span>{% endif %}</li>
+  <li class=link-book>{{ chain.book }}{% if chain.number %} <span class=quiet>hadith-kg no. {{ chain.number }}</span>{% endif %}</li>
 </ol>
 {% endmacro %}
 {% macro classical_case(case) %}
@@ -92,6 +92,6 @@
 <li class="result">
   <h3><a href="{{ root }}reports/{{ c.gid }}/">{% if c.title %}{{ c.title }}{% else %}<span lang="ar" dir="rtl">{{ c.opening or ('Report ' ~ c.gid) }}</span>{% endif %}</a></h3>
   {% if c.title and c.opening %}<p class="ar" lang="ar" dir="rtl">{{ c.opening[:160] }}{% if c.opening|length > 160 %}…{% endif %}</p>{% endif %}
-  <p class="meta">{% if c.number %}<span>no. <b>{{ c.number }}</b></span>{% endif %}<span><b>{{ c.k or 0 }}</b> {{ 'independent line' if c.k == 1 else 'independent lines' }}</span>{% if c.grade %}<span>best chain <b>{{ c.grade }}</b> by the classical rules</span>{% endif %}{% if c.chains %}<span>{{ number(c.chains) }} chains</span>{% endif %}</p>
+  <p class="meta">{% if c.number %}<span>hadith-kg no. <b>{{ c.number }}</b></span>{% endif %}<span><b>{{ c.k or 0 }}</b> {{ 'independent line' if c.k == 1 else 'independent lines' }}</span>{% if c.grade %}<span>best chain <b>{{ c.grade }}</b> by the classical rules</span>{% endif %}{% if c.chains %}<span>{{ number(c.chains) }} chains</span>{% endif %}</p>
 </li>
 {% endmacro %}

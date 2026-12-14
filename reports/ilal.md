@@ -576,3 +576,473 @@ T3 has 1,006 cases against 1,007, T4(b) is 14.0% against 15.9% (two of 107 phras
 and the Claude T1 base differs by one. Rebuilt shared inputs, particularly the
 supplemental chains and identity layer, are the likely cause. All conclusions and
 pass/fail results are unchanged. The [committed tables](ilal/tests/) remain the record.
+
+## Saying-level comparison (post hoc)
+
+The registered columns below come from the committed tables. T1 originally used a companion bundle where possible. Here every placed case uses the linked version’s C unit, with k = 2 oral links and partial links from PR 27. T2 counts distinct sayings for each pivot, student and teacher. The carrier labels and sample are unchanged. T3 attaches chapter flags by saying. The source assigns topic leaves only to themes, so each saying inherits its parent’s leaves. T4 searches only that cluster’s versions and reading sites. T5(b) pairs the same saying and pivot. Unplaced cases remain in the registered analysis and are counted separately. The reproduction note above also applies to this comparison.
+
+The cells give percentages with 95% intervals where available. Differences are in percentage points. The original split keys, label sets, margins and sample floors stand.
+
+### Held Out
+
+| Labels | Placed cases | Theme only |
+|---|---:|---:|
+| final | 3437 | 5 |
+| claude | 3418 | 6 |
+| codex | 3448 | 5 |
+
+| Prediction | Registered | Saying | Conclusion |
+|---|---|---|---|
+| T1 Juynboll | not met | not met | The conclusion holds. |
+| T1 Özkan | met | met | The conclusion holds. |
+| T1 Juynboll (variant) | met | met | The conclusion holds. |
+| T2 later rules | not met | not met | The conclusion holds. |
+| T2 early critics | unclear | unclear | The conclusion holds. |
+| T3 S | unclear | unclear | The conclusion holds. |
+| T3 R | met | met | The conclusion holds. |
+| T3 C | not met | not met | The conclusion holds. |
+| T4 C | not met | not met | The conclusion holds. |
+| T4 S | not met | unclear | The score changes to unclear. |
+| T5c S | too few | too few | The conclusion holds. |
+| T5c R | too few | too few | The conclusion holds. |
+| T5c C | too few | too few | The conclusion holds. |
+
+| Final labels | Registered | Saying |
+|---|---:|---:|
+| T1 base, no common link | 359 | 211 |
+| T1 base, exact | 7.8% [6.6%, 9.0%] (n=2778) | 8.3% [7.1%, 9.6%] (n=2922) |
+| T1 base, partial | 74.5% [72.4%, 76.5%] (n=2778) | 53.3% [50.8%, 55.6%] (n=2922) |
+| T1 base, one off student | 2.8% [2.2%, 3.5%] (n=2778) | 4.6% [3.8%, 5.5%] (n=2922) |
+| T1 base, one off teacher | 1.6% [1.1%, 2.1%] (n=2778) | 2.3% [1.7%, 2.9%] (n=2922) |
+| T1 base, above | 1.3% [0.9%, 1.8%] (n=2778) | 1.9% [1.4%, 2.5%] (n=2922) |
+| T1 base, below | 7.9% [6.8%, 9.1%] (n=2778) | 12.6% [11.2%, 14.0%] (n=2922) |
+| T1 base, elsewhere | 4.1% [3.3%, 5.0%] (n=2778) | 17.1% [15.0%, 19.4%] (n=2922) |
+| T1 base, exact or partial | 82.3% [80.6%, 83.9%] (n=2778) | 61.6% [59.2%, 63.8%] (n=2922) |
+| T1 base, below among near | 78.8% [74.3%, 83.0%] (n=377) | 80.4% [76.9%, 83.6%] (n=624) |
+| T1 full, no common link | 289 | 171 |
+| T1 full, exact | 8.1% [7.0%, 9.3%] (n=2848) | 8.7% [7.5%, 9.9%] (n=2962) |
+| T1 full, partial | 73.8% [72.0%, 75.7%] (n=2848) | 52.5% [50.3%, 54.8%] (n=2962) |
+| T1 full, one off student | 2.8% [2.3%, 3.5%] (n=2848) | 4.9% [4.1%, 5.8%] (n=2962) |
+| T1 full, one off teacher | 1.7% [1.2%, 2.2%] (n=2848) | 2.5% [1.9%, 3.2%] (n=2962) |
+| T1 full, above | 1.4% [1.0%, 1.9%] (n=2848) | 2.2% [1.7%, 2.8%] (n=2962) |
+| T1 full, below | 7.9% [6.9%, 9.1%] (n=2848) | 12.7% [11.3%, 14.0%] (n=2962) |
+| T1 full, elsewhere | 4.1% [3.4%, 5.0%] (n=2848) | 16.4% [14.4%, 18.6%] (n=2962) |
+| T1 full, exact or partial | 82.0% [80.4%, 83.6%] (n=2848) | 61.2% [58.9%, 63.5%] (n=2962) |
+| T1 full, below among near | 77.5% [73.0%, 81.7%] (n=396) | 78.7% [74.9%, 82.2%] (n=662) |
+| T2 special student | 74.4% [72.4%, 76.4%] (n=2285) | 74.8% [72.7%, 76.8%] (n=2296) |
+| T2 unfamiliar route | 68.8% [63.1%, 74.4%] (n=382) | 66.0% [60.2%, 71.6%] (n=424) |
+| T2 special student difference | 9.2% [2.2%, 15.3%] (n=479) | 8.9% [1.9%, 15.1%] (n=478) |
+| T2 cross-validation accuracy | 75.7% | 75.5% |
+| T2 residual | 28.8% [26.8%, 30.9%] (n=3311) | 28.4% [26.4%, 30.5%] (n=3311) |
+| T3 excess | -0.6% [-3.7%, 2.7%] (n=280) | -0.6% [-3.8%, 2.6%] (n=279) |
+| T3 beyond placebo | -0.3% [-2.8%, 2.1%] (n=901) | -0.3% [-2.8%, 2.3%] (n=899) |
+| T3 agree majority | 86.0% [82.7%, 89.0%] (n=421) | 86.0% [82.5%, 88.8%] (n=420) |
+| T3 firm minus leaning | 3.4% [-2.1%, 8.9%] (n=131) | 3.4% [-2.5%, 9.3%] (n=131) |
+| T3 chapter law / law, excess | 1.0% [-3.5%, 6.3%] (n=143) | 0.9% [-4.0%, 6.3%] (n=143) |
+| T3 chapter law / rest, excess | -2.1% [-6.0%, 2.2%] (n=137) | -2.0% [-6.2%, 2.3%] (n=136) |
+| T3 chapter law narrow / law, excess | 2.4% [-4.4%, 13.5%] (n=18) | 2.4% [-4.9%, 10.8%] (n=18) |
+| T3 chapter law narrow / rest, excess | -0.8% [-4.1%, 2.8%] (n=262) | -0.8% [-4.3%, 2.7%] (n=261) |
+| T4 phrases found | 111/276 | 92/275 |
+| T4 verdicts found | 92/179 | 78/178 |
+| T4(a) hit | 100.0% [100.0%, 100.0%] (n=109) | 98.9% [96.2%, 100.0%] (n=88) |
+| T4(a) placebo | 100.0% [100.0%, 100.0%] (n=109) | 98.1% [95.2%, 100.0%] (n=88) |
+| T4(a) above placebo | 0.0% [0.0%, 0.0%] (n=109) | 0.8% [-0.7%, 3.2%] (n=88) |
+| T4(b) hit | 15.9% [7.6%, 25.2%] (n=107) | 12.5% [2.8%, 24.7%] (n=80) |
+| T4(b) placebo | 7.0% [4.1%, 10.5%] (n=107) | 10.1% [3.9%, 17.4%] (n=80) |
+| T4(b) above placebo | 8.9% [0.5%, 18.7%] (n=107) | 2.4% [-6.0%, 12.0%] (n=80) |
+| T4(c) hit | 37.6% [27.0%, 49.6%] (n=109) | 32.6% [22.5%, 44.7%] (n=89) |
+| T4(c) placebo | 16.9% [12.3%, 21.9%] (n=109) | 13.8% [8.7%, 20.2%] (n=89) |
+| T4(c) above placebo | 20.7% [11.3%, 31.6%] (n=109) | 18.8% [9.4%, 29.9%] (n=89) |
+| T4(d) hit | 0.0% | 0.0% |
+| T4 pass bar | not met | not met |
+| T5(b) all | 72.7% (n=139) | 73.6% (n=106) |
+| T5(b) daraqutni ilal/daraqutni vs daraqutni tatabbu/daraqutni | 40.0% (n=5) | 25.0% (n=4) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu hatim | 78.1% (n=73) | 78.9% (n=57) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu zura | 68.4% (n=38) | 67.9% (n=28) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/bukhari | 81.8% (n=11) | 77.8% (n=9) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/tirmidhi | 0.0% (n=1) | – |
+| T5(b) daraqutni tatabbu/daraqutni vs ibn abi hatim/abu hatim | 0.0% (n=1) | – |
+| T5(b) daraqutni tatabbu/daraqutni vs ibn abi hatim/abu zura | 0.0% (n=2) | 0.0% (n=1) |
+| T5(b) daraqutni tatabbu/daraqutni vs tirmidhi kabir/tirmidhi | 0.0% (n=1) | 0.0% (n=1) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/bukhari | 100.0% (n=3) | 100.0% (n=2) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/tirmidhi | 100.0% (n=2) | 100.0% (n=2) |
+| T5(b) ibn abi hatim/abu zura vs tirmidhi kabir/bukhari | 100.0% (n=1) | 100.0% (n=1) |
+| T5(b) ibn abi hatim/abu zura vs tirmidhi kabir/tirmidhi | 100.0% (n=1) | 100.0% (n=1) |
+
+<details><summary>Claude labels</summary>
+
+
+| Claude labels | Registered | Saying |
+|---|---:|---:|
+| T1 base, no common link | 351 | 210 |
+| T1 base, exact | 6.9% [5.8%, 8.1%] (n=2854) | 7.5% [6.4%, 8.6%] (n=2991) |
+| T1 base, partial | 75.3% [73.4%, 77.1%] (n=2854) | 53.9% [51.8%, 56.2%] (n=2991) |
+| T1 base, one off student | 2.5% [1.9%, 3.1%] (n=2854) | 4.4% [3.6%, 5.3%] (n=2991) |
+| T1 base, one off teacher | 1.4% [1.0%, 1.9%] (n=2854) | 2.3% [1.7%, 2.8%] (n=2991) |
+| T1 base, above | 1.1% [0.7%, 1.6%] (n=2854) | 1.7% [1.3%, 2.3%] (n=2991) |
+| T1 base, below | 8.3% [7.2%, 9.5%] (n=2854) | 13.3% [12.1%, 14.8%] (n=2991) |
+| T1 base, elsewhere | 4.4% [3.5%, 5.3%] (n=2854) | 16.9% [14.8%, 19.1%] (n=2991) |
+| T1 base, exact or partial | 82.2% [80.5%, 83.8%] (n=2854) | 61.4% [59.2%, 63.6%] (n=2991) |
+| T1 base, below among near | 80.9% [76.5%, 85.0%] (n=382) | 81.5% [78.0%, 84.7%] (n=649) |
+| T1 full, no common link | 281 | 169 |
+| T1 full, exact | 7.2% [6.2%, 8.3%] (n=2924) | 7.8% [6.7%, 9.0%] (n=3032) |
+| T1 full, partial | 74.7% [72.8%, 76.4%] (n=2924) | 53.2% [50.9%, 55.4%] (n=3032) |
+| T1 full, one off student | 2.5% [2.0%, 3.2%] (n=2924) | 4.6% [3.8%, 5.4%] (n=3032) |
+| T1 full, one off teacher | 1.5% [1.1%, 2.1%] (n=2924) | 2.4% [1.9%, 3.1%] (n=3032) |
+| T1 full, above | 1.3% [0.9%, 1.8%] (n=2924) | 2.2% [1.6%, 2.7%] (n=3032) |
+| T1 full, below | 8.4% [7.4%, 9.5%] (n=2924) | 13.3% [12.0%, 14.6%] (n=3032) |
+| T1 full, elsewhere | 4.4% [3.6%, 5.1%] (n=2924) | 16.5% [14.4%, 18.7%] (n=3032) |
+| T1 full, exact or partial | 81.9% [80.3%, 83.3%] (n=2924) | 61.0% [58.7%, 63.2%] (n=3032) |
+| T1 full, below among near | 79.4% [75.3%, 83.6%] (n=402) | 79.5% [76.2%, 82.7%] (n=683) |
+| T2 special student | 74.0% [71.9%, 76.1%] (n=2363) | 74.6% [72.5%, 76.7%] (n=2374) |
+| T2 unfamiliar route | 70.2% [65.4%, 75.4%] (n=410) | 68.4% [63.4%, 73.5%] (n=450) |
+| T2 special student difference | 7.8% [1.4%, 14.5%] (n=365) | 8.4% [1.9%, 15.0%] (n=365) |
+| T2 cross-validation accuracy | 77.2% | 76.5% |
+| T2 residual | 25.0% [23.0%, 27.0%] (n=3258) | 24.7% [22.7%, 26.6%] (n=3258) |
+| T3 excess | -0.6% [-4.0%, 2.8%] (n=274) | -0.6% [-4.0%, 3.1%] (n=273) |
+| T3 beyond placebo | 0.5% [-1.9%, 2.8%] (n=925) | 0.6% [-1.8%, 3.0%] (n=924) |
+| T3 agree majority | 85.6% [82.3%, 88.5%] (n=443) | 85.6% [82.5%, 88.5%] (n=443) |
+| T3 firm minus leaning | 4.2% [-1.7%, 9.8%] (n=142) | 4.3% [-1.4%, 10.1%] (n=142) |
+| T3 chapter law / law, excess | 2.1% [-2.4%, 7.2%] (n=140) | 2.1% [-2.7%, 7.3%] (n=140) |
+| T3 chapter law / rest, excess | -3.4% [-8.0%, 1.1%] (n=134) | -3.4% [-7.8%, 1.5%] (n=133) |
+| T3 chapter law narrow / law, excess | 1.8% [-7.9%, 12.6%] (n=18) | 1.8% [-7.6%, 10.1%] (n=18) |
+| T3 chapter law narrow / rest, excess | -0.7% [-4.3%, 3.1%] (n=256) | -0.6% [-4.3%, 3.3%] (n=255) |
+| T4 phrases found | 53/136 | 44/135 |
+| T4 verdicts found | 50/131 | 41/130 |
+| T4(a) hit | 98.0% [93.8%, 100.0%] (n=51) | 92.9% [83.3%, 100.0%] (n=42) |
+| T4(a) placebo | 98.0% [93.8%, 100.0%] (n=51) | 94.5% [87.1%, 100.0%] (n=42) |
+| T4(a) above placebo | 0.0% [0.0%, 0.0%] (n=51) | -1.7% [-5.4%, 0.0%] (n=42) |
+| T4(b) hit | 6.4% [0.0%, 14.9%] (n=47) | 2.9% [0.0%, 10.0%] (n=34) |
+| T4(b) placebo | 5.5% [2.6%, 8.7%] (n=47) | 8.2% [2.4%, 15.3%] (n=34) |
+| T4(b) above placebo | 0.9% [-5.6%, 9.1%] (n=47) | -5.3% [-10.3%, -1.4%] (n=34) |
+| T4(c) hit | 29.4% [16.7%, 42.0%] (n=51) | 19.0% [7.7%, 30.8%] (n=42) |
+| T4(c) placebo | 19.6% [13.2%, 26.7%] (n=51) | 13.8% [8.2%, 20.7%] (n=42) |
+| T4(c) above placebo | 9.8% [-1.5%, 20.4%] (n=51) | 5.2% [-5.0%, 15.4%] (n=42) |
+| T4(d) hit | 0.0% | 0.0% |
+| T4 pass bar | not met | not met |
+| T5(b) all | 74.6% (n=130) | 74.0% (n=96) |
+| T5(b) daraqutni ilal/daraqutni vs daraqutni tatabbu/daraqutni | 40.0% (n=5) | 33.3% (n=3) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu hatim | 79.7% (n=64) | 77.1% (n=48) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu zura | 74.4% (n=39) | 74.1% (n=27) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/bukhari | 87.5% (n=8) | 87.5% (n=8) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/tirmidhi | 100.0% (n=1) | – |
+| T5(b) daraqutni tatabbu/daraqutni vs ibn abi hatim/abu hatim | 0.0% (n=1) | – |
+| T5(b) daraqutni tatabbu/daraqutni vs ibn abi hatim/abu zura | 0.0% (n=2) | 0.0% (n=1) |
+| T5(b) daraqutni tatabbu/daraqutni vs tirmidhi kabir/bukhari | 100.0% (n=1) | 100.0% (n=1) |
+| T5(b) daraqutni tatabbu/daraqutni vs tirmidhi kabir/tirmidhi | 0.0% (n=1) | 0.0% (n=1) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/bukhari | 100.0% (n=3) | 100.0% (n=2) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/tirmidhi | 66.7% (n=3) | 66.7% (n=3) |
+| T5(b) ibn abi hatim/abu zura vs tirmidhi kabir/bukhari | 0.0% (n=1) | 0.0% (n=1) |
+| T5(b) ibn abi hatim/abu zura vs tirmidhi kabir/tirmidhi | 100.0% (n=1) | 100.0% (n=1) |
+
+</details>
+
+<details><summary>Codex labels</summary>
+
+
+| Codex labels | Registered | Saying |
+|---|---:|---:|
+| T1 base, no common link | 352 | 200 |
+| T1 base, exact | 7.5% [6.4%, 8.8%] (n=2736) | 7.8% [6.7%, 9.0%] (n=2884) |
+| T1 base, partial | 74.1% [72.1%, 76.1%] (n=2736) | 52.4% [50.0%, 54.8%] (n=2884) |
+| T1 base, one off student | 2.9% [2.3%, 3.6%] (n=2736) | 5.0% [4.1%, 5.8%] (n=2884) |
+| T1 base, one off teacher | 1.5% [1.0%, 2.0%] (n=2736) | 2.4% [1.8%, 3.1%] (n=2884) |
+| T1 base, above | 1.2% [0.9%, 1.7%] (n=2736) | 1.8% [1.3%, 2.4%] (n=2884) |
+| T1 base, below | 7.9% [6.8%, 9.0%] (n=2736) | 12.4% [11.1%, 13.7%] (n=2884) |
+| T1 base, elsewhere | 4.9% [3.9%, 5.8%] (n=2736) | 18.2% [16.0%, 20.6%] (n=2884) |
+| T1 base, exact or partial | 81.6% [80.1%, 83.2%] (n=2736) | 60.2% [58.0%, 62.6%] (n=2884) |
+| T1 base, below among near | 79.9% [75.2%, 84.0%] (n=369) | 80.4% [76.9%, 83.5%] (n=623) |
+| T1 full, no common link | 284 | 161 |
+| T1 full, exact | 7.8% [6.7%, 9.0%] (n=2804) | 8.1% [7.0%, 9.4%] (n=2923) |
+| T1 full, partial | 73.2% [71.3%, 75.0%] (n=2804) | 51.7% [49.6%, 53.9%] (n=2923) |
+| T1 full, one off student | 3.0% [2.4%, 3.7%] (n=2804) | 5.2% [4.3%, 6.1%] (n=2923) |
+| T1 full, one off teacher | 1.6% [1.1%, 2.1%] (n=2804) | 2.6% [1.9%, 3.4%] (n=2923) |
+| T1 full, above | 1.5% [1.1%, 2.1%] (n=2804) | 2.1% [1.6%, 2.7%] (n=2923) |
+| T1 full, below | 7.9% [6.9%, 9.0%] (n=2804) | 12.5% [11.3%, 13.8%] (n=2923) |
+| T1 full, elsewhere | 5.0% [4.1%, 6.0%] (n=2804) | 17.7% [15.6%, 19.9%] (n=2923) |
+| T1 full, exact or partial | 81.0% [79.2%, 82.6%] (n=2804) | 59.9% [57.6%, 62.0%] (n=2923) |
+| T1 full, below among near | 77.8% [72.9%, 82.0%] (n=392) | 79.1% [75.3%, 82.3%] (n=656) |
+| T2 special student | 76.3% [74.2%, 78.3%] (n=2127) | 76.9% [74.8%, 78.8%] (n=2130) |
+| T2 unfamiliar route | 69.5% [63.5%, 74.9%] (n=370) | 67.2% [61.0%, 72.4%] (n=418) |
+| T2 special student difference | 15.9% [9.9%, 22.2%] (n=423) | 14.9% [9.0%, 21.2%] (n=418) |
+| T2 cross-validation accuracy | 76.5% | 76.6% |
+| T2 residual | 28.4% [26.6%, 30.5%] (n=3200) | 27.9% [26.2%, 30.0%] (n=3200) |
+| T3 excess | -0.6% [-3.8%, 2.4%] (n=285) | -0.6% [-3.6%, 2.8%] (n=284) |
+| T3 beyond placebo | -0.5% [-2.8%, 1.8%] (n=892) | -0.5% [-2.7%, 1.8%] (n=891) |
+| T3 agree majority | 84.9% [81.3%, 88.0%] (n=403) | 84.9% [81.4%, 87.8%] (n=403) |
+| T3 firm minus leaning | 1.4% [-4.3%, 6.9%] (n=140) | 1.4% [-4.2%, 7.0%] (n=140) |
+| T3 chapter law / law, excess | 1.5% [-3.4%, 6.6%] (n=145) | 1.5% [-3.0%, 6.7%] (n=145) |
+| T3 chapter law / rest, excess | -2.7% [-6.7%, 1.5%] (n=140) | -2.6% [-6.5%, 1.3%] (n=139) |
+| T3 chapter law narrow / law, excess | -1.0% [-13.8%, 8.2%] (n=18) | -1.0% [-14.4%, 8.2%] (n=18) |
+| T3 chapter law narrow / rest, excess | -0.5% [-3.9%, 2.6%] (n=267) | -0.5% [-3.7%, 2.9%] (n=266) |
+| T4 phrases found | 112/267 | 92/266 |
+| T4 verdicts found | 95/182 | 80/181 |
+| T4(a) hit | 100.0% [100.0%, 100.0%] (n=110) | 100.0% [100.0%, 100.0%] (n=89) |
+| T4(a) placebo | 100.0% [100.0%, 100.0%] (n=110) | 100.0% [100.0%, 100.0%] (n=89) |
+| T4(a) above placebo | 0.0% [0.0%, 0.0%] (n=110) | 0.0% [0.0%, 0.0%] (n=89) |
+| T4(b) hit | 17.6% [9.9%, 25.0%] (n=108) | 16.7% [7.6%, 26.3%] (n=84) |
+| T4(b) placebo | 6.0% [3.0%, 9.7%] (n=108) | 9.0% [5.2%, 13.2%] (n=84) |
+| T4(b) above placebo | 11.6% [4.0%, 18.8%] (n=108) | 7.6% [-1.2%, 17.4%] (n=84) |
+| T4(c) hit | 40.0% [29.2%, 51.5%] (n=110) | 39.3% [27.7%, 51.6%] (n=89) |
+| T4(c) placebo | 15.5% [11.5%, 19.8%] (n=110) | 15.7% [11.1%, 21.7%] (n=89) |
+| T4(c) above placebo | 24.5% [13.5%, 36.5%] (n=110) | 23.6% [12.2%, 35.2%] (n=89) |
+| T4(d) hit | – | – |
+| T4 pass bar | not met | not met |
+| T5(b) all | 74.8% (n=131) | 76.0% (n=96) |
+| T5(b) daraqutni ilal/daraqutni vs daraqutni tatabbu/daraqutni | 40.0% (n=5) | 25.0% (n=4) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu hatim | 83.1% (n=65) | 85.1% (n=47) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu zura | 64.9% (n=37) | 65.4% (n=26) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/bukhari | 80.0% (n=10) | 75.0% (n=8) |
+| T5(b) daraqutni tatabbu/daraqutni vs ibn abi hatim/abu hatim | 66.7% (n=3) | 100.0% (n=2) |
+| T5(b) daraqutni tatabbu/daraqutni vs ibn abi hatim/abu zura | 33.3% (n=3) | 50.0% (n=2) |
+| T5(b) daraqutni tatabbu/daraqutni vs tirmidhi kabir/tirmidhi | 0.0% (n=1) | 0.0% (n=1) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/bukhari | 100.0% (n=3) | 100.0% (n=2) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/tirmidhi | 100.0% (n=2) | 100.0% (n=2) |
+| T5(b) ibn abi hatim/abu zura vs tirmidhi kabir/bukhari | 100.0% (n=1) | 100.0% (n=1) |
+| T5(b) ibn abi hatim/abu zura vs tirmidhi kabir/tirmidhi | 100.0% (n=1) | 100.0% (n=1) |
+
+</details>
+
+### Development
+
+| Labels | Placed cases | Theme only |
+|---|---:|---:|
+| final | 3454 | 2 |
+| claude | 3429 | 2 |
+| codex | 3428 | 2 |
+
+| Prediction | Registered | Saying | Conclusion |
+|---|---|---|---|
+| T1 Juynboll | not met | not met | The conclusion holds. |
+| T1 Özkan | met | met | The conclusion holds. |
+| T1 Juynboll (variant) | met | met | The conclusion holds. |
+| T2 later rules | not met | not met | The conclusion holds. |
+| T2 early critics | unclear | unclear | The conclusion holds. |
+| T3 S | unclear | unclear | The conclusion holds. |
+| T3 R | unclear | unclear | The conclusion holds. |
+| T3 C | not met | not met | The conclusion holds. |
+| T4 C | not met | not met | The conclusion holds. |
+| T4 S | unclear | unclear | The conclusion holds. |
+| T5c S | too few | too few | The conclusion holds. |
+| T5c R | too few | too few | The conclusion holds. |
+| T5c C | too few | too few | The conclusion holds. |
+
+| Final labels | Registered | Saying |
+|---|---:|---:|
+| T1 base, no common link | 329 | 215 |
+| T1 base, exact | 7.9% [6.8%, 9.1%] (n=2837) | 7.4% [6.3%, 8.6%] (n=2949) |
+| T1 base, partial | 72.2% [70.0%, 74.2%] (n=2837) | 53.9% [51.4%, 56.1%] (n=2949) |
+| T1 base, one off student | 3.2% [2.5%, 3.9%] (n=2837) | 4.9% [4.0%, 5.7%] (n=2949) |
+| T1 base, one off teacher | 1.8% [1.3%, 2.3%] (n=2837) | 2.6% [2.1%, 3.3%] (n=2949) |
+| T1 base, above | 1.6% [1.2%, 2.2%] (n=2837) | 2.6% [2.0%, 3.3%] (n=2949) |
+| T1 base, below | 7.7% [6.7%, 8.7%] (n=2837) | 12.1% [10.8%, 13.5%] (n=2949) |
+| T1 base, elsewhere | 5.7% [4.8%, 6.6%] (n=2837) | 16.4% [14.7%, 18.6%] (n=2949) |
+| T1 base, exact or partial | 80.0% [78.4%, 81.8%] (n=2837) | 61.3% [58.8%, 63.5%] (n=2949) |
+| T1 base, below among near | 76.3% [71.7%, 80.5%] (n=405) | 76.3% [72.7%, 79.9%] (n=657) |
+| T1 full, no common link | 275 | 177 |
+| T1 full, exact | 8.0% [6.8%, 9.1%] (n=2891) | 7.7% [6.7%, 8.9%] (n=2987) |
+| T1 full, partial | 71.6% [69.5%, 73.8%] (n=2891) | 53.2% [50.9%, 55.6%] (n=2987) |
+| T1 full, one off student | 3.4% [2.7%, 4.1%] (n=2891) | 5.1% [4.3%, 6.0%] (n=2987) |
+| T1 full, one off teacher | 2.0% [1.5%, 2.6%] (n=2891) | 2.9% [2.3%, 3.6%] (n=2987) |
+| T1 full, above | 1.9% [1.4%, 2.5%] (n=2891) | 2.6% [1.9%, 3.3%] (n=2987) |
+| T1 full, below | 7.6% [6.6%, 8.7%] (n=2891) | 12.4% [11.0%, 13.9%] (n=2987) |
+| T1 full, elsewhere | 5.4% [4.6%, 6.3%] (n=2891) | 16.1% [14.0%, 18.0%] (n=2987) |
+| T1 full, exact or partial | 79.6% [77.8%, 81.3%] (n=2891) | 60.9% [58.7%, 63.3%] (n=2987) |
+| T1 full, below among near | 73.6% [69.1%, 78.0%] (n=432) | 76.2% [72.0%, 79.7%] (n=688) |
+| T2 special student | 73.6% [71.3%, 75.8%] (n=2529) | 73.7% [71.4%, 75.8%] (n=2521) |
+| T2 unfamiliar route | 70.8% [65.9%, 76.1%] (n=463) | 68.5% [63.0%, 74.3%] (n=485) |
+| T2 special student difference | 12.1% [5.8%, 18.5%] (n=471) | 12.7% [6.2%, 19.4%] (n=472) |
+| T2 cross-validation accuracy | 77.1% | 77.3% |
+| T2 residual | 26.6% [25.0%, 28.5%] (n=3588) | 26.9% [25.2%, 28.7%] (n=3588) |
+| T3 excess | -2.0% [-5.2%, 1.5%] (n=306) | -1.9% [-5.5%, 1.5%] (n=305) |
+| T3 beyond placebo | 0.9% [-1.7%, 3.6%] (n=958) | 0.9% [-1.8%, 3.5%] (n=957) |
+| T3 agree majority | 83.7% [79.0%, 87.8%] (n=475) | 83.7% [79.0%, 87.5%] (n=475) |
+| T3 firm minus leaning | 3.5% [-4.3%, 11.2%] (n=118) | 3.6% [-3.3%, 11.6%] (n=118) |
+| T3 chapter law / law, excess | -0.8% [-5.3%, 3.7%] (n=170) | -0.8% [-5.4%, 3.6%] (n=169) |
+| T3 chapter law / rest, excess | -3.9% [-8.5%, 0.6%] (n=136) | -3.9% [-8.3%, 0.6%] (n=136) |
+| T3 chapter law narrow / law, excess | -10.2% [-22.7%, 0.3%] (n=21) | -10.2% [-21.4%, 0.6%] (n=21) |
+| T3 chapter law narrow / rest, excess | -1.3% [-4.7%, 2.2%] (n=285) | -1.2% [-4.9%, 2.1%] (n=284) |
+| T4 phrases found | 119/313 | 106/313 |
+| T4 verdicts found | 93/197 | 85/197 |
+| T4(a) hit | 100.0% [100.0%, 100.0%] (n=119) | 96.2% [90.2%, 100.0%] (n=105) |
+| T4(a) placebo | 100.0% [100.0%, 100.0%] (n=119) | 99.0% [96.7%, 100.0%] (n=105) |
+| T4(a) above placebo | 0.0% [0.0%, 0.0%] (n=119) | -2.9% [-8.2%, 0.0%] (n=105) |
+| T4(b) hit | 18.1% [5.4%, 32.6%] (n=116) | 21.3% [5.2%, 38.3%] (n=94) |
+| T4(b) placebo | 9.6% [4.3%, 15.8%] (n=116) | 12.3% [6.6%, 17.3%] (n=94) |
+| T4(b) above placebo | 8.5% [-0.9%, 18.3%] (n=116) | 8.9% [-3.9%, 22.2%] (n=94) |
+| T4(c) hit | 41.2% [26.2%, 55.8%] (n=119) | 36.8% [21.1%, 52.5%] (n=106) |
+| T4(c) placebo | 18.7% [14.0%, 23.4%] (n=119) | 14.0% [9.0%, 19.3%] (n=106) |
+| T4(c) above placebo | 22.4% [8.9%, 36.7%] (n=119) | 22.8% [6.9%, 38.4%] (n=106) |
+| T4(d) hit | 75.0% | 75.0% |
+| T4 pass bar | unclear | unclear |
+| T5(b) all | 87.5% (n=152) | 87.9% (n=132) |
+| T5(b) daraqutni ilal/daraqutni vs daraqutni tatabbu/daraqutni | 75.0% (n=4) | 66.7% (n=3) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu hatim | 87.3% (n=71) | 90.0% (n=60) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu zura | 93.8% (n=48) | 92.9% (n=42) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/ibn abi hatim | 80.0% (n=5) | 75.0% (n=4) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/abu zura | 100.0% (n=1) | 100.0% (n=1) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/ali ibn al madini | 0.0% (n=1) | 0.0% (n=1) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/bukhari | 85.7% (n=7) | 85.7% (n=7) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/tirmidhi | 80.0% (n=5) | 80.0% (n=5) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/abu zura | 100.0% (n=1) | 100.0% (n=1) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/ali ibn al madini | 0.0% (n=1) | 0.0% (n=1) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/bukhari | 85.7% (n=7) | 85.7% (n=7) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/tirmidhi | 100.0% (n=1) | – |
+
+<details><summary>Claude labels</summary>
+
+
+| Claude labels | Registered | Saying |
+|---|---:|---:|
+| T1 base, no common link | 313 | 218 |
+| T1 base, exact | 6.9% [5.9%, 7.9%] (n=2952) | 6.3% [5.3%, 7.4%] (n=3045) |
+| T1 base, partial | 73.1% [71.2%, 75.0%] (n=2952) | 54.4% [51.8%, 56.8%] (n=3045) |
+| T1 base, one off student | 3.3% [2.6%, 3.9%] (n=2952) | 4.8% [3.9%, 5.7%] (n=3045) |
+| T1 base, one off teacher | 1.6% [1.2%, 2.1%] (n=2952) | 2.3% [1.8%, 2.9%] (n=3045) |
+| T1 base, above | 1.5% [1.0%, 2.0%] (n=2952) | 2.5% [1.8%, 3.2%] (n=3045) |
+| T1 base, below | 8.2% [7.2%, 9.4%] (n=2952) | 12.8% [11.4%, 14.0%] (n=3045) |
+| T1 base, elsewhere | 5.4% [4.5%, 6.3%] (n=2952) | 17.0% [15.0%, 19.0%] (n=3045) |
+| T1 base, exact or partial | 80.0% [78.3%, 81.7%] (n=2952) | 60.7% [58.2%, 63.2%] (n=3045) |
+| T1 base, below among near | 78.8% [74.6%, 82.8%] (n=430) | 78.7% [75.1%, 81.9%] (n=680) |
+| T1 full, no common link | 258 | 184 |
+| T1 full, exact | 7.0% [5.9%, 8.0%] (n=3007) | 6.7% [5.8%, 7.8%] (n=3079) |
+| T1 full, partial | 72.6% [70.6%, 74.5%] (n=3007) | 53.7% [51.2%, 56.1%] (n=3079) |
+| T1 full, one off student | 3.5% [2.8%, 4.2%] (n=3007) | 5.0% [4.3%, 5.9%] (n=3079) |
+| T1 full, one off teacher | 1.8% [1.3%, 2.3%] (n=3007) | 2.6% [2.0%, 3.3%] (n=3079) |
+| T1 full, above | 1.9% [1.4%, 2.5%] (n=3007) | 2.4% [1.8%, 3.1%] (n=3079) |
+| T1 full, below | 8.2% [7.2%, 9.3%] (n=3007) | 13.2% [11.9%, 14.5%] (n=3079) |
+| T1 full, elsewhere | 5.1% [4.3%, 6.0%] (n=3007) | 16.5% [14.4%, 18.4%] (n=3079) |
+| T1 full, exact or partial | 79.5% [77.7%, 81.2%] (n=3007) | 60.4% [58.1%, 62.6%] (n=3079) |
+| T1 full, below among near | 76.1% [71.5%, 80.4%] (n=461) | 78.6% [74.9%, 81.6%] (n=711) |
+| T2 special student | 73.8% [71.5%, 76.2%] (n=2447) | 73.8% [71.6%, 76.2%] (n=2441) |
+| T2 unfamiliar route | 73.8% [68.7%, 78.7%] (n=473) | 71.0% [65.6%, 76.5%] (n=503) |
+| T2 special student difference | 9.8% [2.5%, 16.9%] (n=373) | 10.2% [2.8%, 17.0%] (n=372) |
+| T2 cross-validation accuracy | 78.4% | 78.5% |
+| T2 residual | 24.3% [22.3%, 26.3%] (n=3378) | 24.4% [22.3%, 26.3%] (n=3378) |
+| T3 excess | -2.1% [-5.3%, 1.8%] (n=294) | -2.1% [-5.3%, 1.5%] (n=293) |
+| T3 beyond placebo | 1.1% [-1.6%, 3.9%] (n=923) | 1.1% [-1.5%, 3.8%] (n=922) |
+| T3 agree majority | 84.0% [79.1%, 87.9%] (n=467) | 84.0% [79.2%, 88.1%] (n=467) |
+| T3 firm minus leaning | 0.0% [-7.3%, 7.3%] (n=107) | 0.0% [-7.3%, 7.2%] (n=107) |
+| T3 chapter law / law, excess | -1.2% [-5.8%, 4.3%] (n=149) | -1.2% [-5.9%, 4.0%] (n=148) |
+| T3 chapter law / rest, excess | -3.1% [-7.9%, 1.2%] (n=145) | -3.1% [-7.7%, 1.4%] (n=145) |
+| T3 chapter law narrow / law, excess | -8.3% [-21.5%, 5.3%] (n=19) | -8.3% [-22.1%, 4.0%] (n=19) |
+| T3 chapter law narrow / rest, excess | -1.4% [-4.7%, 2.3%] (n=275) | -1.4% [-4.5%, 2.1%] (n=274) |
+| T4 phrases found | 62/136 | 54/136 |
+| T4 verdicts found | 62/135 | 54/135 |
+| T4(a) hit | 100.0% [100.0%, 100.0%] (n=62) | 96.2% [89.8%, 100.0%] (n=53) |
+| T4(a) placebo | 100.0% [100.0%, 100.0%] (n=62) | 98.9% [96.2%, 100.0%] (n=53) |
+| T4(a) above placebo | 0.0% [0.0%, 0.0%] (n=62) | -2.6% [-7.5%, 0.0%] (n=53) |
+| T4(b) hit | 3.3% [0.0%, 8.8%] (n=60) | 4.3% [0.0%, 11.4%] (n=47) |
+| T4(b) placebo | 4.0% [1.9%, 6.7%] (n=60) | 4.7% [2.2%, 8.1%] (n=47) |
+| T4(b) above placebo | -0.7% [-4.5%, 4.3%] (n=60) | -0.4% [-5.3%, 5.8%] (n=47) |
+| T4(c) hit | 32.3% [18.8%, 46.6%] (n=62) | 29.6% [14.8%, 44.8%] (n=54) |
+| T4(c) placebo | 18.9% [12.5%, 24.7%] (n=62) | 13.9% [7.9%, 20.3%] (n=54) |
+| T4(c) above placebo | 13.4% [1.4%, 25.8%] (n=62) | 15.7% [0.8%, 30.9%] (n=54) |
+| T4(d) hit | – | – |
+| T4 pass bar | not met | not met |
+| T5(b) all | 79.5% (n=176) | 81.9% (n=144) |
+| T5(b) daraqutni ilal/daraqutni vs daraqutni tatabbu/daraqutni | 75.0% (n=4) | 66.7% (n=3) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu hatim | 77.4% (n=84) | 81.4% (n=70) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu zura | 89.8% (n=49) | 94.4% (n=36) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/ibn abi hatim | 100.0% (n=5) | 100.0% (n=4) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/abu zura | 100.0% (n=1) | 100.0% (n=1) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/ali ibn al madini | 0.0% (n=1) | 0.0% (n=1) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/bukhari | 66.7% (n=9) | 66.7% (n=9) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/tirmidhi | 66.7% (n=6) | 60.0% (n=5) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/abu zura | 100.0% (n=1) | 100.0% (n=1) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/ali ibn al madini | 0.0% (n=1) | 0.0% (n=1) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/bukhari | 87.5% (n=8) | 87.5% (n=8) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/tirmidhi | 50.0% (n=4) | 50.0% (n=2) |
+| T5(b) ibn abi hatim/abu zura vs tirmidhi kabir/bukhari | 100.0% (n=1) | 100.0% (n=1) |
+| T5(b) ibn abi hatim/abu zura vs tirmidhi kabir/tirmidhi | 50.0% (n=2) | 50.0% (n=2) |
+
+</details>
+
+<details><summary>Codex labels</summary>
+
+
+| Codex labels | Registered | Saying |
+|---|---:|---:|
+| T1 base, no common link | 325 | 207 |
+| T1 base, exact | 7.5% [6.5%, 8.6%] (n=2786) | 6.9% [5.8%, 8.0%] (n=2902) |
+| T1 base, partial | 71.9% [69.8%, 74.0%] (n=2786) | 53.4% [51.1%, 55.9%] (n=2902) |
+| T1 base, one off student | 3.2% [2.5%, 3.9%] (n=2786) | 4.8% [4.0%, 5.7%] (n=2902) |
+| T1 base, one off teacher | 1.8% [1.3%, 2.4%] (n=2786) | 2.9% [2.2%, 3.5%] (n=2902) |
+| T1 base, above | 1.7% [1.2%, 2.2%] (n=2786) | 2.5% [1.8%, 3.2%] (n=2902) |
+| T1 base, below | 7.8% [6.7%, 8.9%] (n=2786) | 12.2% [10.9%, 13.6%] (n=2902) |
+| T1 base, elsewhere | 6.2% [5.3%, 7.2%] (n=2786) | 17.3% [15.5%, 19.4%] (n=2902) |
+| T1 base, exact or partial | 79.4% [77.6%, 81.2%] (n=2786) | 60.3% [58.0%, 62.6%] (n=2902) |
+| T1 base, below among near | 75.8% [70.9%, 80.4%] (n=401) | 76.1% [72.6%, 79.9%] (n=649) |
+| T1 full, no common link | 270 | 167 |
+| T1 full, exact | 7.8% [6.8%, 9.0%] (n=2841) | 7.3% [6.2%, 8.4%] (n=2942) |
+| T1 full, partial | 71.4% [69.4%, 73.3%] (n=2841) | 52.6% [50.3%, 54.8%] (n=2942) |
+| T1 full, one off student | 3.3% [2.6%, 4.0%] (n=2841) | 5.0% [4.2%, 5.9%] (n=2942) |
+| T1 full, one off teacher | 2.1% [1.5%, 2.6%] (n=2841) | 3.1% [2.5%, 3.9%] (n=2942) |
+| T1 full, above | 1.9% [1.3%, 2.4%] (n=2841) | 2.5% [1.9%, 3.3%] (n=2942) |
+| T1 full, below | 7.7% [6.6%, 8.8%] (n=2841) | 12.5% [11.1%, 14.0%] (n=2942) |
+| T1 full, elsewhere | 5.9% [5.0%, 6.7%] (n=2841) | 16.9% [15.0%, 18.9%] (n=2942) |
+| T1 full, exact or partial | 79.2% [77.5%, 80.9%] (n=2841) | 60.0% [57.6%, 62.1%] (n=2942) |
+| T1 full, below among near | 73.6% [69.3%, 78.1%] (n=424) | 75.7% [71.6%, 79.0%] (n=682) |
+| T2 special student | 74.3% [72.1%, 76.4%] (n=2285) | 74.4% [72.3%, 76.4%] (n=2274) |
+| T2 unfamiliar route | 70.5% [65.3%, 75.8%] (n=434) | 68.3% [62.2%, 75.1%] (n=454) |
+| T2 special student difference | 8.8% [1.5%, 15.9%] (n=430) | 9.3% [1.9%, 16.5%] (n=427) |
+| T2 cross-validation accuracy | 77.9% | 77.9% |
+| T2 residual | 27.5% [25.7%, 29.3%] (n=3399) | 27.8% [26.0%, 29.6%] (n=3399) |
+| T3 excess | -1.7% [-4.8%, 1.5%] (n=298) | -1.7% [-4.8%, 1.5%] (n=297) |
+| T3 beyond placebo | 1.4% [-1.1%, 4.1%] (n=907) | 1.4% [-1.3%, 3.9%] (n=906) |
+| T3 agree majority | 84.3% [79.5%, 88.4%] (n=436) | 84.3% [79.3%, 88.1%] (n=436) |
+| T3 firm minus leaning | 6.3% [-0.8%, 14.0%] (n=106) | 6.3% [-1.1%, 13.6%] (n=106) |
+| T3 chapter law / law, excess | -1.1% [-5.4%, 3.9%] (n=165) | -1.1% [-5.4%, 3.4%] (n=164) |
+| T3 chapter law / rest, excess | -2.7% [-7.2%, 1.4%] (n=133) | -2.7% [-6.5%, 1.3%] (n=133) |
+| T3 chapter law narrow / law, excess | -14.1% [-30.5%, -0.3%] (n=13) | -14.1% [-30.0%, 0.2%] (n=13) |
+| T3 chapter law narrow / rest, excess | -0.8% [-3.9%, 2.3%] (n=285) | -0.8% [-3.7%, 2.3%] (n=284) |
+| T4 phrases found | 130/310 | 114/310 |
+| T4 verdicts found | 102/198 | 92/198 |
+| T4(a) hit | 100.0% [100.0%, 100.0%] (n=129) | 96.5% [91.7%, 100.0%] (n=113) |
+| T4(a) placebo | 100.0% [100.0%, 100.0%] (n=129) | 100.0% [100.0%, 100.0%] (n=113) |
+| T4(a) above placebo | 0.0% [0.0%, 0.0%] (n=129) | -3.5% [-8.3%, 0.0%] (n=113) |
+| T4(b) hit | 17.5% [5.4%, 32.0%] (n=126) | 21.0% [5.4%, 37.8%] (n=100) |
+| T4(b) placebo | 9.8% [5.0%, 15.1%] (n=126) | 10.6% [5.0%, 16.4%] (n=100) |
+| T4(b) above placebo | 7.6% [-1.8%, 17.9%] (n=126) | 10.4% [-2.5%, 22.1%] (n=100) |
+| T4(c) hit | 44.2% [30.8%, 57.0%] (n=129) | 40.7% [24.7%, 57.1%] (n=113) |
+| T4(c) placebo | 18.8% [13.9%, 23.5%] (n=129) | 14.2% [9.9%, 19.4%] (n=113) |
+| T4(c) above placebo | 25.3% [12.9%, 38.4%] (n=129) | 26.5% [9.7%, 42.5%] (n=113) |
+| T4(d) hit | 75.0% | 75.0% |
+| T4 pass bar | unclear | unclear |
+| T5(b) all | 84.4% (n=128) | 87.4% (n=103) |
+| T5(b) daraqutni ilal/daraqutni vs daraqutni tatabbu/daraqutni | 75.0% (n=4) | 66.7% (n=3) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu hatim | 86.4% (n=59) | 93.3% (n=45) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/abu zura | 87.2% (n=39) | 90.3% (n=31) |
+| T5(b) daraqutni ilal/daraqutni vs ibn abi hatim/ibn abi hatim | 75.0% (n=4) | 66.7% (n=3) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/abu zura | 100.0% (n=1) | 100.0% (n=1) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/ali ibn al madini | 0.0% (n=1) | 0.0% (n=1) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/bukhari | 85.7% (n=7) | 85.7% (n=7) |
+| T5(b) daraqutni ilal/daraqutni vs tirmidhi kabir/tirmidhi | 66.7% (n=3) | 66.7% (n=3) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/abu zura | 100.0% (n=1) | 100.0% (n=1) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/ali ibn al madini | 0.0% (n=1) | 0.0% (n=1) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/bukhari | 85.7% (n=7) | 85.7% (n=7) |
+| T5(b) ibn abi hatim/abu hatim vs tirmidhi kabir/tirmidhi | 100.0% (n=1) | – |
+
+</details>
+
+### T7 replication
+
+The same phrase and minimum-text rules select C units before resolving names. Each κ is computed separately. Named-link matches span the selected units as in the registered test.
+
+| Little (2022) | Registered | Saying |
+|---|---|---|
+| Chains | 571 | 446 |
+| hub | 0/1 | 0/1 |
+| cl | 4/6 | 4/6 |
+| pcl | 5/6 | 4/6 |
+| not_cl | 7/8 | 7/8 |
+| Hub is partial | True | True |
+| Wording entries | 15 | 13 |
+| At named lines | 16.7% | 20.0% |
+| Common-link deaths (AH) | [57] | [57, 63, 81, 150, 174] |
+| Independent branches | 333 = 5, 535 = 4, 4563 = 1, 10312 = 1, 2431 = 1, 2408 = 5 | c333-363000 = 1, c2431-569200 = 1, c10312-8045100 = 1, c4563-6137100 = 1, c535-2006000 = 4, c2408-363100 = 3 |
+| First written (AH) | 333 = 197, 535 = 154, 4563 = 238, 10312 = 287, 2431 = 154, 2408 = 230 | c333-363000 = 197, c2431-569200 = 154, c10312-8045100 = 287, c4563-6137100 = 238, c535-2006000 = 154, c2408-363100 = 230 |
+
+The hub still fails the common-link test. The partial-link comparison and dates depend on which chains carry the wording. T5(b) still shows majority agreement across works.
+
+Rebuild with `make saying-ilal` after the existing network, text, wording and ʿilal inputs are present.

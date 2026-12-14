@@ -721,7 +721,7 @@ def hasan_targets(cc: ChainClass, P: Params) -> list[Target]:
 
 def grade_group(B: Bundle, corpus: Corpus, chains: list[Chain], grades_: list[ChainGrade],
                 params: dict[str, Params] | None = None, siblings=None,
-                classes: dict[str, list[ChainClass]] | None = None) -> dict[str, list[Verdict]]:
+                classes: dict[str, list[ChainClass]] | None = None, lenders=None) -> dict[str, list[Verdict]]:
     """ruleset name -> one Verdict per chain (same order as `chains`)."""
     params = params or rulesets()
     eng = Engine(B, corpus, chains, grades_, siblings=siblings)
@@ -793,6 +793,19 @@ def grade_group(B: Bundle, corpus: Corpus, chains: list[Chain], grades_: list[Ch
                              "attested": True, "cross_group": False, "group": None, "divergence": div,
                              "joins_at": joins, "witnesses": [chains[i].sanad_id], "mursal_by_another": True},
                             route_ok)
+            # Unit sensitivity only. An outside chain can never be a mutābaʿa.
+            if name == "alt_group" and lenders:
+                for _, sid, _, ordinal, light, hasan, companion, nodes in lenders:
+                    if companion is None or (cc.ends_companion and companion == chains[cc.idx].rawis[-1]):
+                        continue
+                    if not (light if kind == "light" else hasan) or not T.W.isdisjoint(nodes):
+                        continue
+                    if min_ord is not None and ordinal < min_ord:
+                        continue
+                    if sid not in {c.sanad_id for c in chains} and k == 1:
+                        return ({"positions": list(T.positions), "nodes": sorted(T.W), "witness_sanad": sid,
+                                 "attested": True, "cross_group": False, "group": None, "divergence": "shahid",
+                                 "joins_at": None, "witnesses": [sid]}, route_ok)
             if P.shahid_scope == "siblings" and siblings is not None:
                 need = k - len(ws)
                 sib = eng.sibling_witnesses(chains[cc.idx].hadith_id, T.W, name, kind, P.shahid_min_overlap, need,
