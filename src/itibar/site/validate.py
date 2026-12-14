@@ -118,6 +118,10 @@ def check(dest):
     problems = []
     pinned = "assets/dataset.json" in files
     budget = SHELL_SITE_LIMIT if pinned else SITE_LIMIT
+    if pinned:
+        # D255. Budget the additional canonical URLs separately from the D224 tree.
+        sayings = sum(bool(re.fullmatch(r"reports/\d+/\d+/index.html", name)) for name in html)
+        budget += min(250_000_000, 5_500 * sayings)
     if total >= budget:
         problems.append(f"Publish tree is {total:,} bytes, with a budget of {budget:,}")
     if pinned:

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Themes</h1>
+<p>Each theme collects sayings about a subject. A theme with no placed sayings still records its chains in meaning.</p>
+<nav aria-label="Theme pages">{% for n in range(1, pages + 1) %}
+{% if n == current %}<strong aria-current="page">{{ n }}</strong>{% else %}<a href="{{ root }}browse/themes/{{ n }}/">{{ n }}</a>{% endif %}
+{% endfor %}</nav>
+<ul>{% for gid, count in themes %}
+<li><a href="{{ root }}reports/{{ gid }}/">Theme {{ gid }}</a> · {{ count }} saying{% if count != 1 %}s{% endif %}</li>
+{% endfor %}</ul>
+{% endblock %}

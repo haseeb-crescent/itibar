@@ -79,6 +79,27 @@ def run():
     con.execute(f"""COPY (SELECT group_id,count(*) unplaced FROM '{paths.OUT_DIR}/chains.parquet'
                  ANTI JOIN (SELECT sanad_id FROM '{out}/chains.parquet' WHERE unit='C') USING(sanad_id)
                  GROUP BY 1 ORDER BY 1) TO '{out}/unplaced.parquet' (FORMAT parquet)""")
+    write_index(con, out)
+
+
+def write_index(con, out):
+    """One navigation row per saying, including sayings with no usable chains."""
+    con.execute(f"""COPY (
+        WITH sizes AS (SELECT cluster_id, count(DISTINCT hadith_id) AS members
+                       FROM '{out.parent}/units.parquet' GROUP BY 1),
+        companions AS (SELECT cluster_id, list(companion ORDER BY companion) companion_ids
+                       FROM '{out}/records.parquet' WHERE unit='R' AND companion != -3 GROUP BY 1)
+        SELECT c.cluster_key, c.cluster_id, c.group_id, c.nass AS opening,
+               '/reports/' || replace(substr(c.cluster_id,2),'-','/') || '/' AS url,
+               members, companion_ids, c.n_chains, c.kappa_all, c.kappa_thiqa_up,
+               g.kappa_all AS theme_kappa_all, g.kappa_thiqa_up AS theme_kappa_thiqa_up,
+               coalesce(unplaced,0) AS theme_unplaced
+        FROM '{out}/records.parquet' c JOIN sizes USING(cluster_id)
+        LEFT JOIN companions USING(cluster_id)
+        JOIN '{out.parent}/records.parquet' g USING(group_id)
+        LEFT JOIN '{out}/unplaced.parquet' USING(group_id)
+        WHERE c.unit='C' ORDER BY c.cluster_key
+        ) TO '{out}/index.parquet' (FORMAT parquet, COMPRESSION zstd)""")
 
 
 if __name__ == "__main__":

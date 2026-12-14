@@ -17,18 +17,26 @@ def metrics(r):
             yield f"T1 {variant}, {name}", est
         for name in ("exact_or_partial", "below_among_near"):
             yield f"T1 {variant}, {name}", x[name]
-    for name in ("special_student", "unfamiliar_route"):
+        for work, counts in x["by_work"].items():
+            yield f"T1 {variant}, {work} exact / partial", (
+                f"{counts.get('exact', 0):.1%} / {counts.get('partial', 0):.1%} (n={counts['n']})")
+    for name in r["T2"]["picks"]:
         yield "T2 " + name, r["T2"]["picks"][name]
     yield "T2 special student difference", r["T2"]["scored"]["by_special"]
     yield "T2 cross-validation accuracy", r["T2"]["model"]["cv_accuracy"]
     yield "T2 residual", r["T2"]["residual"]
+    for name, x in r["T2"]["variants"].items():
+        yield f"T2 {name} special student difference", x.get("by_special")
+    for name, x in r["T2"]["model"]["coef"].items():
+        yield f"T2 coefficient, {name}", f"{x:.4f}"
     t = r["T3"]
-    for k in ("excess", "beyond_placebo", "agree_majority"):
+    for k in ("n", "shift_against", "placebo_against", "excess", "beyond_placebo", "agree_majority"):
         yield "T3 " + k, t["headline"][k]
     yield "T3 firm minus leaning", t["gradient_firm_minus_leaning"]
-    for chapter in ("chapter_law", "chapter_law_narrow"):
+    for chapter in ("calibration", "by_defect", "variants", "chapter_law", "chapter_law_narrow"):
         for scope, x in t[chapter].items():
-            yield f"T3 {chapter} / {scope}, excess", x.get("excess")
+            for k in ("excess", "beyond_placebo"):
+                yield f"T3 {chapter} / {scope}, {k}", x.get(k)
     t = r["T4"]
     yield "T4 phrases found", f"{t['found']}/{t['n_phrases']}"
     yield "T4 verdicts found", f"{t['verdicts_found']}/{t['verdicts']}"
@@ -39,6 +47,8 @@ def metrics(r):
     yield "T4 pass bar", t.get("pass_bar")
     for pair, x in [("all", r["T5"]["b"]), *r["T5"]["b"]["by_pair"].items()]:
         yield f"T5(b) {pair}", f"{x['agreement']:.1%} (n={x['n']})"
+    for k in ("n", "excess", "beyond_placebo", "agree_majority"):
+        yield f"T5(c) {k}", r["T5"]["c"]["stats"].get(k)
 
 
 def cell(x):

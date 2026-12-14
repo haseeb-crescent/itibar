@@ -26,7 +26,7 @@ from itibar.site.repack import index, repack
 BUCKETS = {"sayings", "network", "text", "wording", "wording2", "critics", "stages", "identity",
            "identity_audit", "audit_external", "ilal", "climb"}
 KEYS = {
-    **{f"sayings/{name}.parquet": "cluster_key" for name in ("records", "chains", "nodes", "edges")},
+    **{f"sayings/{name}.parquet": "cluster_key" for name in ("index", "records", "chains", "nodes", "edges")},
     "records.parquet": "group_id", "chains.parquet": "group_id", "texts.parquet": "group_id",
     "units.parquet": "group_id", "nodes.parquet": "group_id", "edges.parquet": "group_id",
     "narrators.parquet": "rawi_id", "verdicts.parquet": "group_id",
@@ -175,7 +175,7 @@ Cite as Haseeb Chaudhry, *Itibar, Hadith Transmission*, Hugging Face dataset
 `HacCH/itibar`. Include the dataset revision, the file or report, and
 [the Itibar source commit](https://github.com/haseeb-crescent/itibar/commit/{manifest['itibar_commit']}).
 
-Start with `sayings/records.parquet` (C), joined on `unit_id`. For themes use `records.parquet` and join the chains and bundle graphs by `group_id`.
+Start with `sayings/index.parquet` for one row per saying. Use `sayings/records.parquet` (C or R) for receipts, joined on `unit_id`. For themes use `records.parquet` and join the chains and bundle graphs by `group_id`.
 Use `version_id` for wordings, `rawi_id` for the narrator census and identity cards,
 and `entry_id` for the classical dictionaries. The supplemental chains are separately
 scoped proposals. The audit files retain their own mapped-occurrence denominators.
@@ -310,7 +310,7 @@ def package(dest, *, fixture=False):
                              p.relative_to(release).as_posix() for p in sorted(release.rglob("*.index.json"))}}
         dump(release / "site/runtime.json", runtime)
         shutil.copyfile(paths.ROOT / "DATA_LICENSE.md", release / "DATA_LICENSE.md")
-        decisions = re.findall(r"(?m)^\*\*D(\d+)\.", (paths.ROOT / "DECISIONS.md").read_text(encoding="utf-8"))
+        decisions = re.findall(r"(?m)^\*\*D(\d+)(?:\.| ·)", (paths.ROOT / "DECISIONS.md").read_text(encoding="utf-8"))
         manifest = {"format": 1, "dataset": config["dataset"], "itibar_commit": git("rev-parse", "HEAD"),
                     "decision_range": f"D1–D{max(map(int, decisions))}", "packing": packing, "files": []}
         for file in sorted(release.rglob("*")):

@@ -2,11 +2,18 @@
  "note": "Files changed after the freeze (reports/ilal/tests/frozen.json), each with the decision that records it. The held-out results stay as stored: the half is not rerun. `make ilal-check-frozen` accepts a frozen file only at its frozen hash or at the hash recorded here.",
  "files": {
   "src/itibar/ilal/tests.py": {
-   "sha256": "f0f46db3fe50f5aaac3dc2da273055986b96f2b18864af196f8d4ce454a9f883",
-   "decision": "D217",
-   "after": "ba83b44",
-   "change": "T2 reads the route and townsman flags with `flag()`, which takes numpy booleans as true; `x is True` read them as false (2 held-out pairs on the final labels).",
-   "held_out": "stored results unchanged; a rerun would differ in T2's picks, residual and model on those pairs only"
+   "sha256": "c95140340d44fb86ce7721de225204a37cacce2b1c6ee69685f62f44f16f2810",
+   "decision": "D252",
+   "after": "82594e7",
+   "change": "Add an opt-in post hoc saying analysis. Keep the registered theme mode and D217 correction.",
+   "held_out": "Stored scores and labels are unchanged. The separate saying analysis writes only under out/ilal/tests/sayings.",
+   "previous": {
+    "sha256": "f0f46db3fe50f5aaac3dc2da273055986b96f2b18864af196f8d4ce454a9f883",
+    "decision": "D217",
+    "after": "ba83b44",
+    "change": "T2 reads the route and townsman flags with `flag()`, which takes numpy booleans as true; `x is True` read them as false (2 held-out pairs on the final labels).",
+    "held_out": "stored results unchanged; a rerun would differ in T2's picks, residual and model on those pairs only"
+   }
   }
  }
 }

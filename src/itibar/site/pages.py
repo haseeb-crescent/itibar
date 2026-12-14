@@ -171,11 +171,17 @@ class Pages:
         return folder
 
     def themes(self, corpus, catalog):
+        ids = sorted(corpus.themes)
+        starts = list(range(0, len(ids), 500))
+        for page, start in enumerate(starts, 1):
+            self.page(f"browse/themes/{page}", "themes.html", "Themes",
+                      current=page, pages=len(starts),
+                      themes=[(g, len(corpus.members[g])) for g in ids[start:start + 500]])
         for gid, theme in corpus.themes.items():
             urls = corpus.members[gid]
             if len(urls) == 1:
                 continue
-            rows = sorted((catalog[u] for u in urls), key=lambda r: (-r["n_chains"], r["group_id"]))
+            rows = sorted((catalog[u] for u in urls), key=lambda r: (-r["members"], r["group_id"]))
             self.page(f"reports/{gid}", "theme.html", f"Theme {gid}", theme=theme, rows=rows,
                       companions=corpus.companions)
 
@@ -389,7 +395,7 @@ class Pages:
                       "level": vocab.level(r["taqrib_level"])} for r in notable]
         famous_ids = list(dict.fromkeys([c["group_id"] for c in corpus.cases if c["group_id"] in catalog]))
         widest = sorted((g for g in catalog if catalog[g]["companions"]), key=lambda g: (-catalog[g]["companions"], g))[:24]
-        self.page("browse", "browse.html", "Browse", roots=roots, groups=groups, narrators=narrators,
+        self.page("browse", "browse.html", "Browse", themes=bool(getattr(corpus, "themes", {})), roots=roots, groups=groups, narrators=narrators,
                   famous=[card(g) for g in famous_ids], widest=[card(g) for g in widest])
 
     def shared(self, corpus):

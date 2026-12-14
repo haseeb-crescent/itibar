@@ -273,8 +273,12 @@ def evaluate(entry: dict, con=None, corpus: load.Corpus | None = None) -> Result
     net_obs: dict = {}
     if exp.get("network"):
         from itibar import network_gold
-        fails, net_obs = network_gold.check(entry, con, corpus)
-        F += fails
+        theme_fails, _ = network_gold.check(entry, con, corpus)
+        F.extend(f"theme: {x}" for x in theme_fails)
+        network = {**exp["network"], **exp.get("saying_network", {})}
+        scoped = {**entry, "expect": {**exp, "network": network}}
+        fails, net_obs = network_gold.check(scoped, con, corpus, scoped_chains=kept)
+        F.extend(f"{cid}: {x}" for x in fails)
     res.observed = {
         "scope_chains": len(chains), "kept_chains": len(kept), "deviations": len(listed),
         **{k: rec[k] for k in ("kappa_all", "kappa_above_matruk", "kappa_saduq_up", "kappa_thiqa_up",

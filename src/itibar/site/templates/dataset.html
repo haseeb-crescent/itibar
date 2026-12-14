@@ -7,6 +7,7 @@
 <section id=licences><h2>Licences and attribution</h2>
 <p>Derived from <a href="https://huggingface.co/datasets/emadjumaah/hadith-kg">emadjumaah’s Hadith Knowledge Graph (al-Jami’)</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href=DATA_LICENSE.md>Data licence notice</a>. <a href=LICENSE>Code licence</a>.</p></section>
 <section id=cite><h2>How to cite</h2><p>Chaudhry, Haseeb. <i>Itibar, Hadith Transmission</i>. Hugging Face dataset, HacCH/itibar, revision <code>{{ revision }}</code>.</p></section>
+{% if sayings %}<p><a href="{{ file_url }}/sayings/index.parquet">Saying index (Parquet)</a> · One row per saying with its opening, companions, page address and counts in wording and in meaning.</p>{% endif %}
 <h2>Files</h2>
 {{ table(files, file_url) }}
 <h2>File collections</h2>

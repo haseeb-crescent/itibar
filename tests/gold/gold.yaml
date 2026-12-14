@@ -969,6 +969,9 @@ entries:
   scope: {threshold: all}
   expect:
     kappa_eq: {all: 10}
+    saying_network:
+      companions_first: {720: 275, 5079: 307, 3260: 340, 1336: 360, 4883: 360, 396: 379, 2069: 381, 4967: 402, 5722: 463, 4396: 650}
+      kappa_by: {261: {all: 0}, 303: {all: 1}, 360: {all: 4}, 405: {all: 6}, 458: {all: 8, thiqa_up: 0}}
     network:
       earliest: 275
       companions_first: {720: 275, 5079: 307, 3260: 340, 1336: 360, 4883: 360, 396: 379, 2069: 381, 4967: 402, 660: 430, 5722: 463, 4396: 650}
@@ -986,6 +989,9 @@ entries:
   scope: {threshold: all}
   expect:
     kappa_eq: {all: 53}
+    saying_network:
+      kappa_by: {261: {all: 11, thiqa_up: 7}}
+      attested_kappa_by: {261: {all: 11, thiqa_up: 6}}
     network:
       kappa_by: {261: {all: 17, thiqa_up: 10}}
       attested_kappa_by: {261: {all: 17, thiqa_up: 8}}

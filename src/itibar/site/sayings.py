@@ -65,7 +65,9 @@ class SayingCorpus(Corpus):
 
     def catalog(self):
         rows = super().catalog()
+        sizes = dict(self.con.sql("SELECT group_id,count(*) FROM members GROUP BY 1").fetchall())
         for key, row in rows.items():
+            row["members"] = sizes[key]
             url = self.urls[key]
             row["group_id"] = url
             row["title_en"] = self.human.get(url, {}).get("title") or row["title_mt"]

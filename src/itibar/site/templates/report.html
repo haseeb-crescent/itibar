@@ -96,7 +96,7 @@
   {% if not lazy and not why.differ %}<p class="quiet">Ibn Ḥajar’s and Ibn al-Ṣalāḥ’s readings of the rules agree here.</p>{% endif %}
   <div class="recorded-grade">
     <p><span class="attribution">{% if report.cluster_key %}Lowest recorded chain code in this saying{% else %}{{ t('recorded-grade', 'Recorded in the dataset') }}{% endif %}:</span> {{ why.recorded }}</p>
-    {% if not lazy %}<p class="quiet">This is the grade the dataset’s editors attached to the report. It is shown as they record it; itibar does not produce it.</p>{% endif %}
+    {% if not lazy %}<p class="quiet">{% if report.cluster_key %}This is the strongest recorded text grade among the chains carrying this saying.{% else %}This is the grade the dataset’s editors attached to the report.{% endif %}</p>{% endif %}
   </div>
 </section>
 {% endif %}

@@ -19,6 +19,11 @@ def test_scope_and_receipts(con):
     assert not con.sql("""SELECT a.unit_id FROM placed a LEFT JOIN placed b
         ON a.unit_id=b.unit_id AND a.witness_sanad_v2_ibn_hajar=b.sanad_id
         WHERE a.witness_sanad_v2_ibn_hajar IS NOT NULL AND b.sanad_id IS NULL""").fetchall()
+    assert not con.sql("""SELECT a.sanad_id FROM placed a
+        JOIN placed b ON b.unit='R' AND b.sanad_id=a.sanad_id
+        JOIN placed w ON w.unit='R' AND w.sanad_id=a.witness_sanad_v2_ibn_hajar
+        WHERE a.unit='C' AND ((a.divergence_v2_ibn_hajar LIKE 'mutabaa%' AND b.unit_id<>w.unit_id)
+            OR (a.divergence_v2_ibn_hajar='shahid' AND b.companion=w.companion)) LIMIT 1""").fetchall()
     if (paths.OUT_DIR / "network_units/chains.parquet").exists():
         assert not con.sql(f"""SELECT * FROM placed FULL JOIN '{paths.OUT_DIR}/network_units/chains.parquet' n
             USING(unit_id,sanad_id) WHERE placed.unit IS NULL OR n.unit IS NULL LIMIT 1""").fetchall()
@@ -26,6 +31,14 @@ def test_scope_and_receipts(con):
         LEFT JOIN (SELECT group_id,count(DISTINCT sanad_id) n FROM placed WHERE unit='C' GROUP BY 1) USING(group_id)
         LEFT JOIN '{BASE}/unplaced.parquet' USING(group_id)
         WHERE n_chains <> coalesce(n,0) + coalesce(unplaced,0)""").fetchall()
+
+
+def test_saying_index(con):
+    assert not con.sql(f"""SELECT cluster_id FROM '{BASE}/index.parquet'
+        FULL JOIN (SELECT cluster_id, nass FROM '{BASE}/records.parquet' WHERE unit='C') USING(cluster_id)
+        WHERE opening IS DISTINCT FROM nass OR url IS DISTINCT FROM
+        '/reports/' || replace(substr(cluster_id,2),'-','/') || '/'""").fetchall()
+    assert con.sql(f"""SELECT count(*)=count(DISTINCT url) FROM '{BASE}/index.parquet'""").fetchall() == [(True,)]
 
 
 def test_khawarij(con):

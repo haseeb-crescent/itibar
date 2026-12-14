@@ -3384,3 +3384,11 @@ breaking ties by Arabic string. Use only a fresh exact-opening translation or
 a HadeethEnc match to this cluster under D101. List missing openings separately.
 Show the best chain’s version beginning at seg_start and label source numbers
 “hadith-kg no.”. Keep the public revision pinned for the later site release.
+
+**D255 · 2026-12-14.** Keep D224’s 250 MB allowance for the original URLs.
+Allow 5,500 bytes per additional canonical saying URL, capped at 250 MB extra,
+for the opening, grade, summary and theme navigation. Keep the 24 KiB limit
+for each reader shell. Theme directories follow the static HTML limit.
+List themes even if no version was placed. Sort a theme’s sayings by distinct
+member records and break ties by URL. Publish a separate saying index with
+the theme and saying counts side by side at the next release.
