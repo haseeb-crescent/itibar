@@ -57,6 +57,58 @@ intersecting IDs on both sides, 67 belong to the target population.
 [Qualification counts](../labels/climb/v2/qualification.json) and
 [packet digests](../labels/climb/v2/bakeoff.jsonl) preserve the comparison.
 
+### Reader routes and effort
+
+On 13 December 2026 we moved only the remaining Sonnet calls from Claude
+CLI to Antigravity CLI 1.5.30. Claude CLI recorded the alias `sonnet`.
+Antigravity offered `claude-sonnet-5-5-medium`. We cannot verify that the
+earlier alias resolved to precisely that version. Astra stayed on Codex
+CLI at low effort throughout. Each process received its contract and blind
+packet in an empty directory. The Antigravity reader used sandboxed print
+mode. Its first call was a single unread item, batch 82. We kept that answer.
+
+The [previous readings](../labels/climb/v2/reused-receipts.jsonl), B pilot,
+A development and first 34 B confirmation batches used Claude CLI. Sonnet
+used medium except for six A development batches, numbered 50–55 from zero.
+Witness agreement in those six was 835/860 (97.1%, κ .814), compared with
+13,700/14,120 (97.0%, κ .873) at medium. We used Antigravity at medium
+for the other 217 B batches and all 87 held-out A batches. B was ordered
+by stratum, so comparing routes also compares different mixes of books and
+directions. These comparisons cannot isolate a model effect.
+
+We counted a missing or invalid match as no positive evidence. One pilot
+Sonnet item was missing. An Astra diagnostic decoding error lost the answers
+for three sealed B-up items (587–589). They remain in the denominator.
+We did not ask either reader to resolve a disagreement.
+
+### Search and the development check
+
+We indexed 655,652 non-copy versions from the 730,207-version split. BM25
+searched one query at a time. Name postings used identified members of the
+chains. For A we added high-confidence ʿilal links and ranked witnesses
+from the linked group through the pivot by overlap with named transmitters.
+We combined reciprocal ranks from words, people and meaning, retaining
+which lists contained each returned version. We reserved up to three
+linked raised positions after the top hit, then gave priority to supported
+early-book hits in rank order within the five and fifteen caps. When more
+books qualified than there were slots, a date could still be missed.
+
+Both local encoders processed normalized Arabic in batches of 32, truncated
+at 128 tokens. We cached the vectors. The [first pass](../labels/climb/v2/initial-retrieval.json)
+returned both sides for 33 of 67 previously located in-scope development
+families with either model. Reserving linked positions brought multilingual
+E5 large to 54/67 and BGE-M3 to 53/67. We chose E5, revision
+`3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3`.
+[Both model revisions and counts](../labels/climb/v2/retrieval.json)
+are recorded. The same cases informed tuning, so this comparison is
+optimistic about new cases.
+
+All 67 had a named person match on each side. The registered highest
+admissible cosine floor was therefore 1.0. In practice this made names
+decisive for sending a case. Keeping a case for reading and retrieving the
+right witnesses are distinct events. The former reached 67/67 while the
+latter reached 54/67.
+
 ## Study A
 
 The 1,726 verdict entries mentioning rafʿ and waqf reduce to 1,663 distinct
