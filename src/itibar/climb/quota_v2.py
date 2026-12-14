@@ -33,7 +33,9 @@ def release(f):
         envelope.get("status") == "SUCCESS"
         or envelope.get("response")
         or envelope.get("usage", {}).get("total_tokens") != 0
-        or "limit" not in envelope.get("error", "").lower()
+        or not any(
+            word in envelope.get("error", "").lower() for word in ("limit", "quota")
+        )
     ):
         raise RuntimeError("Cannot establish an unserved quota failure: " + f.name)
     log = SAVE / "unserved.jsonl"
