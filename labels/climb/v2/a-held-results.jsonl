@@ -1,0 +1,672 @@
+{"case": "dq:0002", "dispute": "d2", "sent": true, "raised": [16824700, 20568800, 30609800, 65940800], "stopped": [67428400], "law": {"16824700": false, "20568800": false, "30609800": false, "65940800": false, "67428400": false}}
+{"case": "dq:0024", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0041", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0047", "dispute": "d1", "sent": true, "raised": [3617500, 3619000, 37432800], "stopped": [], "law": {"3617500": false, "3619000": false, "37432800": false}}
+{"case": "dq:0050", "dispute": "d1", "sent": true, "raised": [37175200, 37175300], "stopped": [], "law": {"37175200": false, "37175300": false}}
+{"case": "dq:0050", "dispute": "d2", "sent": true, "raised": [37175200, 37175300], "stopped": [], "law": {"37175200": false, "37175300": false}}
+{"case": "dq:0103", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0125", "dispute": "d1", "sent": true, "raised": [11529400], "stopped": [12300300, 14662300], "law": {"11529400": true, "12300300": true, "14662300": true}}
+{"case": "dq:0154", "dispute": "d1", "sent": true, "raised": [3655400, 9298500, 18158500, 20482300, 67017600], "stopped": [], "law": {"3655400": false, "9298500": false, "18158500": false, "20482300": false, "67017600": false}}
+{"case": "dq:0180", "dispute": "d1", "sent": true, "raised": [1089800, 1403800, 3653100, 7159500], "stopped": [2615900, 10808700, 10808800, 37291600, 56163500], "law": {"1089800": false, "1403800": false, "3653100": false, "7159500": false, "2615900": false, "10808700": false, "10808800": false, "37291600": false, "56163500": false}}
+{"case": "dq:0198", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0202", "dispute": "d1", "sent": true, "raised": [1292800, 2269100, 3239700, 39305101], "stopped": [3481800, 10027900, 10028100, 14233900, 14753100, 67090000, 67090100, 67287700], "law": {"1292800": true, "2269100": true, "3239700": true, "39305101": true, "3481800": true, "10027900": true, "10028100": true, "14233900": true, "14753100": true, "67090000": true, "67090100": true, "67287700": true}}
+{"case": "dq:0202", "dispute": "d2", "sent": true, "raised": [1292800, 2269100, 10027800], "stopped": [], "law": {"1292800": true, "2269100": true, "10027800": true}}
+{"case": "dq:0203", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0205", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0214", "dispute": "d1", "sent": true, "raised": [], "stopped": [32113700], "law": {"32113700": false}}
+{"case": "dq:0245", "dispute": "d1", "sent": true, "raised": [25306000, 26799300, 28469400], "stopped": [], "law": {"25306000": false, "26799300": false, "28469400": false}}
+{"case": "dq:0246", "dispute": "d1", "sent": true, "raised": [3631400, 3647500], "stopped": [], "law": {"3631400": false, "3647500": false}}
+{"case": "dq:0246", "dispute": "d2", "sent": true, "raised": [3631400, 3647500, 37787000], "stopped": [36893000, 69108300], "law": {"3631400": false, "3647500": false, "37787000": false, "36893000": false, "69108300": false}}
+{"case": "dq:0274", "dispute": "d1", "sent": true, "raised": [7150000, 9311100, 9311200], "stopped": [2651500, 10385700, 14887400, 22598200, 37245900], "law": {"7150000": true, "9311100": true, "9311200": true, "2651500": true, "10385700": true, "14887400": true, "22598200": true, "37245900": true}}
+{"case": "dq:0279", "dispute": "d1", "sent": true, "raised": [3214400, 21138100, 26855400, 27412300, 42121500], "stopped": [3464600, 14759500, 21138200, 23149000], "law": {"3214400": null, "21138100": null, "26855400": null, "27412300": null, "42121500": null, "3464600": null, "14759500": null, "21138200": null, "23149000": null}}
+{"case": "dq:0279", "dispute": "d2", "sent": true, "raised": [26855400, 27412300, 42121500], "stopped": [3464600, 14759500], "law": {"26855400": null, "27412300": null, "42121500": null, "3464600": null, "14759500": null}}
+{"case": "dq:0279", "dispute": "d4", "sent": true, "raised": [3214400, 3665100, 21138100], "stopped": [], "law": {"3214400": null, "3665100": null, "21138100": null}}
+{"case": "dq:0319", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0319", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0327", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0337", "dispute": "d1", "sent": true, "raised": [16447700, 16875500, 20394400], "stopped": [], "law": {"16447700": false, "16875500": false, "20394400": false}}
+{"case": "dq:0339", "dispute": "d1", "sent": true, "raised": [], "stopped": [21693700], "law": {"21693700": true}}
+{"case": "dq:0339", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0340", "dispute": "d1", "sent": true, "raised": [18260700], "stopped": [43082700], "law": {"18260700": true, "43082700": true}}
+{"case": "dq:0340", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0365", "dispute": "d1", "sent": true, "raised": [1653900, 3169100, 9318200, 22924600], "stopped": [], "law": {"1653900": true, "3169100": true, "9318200": true, "22924600": true}}
+{"case": "dq:0365", "dispute": "d2", "sent": true, "raised": [3694900, 9318200, 12115900], "stopped": [], "law": {"3694900": true, "9318200": true, "12115900": true}}
+{"case": "dq:0380", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0383", "dispute": "d2", "sent": true, "raised": [1412300, 1965600, 41798500], "stopped": [], "law": {"1412300": true, "1965600": true, "41798500": true}}
+{"case": "dq:0412", "dispute": "d1", "sent": true, "raised": [], "stopped": [39020200, 53934700], "law": {"39020200": true, "53934700": true}}
+{"case": "dq:0412", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0414", "dispute": "d1", "sent": true, "raised": [16863500, 41150300], "stopped": [], "law": {"16863500": false, "41150300": false}}
+{"case": "dq:0419", "dispute": "d1", "sent": true, "raised": [1431400, 9316500, 9316600, 31757200], "stopped": [], "law": {"1431400": false, "9316500": false, "9316600": false, "31757200": false}}
+{"case": "dq:0447", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0487", "dispute": "d1", "sent": true, "raised": [3683300, 3722700, 46574200, 46574300], "stopped": [46574100, 46575000], "law": {"3683300": false, "3722700": false, "46574200": false, "46574300": false, "46574100": false, "46575000": false}}
+{"case": "dq:0498", "dispute": "d1", "sent": true, "raised": [18240200, 18868100, 27889000], "stopped": [35695000], "law": {"18240200": false, "18868100": false, "27889000": false, "35695000": false}}
+{"case": "dq:0498", "dispute": "d2", "sent": true, "raised": [27889000, 69978100], "stopped": [35695000], "law": {"27889000": false, "69978100": false, "35695000": false}}
+{"case": "dq:0540", "dispute": "d1", "sent": true, "raised": [9358600, 57461000], "stopped": [15679000, 30170800, 57352400, 67579000], "law": {"9358600": false, "57461000": false, "15679000": false, "30170800": false, "57352400": false, "67579000": false}}
+{"case": "dq:0564", "dispute": "d1", "sent": true, "raised": [2826100, 9361000, 17752400], "stopped": [2317000, 2317100, 2317200, 9360900, 10140200, 10140300, 10140400, 23697800, 39184100], "law": {"2826100": true, "9361000": true, "17752400": true, "2317000": true, "2317100": true, "2317200": true, "9360900": true, "10140200": true, "10140300": true, "10140400": true, "23697800": true, "39184100": true}}
+{"case": "dq:0586", "dispute": "d1", "sent": true, "raised": [], "stopped": [17948700, 23320000], "law": {"17948700": false, "23320000": false}}
+{"case": "dq:0602", "dispute": "d1", "sent": true, "raised": [13957700, 16295200, 16894400], "stopped": [], "law": {"13957700": false, "16295200": false, "16894400": false}}
+{"case": "dq:0602", "dispute": "d2", "sent": true, "raised": [32087900, 37175501], "stopped": [25323300, 34728300, 35399300, 35399400, 35399700, 35846400, 35846600, 35846800, 67048400, 68475700], "law": {"32087900": false, "37175501": false, "25323300": false, "34728300": false, "35399300": false, "35399400": false, "35399700": false, "35846400": false, "35846600": false, "35846800": false, "67048400": false, "68475700": false}}
+{"case": "dq:0630", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0649", "dispute": "d1", "sent": true, "raised": [1758100, 1758200, 2793200, 3240800], "stopped": [], "law": {"1758100": null, "1758200": null, "2793200": null, "3240800": null}}
+{"case": "dq:0649", "dispute": "d3", "sent": true, "raised": [16386800, 20793000, 55211100], "stopped": [], "law": {"16386800": null, "20793000": null, "55211100": null}}
+{"case": "dq:0681", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0683", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0691", "dispute": "d1", "sent": true, "raised": [], "stopped": [25682000, 67157800, 67739500], "law": {"25682000": false, "67157800": false, "67739500": false}}
+{"case": "dq:0693", "dispute": "d1", "sent": true, "raised": [], "stopped": [24842500], "law": {"24842500": true}}
+{"case": "dq:0697", "dispute": "d1", "sent": true, "raised": [49942500], "stopped": [36838400, 36838500, 67200100, 67349100, 67456400, 67578600, 67729300], "law": {"49942500": false, "36838400": false, "36838500": false, "67200100": false, "67349100": false, "67456400": false, "67578600": false, "67729300": false}}
+{"case": "dq:0701", "dispute": "d1", "sent": true, "raised": [7732000], "stopped": [], "law": {"7732000": false}}
+{"case": "dq:0701", "dispute": "d2", "sent": true, "raised": [18942201], "stopped": [], "law": {"18942201": false}}
+{"case": "dq:0705", "dispute": "d1", "sent": true, "raised": [7065400, 69666700], "stopped": [28753600, 28771100], "law": {"7065400": false, "69666700": false, "28753600": false, "28771100": false}}
+{"case": "dq:0712", "dispute": "d2", "sent": true, "raised": [2303900, 6499200], "stopped": [], "law": {"2303900": true, "6499200": true}}
+{"case": "dq:0712", "dispute": "d3", "sent": true, "raised": [2303900, 6499200], "stopped": [], "law": {"2303900": true, "6499200": true}}
+{"case": "dq:0719", "dispute": "d1", "sent": true, "raised": [16353200, 20650300, 70131500], "stopped": [], "law": {"16353200": null, "20650300": null, "70131500": null}}
+{"case": "dq:0719", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0721", "dispute": "d1", "sent": true, "raised": [7374200, 16350300, 20765800], "stopped": [35027800, 35394500], "law": {"7374200": false, "16350300": false, "20765800": false, "35027800": false, "35394500": false}}
+{"case": "dq:0722", "dispute": "d1", "sent": true, "raised": [8189300, 16349900, 69999800], "stopped": [], "law": {"8189300": true, "16349900": true, "69999800": true}}
+{"case": "dq:0730", "dispute": "d1", "sent": true, "raised": [27490900, 69833600, 70351000], "stopped": [], "law": {"27490900": false, "69833600": false, "70351000": false}}
+{"case": "dq:0755", "dispute": "d1", "sent": true, "raised": [], "stopped": [2214300, 2214400, 9941200, 9998700, 9998800, 28779700], "law": {"2214300": true, "2214400": true, "9941200": true, "9998700": true, "9998800": true, "28779700": true}}
+{"case": "dq:0777", "dispute": "d1", "sent": true, "raised": [1329800, 28858700], "stopped": [21604300, 23999000, 37683800], "law": {"1329800": false, "28858700": false, "21604300": false, "23999000": false, "37683800": false}}
+{"case": "dq:0784", "dispute": "d1", "sent": true, "raised": [55811600], "stopped": [25305800, 31121900, 67598400], "law": {"55811600": null, "25305800": null, "31121900": null, "67598400": null}}
+{"case": "dq:0787", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0790", "dispute": "d1", "sent": true, "raised": [11586700], "stopped": [11586900], "law": {"11586700": true, "11586900": true}}
+{"case": "dq:0811", "dispute": "d1", "sent": true, "raised": [16351300, 28850200, 57554200], "stopped": [], "law": {"16351300": true, "28850200": true, "57554200": true}}
+{"case": "dq:0817", "dispute": "d1", "sent": true, "raised": [3309200, 66016600, 66017000], "stopped": [24128400], "law": {"3309200": true, "66016600": true, "66017000": true, "24128400": true}}
+{"case": "dq:0817", "dispute": "d2", "sent": true, "raised": [3309200, 37231600, 66016800], "stopped": [], "law": {"3309200": true, "37231600": true, "66016800": true}}
+{"case": "dq:0835", "dispute": "d1", "sent": true, "raised": [847400, 3247000, 5411900, 31709400], "stopped": [12571100, 28809500, 28809600, 30751100, 37191300], "law": {"847400": true, "3247000": true, "5411900": true, "31709400": true, "12571100": true, "28809500": true, "28809600": true, "30751100": true, "37191300": true}}
+{"case": "dq:0840", "dispute": "d1", "sent": true, "raised": [16358100, 20765500, 37194100], "stopped": [67712100, 71199200, 71199300], "law": {"16358100": false, "20765500": false, "37194100": false, "67712100": false, "71199200": false, "71199300": false}}
+{"case": "dq:0841", "dispute": "d1", "sent": true, "raised": [16372900, 28851100], "stopped": [28851300], "law": {"16372900": true, "28851100": true, "28851300": true}}
+{"case": "dq:0841", "dispute": "d2", "sent": true, "raised": [16372900, 28851100], "stopped": [], "law": {"16372900": true, "28851100": true}}
+{"case": "dq:0842", "dispute": "d1", "sent": true, "raised": [4516400, 13982900, 20908400], "stopped": [28759800, 37493000], "law": {"4516400": false, "13982900": false, "20908400": false, "28759800": false, "37493000": false}}
+{"case": "dq:0848", "dispute": "d1", "sent": true, "raised": [3086600, 7380000, 35902300], "stopped": [43062000, 43431800], "law": {"3086600": false, "7380000": false, "35902300": false, "43062000": false, "43431800": false}}
+{"case": "dq:0848", "dispute": "d2", "sent": true, "raised": [7380200, 28896400], "stopped": [], "law": {"7380200": false, "28896400": false}}
+{"case": "dq:0852", "dispute": "d1", "sent": true, "raised": [2043700, 6607500, 30852600], "stopped": [34749400, 35204400, 35204500, 35204900, 36164600, 57473600, 69067800], "law": {"2043700": false, "6607500": false, "30852600": false, "34749400": false, "35204400": false, "35204500": false, "35204900": false, "36164600": false, "57473600": false, "69067800": false}}
+{"case": "dq:0852", "dispute": "d2", "sent": true, "raised": [], "stopped": [35204400, 36530100, 57473600], "law": {"35204400": false, "36530100": false, "57473600": false}}
+{"case": "dq:0860", "dispute": "d1", "sent": true, "raised": [15017900, 27691700], "stopped": [], "law": {"15017900": false, "27691700": false}}
+{"case": "dq:0865", "dispute": "d1", "sent": true, "raised": [57183400, 57491500], "stopped": [], "law": {"57183400": true, "57491500": true}}
+{"case": "dq:0865", "dispute": "d2", "sent": true, "raised": [57183400, 57491500], "stopped": [], "law": {"57183400": true, "57491500": true}}
+{"case": "dq:0869", "dispute": "d1", "sent": true, "raised": [17810400, 24705100, 28894500, 34794700], "stopped": [68304900], "law": {"17810400": false, "24705100": false, "28894500": false, "34794700": false, "68304900": false}}
+{"case": "dq:0871", "dispute": "d1", "sent": true, "raised": [4010700, 4033900], "stopped": [], "law": {"4010700": null, "4033900": null}}
+{"case": "dq:0874", "dispute": "d1", "sent": true, "raised": [1550100, 3366800, 4017000], "stopped": [], "law": {"1550100": false, "3366800": false, "4017000": false}}
+{"case": "dq:0878", "dispute": "d1", "sent": true, "raised": [3972100, 57148200], "stopped": [], "law": {"3972100": true, "57148200": true}}
+{"case": "dq:0884", "dispute": "d1", "sent": true, "raised": [27173800], "stopped": [20950500, 22830100, 28782400, 28782500, 38782200], "law": {"27173800": true, "20950500": true, "22830100": true, "28782400": true, "28782500": true, "38782200": true}}
+{"case": "dq:0884", "dispute": "d2", "sent": true, "raised": [], "stopped": [20950500, 28782400, 38782200], "law": {"20950500": true, "28782400": true, "38782200": true}}
+{"case": "dq:0884", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0888", "dispute": "d1", "sent": true, "raised": [28883800], "stopped": [22824800], "law": {"28883800": true, "22824800": true}}
+{"case": "dq:0888", "dispute": "d2", "sent": true, "raised": [], "stopped": [22824800], "law": {"22824800": true}}
+{"case": "dq:0903", "dispute": "d1", "sent": true, "raised": [30522400], "stopped": [], "law": {"30522400": false}}
+{"case": "dq:0903", "dispute": "d2", "sent": true, "raised": [17325900, 20464100, 69278600], "stopped": [], "law": {"17325900": false, "20464100": false, "69278600": false}}
+{"case": "dq:0904", "dispute": "d3", "sent": true, "raised": [1813400, 36217400], "stopped": [], "law": {"1813400": null, "36217400": null}}
+{"case": "dq:0908", "dispute": "d1", "sent": true, "raised": [], "stopped": [703900, 25324800, 26761600, 28718400, 30622300, 67004700, 67458900, 67629800, 68800100, 70928900], "law": {"703900": false, "25324800": false, "26761600": false, "28718400": false, "30622300": false, "67004700": false, "67458900": false, "67629800": false, "68800100": false, "70928900": false}}
+{"case": "dq:0911", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0917", "dispute": "d1", "sent": true, "raised": [10464300, 17794800, 26813400], "stopped": [], "law": {"10464300": true, "17794800": true, "26813400": true}}
+{"case": "dq:0917", "dispute": "d2", "sent": true, "raised": [10464300, 17794800, 26813400], "stopped": [], "law": {"10464300": true, "17794800": true, "26813400": true}}
+{"case": "dq:0917", "dispute": "d3", "sent": true, "raised": [27661600], "stopped": [], "law": {"27661600": true}}
+{"case": "dq:0920", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0921", "dispute": "d1", "sent": true, "raised": [17815500, 28865600], "stopped": [], "law": {"17815500": false, "28865600": false}}
+{"case": "dq:0921", "dispute": "d2", "sent": true, "raised": [17815500], "stopped": [], "law": {"17815500": false}}
+{"case": "dq:0931", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0937", "dispute": "d1", "sent": true, "raised": [], "stopped": [28741000, 28741100, 36113000, 36279300, 36830700, 43035100, 44305500], "law": {"28741000": false, "28741100": false, "36113000": false, "36279300": false, "36830700": false, "43035100": false, "44305500": false}}
+{"case": "dq:0937", "dispute": "d2", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0940", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0967", "dispute": "d1", "sent": true, "raised": [57477700], "stopped": [], "law": {"57477700": false}}
+{"case": "dq:0967", "dispute": "d2", "sent": true, "raised": [57477700], "stopped": [], "law": {"57477700": false}}
+{"case": "dq:0967", "dispute": "d3", "sent": true, "raised": [16422500, 20894100], "stopped": [], "law": {"16422500": false, "20894100": false}}
+{"case": "dq:0967", "dispute": "d4", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0981", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0992", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:0995", "dispute": "d1", "sent": true, "raised": [29547500, 42681800], "stopped": [15817600], "law": {"29547500": null, "42681800": null, "15817600": null}}
+{"case": "dq:1022", "dispute": "d1", "sent": true, "raised": [1339400, 1339401, 22996000, 28268800], "stopped": [67626300], "law": {"1339400": null, "1339401": null, "22996000": null, "28268800": null, "67626300": null}}
+{"case": "dq:1024", "dispute": "d1", "sent": true, "raised": [5907500, 11502200, 17600700], "stopped": [20939800], "law": {"5907500": true, "11502200": true, "17600700": true, "20939800": true}}
+{"case": "dq:1024", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1049", "dispute": "d1", "sent": true, "raised": [5291400, 29270100], "stopped": [], "law": {"5291400": null, "29270100": null}}
+{"case": "dq:1062", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1078", "dispute": "d1", "sent": true, "raised": [], "stopped": [13996600, 24877900], "law": {"13996600": true, "24877900": true}}
+{"case": "dq:1085", "dispute": "d1", "sent": true, "raised": [48829300, 59206700, 59206800], "stopped": [37731200, 62621700, 67620900, 70569600, 71271700], "law": {"48829300": false, "59206700": false, "59206800": false, "37731200": false, "62621700": false, "67620900": false, "70569600": false, "71271700": false}}
+{"case": "dq:1086", "dispute": "d1", "sent": true, "raised": [1492600, 32772800, 36644901], "stopped": [26165400], "law": {"1492600": false, "32772800": false, "36644901": false, "26165400": false}}
+{"case": "dq:1087", "dispute": "d2", "sent": true, "raised": [1432000, 2049000, 6304000, 25295600, 67695500], "stopped": [67617200], "law": {"1432000": false, "2049000": false, "6304000": false, "25295600": false, "67695500": false, "67617200": false}}
+{"case": "dq:1092", "dispute": "d1", "sent": true, "raised": [32502000, 60070600, 70140300], "stopped": [], "law": {"32502000": false, "60070600": false, "70140300": false}}
+{"case": "dq:1093", "dispute": "d1", "sent": true, "raised": [2680300, 6673300, 16544400], "stopped": [34598400, 36835600, 64410200], "law": {"2680300": false, "6673300": false, "16544400": false, "34598400": false, "36835600": false, "64410200": false}}
+{"case": "dq:1093", "dispute": "d2", "sent": true, "raised": [], "stopped": [34598400, 36835600], "law": {"34598400": false, "36835600": false}}
+{"case": "dq:1093", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1094", "dispute": "d1", "sent": true, "raised": [17915100, 36999000], "stopped": [], "law": {"17915100": false, "36999000": false}}
+{"case": "dq:1096", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1130", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1134", "dispute": "d1", "sent": true, "raised": [16533400, 18460801, 18460802, 23128900], "stopped": [], "law": {"16533400": false, "18460801": false, "18460802": false, "23128900": false}}
+{"case": "dq:1134", "dispute": "d2", "sent": true, "raised": [16533400, 20611300, 40981900], "stopped": [], "law": {"16533400": false, "20611300": false, "40981900": false}}
+{"case": "dq:1134", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1134", "dispute": "d4", "sent": true, "raised": [], "stopped": [17912800], "law": {"17912800": false}}
+{"case": "dq:1134", "dispute": "d5", "sent": true, "raised": [], "stopped": [18460900], "law": {"18460900": false}}
+{"case": "dq:1149", "dispute": "d1", "sent": true, "raised": [19904300], "stopped": [], "law": {"19904300": true}}
+{"case": "dq:1150", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1150", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1151", "dispute": "d1", "sent": true, "raised": [3327000, 5701400, 24719300], "stopped": [], "law": {"3327000": false, "5701400": false, "24719300": false}}
+{"case": "dq:1151", "dispute": "d2", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1217", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1250", "dispute": "d1", "sent": true, "raised": [13476900, 27368800, 29608300], "stopped": [], "law": {"13476900": true, "27368800": true, "29608300": true}}
+{"case": "dq:1253", "dispute": "d1", "sent": true, "raised": [43250900], "stopped": [], "law": {"43250900": false}}
+{"case": "dq:1258", "dispute": "d2", "sent": true, "raised": [34149900], "stopped": [], "law": {"34149900": true}}
+{"case": "dq:1271", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1277", "dispute": "d1", "sent": true, "raised": [30244200], "stopped": [], "law": {"30244200": false}}
+{"case": "dq:1296", "dispute": "d1", "sent": true, "raised": [], "stopped": [26174100, 49856400, 69529400, 70781500], "law": {"26174100": false, "49856400": false, "69529400": false, "70781500": false}}
+{"case": "dq:1297", "dispute": "d1", "sent": true, "raised": [844600, 1720900, 6480500], "stopped": [25688900, 42012500], "law": {"844600": null, "1720900": null, "6480500": null, "25688900": null, "42012500": null}}
+{"case": "dq:1297", "dispute": "d2", "sent": true, "raised": [30914400, 31450800, 55747800], "stopped": [], "law": {"30914400": null, "31450800": null, "55747800": null}}
+{"case": "dq:1299", "dispute": "d1", "sent": true, "raised": [27468400], "stopped": [3142700, 33893100], "law": {"27468400": false, "3142700": false, "33893100": false}}
+{"case": "dq:1309", "dispute": "d1", "sent": true, "raised": [12697900, 27032300, 27168300], "stopped": [8271300, 52505400, 52505700], "law": {"12697900": true, "27032300": true, "27168300": true, "8271300": true, "52505400": true, "52505700": true}}
+{"case": "dq:1309", "dispute": "d2", "sent": true, "raised": [12697900, 27032300, 32278900], "stopped": [8271300, 52505400], "law": {"12697900": true, "27032300": true, "32278900": true, "8271300": true, "52505400": true}}
+{"case": "dq:1309", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1309", "dispute": "d4", "sent": true, "raised": [27168300], "stopped": [52505700], "law": {"27168300": true, "52505700": true}}
+{"case": "dq:1324", "dispute": "d1", "sent": true, "raised": [5539300, 33403200], "stopped": [26234800], "law": {"5539300": false, "33403200": false, "26234800": false}}
+{"case": "dq:1336", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1351", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1352", "dispute": "d1", "sent": true, "raised": [7237600, 58000700], "stopped": [], "law": {"7237600": false, "58000700": false}}
+{"case": "dq:1429", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1432", "dispute": "d1", "sent": true, "raised": [], "stopped": [31215600], "law": {"31215600": true}}
+{"case": "dq:1432", "dispute": "d2", "sent": true, "raised": [], "stopped": [31215600], "law": {"31215600": true}}
+{"case": "dq:1435", "dispute": "d1", "sent": true, "raised": [3249400, 4386900, 4633300], "stopped": [21387000], "law": {"3249400": null, "4386900": null, "4633300": null, "21387000": null}}
+{"case": "dq:1435", "dispute": "d2", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1435", "dispute": "d3", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1436", "dispute": "d1", "sent": true, "raised": [1431400, 31757300, 31757401, 33384000], "stopped": [], "law": {"1431400": false, "31757300": false, "31757401": false, "33384000": false}}
+{"case": "dq:1448", "dispute": "d1", "sent": true, "raised": [30027300, 57326300, 69892300], "stopped": [], "law": {"30027300": false, "57326300": false, "69892300": false}}
+{"case": "dq:1448", "dispute": "d2", "sent": true, "raised": [30495800], "stopped": [], "law": {"30495800": false}}
+{"case": "dq:1454", "dispute": "d3", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1479", "dispute": "d1", "sent": true, "raised": [1665001, 6346100, 6746900], "stopped": [], "law": {"1665001": true, "6346100": true, "6746900": true}}
+{"case": "dq:1483", "dispute": "d1", "sent": true, "raised": [1212200, 4702900, 36648600], "stopped": [], "law": {"1212200": false, "4702900": false, "36648600": false}}
+{"case": "dq:1484", "dispute": "d1", "sent": true, "raised": [745201, 4343301, 9006500], "stopped": [], "law": {"745201": true, "4343301": true, "9006500": true}}
+{"case": "dq:1492", "dispute": "d1", "sent": true, "raised": [31707500], "stopped": [], "law": {"31707500": true}}
+{"case": "dq:1496", "dispute": "d1", "sent": true, "raised": [714900, 6369600, 8412100, 43365800, 48785900], "stopped": [], "law": {"714900": false, "6369600": false, "8412100": false, "43365800": false, "48785900": false}}
+{"case": "dq:1496", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1498", "dispute": "d1", "sent": true, "raised": [4516400, 13982900, 20908400], "stopped": [28759800], "law": {"4516400": false, "13982900": false, "20908400": false, "28759800": false}}
+{"case": "dq:1508", "dispute": "d1", "sent": true, "raised": [70003900], "stopped": [], "law": {"70003900": false}}
+{"case": "dq:1517", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1518", "dispute": "d1", "sent": true, "raised": [4430500, 4500200, 4502800, 22948100], "stopped": [], "law": {"4430500": null, "4500200": null, "4502800": null, "22948100": null}}
+{"case": "dq:1524", "dispute": "d1", "sent": true, "raised": [20730300, 35718200, 57422000], "stopped": [11244900], "law": {"20730300": false, "35718200": false, "57422000": false, "11244900": false}}
+{"case": "dq:1526", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1527", "dispute": "d1", "sent": true, "raised": [4441800], "stopped": [], "law": {"4441800": false}}
+{"case": "dq:1539", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1543", "dispute": "d1", "sent": true, "raised": [18516600], "stopped": [], "law": {"18516600": true}}
+{"case": "dq:1550", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1553", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1554", "dispute": "d1", "sent": true, "raised": [], "stopped": [15898700], "law": {"15898700": false}}
+{"case": "dq:1558", "dispute": "d1", "sent": true, "raised": [], "stopped": [26223200, 67462400], "law": {"26223200": false, "67462400": false}}
+{"case": "dq:1558", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1560", "dispute": "d1", "sent": true, "raised": [695100, 1979900, 2679500, 36041000, 46112000], "stopped": [], "law": {"695100": false, "1979900": false, "2679500": false, "36041000": false, "46112000": false}}
+{"case": "dq:1561", "dispute": "d1", "sent": true, "raised": [22607000], "stopped": [], "law": {"22607000": false}}
+{"case": "dq:1566", "dispute": "d2", "sent": true, "raised": [9443400, 16819000, 20842800], "stopped": [], "law": {"9443400": true, "16819000": true, "20842800": true}}
+{"case": "dq:1588", "dispute": "d2", "sent": true, "raised": [62300, 133900, 602500, 19872900], "stopped": [], "law": {"62300": false, "133900": false, "602500": false, "19872900": false}}
+{"case": "dq:1589", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1593", "dispute": "d1", "sent": true, "raised": [1540500, 10948400, 62713100], "stopped": [], "law": {"1540500": false, "10948400": false, "62713100": false}}
+{"case": "dq:1600", "dispute": "d1", "sent": true, "raised": [], "stopped": [12092500, 15743900, 22959000, 40000600, 41142300], "law": {"12092500": true, "15743900": true, "22959000": true, "40000600": true, "41142300": true}}
+{"case": "dq:1600", "dispute": "d2", "sent": true, "raised": [], "stopped": [12092500], "law": {"12092500": true}}
+{"case": "dq:1606", "dispute": "d1", "sent": true, "raised": [4651600, 8142100], "stopped": [], "law": {"4651600": false, "8142100": false}}
+{"case": "dq:1606", "dispute": "d2", "sent": true, "raised": [4651600, 8142100, 9853100], "stopped": [67464400], "law": {"4651600": false, "8142100": false, "9853100": false, "67464400": false}}
+{"case": "dq:1606", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1607", "dispute": "d1", "sent": true, "raised": [33681200], "stopped": [], "law": {"33681200": false}}
+{"case": "dq:1608", "dispute": "d1", "sent": true, "raised": [1274300, 3229300, 4446500], "stopped": [], "law": {"1274300": true, "3229300": true, "4446500": true}}
+{"case": "dq:1613", "dispute": "d1", "sent": true, "raised": [15289200, 21124300, 31267900], "stopped": [], "law": {"15289200": false, "21124300": false, "31267900": false}}
+{"case": "dq:1642", "dispute": "d1", "sent": true, "raised": [769900, 2759300, 6463000], "stopped": [], "law": {"769900": false, "2759300": false, "6463000": false}}
+{"case": "dq:1643", "dispute": "d1", "sent": true, "raised": [19852400, 33363500, 33403800], "stopped": [], "law": {"19852400": false, "33363500": false, "33403800": false}}
+{"case": "dq:1669", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1669", "dispute": "d3", "sent": true, "raised": [], "stopped": [3294900], "law": {"3294900": true}}
+{"case": "dq:1669", "dispute": "d5", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1677", "dispute": "d1", "sent": true, "raised": [20719700, 26901000], "stopped": [44288800], "law": {"20719700": true, "26901000": true, "44288800": true}}
+{"case": "dq:1689", "dispute": "d2", "sent": true, "raised": [7304600, 27380600, 31748900, 58192000], "stopped": [], "law": {"7304600": false, "27380600": false, "31748900": false, "58192000": false}}
+{"case": "dq:1700", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1705", "dispute": "d1", "sent": true, "raised": [20691800, 35117400], "stopped": [], "law": {"20691800": true, "35117400": true}}
+{"case": "dq:1736", "dispute": "d1", "sent": true, "raised": [6387500], "stopped": [], "law": {"6387500": true}}
+{"case": "dq:1736", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1736", "dispute": "d3", "sent": true, "raised": [12314300], "stopped": [], "law": {"12314300": true}}
+{"case": "dq:1736", "dispute": "d4", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1770", "dispute": "d2", "sent": true, "raised": [9809400, 33411800], "stopped": [23997700], "law": {"9809400": true, "33411800": true, "23997700": true}}
+{"case": "dq:1772", "dispute": "d1", "sent": true, "raised": [6922800, 7502400, 67524700], "stopped": [39271400, 45361900], "law": {"6922800": false, "7502400": false, "67524700": false, "39271400": false, "45361900": false}}
+{"case": "dq:1810", "dispute": "d1", "sent": true, "raised": [2213001, 9940002], "stopped": [], "law": {"2213001": true, "9940002": true}}
+{"case": "dq:1822", "dispute": "d1", "sent": true, "raised": [4548200, 4643300, 36052600, 56977500], "stopped": [], "law": {"4548200": false, "4643300": false, "36052600": false, "56977500": false}}
+{"case": "dq:1822", "dispute": "d2", "sent": true, "raised": [69709900], "stopped": [], "law": {"69709900": false}}
+{"case": "dq:1822", "dispute": "d3", "sent": true, "raised": [69709900], "stopped": [], "law": {"69709900": false}}
+{"case": "dq:1822", "dispute": "d4", "sent": true, "raised": [27134300, 27403200, 36052700], "stopped": [], "law": {"27134300": false, "27403200": false, "36052700": false}}
+{"case": "dq:1822", "dispute": "d5", "sent": true, "raised": [30544300], "stopped": [], "law": {"30544300": false}}
+{"case": "dq:1824", "dispute": "d1", "sent": true, "raised": [30034900], "stopped": [], "law": {"30034900": true}}
+{"case": "dq:1825", "dispute": "d1", "sent": true, "raised": [2847700, 9818700, 11723200], "stopped": [], "law": {"2847700": true, "9818700": true, "11723200": true}}
+{"case": "dq:1827", "dispute": "d1", "sent": true, "raised": [1713400, 3234300, 8381500, 23270300], "stopped": [], "law": {"1713400": true, "3234300": true, "8381500": true, "23270300": true}}
+{"case": "dq:1827", "dispute": "d2", "sent": true, "raised": [114901, 1713400], "stopped": [], "law": {"114901": true, "1713400": true}}
+{"case": "dq:1837", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1838", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1839", "dispute": "d1", "sent": true, "raised": [], "stopped": [26516300, 36428000], "law": {"26516300": false, "36428000": false}}
+{"case": "dq:1841", "dispute": "d1", "sent": true, "raised": [1448600, 4346800, 4651400, 7210800, 26490100], "stopped": [], "law": {"1448600": null, "4346800": null, "4651400": null, "7210800": null, "26490100": null}}
+{"case": "dq:1841", "dispute": "d2", "sent": true, "raised": [4346800, 4651400, 26490100], "stopped": [], "law": {"4346800": null, "4651400": null, "26490100": null}}
+{"case": "dq:1841", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1868", "dispute": "d1", "sent": true, "raised": [34124700], "stopped": [], "law": {"34124700": true}}
+{"case": "dq:1868", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1868", "dispute": "d3", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1895", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1896", "dispute": "d1", "sent": true, "raised": [55932800], "stopped": [], "law": {"55932800": false}}
+{"case": "dq:1924", "dispute": "d1", "sent": true, "raised": [], "stopped": [21877300], "law": {"21877300": false}}
+{"case": "dq:1928", "dispute": "d2", "sent": true, "raised": [50834500], "stopped": [], "law": {"50834500": null}}
+{"case": "dq:1938", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1942", "dispute": "d1", "sent": true, "raised": [], "stopped": [3597900, 14840600, 37458700, 39858500], "law": {"3597900": null, "14840600": null, "37458700": null, "39858500": null}}
+{"case": "dq:1943", "dispute": "d1", "sent": true, "raised": [1493100, 3092400, 30846100, 68687100], "stopped": [], "law": {"1493100": false, "3092400": false, "30846100": false, "68687100": false}}
+{"case": "dq:1954", "dispute": "d1", "sent": true, "raised": [33437900], "stopped": [], "law": {"33437900": true}}
+{"case": "dq:1957", "dispute": "d1", "sent": true, "raised": [8475300, 20666800], "stopped": [], "law": {"8475300": true, "20666800": true}}
+{"case": "dq:1961", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:1963", "dispute": "d1", "sent": true, "raised": [2827400, 10192800], "stopped": [], "law": {"2827400": true, "10192800": true}}
+{"case": "dq:1964", "dispute": "d1", "sent": true, "raised": [27459200, 32546000, 37108000], "stopped": [], "law": {"27459200": false, "32546000": false, "37108000": false}}
+{"case": "dq:1964", "dispute": "d3", "sent": true, "raised": [27459200, 37108000], "stopped": [], "law": {"27459200": false, "37108000": false}}
+{"case": "dq:1964", "dispute": "d2", "sent": true, "raised": [32546000], "stopped": [], "law": {"32546000": false}}
+{"case": "dq:1967", "dispute": "d1", "sent": true, "raised": [1218700, 4436300, 7288500], "stopped": [], "law": {"1218700": null, "4436300": null, "7288500": null}}
+{"case": "dq:1979", "dispute": "d1", "sent": true, "raised": [27697700], "stopped": [], "law": {"27697700": false}}
+{"case": "dq:2009", "dispute": "d1", "sent": true, "raised": [661300, 1218800, 1490800], "stopped": [68989500], "law": {"661300": null, "1218800": null, "1490800": null, "68989500": null}}
+{"case": "dq:2009", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2010", "dispute": "d1", "sent": true, "raised": [1691200, 2753800, 4345300, 15301500], "stopped": [], "law": {"1691200": true, "2753800": true, "4345300": true, "15301500": true}}
+{"case": "dq:2025", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2038", "dispute": "d1", "sent": true, "raised": [4537200, 8129500, 13796300, 19015300], "stopped": [32928500], "law": {"4537200": null, "8129500": null, "13796300": null, "19015300": null, "32928500": null}}
+{"case": "dq:2038", "dispute": "d2", "sent": true, "raised": [4537200, 18777100, 19015300], "stopped": [], "law": {"4537200": null, "18777100": null, "19015300": null}}
+{"case": "dq:2054", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2054", "dispute": "d2", "sent": true, "raised": [69888900], "stopped": [], "law": {"69888900": null}}
+{"case": "dq:2080", "dispute": "d1", "sent": true, "raised": [4477000, 25701600, 27019500, 57133200], "stopped": [], "law": {"4477000": false, "25701600": false, "27019500": false, "57133200": false}}
+{"case": "dq:2086", "dispute": "d2", "sent": true, "raised": [33942100], "stopped": [17914800, 18469700], "law": {"33942100": false, "17914800": false, "18469700": false}}
+{"case": "dq:2091", "dispute": "d1", "sent": true, "raised": [4644100, 24852100], "stopped": [], "law": {"4644100": true, "24852100": true}}
+{"case": "dq:2091", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2091", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2091", "dispute": "d4", "sent": true, "raised": [7108700, 47677200], "stopped": [], "law": {"7108700": true, "47677200": true}}
+{"case": "dq:2091", "dispute": "d5", "sent": true, "raised": [19018400], "stopped": [], "law": {"19018400": true}}
+{"case": "dq:2091", "dispute": "d6", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2101", "dispute": "d1", "sent": true, "raised": [2939600, 4393000, 4548900, 24697600, 38128100], "stopped": [], "law": {"2939600": false, "4393000": false, "4548900": false, "24697600": false, "38128100": false}}
+{"case": "dq:2111", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2112", "dispute": "d1", "sent": true, "raised": [], "stopped": [36710600], "law": {"36710600": false}}
+{"case": "dq:2118", "dispute": "d1", "sent": true, "raised": [26927600, 27858800, 36641000, 50426600], "stopped": [36641100], "law": {"26927600": false, "27858800": false, "36641000": false, "50426600": false, "36641100": false}}
+{"case": "dq:2129", "dispute": "d1", "sent": true, "raised": [35993400, 35993500], "stopped": [], "law": {"35993400": null, "35993500": null}}
+{"case": "dq:2129", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2149", "dispute": "d1", "sent": true, "raised": [2304200, 8478900, 10127300], "stopped": [], "law": {"2304200": true, "8478900": true, "10127300": true}}
+{"case": "dq:2151", "dispute": "d1", "sent": true, "raised": [10193100], "stopped": [10193400, 21676200], "law": {"10193100": true, "10193400": true, "21676200": true}}
+{"case": "dq:2151", "dispute": "d2", "sent": true, "raised": [10193200, 12805700], "stopped": [], "law": {"10193200": true, "12805700": true}}
+{"case": "dq:2151", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2177", "dispute": "d1", "sent": true, "raised": [19436700], "stopped": [], "law": {"19436700": true}}
+{"case": "dq:2182", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2187", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2203", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2207", "dispute": null, "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2211", "dispute": "d1", "sent": true, "raised": [7503900, 32412300, 32729600], "stopped": [], "law": {"7503900": false, "32412300": false, "32729600": false}}
+{"case": "dq:2219", "dispute": "d1", "sent": true, "raised": [10340100], "stopped": [], "law": {"10340100": true}}
+{"case": "dq:2222", "dispute": "d1", "sent": true, "raised": [1790300], "stopped": [], "law": {"1790300": true}}
+{"case": "dq:2228", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2231", "dispute": "d1", "sent": true, "raised": [19880600, 53314001], "stopped": [2576200, 10594200], "law": {"19880600": null, "53314001": null, "2576200": null, "10594200": null}}
+{"case": "dq:2231", "dispute": "d2", "sent": true, "raised": [7052700, 30601600, 65374800], "stopped": [2576200, 10594200], "law": {"7052700": null, "30601600": null, "65374800": null, "2576200": null, "10594200": null}}
+{"case": "dq:2232", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2234", "dispute": "d1", "sent": true, "raised": [27472700, 33296500, 33395700], "stopped": [], "law": {"27472700": false, "33296500": false, "33395700": false}}
+{"case": "dq:2251", "dispute": "d1", "sent": true, "raised": [], "stopped": [26108100], "law": {"26108100": true}}
+{"case": "dq:2254", "dispute": "d1", "sent": true, "raised": [26914700, 37588200, 65230000], "stopped": [], "law": {"26914700": false, "37588200": false, "65230000": false}}
+{"case": "dq:2260", "dispute": "d2", "sent": true, "raised": [30138700, 30163300, 34228800], "stopped": [], "law": {"30138700": false, "30163300": false, "34228800": false}}
+{"case": "dq:2260", "dispute": "d3", "sent": true, "raised": [20573300, 30138700, 36738100], "stopped": [], "law": {"20573300": false, "30138700": false, "36738100": false}}
+{"case": "dq:2260", "dispute": "d4", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2277", "dispute": "d1", "sent": true, "raised": [2982200, 2991800, 57530700], "stopped": [], "law": {"2982200": true, "2991800": true, "57530700": true}}
+{"case": "dq:2301", "dispute": "d2", "sent": true, "raised": [], "stopped": [18419500], "law": {"18419500": null}}
+{"case": "dq:2301", "dispute": "d3", "sent": true, "raised": [], "stopped": [53217400], "law": {"53217400": null}}
+{"case": "dq:2313", "dispute": "d1", "sent": true, "raised": [1701800, 4695900, 4737500, 4787800, 39019200], "stopped": [23174800], "law": {"1701800": true, "4695900": true, "4737500": true, "4787800": true, "39019200": true, "23174800": true}}
+{"case": "dq:2313", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2357", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2376", "dispute": "d1", "sent": true, "raised": [20621500, 55660000], "stopped": [23301100], "law": {"20621500": true, "55660000": true, "23301100": true}}
+{"case": "dq:2397", "dispute": "d1", "sent": true, "raised": [9463300, 11446300], "stopped": [], "law": {"9463300": true, "11446300": true}}
+{"case": "dq:2408", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2408", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2408", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2415", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2428", "dispute": "d1", "sent": true, "raised": [8162100, 31703400, 37495800], "stopped": [], "law": {"8162100": false, "31703400": false, "37495800": false}}
+{"case": "dq:2458", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2461", "dispute": "d1", "sent": true, "raised": [30163100, 30793200, 30818700], "stopped": [25300600], "law": {"30163100": false, "30793200": false, "30818700": false, "25300600": false}}
+{"case": "dq:2469", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2477", "dispute": "d1", "sent": true, "raised": [31773500], "stopped": [], "law": {"31773500": null}}
+{"case": "dq:2479", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2492", "dispute": "d1", "sent": true, "raised": [3081300, 16716900, 17185000], "stopped": [], "law": {"3081300": false, "16716900": false, "17185000": false}}
+{"case": "dq:2510", "dispute": "d1", "sent": true, "raised": [9481400, 19126700, 57305900], "stopped": [23103700, 40235900], "law": {"9481400": true, "19126700": true, "57305900": true, "23103700": true, "40235900": true}}
+{"case": "dq:2511", "dispute": "d1", "sent": true, "raised": [27474900], "stopped": [26228300, 26747400, 37192900, 52854000, 54934100, 67478000, 67601000, 67842400, 68428400, 68795500], "law": {"27474900": false, "26228300": false, "26747400": false, "37192900": false, "52854000": false, "54934100": false, "67478000": false, "67601000": false, "67842400": false, "68428400": false, "68795500": false}}
+{"case": "dq:2511", "dispute": "d2", "sent": true, "raised": [], "stopped": [47431500], "law": {"47431500": false}}
+{"case": "dq:2521", "dispute": "d1", "sent": true, "raised": [1640600, 2125800, 6156701], "stopped": [], "law": {"1640600": true, "2125800": true, "6156701": true}}
+{"case": "dq:2527", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2530", "dispute": "d1", "sent": true, "raised": [32447100, 36921600, 50839200], "stopped": [25766900, 67046500, 69026900, 69150300, 69150400], "law": {"32447100": false, "36921600": false, "50839200": false, "25766900": null, "67046500": null, "69026900": null, "69150300": null, "69150400": null}}
+{"case": "dq:2532", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2550", "dispute": "d1", "sent": true, "raised": [], "stopped": [37090600], "law": {"37090600": null}}
+{"case": "dq:2557", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2586", "dispute": "d2", "sent": true, "raised": [49626800], "stopped": [52854500], "law": {"49626800": true, "52854500": true}}
+{"case": "dq:2603", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2672", "dispute": "d1", "sent": true, "raised": [2135300, 9898501], "stopped": [17101600, 53961700, 54036900], "law": {"2135300": true, "9898501": true, "17101600": true, "53961700": true, "54036900": true}}
+{"case": "dq:2695", "dispute": "d2", "sent": true, "raised": [2704300], "stopped": [], "law": {"2704300": true}}
+{"case": "dq:2703", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2703", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2705", "dispute": "d1", "sent": true, "raised": [5776100, 5786000, 17701900], "stopped": [12648500, 53993800, 64779200, 64779300], "law": {"5776100": false, "5786000": false, "17701900": false, "12648500": false, "53993800": false, "64779200": false, "64779300": false}}
+{"case": "dq:2705", "dispute": "d2", "sent": true, "raised": [], "stopped": [12648500, 53993800, 64779200, 64779300], "law": {"12648500": false, "53993800": false, "64779200": false, "64779300": false}}
+{"case": "dq:2710", "dispute": "d1", "sent": true, "raised": [11416900, 26975100], "stopped": [], "law": {"11416900": true, "26975100": true}}
+{"case": "dq:2710", "dispute": "d2", "sent": true, "raised": [11416800], "stopped": [11417200], "law": {"11416800": true, "11417200": true}}
+{"case": "dq:2710", "dispute": null, "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2724", "dispute": "d2", "sent": true, "raised": [11593500, 12730900], "stopped": [], "law": {"11593500": true, "12730900": true}}
+{"case": "dq:2742", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2743", "dispute": "d1", "sent": true, "raised": [], "stopped": [23472300], "law": {"23472300": true}}
+{"case": "dq:2743", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2744", "dispute": "d1", "sent": true, "raised": [16668600], "stopped": [], "law": {"16668600": true}}
+{"case": "dq:2745", "dispute": "d1", "sent": true, "raised": [9779400], "stopped": [3492700, 11580400, 12719000, 14318100, 14679300, 14780600, 15961800, 38941300], "law": {"9779400": true, "3492700": true, "11580400": true, "12719000": true, "14318100": true, "14679300": true, "14780600": true, "15961800": true, "38941300": true}}
+{"case": "dq:2745", "dispute": "d2", "sent": true, "raised": [9779400, 11579900], "stopped": [11580500, 12715700], "law": {"9779400": true, "11579900": true, "11580500": true, "12715700": true}}
+{"case": "dq:2745", "dispute": "d3", "sent": true, "raised": [], "stopped": [3492700, 12719000, 14318100, 14679300, 14780600, 15961800, 38941300], "law": {"3492700": true, "12719000": true, "14318100": true, "14679300": true, "14780600": true, "15961800": true, "38941300": true}}
+{"case": "dq:2754", "dispute": "d2", "sent": true, "raised": [11787900], "stopped": [], "law": {"11787900": true}}
+{"case": "dq:2754", "dispute": "d1", "sent": true, "raised": [2911200, 11787800, 14025000], "stopped": [], "law": {"2911200": true, "11787800": true, "14025000": true}}
+{"case": "dq:2759", "dispute": "d1", "sent": true, "raised": [2003300, 7296500, 8234800], "stopped": [], "law": {"2003300": false, "7296500": false, "8234800": false}}
+{"case": "dq:2760", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2773", "dispute": "d1", "sent": true, "raised": [11442000], "stopped": [38780400], "law": {"11442000": true, "38780400": true}}
+{"case": "dq:2773", "dispute": "d2", "sent": true, "raised": [57550800], "stopped": [11442500, 22837700, 34089000], "law": {"57550800": true, "11442500": true, "22837700": true, "34089000": true}}
+{"case": "dq:2773", "dispute": "d3", "sent": true, "raised": [], "stopped": [20946300], "law": {"20946300": true}}
+{"case": "dq:2778", "dispute": "d1", "sent": true, "raised": [11460800, 16695400, 20599700], "stopped": [14745500], "law": {"11460800": true, "16695400": true, "20599700": true, "14745500": true}}
+{"case": "dq:2778", "dispute": "d2", "sent": true, "raised": [], "stopped": [14745500], "law": {"14745500": true}}
+{"case": "dq:2778", "dispute": "d4", "sent": true, "raised": [56964700, 57236500], "stopped": [], "law": {"56964700": true, "57236500": true}}
+{"case": "dq:2778", "dispute": "d5", "sent": true, "raised": [], "stopped": [22989800], "law": {"22989800": true}}
+{"case": "dq:2780", "dispute": "d1", "sent": true, "raised": [1336300, 2814400, 9813700, 23967500], "stopped": [], "law": {"1336300": true, "2814400": true, "9813700": true, "23967500": true}}
+{"case": "dq:2783", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2784", "dispute": "d1", "sent": true, "raised": [57550800], "stopped": [11442500, 22837700, 34089000], "law": {"57550800": true, "11442500": true, "22837700": true, "34089000": true}}
+{"case": "dq:2799", "dispute": "d1", "sent": true, "raised": [11415300], "stopped": [], "law": {"11415300": true}}
+{"case": "dq:2804", "dispute": "d1", "sent": true, "raised": [20021700, 50351700, 68137600], "stopped": [], "law": {"20021700": false, "50351700": false, "68137600": false}}
+{"case": "dq:2838", "dispute": "d1", "sent": true, "raised": [1912200, 4084600, 4101700, 23967400], "stopped": [], "law": {"1912200": true, "4084600": true, "4101700": true, "23967400": true}}
+{"case": "dq:2838", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2841", "dispute": "d1", "sent": true, "raised": [31711800, 55804800, 70127000, 70734600], "stopped": [], "law": {"31711800": false, "55804800": false, "70127000": false, "70734600": false}}
+{"case": "dq:2842", "dispute": "d2", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2854", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2867", "dispute": "d1", "sent": true, "raised": [2460700, 2460800, 4083500, 22585300, 25024800], "stopped": [], "law": {"2460700": true, "2460800": true, "4083500": true, "22585300": true, "25024800": true}}
+{"case": "dq:2894", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2895", "dispute": "d1", "sent": true, "raised": [2703100, 11446500, 11463300], "stopped": [], "law": {"2703100": true, "11446500": true, "11463300": true}}
+{"case": "dq:2908", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2910", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2914", "dispute": "d1", "sent": true, "raised": [42062300], "stopped": [3474200, 14773900], "law": {"42062300": true, "3474200": true, "14773900": true}}
+{"case": "dq:2916", "dispute": "d1", "sent": true, "raised": [6791000, 26791200, 27025200], "stopped": [], "law": {"6791000": true, "26791200": true, "27025200": true}}
+{"case": "dq:2920", "dispute": "d1", "sent": true, "raised": [6441000], "stopped": [], "law": {"6441000": true}}
+{"case": "dq:2921", "dispute": "d1", "sent": true, "raised": [8108300, 26827400, 27273900], "stopped": [], "law": {"8108300": true, "26827400": true, "27273900": true}}
+{"case": "dq:2921", "dispute": "d2", "sent": true, "raised": [26827400, 27273900], "stopped": [], "law": {"26827400": true, "27273900": true}}
+{"case": "dq:2922", "dispute": "d1", "sent": true, "raised": [1671200, 1680500, 27002700], "stopped": [], "law": {"1671200": true, "1680500": true, "27002700": true}}
+{"case": "dq:2924", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2929", "dispute": "d1", "sent": true, "raised": [7384100, 34165000, 37096900], "stopped": [], "law": {"7384100": true, "34165000": true, "37096900": true}}
+{"case": "dq:2934", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2934", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2938", "dispute": "d1", "sent": true, "raised": [11655800, 27527800], "stopped": [12875800], "law": {"11655800": true, "27527800": true, "12875800": true}}
+{"case": "dq:2964", "dispute": "d1", "sent": true, "raised": [11703000, 13596900], "stopped": [], "law": {"11703000": true, "13596900": true}}
+{"case": "dq:2969", "dispute": "d1", "sent": true, "raised": [1405300, 7257000, 29194300], "stopped": [], "law": {"1405300": false, "7257000": false, "29194300": false}}
+{"case": "dq:2972", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2972", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2972", "dispute": "d5", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2972", "dispute": "d7", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2972", "dispute": "d8", "sent": true, "raised": [16659600, 22597900, 40351800], "stopped": [], "law": {"16659600": true, "22597900": null, "40351800": true}}
+{"case": "dq:2972", "dispute": "d9", "sent": true, "raised": [1077100, 8890100, 16659600, 40351800], "stopped": [], "law": {"1077100": true, "8890100": true, "16659600": true, "40351800": true}}
+{"case": "dq:2979", "dispute": "d1", "sent": true, "raised": [606100, 39286100], "stopped": [], "law": {"606100": false, "39286100": false}}
+{"case": "dq:2981", "dispute": "d1", "sent": true, "raised": [26808000, 33377500, 34160400], "stopped": [], "law": {"26808000": null, "33377500": null, "34160400": null}}
+{"case": "dq:2986", "dispute": "d1", "sent": true, "raised": [1384700, 1916400, 2470800, 3321200], "stopped": [14862200, 22508600], "law": {"1384700": true, "1916400": true, "2470800": true, "3321200": true, "14862200": true, "22508600": true}}
+{"case": "dq:2986", "dispute": "d2", "sent": true, "raised": [31655200, 50564400, 57256700], "stopped": [], "law": {"31655200": true, "50564400": true, "57256700": true}}
+{"case": "dq:2996", "dispute": "d3", "sent": true, "raised": [19272900, 26385100], "stopped": [3561600, 10367900, 10368000, 11005900, 14720100, 14865400, 25013600, 49377100], "law": {"19272900": true, "26385100": true, "3561600": true, "10367900": true, "10368000": true, "11005900": true, "14720100": true, "14865400": true, "25013600": true, "49377100": true}}
+{"case": "dq:2996", "dispute": "d4", "sent": true, "raised": [26385100], "stopped": [], "law": {"26385100": true}}
+{"case": "dq:2996", "dispute": "d5", "sent": true, "raised": [], "stopped": [3561600, 13035400, 14720100, 14865400, 49377100], "law": {"3561600": true, "13035400": true, "14720100": true, "14865400": true, "49377100": true}}
+{"case": "dq:2996", "dispute": "d6", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:2996", "dispute": "d7", "sent": true, "raised": [2880800, 4151300, 10367500], "stopped": [], "law": {"2880800": null, "4151300": true, "10367500": true}}
+{"case": "dq:3002", "dispute": "d1", "sent": true, "raised": [16706600, 57112200], "stopped": [21545800, 23904500, 30652200, 40286200, 62321300], "law": {"16706600": null, "57112200": null, "21545800": false, "23904500": false, "30652200": false, "40286200": false, "62321300": false}}
+{"case": "dq:3017", "dispute": "d1", "sent": true, "raised": [6413300, 7459400, 41762900], "stopped": [], "law": {"6413300": true, "7459400": true, "41762900": true}}
+{"case": "dq:3026", "dispute": "d1", "sent": true, "raised": [6378700, 6799100, 7447000, 50824400], "stopped": [21228300, 38178700], "law": {"6378700": true, "6799100": true, "7447000": true, "50824400": true, "21228300": true, "38178700": true}}
+{"case": "dq:3028", "dispute": "d1", "sent": true, "raised": [4114100], "stopped": [], "law": {"4114100": null}}
+{"case": "dq:3031", "dispute": "d1", "sent": true, "raised": [4212100, 37510500, 71390200], "stopped": [67798200], "law": {"4212100": false, "37510500": false, "71390200": false, "67798200": false}}
+{"case": "dq:3038", "dispute": "d1", "sent": true, "raised": [2982200, 2991800, 57530700], "stopped": [], "law": {"2982200": true, "2991800": true, "57530700": true}}
+{"case": "dq:3039", "dispute": "d1", "sent": true, "raised": [5175000, 54875100], "stopped": [23885700], "law": {"5175000": false, "54875100": false, "23885700": false}}
+{"case": "dq:3046", "dispute": "d2", "sent": true, "raised": [3595000, 14838600], "stopped": [], "law": {"3595000": false, "14838600": false}}
+{"case": "dq:3055", "dispute": "d1", "sent": true, "raised": [], "stopped": [54315300], "law": {"54315300": null}}
+{"case": "dq:3078", "dispute": "d1", "sent": true, "raised": [2867400, 11764300, 30502400, 41542800], "stopped": [11764500, 30951800, 31100000], "law": {"2867400": true, "11764300": true, "30502400": true, "41542800": true, "11764500": true, "30951800": true, "31100000": true}}
+{"case": "dq:3089", "dispute": "d2", "sent": true, "raised": [1715000, 30046000, 31298900], "stopped": [], "law": {"1715000": true, "30046000": true, "31298900": true}}
+{"case": "dq:3089", "dispute": "d1", "sent": true, "raised": [1715000, 4138400, 11529200, 23113300], "stopped": [3455300, 12299800, 14770700, 40144000], "law": {"1715000": true, "4138400": true, "11529200": true, "23113300": true, "3455300": true, "12299800": true, "14770700": true, "40144000": true}}
+{"case": "dq:3103", "dispute": "d1", "sent": true, "raised": [2869900, 7048600, 8159200, 24982000, 53307000], "stopped": [8159300, 13866000, 24225100], "law": {"2869900": null, "7048600": null, "8159200": null, "24982000": null, "53307000": null, "8159300": null, "13866000": null, "24225100": null}}
+{"case": "dq:3114", "dispute": "d1", "sent": true, "raised": [29209700, 56098900], "stopped": [], "law": {"29209700": false, "56098900": false}}
+{"case": "dq:3127", "dispute": "d1", "sent": true, "raised": [37008100, 50813200, 70505600], "stopped": [], "law": {"37008100": false, "50813200": false, "70505600": false}}
+{"case": "dq:3127", "dispute": "d2", "sent": true, "raised": [37008100, 50813200, 70505600], "stopped": [], "law": {"37008100": false, "50813200": false, "70505600": false}}
+{"case": "dq:3142", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3156", "dispute": "d1", "sent": true, "raised": [], "stopped": [26200700, 52421400, 53512300, 65161700, 66990300, 68550400], "law": {"26200700": false, "52421400": false, "53512300": false, "65161700": false, "66990300": false, "68550400": false}}
+{"case": "dq:3162", "dispute": "d3", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3190", "dispute": "d1", "sent": true, "raised": [25680600], "stopped": [25680500], "law": {"25680600": false, "25680500": false}}
+{"case": "dq:3197", "dispute": "d1", "sent": true, "raised": [], "stopped": [11530600, 12404800, 53958000], "law": {"11530600": true, "12404800": true, "53958000": true}}
+{"case": "dq:3199", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3199", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3253", "dispute": "d1", "sent": true, "raised": [12639600, 17001000, 19751900], "stopped": [], "law": {"12639600": true, "17001000": true, "19751900": true}}
+{"case": "dq:3271", "dispute": "d1", "sent": true, "raised": [], "stopped": [3398500, 12666000, 40297900, 40539800], "law": {"3398500": true, "12666000": true, "40297900": true, "40539800": true}}
+{"case": "dq:3271", "dispute": "d2", "sent": true, "raised": [2810200, 7496600, 12666100], "stopped": [3398100, 23958500, 25901500], "law": {"2810200": true, "7496600": true, "12666100": true, "3398100": true, "23958500": true, "25901500": true}}
+{"case": "dq:3335", "dispute": "d1", "sent": true, "raised": [883000, 2334200, 8468700, 23783900], "stopped": [], "law": {"883000": true, "2334200": true, "8468700": true, "23783900": true}}
+{"case": "dq:3346", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3366", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3367", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3368", "dispute": "d1", "sent": true, "raised": [469700, 43363700], "stopped": [], "law": {"469700": null, "43363700": null}}
+{"case": "dq:3368", "dispute": "d2", "sent": true, "raised": [684100, 1185700], "stopped": [], "law": {"684100": null, "1185700": null}}
+{"case": "dq:3403", "dispute": "d1", "sent": true, "raised": [29584600, 30461500, 31528400], "stopped": [69363700], "law": {"29584600": false, "30461500": false, "31528400": false, "69363700": false}}
+{"case": "dq:3417", "dispute": "d2", "sent": true, "raised": [1005100], "stopped": [], "law": {"1005100": true}}
+{"case": "dq:3434", "dispute": "d1", "sent": true, "raised": [756200, 1249900, 1250000, 20290400], "stopped": [14656100, 14746200, 21034400, 22911900, 40376600, 52830600, 61037700], "law": {"756200": true, "1249900": true, "1250000": true, "20290400": true, "14656100": true, "14746200": true, "21034400": true, "22911900": true, "40376600": true, "52830600": true, "61037700": true}}
+{"case": "dq:3434", "dispute": "d2", "sent": true, "raised": [20290400], "stopped": [], "law": {"20290400": true}}
+{"case": "dq:3434", "dispute": "d5", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3434", "dispute": "d17", "sent": true, "raised": [6161600], "stopped": [], "law": {"6161600": true}}
+{"case": "dq:3443", "dispute": "d1", "sent": true, "raised": [742001, 1509800, 1637100, 23020300], "stopped": [2589500, 2589600], "law": {"742001": true, "1509800": true, "1637100": true, "23020300": true, "2589500": true, "2589600": true}}
+{"case": "dq:3448", "dispute": "d3", "sent": true, "raised": [33419600, 56898300], "stopped": [], "law": {"33419600": true, "56898300": true}}
+{"case": "dq:3490", "dispute": "d1", "sent": true, "raised": [481500, 481501, 17287501], "stopped": [], "law": {"481500": false, "481501": false, "17287501": false}}
+{"case": "dq:3503", "dispute": "d1", "sent": true, "raised": [17270500, 18239300, 18903800], "stopped": [], "law": {"17270500": false, "18239300": false, "18903800": false}}
+{"case": "dq:3504", "dispute": "d1", "sent": true, "raised": [6693400, 20091300, 27107400], "stopped": [25701100, 26227500], "law": {"6693400": false, "20091300": false, "27107400": false, "25701100": false, "26227500": false}}
+{"case": "dq:3504", "dispute": "d2", "sent": true, "raised": [6693400, 20091300, 27107400], "stopped": [], "law": {"6693400": false, "20091300": false, "27107400": false}}
+{"case": "dq:3513", "dispute": "d1", "sent": true, "raised": [1267100, 2751400, 6386900, 11531400], "stopped": [], "law": {"1267100": true, "2751400": true, "6386900": true, "11531400": true}}
+{"case": "dq:3517", "dispute": "d1", "sent": true, "raised": [33973200, 57127700], "stopped": [47636000, 67313900], "law": {"33973200": false, "57127700": false, "47636000": false, "67313900": false}}
+{"case": "dq:3518", "dispute": "d1", "sent": true, "raised": [8079200, 27328700], "stopped": [13879400, 19243400, 22290300, 22290400, 23415800, 24217700, 40186700, 42141800], "law": {"8079200": false, "27328700": false, "13879400": false, "19243400": false, "22290300": false, "22290400": false, "23415800": false, "24217700": false, "40186700": false, "42141800": false}}
+{"case": "dq:3549", "dispute": "d1", "sent": true, "raised": [27328100], "stopped": [26619600, 26724100, 37468500, 67589000, 67589100], "law": {"27328100": null, "26619600": null, "26724100": null, "37468500": null, "67589000": null, "67589100": null}}
+{"case": "dq:3576", "dispute": "d4", "sent": true, "raised": [], "stopped": [31341400], "law": {"31341400": null}}
+{"case": "dq:3576", "dispute": "d5", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3592", "dispute": "d1", "sent": true, "raised": [], "stopped": [14662200], "law": {"14662200": true}}
+{"case": "dq:3604", "dispute": "d1", "sent": true, "raised": [20644400], "stopped": [], "law": {"20644400": false}}
+{"case": "dq:3605", "dispute": "d1", "sent": true, "raised": [], "stopped": [67006100, 67798800], "law": {"67006100": false, "67798800": false}}
+{"case": "dq:3615", "dispute": "d1", "sent": true, "raised": [3012100, 7227300, 15137400], "stopped": [], "law": {"3012100": null, "7227300": null, "15137400": null}}
+{"case": "dq:3615", "dispute": "d2", "sent": true, "raised": [3012100, 7227300, 40828700], "stopped": [], "law": {"3012100": null, "7227300": null, "40828700": null}}
+{"case": "dq:3645", "dispute": "d5", "sent": true, "raised": [1418100, 2643500, 49504200], "stopped": [], "law": {"1418100": true, "2643500": true, "49504200": true}}
+{"case": "dq:3684", "dispute": "d1", "sent": true, "raised": [51031200, 70118500], "stopped": [68408400, 68411600], "law": {"51031200": false, "70118500": false, "68408400": false, "68411600": false}}
+{"case": "dq:3688", "dispute": "d1", "sent": true, "raised": [26969000], "stopped": [], "law": {"26969000": false}}
+{"case": "dq:3743", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3774", "dispute": "d1", "sent": true, "raised": [2838700, 11580100, 12711100], "stopped": [41509900], "law": {"2838700": true, "11580100": true, "12711100": true, "41509900": true}}
+{"case": "dq:3775", "dispute": "d1", "sent": true, "raised": [7227000], "stopped": [], "law": {"7227000": null}}
+{"case": "dq:3775", "dispute": "d2", "sent": true, "raised": [7227000], "stopped": [], "law": {"7227000": null}}
+{"case": "dq:3777", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3795", "dispute": "d1", "sent": true, "raised": [53307800], "stopped": [], "law": {"53307800": true}}
+{"case": "dq:3814", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3830", "dispute": "d1", "sent": true, "raised": [6179400, 7346200, 8072500], "stopped": [], "law": {"6179400": false, "7346200": false, "8072500": false}}
+{"case": "dq:3872", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3876", "dispute": "d2", "sent": true, "raised": [6085300, 6180400], "stopped": [], "law": {"6085300": true, "6180400": true}}
+{"case": "dq:3876", "dispute": "d3", "sent": true, "raised": [10193200, 12805700], "stopped": [], "law": {"10193200": true, "12805700": true}}
+{"case": "dq:3885", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3893", "dispute": "d1", "sent": true, "raised": [27597000, 37076700, 70496100], "stopped": [], "law": {"27597000": true, "37076700": true, "70496100": true}}
+{"case": "dq:3919", "dispute": "d1", "sent": true, "raised": [1788400, 4087000, 6566900, 11648000], "stopped": [11648100, 14368100, 15974600], "law": {"1788400": true, "4087000": true, "6566900": true, "11648000": true, "11648100": true, "14368100": true, "15974600": true}}
+{"case": "dq:3939", "dispute": null, "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:3999", "dispute": "d1", "sent": true, "raised": [17511400], "stopped": [], "law": {"17511400": true}}
+{"case": "dq:4026", "dispute": "d4", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:4026", "dispute": "d5", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:4026", "dispute": "d6", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:4036", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:4060", "dispute": "d4", "sent": true, "raised": [29872900], "stopped": [11461500, 12099000, 20986600], "law": {"29872900": true, "11461500": true, "12099000": true, "20986600": true}}
+{"case": "dq:4060", "dispute": "d16", "sent": true, "raised": [11460800], "stopped": [3444000, 12096800, 14745500, 20984100], "law": {"11460800": true, "3444000": true, "12096800": true, "14745500": true, "20984100": true}}
+{"case": "dq:4060", "dispute": "d17", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:4101", "dispute": null, "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dq:4113", "dispute": "d1", "sent": true, "raised": [1349900, 9827100, 11378900], "stopped": [13473700, 24291800], "law": {"1349900": true, "9827100": true, "11378900": true, "13473700": true, "24291800": true}}
+{"case": "dt:0018", "dispute": "d1", "sent": true, "raised": [1169100, 6514600, 7182200], "stopped": [3597200, 14839900], "law": {"1169100": false, "6514600": false, "7182200": false, "3597200": false, "14839900": false}}
+{"case": "dt:0018", "dispute": "d2", "sent": true, "raised": [], "stopped": [32133300, 37085600, 71249500], "law": {"32133300": false, "37085600": false, "71249500": false}}
+{"case": "dt:0020", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dt:0032", "dispute": "d1", "sent": true, "raised": [847400, 3247000, 5411900], "stopped": [12571100, 28809500, 37191300], "law": {"847400": true, "3247000": true, "5411900": true, "12571100": null, "28809500": null, "37191300": null}}
+{"case": "dt:0042", "dispute": "d1", "sent": true, "raised": [718400, 12697900, 27032300, 32278900], "stopped": [8271300, 52505400], "law": {"718400": true, "12697900": true, "27032300": true, "32278900": true, "8271300": true, "52505400": true}}
+{"case": "dt:0054", "dispute": "d1", "sent": true, "raised": [1219700, 2008100, 26497900, 36028801, 67125300], "stopped": [], "law": {"1219700": false, "2008100": false, "26497900": false, "36028801": false, "67125300": false}}
+{"case": "dt:0066", "dispute": "d1", "sent": true, "raised": [668600, 668601, 19892000, 37419700], "stopped": [], "law": {"668600": false, "668601": false, "19892000": false, "37419700": false}}
+{"case": "dt:0077", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dt:0078", "dispute": "d1", "sent": true, "raised": [34742300], "stopped": [31386300, 34744000, 34995800, 35061500, 35210000, 35769700], "law": {"34742300": false, "31386300": false, "34744000": false, "34995800": false, "35061500": false, "35210000": false, "35769700": false}}
+{"case": "dt:0084", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "dt:0098", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dt:0121", "dispute": "d1", "sent": true, "raised": [1089800, 1403800], "stopped": [], "law": {"1089800": false, "1403800": false}}
+{"case": "dt:0125", "dispute": "d1", "sent": true, "raised": [1292800, 2269100, 3239700, 39305101], "stopped": [], "law": {"1292800": true, "2269100": true, "3239700": true, "39305101": true}}
+{"case": "dt:0125", "dispute": "d2", "sent": true, "raised": [3239700, 9775600, 39305101], "stopped": [10027900], "law": {"3239700": true, "9775600": true, "39305101": true, "10027900": true}}
+{"case": "dt:0133", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dt:0133", "dispute": "d1", "sent": true, "raised": [808600, 1260300, 3214400], "stopped": [], "law": {"808600": null, "1260300": null, "3214400": null}}
+{"case": "dt:0143", "dispute": "d1", "sent": true, "raised": [293900, 3336600, 11225300], "stopped": [], "law": {"293900": true, "3336600": null, "11225300": true}}
+{"case": "dt:0145", "dispute": "d1", "sent": true, "raised": [221601, 11365800, 26384800], "stopped": [3561600, 10367900, 10368000, 11005900, 14720100, 14865400, 22363900, 25013600, 49377100, 65943900], "law": {"221601": true, "11365800": true, "26384800": true, "3561600": true, "10367900": true, "10368000": true, "11005900": true, "14720100": true, "14865400": true, "22363900": true, "25013600": true, "49377100": true, "65943900": true}}
+{"case": "dt:0173", "dispute": "d1", "sent": true, "raised": [654701, 14500500, 67782900], "stopped": [], "law": {"654701": false, "14500500": false, "67782900": false}}
+{"case": "dt:0173", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "dt:0182", "dispute": "d1", "sent": true, "raised": [742001, 1509800, 1637100, 23020300], "stopped": [2589500, 2589600], "law": {"742001": true, "1509800": true, "1637100": true, "23020300": true, "2589500": true, "2589600": true}}
+{"case": "dt:0198", "dispute": "d1", "sent": true, "raised": [3562500, 14866200], "stopped": [], "law": {"3562500": true, "14866200": true}}
+{"case": "dt:0199", "dispute": "d1", "sent": true, "raised": [994700, 31473300], "stopped": [], "law": {"994700": true, "31473300": true}}
+{"case": "dt:0210", "dispute": "d1", "sent": true, "raised": [1292800, 2269100, 3239700, 39168100, 40972505], "stopped": [], "law": {"1292800": true, "2269100": true, "3239700": true, "39168100": true, "40972505": true}}
+{"case": "dt:0211", "dispute": "d1", "sent": true, "raised": [1089800, 1403800, 3653100], "stopped": [10808500, 37291600, 65067000], "law": {"1089800": false, "1403800": false, "3653100": false, "10808500": false, "37291600": false, "65067000": false}}
+{"case": "iah:0034", "dispute": "d2", "sent": true, "raised": [1659700, 2122800, 5467200], "stopped": [40049500, 67246500], "law": {"1659700": true, "2122800": true, "5467200": true, "40049500": true, "67246500": true}}
+{"case": "iah:0050", "dispute": "d1", "sent": true, "raised": [6067300, 22977500, 40789500, 59014900], "stopped": [], "law": {"6067300": true, "22977500": true, "40789500": true, "59014900": true}}
+{"case": "iah:0051", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0075", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0085", "dispute": "d1", "sent": true, "raised": [11475300], "stopped": [], "law": {"11475300": true}}
+{"case": "iah:0091", "dispute": "d1", "sent": true, "raised": [], "stopped": [22979600, 32071200], "law": {"22979600": true, "32071200": true}}
+{"case": "iah:0098", "dispute": "d1", "sent": true, "raised": [4566900, 11429200, 15291600, 22855700], "stopped": [], "law": {"4566900": null, "11429200": null, "15291600": null, "22855700": null}}
+{"case": "iah:0116", "dispute": "d1", "sent": true, "raised": [1251900, 2719300, 11450600], "stopped": [], "law": {"1251900": true, "2719300": true, "11450600": true}}
+{"case": "iah:0130", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0133", "dispute": "d1", "sent": true, "raised": [11444700], "stopped": [11444800, 22837200, 40034700], "law": {"11444700": true, "11444800": true, "22837200": true, "40034700": true}}
+{"case": "iah:0136", "dispute": "d1", "sent": true, "raised": [7427900, 7428100, 11474200], "stopped": [11473800, 14157600, 40048600, 67246200], "law": {"7427900": true, "7428100": true, "11474200": true, "11473800": true, "14157600": true, "40048600": true, "67246200": true}}
+{"case": "iah:0165", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0186", "dispute": "d1", "sent": true, "raised": [], "stopped": [20950500, 28782400, 38782200], "law": {"20950500": true, "28782400": true, "38782200": true}}
+{"case": "iah:0197", "dispute": "d1", "sent": true, "raised": [7168400, 10621700, 10905200], "stopped": [], "law": {"7168400": false, "10621700": false, "10905200": false}}
+{"case": "iah:0223", "dispute": "d1", "sent": true, "raised": [31634800], "stopped": [], "law": {"31634800": null}}
+{"case": "iah:0259", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0261", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0261", "dispute": "d1", "sent": true, "raised": [16533400, 18460801, 19772600], "stopped": [], "law": {"16533400": false, "18460801": false, "19772600": false}}
+{"case": "iah:0285", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0298", "dispute": "d1", "sent": true, "raised": [12639600, 17001000, 19751900], "stopped": [], "law": {"12639600": true, "17001000": true, "19751900": true}}
+{"case": "iah:0303", "dispute": "d1", "sent": true, "raised": [819802, 1278401, 31683200], "stopped": [], "law": {"819802": true, "1278401": true, "31683200": true}}
+{"case": "iah:0307", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0326", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0363", "dispute": null, "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0376", "dispute": "d1", "sent": true, "raised": [2727700, 5399000, 11855200, 53307400], "stopped": [], "law": {"2727700": true, "5399000": true, "11855200": true, "53307400": true}}
+{"case": "iah:0398", "dispute": "d1", "sent": true, "raised": [28909600], "stopped": [], "law": {"28909600": null}}
+{"case": "iah:0414", "dispute": "d1", "sent": true, "raised": [1267100, 2751400, 6386900], "stopped": [], "law": {"1267100": true, "2751400": true, "6386900": true}}
+{"case": "iah:0422", "dispute": "d1", "sent": true, "raised": [27766300, 36930401, 43349700], "stopped": [3429200, 3429600, 3430100], "law": {"27766300": false, "36930401": false, "43349700": false, "3429200": false, "3429600": false, "3430100": false}}
+{"case": "iah:0490", "dispute": "d1", "sent": true, "raised": [], "stopped": [15047800, 23491500, 40463100], "law": {"15047800": true, "23491500": true, "40463100": true}}
+{"case": "iah:0490", "dispute": "d2", "sent": true, "raised": [2778500, 7475300, 11557300], "stopped": [], "law": {"2778500": true, "7475300": true, "11557300": true}}
+{"case": "iah:0499", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0508", "dispute": "d1", "sent": true, "raised": [6312600, 17913300, 27419100], "stopped": [], "law": {"6312600": false, "17913300": false, "27419100": false}}
+{"case": "iah:0548", "dispute": "d1", "sent": true, "raised": [15049000, 16104100, 19966500, 67714200], "stopped": [21135800, 40184400, 56465900], "law": {"15049000": null, "16104100": null, "19966500": null, "67714200": null, "21135800": null, "40184400": null, "56465900": null}}
+{"case": "iah:0560", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0629", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0635", "dispute": "d1", "sent": true, "raised": [11584900, 12716600, 38697800], "stopped": [], "law": {"11584900": true, "12716600": true, "38697800": true}}
+{"case": "iah:0650", "dispute": "d1", "sent": true, "raised": [8473400, 16694000], "stopped": [], "law": {"8473400": true, "16694000": true}}
+{"case": "iah:0676", "dispute": "d1", "sent": true, "raised": [20669400], "stopped": [], "law": {"20669400": true}}
+{"case": "iah:0694", "dispute": "d1", "sent": true, "raised": [2826100, 9361000, 17752400], "stopped": [2317000, 2317100, 9360900, 10140200, 10140300, 23697800, 39184100], "law": {"2826100": true, "9361000": true, "17752400": true, "2317000": true, "2317100": true, "9360900": true, "10140200": true, "10140300": true, "23697800": true, "39184100": true}}
+{"case": "iah:0706", "dispute": "d1", "sent": true, "raised": [16270600, 16867500, 17991100], "stopped": [], "law": {"16270600": null, "16867500": null, "17991100": null}}
+{"case": "iah:0722", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0738", "dispute": "d1", "sent": true, "raised": [10193200, 10193300], "stopped": [], "law": {"10193200": true, "10193300": true}}
+{"case": "iah:0742", "dispute": "d1", "sent": true, "raised": [19502200], "stopped": [], "law": {"19502200": null}}
+{"case": "iah:0748", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0775", "dispute": "d1", "sent": true, "raised": [32026600], "stopped": [], "law": {"32026600": true}}
+{"case": "iah:0785", "dispute": "d1", "sent": true, "raised": [2330100, 10153600, 17569100], "stopped": [], "law": {"2330100": true, "10153600": true, "17569100": true}}
+{"case": "iah:0810", "dispute": "d1", "sent": true, "raised": [1551100, 7708200, 30269600], "stopped": [], "law": {"1551100": false, "7708200": false, "30269600": false}}
+{"case": "iah:0818", "dispute": "d1", "sent": true, "raised": [32546000], "stopped": [], "law": {"32546000": null}}
+{"case": "iah:0876", "dispute": "d1", "sent": true, "raised": [2362800, 3994000, 10245200, 17773800], "stopped": [], "law": {"2362800": true, "3994000": true, "10245200": true, "17773800": true}}
+{"case": "iah:0899", "dispute": "d1", "sent": true, "raised": [1320100, 4299800, 4300600], "stopped": [], "law": {"1320100": false, "4299800": false, "4300600": false}}
+{"case": "iah:0944", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:0951", "dispute": "d1", "sent": true, "raised": [31147000], "stopped": [8234700], "law": {"31147000": false, "8234700": false}}
+{"case": "iah:1035", "dispute": "d1", "sent": true, "raised": [9809400, 33411800], "stopped": [12171100, 23914600, 23997700, 33411900, 33438100], "law": {"9809400": true, "33411800": true, "12171100": true, "23914600": true, "23997700": true, "33411900": true, "33438100": true}}
+{"case": "iah:1073", "dispute": "d1", "sent": true, "raised": [3086600, 7380100, 35902300], "stopped": [43062000, 43431800], "law": {"3086600": false, "7380100": false, "35902300": false, "43062000": false, "43431800": false}}
+{"case": "iah:1081", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1118", "dispute": "d1", "sent": true, "raised": [4752500, 4761000, 4763600], "stopped": [24872600], "law": {"4752500": true, "4761000": true, "4763600": true, "24872600": true}}
+{"case": "iah:1129", "dispute": "d1", "sent": true, "raised": [205800, 994700, 31473300], "stopped": [], "law": {"205800": true, "994700": true, "31473300": true}}
+{"case": "iah:1137", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1159", "dispute": "d1", "sent": true, "raised": [55249900], "stopped": [5756900, 24962000, 48928700], "law": {"55249900": null, "5756900": null, "24962000": null, "48928700": null}}
+{"case": "iah:1180", "dispute": "d1", "sent": true, "raised": [66016600], "stopped": [24128400], "law": {"66016600": true, "24128400": true}}
+{"case": "iah:1233", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1278", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1369", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1393", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1417", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1490", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1524", "dispute": "d1", "sent": true, "raised": [2982200, 2991800, 4174500], "stopped": [], "law": {"2982200": true, "2991800": true, "4174500": true}}
+{"case": "iah:1524", "dispute": "d2", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1586", "dispute": "d1", "sent": true, "raised": [9307300], "stopped": [], "law": {"9307300": true}}
+{"case": "iah:1614", "dispute": "d1", "sent": true, "raised": [26885900, 27867700, 32760700], "stopped": [], "law": {"26885900": true, "27867700": true, "32760700": true}}
+{"case": "iah:1620", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1630", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1655", "dispute": "d1", "sent": true, "raised": [21895300, 36880500, 43328500], "stopped": [], "law": {"21895300": false, "36880500": false, "43328500": false}}
+{"case": "iah:1675", "dispute": "d1", "sent": true, "raised": [469700, 43363700], "stopped": [], "law": {"469700": null, "43363700": null}}
+{"case": "iah:1773", "dispute": "d1", "sent": true, "raised": [10963200], "stopped": [], "law": {"10963200": false}}
+{"case": "iah:1786", "dispute": "d1", "sent": true, "raised": [], "stopped": [45407600, 46405100], "law": {"45407600": false, "46405100": false}}
+{"case": "iah:1788", "dispute": "d2", "sent": true, "raised": [10947900, 26509700, 71393000], "stopped": [], "law": {"10947900": false, "26509700": false, "71393000": false}}
+{"case": "iah:1836", "dispute": "d1", "sent": true, "raised": [8162100, 27945100, 31703400], "stopped": [58327100, 68482600, 70130000], "law": {"8162100": false, "27945100": false, "31703400": false, "58327100": false, "68482600": false, "70130000": false}}
+{"case": "iah:1895", "dispute": "d1", "sent": true, "raised": [1168800, 3074600, 4380400], "stopped": [], "law": {"1168800": false, "3074600": false, "4380400": false}}
+{"case": "iah:1913", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1929", "dispute": "d1", "sent": true, "raised": [27584000], "stopped": [], "law": {"27584000": null}}
+{"case": "iah:1931", "dispute": "d1", "sent": true, "raised": [16317600, 20576000, 30120800], "stopped": [26547700, 36259400, 62182900, 66025600], "law": {"16317600": false, "20576000": false, "30120800": false, "26547700": false, "36259400": false, "62182900": false, "66025600": false}}
+{"case": "iah:1934", "dispute": "d1", "sent": true, "raised": [16875500, 20394400, 65221700], "stopped": [], "law": {"16875500": false, "20394400": false, "65221700": false}}
+{"case": "iah:1938", "dispute": "d1", "sent": true, "raised": [12639600, 17001000, 19751900], "stopped": [], "law": {"12639600": true, "17001000": true, "19751900": true}}
+{"case": "iah:1942", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1957", "dispute": "d1", "sent": true, "raised": [19814500, 19814600, 37160500], "stopped": [], "law": {"19814500": false, "19814600": false, "37160500": false}}
+{"case": "iah:1960", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1983", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:1987", "dispute": "d1", "sent": true, "raised": [7168400, 7560500, 10621700], "stopped": [], "law": {"7168400": false, "7560500": false, "10621700": false}}
+{"case": "iah:1995", "dispute": "d1", "sent": true, "raised": [1481900, 8117300, 53321200], "stopped": [], "law": {"1481900": false, "8117300": false, "53321200": false}}
+{"case": "iah:2007", "dispute": "d1", "sent": true, "raised": [4706400, 37038600, 48783500], "stopped": [37038700], "law": {"4706400": false, "37038600": false, "48783500": false, "37038700": false}}
+{"case": "iah:2022", "dispute": "d1", "sent": true, "raised": [7551100], "stopped": [37074500, 41783200], "law": {"7551100": false, "37074500": false, "41783200": false}}
+{"case": "iah:2043", "dispute": "d1", "sent": true, "raised": [17908200, 18440000, 29124100], "stopped": [26659600, 37625600], "law": {"17908200": false, "18440000": false, "29124100": false, "26659600": false, "37625600": false}}
+{"case": "iah:2054", "dispute": "d1", "sent": true, "raised": [7168400, 7560500, 10621700], "stopped": [], "law": {"7168400": false, "7560500": false, "10621700": false}}
+{"case": "iah:2070", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2070", "dispute": null, "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2099", "dispute": "d1", "sent": true, "raised": [8166300, 69906700], "stopped": [], "law": {"8166300": null, "69906700": null}}
+{"case": "iah:2131", "dispute": "d1", "sent": true, "raised": [4842900, 7359800, 68663700], "stopped": [38128400, 67366300], "law": {"4842900": false, "7359800": false, "68663700": false, "38128400": false, "67366300": false}}
+{"case": "iah:2144", "dispute": "d1", "sent": true, "raised": [3083200, 4505800, 19781600], "stopped": [], "law": {"3083200": false, "4505800": false, "19781600": false}}
+{"case": "iah:2150", "dispute": "d1", "sent": true, "raised": [17805800], "stopped": [], "law": {"17805800": false}}
+{"case": "iah:2189", "dispute": "d1", "sent": true, "raised": [67212100], "stopped": [67212200, 67631100], "law": {"67212100": false, "67212200": false, "67631100": false}}
+{"case": "iah:2194", "dispute": "d1", "sent": true, "raised": [16216900, 20769800, 31271500], "stopped": [], "law": {"16216900": false, "20769800": false, "31271500": false}}
+{"case": "iah:2202", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2224", "dispute": "d1", "sent": true, "raised": [1533100, 10937400, 16371800], "stopped": [44024900, 44025100, 44025200, 44025300, 67822900], "law": {"1533100": false, "10937400": false, "16371800": false, "44024900": false, "44025100": false, "44025200": false, "44025300": false, "67822900": false}}
+{"case": "iah:2243", "dispute": "d1", "sent": true, "raised": [20906400, 31233100, 37355200], "stopped": [26631800, 37355300], "law": {"20906400": false, "31233100": false, "37355200": false, "26631800": false, "37355300": false}}
+{"case": "iah:2249", "dispute": "d1", "sent": true, "raised": [1854000, 1854001, 4651300, 26107000], "stopped": [], "law": {"1854000": true, "1854001": true, "4651300": true, "26107000": true}}
+{"case": "iah:2266", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2271", "dispute": "d1", "sent": true, "raised": [1876200, 56148000], "stopped": [33067600], "law": {"1876200": true, "56148000": true, "33067600": true}}
+{"case": "iah:2301", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2307", "dispute": "d1", "sent": true, "raised": [], "stopped": [13490000, 16059200, 65469100], "law": {"13490000": true, "16059200": true, "65469100": true}}
+{"case": "iah:2314", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2317", "dispute": "d1", "sent": true, "raised": [5508900, 66776900], "stopped": [14636100], "law": {"5508900": true, "66776900": true, "14636100": true}}
+{"case": "iah:2324", "dispute": "d1", "sent": true, "raised": [16216900, 20769800, 31271500], "stopped": [25372200, 39287500], "law": {"16216900": false, "20769800": false, "31271500": false, "25372200": false, "39287500": false}}
+{"case": "iah:2328", "dispute": "d1", "sent": true, "raised": [27578200], "stopped": [], "law": {"27578200": false}}
+{"case": "iah:2372", "dispute": "d1", "sent": true, "raised": [3930300, 7179500, 27339100, 29049600], "stopped": [], "law": {"3930300": false, "7179500": false, "27339100": false, "29049600": false}}
+{"case": "iah:2373", "dispute": "d1", "sent": true, "raised": [16450900, 31214100, 41181600], "stopped": [66598500], "law": {"16450900": null, "31214100": null, "41181600": null, "66598500": null}}
+{"case": "iah:2471", "dispute": "d1", "sent": true, "raised": [1854000, 1854001, 4651300, 26107000], "stopped": [], "law": {"1854000": true, "1854001": true, "4651300": true, "26107000": true}}
+{"case": "iah:2506", "dispute": "d1", "sent": true, "raised": [13957700, 16295200, 16894400, 19782800], "stopped": [25323300, 34728300, 35399300, 35399400, 35399700, 35846400, 67048400, 68475700], "law": {"13957700": false, "16295200": false, "16894400": false, "19782800": false, "25323300": false, "34728300": false, "35399300": false, "35399400": false, "35399700": false, "35846400": false, "67048400": false, "68475700": false}}
+{"case": "iah:2524", "dispute": "d1", "sent": true, "raised": [17805800], "stopped": [], "law": {"17805800": false}}
+{"case": "iah:2534", "dispute": "d1", "sent": true, "raised": [8189300, 16349900], "stopped": [], "law": {"8189300": true, "16349900": true}}
+{"case": "iah:2548", "dispute": "d1", "sent": true, "raised": [67212100], "stopped": [67212200, 67631100], "law": {"67212100": false, "67212200": false, "67631100": false}}
+{"case": "iah:2567", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2580", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2726", "dispute": "d1", "sent": true, "raised": [4717100, 4741500, 26505800], "stopped": [], "law": {"4717100": false, "4741500": false, "26505800": false}}
+{"case": "iah:2727", "dispute": "d1", "sent": true, "raised": [], "stopped": [17171500, 18971800], "law": {"17171500": false, "18971800": false}}
+{"case": "iah:2737", "dispute": "d1", "sent": true, "raised": [1177800, 11021800], "stopped": [], "law": {"1177800": null, "11021800": null}}
+{"case": "iah:2771", "dispute": "d1", "sent": true, "raised": [27930000, 31711400, 57627800], "stopped": [], "law": {"27930000": false, "31711400": false, "57627800": false}}
+{"case": "iah:2779", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2803", "dispute": null, "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2819", "dispute": "d1", "sent": true, "raised": [4442800, 6611600, 14085501, 25375900, 57344900], "stopped": [66971300, 70580900], "law": {"4442800": false, "6611600": false, "14085501": false, "25375900": false, "57344900": false, "66971300": false, "70580900": false}}
+{"case": "iah:2832", "dispute": "d2", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "iah:2835", "dispute": "d1", "sent": true, "raised": [4752500, 4761000, 4763600, 13115800], "stopped": [24872600], "law": {"4752500": true, "4761000": true, "4763600": true, "13115800": true, "24872600": true}}
+{"case": "iah:2836", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "tk:0006", "dispute": "d1", "sent": true, "raised": [6067300, 6143700, 6149600, 22977500, 32877200], "stopped": [], "law": {"6067300": true, "6143700": true, "6149600": true, "22977500": true, "32877200": true}}
+{"case": "tk:0038", "dispute": "d1", "sent": true, "raised": [1295300, 2712300, 3672500], "stopped": [18408900, 21087400, 22946700, 40064300, 55681400], "law": {"1295300": true, "2712300": true, "3672500": true, "18408900": true, "21087400": true, "22946700": true, "40064300": true, "55681400": true}}
+{"case": "tk:0043", "dispute": "d1", "sent": true, "raised": [1247000, 1649600, 9733400, 22957100], "stopped": [], "law": {"1247000": true, "1649600": true, "9733400": true, "22957100": true}}
+{"case": "tk:0079", "dispute": "d1", "sent": true, "raised": [], "stopped": [21046700], "law": {"21046700": true}}
+{"case": "tk:0104", "dispute": "d2", "sent": true, "raised": [1715000, 30046000], "stopped": [53620400], "law": {"1715000": true, "30046000": true, "53620400": true}}
+{"case": "tk:0107", "dispute": "d1", "sent": true, "raised": [31523700], "stopped": [], "law": {"31523700": true}}
+{"case": "tk:0114", "dispute": "d1", "sent": true, "raised": [15324900, 17286500, 20412900], "stopped": [], "law": {"15324900": false, "17286500": false, "20412900": false}}
+{"case": "tk:0130", "dispute": "d1", "sent": true, "raised": [819800, 1278401], "stopped": [], "law": {"819800": true, "1278401": true}}
+{"case": "tk:0156", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "tk:0161", "dispute": "d1", "sent": true, "raised": [16420000], "stopped": [23627500], "law": {"16420000": true, "23627500": true}}
+{"case": "tk:0198", "dispute": "d1", "sent": true, "raised": [1305000, 1835700, 2827100, 3262900], "stopped": [], "law": {"1305000": true, "1835700": true, "2827100": true, "3262900": true}}
+{"case": "tk:0202", "dispute": "d1", "sent": true, "raised": [1305900, 1842300, 2321500, 3259900], "stopped": [3497700, 14683600, 14784400], "law": {"1305900": true, "1842300": true, "2321500": true, "3259900": true, "3497700": true, "14683600": true, "14784400": true}}
+{"case": "tk:0215", "dispute": "d1", "sent": true, "raised": [10199000, 11612800], "stopped": [], "law": {"10199000": true, "11612800": true}}
+{"case": "tk:0247", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "tk:0248", "dispute": "d1", "sent": true, "raised": [1332700, 2807700, 16724400], "stopped": [], "law": {"1332700": true, "2807700": true, "16724400": true}}
+{"case": "tk:0262", "dispute": "d1", "sent": true, "raised": [2409300, 24013200], "stopped": [], "law": {"2409300": true, "24013200": true}}
+{"case": "tk:0287", "dispute": "d1", "sent": true, "raised": [1345400, 1814600, 2482000, 3308300, 24161000], "stopped": [], "law": {"1345400": true, "1814600": true, "2482000": true, "3308300": true, "24161000": true}}
+{"case": "tk:0300", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "tk:0328", "dispute": "d1", "sent": true, "raised": [], "stopped": [], "law": {}}
+{"case": "tk:0392", "dispute": "d1", "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "tk:0455", "dispute": "d1", "sent": true, "raised": [1384700, 1916400, 2467000, 3321200], "stopped": [], "law": {"1384700": true, "1916400": true, "2467000": true, "3321200": true}}
+{"case": "tk:0455", "dispute": "d2", "sent": true, "raised": [1384700, 3321100, 3321200], "stopped": [22508600], "law": {"1384700": true, "3321100": true, "3321200": true, "22508600": true}}
+{"case": "tk:0485", "dispute": "d1", "sent": true, "raised": [1393500, 1973500, 3973100, 25402100, 67759200], "stopped": [], "law": {"1393500": false, "1973500": false, "3973100": false, "25402100": false, "67759200": false}}
+{"case": "tk:0543", "dispute": "d1", "sent": true, "raised": [], "stopped": [1409500, 25255600], "law": {"1409500": false, "25255600": false}}
+{"case": "tk:0577", "dispute": null, "sent": false, "raised": [], "stopped": [], "law": {}}
+{"case": "tk:0600", "dispute": "d1", "sent": true, "raised": [1453500, 4799300, 39311900], "stopped": [], "law": {"1453500": false, "4799300": false, "39311900": false}}
+{"case": "tk:0618", "dispute": "d1", "sent": true, "raised": [1483100], "stopped": [26173800, 59166100], "law": {"1483100": false, "26173800": false, "59166100": false}}
+{"case": "tk:0654", "dispute": "d1", "sent": true, "raised": [1533100, 10937400, 16371800, 37147200], "stopped": [44024900, 44025000, 44025200, 44025300], "law": {"1533100": false, "10937400": false, "16371800": false, "37147200": false, "44024900": false, "44025000": false, "44025200": false, "44025300": false}}
+{"case": "tk:0663", "dispute": "d1", "sent": true, "raised": [8189300, 16349900, 69999800], "stopped": [13659500, 16350000, 22777100, 25420200, 28834000, 37632100, 41990500, 48731600], "law": {"8189300": true, "16349900": true, "69999800": true, "13659500": true, "16350000": null, "22777100": true, "25420200": true, "28834000": true, "37632100": true, "41990500": true, "48731600": true}}
+{"case": "tk:0676", "dispute": "d1", "sent": true, "raised": [1192502, 1582600, 6701600, 25698400], "stopped": [], "law": {"1192502": false, "1582600": false, "6701600": false, "25698400": false}}
+{"case": "tk:0680", "dispute": "d1", "sent": true, "raised": [16256200, 19844500, 37390900], "stopped": [37390800, 67157400, 67582300], "law": {"16256200": false, "19844500": false, "37390900": false, "37390800": false, "67157400": false, "67582300": false}}

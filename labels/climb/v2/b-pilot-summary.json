@@ -1,0 +1,226 @@
+{
+  "calls": {
+    "claude": 27,
+    "openai": 27
+  },
+  "agreement": {
+    "candidate": {
+      "n": 1920,
+      "agree": 1788,
+      "rate": 0.93125,
+      "kappa": 0.7675082079399838
+    },
+    "base_speaker": {
+      "n": 80,
+      "agree": 71,
+      "rate": 0.8875,
+      "kappa": 0.8841512469831053
+    },
+    "base_teacher": {
+      "n": 80,
+      "agree": 75,
+      "rate": 0.9375,
+      "kappa": 0.9349593495934959
+    },
+    "base_level": {
+      "n": 80,
+      "agree": 73,
+      "rate": 0.9125,
+      "kappa": 0.8468271334792121
+    },
+    "base_law": {
+      "n": 120,
+      "agree": 115,
+      "rate": 0.9583333333333334,
+      "kappa": 0.9171270718232045
+    },
+    "candidate_law": {
+      "n": 1920,
+      "agree": 1764,
+      "rate": 0.91875,
+      "kappa": 0.8419497924641205
+    },
+    "candidate_speaker": {
+      "n": 640,
+      "agree": 529,
+      "rate": 0.8265625,
+      "kappa": 0.8220191209187662
+    },
+    "candidate_teacher": {
+      "n": 640,
+      "agree": 460,
+      "rate": 0.71875,
+      "kappa": 0.7126071174643566
+    },
+    "candidate_level": {
+      "n": 640,
+      "agree": 575,
+      "rate": 0.8984375,
+      "kappa": 0.8351456741590845
+    }
+  },
+  "up": {
+    "rates": [
+      0.22255344351009393,
+      0.0957437934359184,
+      0.6817027630539877,
+      0.3600377655086902,
+      0.0
+    ],
+    "intervals": [
+      [
+        0.08878111832849708,
+        0.35992731300508873
+      ],
+      [
+        0.021005107631127107,
+        0.19825863015225714
+      ],
+      [
+        0.5272730718134154,
+        0.8345549224573082
+      ],
+      [
+        0.20344611481524688,
+        0.5184442371079353
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "estimated": [
+      0.31829723694601236,
+      0.31881943757906894
+    ],
+    "details": [
+      {
+        "n": 27,
+        "found": 13,
+        "patterns": {
+          "meaning": 3,
+          "words": 10,
+          "people": 2,
+          "meaning+words": 50,
+          "meaning+people": 0,
+          "words+people": 3,
+          "meaning+words+people": 11
+        },
+        "estimates": {
+          "meaning+words": 13.3,
+          "meaning+people": 13,
+          "words+people": 13
+        }
+      },
+      {
+        "n": 27,
+        "found": 9,
+        "patterns": {
+          "meaning": 3,
+          "words": 6,
+          "people": 0,
+          "meaning+words": 15,
+          "meaning+people": 0,
+          "words+people": 3,
+          "meaning+words+people": 18
+        },
+        "estimates": {
+          "meaning+words": 9,
+          "meaning+people": 9,
+          "words+people": 9
+        }
+      },
+      {
+        "n": 26,
+        "found": 8,
+        "patterns": {
+          "meaning": 0,
+          "words": 14,
+          "people": 0,
+          "meaning+words": 24,
+          "meaning+people": 0,
+          "words+people": 5,
+          "meaning+words+people": 13
+        },
+        "estimates": {
+          "meaning+words": 8,
+          "meaning+people": 8,
+          "words+people": 8
+        }
+      }
+    ]
+  },
+  "down": {
+    "rates": [
+      0.25,
+      0.14964461372360843,
+      0.6003553862763915,
+      0.5237561480326296,
+      0.0
+    ],
+    "intervals": [
+      [
+        0.125,
+        0.39875614803262954
+      ],
+      [
+        0.04928922744721689,
+        0.27375614803262954
+      ],
+      [
+        0.45071077255278313,
+        0.74915595759357
+      ],
+      [
+        0.3732230686180422,
+        0.6742892274472169
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "estimated": [
+      0.39964461372360843,
+      0.39964461372360843
+    ],
+    "details": [
+      {
+        "n": 24,
+        "found": 10,
+        "patterns": {
+          "meaning": 2,
+          "words": 8,
+          "people": 1,
+          "meaning+words": 23,
+          "meaning+people": 0,
+          "words+people": 0,
+          "meaning+words+people": 3
+        },
+        "estimates": {
+          "meaning+words": 10,
+          "meaning+people": 10,
+          "words+people": 10
+        }
+      },
+      {
+        "n": 16,
+        "found": 6,
+        "patterns": {
+          "meaning": 2,
+          "words": 8,
+          "people": 0,
+          "meaning+words": 9,
+          "meaning+people": 0,
+          "words+people": 0,
+          "meaning+words+people": 0
+        },
+        "estimates": {
+          "meaning+words": 6,
+          "meaning+people": null,
+          "words+people": null
+        }
+      }
+    ]
+  }
+}

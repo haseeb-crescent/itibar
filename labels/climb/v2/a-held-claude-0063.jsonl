@@ -1,0 +1,1 @@
+{"model": "sonnet", "model_slug": "sonnet", "route": "claude-cli", "agy_version": null, "effort": "low", "ids": [479], "sha256": "a5d9513b0d2e92142fa024fb5a6cfccb22da84e44bc67cf41e4fa852ba37df05", "raw": "{\"id\":479,\"raised\":[29872900],\"stopped\":[12099000,20986600,11461500],\"law\":{\"29872900\":true,\"12099000\":true,\"20986600\":true,\"11461500\":true}}\n", "status": 0}

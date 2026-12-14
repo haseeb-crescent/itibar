@@ -1,0 +1,456 @@
+{
+  "calls": {
+    "claude": 251,
+    "openai": 251
+  },
+  "agreement": {
+    "candidate": {
+      "n": 17600,
+      "agree": 16762,
+      "rate": 0.9523863636363636,
+      "kappa": 0.7600257091137953
+    },
+    "base_speaker": {
+      "n": 600,
+      "agree": 517,
+      "rate": 0.8616666666666667,
+      "kappa": 0.8586187219473143
+    },
+    "base_teacher": {
+      "n": 600,
+      "agree": 546,
+      "rate": 0.91,
+      "kappa": 0.9068280114106929
+    },
+    "base_level": {
+      "n": 600,
+      "agree": 536,
+      "rate": 0.8933333333333333,
+      "kappa": 0.8193034713497184
+    },
+    "base_law": {
+      "n": 1100,
+      "agree": 1002,
+      "rate": 0.9109090909090909,
+      "kappa": 0.829632556301857
+    },
+    "candidate_law": {
+      "n": 17600,
+      "agree": 15877,
+      "rate": 0.9021022727272727,
+      "kappa": 0.8125625516731213
+    },
+    "candidate_speaker": {
+      "n": 8000,
+      "agree": 6233,
+      "rate": 0.779125,
+      "kappa": 0.7718366644922068
+    },
+    "candidate_teacher": {
+      "n": 8000,
+      "agree": 5260,
+      "rate": 0.6575,
+      "kappa": 0.6490169030705416
+    },
+    "candidate_level": {
+      "n": 8000,
+      "agree": 6785,
+      "rate": 0.848125,
+      "kappa": 0.7539185932325994
+    }
+  },
+  "by_route": {
+    "claude-cli": {
+      "candidate": {
+        "n": 2608,
+        "agree": 2477,
+        "rate": 0.9497699386503068,
+        "kappa": 0.7164596293911047
+      },
+      "base_speaker": {
+        "n": 163,
+        "agree": 145,
+        "rate": 0.8895705521472392,
+        "kappa": 0.8839536447415259
+      },
+      "base_teacher": {
+        "n": 163,
+        "agree": 159,
+        "rate": 0.9754601226993865,
+        "kappa": 0.968567709588777
+      },
+      "base_level": {
+        "n": 163,
+        "agree": 146,
+        "rate": 0.8957055214723927,
+        "kappa": 0.8015611572615299
+      },
+      "base_law": {
+        "n": 163,
+        "agree": 161,
+        "rate": 0.9877300613496932,
+        "kappa": 0.8831541218637989
+      },
+      "candidate_law": {
+        "n": 2608,
+        "agree": 2412,
+        "rate": 0.9248466257668712,
+        "kappa": 0.8167473705078875
+      }
+    },
+    "antigravity": {
+      "candidate": {
+        "n": 14992,
+        "agree": 14285,
+        "rate": 0.9528415154749199,
+        "kappa": 0.766563180215877
+      },
+      "base_speaker": {
+        "n": 437,
+        "agree": 372,
+        "rate": 0.851258581235698,
+        "kappa": 0.8485187851638536
+      },
+      "base_teacher": {
+        "n": 437,
+        "agree": 387,
+        "rate": 0.88558352402746,
+        "kappa": 0.8835213339872486
+      },
+      "base_level": {
+        "n": 437,
+        "agree": 390,
+        "rate": 0.8924485125858124,
+        "kappa": 0.8234631781613148
+      },
+      "base_law": {
+        "n": 937,
+        "agree": 841,
+        "rate": 0.8975453575240128,
+        "kappa": 0.8061379310344826
+      },
+      "candidate_law": {
+        "n": 14992,
+        "agree": 13465,
+        "rate": 0.8981456776947705,
+        "kappa": 0.804833141887329
+      },
+      "candidate_speaker": {
+        "n": 8000,
+        "agree": 6233,
+        "rate": 0.779125,
+        "kappa": 0.7718366644922068
+      },
+      "candidate_teacher": {
+        "n": 8000,
+        "agree": 5260,
+        "rate": 0.6575,
+        "kappa": 0.6490169030705416
+      },
+      "candidate_level": {
+        "n": 8000,
+        "agree": 6785,
+        "rate": 0.848125,
+        "kappa": 0.7539185932325994
+      }
+    }
+  },
+  "by_effort": {
+    "claude-cli-medium": {
+      "candidate": {
+        "n": 2608,
+        "agree": 2477,
+        "rate": 0.9497699386503068,
+        "kappa": 0.7164596293911047
+      },
+      "base_speaker": {
+        "n": 163,
+        "agree": 145,
+        "rate": 0.8895705521472392,
+        "kappa": 0.8839536447415259
+      },
+      "base_teacher": {
+        "n": 163,
+        "agree": 159,
+        "rate": 0.9754601226993865,
+        "kappa": 0.968567709588777
+      },
+      "base_level": {
+        "n": 163,
+        "agree": 146,
+        "rate": 0.8957055214723927,
+        "kappa": 0.8015611572615299
+      },
+      "base_law": {
+        "n": 163,
+        "agree": 161,
+        "rate": 0.9877300613496932,
+        "kappa": 0.8831541218637989
+      },
+      "candidate_law": {
+        "n": 2608,
+        "agree": 2412,
+        "rate": 0.9248466257668712,
+        "kappa": 0.8167473705078875
+      }
+    },
+    "antigravity-medium": {
+      "candidate": {
+        "n": 11120,
+        "agree": 10594,
+        "rate": 0.9526978417266188,
+        "kappa": 0.7745303464016319
+      },
+      "base_speaker": {
+        "n": 437,
+        "agree": 372,
+        "rate": 0.851258581235698,
+        "kappa": 0.8485187851638536
+      },
+      "base_teacher": {
+        "n": 437,
+        "agree": 387,
+        "rate": 0.88558352402746,
+        "kappa": 0.8835213339872486
+      },
+      "base_level": {
+        "n": 437,
+        "agree": 390,
+        "rate": 0.8924485125858124,
+        "kappa": 0.8234631781613148
+      },
+      "base_law": {
+        "n": 695,
+        "agree": 633,
+        "rate": 0.9107913669064748,
+        "kappa": 0.829224793912492
+      },
+      "candidate_law": {
+        "n": 11120,
+        "agree": 9960,
+        "rate": 0.89568345323741,
+        "kappa": 0.8002806030277232
+      },
+      "candidate_speaker": {
+        "n": 4128,
+        "agree": 3210,
+        "rate": 0.7776162790697675,
+        "kappa": 0.7701573936488542
+      },
+      "candidate_teacher": {
+        "n": 4128,
+        "agree": 2897,
+        "rate": 0.7017926356589147,
+        "kappa": 0.695206197161134
+      },
+      "candidate_level": {
+        "n": 4128,
+        "agree": 3472,
+        "rate": 0.8410852713178295,
+        "kappa": 0.7369077768279273
+      }
+    },
+    "antigravity-low": {
+      "candidate": {
+        "n": 3872,
+        "agree": 3691,
+        "rate": 0.953254132231405,
+        "kappa": 0.7384135325997702
+      },
+      "base_law": {
+        "n": 242,
+        "agree": 208,
+        "rate": 0.859504132231405,
+        "kappa": 0.6322188449848025
+      },
+      "candidate_speaker": {
+        "n": 3872,
+        "agree": 3023,
+        "rate": 0.7807334710743802,
+        "kappa": 0.7735195464063612
+      },
+      "candidate_teacher": {
+        "n": 3872,
+        "agree": 2363,
+        "rate": 0.6102789256198347,
+        "kappa": 0.5994515984339884
+      },
+      "candidate_level": {
+        "n": 3872,
+        "agree": 3313,
+        "rate": 0.8556301652892562,
+        "kappa": 0.7706199059863442
+      },
+      "candidate_law": {
+        "n": 3872,
+        "agree": 3505,
+        "rate": 0.9052169421487604,
+        "kappa": 0.7817395753224586
+      }
+    }
+  },
+  "up": {
+    "rates": [
+      0.16169021559823848,
+      0.08667102979358225,
+      0.7516387546081793,
+      0.3590379843070876,
+      0.0
+    ],
+    "intervals": [
+      [
+        0.11917019243182764,
+        0.20687848751308938
+      ],
+      [
+        0.058038081132643846,
+        0.12168657926068309
+      ],
+      [
+        0.6990741916859121,
+        0.8032385853427624
+      ],
+      [
+        0.30108388320686236,
+        0.4202426609814525
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "estimated": [
+      0.24854694724561174,
+      0.2539044990925379
+    ],
+    "details": [
+      {
+        "n": 200,
+        "found": 60,
+        "patterns": {
+          "meaning": 19,
+          "words": 57,
+          "people": 3,
+          "meaning+words": 114,
+          "meaning+people": 2,
+          "words+people": 8,
+          "meaning+words+people": 4
+        },
+        "estimates": {
+          "meaning+words": 60.833333333333336,
+          "meaning+people": 76.0,
+          "words+people": 63.77777777777777
+        }
+      },
+      {
+        "n": 200,
+        "found": 61,
+        "patterns": {
+          "meaning": 16,
+          "words": 89,
+          "people": 2,
+          "meaning+words": 129,
+          "meaning+people": 0,
+          "words+people": 8,
+          "meaning+words+people": 19
+        },
+        "estimates": {
+          "meaning+words": 62.214285714285715,
+          "meaning+people": 61,
+          "words+people": 61
+        }
+      },
+      {
+        "n": 200,
+        "found": 48,
+        "patterns": {
+          "meaning": 15,
+          "words": 44,
+          "people": 1,
+          "meaning+words": 85,
+          "meaning+people": 2,
+          "words+people": 13,
+          "meaning+words+people": 51
+        },
+        "estimates": {
+          "meaning+words": 48.333333333333336,
+          "meaning+people": 48,
+          "words+people": 48
+        }
+      }
+    ]
+  },
+  "down": {
+    "rates": [
+      0.24509832134292567,
+      0.12823432682425487,
+      0.6266673518328194,
+      0.5165355715427657,
+      0.0
+    ],
+    "intervals": [
+      [
+        0.21052301016329794,
+        0.2845883864337102
+      ],
+      [
+        0.09952877697841726,
+        0.15823432682425487
+      ],
+      [
+        0.5820920406531918,
+        0.6675265616078565
+      ],
+      [
+        0.474627098321343,
+        0.5611757451181911
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "estimated": [
+      0.37659196833009784,
+      0.38557837811383544
+    ],
+    "details": [
+      {
+        "n": 300,
+        "found": 123,
+        "patterns": {
+          "meaning": 43,
+          "words": 137,
+          "people": 4,
+          "meaning+words": 160,
+          "meaning+people": 1,
+          "words+people": 15,
+          "meaning+words+people": 55
+        },
+        "estimates": {
+          "meaning+words": 124.02380952380952,
+          "meaning+people": 123,
+          "words+people": 123
+        }
+      },
+      {
+        "n": 200,
+        "found": 65,
+        "patterns": {
+          "meaning": 10,
+          "words": 38,
+          "people": 3,
+          "meaning+words": 104,
+          "meaning+people": 2,
+          "words+people": 19,
+          "meaning+words+people": 32
+        },
+        "estimates": {
+          "meaning+words": 66.5111111111111,
+          "meaning+people": 69.77777777777777,
+          "words+people": 69.08695652173913
+        }
+      }
+    ]
+  }
+}

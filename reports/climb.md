@@ -1,5 +1,538 @@
 # Did the sayings climb?
 
+## In plain words
+
+*Post hoc interpretation of the registered results*
+
+**A route can acquire a Prophetic attribution late while the saying already
+circulates with it elsewhere.** In the 146 held-out disputes where both
+forms were found, the Prophetic form appeared later than the stopped form
+**11.5 percentage points more often** than expected after shuffling
+attributions within books. Including other routes for the same Prophetic
+saying brought that difference to **−0.5 points**, close to zero.
+
+**Companions’ statements had Prophetic counterparts much more often than
+Successors’ statements.** Where both readers agreed on the speaker’s level,
+they found the same core text in **39.8%** of Companion records and **4.8%**
+of Successor records. Including different sayings expressing the same ruling
+raised those shares to **53.7%** and **11.4%**.
+
+In 205 disputes with comparable carriers, Ibn Ḥajar ranked the carrier of
+the rejected form lower **39.9 percentage points** more often than the reverse.
+Because Ibn Ḥajar’s grades summarize the same critics’ judgments, A3
+shows agreement between their case verdicts and their judgments of people
+without independently confirming either ([ʿIlal T6](ilal.md#10-t6-trusted-against-distrusted-lines-in-trees-of-the-same-shape)
+uses wording as an independent check).
+
+**The fair samples cannot tell us which form generally came first.**
+Starting with a stopped statement and searching upward gave the opposite
+answer to starting with a Prophetic saying and searching downward.
+
+| How often the Prophetic form appeared later, relative to the shuffle | Up from a stopped record | Down from a Prophetic saying |
+|---|---:|---:|
+| All dated twins | −15.5 points | +11.0 points |
+| Legal subset | −14.6 points | +15.0 points |
+
+The dates tell us which surviving book records a form first. A shared
+text or ruling cannot establish who borrowed from whom.
+
+## Registered comparisons
+
+[Registration](climb_v2_predictions.md) · [Case allocation](../labels/climb/v2/cases.jsonl) · [Supporting tables](climb/v2-tables.md)
+
+**Mixed evidence.** No account met its joint A1–A4 and B1–B2 conditions.
+All differences below are percentage points relative to the registered
+controls. The two order estimates always give route first and saying second.
+
+| Account | Registered predictions | Held-out findings |
+|---|---|---|
+| S · backward growth | Raised later ≥10 above shuffle in every verdict group, concentrated second-century common links, grade contrast within ±5. Earlier stopped twin for ≥25% of legal Prophetic units, legal up gap ≥10 and legal order excess ≥10 both ways. | Overall +11.5 and −0.5. Concentration and k=2 met the margin, k=3 fell short. Grade contrast +39.9. Earlier twins 26.7%, legal gap +28.7. Legal order excess +15.0 down and −14.6 up. |
+| R · parallel statements | Order within ±5, majority within 30 years, grade and concentration contrasts within ±5. Twin rates ≤⅓ in each domain. | Saying order near zero overall. Only 35/146 routes and 45/146 sayings within 30 years. Carrier and pivot contrasts exceeded the bands. Legal twin rates 43.5% up and 41.0% down. |
+| C · transmission error | Rejected raised excess ≥10, preferred within ±5, gap ≥10. Grade contrast ≥10 and pivot excesses ≤5. Earlier legal twins ≤10%, little order outside linked rejections. | Rejection gaps +10.8 and +29.5, with only 11 preferred families. Only route met both individual order margins. Grade contrast met the margin. Pivot concentration, earlier legal twins and order outside linked cases exceeded the bands. |
+
+## Reader selection
+
+Each candidate made 18 fresh calls, ten for 300 pairs, six for 30 gold
+packets and two for 60 audit records. Neither qualified. We therefore started with
+Sonnet (medium) and gpt-6.3-astra (low). The gate requires 90% agreement on
+consensus, 85% recall in each positive set and no κ loss above 0.05 on
+any task against either reference.
+
+| Candidate | Consensus | Same text | Gold witnesses | Decision |
+|---|---:|---:|---:|---|
+| Haiku | 536/594 (90.2%) | 122/130 (93.8%) | 86/105 (81.9%) | Fails witness recall and gold κ |
+| gpt-6-luna | 511/594 (86.0%) | 117/130 (90.0%) | 77/105 (73.3%) | Fails consensus, witness recall, gold and audit κ |
+
+Cells give raw agreement and Cohen’s κ. The audit counts two name fields
+per record. Gold counts individual candidate IDs on their supplied sides.
+Haiku returned invalid answers covering 19 gold decisions. These count
+as misses. No batch was repeated.
+
+| Slice | Sonnet–Astra | Haiku–Sonnet | Haiku–Astra | Luna–Sonnet | Luna–Astra |
+|---|---:|---:|---:|---:|---:|
+| Pairs, 300 | 85.0% / .744 | 83.7% / .719 | 88.3% / .796 | 83.0% / .714 | 85.0% / .744 |
+| Gold, 240 | 98.8% / .975 | 83.8% / .694 | 84.2% / .703 | 88.3% / .756 | 87.1% / .732 |
+| Names, 120 | 85.0% / .847 | 95.8% / .958 | 83.3% / .830 | 68.3% / .678 | 61.7% / .610 |
+
+The gold slice was selected for positive joint findings. Across the full
+[219 reused packets](../labels/climb/repair/gold_agreement.json), the
+original readers agreed on 197 family decisions (90.0%, κ .790) and
+1,707 of 1,854 witness decisions (92.1%, κ .826). Of 75 packets with
+intersecting IDs on both sides, 67 belong to the target population.
+[Qualification counts](../labels/climb/v2/qualification.json) and
+[packet digests](../labels/climb/v2/bakeoff.jsonl) preserve the comparison.
+
+### Reader routes and effort
+
+On 13 December 2026 we moved only the remaining Sonnet calls from Claude
+CLI to Antigravity CLI 1.5.30. Claude CLI recorded the alias `sonnet`.
+Antigravity offered `claude-sonnet-5-5-medium` and `claude-sonnet-5-5-low`. We cannot verify that the
+earlier alias resolved to precisely that version. Astra stayed on Codex
+CLI at low effort throughout. Each process received its contract and blind
+packet in an empty directory. The Antigravity reader used sandboxed print
+mode. Its first call was a single unread item, batch 82. We kept that answer.
+
+The [previous readings](../labels/climb/v2/reused-receipts.jsonl), B pilot,
+A development and first 34 B confirmation batches used Claude CLI. In development, Sonnet
+used medium except for six A batches, numbered 50–55 from zero.
+Witness agreement in those six was 835/860 (97.1%, κ .814), compared with
+13,700/14,120 (97.0%, κ .873) at medium. We used Antigravity at medium
+for B batches 34–191. After a quota reset on 13 December, the owner requested
+low effort from batch 192 onward. This changes the registered effort for
+the final 59 B batches and held-out A. Antigravity served held-out A
+batches 0–36. On 13 December, after its weekly quota ran out, the owner
+authorized Claude Max via Claude CLI at low for unread batches 37–86.
+Two [unserved attempts](../labels/climb/v2/unserved.jsonl) yielded no
+reading. No completed batch changed routes. B was ordered
+by stratum, so comparing routes also compares different mixes of books and
+directions. These comparisons cannot isolate a model effect.
+
+We counted a missing or invalid match as no positive evidence. One pilot
+Sonnet item was missing. An Astra diagnostic decoding error lost the answers
+for three sealed B-up items (587–589). They remain in the denominator.
+We did not ask either reader to resolve a disagreement.
+
+Each reader had 468 study calls (103 A development, 87 A held out,
+27 B pilot and 251 B sealed), plus 18 calls per family for qualification.
+Sonnet used Claude CLI for 214 study batches and Antigravity for 254,
+excluding the two unserved attempts. Reused readings incurred no calls.
+On the 629 held-out disputes sent, agreement was 572/629 on families
+(90.9%, κ .776) and 12,247/12,580 on witnesses (97.4%, κ .891).
+Witness agreement was 97.4% (κ .890) via Antigravity and 97.3% (κ .892)
+via Claude CLI.
+
+Across 17,600 sealed B candidate decisions, readers agreed on 16,762
+(95.2%, κ .760). Claude CLI agreement was 95.0% (κ .716) over 2,608
+decisions. Antigravity agreement was 95.3% (κ .767) over 14,992. Its
+medium and low subsets gave κ .775 and .738 respectively. See the
+[route and effort tables](climb/v2-tables.md) for the other fields.
+
+### Search and the development check
+
+We indexed 655,652 non-copy versions from the 730,207-version split. BM25
+searched one query at a time. Name postings used identified members of the
+chains. For A we added high-confidence ʿilal links and ranked witnesses
+from the linked group through the pivot by overlap with named transmitters.
+We combined reciprocal ranks from words, people and meaning, retaining
+which lists contained each returned version. We reserved up to three
+linked raised positions after the top hit, then gave priority to supported
+early-book hits in rank order within the five and fifteen caps. When more
+books qualified than there were slots, a date could still be missed.
+
+Both local encoders processed normalized Arabic in batches of 32, truncated
+at 128 tokens. We cached the vectors. The [first pass](../labels/climb/v2/initial-retrieval.json)
+returned both sides for 33 of 67 previously located in-scope development
+families with either model. Reserving linked positions brought multilingual
+E5 large to 54/67 and BGE-M3 to 53/67. We chose E5, revision
+`3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3`.
+[Both model revisions and counts](../labels/climb/v2/retrieval.json)
+are recorded. The same cases informed tuning, so this comparison is
+optimistic about new cases.
+
+All 67 had a named person match on each side. The registered highest
+admissible cosine floor was therefore 1.0. In practice this made names
+decisive for sending a case. Keeping a case for reading and retrieving the
+right witnesses are distinct events. The former reached 67/67 while the
+latter reached 54/67.
+
+## Study A
+
+The 1,726 verdict entries mentioning rafʿ and waqf reduce to 1,663 distinct
+case and dispute keys in 1,256 cases. Thirteen keys have a case but no named
+dispute. They remain in the denominator. Cases already seen in part 2 belong
+to development. A missing witness counts against the find rate.
+
+| Work | Development | Held out |
+|---|---:|---:|
+| al-Dāraquṭnī, ʿIlal | 793 | 483 |
+| al-Dāraquṭnī, Tatabbuʿ | 15 | 25 |
+| Ibn Abī Ḥātim | 158 | 133 |
+| al-Tirmidhī | 25 | 31 |
+| Total | 991 | 672 |
+
+### A1 and A2 · Which form appeared first?
+
+The readers had to agree on at least one version ID on each side.
+They found **146/672 (21.7%)** held out and 237/991 (23.9%) in development,
+or 383/1,663 combined. The search skipped 43 and 50 respectively.
+Of the 526 held-out misses, 483 went to readers. Find rates ranged from
+20.7% to 32.0% across works and 19.3% to 22.1% across verdict groups.
+They were 19.4% in broad legal chapters versus 30.1% elsewhere.
+The [selection tables](climb/v2-tables.md#study-a-held-out) show every
+critic, work, direction and law group, including the small cells.
+
+Route uses joint witnesses for the disputed transmission. Saying adds the
+raised witnesses’ 3a text clusters, keeping the stopped side fixed. We
+exclude copies. We shuffled raised and stopped labels within books 999
+times, keeping shared versions together. Excess is the observed percentage
+raised later minus the mean shuffled percentage. The 95% intervals resample
+critic cases 1,999 times with the control mean fixed.
+
+| Raised form | Later / tied / earlier | Shuffle later | Excess in points (95% interval) |
+|---|---:|---:|---:|
+| Route, all | 97 / 9 / 40 | 54.9% | +11.5 (+3.6 to +19.4) |
+| Rejected | 67 / 4 / 22 | 57.3% | +14.7 (+4.9 to +23.7) |
+| Preferred | 8 / 1 / 2 | 68.8% | +3.9 (−23.3 to +31.2) |
+| Unresolved | 22 / 4 / 16 | 46.0% | +6.4 (−9.4 to +21.5) |
+| Saying, all | 57 / 14 / 75 | 39.5% | −0.5 (−8.0 to +8.1) |
+| Rejected | 42 / 9 / 42 | 39.7% | +5.4 (−4.7 to +15.8) |
+| Preferred | 1 / 2 / 8 | 33.2% | −24.1 (−33.2 to −5.9) |
+| Unresolved | 14 / 3 / 25 | 40.7% | −7.4 (−21.7 to +8.0) |
+
+Rejected minus preferred excess was +10.8 points (−16.6 to +42.0) on
+the route and +29.5 (+6.1 to +45.8) for the saying. The latter gap
+owes much to early appearances in the small preferred group. Development
+gave overall excesses of +9.7 and −7.5, with rejection gaps of +34.7
+and +4.8. The size of the verdict contrast varied between samples.
+
+### A3 · Who carried the rejected form?
+
+**Post hoc interpretation.** Because Ibn Ḥajar’s grades summarize the same critics’ judgments, A3
+shows agreement between their case verdicts and their judgments of people
+without independently confirming either ([ʿIlal T6](ilal.md#10-t6-trusted-against-distrusted-lines-in-trees-of-the-same-shape)
+uses wording as an independent check).
+
+Restrict identities to high confidence and use positive Ibn Ḥajar rank
+numbers. Remove a person named on both sides of the same dispute. A tie adds
+zero. Intervals resample whole critic cases 1,999 times. A direction is
+unresolved if the verdicts do not pick out one direction for the raised
+form. A critic can still distinguish individual routes in that group.
+
+The [held-out comparison](../labels/climb/v2/carriers-held.jsonl) covers
+205/672 disputes, including disputes without a jointly located family.
+Each dispute gets one vote averaging all pairs. The rejected carrier
+ranked lower **39.9 points** more often than the reverse (30.5 to 49.2).
+Development gave +30.6 (23.4 to 37.9) across 340/991.
+
+| Raised form | All | Comparable | Lower minus higher, points (95% interval) |
+|---|---:|---:|---:|
+| Held out, rejected | 420 | 168 | +42.4 (32.0 to 52.6) |
+| Held out, preferred | 57 | 16 | −0.6 (−37.0 to 32.3) |
+| Held out, unresolved | 195 | 21 | +51.2 (26.8 to 73.1) |
+| Development, rejected | 543 | 259 | +37.6 (29.1 to 46.4) |
+| Development, preferred | 104 | 33 | +9.3 (−14.2 to 31.4) |
+| Development, unresolved | 344 | 48 | +7.5 (−10.1 to 23.5) |
+
+These are comparisons of rejected and preferred carriers in each row.
+The restriction leaves 467 held-out and 651 development disputes without a comparison. Identification
+and grading may be easier for the better documented transmitters.
+
+### A4 · Where the accounts diverged
+
+Of 144 identified pivots, the largest generation groups were 5 (34)
+and 3 (33). Of 127 with dates, 109 died in 101–200 AH. The top 20
+held 48.6% of positions against 28.4% when drawing another person from
+the same raised chains. The pivot was a common link in the raised C unit
+in 19.4% against 5.6% at k=2, and 11.1% against 4.1% at k=3. Both
+exceed their shuffle ranges. Most pivots still fell outside either
+common-link definition. Selection for disagreement may itself make a
+frequently observed transmitter more likely to appear here.
+
+### A5 and A6 · Law and the 204 AH split
+
+Broad legal chapters gave route excess +12.1 versus +9.9 elsewhere,
+and saying excess −3.1 versus +5.7. Narrow law gave +24.8 versus +9.4
+and +4.8 versus −1.3. Only 20 families met the narrow definition.
+Requiring consistent reader confirmation of the broad classification
+left 63 legal and 39 other families. Their respective excesses were
++18.3 and +7.9 on routes, +0.4 and +4.3 on sayings. The contrast
+depends on the definition. The preferred group is too small to settle
+the within-verdict prediction.
+
+Only four routes had a raised date through 204 AH. None was later than
+its stopped form (−14.9 points), against 97/142 afterward (+12.6).
+For sayings the figures were 2/51 (−17.9) and 55/95 (+8.8).
+Grouping on the raised date itself limits how late it can be in the
+early group. This comparison cannot establish a historical break.
+
+### A7 · Page-located episodes
+
+The [Schacht](../labels/ilal/replication/climb/schacht.yaml) and
+[Motzki](../labels/ilal/replication/climb/motzki.yaml) catalogues distinguish
+an order claim from the presence of two forms. Below are the joint readings
+of packets 121–129. A failed search leaves a claim open.
+
+| Episode | Printed page | What the two earlier readers located |
+|---|---:|---|
+| Conversion patronage | Schacht 161 | Both levels. The raised witness appears eight years earlier in this packet. The catalogue claim concerns the two attributions. |
+| Penalties in mosques | 162 | No shared witness on either side. The sequence remains open. |
+| Prayer at a grave | 165 | Neither side jointly located. |
+| Inheritance by a killer | 166 | Neither side jointly located. |
+| Written alms schedule | 167 | Stopped 3494300 alone. No paired date. |
+| Friday bathing | 145 | Stopped first by six years in the packet, in the predicted direction. |
+| Exchange rate for compensation | 145 | Stopped 14549601 alone. No paired date. |
+| ʿAmr and Abū Jaʿfar | Motzki 184 | 22233800 and 22233900. Both are Prophetic attributions with a difference in the chain. |
+| ʿAmr and Abū Salama | 184–185 | 21992700 and 21992800. The extra companion belongs to a comparison within one compilation. |
+
+### Five worked families
+
+The numbers below are version IDs grouped by surviving book date in AH,
+limited to jointly accepted IDs. They describe the
+search result before expansion to a wider text cluster. The next two after the held-out example come from the [gold file](../labels/climb/repair/gold.jsonl).
+The two page examples are outside the critic denominator.
+
+1. **Tashahhud, dq:0841 d1, held out.** Al-Bazzār (292, 16372900)
+   gives a correction during prayer. Al-Ṭabarānī preserves both the
+   Prophet teaching the formula (360, 28851100) and Ibn Masʿūd giving
+   instructions (360, 28851300). The raised route comes first by 68
+   years. Its wider text cluster reaches 179 AH.
+
+2. **Afternoon prayer, dq:2582.** The accounts of how far someone could
+   travel after prayer occur in two Muwaṭṭaʾ recensions (179, 3436200
+   and 14739100). Aḥmad names the Prophet (241, 4915700). Further
+   stopped readings appear in al-Bukhārī (256, 52000), Abū ʿAwāna
+   (316, 8339400) and al-Bayhaqī (458, 14183300).
+3. **Illness and expiation, dq:1451.** Maʿmar gives the stopped remark
+   within a longer account (154, 26638100). Al-Ḥākim gives the short
+   Prophetic statement (405, 7490300). Ibn ʿAsākir preserves a stopped
+   statement again (571, 63891300). The earlier form continued to circulate.
+4. **Conversion patronage.** Saʿīd b. Manṣūr gives the Prophetic rule
+   (227, 11042300 and 11042400). Ibn Abī Shayba records stopped cases
+   (235, 25523800, 25910700 and 25911200). Al-Dāraquṭnī (385, 11798900)
+   and al-Bayhaqī (458, 14014400) give further raised accounts.
+5. **Friday bathing.** Ibn Abī Shayba records the preference for bathing
+   alongside the sufficiency of ablution (235, 23310300). Raised versions
+   follow in Aḥmad (241, 5589700 and 5590000), Abū Dāwūd (275, 1662200),
+   al-Tirmidhī (279, 1285500) and al-Nasāʾī (303, 2227900).
+
+A separate tashahhud packet shows why intersection matters. In packet 4 one reader
+selected 79100 and 79400 with 32059700 and 15840500. The other accepted
+neither route. This packet contributes no family. It was never reread.
+
+## Study B
+
+### B1 · How often did readers find a twin?
+
+For every base record or C unit, two readers independently compared 15
+candidates and one hidden control. A twin requires agreement on the same
+candidate and the same positive category. A text match takes precedence
+over a separate ruling match within the same search. "Neither" includes
+unresolved searches. The last column accepts a positive from either reader.
+
+| Starting point | Sample | Same core text | Same ruling only | Neither | Either kind, 95% interval | Either reader |
+|---|---:|---:|---:|---:|---:|---:|
+| Stopped records | 600 | 16.2% | 8.7% | 75.2% | 24.8% (19.7–30.1) | 35.9% |
+| Prophetic C units | 500 | 24.5% | 12.8% | 62.7% | 37.3% (33.2–41.8) | 51.7% |
+
+These are weighted shares of the eligible sealed populations. The
+[draw](../labels/climb/v2/sealed.jsonl) excluded earlier reader exposures
+and mixed splits. Upwards, we drew 200 each from 6,214 records in
+ʿAbd al-Razzāq, 12,199 in Ibn Abī Shayba and 121,013 elsewhere. Uniform
+record sampling in the third stratum gives each book a chance proportional
+to its size. Downwards, we drew 300 of 8,299 legal units and 200 of 6,296
+others. Each observation represents its stratum size divided by the number
+sampled. Intervals resample within strata 1,999 times. The [pilot](../labels/climb/v2/pilot.jsonl)
+contributes no observations to these estimates.
+
+| Group | Sample | Text | Ruling only | Any twin |
+|---|---:|---:|---:|---:|
+| ʿAbd al-Razzāq | 200 | 13.0% | 17.0% | 30.0% |
+| Ibn Abī Shayba | 200 | 14.5% | 16.0% | 30.5% |
+| Other books | 200 | 16.5% | 7.5% | 24.0% |
+| Companion speaker | 189 | 39.8% | 13.9% | 53.7% |
+| Successor speaker | 290 | 4.8% | 6.6% | 11.4% |
+| Level unresolved | 121 | 7.7% | 6.4% | 14.1% |
+| Stopped legal statement | 372 | 21.2% | 22.3% | 43.5% |
+| Stopped non-legal statement | 189 | 13.8% | 1.0% | 14.8% |
+| Law unresolved | 39 | 15.2% | 14.3% | 29.6% |
+| Prophetic legal chapter | 300 | 23.0% | 18.0% | 41.0% |
+| Other Prophetic chapter | 200 | 26.5% | 6.0% | 32.5% |
+
+The legal contrast changes with the question. In B-up the inclusive gap
+is 28.7 points, but the text-only gap is 7.4. In B-down legal chapters
+have *fewer* text matches and more ruling-only matches. A ruling match
+cannot by itself show a saying changed speakers. The [companion breakdown](climb/v2-tables.md)
+keeps multi-companion units together and shows the small denominators.
+
+#### Post hoc · Whose stopped statement did B-down find?
+
+The 188 Prophetic units with a joint match yielded 623 accepted pairs.
+Each pair carries the sampled unit’s population weight (8,299/300 in
+legal chapters and 6,296/200 elsewhere). Each row divides by the total
+weight of its accepted pairs. The source codes the stopped version as
+Companion (C) or Successor (S). B-up above uses the readers’ judgments
+instead. A ruling-only pair can occur alongside a separate text match.
+
+| Chapter | Joint match | Pairs | Companion | Successor |
+|---|---|---:|---:|---:|
+| All | Either | 623 | 73.7% | 26.3% |
+| All | Same text | 364 | 74.6% | 25.4% |
+| All | Same ruling only | 259 | 72.3% | 27.7% |
+| Legal | Either | 415 | 77.6% | 22.4% |
+| Legal | Same text | 191 | 80.6% | 19.4% |
+| Legal | Same ruling only | 224 | 75.0% | 25.0% |
+| Other | Either | 208 | 66.8% | 33.2% |
+| Other | Same text | 173 | 68.8% | 31.2% |
+| Other | Same ruling only | 35 | 57.1% | 42.9% |
+
+Counting each sampled unit once instead, B1 gives text priority over
+ruling. Within that category, 57.7% of matched units had only Companion
+witnesses, 23.2% only Successor witnesses and 19.0% both, after weighting.
+The [post hoc breakdown](../labels/climb/v2/b-posthoc.json) gives both
+denominators by chapter and match type.
+
+### B2 · Which form appears earlier?
+
+Of 300 legal units, 123 had a stopped counterpart. **80 of 300 (26.7%,
+95% interval 22.0–31.7%)** had one in an earlier surviving book. The
+Prophetic witness came first for 38, four tied and one pair lacked a
+date. Among the 122 dated legal twins the raised form came later in 65.6%,
+against 50.6% under the book shuffle. That is +15.0 points (6.9 to 23.3).
+
+| Starting point | Dated twins | Weighted raised later | Book shuffle | Excess in points (95% interval) |
+|---|---:|---:|---:|---:|
+| Stopped record | 168 | 30.1% | 45.6% | −15.5 (−25.3 to −4.7) |
+| Stopped legal statement | 120 | 36.3% | 50.9% | −14.6 (−27.4 to +0.5) |
+| Prophetic C unit | 187 | 61.1% | 50.1% | +11.0 (+4.1 to +17.8) |
+| Other Prophetic chapter | 65 | 53.8% | 49.3% | +4.5 (−8.4 to +16.4) |
+
+Starting with a stopped record fixes one stopped date and allows multiple
+raised hits. Starting with a Prophetic unit uses the earliest date in that
+cluster and allows multiple stopped hits. The two samples also give different
+weights to frequently transmitted sayings. The other-books stratum accounts
+for 87% of the eligible up records. Only 11 of its 48 dated twins had the
+raised form later. These differences make the two clocks sensitive to the
+starting population and search design.
+
+Only three B-up twins and no B-down units met the high-confidence test for
+an explicitly linked raised rejection. That leaves too few to estimate a
+separate rejection effect. Outside those three, B-up excess was −15.9
+points. B-down remained +11.0.
+
+#### Post hoc · One version on each side
+
+We kept the version presented for each sampled item and the single
+highest-ranked jointly accepted twin across both match types. We reversed
+the blind presentation shuffle using its seed and verified the hidden
+control in all 1,100 packets. We used retrieval rank before presentation,
+without choosing by date. We compared only those two non-copy versions’
+book dates, expanding neither side. One B-down pair lacked a date.
+We kept B2’s design weights, legal subsets, 999 within-book shuffles and
+1,999 stratified bootstrap resamples.
+
+| Starting point | Dated pairs | Prophetic later | Shuffle | Difference in points (95% interval) |
+|---|---:|---:|---:|---:|
+| Up, all | 168 | 41.7% | 48.2% | −6.5 (−17.4 to +5.0) |
+| Down, all | 187 | 38.9% | 54.6% | −15.7 (−22.3 to −9.0) |
+| Up, legal | 120 | 46.8% | 50.6% | −3.8 (−17.7 to +12.3) |
+| Down, legal | 122 | 41.0% | 57.4% | −16.4 (−24.7 to −8.2) |
+
+**The directions now agree in sign.** The Prophetic form appeared later
+less often than expected in all four comparisons. Both upward intervals
+include zero. The downward sample already starts with the earliest eligible
+Prophetic version of a cluster. Limiting it to one stopped match removes
+the chance to take the earliest of several stopped dates. The two samples
+still start from different populations. The change of sign in B-down shows
+why the chronology depends on the comparison rule.
+
+[Post hoc pair ledger](../labels/climb/v2/b-posthoc-pairs.jsonl) ·
+[Post hoc calculation](../src/itibar/climb/posthoc_v2.py)
+
+### B3 · What could the search have missed?
+
+No hidden random control received a joint positive label in 1,100
+searches. A random control is easier to dismiss than a close alternative.
+The [overlap counts](climb/v2-tables.md) record all seven combinations
+of meaning, words and people. We counted positive queries once per method,
+applied the Chapman estimate to each pair within each stratum, bounded
+estimates by the observed union and stratum size, then weighted the lower
+and upper estimates. A pair with zero overlap cannot estimate the missing
+share.
+
+| Search | Found | Pairwise capture estimates |
+|---|---:|---:|
+| Up | 24.8% | 24.9–25.4% |
+| Down | 37.3% | 37.7–38.6% |
+
+These narrow spans are sensitivity estimates. They assume independent
+captures and equally detectable cases within each stratum. All three
+methods share a capped list, and prominent transmitters and distinctive
+words may make the same cases easy to retrieve. Cases that all three miss
+cannot appear in their overlaps. The ranges do not bound that error.
+
+In [held-out A](../labels/climb/v2/b-recall-held.jsonl), B-up recovered a
+raised witness in the top 15 from at least one stopped witness in **121/146
+families (82.9%)**, short of the registered 85%. It succeeded for 315/404
+individual stopped witnesses. This checks known disputes, whose wording
+and transmission may differ from the fair sample.
+
+The up search recovered a raised witness in 180 of 237 previously located
+development families (76.0%, below the 85% target). It succeeded for
+409 of 561 searchable stopped witnesses. An additional 18 lacked a
+unique searchable alignment. [Witness-level checks](../labels/climb/v2/b-recall-dev.jsonl)
+
+### B4 · Whose statement was it?
+
+The readers agreed on the written speaker in 517 of 600 records (κ .859)
+and on level in 536 (κ .819). They supplied the same usable speaker in
+505. Common normalized strings included ʿAṭāʾ and Ibn ʿUmar (32 each),
+Ibrāhīm (30), Ibn ʿAbbās (29) and al-Ḥasan (19). These are unweighted
+counts of names. A name need not resolve to one individual.
+The parser matched the joint reading in 170 of 245 comparable records
+(69.4%, κ .688). [Speaker counts and parser comparison](../labels/climb/v2/b-sealed-analysis.json)
+
+In ʿAbd al-Razzāq, 26 sampled answers named ʿAṭāʾ with Ibn Jurayj as
+teacher. Motzki’s p. 140 comparison needs a defined set of answers and
+the authorities each answer cites. The reader contract supplied names,
+level and law, without classifying citations within answers or resolving
+namesakes. Those 26 cannot supply that denominator.
+
+## Where the earlier tests went
+
+| Earlier test | Destination |
+|---|---|
+| T1 · order | A1, A2, A5, B2 |
+| T2 · shared narrator | A4 |
+| T3 · critics | A2–A4 and B2 |
+| T4 · counterparts | B1 and B3 |
+| T5 · after 204 | A6 |
+| T6 · connected later | [ʿIlal §17.5](ilal.md#175-t3-by-defect-and-direction), broken preference −12.1 and −10.1 points. No new test. |
+| T7 · source profiles | B4, subject to comparable denominators |
+| T8 · region | No population test. Named examples only in A7. |
+| T9 · wording changes | Dropped |
+| T10 · replication | A7 |
+
+## Limits
+
+A twin is a reading of a shared core or rule. It cannot establish common
+origin or the direction of borrowing. First written means earliest surviving
+book in the available set. Loss, selection and uneven coverage can all
+change that date. The critics’ cases cannot show a raising that left no
+trace of a stopped form. B-down can count sayings without a located
+counterpart, but cannot distinguish complete loss from an independent
+Prophetic statement.
+
+## What we did not think to ask
+
+How often does the earliest stopped witness survive in a narrative while
+the raised one survives as a short rule? The illness example suggests a
+way to measure the role of excerpts. The present reading contract allows
+both wrappers but does not classify which one was shortened.
+
+## Development history
+
+# Did the sayings climb?
+
 **Second development run · 12 December 2026 · held-out half sealed.** The
 expanded search found 60.35% of the length-different comparisons inside 3a
 clusters. The [registered minimum](climb_predictions.md) was 90%. Even before

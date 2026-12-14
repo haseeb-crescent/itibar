@@ -3238,3 +3238,78 @@ book, requiring one level-two topic across ties. Keep missing and ambiguous
 chapters unknown. For the independent shortlist rank non-copy texts by raw
 Arabic bag-of-words Jaccard, best witness per source group, plus one randomly
 ordered comparison from the remaining groups.
+
+**D239 · 2026-12-13.** Register [climb v2](reports/climb_v2_predictions.md)
+before measuring development. Separate critic-selected disputes from
+probability samples. Preserve the old exposure boundary and require a
+committed packet manifest before each independent reading.
+
+**D240 · 2026-12-13.** Freeze B after its 120 pilot readings. Exclude every
+previously shown record, including all sent A development candidates, before
+drawing. Require all split members of each sampled record or C unit to be
+held out. Use the longest non-copy excerpt for an up record and earliest
+dated non-copy version for a down unit, breaking ties by version ID.
+Use the unchanged pilot search and reader contracts. The B frame depends on
+A development exposures, which are committed, and does not use A decisions.
+A confirmation awaits the A development results.
+
+**D241 · 2026-12-13.** Select multilingual E5 by both-side witness recovery
+on 67 in-scope development families. For high-confidence linked groups
+reserve up to three raised positions through the pivot ranked by shared
+named route members. After the highest-ranked hit and those positions,
+prioritize the first candidate per early book with a person match or both
+word and meaning support, in rank order to the side cap. The highest
+plausibility floor keeping 95% is 1.0 because all 67 have a matching
+person on each side. This effectively selects named cases and limits
+coverage for unidentified pivots.
+
+**D242 · 2026-12-13.** At the owner's request to conserve quota, keep the
+selected model families and use low effort on both for remaining readings.
+Astra was already low. Sonnet used medium for the B pilot and zero-based A
+development batches 0–49. From batch 50, including both sealed sets, it
+uses low. The only change to the frozen reader script is the Sonnet effort
+argument. Keep previous answers, report agreement separately by effort
+and do not use sealed answers to adjust retrieval or reading contracts.
+
+**D243 · 2026-12-13.** The owner restored the original settings while A
+development was running. D242 applies only to zero-based A development
+batches 50–55. Keep those six Sonnet readings at low, with no repeats.
+Resume Sonnet medium at batch 56. Both sealed samples and held-out A
+use the registered efforts. Astra remains low throughout.
+
+**D244 · 2026-12-13.** The CLI diagnostic stream contained invalid UTF-8
+in B Astra batch 135 (zero-based). Python discarded the response before
+returning it. Preserve the failure receipt, assign no positives to items
+587–589 for that reader, and never repeat the batch. Save stderr as bytes
+going forward. Stdout still requires UTF-8. Contracts, input bytes, batch
+boundaries, scores and effort are unchanged.
+
+**D245 · 2026-12-13.** At the owner's request, send only unread Sonnet
+batches to Antigravity CLI 1.5.30, claude-sonnet-5-5-medium at medium.
+Earlier CLI receipts identify the alias sonnet, so exact model equality
+cannot be established. Preserve prior responses. The first Antigravity
+call was B batch 82, a single item. B batches 0–33 used Claude CLI. All
+remaining B and held-out A Sonnet calls use Antigravity. Astra stays on
+Codex CLI at low. Keep two concurrent batches total. Report route-specific
+agreement without attributing differences to the CLI, since routing is
+not randomized.
+
+**D246 · 2026-12-13.** The owner lifted the shared two-process limit for
+the rest of the run. Increase concurrent independent batches subject to
+local load and service limits. Keep the model, route, effort, input bytes,
+single-use markers and analysis fixed.
+
+**D247 · 2026-12-13.** On resuming after the Antigravity reset, the owner
+requested low effort for the remaining Sonnet batches. Stop dispatch while
+the medium requests finish. Use Antigravity claude-sonnet-5-5-low with
+explicit low effort from zero-based B batch 192 through 250 and for all
+87 A confirmation batches. Preserve B batches 34–191 at medium. Keep Astra,
+contracts, inputs and scoring unchanged. No new Haiku calls. Report the
+effort deviation and agreement by route and effort.
+
+**D248 · 2026-12-13.** After Antigravity's weekly limit, the owner
+authorized the remaining 50 unread A packets through Claude Max via
+Claude CLI with Sonnet low. Keep the first 37 Antigravity low readings
+unchanged. The rejected quota request for zero-based batch 37 received no
+response and used zero tokens. Record the routes separately and preserve
+the registered packets, reader pairing and scoring.
