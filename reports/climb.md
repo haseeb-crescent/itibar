@@ -2,42 +2,43 @@
 
 ## In plain words
 
-**Study B is complete. Study A confirmation is pending.** In the sealed
-sample, the readers found a Prophetic counterpart for 24.8% of stopped
-records. Of the Prophetic legal units, 26.7% had a stopped counterpart in
-an earlier surviving book. Counting only the same core text gives fewer
-matches than allowing the same ruling in another saying. Neither comparison
-tells us that one person derived a saying from another.
+The readers found a Prophetic counterpart for **24.8%** of sampled
+companion and successor records after weighting. In the other direction,
+**26.7%** of Prophetic legal sayings had a companion or successor counterpart
+in an earlier surviving book. Both figures include different sayings that
+express the same rule. A match cannot establish who borrowed from whom.
 
-In the critics’ development disputes, 237 of 991 had both forms jointly
-located. The raised form appeared later in 147 of 237 comparisons on the
-disputed route, but in just 63 when we allowed other routes in the raised
-text cluster. This is a development result. The two dates answer different
-questions about the same family.
+In the critics’ held-out disputes, both readers located both forms in
+**146 of 672**. The Prophetic form appeared later in 97 of those 146
+on the disputed route. When we included other routes for the same Prophetic
+text, the count fell to 57. A particular route can appear late even when
+another book already preserves the saying with a Prophetic attribution.
 
-We can already compare the carriers they named. Of 991 development disputes,
-340 have a named, confidently identified and graded carrier on each side of
-a preference. A carrier of the rejected form ranked lower 30.6 percentage
-points more often than the reverse (95% interval 23.4 to 37.9). Each dispute
-gets one vote, averaging all its carrier pairs. The result describes a
-relationship between two historical judgements. It does not date a change
-in attribution.
+The critics often singled out carriers whom Ibn Ḥajar ranked lower than
+those carrying the form they preferred. The same transmitters recurred at
+the point of disagreement. Twenty accounted for nearly half of the
+identified pivots. A pivot marks where accounts diverge. These comparisons
+cannot tell us who changed the attribution.
 
 ## Registered comparisons
 
-[Registration](climb_v2_predictions.md) · [case allocation](../labels/climb/v2/cases.jsonl) · [development carrier pairs](../labels/climb/v2/carriers-dev.jsonl)
+[Registration](climb_v2_predictions.md) · [Case allocation](../labels/climb/v2/cases.jsonl) · [Supporting tables](climb/v2-tables.md)
 
-| Account | Order and carriers | Fair samples | Evidence available |
-|---|---|---|---|
-| S · backward growth | Raised later ≥10 points above shuffle in every verdict group, concentrated pivots, absolute grade contrast ≤5 | Earlier twin for ≥25% of legal P units, ≥10 point up gap by law | Development grade contrast exceeds the band. A confirmation pending. |
-| R · parallel statements | Order within five points, majority within a generation, absolute grade contrast ≤5 | Inclusive twin rates ≤⅓ with little order | Development grade contrast exceeds the band. A confirmation pending. |
-| C · transmission error | Rejected P excess ≥10 points above preferred P, grade contrast ≥10, dispersed pivots | Little excess outside linked rejections | Development grade contrast meets the margin. A confirmation pending. |
+**Mixed evidence.** No account met its joint A1–A4 and B1–B2 conditions.
+All differences below are percentage points relative to the registered
+controls. The two order estimates always give route first and saying second.
+
+| Account | Registered predictions | Held-out findings |
+|---|---|---|
+| S · backward growth | Raised later ≥10 above shuffle in every verdict group, concentrated second-century common links, grade contrast within ±5. Earlier stopped twin for ≥25% of legal Prophetic units, legal up gap ≥10 and legal order excess ≥10 both ways. | Overall +11.5 and −0.5. Concentration and k=2 met the margin, k=3 fell short. Grade contrast +39.9. Earlier twins 26.7%, legal gap +28.7. Legal order excess +15.0 down and −14.6 up. |
+| R · parallel statements | Order within ±5, majority within 30 years, grade and concentration contrasts within ±5. Twin rates ≤⅓ in each domain. | Saying order near zero overall. Only 35/146 routes and 45/146 sayings within 30 years. Carrier and pivot contrasts exceeded the bands. Legal twin rates 43.5% up and 41.0% down. |
+| C · transmission error | Rejected raised excess ≥10, preferred within ±5, gap ≥10. Grade contrast ≥10 and pivot excesses ≤5. Earlier legal twins ≤10%, little order outside linked rejections. | Rejection gaps +10.8 and +29.5, with only 11 preferred families. Only route met both individual order margins. Grade contrast met the margin. Pivot concentration, earlier legal twins and order outside linked cases exceeded the bands. |
 
 ## Reader selection
 
 Each candidate made 18 fresh calls, ten for 300 pairs, six for 30 gold
-packets and two for 60 audit records. Neither qualified. Use Sonnet
-(medium) and gpt-6.3-astra (low). The gate requires 90% agreement on
+packets and two for 60 audit records. Neither qualified. We therefore started with
+Sonnet (medium) and gpt-6.3-astra (low). The gate requires 90% agreement on
 consensus, 85% recall in each positive set and no κ loss above 0.05 on
 any task against either reference.
 
@@ -82,7 +83,11 @@ Witness agreement in those six was 835/860 (97.1%, κ .814), compared with
 13,700/14,120 (97.0%, κ .873) at medium. We used Antigravity at medium
 for B batches 34–191. After a quota reset on 13 December, the owner requested
 low effort from batch 192 onward. This changes the registered effort for
-the final 59 B batches and held-out A. B was ordered
+the final 59 B batches and held-out A. Antigravity served held-out A
+batches 0–36. On 13 December, after its weekly quota ran out, the owner
+authorized Claude Max via Claude CLI at low for unread batches 37–86.
+Two [unserved attempts](../labels/climb/v2/unserved.jsonl) yielded no
+reading. No completed batch changed routes. B was ordered
 by stratum, so comparing routes also compares different mixes of books and
 directions. These comparisons cannot isolate a model effect.
 
@@ -90,6 +95,15 @@ We counted a missing or invalid match as no positive evidence. One pilot
 Sonnet item was missing. An Astra diagnostic decoding error lost the answers
 for three sealed B-up items (587–589). They remain in the denominator.
 We did not ask either reader to resolve a disagreement.
+
+Each reader had 468 study calls (103 A development, 87 A held out,
+27 B pilot and 251 B sealed), plus 18 calls per family for qualification.
+Sonnet used Claude CLI for 214 study batches and Antigravity for 254,
+excluding the two unserved attempts. Reused readings incurred no calls.
+On the 629 held-out disputes sent, agreement was 572/629 on families
+(90.9%, κ .776) and 12,247/12,580 on witnesses (97.4%, κ .891).
+Witness agreement was 97.4% (κ .890) via Antigravity and 97.3% (κ .892)
+via Claude CLI.
 
 Across 17,600 sealed B candidate decisions, readers agreed on 16,762
 (95.2%, κ .760). Claude CLI agreement was 95.0% (κ .716) over 2,608
@@ -140,6 +154,41 @@ to development. A missing witness counts against the find rate.
 | al-Tirmidhī | 25 | 31 |
 | Total | 991 | 672 |
 
+### A1 and A2 · Which form appeared first?
+
+The readers had to agree on at least one version ID on each side.
+They found **146/672 (21.7%)** held out and 237/991 (23.9%) in development,
+or 383/1,663 combined. The search skipped 43 and 50 respectively.
+Of the 526 held-out misses, 483 went to readers. Find rates ranged from
+20.7% to 32.0% across works and 19.3% to 22.1% across verdict groups.
+They were 19.4% in broad legal chapters versus 30.1% elsewhere.
+The [selection tables](climb/v2-tables.md#study-a-held-out) show every
+critic, work, direction and law group, including the small cells.
+
+Route uses joint witnesses for the disputed transmission. Saying adds the
+raised witnesses’ 3a text clusters, keeping the stopped side fixed. We
+exclude copies. We shuffled raised and stopped labels within books 999
+times, keeping shared versions together. Excess is the observed percentage
+raised later minus the mean shuffled percentage. The 95% intervals resample
+critic cases 1,999 times with the control mean fixed.
+
+| Raised form | Later / tied / earlier | Shuffle later | Excess in points (95% interval) |
+|---|---:|---:|---:|
+| Route, all | 97 / 9 / 40 | 54.9% | +11.5 (+3.6 to +19.4) |
+| Rejected | 67 / 4 / 22 | 57.3% | +14.7 (+4.9 to +23.7) |
+| Preferred | 8 / 1 / 2 | 68.8% | +3.9 (−23.3 to +31.2) |
+| Unresolved | 22 / 4 / 16 | 46.0% | +6.4 (−9.4 to +21.5) |
+| Saying, all | 57 / 14 / 75 | 39.5% | −0.5 (−8.0 to +8.1) |
+| Rejected | 42 / 9 / 42 | 39.7% | +5.4 (−4.7 to +15.8) |
+| Preferred | 1 / 2 / 8 | 33.2% | −24.1 (−33.2 to −5.9) |
+| Unresolved | 14 / 3 / 25 | 40.7% | −7.4 (−21.7 to +8.0) |
+
+Rejected minus preferred excess was +10.8 points (−16.6 to +42.0) on
+the route and +29.5 (+6.1 to +45.8) for the saying. The latter gap
+owes much to early appearances in the small preferred group. Development
+gave overall excesses of +9.7 and −7.5, with rejection gaps of +34.7
+and +4.8. The size of the verdict contrast varied between samples.
+
 ### A3 · Who carried the rejected form?
 
 Restrict identities to high confidence and use positive Ibn Ḥajar rank
@@ -148,15 +197,52 @@ zero. Intervals resample whole critic cases 1,999 times. A direction is
 unresolved if the verdicts do not pick out one direction for the raised
 form. A critic can still distinguish individual routes in that group.
 
-| Raised form in development | All | Comparable | Lower minus higher, points (95% interval) |
+The [held-out comparison](../labels/climb/v2/carriers-held.jsonl) covers
+205/672 disputes, including disputes without a jointly located family.
+Each dispute gets one vote averaging all pairs. The rejected carrier
+ranked lower **39.9 points** more often than the reverse (30.5 to 49.2).
+Development gave +30.6 (23.4 to 37.9) across 340/991.
+
+| Raised form | All | Comparable | Lower minus higher, points (95% interval) |
 |---|---:|---:|---:|
-| Rejected | 543 | 259 | +37.6 (29.1 to 46.4) |
-| Preferred | 104 | 33 | +9.3 (−14.2 to 31.4) |
-| Unresolved | 344 | 48 | +7.5 (−10.1 to 23.5) |
+| Held out, rejected | 420 | 168 | +42.4 (32.0 to 52.6) |
+| Held out, preferred | 57 | 16 | −0.6 (−37.0 to 32.3) |
+| Held out, unresolved | 195 | 21 | +51.2 (26.8 to 73.1) |
+| Development, rejected | 543 | 259 | +37.6 (29.1 to 46.4) |
+| Development, preferred | 104 | 33 | +9.3 (−14.2 to 31.4) |
+| Development, unresolved | 344 | 48 | +7.5 (−10.1 to 23.5) |
 
 These are comparisons of rejected and preferred carriers in each row.
-The restriction leaves 651 disputes without a comparison. Identification
+The restriction leaves 467 held-out and 651 development disputes without a comparison. Identification
 and grading may be easier for the better documented transmitters.
+
+### A4 · Where the accounts diverged
+
+Of 144 identified pivots, the largest generation groups were 5 (34)
+and 3 (33). Of 127 with dates, 109 died in 101–200 AH. The top 20
+held 48.6% of positions against 28.4% when drawing another person from
+the same raised chains. The pivot was a common link in the raised C unit
+in 19.4% against 5.6% at k=2, and 11.1% against 4.1% at k=3. Both
+exceed their shuffle ranges. Most pivots still fell outside either
+common-link definition. Selection for disagreement may itself make a
+frequently observed transmitter more likely to appear here.
+
+### A5 and A6 · Law and the 204 AH split
+
+Broad legal chapters gave route excess +12.1 versus +9.9 elsewhere,
+and saying excess −3.1 versus +5.7. Narrow law gave +24.8 versus +9.4
+and +4.8 versus −1.3. Only 20 families met the narrow definition.
+Requiring consistent reader confirmation of the broad classification
+left 63 legal and 39 other families. Their respective excesses were
++18.3 and +7.9 on routes, +0.4 and +4.3 on sayings. The contrast
+depends on the definition. The preferred group is too small to settle
+the within-verdict prediction.
+
+Only four routes had a raised date through 204 AH. None was later than
+its stopped form (−14.9 points), against 97/142 afterward (+12.6).
+For sayings the figures were 2/51 (−17.9) and 55/95 (+8.8).
+Grouping on the raised date itself limits how late it can be in the
+early group. This comparison cannot establish a historical break.
 
 ### A7 · Page-located episodes
 
@@ -180,14 +266,16 @@ of packets 121–129. A failed search leaves a claim open.
 ### Five worked families
 
 The numbers below are version IDs grouped by surviving book date in AH,
-limited to the intersecting IDs of the earlier packets. They describe the
-search result before expansion to a wider text cluster. The first three
-critic examples follow the order of the [gold file](../labels/climb/repair/gold.jsonl).
+limited to jointly accepted IDs. They describe the
+search result before expansion to a wider text cluster. The next two after the held-out example come from the [gold file](../labels/climb/repair/gold.jsonl).
 The two page examples are outside the critic denominator.
 
-1. **Silk, dq:0145.** A sermon quoting the Prophet appears in Aḥmad
-   (241, 3629500). The stopped warning appears in al-Nasāʾī’s larger
-   collection (303, 10804100). The quoted form comes first here.
+1. **Tashahhud, dq:0841 d1, held out.** Al-Bazzār (292, 16372900)
+   gives a correction during prayer. Al-Ṭabarānī preserves both the
+   Prophet teaching the formula (360, 28851100) and Ibn Masʿūd giving
+   instructions (360, 28851300). The raised route comes first by 68
+   years. Its wider text cluster reaches 179 AH.
+
 2. **Afternoon prayer, dq:2582.** The accounts of how far someone could
    travel after prayer occur in two Muwaṭṭaʾ recensions (179, 3436200
    and 14739100). Aḥmad names the Prophet (241, 4915700). Further
@@ -206,7 +294,7 @@ The two page examples are outside the critic denominator.
    follow in Aḥmad (241, 5589700 and 5590000), Abū Dāwūd (275, 1662200),
    al-Tirmidhī (279, 1285500) and al-Nasāʾī (303, 2227900).
 
-The tashahhud shows why intersection matters. In packet 4 one reader
+A separate tashahhud packet shows why intersection matters. In packet 4 one reader
 selected 79100 and 79400 with 32059700 and 15840500. The other accepted
 neither route. This packet contributes no family. It was never reread.
 
@@ -304,6 +392,12 @@ captures and equally detectable cases within each stratum. All three
 methods share a capped list, and prominent transmitters and distinctive
 words may make the same cases easy to retrieve. Cases that all three miss
 cannot appear in their overlaps. The ranges do not bound that error.
+
+In [held-out A](../labels/climb/v2/b-recall-held.jsonl), B-up recovered a
+raised witness in the top 15 from at least one stopped witness in **121/146
+families (82.9%)**, short of the registered 85%. It succeeded for 315/404
+individual stopped witnesses. This checks known disputes, whose wording
+and transmission may differ from the fair sample.
 
 The up search recovered a raised witness in 180 of 237 previously located
 development families (76.0%, below the 85% target). It succeeded for

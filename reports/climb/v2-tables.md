@@ -1,6 +1,6 @@
 # Climb v2 · supporting tables
 
-See the [main report](../climb.md) for definitions and interpretation. A confirmation is pending.
+See the [main report](../climb.md) for definitions and interpretation.
 
 ## Agreement by reader route
 
@@ -15,6 +15,12 @@ See the [main report](../climb.md) for definitions and interpretation. A confirm
 | A development | claude-cli-low | witness | 860 | 97.1% | 0.814 |
 | A development | claude-cli-low | law | 61 | 93.4% | 0.875 |
 | A development | claude-cli-low | family | 43 | 95.3% | 0.775 |
+| A held out | antigravity | witness | 5,220 | 97.4% | 0.890 |
+| A held out | antigravity | law | 634 | 85.8% | 0.722 |
+| A held out | antigravity | family | 261 | 91.6% | 0.776 |
+| A held out | claude-cli | witness | 7,360 | 97.3% | 0.892 |
+| A held out | claude-cli | family | 368 | 90.5% | 0.775 |
+| A held out | claude-cli | law | 978 | 90.3% | 0.810 |
 | B pilot | claude-cli | candidate | 1,920 | 93.1% | 0.768 |
 | B pilot | claude-cli | base speaker | 80 | 88.8% | 0.884 |
 | B pilot | claude-cli | base teacher | 80 | 93.8% | 0.935 |
@@ -60,6 +66,143 @@ See the [main report](../climb.md) for definitions and interpretation. A confirm
 | B sealed | antigravity-low | candidate teacher | 3,872 | 61.0% | 0.599 |
 | B sealed | antigravity-low | candidate level | 3,872 | 85.6% | 0.771 |
 | B sealed | antigravity-low | candidate law | 3,872 | 90.5% | 0.782 |
+
+## Study A held out
+
+| Group | Found | Unfound | Skipped within unfound | Find rate |
+|---|---:|---:|---:|---:|
+| book · daraqutni ilal | 100 | 383 | 22 | 20.7% |
+| book · daraqutni tatabbu | 8 | 17 | 1 | 32.0% |
+| book · ibn abi hatim | 29 | 104 | 17 | 21.8% |
+| book · tirmidhi kabir | 9 | 22 | 3 | 29.0% |
+| critics · abu hatim | 20 | 82 | 10 | 19.6% |
+| critics · abu zura | 11 | 34 | 7 | 24.4% |
+| critics · ahmad | 0 | 2 | 1 | 0.0% |
+| critics · bukhari | 7 | 19 | 3 | 26.9% |
+| critics · daraqutni | 107 | 399 | 22 | 21.1% |
+| critics · ibn abi hatim | 1 | 1 | 0 | 50.0% |
+| critics · other | 2 | 4 | 0 | 33.3% |
+| critics · tirmidhi | 2 | 5 | 0 | 28.6% |
+| critics · unnamed | 0 | 1 | 0 | 0.0% |
+| legal · False | 44 | 102 | 6 | 30.1% |
+| legal · True | 102 | 424 | 37 | 19.4% |
+| narrow · False | 126 | 412 | 30 | 23.4% |
+| narrow · True | 20 | 114 | 13 | 14.9% |
+| verdict · preferred | 11 | 46 | 2 | 19.3% |
+| verdict · rejected | 93 | 327 | 26 | 22.1% |
+| verdict · unresolved | 42 | 153 | 15 | 21.5% |
+
+Cases can name several critics. A missing direction stays unresolved. Legal categories use the linked meaning group when no witness is available.
+
+| Raised form | All | Graded pairs of sides | Lower minus higher (points) | 95% interval |
+|---|---:|---:|---:|---:|
+| all | 672 | 205 | +39.9 | +30.5 to +49.2 |
+| rejected | 420 | 168 | +42.4 | +32.0 to +52.6 |
+| preferred | 57 | 16 | −0.6 | −37.0 to +32.3 |
+| unresolved | 195 | 21 | +51.2 | +26.8 to +73.1 |
+
+### Route order
+
+| Group | Dated | Later | Tied | Earlier | Within 30 AH | Shuffle later | Excess (points) | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 146 | 97 | 9 | 40 | 35 | 54.9% | +11.5 | +3.6 to +19.4 |
+| verdict · unresolved | 42 | 22 | 4 | 16 | 9 | 46.0% | +6.4 | −9.4 to +21.5 |
+| legal · False | 44 | 27 | 4 | 13 | 13 | 51.4% | +9.9 | −4.9 to +24.1 |
+| narrow · False | 126 | 81 | 9 | 36 | 32 | 54.9% | +9.4 | +0.9 to +17.6 |
+| confirmed · False | 62 | 35 | 5 | 22 | 18 | 51.9% | +4.5 | −8.4 to +17.4 |
+| confirmed legal · False | 39 | 22 | 4 | 13 | 11 | 48.5% | +7.9 | −8.5 to +23.3 |
+| confirmed narrow · False | 59 | 33 | 5 | 21 | 17 | 52.1% | +3.8 | −8.8 to +16.9 |
+| after204 | 142 | 97 | 7 | 38 | 32 | 55.8% | +12.6 | +4.5 to +20.2 |
+| after204 unresolved | 42 | 22 | 4 | 16 | 9 | 46.0% | +6.4 | −9.4 to +21.5 |
+| verdict · rejected | 93 | 67 | 4 | 22 | 21 | 57.3% | +14.7 | +4.9 to +23.7 |
+| legal · True | 102 | 70 | 5 | 27 | 22 | 56.6% | +12.1 | +2.6 to +21.0 |
+| confirmed · True | 64 | 49 | 3 | 12 | 11 | 58.5% | +18.1 | +7.2 to +27.9 |
+| confirmed legal · True | 63 | 48 | 3 | 12 | 10 | 57.9% | +18.3 | +7.1 to +27.8 |
+| after204 rejected | 89 | 67 | 2 | 20 | 18 | 58.7% | +16.6 | +7.2 to +25.2 |
+| confirmed · None | 20 | 13 | 1 | 6 | 6 | 53.5% | +11.5 | −8.6 to +31.5 |
+| verdict · preferred | 11 | 8 | 1 | 2 | 5 | 68.8% | +3.9 | −23.3 to +31.2 |
+| after204 preferred | 11 | 8 | 1 | 2 | 5 | 68.8% | +3.9 | −23.3 to +31.2 |
+| narrow · True | 20 | 16 | 0 | 4 | 3 | 55.2% | +24.8 | +6.7 to +39.8 |
+| confirmed narrow · True | 12 | 11 | 0 | 1 | 2 | 59.3% | +32.4 | +13.4 to +40.7 |
+| through204 | 4 | 0 | 2 | 2 | 3 | 14.9% | −14.9 | −14.9 to −14.9 |
+| through204 rejected | 4 | 0 | 2 | 2 | 3 | 14.9% | −14.9 | −14.9 to −14.9 |
+
+Rejected minus preferred excess is +10.8 points (95% interval −16.6 to +42.0).
+
+### Saying order
+
+| Group | Dated | Later | Tied | Earlier | Within 30 AH | Shuffle later | Excess (points) | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 146 | 57 | 14 | 75 | 45 | 39.5% | −0.5 | −8.0 to +8.1 |
+| verdict · unresolved | 42 | 14 | 3 | 25 | 8 | 40.7% | −7.4 | −21.7 to +8.0 |
+| legal · False | 44 | 22 | 5 | 17 | 12 | 44.3% | +5.7 | −9.4 to +20.8 |
+| narrow · False | 126 | 49 | 14 | 63 | 40 | 40.2% | −1.3 | −10.0 to +7.8 |
+| confirmed · False | 62 | 26 | 7 | 29 | 18 | 43.4% | −1.4 | −13.7 to +10.7 |
+| confirmed legal · False | 39 | 18 | 5 | 16 | 11 | 41.8% | +4.3 | −11.8 to +19.7 |
+| confirmed narrow · False | 59 | 25 | 7 | 27 | 17 | 44.5% | −2.2 | −15.2 to +10.6 |
+| after204 | 95 | 55 | 7 | 33 | 23 | 49.1% | +8.8 | −1.2 to +19.4 |
+| after204 unresolved | 28 | 13 | 2 | 13 | 3 | 50.2% | −3.8 | −24.3 to +14.3 |
+| verdict · rejected | 93 | 42 | 9 | 42 | 32 | 39.7% | +5.4 | −4.7 to +15.8 |
+| legal · True | 102 | 35 | 9 | 58 | 33 | 37.4% | −3.1 | −12.2 to +6.1 |
+| confirmed · True | 64 | 24 | 6 | 34 | 23 | 36.8% | +0.7 | −11.0 to +12.4 |
+| confirmed legal · True | 63 | 23 | 6 | 34 | 22 | 36.1% | +0.4 | −11.5 to +12.3 |
+| through204 | 51 | 2 | 7 | 42 | 22 | 21.8% | −17.9 | −21.8 to −11.8 |
+| through204 rejected | 31 | 1 | 5 | 25 | 15 | 18.5% | −15.2 | −18.5 to −7.8 |
+| after204 rejected | 62 | 41 | 4 | 17 | 17 | 50.2% | +15.9 | +3.9 to +28.1 |
+| confirmed · None | 20 | 7 | 1 | 12 | 4 | 36.1% | −1.1 | −25.0 to +21.8 |
+| through204 unresolved | 14 | 1 | 1 | 12 | 5 | 22.8% | −15.6 | −22.8 to −1.3 |
+| verdict · preferred | 11 | 1 | 2 | 8 | 5 | 33.2% | −24.1 | −33.2 to −5.9 |
+| after204 preferred | 5 | 1 | 1 | 3 | 3 | 29.6% | −9.6 | −29.6 to +30.4 |
+| narrow · True | 20 | 8 | 0 | 12 | 5 | 35.2% | +4.8 | −16.1 to +28.0 |
+| confirmed narrow · True | 12 | 6 | 0 | 6 | 4 | 38.7% | +11.3 | −13.7 to +36.3 |
+| through204 preferred | 6 | 0 | 1 | 5 | 2 | 36.2% | −36.2 | −36.2 to −36.2 |
+
+Rejected minus preferred excess is +29.5 points (95% interval +6.1 to +45.8).
+
+### Pivots
+
+Deaths in 101–200 AH account for 109 of 127 dated pivots. The node control covers 144 families. Each comparison draws one other identified person from the raised chains of each family.
+
+| Statistic | Observed | Control | Central 95% under shuffle |
+|---|---:|---:|---:|
+| top20 | 48.6% | 28.4% | 22.9% to 34.0% |
+| k2 | 19.4% | 5.6% | 2.1% to 9.7% |
+| k3 | 11.1% | 4.1% | 1.4% to 7.6% |
+
+| Generation | Families |
+|---|---:|
+| 1 | 11 |
+| 2 | 3 |
+| 3 | 33 |
+| 4 | 22 |
+| 5 | 34 |
+| 6 | 14 |
+| 7 | 23 |
+| 8 | 5 |
+| 9 | 1 |
+
+| Pivot ID | Families |
+|---|---:|
+| 7272 | 7 |
+| 7863 | 7 |
+| 3795 | 6 |
+| 3629 | 6 |
+| 6155 | 5 |
+| 8055 | 5 |
+| 989 | 4 |
+| 5629 | 4 |
+| 4099 | 3 |
+| 3436 | 3 |
+| 2483 | 3 |
+| 4967 | 3 |
+| 5913 | 2 |
+| 8272 | 2 |
+| 3825 | 2 |
+| 3499 | 2 |
+| 5233 | 2 |
+| 3687 | 2 |
+| 7225 | 2 |
+| 8616 | 2 |
 
 ## Study A development
 
