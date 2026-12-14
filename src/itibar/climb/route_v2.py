@@ -25,13 +25,17 @@ def reused():
 
 def table(tasks):
     lines = [
-        "| Reading | Sonnet route | Decision | N | Agreement | κ |",
+        "| Reading | Sonnet route and effort | Decision | N | Agreement | κ |",
         "|---|---|---|---:|---:|---:|",
     ]
     for t, label in tasks:
         path = SAVE / (t + ("-routes" if t == "b-pilot" else "-summary") + ".json")
         stats = json.loads(path.read_text())
-        for route, fields in stats["by_route"].items():
+        for route, fields in {**stats["by_route"], **stats["by_effort"]}.items():
+            if route.endswith(("-medium", "-low")) and len(stats["by_effort"]) == len(
+                stats["by_route"]
+            ):
+                continue
             for name, r in fields.items():
                 k = f"{r['kappa']:.3f}" if r["kappa"] is not None else "—"
                 lines.append(

@@ -61,18 +61,20 @@ intersecting IDs on both sides, 67 belong to the target population.
 
 On 13 December 2026 we moved only the remaining Sonnet calls from Claude
 CLI to Antigravity CLI 1.5.30. Claude CLI recorded the alias `sonnet`.
-Antigravity offered `claude-sonnet-5-5-medium`. We cannot verify that the
+Antigravity offered `claude-sonnet-5-5-medium` and `claude-sonnet-5-5-low`. We cannot verify that the
 earlier alias resolved to precisely that version. Astra stayed on Codex
 CLI at low effort throughout. Each process received its contract and blind
 packet in an empty directory. The Antigravity reader used sandboxed print
 mode. Its first call was a single unread item, batch 82. We kept that answer.
 
 The [previous readings](../labels/climb/v2/reused-receipts.jsonl), B pilot,
-A development and first 34 B confirmation batches used Claude CLI. Sonnet
-used medium except for six A development batches, numbered 50–55 from zero.
+A development and first 34 B confirmation batches used Claude CLI. In development, Sonnet
+used medium except for six A batches, numbered 50–55 from zero.
 Witness agreement in those six was 835/860 (97.1%, κ .814), compared with
 13,700/14,120 (97.0%, κ .873) at medium. We used Antigravity at medium
-for the other 217 B batches and all 87 held-out A batches. B was ordered
+for B batches 34–191. After a quota reset on 13 December, the owner requested
+low effort from batch 192 onward. This changes the registered effort for
+the final 59 B batches and held-out A. B was ordered
 by stratum, so comparing routes also compares different mixes of books and
 directions. These comparisons cannot isolate a model effect.
 
