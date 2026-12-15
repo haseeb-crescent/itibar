@@ -1,7 +1,7 @@
 """Post hoc unit comparison. Read the registered tables, never overwrite them."""
 import json
 
-from itibar import paths
+from itibar import data, paths
 from itibar.ilal import replication, tests
 
 REGISTERED = paths.REPORTS_DIR / "ilal/tests"
@@ -65,7 +65,29 @@ def predictions(r):
             yield (p["test"], p["account"]), p["score"]
 
 
+def sibling_pivots(con):
+    """Count each held-out T1 observation once, however many sibling chains match."""
+    return con.sql(f"""
+        WITH elsewhere AS (
+            SELECT t.case_id, t.pivot, t.cluster_id, u.group_id
+            FROM '{RESULTS}/held_out/t1_final.parquet' t
+            JOIN '{paths.OUT_DIR}/network_units/units.parquet' u USING (cluster_id)
+            WHERE u.unit='C' AND t.cls_base='elsewhere'
+        ), checked AS (
+            SELECT e.case_id, EXISTS (
+                SELECT 1 FROM '{paths.OUT_DIR}/network_units/chains.parquet' s
+                JOIN sanad_rawis r USING (sanad_id)
+                WHERE s.unit='C' AND s.group_id=e.group_id
+                  AND s.cluster_id<>e.cluster_id AND r.rawi_id=e.pivot
+            ) AS found FROM elsewhere e
+        )
+        SELECT countif(found), count(*), count(DISTINCT case_id) FILTER (WHERE found),
+               count(DISTINCT case_id) FROM checked
+    """).fetchall()[0]
+
+
 def comparison():
+    hits, total, cases, n_cases = sibling_pivots(data.views())
     lines = [TITLE, "",
         "The registered columns below come from the committed tables. T1 originally used a companion bundle "
         "where possible. Here every placed case uses the linked version’s C unit, with k = 2 oral links and "
@@ -76,7 +98,12 @@ def comparison():
         "Unplaced cases remain in the registered analysis and are counted separately. "
         "The reproduction note above also applies to this comparison.", "",
         "The cells give percentages with 95% intervals where available. Differences are in percentage points. "
-        "The original split keys, label sets, margins and sample floors stand.", ""]
+        "The original split keys, label sets, margins and sample floors stand.", "",
+        "In held-out T1 (final labels, base), exact barely moves (7.8% → 8.3%). Partial falls "
+        "(74.5% → 53.3%) and elsewhere rises (4.1% → 17.1%). A saying’s smaller bundle has fewer "
+        "partial links, and the critic’s other version can fall in another saying of the same theme. "
+        f"The pivot occurs on a chain of such a saying in {hits} of {total} elsewhere disputes "
+        f"({cases} of {n_cases} distinct cases). The T1 conclusions hold at both levels.", ""]
     for half in ("held_out", "development"):
         old = json.loads((REGISTERED / f"{half}.json").read_text())["sets"]
         new = json.loads((RESULTS / half / "results.json").read_text())["sets"]

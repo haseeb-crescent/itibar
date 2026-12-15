@@ -656,9 +656,13 @@ knowledge with the qarāʾin, as above; al-Nawawī against Ibn al-Ṣalāḥ, «
   the second candidate and ≥ 3 supporting matns; everything else is `needs_review`.
   `lists/confirmed.csv` is the mapping the report reads; `human` rows are the reviewer's and are kept
   untouched by `make lists`.
-- **Bins** (κ at `all`, tawatur_n): `wording` (a single matched group reaches it), `meaning_only` (only
-  the pooled bundle of the matched groups does), `below_threshold_in_this_data`, `unmatched` (no
-  confirmed group yet).
+- **Wording bundles** (D257, post hoc). Within the confirmed themes, each saying with at least one
+  version at ≥ 0.8 IDF-weighted containment carries the entry. No margin between siblings is required.
+  We report the strongest single saying by κ and rebuild the union of all carrier chains.
+- **Bins** at κ ≥ 10 (`all`). The bundle reaches ten in `wording`. In `meaning_only` the resolved
+  bundle falls short and the theme or pool reaches ten. In `below` both fall short. A confirmed
+  theme with no carrying saying gives `wording_unresolved`, whatever its κ. Meaning entries use
+  only the theme or pool. Entries without a confirmed theme remain `unmatched`.
 
 ### Pooled bundles — `itibar.pool`, `itibar pool`
 The bundle builder over the union of the chains of several groups (a list, a topic subtree via the
@@ -1501,7 +1505,12 @@ include 74,026 with assigned chains.
 | Tafarrud holds, testable | 61.2% | 68.4% |
 | Absolute / relative gharīb holds | 24.4% / 29.1% | 38.3% / 38.4% (relative by companion) |
 | Ṣaḥīḥ teacher identified | 54.2% | 50.7% |
-| Al-Kattānī / al-Suyūṭī reaching ten | 71 / 46 | 33 / 22 |
+| Al-Kattānī / al-Suyūṭī reaching ten | 71 / 46 | 61 / 42 by wording bundle (previous auto rule 33 / 22) |
+
+The list row combines split sayings that carry the same wording (D257). With the strongest
+carrier alone, 54 / 38 reach ten. The former auto rule left 26 / 20 entries in `meaning_only`
+without a resolved saying. With the bundle rule, `meaning_only` falls from 38 / 24 to 10 / 4.
+All confirmed wordings resolve. The 21 / 12 below ten and 216 / 53 unmatched counts are unchanged.
 
 The 214 sayings belong to 191 themes. PR 27 used dated chains and node filtering.
 Of the original 511 and 49 themes, 187 and 16 respectively contain a qualifying PR 27

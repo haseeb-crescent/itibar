@@ -1,3 +1,3 @@
-list,wording,meaning_only,below_threshold_in_this_data,unmatched
-kattani,33,38,21,216
-suyuti,22,24,12,53
+list,wording,meaning_only,wording_unresolved,below,unmatched,single_theme,previous_wording,previous_meaning_only,previous_wording_unresolved,previous_below,previous_unmatched
+kattani,61,10,0,21,216,71,33,38,,21,216
+suyuti,42,4,0,12,53,46,22,24,,12,53

@@ -583,6 +583,8 @@ The registered columns below come from the committed tables. T1 originally used 
 
 The cells give percentages with 95% intervals where available. Differences are in percentage points. The original split keys, label sets, margins and sample floors stand.
 
+In held-out T1 (final labels, base), exact barely moves (7.8% → 8.3%). Partial falls (74.5% → 53.3%) and elsewhere rises (4.1% → 17.1%). A saying’s smaller bundle has fewer partial links, and the critic’s other version can fall in another saying of the same theme. The pivot occurs on a chain of such a saying in 373 of 499 elsewhere disputes (349 of 458 distinct cases). The T1 conclusions hold at both levels.
+
 ### Held Out
 
 | Labels | Placed cases | Theme only |
