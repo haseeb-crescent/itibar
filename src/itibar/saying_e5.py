@@ -25,7 +25,7 @@ def scores(pairs):
     for start in range(0, len(pairs), 1024):
         texts = [s for pair in pairs[start:start + 1024] for s in pair]
         windows = []
-        for i, ids in enumerate(tokenizer(texts, add_special_tokens=False)["input_ids"]):
+        for i, ids in enumerate(tokenizer(texts, add_special_tokens=False, verbose=False)["input_ids"]):
             for j in range(0, len(ids), capacity):
                 chunk = ids[j:j + capacity]
                 windows.append((len(chunk), i, [tokenizer.cls_token_id, *prefix, *chunk, tokenizer.sep_token_id]))
@@ -44,7 +44,7 @@ def scores(pairs):
         vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
         if not np.isfinite(vectors).all():
             raise ValueError("Invalid E5 output")
-        yield from (vectors[::2] * vectors[1::2]).sum(axis=1).tolist()
+        yield from (vectors[::2] * vectors[1::2]).sum(axis=1).clip(-1, 1).tolist()
 
 
 if __name__ == "__main__":
