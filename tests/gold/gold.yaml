@@ -207,6 +207,7 @@ entries:
 # ---------------------------------------------------------------- mutawatir (al-Kattani)
 
 - id: man-kadhaba
+  wording_entry: 2
   group_id: 1
   cluster_id: c1-10700
   title: "من كذب علي متعمدا"
@@ -245,7 +246,7 @@ entries:
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
-- {id: man-bana-masjidan, group_id: 338, cluster_id: c338-43400, title: "من بنى مسجدا", class: mutawatir,
+- {id: man-bana-masjidan, wording_entry: 55, group_id: 338, cluster_id: c338-43400, title: "من بنى مسجدا", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
@@ -253,7 +254,7 @@ entries:
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: high, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
-- {id: al-mar-maa-man-ahabba, group_id: 78, cluster_id: c78-572900, title: "المرء مع من أحب (أنت مع من أحببت)", class: mutawatir,
+- {id: al-mar-maa-man-ahabba, wording_entry: 246, group_id: 78, cluster_id: c78-572900, title: "المرء مع من أحب (أنت مع من أحببت)", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: medium, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
@@ -273,7 +274,7 @@ entries:
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: medium, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_eq: {all: 2}, companions_eq: 2, theme_companions_ge: 10}}
 
-- {id: bada-al-islam-gharib, group_id: 497, cluster_id: c497-724300, title: "بدأ الإسلام غريبا", class: mutawatir,
+- {id: bada-al-islam-gharib, wording_entry: 20, group_id: 497, cluster_id: c497-724300, title: "بدأ الإسلام غريبا", class: mutawatir,
    source: [{work: "Nazm al-Mutanathir", author: "al-Kattani", confidence: medium, claim: "listed"}],
    scope: {threshold: all}, expect: {kappa_gt: {all: 1}, companions_ge: 10}}
 
@@ -439,6 +440,7 @@ entries:
     on-path narrator while other routes skip that layer (reports/audit.md section 12).
 
 - id: man-kadhaba-number-class
+  wording_entry: 2
   group_id: 1
   cluster_id: c1-10700
   title: "من كذب علي متعمدا — mutawatir by count"
@@ -453,8 +455,9 @@ entries:
     number_class_eq: mutawatir_count
 
 - id: mashhur-al-muslim
+  wording_entry: 10
   group_id: 218
-  cluster_id: c218-900
+  cluster_id: c218-1000
   title: "المسلم من سلم المسلمون من لسانه ويده — mashhur"
   class: mashhur
   source:
@@ -462,9 +465,13 @@ entries:
        url: "https://shamela.ws/book/22870/263", claim: "مشهور بين أهل الحديث وغيرهم: المسلم من سلم المسلمون من لسانه ويده"}
   scope: {threshold: all}
   expect:
-    number_class_width_eq: aziz
-    number_class_eq: mashhur
-  notes: "The saying has five independent lines. The theme has nineteen."
+    kappa_eq: {all: 18}
+    number_class_width_eq: mashhur
+    number_class_eq: mutawatir_count
+  disagreement: >-
+    Ibn al-Ṣalāḥ calls this saying mashhūr because it was famous among specialists
+    and others. His label measures fame. The numerical class differs. Al-Kattānī’s
+    entry 10 has 18 independent lines in wording and 19 in meaning.
 
 - id: innama-qarain
   group_id: 319
@@ -732,6 +739,7 @@ entries:
 # ---------------------------------------------------------------- lists
 
 - id: kattani-man-kadhaba
+  wording_entry: 2
   group_id: 1
   cluster_id: c1-10700
   title: "al-Kattani, Nazm al-Mutanathir entry 2 — من كذب علي متعمدا"
@@ -928,6 +936,7 @@ entries:
 #                       rule, and `same_link`)
 
 - id: network-innama-outside-umar
+  wording_entry: 1
   group_id: 319
   cluster_id: c319-100
   title: "إنما الأعمال بالنيات — the routes not through 'Umar"
@@ -958,6 +967,7 @@ entries:
     D110). The default book rule calls later copies of the Abu Sa'id route book transmission; same_link does not.
 
 - id: network-talab-al-ilm
+  wording_entry: 6
   group_id: 392
   cluster_id: c392-2682500
   title: "طلب العلم فريضة على كل مسلم — many weak routes"
@@ -979,6 +989,7 @@ entries:
       routes: all
 
 - id: network-man-kadhaba-by-261
+  wording_entry: 2
   group_id: 1
   cluster_id: c1-10700
   title: "من كذب علي متعمدا — kappa in the books dated by 261"
@@ -988,10 +999,10 @@ entries:
        url: "https://shamela.ws/book/7016/27", claim: "listed as mutawatir"}
   scope: {threshold: all}
   expect:
-    kappa_eq: {all: 53}
+    kappa_eq: {all: 59}
     saying_network:
-      kappa_by: {261: {all: 11, thiqa_up: 7}}
-      attested_kappa_by: {261: {all: 11, thiqa_up: 6}}
+      kappa_by: {261: {all: 16, thiqa_up: 8}}
+      attested_kappa_by: {261: {all: 16, thiqa_up: 7}}
     network:
       kappa_by: {261: {all: 17, thiqa_up: 10}}
       attested_kappa_by: {261: {all: 17, thiqa_up: 8}}

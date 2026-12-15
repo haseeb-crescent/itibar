@@ -677,7 +677,11 @@ def previous_counts(d):
 
 def report(rows: list[dict] | None = None) -> str:
     import pandas as pd
-    rows = rows if rows is not None else join()
+    if rows is None:
+        rows = join()
+        target = paths.REPORTS_DIR / "lists/entries.jsonl"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     df = pd.DataFrame(rows)
     for col in ("old_cluster", "old_all", "old_thiqa", "old_companions", "cluster", "single_all",
                 "carriers", "wording_all", "wording_thiqa", "wording_companions"):
