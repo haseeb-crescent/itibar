@@ -3313,3 +3313,29 @@ Claude CLI with Sonnet low. Keep the first 37 Antigravity low readings
 unchanged. The rejected quota request for zero-based batch 37 received no
 response and used zero tokens. Record the routes separately and preserve
 the registered packets, reader pairing and scoring.
+
+## Standard numbers
+
+**D249 · 2026-12-14.** Pin fawazahmed0/hadith-api (Unlicense) at
+`df57907be35291c91ad6a6691180e22ca9920784`. Keep Arabic files under
+`data/external` and distribute only the crosswalk. Target Fatḥ / ʿAbd
+al-Bāqī (Bukhārī), ʿAbd al-Bāqī (Muslim, Ibn Mājah), Shākir (Tirmidhī),
+ʿAbd al-Ḥamīd (Abū Dāwūd), Abū Ghudda (Nasāʾī). Check endpoints and
+control passages, without assuming bibliographical provenance from them.
+Read Muslim's arabicnumber (.01 = a etc.), never its running index.
+Use parent citation numbers for split entries in the other five.
+For Yaḥyā use Sunnah.com book/local number, counting through reference
+resets and skipping empty book-zero separators. The API's 1858 ends at
+61/1 (Arabic reference 1861), so do not label it ʿAbd al-Bāqī.
+
+Before the corpus run, compare 40 records around the first control in each
+book (start at max(1, control − 20)) with 55 edition rows starting up to
+20 before its counterpart. Median best full-token LCS Dice ≥ .97 across
+each slice, but alternative readings reach .86. Fix unique exact normalized
+matches of ≥12 tokens in increasing order first. Between them accept ≥.72
+for singles, ≥.82 for concatenations of 2–6 against one, requiring each
+part to contribute ≥60% of its tokens in order against the whole and
+improve over dropping either end by ≥.025. Maximize sum of score − .60,
+free gaps. Keep only increasing Muslim citation positions (longest
+increasing subsequence), flag missing numbers. Control passages are tests,
+never forced matches. Return the first link of a range, retain all rows.
