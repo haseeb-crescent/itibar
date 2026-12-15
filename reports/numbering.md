@@ -2,6 +2,10 @@
 
 Arabic files from [hadith-api at df57907be35291c91ad6a6691180e22ca9920784](https://github.com/fawazahmed0/hadith-api/tree/df57907be35291c91ad6a6691180e22ca9920784/editions) (Unlicense). Rebuild with `uv run python -m itibar.numbering` from the full hadith-kg database. The command writes `out/standard_numbers.parquet` and this report. The checked-in copy under `numbering/` keeps lookup available after `make clean`.
 
+## In plain words
+
+Different editions can split a single record or join several together. We matched records in seven collections to standard references and left gaps where we could not make the match. The source number stays beside each match. For Mālik’s Muwaṭṭaʾ, the two numbers give the book and hadith on Sunnah.com.
+
 ## Coverage
 
 | Book | Records | Matched | Unmatched | Anchors | Aligned | Many to one | One to many | Edition gaps |

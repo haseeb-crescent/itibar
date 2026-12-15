@@ -1,12 +1,13 @@
 {% extends 'base.html' %}
 {% block content %}
 <header class=simple-heading><p class=crumb><a href="../">Findings</a></p><h1>{{ title }}</h1></header>
+{% if key == 9 %}<p><a href="{{ root }}cases/">Scoreboard and all case studies</a></p>{% endif %}
 <article class=prose>{{ content }}</article>
 {% if figure %}
 <figure class=finding-figure>
 <h2>{{ figure }}</h2>
 <a href="{{ root }}evidence/?file=site%2Ffinding-series.parquet&amp;key={{ key }}"><img src=figure.svg alt="{{ figure }}. The numbers are in the table below."></a>
-<figcaption><a href="{{ root }}evidence/?file=site%2Ffinding-series.parquet&amp;key={{ key }}">Rows used in this figure</a> · <a href="{{ dataset_url }}/{{ field_source }}">Source table</a></figcaption>
+<figcaption><a href="{{ root }}evidence/?file=site%2Ffinding-series.parquet&amp;key={{ key }}">Rows used in this figure</a> · {% for source in sources %}<a href="{{ dataset_url }}/{{ source }}">{{ source }}</a> {% endfor %}</figcaption>
 <details><summary>Figure as a table</summary>
 <table><thead><tr><th scope=col>Category</th><th scope=col>Count</th></tr></thead>
 <tbody>{% for row in figure_rows %}<tr><th scope=row>{{ row.label|replace('_', ' ') }}</th><td>{{ number(row.count) }}</td></tr>{% endfor %}</tbody></table>

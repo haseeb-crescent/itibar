@@ -3437,3 +3437,21 @@ DeepSeek translations. In a narration, تفرد به X means “X alone narrated
 it”. Strip leading separators and capitalize the first letter of full
 texts for display. Preserve the raw readings and record the corrections
 separately. No new judgments are needed.
+
+**D258 · 2026-12-15.** For gold assertions about an entire list wording, use
+D257’s union. Keep the strongest carrier only as a navigation anchor. Preserve
+the classical wording and explain disagreements separately from assertion
+success. Named routes, persons and other scoped tests retain their own scope.
+
+**D259 · 2026-12-15.** Preserve the registered ʿilal tables beside the current
+rebuild. Bind the links, version mapping and both levels of tests to the
+producer commit and digests in config/release_sources.json. Keep these inputs
+isolated from the working outputs. See reports/ilal.md for the controlled
+comparisons. A compiler witness from Mālik alone cannot flag under D220.
+
+**D260 · 2026-12-15.** Stage exact key membership with D225. The theme directory
+opens separate saying bundles. Group-only cases stay at theme scope. Show list
+entries once per directory and only on their carriers in wording. Standard book
+queries use all exact D249 crosswalk citations. Issue no redirect for ambiguity.
+Keep published study selections as version and chain IDs and coded comparisons.
+Source the four questions’ answers verbatim from the reports and check them at build time.

@@ -125,7 +125,7 @@ def _number(value):
 def book_groups(corpus, references):
     books = defaultdict(list)
     for ref in references:
-        books[ref["book_id"]].append(ref["no_inbook"])
+        books[ref["book_id"]].append(ref)
     groups, seen = [], set()
     for key, label, glossary_id, test in BOOK_GROUPS:
         members = []
@@ -134,7 +134,10 @@ def book_groups(corpus, references):
             if book_id in seen or not test(source):
                 continue
             seen.add(book_id)
-            members.append(book_view(corpus, book_id, sorted({n for n in books[book_id] if n is not None}, key=_number)))
+            refs = sorted(books[book_id], key=lambda r: _number(r["no_inbook"]))
+            book = book_view(corpus, book_id, [r["no_inbook"] for r in refs if r["no_inbook"] is not None])
+            book["references"] = [(r["no_inbook"], r.get("standard")) for r in refs]
+            members.append(book)
         if members:
             groups.append({"key": key, "label": label, "term": glossary_id, "books": members,
                            "numbers": sum(len(m["numbers"]) for m in members)})
@@ -364,8 +367,10 @@ def grade_sentence(record):
     if other != (rule, code) and other[0] is not None:
         best += Markup(" on Ibn Ḥajar's reading and {g} on Ibn al-Ṣalāḥ's").format(g=grade_html(*other))
     recorded = record.get("matn_no_group")
-    best += Markup("; {recorded} gives {g}.").format(recorded=term("recorded-grade", "the dataset's recorded grade"),
-                                                      g=recorded_html(recorded, record.get("recorded_label")))
+    label = ("the lowest recorded chain code in this saying" if record.get("cluster_key")
+             else term("recorded-grade", "the dataset's recorded grade"))
+    best += Markup(". For comparison, {recorded} gives {g}.").format(
+        recorded=label, g=recorded_html(recorded, record.get("recorded_label")))
     return best
 
 
@@ -531,7 +536,7 @@ def chain_view(chain, corpus, names):
         return None
     en, title, ar, _ = corpus.book(chain["book_id"])
     return {"sanad": chain["sanad_id"], "book": title or SHORT_BOOK.get(chain["book_id"]) or en or ar, "book_ar": ar,
-            "number": chain.get("no_inbook"),
+            "number": chain.get("no_inbook"), "standard": chain.get("standard"),
             "people": chain_people(chain, corpus.people, names, corpus.scale)}
 
 

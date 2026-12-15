@@ -1,5 +1,5 @@
 // "Show more" for browse lists: pages of [group, English title, Arabic opening, lines, grade].
-import { el, link, readJson } from "./dom.js";
+import { reference, el, link, readJson } from "./dom.js";
 
 const root = document.body.dataset.root;
 const list = document.querySelector("[data-list]");
@@ -20,7 +20,7 @@ button?.addEventListener("click", async () => {
           return navigationAsset(url.pathname.slice(base.pathname.length));
         })
       : await readJson(filename);
-    for (const [gid, title, opening, lines, grade] of rows) {
+    for (const [gid, title, opening, lines, grade, refs] of rows) {
       const item = el("li", "", "result");
       const heading = el("h3");
       const anchor = link(`${root}reports/${gid}/`, title || opening);
@@ -34,7 +34,8 @@ button?.addEventListener("click", async () => {
         item.append(ar);
       }
       const meta = el("p", "", "meta");
-      meta.append(el("span", `${lines ?? 0} independent ${lines === 1 ? "line" : "lines"}`));
+      for (const pair of refs || []) meta.append(reference(...pair));
+      meta.append(el("span", `${lines ?? 0} independent ${lines === 1 ? "line" : "lines"} in wording`));
       if (grade) meta.append(el("span", `best chain ${grade} by the classical rules`));
       item.append(meta);
       list.append(item);

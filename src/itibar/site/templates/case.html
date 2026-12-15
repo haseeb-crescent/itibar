@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class=simple-heading>
+<p class=crumb><a href="{{ root }}findings/replication/">Hand studies</a>{% if not catalogue %} / <a href="../">Scoreboard</a>{% endif %}</p>
+<h1>{{ title }}</h1>
+{% if groups or sayings %}
+<p>Measured on the selected versions and chains in these themes by meaning{% for gid in groups %} · <a href="{{ root }}reports/{{ gid }}/">{{ gid }}</a>{% endfor %}.</p>
+<details><summary>Open the sayings by wording ({{ sayings|length }})</summary>
+<ul class=inline-links>{% for path in sayings %}<li><a href="{{ root }}reports/{{ path }}/">{{ path }}</a></li>{% endfor %}</ul></details>
+{% endif %}
+{% if catalogue %}<p><a href="#all-cases">Browse the cases</a></p>{% endif %}
+</header>
+<article class=prose>{{ content }}</article>
+<p><a href="{{ full_report }}">Source report</a></p>
+{% if catalogue %}<section id=all-cases><h2>All cases and methods</h2>
+<ul>{% for slug, heading in catalogue.items() %}<li><a href="{{ slug }}/">{{ heading }}</a></li>{% endfor %}</ul>
+</section>{% endif %}
+{% endblock %}

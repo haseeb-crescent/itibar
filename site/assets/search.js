@@ -1,6 +1,6 @@
 // One search box for English and Arabic over the static index written by src/itibar/site/search.py.
 // Document ids follow how widely each report (or narrator) is carried, so ties go to the famous one.
-import { el, link, readJson } from "./dom.js";
+import { reference, el, link, readJson } from "./dom.js";
 import { bookKey, englishTokens, normalizeArabic, normalizeDigits, shard } from "./normalizer.mjs";
 
 const root = document.body.dataset.root;
@@ -103,10 +103,13 @@ async function citationMatches(name, number) {
     meta.reference_buckets.includes(index) ? asset(`refs/${index}`) : {}, asset("books"),
   ]);
   const hits = new Map();
-  for (const [book, id] of reference[number] || []) {
+  for (const [book, id, source, label, url] of reference[number] || []) {
     const [, aliases] = books[book];
-    const score = aliases.includes(name) ? 3 : aliases.some(alias => alias.includes(name)) ? 2 : 0;
-    if (score && score > (hits.get(id)?.score || 0)) hits.set(id, { id, cover: score, head: 0, book, number });
+    // Arabic short names can also be a title of a different source collection.
+    // A recognized standard book must never fall through to its source number.
+    if (meta.standard?.some(id => books[id]?.[1].includes(name)) && !label) continue;
+    const score = aliases.includes(name) ? 3 : 0;
+    if (score && score > (hits.get(id)?.cover || 0)) hits.set(id, { id, cover: score, head: 0, book, number: source ?? number, standard: label ? [label, url] : null });
   }
   return [...hits.values()];
 }
@@ -144,10 +147,10 @@ function reportCard(hit, doc) {
     item.append(ar);
   }
   const info = el("p", "", "meta");
-  if (hit.book) info.append(el("span", `${meta.books[hit.book] || "Book " + hit.book} hadith-kg no. ${hit.number}`));
+  if (hit.book) info.append(reference(hit.number, hit.standard, meta.books[hit.book] || `Book ${hit.book}`));
   if (chips.length) info.append(el("span", chips.map(b => meta.books[b]).join(" · ") + (nBooks > chips.length ? ` +${nBooks - chips.length} more` : "")));
   const linesText = el("span");
-  linesText.append(el("b", String(lines ?? 0)), ` independent ${lines === 1 ? "line" : "lines"}`);
+  linesText.append(el("b", String(lines ?? 0)), ` independent ${lines === 1 ? "line" : "lines"} in wording`);
   if (lines) linesText.append(` (${trustworthy} trustworthy only)`);
   info.append(linesText);
   const term = gradeTerm(grade);
@@ -215,7 +218,7 @@ async function render(token, books = []) {
       const item = el("li", "", "result");
       const heading = el("h3");
       heading.append(link(`${root}browse/collections/${book.id}/`, `${book.title || book.ar} — the collection`));
-      item.append(heading, el("p", "Every report in this book, in its order.", "meta"));
+      item.append(heading, el("p", "Every saying in this book, in its order.", "meta"));
       items.push(item);
     }
   }
@@ -231,13 +234,13 @@ async function render(token, books = []) {
   pagination.querySelector("[data-next]").disabled = page + 1 >= pages;
   const other = kind === "reports" ? found.narrators.length : found.reports.length;
   status.textContent = hits.length
-    ? `${hits.length.toLocaleString()} ${kind === "reports" ? (hits.length === 1 ? "report" : "reports") : (hits.length === 1 ? "narrator" : "narrators")}` +
+    ? `${hits.length.toLocaleString()} ${kind === "reports" ? (hits.length === 1 ? "saying" : "sayings") : (hits.length === 1 ? "narrator" : "narrators")}` +
       (other ? ` · ${other.toLocaleString()} ${kind === "reports" ? "narrators" : "reports"} also match (change “Show”)` : "")
     : "No matches. Try fewer words, another spelling, or the Arabic.";
 }
 
 let bookHits = [];
-async function search(token) {
+async function search(token, submit = false) {
   const text = input.value.trim();
   list.replaceChildren();
   pagination.hidden = true;
@@ -247,10 +250,10 @@ async function search(token) {
     meta ??= await asset("meta");
     fillFilters();
     filters.hidden = false;
-    const citation = /^(.*?)\s*#?([0-9]+)$/.exec(normalizeDigits(text).trim());
+    const citation = /^(.*?)\s*#?([0-9]+(?:[a-z]|\/[0-9]+)?)$/i.exec(normalizeDigits(text).trim());
     let hits = [];
     let byHead = false;
-    if (citation && citation[1].trim()) hits = await citationMatches(bookKey(citation[1]), String(Number(citation[2])));
+    if (citation && citation[1].trim()) hits = await citationMatches(bookKey(citation[1]), citation[2].toLowerCase());
     else {
       const arabic = normalizeArabic(text);
       const words = arabic ? [...new Set(arabic.split(" "))] : [...new Set(englishTokens(text))];
@@ -259,6 +262,11 @@ async function search(token) {
     }
     bookHits = citation ? [] : await bookMatches(text);
     if (active !== token) return;
+    if (submit && hits.length === 1 && hits[0].standard) {
+      const doc = await shardsFor([hits[0].id]);
+      if (active === token) location.replace(`${root}reports/${doc(hits[0].id)[0]}/`);
+      return;
+    }
     order(hits, byHead);
     if (!byHead && !citation) {
       const aliasKey = englishTokens(text).join(" ");
@@ -293,7 +301,7 @@ function fillFilters() {
 function run(immediately = false) {
   clearTimeout(timer);
   const token = ++active;
-  if (immediately) search(token);
+  if (immediately) search(token, true);
   else timer = setTimeout(() => search(token), 150);
 }
 

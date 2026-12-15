@@ -27,6 +27,8 @@ def settings():
     revision = config["revision"]
     if revision is not None and not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("config/site.yaml revision must be an immutable Hugging Face commit SHA")
+    if config.get("report_url") and not re.fullmatch(r"https?://[^\s]+", config["report_url"]):
+        raise ValueError("report_url must be an HTTP(S) address")
     return config
 
 
@@ -47,7 +49,7 @@ def declarations():
                 section[field] for field in ("title", "arabic", "template", "key")
             ):
                 raise ValueError(f"Incomplete section {name}")
-            if section["template"] not in {"wording", "audit", "identity", "table"}:
+            if section["template"] not in {"wording", "audit", "identity", "table", "ilal", "studies", "climb", "lists", "dated"}:
                 raise ValueError(f"Unknown section template {section['template']!r}")
             if section["template"] == "table" and not section.get("columns"):
                 raise ValueError(f"Section {name} needs display columns")

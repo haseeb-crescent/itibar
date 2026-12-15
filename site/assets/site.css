@@ -400,3 +400,18 @@ td.n { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; 
 @media (max-width: 450px) {
   .site-header nav { gap: .55rem .7rem; font-size: .875rem; }
 }
+
+.questions li { margin-block: .65rem }
+.question { max-width: 48rem }
+.question p a { color: inherit; text-decoration: underline dotted; text-underline-offset: .22em }
+.question p a:hover { text-decoration-style: solid }
+.inline-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; list-style: none }
+.prose table, [data-sections] table { display: block; overflow-x: auto; max-width: 100% }
+.prose, [data-sections], .finding-figure, .simple-heading { overflow-wrap: anywhere; min-width: 0 }
+[data-sections] [data-evidence-toggle] { padding-block: .5rem }
+.prose pre { overflow: auto; max-width: 100%; padding: .75rem; background: var(--soft) }
+.files { overflow-wrap: anywhere; list-style: none; padding: 0 }
+.files li { padding-block: .75rem; border-bottom: 1px solid var(--line) }
+.files li small { display: block }
+.simple-heading + .prose { margin-top: 1.5rem }
+[data-sections] h3 { margin-top: 1.4rem }

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -26,6 +27,10 @@ def digest(path):
 def build(dest, local=None):
     config = dataset.settings()
     revision = config["revision"]
+    report_url = config.get("report_url") or ""
+    if report_url and not re.fullmatch(r"https?://[^\s]+", report_url):
+        raise ValueError("Expected an HTTP(S) technical report URL")
+    technical = f'<p><a href="{html.escape(report_url)}">Technical report</a></p>' if report_url else ""
     if local is None and not revision:
         raise ValueError("Set config/site.yaml to the immutable commit of a Hugging Face publication first.")
 
@@ -46,6 +51,31 @@ def build(dest, local=None):
         return path
 
     runtime = dataset.load_json(verified("site/runtime.json"))
+    # D225: package exact membership, and render only the relevant section IDs.
+    members = dataset.load_json(verified("site/availability.json")) if "site/availability.json" in assets else {}
+    children = defaultdict(list)
+    for row in members.pop("themes", []):
+        children[row["group_id"]].append((row["cluster_key"], row["cluster_id"]))
+    available = {file: set(keys) for file, keys in members.items()}
+
+    def declarations(kind, group, cluster=None, directory=False):
+        selected, by_child = [], defaultdict(list)
+        for item in runtime["sections"].get(kind, []):
+            keys = available.get(item["file"])
+            if item["key"] == "cluster_key" and directory:
+                if item["id"] == "lists":  # theme-lists includes the complete entry once
+                    continue
+                for key, cid in sorted(children[group]):
+                    if key in keys:
+                        by_child[item["id"]].append((key, cid))
+                if by_child.get(item["id"]):
+                    selected.append(item)
+            elif item["id"] == "theme-lists" and cluster:
+                continue
+            elif keys is None or (cluster if item["key"] == "cluster_key" else group) in keys:
+                selected.append(item)
+        return selected, json.dumps(by_child, separators=(",", ":")) if by_child else ""
+
     dest = dest.resolve()
     if dest.exists() and any(dest.iterdir()) and not (dest / ".nojekyll").is_file():
         raise ValueError(f"{dest} contains files and is not an itibar build directory")
@@ -66,6 +96,13 @@ def build(dest, local=None):
                 content = row["content"]
                 if path.suffix == ".html" and b"data-pinned" not in content:
                     content = content.replace(b"<body ", b"<body data-pinned ", 1)
+                if b"<!--sections-->" in content:
+                    group = int(path.parent.name)
+                    declared, nested = declarations("report", group, directory=True)
+                    mount = renderer.templates.get_template("sections.html").render(declared=declared, children=nested)
+                    content = content.replace(b"<!--sections-->", mount.encode())
+                if row["path"] == "index.html":
+                    content = content.replace(b"<!--report-link-->", technical.encode())
                 path.write_bytes(content)
 
         shell_count = 0
@@ -88,20 +125,21 @@ def build(dest, local=None):
                         and "begins to spread" not in sentence and "connects this report" not in sentence
                     ]
                 kind = template.removesuffix(".html")
-                declared = runtime["sections"].get(kind, [])
-                if context.get("report", {}).get("cluster_key"):
-                    declared = [s for s in declared if s["key"] == "cluster_key"]
+                info = context.get("report", {})
+                declared, _ = declarations(kind, info.get("theme") or int(route.split("/")[1]), info.get("cluster_key"))
                 renderer.page(route, template, row["title"], lazy=True, declared=declared, **context)
                 shell_count += 1
 
         remote = f"https://huggingface.co/datasets/{config['dataset']}"
         revision_label = "Local release preview" if local is not None else revision
         file_url = f"{remote}/resolve/{revision}" if revision else f"{remote}/resolve/main"
+        if local:
+            file_url = "../dataset"
         core = []
         collections = defaultdict(list)
         for item in manifest["files"]:
             name = item["file"]
-            if not name.endswith((".parquet", ".jsonl", ".json")) or name.endswith(".index.json"):
+            if not name.endswith((".parquet", ".jsonl", ".json", ".csv")) or name.endswith(".index.json"):
                 continue
             if "/" in name:
                 collections[name.split("/")[0]].append(item)
@@ -109,7 +147,9 @@ def build(dest, local=None):
                 core.append(item)
         labels = {"wording2": "Wording, round two", "identity_audit": "Identity audit",
                   "audit_external": "Al-Mizzī audit", "ilal": "Critics’ case files",
-                  "site": "Site evidence and navigation"}
+                  "site": "Site evidence and navigation", "network_units": "Network on one saying",
+                  "cases": "Published case studies", "climb": "The climb · studies A and B",
+                  "lists": "Mutawātir lists"}
         menu = []
         for category, files in sorted(collections.items()):
             dataset.safe_path(category)
@@ -119,13 +159,15 @@ def build(dest, local=None):
             total_pages = (len(files) + page_size - 1) // page_size
             for i, start in enumerate(range(0, len(files), page_size), 1):
                 renderer.page(f"downloads/files/{category}/{i}", "dataset_files.html", label,
-                              revision=revision_label, file_url=file_url, files=files[start:start + page_size],
+                              revision=revision_label, file_url="../../../../dataset" if local else file_url, files=files[start:start + page_size],
                               category=category, current=i, pages=total_pages)
         renderer.page("downloads", "dataset.html", "Dataset", repo_url=remote, file_url=file_url,
                       revision=revision_label, manifest=manifest, files=core, collections=menu, sayings="sayings" in collections)
         renderer.page("evidence", "evidence.html", "Evidence rows")
         findings.pages(renderer, paths.REPORTS_DIR, verified("site/finding-series.parquet"),
-                       manifest["itibar_commit"], file_url)
+                       manifest["itibar_commit"], "../../dataset" if local else file_url, report_url)
+        cases = dataset.load_json(verified("site/cases.json")) if "site/cases.json" in assets else {}
+        findings.case_pages(renderer, paths.REPORTS_DIR / "cases", cases, manifest["itibar_commit"])
         (staging / "assets/dataset.json").write_text(json.dumps(
             {**config, "local": local is not None}, separators=(",", ":")), encoding="utf-8")
 

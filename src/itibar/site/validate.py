@@ -174,6 +174,9 @@ def check(dest):
                 continue
             path = unquote(url.path)
             target = name if not path else posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
+            if target.startswith("dataset/") and pinned and (dest / "assets/dataset.json").exists():
+                if json.loads((dest / "assets/dataset.json").read_text()).get("local"):
+                    continue  # Preview server mounts the verified release outside the static tree.
             if target not in files:
                 target = posixpath.normpath(posixpath.join(target, "index.html"))
             if target not in files:

@@ -23,7 +23,7 @@ from itibar.site.findings import table as findings_table
 from itibar.site.presentation import Presentation, split_navigation
 from itibar.site.repack import index, repack
 
-BUCKETS = {"sayings", "network", "text", "wording", "wording2", "critics", "stages", "identity",
+BUCKETS = {"network_units", "cases", "lists", "translations", "standard_numbers", "sayings", "network", "text", "wording", "wording2", "critics", "stages", "identity",
            "identity_audit", "audit_external", "ilal", "climb"}
 KEYS = {
     **{f"sayings/{name}.parquet": "cluster_key" for name in ("index", "records", "chains", "nodes", "edges")},
@@ -33,6 +33,10 @@ KEYS = {
     "identity/cards.parquet": "rawi_id", "identity/links.parquet": "rawi_id",
 }
 REQUIRED = {
+    "standard_numbers.parquet", "sayings/index.parquet", "cases/catalogue.jsonl", "lists/entries.jsonl",
+    "network_units/units.parquet", "network_units/tightened_chronology_units.parquet",
+    "ilal/links.parquet", "ilal/version_chains.parquet", "climb/v2/frame.parquet",
+    *(f"climb/v2/{task}-results.jsonl" for task in ("a-dev", "a-held", "b-pilot", "b-sealed")),
     "records.parquet", "chains.parquet", "nodes.parquet", "edges.parquet", "words.parquet",
     "narrators.parquet", "narrator_links.parquet", "books.parquet", "verdicts.parquet",
     "unnamed_tops.parquet", "source_template.parquet", "texts.parquet", "units.parquet",
@@ -42,7 +46,7 @@ REQUIRED = {
     "identity/teachers_students.parquet", "audit_external/link_comparisons.jsonl", "audit_external/impact.jsonl",
 }
 GRAIN = {
-    "sayings": ("Text cluster (C) or companion report (R)", "D250–D253"),
+    "standard_numbers": ("Source record and edition citation or unmatched reason", "D249"),
     "records": ("Meaning group", "D105, D107–D123"),
     "chains": ("Recorded chain", "D97–D105, D123"),
     "narrators": ("Narrator in the bundle census", "D97–D105"),
@@ -65,6 +69,12 @@ GRAIN = {
     "versions_extra": ("Supplemental block attributed to the decoded chains", "D185–D191, D200"),
 }
 FAMILIES = {
+    "sayings": ("Saying (C) or companion report (R), keyed within a theme", "D250–D257"),
+    "network_units": ("Saying or companion report at dated cutoffs, route or comparison", "D227–D229"),
+    "cases": ("Study episode, encoded claim or compiler witness", "D218–D221, D230–D231"),
+    "lists": ("List entry with confirmed themes and supported wording bundle", "D45, D257"),
+    "figures": ("Published figure observation or summary", "D226"),
+    "reports": ("Supporting report table or score", "D226"),
     "network": ("Network measurement or comparison described by the table name", "D106–D121"),
     "critics": ("Claim, candidate, or scored critic’s comparison described by the table name", "PR 7 §4–5"),
     "stages": ("Report or chain under the named cumulative correction", "PRs 5–6"),
@@ -74,11 +84,12 @@ FAMILIES = {
     "identity_audit": ("Audit receipt after the identity revisions", "D200–D207"),
     "audit_external": ("Al-Mizzī entry, occurrence, route comparison, or scratch bundle", "D185–D191"),
     "ilal": ("Critic’s case, version, name, or corpus link described by the table name", "D208–D217"),
-    "climb": ("Saying, transmission, or family described by the table name", "See the climb report"),
+    "climb": ("Saying, transmission, or family described by the table name", "D232–D248"),
     "translations": ("Translated item or checked translation", "D101–D102, D122"),
     "site": ("Keyed display input projected from the release, or navigation asset", "D222–D224"),
 }
 FIELDS = {
+    "cluster_key": "Numeric saying key. Join to sayings/index.parquet for the theme and URL",
     "group_id": "Source meaning-group identifier, the key of records.parquet",
     "rawi_id": "Narrator identifier in the source corpus",
     "sanad_id": "Recorded chain identifier in the source corpus",
@@ -117,14 +128,41 @@ def entries(out, declared_buckets):
     for root in sorted(out.iterdir()):
         if root.is_file() and root.suffix == ".parquet":
             yield root.name, root
-        elif root.is_dir() and root.name in BUCKETS | declared_buckets:
+        elif root.is_dir() and root.name in (BUCKETS | declared_buckets) - {"cases", "lists", "translations", "standard_numbers"}:
             for file in sorted(root.rglob("*")):
                 rel = file.relative_to(out)
+                if rel.parts[:2] == ("climb", "v2") and file.name not in {
+                        "frame.parquet", "people.parquet", "a-dev.jsonl", "a-held.jsonl",
+                        "b-pilot.jsonl", "b-sealed.jsonl", "dev.jsonl", "held.jsonl"}:
+                    continue
                 if ("scratch" not in rel.parts and file.is_file()
                         and file.suffix in {".parquet", ".jsonl", ".json"}):
                     yield rel.as_posix(), file
-    for file in sorted((paths.ROOT / "translations").glob("*.parquet")):
-        yield f"translations/{file.name}", file
+    # Only committed measurement files. Exclude PDFs, catalogue caches, translations
+    # in progress and the external edition texts.
+    folders = {
+        "translations": "translations", "reports/cases/data": "cases", "reports/lists": "lists",
+        "reports/ilal/tests": "ilal/registered", "labels/climb/v2": "climb/v2",
+        "labels/climb/repair": "climb/repair/labels", "reports/climb": "climb/tables",
+        "reports/wording2": "wording2/tables", "figures": "figures",
+    }
+    tracked = set(git("ls-files", "--", *folders).splitlines())
+    for folder, prefix in folders.items():
+        for file in sorted((paths.ROOT / folder).rglob("*")):
+            if file.relative_to(paths.ROOT).as_posix() not in tracked:
+                continue
+            if file.suffix in {".json", ".jsonl", ".parquet", ".csv"} and file.is_file():
+                name = file.relative_to(paths.ROOT / folder)
+                if prefix == "climb/v2" and re.search(r"-\d{4}\.jsonl$", file.name):
+                    name = Path("receipts") / file.name.split("-")[0] / name
+                yield f"{prefix}/{name}", file
+    for file in sorted(paths.REPORTS_DIR.glob("*.csv")):
+        yield f"reports/{file.name}", file
+    for file in sorted((paths.REPORTS_DIR / "ilal").glob("*.json")):
+        yield "ilal/" + file.name, file
+    yield "cases/borrowing.json", paths.REPORTS_DIR / "cases/borrowing.json"
+    yield "lists/confirmed.csv", paths.ROOT / "lists/confirmed.csv"
+    yield "lists/candidates.csv", paths.ROOT / "lists/candidates.csv"
 
 
 def stat(file, rel, source, provenance):
@@ -140,15 +178,22 @@ def stat(file, rel, source, provenance):
             field.name: {"type": str(field.type), "meaning": FIELDS.get(field.name, field.name.replace("_", " "))}
             for field in parquet.schema_arrow
         }
+    elif suffix == ".csv":
+        import csv
+        with file.open(encoding="utf-8", newline="") as stream:
+            result["rows"] = max(0, sum(1 for _ in csv.reader(stream)) - 1)
     elif suffix == ".jsonl":
         with file.open("rb") as stream:
             result["rows"] = sum(1 for line in stream if line.strip())
     if source:
         result["source"] = provenance[rel]
+    if category == "translations" and suffix == ".parquet" and "model" in result["columns"]:
+        result["models"] = sorted(set(pq.read_table(file, columns=["model"])["model"].to_pylist()) - {None, ""})
     return result
 
 
 def card(manifest):
+    models = sorted({m for row in manifest["files"] for m in row.get("models", [])})
     intro = f"""---
 license: cc-by-4.0
 pretty_name: Itibar Hadith Transmission
@@ -165,11 +210,34 @@ chains of a report into one graph, ties each wording to its transmitting chain, 
 derives classical grades from recorded narrator ratings with receipts for each step.
 The project reports the evidence and its scope. It issues no verdicts.
 
+## What changed since 49c1920
+
+This edition adds the saying and companion layers, dated networks on those units,
+the case catalogue, climb studies A and B, the standard-number crosswalk and
+the D257 wording bundles. A theme groups records by meaning. A saying groups
+versions by wording inside a theme. A split can hide routes and a merge can
+combine texts, so the saying is a working floor and the theme a ceiling.
+Counts for a list wording use the union of its supported sayings.
+
+Use `records.parquet` for themes, `sayings/index.parquet` for addresses and
+`sayings/records.parquet` for measurements (C by wording, R within a Companion).
+The original registered tables are in `ilal/registered/`, the rerun in `ilal/tests/`
+and the cell comparisons in `ilal/rebuild.json`. Saved climb batches are grouped
+by study under `climb/v2/receipts/`.
+
+## Attribution and citation
+
 The tables are derived from [the Hadith Knowledge Graph (al-Jami’) by emadjumaah](https://huggingface.co/datasets/emadjumaah/hadith-kg),
 licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The derived data use the same licence. See [the data licence notice](DATA_LICENSE.md).
 Human translations retain their HadeethEnc.com attribution and terms in the translation
 table and the [project README](https://github.com/haseeb-crescent/itibar#the-site).
+
+Machine translations carry source and model labels. The models in this edition
+are {", ".join(models)}. HadeethEnc is the human translation source.
+Standard numbers credit [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api/tree/df57907be35291c91ad6a6691180e22ca9920784)
+(Unlicense, commit `df57907be35291c91ad6a6691180e22ca9920784`). The crosswalk
+contains no edition text. Muwaṭṭaʾ citations use Sunnah.com book/hadith numbering.
 
 Cite as Haseeb Chaudhry, *Itibar, Hadith Transmission*, Hugging Face dataset
 `HacCH/itibar`. Include the dataset revision, the file or report, and
@@ -245,6 +313,15 @@ def package(dest, *, fixture=False):
     declared_buckets = {section["file"].split("/")[0] for sections in registered.values()
                         for section in sections if "/" in section["file"]} - {"site", "translations", "publish"}
     sources = dict(entries(out, declared_buckets))
+    if fixture:
+        sources = {rel: src for rel, src in sources.items()
+                   if src.is_relative_to(out) or rel.startswith("translations/")}
+    else:
+        for rel, detail in dataset.load_json(paths.CONFIG_DIR / "release_sources.json").items():
+            if detail["commit"] != git("rev-parse", detail["commit"]):
+                raise ValueError(f"Use the full producer commit for {rel}")
+            sources[rel] = out / detail["worktree"] / rel
+            provenance[rel] = detail
     try:
         source_head = subprocess.check_output(
             ["git", "-C", str(out.parent), "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
@@ -274,9 +351,10 @@ def package(dest, *, fixture=False):
             raw_hash = sha256(src)
             if rel in provenance and provenance[rel]["sha256"] != raw_hash:
                 raise ValueError(f"{rel} has changed since its provenance check")
+            committed = src.is_relative_to(paths.ROOT) and not src.is_relative_to(out)
             source_details[rel] = provenance.get(rel, {
-                "worktree": "source checkout" if not rel.startswith("translations/") else "publishing checkout",
-                "sha256": raw_hash, "checkout_commit": source_head if not rel.startswith("translations/") else git("rev-parse", "HEAD")})
+                "worktree": "publishing checkout" if committed else "source checkout",
+                "sha256": raw_hash, "checkout_commit": git("rev-parse", "HEAD") if committed else source_head})
             if rel in publish_keys:
                 stage_keyed(src, target, publish_keys[rel], raw_hash, packing)
             else:
@@ -290,6 +368,17 @@ def package(dest, *, fixture=False):
             publication.close()
         split_navigation(release)
         stage_sections(release, paths.PARQUET_DIR)
+        # The Pages job needs only key membership, never full evidence tables.
+        availability = {}
+        for sections in registered.values():
+            for section in sections:
+                file, key = section["file"], section["key"]
+                if (release / file).exists():
+                    availability[file] = sorted(set(pq.read_table(release / file, columns=[key])[key].to_pylist()))
+        if (release / "sayings/index.parquet").exists():
+            availability["themes"] = pq.read_table(release / "sayings/index.parquet",
+                columns=["group_id", "cluster_key", "cluster_id"]).to_pylist()
+        dump(release / "site/availability.json", availability)
         findings_table(release)
         for sections in registered.values():
             for section in sections:
@@ -368,7 +457,7 @@ def upload(dest, manifest):
         revision = result.oid
     else:
         revision = info.sha
-    tags = git("tag", "--points-at", "HEAD").splitlines() or [f"itibar-{manifest['itibar_commit'][:12]}"]
+    tags = [dataset.settings()["release_tag"]]
     existing = {tag.name: tag.target_commit for tag in api.list_repo_refs(repository, repo_type="dataset").tags}
     for tag in tags:
         if tag in existing and existing[tag] != revision:

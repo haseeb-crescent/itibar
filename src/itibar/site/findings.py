@@ -9,12 +9,13 @@ import duckdb
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from itibar.site.pages import markdown
+from itibar.site.pages import markdown, REPOSITORY
+from itibar.site.questions import QUESTIONS, ANSWERS
 from itibar.site.repack import index, repack
 
 # A stable key lets the reader open exactly the rows drawn in each figure.
 FINDINGS = (
-    (1, "network", "The network over time", r"\d+\. In plain words", "Independent lines in the full bundles",
+    (1, "network", "The network over time", r"\d+\. In plain words", "Independent lines by meaning and wording",
      "records.parquet", "CASE WHEN kappa_all = 1 THEN 'One line' WHEN kappa_all > 1 THEN 'More than one' ELSE 'No line' END", ""),
     (2, "text", "The text layer", None, "How versions appear in the books",
      "texts.parquet", "kind", ""),
@@ -27,6 +28,20 @@ FINDINGS = (
     (6, "audit_external", "The comparison with al-Mizzī", r"What this means for the project's numbers", "Compared routes in the six books",
      "audit_external/link_comparisons.jsonl",
      "CASE WHEN exact THEN 'Exact route' WHEN complete THEN 'Other complete route' ELSE 'Partial route' END", ""),
+    (8, "climb", "Did the sayings climb?", "In plain words", "Study B · joint readings in the sealed sample, unweighted",
+     "climb/v2/b-sealed-results.jsonl", "CASE joint WHEN 'no' THEN 'Neither' WHEN 'text' THEN 'Same text' ELSE 'Same ruling only' END", ""),
+    (9, "replication", "Comparisons with hand studies", "What agrees", "Catalogue claims by kind",
+     "cases/catalogue.jsonl", "unnest(claims).kind", ""),
+    (10, "network_units", "The network on one saying", r"1\. In plain words", "Independent lines by 261 AH among units with chains",
+     "network_units/units.parquet", "CASE WHEN k_all_261 = 1 THEN 'One line' WHEN k_all_261 > 1 THEN 'More than one' ELSE 'No line' END", "WHERE unit='C'"),
+    (11, "verdicts", "The critics’ claims", "In plain words", "Claims of a sole route tested in wording",
+     "sayings/tafarrud.parquet", "CASE status WHEN 'holds' THEN 'Sole route' ELSE 'Another route' END", "WHERE status IN ('holds','fails')"),
+    (12, "lists", "The mutawātir lists", "In plain words", "List entries by wording bundle and meaning",
+     "lists/entries.jsonl", "bin", ""),
+    (13, "levels", "One saying and its theme", "What it finds", "Single lines among units with recorded chains",
+     "sayings/records.parquet", "CASE WHEN kappa_all=1 THEN 'One line' ELSE 'Other' END", "WHERE unit='C' AND n_chains>0"),
+    (14, "numbering", "Standard hadith references", "In plain words", "Source records by citation coverage",
+     "standard_numbers.parquet", "CASE WHEN number IS NULL THEN 'Unmatched' ELSE 'Matched' END", ""),
     (7, "ilal", "The critics’ case files", r"In plain words", "Cases by source work in the final label set",
      "ilal/cases.parquet", "work", "WHERE labelset = 'final'"),
 )
@@ -39,14 +54,34 @@ def table(release):
             source = release / file
             if not source.is_file():
                 continue
-            data = con.read_parquet(str(source)) if source.suffix == ".parquet" else con.read_json(str(source))
+            data = con.read_parquet(str(source)) if source.suffix == ".parquet" else (con.read_json(str(source), columns={"joint": "VARCHAR"}) if key == 8 else con.read_json(str(source)))
             data.create_view("evidence")
-            for label, count in con.execute(f"""
-                SELECT CAST({category} AS VARCHAR) AS label, count(*) AS n
-                FROM evidence {where} GROUP BY 1 ORDER BY n DESC, label
-            """).fetchall():
-                all_rows.append({"finding_id": key, "label": label or "Unassigned", "count": count,
-                                 "source": file, "category_expression": category, "filter": where})
+            expressions = [("", file, category, where)]
+            if key in (1, 13):
+                condition = "n_chains>0" if key == 13 else "true"
+                expressions = [("Meaning · ", "records.parquet", category, f"WHERE {condition}"),
+                               ("Wording · ", "sayings/records.parquet", category, f"WHERE unit='C' AND {condition}")]
+            if key == 10:
+                expressions = [("Meaning · ", "network/units.parquet", category, "WHERE unit='G'"),
+                               ("Wording · ", file, category, "WHERE unit='C' AND n_chains>0")]
+            if key == 11:
+                expressions = [("Meaning · ", "critics/tafarrud.parquet", category, where),
+                               ("Wording · ", file, category, where)]
+            for prefix, source_file, expr, clause in expressions:
+                if source_file != file:
+                    con.read_parquet(str(release / source_file)).create_view("evidence")
+                else:
+                    data.create_view("evidence")
+                count_expr = "count(DISTINCT hadith_id)" if key == 14 else "count(*)"
+                for label, count in con.execute(f"""
+                    SELECT label, {count_expr} AS n FROM (
+                      SELECT CAST({expr} AS VARCHAR) AS label {', hadith_id' if key == 14 else ''}
+                      FROM evidence {clause}
+                    ) GROUP BY 1 ORDER BY n DESC, label
+                """).fetchall():
+                    all_rows.append({"finding_id": key, "label": prefix + (label or "Unassigned"), "count": count,
+                                     "source": source_file, "category_expression": expr, "filter": clause,
+                                     "aggregate": count_expr})
     target = release / "site/finding-series.parquet"
     raw = release / "site/.figure-rows.parquet"
     pq.write_table(pa.Table.from_pylist(all_rows), raw)
@@ -86,20 +121,51 @@ def svg(title, values):
     return "".join([*pieces, "</g></svg>"])
 
 
-def pages(renderer, reports_dir, table_file, source_commit, repo_url):
+def pages(renderer, reports_dir, table_file, source_commit, repo_url, report_url=""):
     table_rows = pq.read_table(table_file).to_pylist()
-    items = []
+    items, passages, links = {}, {}, {}
     for key, slug, title, heading, figure_title, source, _, _ in FINDINGS:
-        report = reports_dir / f"{slug}.md"
+        path = {"replication": "reports/cases/replication.md", "levels": "README.md"}.get(slug, f"reports/{slug}.md")
+        report = reports_dir.parent / path
         data = [row for row in table_rows if row["finding_id"] == key]
-        if not report.is_file():
-            continue
-        content = markdown(plain_words(report.read_text(encoding="utf-8"), heading), PurePosixPath("reports"), "../../")
+        text = report.read_text(encoding="utf-8")
+        if slug == "levels":
+            passage = text.split("### What it finds", 1)[1].split("[Full counts]", 1)[0].strip()
+        else:
+            passage = plain_words(text, heading)
+        passages[slug] = " ".join(passage.replace("*", "").split())
+        content = markdown(passage, PurePosixPath(path).parent, "../../")
+        full = f"{REPOSITORY}/blob/{source_commit}/{path}"
+        anchor = next((line.strip("# ") for line in text.splitlines()
+                       if line.startswith("#") and heading and re.fullmatch(heading, line.strip("# "))), "")
+        links[slug] = full + ("#" + re.sub(r"[^\w -]", "", anchor.lower()).replace(" ", "-") if anchor else "")
         folder = renderer.page(
             f"findings/{slug}", "finding.html", title, content=content, figure=figure_title if data else None,
-            figure_rows=data, field_source=source, key=key, dataset_url=repo_url,
-            full_report=f"https://github.com/haseeb-crescent/itibar/blob/{source_commit}/reports/{slug}.md")
+            figure_rows=data, sources=sorted({row.get("source") or source for row in data}), key=key,
+            dataset_url=repo_url, full_report=full)
         if data:
             (folder / "figure.svg").write_text(svg(figure_title, data), encoding="utf-8")
-        items.append((slug, title))
-    renderer.page("findings", "findings.html", "Findings", items=items)
+        items[slug] = title
+    for sentences in ANSWERS.values():
+        for slug, sentence in sentences:
+            if sentence not in passages[slug]:
+                raise ValueError(f"Summary missing from {slug}: {sentence}")
+    renderer.page("findings", "findings.html", "Findings", items=items, questions=QUESTIONS, answers=ANSWERS,
+                  links=links, report_url=report_url)
+
+
+def case_pages(renderer, directory, cases, commit):
+    pages = {}
+    for path in sorted(directory.glob("*.md")):
+        heading, body = path.read_text().split("\n", 1)
+        pages[path.stem] = (heading.strip("# "), body)
+    for slug in [*pages, ""]:
+        name = slug or "replication"
+        title, body = pages[name]
+        root = "../../" if slug else "../"
+        info = cases.get(name, {})
+        renderer.page(f"cases/{slug}".rstrip("/"), "case.html", title,
+                      content=markdown(body, PurePosixPath("reports/cases"), root),
+                      full_report=f"{REPOSITORY}/blob/{commit}/reports/cases/{name}.md",
+                      groups=info.get("groups", []), sayings=[cid[1:].replace("-", "/") for cid in info.get("sayings", [])],
+                      catalogue={} if slug else {s: t for s, (t, _) in pages.items() if s != "replication"})

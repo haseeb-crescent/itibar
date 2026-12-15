@@ -477,6 +477,8 @@ class Episode(K.Case):
             if v != source
         ]
         for line in rows:
+            if source == 6659 and line[-2] == "no_sign":
+                line[-2] = "cannot flag"  # D220 needs two compilers. Both recensions are Mālik’s.
             self.comparisons_log.append([self.slug, self.label_for(teacher), self.label_for(source), *line])
         return rows
 
@@ -592,7 +594,7 @@ class Episode(K.Case):
                 + "\n\nMālik’s 84 chains all use فرض and none use أمر. Ten of al-Layth’s 13 use أمر. "
                 + "That verb contrast distinguishes the lines. Separately, D220 with the compiler witnesses "
                 + "flags none of six readable al-Layth versions or of 89 readable pupil versions overall. "
-                + "Sixteen lines give no sign and four remain unreadable. Neither observation proves independent transmission."
+                + "Sixteen lines cannot flag and four remain unreadable. Neither observation proves independent transmission."
             )
         if self.slug == "trip":
             return K.table(
@@ -751,6 +753,12 @@ def render(row, studies):
 EXISTING = {"age": "aisha_marital_age", "lie": "man_kadhaba"}
 
 
+def episode_index(slug, title, case, claims):
+    """Publish exact selections and coded comparisons without reproducing the study text."""
+    return dict(slug=slug, title=title, groups=sorted(case.gs),
+                version_ids=sorted(map(int, case.report_vids)), chain_ids=sorted(map(int, case.path)), claims=claims)
+
+
 def run(study, dest):
     all_cases = episodes()
     selected = {
@@ -761,8 +769,13 @@ def run(study, dest):
     cache = paths.ROOT / "out" / "cases"
     cache.mkdir(exist_ok=True, parents=True)
     rows = []
+    catalogue = []
     for slug, studies in selected.items():
-        row = Episode(inputs, studies).analyze()
+        episode = Episode(inputs, studies)
+        row = episode.analyze()
+        claims = [dict(study=a[0], page=a[1], kind=a[2], outcome=a[4], filtered=b[0])
+                  for a, b in zip(row["claims"], row["filtered"], strict=True)]
+        catalogue.append(episode_index(EXISTING.get(slug, slug), row["title"], episode, claims))
         rows.append(row)
         (cache / f"{slug}.json").write_text(json.dumps(row, ensure_ascii=False, default=str))
         page = dest / (EXISTING.get(slug, slug) + ".md")
@@ -791,6 +804,11 @@ def run(study, dest):
                 "post hoc versions",
             ],
         ).to_csv(data_dir / "compiler_witnesses.csv", index=False)
+        catalogue.sort(key=lambda item: {"aisha_marital_age": "age", "man_kadhaba": "lie"}.get(item["slug"], item["slug"]))
+        for page in ("aisha_marital_age", "man_kadhaba", "innama_al_amal"):
+            case = K.Case(json.loads((K.REPORTS / "data" / (page + ".json")).read_text())["study"])
+            catalogue.append(episode_index(page, case.st["case"]["title"], case, []))
+        (data_dir / "catalogue.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in catalogue))
         studies_by_id = {d["study"]: d for entries in selected.values() for d, _ in entries}
         (dest / "replication.md").write_text(scoreboard(rows, studies_by_id))
 

@@ -79,12 +79,12 @@ Each row compares another pupil of the same teacher with a restored compiler lin
 | r4553 → r4698 | 15586400 | محمد بن زنبور المكي (r6970) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 | r6460 → r9880 | 2233000, 10057600 | محمد بن الحسين الآجري (r27715) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 | r7633 → r4533 | 21838700 | عبد الأعلى بن عبد الأعلى القرشي (r4207) | 5 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
-| r8452 → r6659 | 3458900 | الليث بن سعد الفهمي (r6641) | 6 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
-| r8452 → r6659 | 3458900 | بكر بن مضر القرشي (r1940) | 5 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
-| r8452 → r6659 | 3458900 | عبد العزيز بن أبي حازم المخزومي (r4553) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
-| r8452 → r6659 | 3458900 | نافع بن يزيد الكلاعي (r7787) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
-| r8452 → r6659 | 3458900 | عبد العزيز بن محمد الدراوردي (r4591) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
-| r8452 → r6659 | 3458900 | عبد الله بن جعفر الزهري (r4763) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8452 → r6659 | 3458900 | الليث بن سعد الفهمي (r6641) | 6 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
+| r8452 → r6659 | 3458900 | بكر بن مضر القرشي (r1940) | 5 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
+| r8452 → r6659 | 3458900 | عبد العزيز بن أبي حازم المخزومي (r4553) | 3 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
+| r8452 → r6659 | 3458900 | نافع بن يزيد الكلاعي (r7787) | 3 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8452 → r6659 | 3458900 | عبد العزيز بن محمد الدراوردي (r4591) | 2 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8452 → r6659 | 3458900 | عبد الله بن جعفر الزهري (r4763) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
 
 ### Branches and places
 

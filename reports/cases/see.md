@@ -40,9 +40,9 @@ Each row compares another pupil of the same teacher with a restored compiler lin
 | r2531 → r1012 | 31054000 | محمد بن إبراهيم السلمي (r6795) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 | r2531 → r1012 | 31054000 | محمد بن جعفر الأنصاري (r6905) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 | r4746 → r488 | 4968200 | علي بن معبد المصري (r24848) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
-| r4798 → r6659 | 3475000, 14775000 | شعيب بن أبي حمزة الأموي (r3801) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
-| r4798 → r6659 | 3475000, 14775000 | عبد الرحمن بن أبي الزناد القرشي (r4264) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
-| r4798 → r6659 | 3475000, 14775000 | ورقاء بن عمر اليشكري (r8149) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r4798 → r6659 | 3475000, 14775000 | شعيب بن أبي حمزة الأموي (r3801) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r4798 → r6659 | 3475000, 14775000 | عبد الرحمن بن أبي الزناد القرشي (r4264) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r4798 → r6659 | 3475000, 14775000 | ورقاء بن عمر اليشكري (r8149) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
 | r6795 → r488 | 4796500 | محمد بن المثنى العنزي (r6861) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 | r7589 → r488 | 4968300 | أحمد بن أبي رجاء الهروي (r459) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
 | r7589 → r488 | 4968300 | محمد بن أحمد الأزدي (r28164) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |

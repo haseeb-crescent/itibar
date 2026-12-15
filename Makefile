@@ -441,7 +441,7 @@ hadeethenc:
 publish:
 	$(PY) -m itibar.site.publish
 publish-prepare:
-	$(PY) -m itibar.site.publish --prepare
+	$(PY) -m itibar.site.publish --prepare $(if $(PUBLISH_DIR),--dest "$(PUBLISH_DIR)",)
 publish-sections:
 	$(PY) -m itibar.site.publish --sections-from "$(SECTION_REVISION)"
 

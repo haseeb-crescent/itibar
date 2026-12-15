@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite the dataset version, Hugging Face revision and table used."
+type: dataset
+title: "Itibar, Hadith Transmission"
+authors:
+  - family-names: Chaudhry
+    given-names: Haseeb
+version: itibar-sayings-v1
+url: https://huggingface.co/datasets/HacCH/itibar/tree/itibar-sayings-v1
+repository-code: https://github.com/haseeb-crescent/itibar
+license: CC-BY-4.0

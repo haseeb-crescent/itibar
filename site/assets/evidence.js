@@ -1,4 +1,4 @@
-import { arabic, el, link } from "./dom.js";
+import { reference, arabic, el, link } from "./dom.js";
 import { addedSections, dataset, lookup, reader, rowLink } from "./dataset.js";
 import { renderSection } from "./sections.js";
 import "./glossary.js";
@@ -57,7 +57,7 @@ function fulltext(target, { representative, book, machine, human }) {
     parallel.append(english);
   }
   target.append(parallel);
-  if (book) target.prepend(paragraph(`${book.short || book.title}, hadith-kg no. ${representative.no_inbook ?? "—"}`, "quiet"));
+  if (book) target.prepend(reference(representative.no_inbook, representative.standard, book.short || book.title));
   if (human?.text) {
     const translation = el("div", "", "human-translation");
     const credit = paragraph("From ", "provenance");
@@ -92,7 +92,8 @@ function grade(target, details) {
   for (const reading of details.readings) {
     if (details.differ) target.append(el("h3", `${reading.label}’s reading`));
     if (reading.chain) {
-      target.append(el("h4", "The highest-rated chain"), chain(reading.chain.people, reading.weak));
+      target.append(el("h4", "The highest-rated chain"), chain(reading.chain.people, reading.weak),
+        reference(reading.chain.number, reading.chain.standard, reading.chain.book));
     }
     for (const witness of reading.witnesses) {
       target.append(el("h4", witness.kind ? `The second chain — ${witness.kind}` : "The second chain"));
@@ -139,7 +140,9 @@ function books(target, groups) {
       const row = el("li");
       row.id = `book-${book.id}`;
       row.append(el("b", book.title || book.en || ""), " ", arabic(book.ar));
-      if (book.numbers.length) row.append(el("span", `hadith-kg no. ${book.numbers.slice(0, 16).join(", ")}${book.numbers.length > 16 ? ` and ${book.numbers.length - 16} more` : ""}`, "nums"));
+      for (const [no, standard] of book.references || book.numbers.map(n => [n])) {
+        row.append(" ", reference(no, standard));
+      }
       items.append(row);
     }
     const collection = details(`${group.label} · ${number(group.books.length)} books`, items);
@@ -161,7 +164,8 @@ function classical(target, { cases, critics }) {
     const scope = item.scoped;
     const result = paragraph("What itibar finds. ");
     if (scope["κ all"]) result.append(`${scope["κ all"]} independent lines with everyone counted and ${scope["κ thiqa+"]} with trustworthy narrators only${item.scope?.companion ? ", through the companion the account names" : ""}${scope["scope chains (kept)"] ? ` (${scope["scope chains (kept)"]} chains)` : ""}. `);
-    result.append(scope.pass === "yes" ? "This matches the classical account." : "The classical account gives a different result.");
+    result.append(item.carriers ? `In wording across ${item.carriers.length} sayings (al-Kattānī ${item.wording_entry}). ` : "Within this saying. ");
+    if (item.disagreement) result.append(item.disagreement);
     view.append(result);
     if (item.known_deviations?.length) view.append(details("Documented deviations", list(item.known_deviations.map(row => `${row.reason} (chains ${row.sanad_ids.join(", ")})`))));
     target.append(view);
@@ -172,6 +176,9 @@ function classical(target, { cases, critics }) {
       const quote = el("blockquote");
       quote.append(arabic(critic.quote));
       const citation = paragraph(critic.citation || "", "quiet");
+      if (critic.number != null) {
+        citation.replaceChildren((critic.citation || "").replace(/, hadith \d+$/, ""), " · ", reference(critic.number, critic.standard));
+      }
       if (critic.url) citation.append(" · ", source(critic.url, "Source"));
       const item = el("div", "", "critic");
       const summary = paragraph("");
@@ -346,40 +353,49 @@ for (const target of page.querySelectorAll("[data-evidence]")) {
 }
 
 const sections = page.querySelector("[data-sections]");
-function addDeclarations(definitions) {
+const ids = new Set(sections.dataset.sections.split(" "));
+const children = JSON.parse(sections.dataset.children || "{}");
+async function addDeclarations(definitions, extension = false) {
   for (const definition of definitions || []) {
-    if (!/^[a-z][a-z0-9-]*$/.test(definition.id)) continue;
-    let region = document.getElementById(definition.id);
-    if (!region) {
-      region = el("section", "", "page-section");
-      region.id = definition.id;
-      const heading = el("h2", definition.title);
-      heading.append(" ", arabic(definition.arabic));
-      const content = el("div");
-      content.dataset.sectionContent = "";
-      region.append(heading, content);
-      sections.append(region);
-    }
-    const body = region.querySelector("[data-section-content]");
-    if (!body || !sections.contains(region) || loaders.has(body)) continue;
+    const { id, file } = definition;
+    if (!/^[a-z][a-z0-9-]*$/.test(id) || document.getElementById(id)) continue;
+    if (!extension && !ids.has(id)) continue;
+    const rowKey = definition.key === "group_id" ? Number(page.dataset.theme || key) : key;
+    if (extension && (definition.key === "cluster_key" && !page.hasAttribute("data-saying")
+        || !(await lookup(file, rowKey))?.length)) continue;
+    const region = el("section", "", "page-section");
+    region.id = id;
+    const heading = el("h2", definition.title);
+    if (definition.arabic) heading.append(" ", arabic(definition.arabic));
+    region.append(heading);
+    if (definition.intro) region.append(paragraph(definition.intro));
     const terms = paragraph("", "quiet");
-    for (const [id, label] of Object.entries(definition.glossary)) {
-      terms.append(link(`${root}glossary/#${id}`, label), " ");
+    for (const [term, label] of Object.entries(definition.glossary || {})) {
+      terms.append(link(`${root}glossary/#${term}`, label), " ");
     }
-    if (terms.childNodes.length) body.before(terms);
-    mount(body, async () => {
-      const rows = await lookup(definition.file, key);
-      return element => renderSection(element, rows, definition, key);
-    });
+    if (terms.childNodes.length) region.append(terms);
+    for (const [k, cid] of children[id] || [[rowKey, null]]) {
+      const body = el("div");
+      if (cid) {
+        const path = cid.slice(1).replace("-", "/");
+        const panel = details(`Saying ${path}`, body);
+        panel.dataset.evidenceToggle = "";
+        body.before(link(`${root}reports/${path}/`, "Open saying"));
+        region.append(panel);
+      } else region.append(body);
+      mount(body, async () => {
+        const rows = await lookup(file, k);
+        return element => renderSection(element, rows, definition, k, cid);
+      });
+    }
+    sections.append(region);
+    if (location.hash === "#" + id) region.scrollIntoView();
   }
 }
 dataset().then(async config => {
-  // Group-keyed extensions must never use a cluster key.
-
-  const scoped = items => page.hasAttribute("data-saying") ? items?.filter(s => s.key === "cluster_key") : items;
-  addDeclarations(scoped(config.sections[kind]));
+  await addDeclarations(config.sections[kind]);
   const more = await addedSections();
-  addDeclarations(scoped(more?.sections[kind]));
+  await addDeclarations(more?.sections[kind], true);
 }).catch(() => {
   sections.append(paragraph("Additional evidence could not load.", "quiet"), link(`${root}downloads/`, "Open the dataset"));
 });
