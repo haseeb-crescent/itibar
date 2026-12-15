@@ -80,9 +80,11 @@ def verify(export, model):
 
 def parse(export, model, batch):
     calls = verify(export, model)
-    if len(calls) != 1:
-        raise RuntimeError(f"{model}: expected one assistant call, got {len(calls)}")
-    content = "".join(p["text"] for p in calls[0]["parts"] if p["type"] == "text")
+    # A provider retry can leave an unfinished, reasoning-only message.
+    # Verify every attempt above. Only a complete answer can supply rows.
+    if not calls or calls[-1]["info"].get("finish", "stop") != "stop":
+        raise ValueError("No completed assistant turn")
+    content = "".join(p["text"] for p in calls[-1]["parts"] if p["type"] == "text")
     rows = json.loads(content.strip().removeprefix("```json").removesuffix("```"))["items"]
     if len(rows) != len(batch):
         raise ValueError("Incomplete translation chunk")
@@ -90,7 +92,7 @@ def parse(export, model, batch):
         if (item["key"] != key or item["source_sha"] != tr.sha(source)
                 or not isinstance(item["en"], str) or not item["en"].strip()):
             raise ValueError(f"Invalid translation for {key}")
-    return calls[0]["info"]["modelID"], rows
+    return calls[-1]["info"]["modelID"], rows
 
 
 def request(model, kind, batch, stop, cwd):
@@ -111,12 +113,15 @@ def request(model, kind, batch, stop, cwd):
             detail = (json.dumps(errors) + call.stderr).lower()
             if any(t in detail for t in ("opt-in", "opt in", "payment", "billing", "consent", "purchase", "402 ")):
                 raise RuntimeError(f"{model}: opt-in or payment requested")
-            if any(t in detail for t in ("429", "rate limit", "rate_limit", "overloaded")):
+            if any(t in detail for t in ("429", "rate limit", "rate_limit", "overloaded", "timeout",
+                                         "timed out", "bad gateway", "service unavailable", "connection reset")):
                 print(model, "rate limited, waiting", delay, flush=True)
                 stop.wait(delay)
                 delay = min(1800, 2 * delay)
                 continue
             raise RuntimeError(f"{model}: OpenCode failed, status {call.returncode}, sessions {sessions}")
+        if len(sessions) != 1:
+            raise RuntimeError("Unexpected extra OpenCode sessions")
         session, = sessions
         for message in exports[0]["messages"]:
             info = message["info"]
@@ -226,7 +231,7 @@ def collect(todo, directory):
                     raise RuntimeError("Translation prompt changed during collection")
                 try:
                     result = request(model, kind, batch, stop, folders[model])
-                except (ValueError, KeyError, TypeError):
+                except (ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
                     if len(batch) == 1:
                         raise
                     # Retry malformed output as smaller chunks, never accept
@@ -240,7 +245,7 @@ def collect(todo, directory):
                 served, rows = result
                 save(db, served, kind, prompt, rows)
         except BaseException as exc:
-            print(model, "worker stopped:", type(exc).__name__, flush=True)
+            print(model, "worker stopped:", str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__, flush=True)
             stop.set()
             raise
         finally:

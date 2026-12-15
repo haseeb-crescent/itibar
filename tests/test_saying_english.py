@@ -131,3 +131,17 @@ def test_early_review_is_not_repeated(tmp_path, monkeypatch):
         r["flags"].append("meaning")
     assert set(review.judge(rows, data, tmp_path)) == {"a", "b"}
     assert calls == ["a", "b"]
+
+
+def test_provider_retry_checks_all_attempts():
+    k = tr.sha("نص")
+    batch = [(k, ("نص", {}))]
+    info = dict(role="assistant", providerID="opencode-go", modelID=go.PRIMARY, agent="translate")
+    first = dict(info=dict(info, finish="unknown"), parts=[dict(type="reasoning")])
+    result = json.dumps({"items": [dict(key=k, source_sha=k, en="Text")]})
+    last = dict(info=dict(info, finish="stop"), parts=[dict(type="text", text=result)])
+    session = dict(messages=[first, last])
+    assert go.parse(session, go.PRIMARY, batch)[0] == go.PRIMARY
+    first["info"]["modelID"] = go.SECOND
+    with pytest.raises(RuntimeError, match="mismatch"):
+        go.parse(session, go.PRIMARY, batch)
