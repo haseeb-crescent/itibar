@@ -5,6 +5,7 @@ import shutil
 import sqlite3
 import subprocess
 import threading
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
@@ -22,10 +23,17 @@ def cli(*args, cwd=None, prompt=None):
     env = {k: v for k, v in os.environ.items() if k != "OPENCODE_API_KEY"}
     for flag in ("AUTOUPDATE", "CLAUDE_CODE", "EXTERNAL_SKILLS", "DEFAULT_PLUGINS", "LSP_DOWNLOAD"):
         env["OPENCODE_DISABLE_" + flag] = "1"
+    env["OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX"] = "65536"
     if cwd:
         env["OPENCODE_CONFIG"] = str(cwd.resolve() / "opencode.json")
-    return subprocess.run([binary, *args], cwd=cwd, env=env, input=prompt, text=True,
-                          capture_output=True, timeout=1800)
+    # The CLI can exit before a large export has drained through a pipe.
+    # An anonymous regular file also keeps the transcript out of logs.
+    with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as out:
+        call = subprocess.run([binary, *args], cwd=cwd, env=env, input=prompt, text=True,
+                              stdout=out, stderr=subprocess.PIPE, timeout=1800)
+        out.seek(0)
+        call.stdout = out.read()
+        return call
 
 
 def catalog():
@@ -218,7 +226,7 @@ def collect(todo, directory):
                     raise RuntimeError("Translation prompt changed during collection")
                 try:
                     result = request(model, kind, batch, stop, folders[model])
-                except ValueError:
+                except (ValueError, KeyError, TypeError):
                     if len(batch) == 1:
                         raise
                     # Retry malformed output as smaller chunks, never accept
@@ -231,7 +239,8 @@ def collect(todo, directory):
                     return
                 served, rows = result
                 save(db, served, kind, prompt, rows)
-        except BaseException:
+        except BaseException as exc:
+            print(model, "worker stopped:", type(exc).__name__, flush=True)
             stop.set()
             raise
         finally:
