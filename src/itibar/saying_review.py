@@ -27,11 +27,15 @@ For fixed supply a complete corrected English reading in en, otherwise leave en 
 Give a brief reason and put any unresolved uncertainty in unsure (otherwise empty).
 Return one decision per key in order. Follow these translation rules:
 """
-FIELDS = ("key", "choice", "en", "reason", "unsure")
-SCHEMA = {"type": "object", "additionalProperties": False, "required": ["items"], "properties": {
-    "items": {"type": "array", "items": {"type": "object", "additionalProperties": False,
-        "properties": {k: {"type": "string"} for k in FIELDS}, "required": list(FIELDS)}}}}
-SCHEMA["properties"]["items"]["items"]["properties"]["choice"]["enum"] = ["deepseek", "ember", "fixed"]
+def verdict_schema(batch):
+    # Each input key is a required property. The model cannot transpose or
+    # mistype an opaque hash, or silently omit a row in a long list.
+    fields = {k: {"type": "string"} for k in ("choice", "en", "reason", "unsure")}
+    fields["choice"]["enum"] = ["deepseek", "ember", "fixed"]
+    verdict = {"type": "object", "additionalProperties": False,
+               "properties": fields, "required": list(fields)}
+    items = {row["key"]: verdict for row in batch}
+    return {"type": "object", "additionalProperties": False, "properties": items, "required": list(items)}
 
 
 @cache
@@ -48,7 +52,7 @@ def referee(kind, batch, work):
         env = {k: v for k, v in os.environ.items() if k != "OPENCODE_API_KEY"}
         with TemporaryDirectory() as cwd:
             schema = Path(cwd) / "schema.json"
-            schema.write_text(json.dumps(SCHEMA))
+            schema.write_text(json.dumps(verdict_schema(batch)))
             call = subprocess.run(
                 ["codex", "exec", "-m", REFEREE, "-c", "model_reasoning_effort=low",
                  "--ignore-user-config", "--skip-git-repo-check", "--ephemeral", "--sandbox", "read-only",
@@ -58,7 +62,10 @@ def referee(kind, batch, work):
         if reported and reported[1] != REFEREE:
             raise RuntimeError(f"Referee model mismatch: requested {REFEREE}, served {reported[1]}")
         call.check_returncode()
-    result = json.loads((dest if dest.exists() else temp).read_text())["items"]
+    raw = json.loads((dest if dest.exists() else temp).read_text())
+    if set(raw) != {item["key"] for item in batch}:
+        raise ValueError(f"Unexpected referee keys in {temp.name}")
+    result = [dict(key=item["key"], **raw[item["key"]]) for item in batch]
     for item, decision in zip(batch, result, strict=True):
         if (item["key"] != decision["key"] or decision["choice"] not in ("deepseek", "ember", "fixed")
                 or (decision["choice"] == "fixed") != bool(decision["en"].strip())):
@@ -110,12 +117,18 @@ def adjudicate(rows, data, work, db, workers):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for start in range(0, len(jobs), workers):
             futures = [pool.submit(referee, kind, batch, work) for kind, batch in jobs[start:start + workers]]
+            failures = []
             for future in futures:
+                if future.exception():
+                    failures.append(future.exception())
+                    continue
                 with db:
                     for decision in future.result():
                         key = decision["key"]
                         db.execute("INSERT INTO verdicts VALUES (?,?)", (digests[key], json.dumps(decision)))
                         decisions[key] = decision
+            if failures:
+                raise failures[0]
     return decisions
 
 

@@ -88,8 +88,8 @@ def test_referee_cache_and_model_guard(tmp_path, monkeypatch):
         assert "OPENCODE_API_KEY" not in kwargs["env"]
         assert "model_reasoning_effort=low" in cmd
         calls.append(cmd)
-        result = dict(key="abc", choice="deepseek", en="", reason="faithful", unsure="")
-        Path(cmd[cmd.index("-o") + 1]).write_text(json.dumps({"items": [result]}))
+        result = dict(choice="deepseek", en="", reason="faithful", unsure="")
+        Path(cmd[cmd.index("-o") + 1]).write_text(json.dumps({"abc": result}))
         model = review.REFEREE if len(calls) == 1 else "other"
         return subprocess.CompletedProcess(cmd, 0, stderr="model: " + model)
 
