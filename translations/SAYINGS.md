@@ -9,9 +9,13 @@ the reader. The Go commands do not modify the research outputs.
    from the reader’s best-chain representatives. Missing selections and
    empty Arabic have no full text to translate. A new source shared across
    pages gets one job. Reuse counts include repeat occurrences.
-2. With `OPENCODE_API_KEY` in the environment, run `make translate-sayings`.
-   This checks both releases in the Go catalog and uses one worker per
-   model. Both workers use the same prompt, glossary and source rows.
+2. With the OpenCode CLI signed into Go, run `make translate-sayings`.
+   This checks both releases with `opencode models opencode-go`. The local
+   translation agent denies all tools. Every `opencode run --format json`
+   session is checked against `opencode export` for provider and model.
+   Both models use the same prompt, glossary and source rows. Allow up
+   to three concurrent turns per model and group at most 50 openings or
+   20 texts per turn, splitting long batches at 12,000 Arabic characters.
    Completed batches survive interruption in the ignored work directory
    `.ci-out/saying-english`. A served model mismatch or access request
    stops collection. Resolve it before resuming.

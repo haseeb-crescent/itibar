@@ -23,15 +23,13 @@ def test_deduplicate_and_reuse():
 def test_same_prompt_and_strict_model():
     k = tr.sha("نص")
     batch = [(k, ("نص", {}))]
-    _, a = go.payload(go.PRIMARY, "text", batch)
-    _, b = go.payload(go.SECOND, "text", batch)
-    assert a["messages"][0]["content"] == b["instructions"] == tr.prompt("text")
-    assert a["messages"][1]["content"] == b["input"]
-    with pytest.raises(RuntimeError, match="mismatch"):
-        go.parse({"model": "other"}, go.PRIMARY, batch)
+    assert go.payload("text", batch).startswith(tr.prompt("text") + "\n\n")
     content = json.dumps({"items": [dict(key=k, source_sha=k, en="Text")]})
-    response = dict(model=go.SECOND, output=[dict(type="message", content=[dict(type="output_text", text=content)])])
+    info = dict(role="assistant", providerID="opencode-go", modelID=go.SECOND, agent="translate")
+    response = dict(messages=[dict(info=info, parts=[dict(type="text", text=content)])])
     assert go.parse(response, go.SECOND, batch)[0] == go.SECOND
+    with pytest.raises(RuntimeError, match="mismatch"):
+        go.parse(response, go.PRIMARY, batch)
     with pytest.raises(ValueError):
         go.parse(response, go.SECOND, [(k, ("آخر", {}))])
 
@@ -52,11 +50,12 @@ def test_resumable_import(tmp_path, monkeypatch):
     todo = {"text": {tr.sha(s): (s, {}) for s in "أبجد"}}
     calls = []
 
-    def fake(model, kind, batch, stop):
+    def fake(model, kind, batch, stop, cwd):
+        config = json.loads((cwd / "opencode.json").read_text())
+        assert config["agent"]["translate"]["permission"] == {"*": "deny"}
         calls.append(model)
         return model, [dict(source_sha=k, en=model) for k, _ in batch]
 
-    monkeypatch.setenv("OPENCODE_API_KEY", "test")
     monkeypatch.setattr(go, "catalog", lambda: None)
     monkeypatch.setattr(go, "request", fake)
     for _ in range(2):

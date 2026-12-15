@@ -1,52 +1,79 @@
-"""Resumable paired Go calls. No response bodies or authorization headers in logs."""
+"""Paired, resumable translations through the owner's OpenCode Go CLI login."""
 import json
 import os
+import shutil
 import sqlite3
+import subprocess
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
-from email.utils import parsedate_to_datetime
-from time import time
-from urllib.error import HTTPError, URLError
-from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
-from itibar import translate as tr
+from itibar import paths, translate as tr
 
 PRIMARY = "deepseek-v4.1-flash"
 SECOND = "muse-ember-1.1-free"
-BASE = "https://opencode.ai/inference/go/openai/v1"
-ROUTES = {PRIMARY: ("deepseek/deepseek-v4.1-flash-1214", "chat-completions"),
-          SECOND: ("meta/muse-ember-1.1", "responses")}
+ROUTES = (PRIMARY, SECOND)
+PROVIDER = "opencode-go"
+
+
+def cli(*args, cwd=None, prompt=None):
+    binary = shutil.which("opencode") or paths.ROOT / "out/cli/node_modules/.bin/opencode"
+    env = {k: v for k, v in os.environ.items() if k != "OPENCODE_API_KEY"}
+    for flag in ("AUTOUPDATE", "CLAUDE_CODE", "EXTERNAL_SKILLS", "DEFAULT_PLUGINS", "LSP_DOWNLOAD"):
+        env["OPENCODE_DISABLE_" + flag] = "1"
+    if cwd:
+        env["OPENCODE_CONFIG"] = str(cwd.resolve() / "opencode.json")
+    return subprocess.run([binary, *args], cwd=cwd, env=env, input=prompt, text=True,
+                          capture_output=True, timeout=1800)
 
 
 def catalog():
-    with urlopen(Request("https://opencode.ai/zen/go/v1/models", headers={"User-Agent": "itibar/1.0"}), timeout=60) as response:
-        models = {row["id"]: row for row in json.load(response)["data"]}
-    for model, (release, route) in ROUTES.items():
-        row = models.get(model, {})
-        if row.get("canonical_id") != release or row.get("api", {}).get(route, {}).get("base_url") != BASE:
-            raise RuntimeError(f"Go release or route changed for {model}")
-    return list(models)
+    models = cli("models", PROVIDER).stdout.splitlines()
+    for model in ROUTES:
+        if f"{PROVIDER}/{model}" not in models:
+            raise RuntimeError(f"Go login or model unavailable: {model}")
+    verbose = cli("models", PROVIDER, "--verbose").stdout
+    section = verbose.split(f"{PROVIDER}/{PRIMARY}\n", 1)[1].split("\nopencode-go/")[0]
+    if json.loads(section)["name"] != "DeepSeek V4.1 Flash 1214":
+        raise RuntimeError("Go release changed")
+    return models
 
 
-def payload(model, kind, batch):
+def configure(directory, model):
+    cwd = directory / model
+    cwd.mkdir(parents=True, exist_ok=True)
+    route = f"{PROVIDER}/{model}"
+    config = dict(model=route, small_model=route, share="disabled", autoupdate=False,
+                  permission={"*": "deny"}, agent={"translate": dict(mode="primary",
+                  description="Translate Arabic into English only", permission={"*": "deny"},
+                  tools={"*": False}, prompt="Translate only. Follow the supplied instructions. Return JSON only.")})
+    (cwd / "opencode.json").write_text(json.dumps(config))
+    return cwd
+
+
+def payload(kind, batch):
     data = "\n".join(json.dumps(dict(key=k, source_sha=tr.sha(s), source=s, context=c),
                                 ensure_ascii=False) for k, (s, c) in batch)
-    if model == PRIMARY:
-        return "/chat/completions", dict(model=model, reasoning_effort="low", messages=[
-            dict(role="system", content=tr.prompt(kind)), dict(role="user", content=data)])
-    return "/responses", dict(model=model, reasoning={"effort": "low"}, instructions=tr.prompt(kind), input=data)
+    return tr.prompt(kind) + "\n\n" + data
 
 
-def parse(response, model, batch):
-    served = response.get("model")
-    if served != model:
-        raise RuntimeError(f"Go model mismatch: requested {model}, served {served!r}")
-    if model == PRIMARY:
-        content = response["choices"][0]["message"]["content"]
-    else:
-        content = "".join(part["text"] for row in response["output"] if row["type"] == "message"
-                          for part in row["content"] if part["type"] == "output_text")
+def verify(export, model):
+    calls = [m for m in export["messages"] if m["info"]["role"] == "assistant"]
+    for msg in calls:
+        info = msg["info"]
+        served = info.get("modelID")
+        if served != model or info.get("providerID") != PROVIDER:
+            raise RuntimeError(f"Go model mismatch: requested {PROVIDER}/{model}, served {info.get('providerID')}/{served}")
+        if info.get("agent") != "translate" or any(p["type"] == "tool" for p in msg["parts"]):
+            raise RuntimeError("Unexpected agent or tool use")
+    return calls
+
+
+def parse(export, model, batch):
+    calls = verify(export, model)
+    if len(calls) != 1:
+        raise RuntimeError(f"{model}: expected one assistant call, got {len(calls)}")
+    content = "".join(p["text"] for p in calls[0]["parts"] if p["type"] == "text")
     rows = json.loads(content.strip().removeprefix("```json").removesuffix("```"))["items"]
     if len(rows) != len(batch):
         raise ValueError("Incomplete translation chunk")
@@ -54,44 +81,36 @@ def parse(response, model, batch):
         if (item["key"] != key or item["source_sha"] != tr.sha(source)
                 or not isinstance(item["en"], str) or not item["en"].strip()):
             raise ValueError(f"Invalid translation for {key}")
-    return served, rows
+    return calls[0]["info"]["modelID"], rows
 
 
-class NoRedirect(HTTPRedirectHandler):
-    """Never forward the Go authorization header to a redirect target."""
-
-    def redirect_request(self, *args):
-        return None
-
-
-def request(model, kind, batch, stop):
-    endpoint, body = payload(model, kind, batch)
-    req = Request(BASE + endpoint, data=json.dumps(body).encode(), headers={
-        "User-Agent": "itibar/1.0", "Content-Type": "application/json", "Authorization": "Bearer " + os.environ["OPENCODE_API_KEY"]})
-    opener = build_opener(NoRedirect)
-    delay = 60
+def request(model, kind, batch, stop, cwd):
+    delay = 90
     while not stop.is_set():
-        try:
-            with opener.open(req, timeout=600) as reply:
-                response = json.load(reply)
-            if "error" in response and response["error"]:
-                raise RuntimeError(f"{model}: Go returned an error, check access or payment requirements")
-            return parse(response, model, batch)
-        except HTTPError as exc:
-            error = exc.read().lower()
-            if exc.code == 402 or any(term in error for term in
-                    (b"opt-in", b"opt in", b"opt_in", b"payment", b"consent", b"purchase", b"add credits")):
-                raise RuntimeError(f"{model}: payment or opt-in requested") from None
-            if exc.code not in (429, 500, 502, 503, 504):
-                raise RuntimeError(f"{model}: HTTP {exc.code}") from None
-            retry = exc.headers.get("Retry-After", "0")
-            seconds = int(retry) if retry.isdigit() else parsedate_to_datetime(retry).timestamp() - time()
-            delay = max(seconds, delay)
-        except (URLError, TimeoutError):
-            pass
-        print(f"{model}: waiting {delay:.0f}s", flush=True)
-        stop.wait(delay)
-        delay = min(delay * 2, 900)
+        call = cli("run", "--pure", "--format", "json", "--agent", "translate", "-m",
+                   f"{PROVIDER}/{model}", "--variant", "low", "--title", "Itibar translation",
+                   cwd=cwd, prompt=payload(kind, batch))
+        events = [json.loads(line) for line in call.stdout.splitlines() if line.strip()]
+        sessions = {e["sessionID"] for e in events if e.get("sessionID")}
+        errors = [e for e in events if e["type"] == "error"]
+        exports = []
+        for session in sessions:
+            export = json.loads(cli("export", session, cwd=cwd).stdout)
+            verify(export, model)
+            exports.append(export)
+        if errors or call.returncode or not sessions:
+            detail = (json.dumps(errors) + call.stderr).lower()
+            if any(t in detail for t in ("opt-in", "opt in", "payment", "billing", "consent", "purchase", "402 ")):
+                raise RuntimeError(f"{model}: opt-in or payment requested")
+            if any(t in detail for t in ("429", "rate limit", "rate_limit", "overloaded")):
+                print(model, "rate limited, waiting", delay, flush=True)
+                stop.wait(delay)
+                delay = min(1800, 2 * delay)
+                continue
+            raise RuntimeError(f"{model}: OpenCode failed, status {call.returncode}, sessions {sessions}")
+        session, = sessions
+        print(model, session, flush=True)
+        return parse(exports[0], model, batch)
 
 
 def connect(directory):
@@ -103,40 +122,105 @@ def connect(directory):
     return db
 
 
+def save(db, model, kind, prompt, rows):
+    with db:
+        db.executemany("INSERT INTO readings VALUES (?,?,?,?,?,?)",
+                       [(model, kind, r["source_sha"], prompt, r["en"].strip(),
+                         date.today().isoformat()) for r in rows])
+
+
+def recover(directory, session, model, kind):
+    """Recover a completed CLI turn after interruption before the database commit."""
+    export = json.loads(cli("export", session).stdout)
+    calls = verify(export, model)
+    if not calls or not calls[-1]["info"].get("finish"):
+        return False
+    users = [m for m in export["messages"] if m["info"]["role"] == "user"]
+    user, = users
+    text = "".join(p["text"] for p in user["parts"] if p["type"] == "text")
+    lines = text.removeprefix(tr.prompt(kind) + "\n\n").splitlines()
+    items = [json.loads(line) for line in lines]
+    batch = [(r["key"], (r["source"], r["context"])) for r in items]
+    if text != payload(kind, batch) or any(k != tr.sha(s) for k, (s, _) in batch):
+        raise ValueError("Cannot recover a different translation prompt")
+    served, rows = parse(export, model, batch)
+    db = connect(directory)
+    try:
+        save(db, served, kind, tr.prompt_sha(kind), rows)
+    finally:
+        db.close()
+    return True
+
+
+def batches(jobs, kind):
+    # Bound the input for unusually long narrations even in larger CLI batches.
+    size = 50 if kind == "opening" else 20
+    batch, chars = [], 0
+    for job in jobs:
+        length = len(job[1][0])
+        if batch and (len(batch) >= size or chars + length > 12000):
+            yield batch
+            batch, chars = [], 0
+        batch.append(job)
+        chars += length
+    if batch:
+        yield batch
+
+
 def collect(todo, directory):
+    from queue import Empty, Queue
     catalog()
-    if not os.environ.get("OPENCODE_API_KEY"):
-        raise RuntimeError("OPENCODE_API_KEY is missing")
     stop = threading.Event()
-    connect(directory).close()
+    db = connect(directory)
+    queues = {}
+    folders = {}
+    for model in ROUTES:
+        folders[model] = configure(directory, model)
+        jobs = queues[model] = Queue()
+        for kind, work in todo.items():
+            prompt = tr.prompt_sha(kind)
+            done = {r[0] for r in db.execute("SELECT digest FROM readings WHERE model=? AND kind=? AND prompt=?",
+                                            (model, kind, prompt))}
+            pending = [(k, v) for k, v in work.items() if k not in done]
+            print(model, kind, len(pending), "pending", flush=True)
+            for batch in batches(pending, kind):
+                jobs.put((kind, prompt, batch))
+    db.close()
 
     def worker(model):
         db = connect(directory)
         try:
-            for kind, work in todo.items():
-                prompt = tr.prompt_sha(kind)
-                done = {r[0] for r in db.execute("SELECT digest FROM readings WHERE model=? AND kind=? AND prompt=?",
-                                                (model, kind, prompt))}
-                jobs = [(k, v) for k, v in work.items() if k not in done]
-                size = tr.CHUNK[kind]
-                for i in range(0, len(jobs), size):
-                    result = request(model, kind, jobs[i:i + size], stop)
-                    if result is None:
-                        return
-                    served, rows = result
-                    with db:
-                        db.executemany("INSERT INTO readings VALUES (?,?,?,?,?,?)",
-                                       [(served, kind, r["source_sha"], prompt, r["en"].strip(),
-                                         date.today().isoformat()) for r in rows])
-                    if i % (100 * size) == 0:
-                        print(model, kind, i + len(rows), "/", len(jobs), flush=True)
+            while not stop.is_set() and not (directory / "pause").exists():
+                try:
+                    kind, prompt, batch = queues[model].get_nowait()
+                except Empty:
+                    return
+                if tr.prompt_sha(kind) != prompt:
+                    raise RuntimeError("Translation prompt changed during collection")
+                try:
+                    result = request(model, kind, batch, stop, folders[model])
+                except ValueError:
+                    if len(batch) == 1:
+                        raise
+                    # Retry malformed output as smaller chunks, never accept
+                    # translations linked to a different Arabic source.
+                    mid = len(batch) // 2
+                    for part in (batch[:mid], batch[mid:]):
+                        queues[model].put((kind, prompt, part))
+                    continue
+                if result is None:
+                    return
+                served, rows = result
+                save(db, served, kind, prompt, rows)
         except BaseException:
             stop.set()
             raise
         finally:
             db.close()
 
-    with ThreadPoolExecutor(max_workers=2) as executor:
-        futures = [executor.submit(worker, model) for model in ROUTES]
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        futures = [executor.submit(worker, model) for _ in range(3) for model in ROUTES]
         for future in futures:
             future.result()
+    if any(not q.empty() for q in queues.values()):
+        raise RuntimeError("Translation run paused")

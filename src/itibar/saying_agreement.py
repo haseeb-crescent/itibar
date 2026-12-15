@@ -108,7 +108,7 @@ def readings(todo, work):
                 for digest, en, created, served in rows:
                     if digest in entries:
                         result[model, digest] = dict(key=digest, source_sha=digest, en=en, created=created,
-                            source=entries[digest][0], producer="api:opencode-go", model=served, prompt_sha=prompt)
+                            source=entries[digest][0], producer="cli:opencode-go", model=served, prompt_sha=prompt)
     finally:
         db.close()
     if len(result) != 2 * sum(map(len, todo.values())):
