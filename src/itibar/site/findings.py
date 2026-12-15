@@ -11,6 +11,7 @@ import pyarrow.parquet as pq
 
 from itibar.site.pages import markdown, REPOSITORY
 from itibar.site.questions import QUESTIONS, ANSWERS
+from itibar.site.case_graph import case_content
 from itibar.site.repack import index, repack
 
 # A stable key lets the reader open exactly the rows drawn in each figure.
@@ -101,20 +102,24 @@ def plain_words(text, heading):
 
 
 def svg(title, values):
-    width, row, label_space = 640, 39, 244
+    width, row, label_space = 600, 39, 240
     height = 25 + row * len(values)
     largest = max((line["count"] for line in values), default=1) or 1
     pieces = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">',
         f"<title>{html.escape(title)}</title>",
         f'<rect width="{width}" height="{height}" fill="#fbf8ef"/>',
-        '<g font-family="system-ui,sans-serif" font-size="14" fill="#2e2b25">',
+        '<g font-family="system-ui,sans-serif" font-size="15" fill="#2e2b25">',
     ]
     for i, value in enumerate(values):
         y = 28 + row * i
         count = value["count"]
-        bar = round(305 * count / largest)
-        label = html.escape(value["label"].replace("_", " "))
+        bar = round(278 * count / largest)
+        labels = {"daraqutni_ilal": "al-Dāraquṭnī · ʿIlal", "daraqutni_tatabbu": "al-Dāraquṭnī · Tatabbuʿ",
+                  "ibn_abi_hatim": "Ibn Abī Ḥātim", "tirmidhi_kabir": "al-Tirmidhī",
+                  "wording": "Reaches ten in wording", "meaning_only": "Ten in meaning only",
+                  "below": "Below ten in both", "unmatched": "Unmatched"}
+        label = html.escape(labels.get(value["label"], value["label"].replace("_", " ")))
         pieces.append(f'<text x="15" y="{y}" direction="ltr">{label}</text>'
                       f'<rect x="{label_space}" y="{y - 13}" width="{bar}" height="15" fill="#355e53"/>'
                       f'<text x="{label_space + bar + 7}" y="{y}">{count:,}</text>')
@@ -165,7 +170,7 @@ def case_pages(renderer, directory, cases, commit):
         root = "../../" if slug else "../"
         info = cases.get(name, {})
         renderer.page(f"cases/{slug}".rstrip("/"), "case.html", title,
-                      content=markdown(body, PurePosixPath("reports/cases"), root),
+                      content=case_content(body, PurePosixPath("reports/cases"), root, renderer.dist / "cases" / slug),
                       full_report=f"{REPOSITORY}/blob/{commit}/reports/cases/{name}.md",
-                      groups=info.get("groups", []), sayings=[cid[1:].replace("-", "/") for cid in info.get("sayings", [])],
+                      has_data=bool(cases), groups=info.get("groups", []), sayings=[cid[1:].replace("-", "/") for cid in info.get("sayings", [])],
                       catalogue={} if slug else {s: t for s, (t, _) in pages.items() if s != "replication"})

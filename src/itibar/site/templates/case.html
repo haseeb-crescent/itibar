@@ -11,7 +11,7 @@
 {% if catalogue %}<p><a href="#all-cases">Browse the cases</a></p>{% endif %}
 </header>
 <article class=prose>{{ content }}</article>
-<p><a href="{{ full_report }}">Source report</a></p>
+<p><a href="{{ full_report }}">Source report</a>{% if has_data %} · <a href="{{ root }}downloads/files/cases/1/">Case data</a>{% endif %}</p>
 {% if catalogue %}<section id=all-cases><h2>All cases and methods</h2>
 <ul>{% for slug, heading in catalogue.items() %}<li><a href="{{ slug }}/">{{ heading }}</a></li>{% endfor %}</ul>
 </section>{% endif %}

@@ -246,6 +246,7 @@ const decisions = {
   prefer: "preferred", both: "accepted both forms", reject: "rejected", none: "gave no preference",
   unresolvable: "left the choice unresolved", whole: "addressed the report as a whole",
 };
+const versionName = id => String(id).replace(/^v(\d+)$/, "version $1");
 const nameOf = name => critics[name] || name?.replaceAll("_", " ") || "Unnamed critic";
 
 function ilal(target, [cases], definition, key) {
@@ -256,6 +257,7 @@ function ilal(target, [cases], definition, key) {
     for (const id of disputes) {
       const versions = item.versions.filter(v => v.dispute === id);
       const pivot = versions.find(v => v.pivot);
+      if (disputes.size > 1) target.append(el("h4", id?.replace(/^d(\d+)$/, "Dispute $1") || "Whole case"));
       if (pivot) {
         const line = el("p", "Pivot · ");
         line.append(arabic(pivot.pivot), " · ", positions[pivot.network?.cls_base] || "position unscored");
@@ -263,7 +265,7 @@ function ilal(target, [cases], definition, key) {
       }
       for (const v of versions) {
         const line = el("p");
-        line.append(el("strong", v.version), " · ", v.form.map(f => forms[f] || f.replaceAll("_", " ")).join(", "));
+        line.append(el("strong", versionName(v.version)), " · ", v.form.map(f => forms[f] || f.replaceAll("_", " ")).join(", "));
         if (v.route.length) line.append(" · from ", arabic(v.route.join(" عن ")));
         if (v.carriers.length) line.append(" · carried by ", arabic(v.carriers.join("، ")));
         if (v.wording) line.append(" · ", arabic(v.wording));
@@ -272,8 +274,8 @@ function ilal(target, [cases], definition, key) {
       }
       for (const ruling of item.rulings.filter(r => r.dispute === id)) {
         const line = el("p", `${nameOf(ruling.critic || ruling.by)} ${decisions[ruling.outcome] || "commented on the dispute"}`);
-        if (ruling.preferred.length) line.append(" ", ruling.preferred.join(", "));
-        if (ruling.rejected.length) line.append(ruling.outcome === "reject" ? " " : " and rejected ", ruling.rejected.join(", "));
+        if (ruling.preferred.length) line.append(ruling.outcome === "both" ? " · " : " ", ruling.preferred.map(versionName).join(", "));
+        if (ruling.rejected.length) line.append(ruling.outcome === "reject" ? " " : " and rejected ", ruling.rejected.map(versionName).join(", "));
         line.append(".");
         target.append(line);
         if (ruling.words.length) target.append(list(ruling.words.map(arabic), "The critic’s words"));
@@ -294,18 +296,19 @@ function climb(target, [samples]) {
       }
       target.append(el("p", `Jointly identified versions · Prophetic side ${r.raised.length}, stopped side ${r.stopped.length} ${[...new Set(r.stopped)].join(", ")}.`));
     } else {
-      const search = r.up ? `a Prophetic twin of a ${r.level || "stopped"} record` : "a Companion or Successor twin of a Prophetic record";
-      target.append(el("p", `The readers looked for ${search}. Both identified ${found[r.joint]}${r.stops.length ? " (" + r.stops.join(", ") + ")" : ""}.`));
+      const level = {companion: "Companion", successor: "Successor"}[r.level] || "stopped";
+      const search = r.up ? `a Prophetic twin of a ${level} record` : "a Companion or Successor twin of a Prophetic record";
+      target.append(el("p", `The readers looked for ${search}. ${r.joint === "no" ? "There was no jointly identified twin" : "Both identified " + found[r.joint]}${r.stops.length ? " (" + r.stops.join(", ") + ")" : ""}.`));
       if (r.either !== r.joint) target.append(el("p", `At least one reader identified ${found[r.either]}.`));
     }
-    target.append(el("p", r.same ? "Both readers agreed on all the comparisons." : "The readers did not agree on every comparison."));
+    target.append(el("p", r.same ? "The readers chose the same matches for every candidate." : "The readers did not choose the same matches for every candidate."));
   }
 }
 function lists(target, [entries]) {
   for (const e of entries) {
     target.append(el("h3", `${e.list === "kattani" ? "al-Kattānī" : "al-Suyūṭī"} · entry ${e.entry}`), arabic(e.wording));
-    target.append(el("p", e.author_count ? `The author lists ${e.author_count} companions.` : "No separate companion count recorded."));
-    if (e.suyuti_count) target.append(el("p", `Count attributed to al-Suyūṭī · ${e.suyuti_count}.`));
+    target.append(el("p", e.author_count ? `Numbered companions in this entry · ${e.author_count}.` : "No separate companion count recorded."));
+    if (e.suyuti_count && e.list === "kattani") target.append(el("p", `Count attributed to al-Suyūṭī · ${e.suyuti_count}.`));
     const measure = (unit, all, trusted, people) => el("p", all == null ? `${unit} · no matched bundle.` :
       `${unit} · ${people} companions, ${all} independent lines, ${trusted} with trustworthy narrators only.`);
     target.append(measure("Wording", e.wording_all, e.wording_thiqa, e.wording_companions),
@@ -320,7 +323,14 @@ const comparisons = {
 function studies(target, [cases]) {
   for (const [slug, data] of Object.entries(cases)) {
     const line = el("p");
-    const counts = Object.entries(data.counts || {}).map(([label, n]) => `${n} ${label.replaceAll("_", " ")}`);
+    const counts = Object.entries(data.counts || {}).map(([label, n]) => {
+      const [kind, result] = label.split("/");
+      const subject = {hub: "leading branch", partial: "partial link", branch: "branch", wording: "wording",
+        independent: "independent route", context: "context", date: "date", place: "place"}[kind] || kind;
+      const outcome = {open: "left open", present: "found", observed: "observed", unseen: "unseen",
+        agree: "matched", different: "differed", bound: "bounded by a book date", residence: "residence only"}[result];
+      return outcome ? `${subject} · ${n} ${outcome}` : `${n} ${kind.replaceAll("_", " ")}`;
+    });
     line.append(link(`${root}cases/${slug}/`, data.title || data), " · ", comparisons[slug] || counts.join(", "));
     target.append(line);
   }
@@ -334,7 +344,7 @@ function dated(target, [dates]) {
     const row = body.insertRow();
     for (const value of [year, all, trusted, a == null ? "Unchanged" : `${a} / ${t}`]) row.insertCell().textContent = value;
   }
-  target.append(el("p", "The date check removes links ruled out by the recorded dates."), table);
+  target.append(el("p", "The date check sets a chain aside if the dates leave no year for a hearing from age five and al-Mizzī does not list the pair."), table);
 }
 
 export function renderSection(target, rows, definition, key, cid) {

@@ -160,6 +160,7 @@ def entries(out, declared_buckets):
         yield f"reports/{file.name}", file
     for file in sorted((paths.REPORTS_DIR / "ilal").glob("*.json")):
         yield "ilal/" + file.name, file
+    yield "site/theme_routes.jsonl", paths.CONFIG_DIR / "theme_routes.jsonl"
     yield "cases/borrowing.json", paths.REPORTS_DIR / "cases/borrowing.json"
     yield "lists/confirmed.csv", paths.ROOT / "lists/confirmed.csv"
     yield "lists/candidates.csv", paths.ROOT / "lists/candidates.csv"

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block head %}<script type=module src="{{ root }}assets/evidence.js"></script>{% endblock %}
+{% block content %}
+<article class=narrator data-dataset-page=narrator data-rawi="{{ person.id }}">
+<header class=person-head><p class=crumb><a href="{{ root }}browse/#narrators">Narrators</a> / {{ person.id }}</p>
+<h1 dir=rtl lang=ar>{{ person.name }}</h1></header>
+<section id=rating class=page-section><h2>Rating</h2>
+{% if level %}<p>Level {{ level.n }} of 12 in the source · {{ level.badge }}. {{ level.meaning }}</p>
+{% else %}<p>No level recorded.</p>{% endif %}</section>
+<section id=role class=page-section><h2>His place in transmission</h2>
+<p>He appears on a route in {{ person.groups|length }} {{ 'theme' if person.groups|length == 1 else 'themes' }} by meaning. No route through him was placed in a saying by wording.</p>
+<ul class=inline-links>{% for gid in person.groups %}<li><a href="{{ root }}reports/{{ gid }}/">Theme {{ gid }}</a></li>{% endfor %}</ul></section>
+<section id=critics class=page-section><h2>What the critics said</h2>
+{% for author, quote in person.quotes %}<blockquote lang=ar dir=rtl>{{ quote }} <cite>— {{ author }}</cite></blockquote>{% else %}<p>No critic’s remarks recorded in the source.</p>{% endfor %}</section>
+{% include 'sections.html' %}</article>
+{% endblock %}

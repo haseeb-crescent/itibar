@@ -415,3 +415,6 @@ td.n { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; 
 .files li small { display: block }
 .simple-heading + .prose { margin-top: 1.5rem }
 [data-sections] h3 { margin-top: 1.4rem }
+.case-tree { margin: 1.5rem 0 }
+.case-tree img { max-width: 100%; max-height: 36rem; display: block }
+.case-tree figcaption { margin-top: .5rem }

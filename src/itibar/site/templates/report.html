@@ -6,7 +6,7 @@
 <header class="report-head">
   <p class="crumb"><a href="{{ root }}search/">{{ 'Sayings' if report.cluster_key else 'Reports' }}</a> / {{ 'Saying' if report.cluster_key else 'Report' }} {{ report.group_id }}{% if gold_cases %} <span class="tag">A classical example</span>{% endif %}</p>
   {% if report.parent %}
-  <p><a href="{{ root }}reports/{{ report.theme }}/">Theme {{ report.theme }}</a> · {{ report.kappa_all or 0 }} independent lines in wording · {{ report.parent.kappa_all or 0 }} in meaning · {{ report.parent.kappa_thiqa_up or 0 }} in meaning with trustworthy narrators · {{ report.parent.unplaced }} unplaced chains in the theme</p>
+  <p><a href="{{ root }}reports/{{ report.theme }}/">Theme {{ report.theme }}</a> · {{ report.parent.kappa_all or 0 }} independent lines in meaning · {{ report.parent.kappa_thiqa_up or 0 }} with trustworthy narrators · {{ report.parent.unplaced }} unplaced chains in the theme</p>
   {% endif %}
   {% if summary_ref %}<p class=meta>{{ reference(summary_ref.no_inbook, summary_ref.standard) }}</p>{% endif %}
   {% if title_en %}
@@ -47,7 +47,8 @@
 </header>
 
 <section id="glance" class="glance">
-  <h2>At a glance</h2>
+  <h2>At a glance{% if report.cluster_key %} · this wording{% endif %}</h2>
+  {% if report.cluster_key and not report.kappa_all %}<p>{{ report.kappa_all or 0 }} independent lines in wording.</p>{% endif %}
   {% if glance.tiles and not lazy %}
   <dl class="tiles">
     {% for tile in glance.tiles %}<div><dt><a href="{{ tile.href }}">{{ tile.label }}</a></dt><dd>{{ number(tile.n) }}</dd></div>{% endfor %}

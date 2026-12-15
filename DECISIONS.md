@@ -3455,3 +3455,9 @@ entries once per directory and only on their carriers in wording. Standard book
 queries use all exact D249 crosswalk citations. Issue no redirect for ambiguity.
 Keep published study selections as version and chain IDs and coded comparisons.
 Source the four questions’ answers verbatim from the reports and check them at build time.
+
+**D261 · 2026-12-15.** Preserve the 306 previous narrator addresses that have
+a theme route and no placed saying route. Rebuild the navigation index with
+`python -m itibar.site.theme_routes`. Use the theme graph for these links,
+keep the source ratings and Arabic quotations, and attach the usual identity
+section when the narrator has one. Never assign a route to a saying by default.
