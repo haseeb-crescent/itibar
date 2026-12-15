@@ -417,6 +417,13 @@ translate-status:
 translate:
 	$(UV) run --extra translate python -m itibar.translate api $(if $(FIXTURE),--fixture,)
 
+.PHONY: translate-sayings review-sayings
+translate-sayings:
+	$(PY) -m itibar.translate api --backend go
+
+review-sayings:
+	$(PY) -m itibar.translate review-sayings
+
 ## make translate-sample / translate-checks: the second pass on 200 random items (translations/checks.parquet)
 translate-sample:
 	$(PY) -m itibar.translate sample --n 200 --out $(or $(OUT),translations/check-sample.jsonl)

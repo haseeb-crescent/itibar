@@ -53,7 +53,7 @@ function fulltext(target, { representative, book, machine, human }) {
   parallel.append(quote);
   if (machine) {
     const english = el("div", "", "en-text");
-    english.append(paragraph(machine.en), paragraph("Machine translation", "provenance"));
+    english.append(paragraph(machine.en), paragraph(machine.model ? `Machine translation · ${machine.model}` : "Machine translation", "provenance"));
     parallel.append(english);
   }
   target.append(parallel);
