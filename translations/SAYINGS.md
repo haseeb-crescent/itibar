@@ -14,7 +14,7 @@ the reader. The Go commands do not modify the research outputs.
    translation agent denies all tools. Every `opencode run --format json`
    session is checked against `opencode export` for provider and model.
    Both models use the same prompt, glossary and source rows. Allow up
-   to three concurrent turns per model and group at most 50 openings or
+   to 12 DeepSeek and six Ember turns at a time. Group at most 50 openings or
    20 texts per turn, splitting long batches at 12,000 Arabic characters.
    Completed batches survive interruption in the ignored work directory
    `.ci-out/saying-english`. A served model mismatch or access request

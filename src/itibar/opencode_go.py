@@ -14,6 +14,7 @@ PRIMARY = "deepseek-v4.1-flash"
 SECOND = "muse-ember-1.1-free"
 ROUTES = (PRIMARY, SECOND)
 PROVIDER = "opencode-go"
+WORKERS = {PRIMARY: 12, SECOND: 6}
 
 
 def cli(*args, cwd=None, prompt=None):
@@ -109,7 +110,12 @@ def request(model, kind, batch, stop, cwd):
                 continue
             raise RuntimeError(f"{model}: OpenCode failed, status {call.returncode}, sessions {sessions}")
         session, = sessions
-        print(model, session, flush=True)
+        for message in exports[0]["messages"]:
+            info = message["info"]
+            if info["role"] == "assistant":
+                tokens = info.get("tokens", {})
+                print(model, session, kind, len(batch), "input", tokens.get("input"), "output", tokens.get("output"),
+                      "reasoning", tokens.get("reasoning"), "catalog_cost", info.get("cost"), flush=True)
         return parse(exports[0], model, batch)
 
 
@@ -218,8 +224,9 @@ def collect(todo, directory):
         finally:
             db.close()
 
-    with ThreadPoolExecutor(max_workers=6) as executor:
-        futures = [executor.submit(worker, model) for _ in range(3) for model in ROUTES]
+    with ThreadPoolExecutor(max_workers=sum(WORKERS.values())) as executor:
+        futures = [executor.submit(worker, model) for i in range(max(WORKERS.values()))
+                   for model in ROUTES if i < WORKERS[model]]
         for future in futures:
             future.result()
     if any(not q.empty() for q in queues.values()):
