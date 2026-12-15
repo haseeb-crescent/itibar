@@ -77,3 +77,41 @@ def test_resumable_import(tmp_path, monkeypatch):
     assert [corpus.en("text", "", s)["model"] for s in "أبجد"] == [
         go.PRIMARY, go.SECOND, review.REFEREE, go.PRIMARY]
     assert corpus.en("text", "", "آخر") is None
+
+
+def test_referee_cache_and_model_guard(tmp_path, monkeypatch):
+    from pathlib import Path
+    import subprocess
+
+    calls = []
+
+    def run(cmd, **kwargs):
+        assert "OPENCODE_API_KEY" not in kwargs["env"]
+        assert "model_reasoning_effort=low" in cmd
+        calls.append(cmd)
+        result = dict(key="abc", choice="deepseek", en="", reason="faithful", unsure="")
+        Path(cmd[cmd.index("-o") + 1]).write_text(json.dumps({"items": [result]}))
+        model = review.REFEREE if len(calls) == 1 else "other"
+        return subprocess.CompletedProcess(cmd, 0, stderr="model: " + model)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    batch = [dict(key="abc", source="نص", deepseek="text", ember="a text")]
+    for _ in range(2):
+        assert review.referee("text", batch, tmp_path)[0]["choice"] == "deepseek"
+    assert len(calls) == 1
+    with pytest.raises(RuntimeError, match="model mismatch"):
+        review.referee("opening", batch, tmp_path)
+
+
+def test_stale_source_never_shown(tmp_path):
+    k = tr.sha("أ")
+    tr.write("saying_text", {k: dict(key=k, source_sha=k, source="ب", en="Stale")}, tmp_path)
+    assert tr.load(tmp_path)["saying_text"] == {}
+
+
+def test_hard_fact_variants():
+    from itibar.saying_agreement import numbers, names
+    assert numbers("two thousand three hundred and five") == numbers("2,305")
+    assert names("ʿAbd Allāh b. ʿUmar") == names("Abdullah ibn Umar")
+    assert names("Zaynab bt. ʿAlī") == names("Zaynab bint Ali")
+    assert names("ʿAlī b. ʿUmar") != names("ʿUmar b. ʿAlī")

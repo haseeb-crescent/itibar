@@ -26,22 +26,25 @@ God Allah Him Me Us""".split())
 def numbers(text):
     tokens = re.findall(r"\d+(?:\.\d+)?(?:st|nd|rd|th)?|[a-z]+|[.,;]", re.sub(r"(?<=\d),(?=\d{3}\b)", "", text.lower()))
     values = []
-    n = None
+    n, total = None, 0
     for i, word in enumerate(tokens + ["."]):
         if word in NUMBERS:
             value = NUMBERS[word]
             if n is not None and not (n >= 100 or n >= 20 and n % 10 == 0 and value < 10):
-                values.append(n)
-                n = None
+                values.append(total + n)
+                n, total = None, 0
             n = (n or 0) + value
-        elif word in ("hundred", "thousand", "million"):
-            n = (n or 1) * {"hundred": 100, "thousand": 1000, "million": 1000000}[word]
-        elif word == "and" and n and n >= 100 and i + 1 < len(tokens) and tokens[i + 1] in NUMBERS:
+        elif word == "hundred":
+            n = (n or 1) * 100
+        elif word in ("thousand", "million"):
+            total += (n or 1) * (1000 if word == "thousand" else 1000000)
+            n = None
+        elif word == "and" and (total or (n or 0) >= 100) and i + 1 < len(tokens) and tokens[i + 1] in NUMBERS:
             continue
         else:
-            if n is not None:
-                values.append(n)
-                n = None
+            if total or n is not None:
+                values.append(total + (n or 0))
+                n, total = None, 0
             if word in OTHER:
                 values.append(OTHER[word])
             elif word[0].isdigit():
@@ -54,12 +57,15 @@ def names(text):
     plain = re.sub(r"\b(?:b\.|bin\b|ibn\b)", "Ibn", plain)
     plain = re.sub(r"[’']s\b", "", plain)
     plain = re.sub(r"[ʿʾ‘’']", "", plain)
-    result = set()
+    plain = re.sub(r"\b(?:bt\.|bint\b)", "Bint", plain)
+    plain = re.sub(r"\bAbd\s+Allah\b", "Abdullah", plain)
+    plain = re.sub(r"\bAl-", "al-", plain)
+    result = []
     for word in re.findall(r"\b[A-Z][a-zA-Z]+\b", plain):
         if word in COMMON or word.lower() in NUMBERS or word.lower() in OTHER:
             continue
         word = word.lower().replace("ai", "ay").replace("ou", "u").replace("ee", "i").replace("oo", "u")
-        result.add(re.sub("ah$", "a", re.sub(r"([aeiou])\1", r"\1", word)))
+        result.append(re.sub("ah$", "a", re.sub(r"([aeiou])\1", r"\1", word)))
     return result
 
 

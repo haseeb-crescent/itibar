@@ -1,6 +1,7 @@
 """Adjudicate the union once, then import only complete, current pairs."""
 import json
 import os
+import re
 import subprocess
 from functools import cache
 from collections import Counter
@@ -43,10 +44,16 @@ def referee(kind, batch, work):
         schema = work / "schema.json"
         schema.write_text(json.dumps(SCHEMA))
         env = {k: v for k, v in os.environ.items() if k != "OPENCODE_API_KEY"}
-        subprocess.run(["codex", "exec", "-m", REFEREE, "-c", "model_reasoning_effort=low",
-                        "--ephemeral", "--sandbox", "read-only", "--output-schema", str(schema.resolve()),
-                        "-o", str(temp.resolve()), "-"], input=prompt, text=True, check=True, env=env,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with TemporaryDirectory() as cwd:
+            call = subprocess.run(
+                ["codex", "exec", "-m", REFEREE, "-c", "model_reasoning_effort=low",
+                 "--ignore-user-config", "--skip-git-repo-check", "--ephemeral", "--sandbox", "read-only",
+                 "--output-schema", str(schema.resolve()), "-o", str(temp.resolve()), "-"],
+                input=prompt, text=True, cwd=cwd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        reported = re.search(r"(?m)^model:\s*(\S+)", call.stderr)
+        if reported and reported[1] != REFEREE:
+            raise RuntimeError(f"Referee model mismatch: requested {REFEREE}, served {reported[1]}")
+        call.check_returncode()
     result = json.loads((dest if dest.exists() else temp).read_text())["items"]
     for item, decision in zip(batch, result, strict=True):
         if (item["key"] != decision["key"] or decision["choice"] not in ("deepseek", "ember", "fixed")
