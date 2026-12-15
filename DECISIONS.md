@@ -3339,7 +3339,8 @@ improve over dropping either end by ≥.025. Maximize sum of score − .60,
 free gaps. Keep only increasing Muslim citation positions (longest
 increasing subsequence), flag missing numbers. Control passages are tests,
 never forced matches. Return the first link of a range, retain all rows.
-**D249 · 2026-12-14.** Use the frozen D134 saying for claims about wording and
+
+**D250 · 2026-12-14.** Use the frozen D134 saying for claims about wording and
 D136’s companion report for a particular line. Keep the original filenames for
 themes, including κ and number class in meaning and the editor’s recorded grade.
 Use PR 27’s `cluster_inputs` and the same `analyse_group` builder at both new
@@ -3348,21 +3349,21 @@ The words alone define the clusters. Splitting tends to undercount routes, so
 quote the saying as a working floor and the theme as a ceiling. False merges
 remain possible. D123 and the dated PR 27 node variant have different thresholds.
 
-**D250 · 2026-12-14.** Apply D85 within each unit. The lowest recorded chain
+**D251 · 2026-12-14.** Apply D85 within each unit. The lowest recorded chain
 code is a reconstruction, with ties going to the smallest sanad id. Keep v1
 and v2 receipts. A mutābaʿa requires the same saying and companion. A shāhid
 normally comes from a different companion within the saying. The group sensitivity
 also admits a different named companion elsewhere in the theme. Never borrow a
 mutābaʿa across sayings. A standalone R analysis describes its own lines only.
 
-**D251 · 2026-12-14.** Score tafarrud, absolute gharīb, al-Tirmidhī’s classes and
+**D252 · 2026-12-14.** Score tafarrud, absolute gharīb, al-Tirmidhī’s classes and
 al-Bayhaqī’s Ṣaḥīḥ attributions on C. Relative gharīb requires a unique R.
 Ambiguous or absent placements remain unscored at the narrower level. Preserve
 the chain test of shart and the theme, sibling and topic searches of «وفي الباب».
 For wording entries repeat the list matching rule against version texts and
 require a match in the confirmed theme. Meaning entries stay with the theme or pool.
 
-**D252 · 2026-12-14.** The ʿilal comparison is post hoc. Keep the registered
+**D253 · 2026-12-14.** The ʿilal comparison is post hoc. Keep the registered
 scores and labels. Use the linked cluster’s C links, partial links, paths and
 texts for T1 and T4. Count pivot activity in distinct sayings. Attach T3’s
 chapter flags to sayings from their parent’s topic leaves, the only chapter
@@ -3370,14 +3371,14 @@ assignment available. Pair T5(b) by saying and pivot. Apply the replication
 phrase rule within clusters before checking names, branches and dates.
 Keep theme-only cases separate. Preserve T2 carriers, label agreement and T6 sites.
 
-**D253 · 2026-12-14.** Pin gold by saying and, where specified, companion.
+**D254 · 2026-12-14.** Pin gold by saying and, where specified, companion.
 Keep the historical network assertions as additional theme controls. Where a
 classical count covers a meaning, retain its theme check beside the saying
 measurement. Freeze only corpus membership for fixture gold because a sample
 changes text frequencies. Sanad 9756 has no unit assignment. Use 9754 from
 the same Muslim record for the al-Aʿmash test, through Yaḥyā b. Yaḥyā.
 
-**D254 · 2026-12-14.** Preserve theme URLs. List sayings largest first and
+**D255 · 2026-12-14.** Preserve theme URLs. List sayings largest first and
 serve a lone saying at both URLs. Search, browse, reader evidence and dataset
 indices follow the saying. Select the modal opening by distinct member record,
 breaking ties by Arabic string. Use only a fresh exact-opening translation or
@@ -3385,10 +3386,22 @@ a HadeethEnc match to this cluster under D101. List missing openings separately.
 Show the best chain’s version beginning at seg_start and label source numbers
 “hadith-kg no.”. Keep the public revision pinned for the later site release.
 
-**D255 · 2026-12-14.** Keep D224’s 250 MB allowance for the original URLs.
+**D256 · 2026-12-14.** Keep D224’s 250 MB allowance for the original URLs.
 Allow 5,500 bytes per additional canonical saying URL, capped at 250 MB extra,
 for the opening, grade, summary and theme navigation. Keep the 24 KiB limit
 for each reader shell. Theme directories follow the static HTML limit.
 List themes even if no version was placed. Sort a theme’s sayings by distinct
 member records and break ties by URL. Publish a separate saying index with
 the theme and saying counts side by side at the next release.
+
+**D257 · 2026-12-15.** Post hoc, superseding the list rule in D252. Keep theme
+confirmation fixed. For a wording entry take every C in its confirmed groups
+with at least one supporting version (the matcher's IDF-weighted containment
+≥ support_min, 0.80). No theme pseudo-text, shortlist, score or margin gate.
+A split can leave just one version in a saying. Report the strongest carrier
+by κ all, breaking ties by support then smallest cluster key. Run analyse_group
+on the union of carrier chains once per distinct bundle. Count wording at ten
+on that union. With no carrier, record wording_unresolved regardless of theme κ.
+Otherwise use meaning_only when only the theme or pool reaches ten and below
+when neither does. Meaning entries use the theme or pool alone. Entries without
+a confirmed theme remain unmatched. Keep the old single-theme and auto results.

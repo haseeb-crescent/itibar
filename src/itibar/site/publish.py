@@ -42,7 +42,7 @@ REQUIRED = {
     "identity/teachers_students.parquet", "audit_external/link_comparisons.jsonl", "audit_external/impact.jsonl",
 }
 GRAIN = {
-    "sayings": ("Text cluster (C) or companion report (R)", "D249–D252"),
+    "sayings": ("Text cluster (C) or companion report (R)", "D250–D253"),
     "records": ("Meaning group", "D105, D107–D123"),
     "chains": ("Recorded chain", "D97–D105, D123"),
     "narrators": ("Narrator in the bundle census", "D97–D105"),
