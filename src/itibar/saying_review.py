@@ -1,5 +1,8 @@
 """Adjudicate the union once, then import only complete, current pairs."""
+import fcntl
 import json
+import sqlite3
+from concurrent.futures import ThreadPoolExecutor
 import os
 import re
 import subprocess
@@ -14,7 +17,7 @@ import pyarrow.parquet as pq
 
 from itibar import translate as tr
 from itibar.opencode_go import PRIMARY, SECOND
-from itibar.saying_agreement import compare, readings
+from itibar.saying_agreement import compare, hard_flags, readings
 from itibar.saying_english import KINDS, sources
 
 REFEREE = "gpt-6.3-astra"
@@ -41,10 +44,11 @@ def referee(kind, batch, work):
     dest = work / (tr.sha(REFEREE + prompt) + ".json")
     temp = dest.with_suffix(".tmp")
     if not dest.exists():
-        schema = work / "schema.json"
-        schema.write_text(json.dumps(SCHEMA))
+
         env = {k: v for k, v in os.environ.items() if k != "OPENCODE_API_KEY"}
         with TemporaryDirectory() as cwd:
+            schema = Path(cwd) / "schema.json"
+            schema.write_text(json.dumps(SCHEMA))
             call = subprocess.run(
                 ["codex", "exec", "-m", REFEREE, "-c", "model_reasoning_effort=low",
                  "--ignore-user-config", "--skip-git-repo-check", "--ephemeral", "--sandbox", "read-only",
@@ -64,17 +68,66 @@ def referee(kind, batch, work):
     return result
 
 
-def judge(rows, data, work):
-    decisions = {}
+def judge(rows, data, work, workers=6):
+    """A hard flag can be settled while the other pairs are still coming in.
+    Key verdicts by both readings so the final union never rechecks a pair.
+    """
+    with (work / "referee.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        db = sqlite3.connect(work / "verdicts.db")
+        try:
+            db.execute("CREATE TABLE IF NOT EXISTS verdicts (digest TEXT PRIMARY KEY, decision TEXT)")
+            return adjudicate(rows, data, work, db, workers)
+        finally:
+            db.close()
+
+
+def adjudicate(rows, data, work, db, workers):
+    decisions, digests, jobs = {}, {}, []
+    cache = dict(db.execute("SELECT digest,decision FROM verdicts"))
     for kind in KINDS:
-        keys = [r["key"] for r in rows if r["kind"] == kind and r["flags"]]
-        size = tr.CHUNK[kind]
-        for i in range(0, len(keys), size):
-            batch = [dict(key=k, source=data[PRIMARY, k]["source"], deepseek=data[PRIMARY, k]["en"],
-                          ember=data[SECOND, k]["en"]) for k in keys[i:i + size]]
-            for decision in referee(kind, batch, work):
-                decisions[decision["key"]] = decision
+        batch, chars = [], 0
+        for r in rows:
+            if r["kind"] != kind or not r["flags"]:
+                continue
+            k = r["key"]
+            item = dict(key=k, source=data[PRIMARY, k]["source"], deepseek=data[PRIMARY, k]["en"],
+                        ember=data[SECOND, k]["en"])
+            digest = tr.sha(REFEREE + instruction(kind) + json.dumps(item, ensure_ascii=False))
+            digests[k] = digest
+            if digest in cache:
+                decisions[k] = json.loads(cache[digest])
+                continue
+            length = sum(map(len, item.values()))
+            if batch and (len(batch) >= (40 if kind == "opening" else 16) or chars + length > 22000):
+                jobs.append((kind, batch))
+                batch, chars = [], 0
+            chars += length
+            batch.append(item)
+        if batch:
+            jobs.append((kind, batch))
+    print("Referee batches", len(jobs), "cached items", len(decisions), flush=True)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for start in range(0, len(jobs), workers):
+            futures = [pool.submit(referee, kind, batch, work) for kind, batch in jobs[start:start + workers]]
+            for future in futures:
+                with db:
+                    for decision in future.result():
+                        key = decision["key"]
+                        db.execute("INSERT INTO verdicts VALUES (?,?)", (digests[key], json.dumps(decision)))
+                        decisions[key] = decision
     return decisions
+
+
+def early(work, root=tr.DIR, workers=6):
+    """Review hard flags on validated pairs without estimating the E5 cutoff."""
+    todo, _ = sources(root=root)
+    data = readings(todo, work, partial=True)
+    rows = [dict(kind=kind, key=k, flags=hard_flags(data[PRIMARY, k]["en"], data[SECOND, k]["en"]))
+            for kind, entries in todo.items() for k in sorted(entries)
+            if (PRIMARY, k) in data and (SECOND, k) in data]
+    decisions = judge(rows, data, work, workers)
+    return {"pairs": len(rows), "hard_flags": len(decisions)}
 
 
 def store(rows, data, decisions, root):

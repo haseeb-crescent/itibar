@@ -96,7 +96,7 @@ def screen(pairs, scores):
     return rows
 
 
-def readings(todo, work):
+def readings(todo, work, partial=False):
     db = connect(work)
     result = {}
     try:
@@ -111,7 +111,7 @@ def readings(todo, work):
                             source=entries[digest][0], producer="cli:opencode-go", model=served, prompt_sha=prompt)
     finally:
         db.close()
-    if len(result) != 2 * sum(map(len, todo.values())):
+    if not partial and len(result) != 2 * sum(map(len, todo.values())):
         raise ValueError("Both complete Go readings are required before comparison")
     return result
 

@@ -183,20 +183,33 @@ def collect(todo, directory):
     for model in ROUTES:
         folders[model] = configure(directory, model)
         jobs = queues[model] = Queue()
+        schedule = []
         for kind, work in todo.items():
             prompt = tr.prompt_sha(kind)
             done = {r[0] for r in db.execute("SELECT digest FROM readings WHERE model=? AND kind=? AND prompt=?",
                                             (model, kind, prompt))}
             pending = [(k, v) for k, v in work.items() if k not in done]
             print(model, kind, len(pending), "pending", flush=True)
-            for batch in batches(pending, kind):
-                jobs.put((kind, prompt, batch))
+            chunks = [(kind, prompt, batch) for batch in batches(pending, kind)]
+            # Exercise both prompt kinds early, before committing the whole
+            # queue to one kind. No change to the per-source decisions.
+            schedule[:0] = chunks[:3]
+            schedule.extend(chunks[3:])
+        for job in schedule:
+            jobs.put(job)
     db.close()
 
-    def worker(model):
+    def worker(model, slot):
         db = connect(directory)
         try:
             while not stop.is_set() and not (directory / "pause").exists():
+                if queues[model].empty():
+                    return
+                settings = directory / "workers.json"
+                limits = json.loads(settings.read_text()) if settings.exists() else WORKERS
+                if slot >= limits.get(model, WORKERS[model]):
+                    stop.wait(5)
+                    continue
                 try:
                     kind, prompt, batch = queues[model].get_nowait()
                 except Empty:
@@ -224,9 +237,10 @@ def collect(todo, directory):
         finally:
             db.close()
 
-    with ThreadPoolExecutor(max_workers=sum(WORKERS.values())) as executor:
-        futures = [executor.submit(worker, model) for i in range(max(WORKERS.values()))
-                   for model in ROUTES if i < WORKERS[model]]
+    # Sleeping slots make it possible to tune the pool without abandoning
+    # any in-flight sessions. Apply settings between calls only.
+    with ThreadPoolExecutor(max_workers=80) as executor:
+        futures = [executor.submit(worker, model, i) for i in range(40) for model in ROUTES]
         for future in futures:
             future.result()
     if any(not q.empty() for q in queues.values()):

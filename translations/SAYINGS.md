@@ -16,10 +16,15 @@ the reader. The Go commands do not modify the research outputs.
    Both models use the same prompt, glossary and source rows. Allow up
    to 12 DeepSeek and six Ember turns at a time. Group at most 50 openings or
    20 texts per turn, splitting long batches at 12,000 Arabic characters.
+   The optional local workers.json in the work directory maps the two model
+   IDs to active turn limits. Changes take effect between calls.
    Completed batches survive interruption in the ignored work directory
    `.ci-out/saying-english`. A served model mismatch or access request
    stops collection. Resolve it before resuming.
-3. Run `make review-sayings` with Codex signed in and the climb v2 E5
+3. During collection, `uv run python -m itibar.translate review-sayings --early`
+   may adjudicate hard flags among completed pairs. Verdicts are cached by
+   both readings, the Arabic source, the referee model and the instructions.
+   Run `make review-sayings` with Codex signed in and the climb v2 E5
    model available locally. This requires a complete pair for every job.
    It runs E5 at nice 19 in a separate torch environment and caches
    referee batches by input hash. Name matching is a transliteration and

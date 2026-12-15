@@ -114,3 +114,20 @@ def test_hard_fact_variants():
     assert names("ʿAbd Allāh b. ʿUmar") == names("Abdullah ibn Umar")
     assert names("Zaynab bt. ʿAlī") == names("Zaynab bint Ali")
     assert names("ʿAlī b. ʿUmar") != names("ʿUmar b. ʿAlī")
+
+
+def test_early_review_is_not_repeated(tmp_path, monkeypatch):
+    data = {(model, key): dict(source="نص", en=model) for model in go.ROUTES for key in ("a", "b")}
+    calls = []
+
+    def fake(kind, batch, work):
+        calls.extend(row["key"] for row in batch)
+        return [dict(key=row["key"], choice="deepseek", en="", unsure="", reason="ok") for row in batch]
+
+    monkeypatch.setattr(review, "referee", fake)
+    rows = [dict(key="a", kind="text", flags=["numbers"]), dict(key="b", kind="text", flags=[])]
+    assert set(review.judge(rows, data, tmp_path)) == {"a"}
+    for r in rows:
+        r["flags"].append("meaning")
+    assert set(review.judge(rows, data, tmp_path)) == {"a", "b"}
+    assert calls == ["a", "b"]
