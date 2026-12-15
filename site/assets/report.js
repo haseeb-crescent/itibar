@@ -203,7 +203,7 @@ if (chains) {
     const item = el("li", "", "chain-row");
     item.id = `chain-${id}`;
     const head = el("p", "", "chain-head");
-    head.append(el("strong", bookName(book)), ` no. ${no ?? "—"} · `, chainAnchor(id));
+    head.append(el("strong", bookName(book)), ` hadith-kg no. ${no ?? "—"} · `, chainAnchor(id));
     if (collection.grades[grade]) {
       head.append(el("span", " · recorded in the dataset: ", "quiet"), arabic(collection.grades[grade]));
     }

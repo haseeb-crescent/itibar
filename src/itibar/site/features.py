@@ -54,6 +54,14 @@ def wording(release, source, writer):
     with duckdb.connect() as con:
         for alias, file in tables.items():
             con.read_parquet(str(release / (file + ".parquet"))).create_view(alias)
+        scoped = (release / "sayings/records.parquet").exists()
+        if scoped:
+            con.read_parquet(str(release / "sayings/records.parquet")).create_view("scopes")
+            con.execute("CREATE TEMP VIEW saying_keys AS SELECT cluster_id, cluster_key FROM scopes WHERE unit='C'")
+            for name in (["u", "reports", "entries"] if round2 else ["u"]):
+                con.execute(f"""CREATE TEMP TABLE scoped_{name} AS SELECT t.* REPLACE(cluster_key AS group_id)
+                    FROM {name} t JOIN saying_keys USING(cluster_id)""")
+                con.execute(f"CREATE OR REPLACE TEMP VIEW {name} AS SELECT * FROM scoped_{name}")
         summary = {}
         placements = defaultdict(list)
         if round2:
@@ -101,8 +109,12 @@ def wording(release, source, writer):
         groups = iter(groupby(sites, key=lambda row: row["group_id"]))
         current, reading_rows = next(groups, (None, ()))
         # This query uses a second connection because the large site result streams.
-        for record in read(release / "records.parquet", ["group_id", "n_chains", "kappa_all"]):
-            key = record["group_id"]
+        records = (read(release / "sayings/records.parquet", ["unit", "cluster_key", "n_chains", "kappa_all"])
+                   if scoped else read(release / "records.parquet", ["group_id", "n_chains", "kappa_all"]))
+        for record in records:
+            if scoped and record["unit"] != "C":
+                continue
+            key = record["cluster_key" if scoped else "group_id"]
             readings = []
             if key == current:
                 readings = list(reading_rows)
@@ -113,7 +125,8 @@ def wording(release, source, writer):
                 current, reading_rows = next(groups, (None, ()))
             if readings or key in summary:
                 writer.evidence("wording", key, {"record": record, "readings": readings,
-                                "fit": summary.get(key), "entries": placements.get(key, [])})
+                                "fit": summary.get(key), "entries": placements.get(key, [])},
+                                key_column="cluster_key" if scoped else "group_id")
 
 
 def identity(release, writer):

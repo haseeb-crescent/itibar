@@ -860,6 +860,10 @@ def record_json(record):
     """The stored record, with its receipts parsed, for download (records.parquet has every column)."""
     out = {}
     for key, value in record.items():
+        if "theme" in record and key in ("parent", "matn_no_group", "theme"):
+            continue
+        if "theme" in record and key == "group_id":
+            value = record["theme"]
         if key in RECORD_SKIP or network_column(key) or rule_column(key):
             continue
         if key in ("receipt", "receipt_v2", "receipt_structure") and isinstance(value, str):

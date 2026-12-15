@@ -77,7 +77,7 @@ def page_text_problems(name, parser):
         problems.append(f"{name}: verdict in the site's own words: {match.group(0)!r}")
     if name.startswith("reports/"):
         before = " ".join(parser.text[:parser.specialists_at])
-        if "κ" in before:
+        if "κ" in before and "theme-list" not in parser.anchors:
             problems.append(f"{name}: κ outside the specialists' section")
     return problems[:3]
 
@@ -118,6 +118,10 @@ def check(dest):
     problems = []
     pinned = "assets/dataset.json" in files
     budget = SHELL_SITE_LIMIT if pinned else SITE_LIMIT
+    if pinned:
+        # D256. Budget the additional canonical URLs separately from the D224 tree.
+        sayings = sum(bool(re.fullmatch(r"reports/\d+/\d+/index.html", name)) for name in html)
+        budget += min(250_000_000, 5_500 * sayings)
     if total >= budget:
         problems.append(f"Publish tree is {total:,} bytes, with a budget of {budget:,}")
     if pinned:
@@ -142,7 +146,7 @@ def check(dest):
         parser = PageLinks()
         parser.feed((dest / name).read_text(encoding="utf-8"))
         anchors[name] = parser.anchors
-        if pinned and name.startswith(("reports/", "narrators/")):
+        if pinned and name.startswith(("reports/", "narrators/")) and "theme-list" not in parser.anchors:
             dynamic[name] = parser.evidence
             if not parser.dataset_page or not parser.has_section_mount:
                 problems.append(f"{name}: missing dataset section mount")

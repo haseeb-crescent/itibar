@@ -51,6 +51,10 @@ def downloads(corpus, dest):
         columns = "* EXCLUDE (bucket)" if "bucket" in corpus.con.table(kind).columns else "*"
         recompress(corpus.con, f"SELECT {columns} FROM {kind}", target)
         files[kind] = target
+    for path in sorted((corpus.out / "sayings").glob("*.parquet")):
+        target = dest / ("sayings-" + path.name)
+        shutil.copyfile(path, target)
+        files[target.stem] = target
     ordered = [key for key in DOWNLOADS if key in files] + sorted(files.keys() - DOWNLOADS.keys())
     return [(files[key].name, f"{files[key].stat().st_size / 1_000_000:.2f} MB",
              DOWNLOADS.get(key, "Pipeline output")) for key in ordered]
@@ -109,10 +113,14 @@ def build(dest=DIST, *, source=paths.PARQUET_DIR, out=paths.OUT_DIR,
         staging.mkdir()
         shutil.copytree(ASSETS, staging / "assets")
         (staging / ".nojekyll").touch()
-        corpus = Corpus(source, out, reports, groups)
+        from itibar.site.sayings import SayingCorpus
+        units = (out / "sayings/records.parquet").is_file()
+        if publication:
+            publication.sayings = units
+        corpus = (SayingCorpus if units else Corpus)(source, out, reports, groups)
         try:
             catalog = corpus.catalog()
-            if not catalog or (groups and set(groups) - catalog.keys()):
+            if not units and (not catalog or (groups and set(groups) - catalog.keys())):
                 raise ValueError("The requested groups are missing from records.parquet")
             routes = corpus.routes()
             census = corpus.census() if groups is None else {}
@@ -123,7 +131,9 @@ def build(dest=DIST, *, source=paths.PARQUET_DIR, out=paths.OUT_DIR,
             ranks = {gid: n for n, gid in enumerate(sorted(catalog, key=lambda g: (-(catalog[g]["n_chains"] or 0), g)))}
             topics = corpus.top_topics()
             variants = corpus.variant_openings()
-            for lo in sorted({gid // 1000 * 1000 for gid in catalog}):
+            if units:
+                pages.themes(corpus, catalog)
+            for lo in sorted({gid // 1000 * 1000 for gid in (corpus.urls if units else catalog)}):
                 for row, nodes, edges, references, representative, chains in corpus.batch(lo, lo + 999):
                     pages.report(corpus, row, nodes, edges, references, representative, chains, routes)
                     gid = row["group_id"]

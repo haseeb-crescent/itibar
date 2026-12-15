@@ -100,6 +100,8 @@ class Corpus:
         """)
         if "receipt_structure" not in self.con.table("reports").columns:
             raise ValueError("The records predate structural receipts. Run make bundles again.")
+        self.con.execute("CREATE TEMP VIEW members AS SELECT * FROM hadiths")
+        self.con.execute("CREATE TEMP VIEW selected_topics AS SELECT * FROM selection")
         self.books = {row["id"]: row for row in query(self.con, """
             SELECT id, name, author_no, author_name, author_death_year, tasnif_no FROM books ORDER BY id
         """)}
@@ -156,7 +158,7 @@ class Corpus:
     def book_reports(self):
         """Each book's reports in the order of their first hadith number there: book -> [(number, group)]."""
         rows = query(self.con, """
-            SELECT h.book_id, h.group_id, min(h.no_inbook) AS number FROM hadiths h JOIN selection USING (group_id)
+            SELECT h.book_id, h.group_id, min(h.no_inbook) AS number FROM members h JOIN selection USING (group_id)
             GROUP BY 1, 2 ORDER BY 1, 3 NULLS LAST, 2
         """)
         out = defaultdict(list)
@@ -172,7 +174,7 @@ class Corpus:
         nodes = query(self.con, "SELECT id, name, level, parent_id, lft, rgt FROM topics WHERE level IN (1, 2) ORDER BY lft")
         members = grouped(query(self.con, """
             SELECT t.id AS topic, l.group_id FROM topics t JOIN topics l ON l.lft > t.lft AND l.rgt < t.rgt
-            JOIN selection s ON s.group_id = l.group_id
+            JOIN selected_topics s ON s.group_id = l.group_id
             WHERE t.level IN (1, 2) AND l.group_id IS NOT NULL GROUP BY ALL
         """), "topic")
         for node in nodes:
@@ -193,7 +195,7 @@ class Corpus:
     def variant_openings(self):
         """Each report's distinct openings as its books record them (hadiths.taraf_nass), for search."""
         rows = query(self.con, """
-            WITH v AS (SELECT h.group_id, h.taraf_nass, count(*) AS n FROM hadiths h JOIN selection USING (group_id)
+            WITH v AS (SELECT h.group_id, h.taraf_nass, count(*) AS n FROM members h JOIN selection USING (group_id)
                        WHERE h.taraf_nass IS NOT NULL AND h.taraf_nass <> '' GROUP BY 1, 2)
             SELECT group_id, list(taraf_nass ORDER BY n DESC, taraf_nass)[1:30] AS openings FROM v GROUP BY 1
         """)
@@ -237,7 +239,7 @@ class Corpus:
         """, window))
         refs = grouped(query(self.con, """
             SELECT DISTINCT h.group_id, h.book_id, h.no_inbook
-            FROM hadiths h JOIN selection USING (group_id)
+            FROM members h JOIN selection USING (group_id)
             WHERE h.group_id BETWEEN ? AND ? ORDER BY 1, 2, 3
         """, window))
         texts = self.representatives(lo, hi)
@@ -349,4 +351,7 @@ def receipts(record, representative):
          "data": {key: representative.get(key) for key in ("hadith_id", "sanad_id", "text_grade", "chain_grade")},
          "result": representative.get("hukum")},
     ]
+    if "cluster_id" in record:
+        steps["source"][0] = {"check": "Recorded chain grade", "rule": "Lowest recorded code in this saying (D85).",
+                              "data": {"sanad_id": record["best_sanad_recorded"]}, "result": record["recorded_grade"]}
     return steps

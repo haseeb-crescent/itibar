@@ -131,12 +131,12 @@ def facts(entry: dict, chains: list[Chain], corpus, con=None) -> dict:
     return out
 
 
-def check(entry: dict, con=None, corpus=None) -> tuple[list[str], dict]:
+def check(entry: dict, con=None, corpus=None, *, scoped_chains=None) -> tuple[list[str], dict]:
     """(failures, observed) for an entry's `network` expectations."""
     con = con or data.views()
     corpus = corpus or load.corpus(con)
     gid, exp = int(entry["group_id"]), entry["expect"]["network"]
-    chains = load.chains_by_group(con, [gid]).get(gid, [])
+    chains = scoped_chains if scoped_chains is not None else load.chains_by_group(con, [gid]).get(gid, [])
     got, F = facts(entry, chains, corpus, con), []
     if got["earliest"] != exp.get("earliest", got["earliest"]):
         F.append(f"earliest {got['earliest']} != {exp['earliest']}")
@@ -158,6 +158,9 @@ def check(entry: dict, con=None, corpus=None) -> tuple[list[str], dict]:
             F.append(f"through: {got['through']}")
     if "routes" in exp:
         rows, want = route_rows(entry, chains, corpus, con), pinned(entry["id"])
+        if scoped_chains is not None:
+            assigned = {c.sanad_id for c in chains}
+            want = [r for r in want if r["sanad_id"] in assigned]
         if rows != want:
             a, b = {tuple(r.values()) for r in rows}, {tuple(r.values()) for r in want}
             F.append(f"routes: {len(rows)} computed, {len(want)} pinned; computed only {sorted(a - b)[:3]}, "

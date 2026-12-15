@@ -1182,7 +1182,10 @@ def build() -> str:
 
 
 def main(argv: list[str] | None = None) -> None:
-    OUT.write_text(build(), encoding="utf-8")
+    from itibar.ilal.sayings import TITLE
+    existing = OUT.read_text() if OUT.exists() else ""
+    appendix = TITLE + existing.split(TITLE, 1)[1] if TITLE in existing else ""
+    OUT.write_text(build() + ("\n" + appendix if appendix else ""), encoding="utf-8")
     print(f"wrote {OUT}")
 
 

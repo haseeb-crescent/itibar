@@ -357,7 +357,10 @@ def score_gharib(v: pd.DataFrame, W: World, taf: pd.DataFrame) -> pd.DataFrame:
         res = {"claim_id": r.claim_id, "kappa_all": g.get("kappa_all"), "number_class": g.get("number_class"),
                "absolute_holds": (g.get("kappa_all") == 1) if g else None, "relative": None, "relative_holds": None}
         if r.family == "tirmidhi_verdict" and r.scope in ("min_hadha_al_wajh", "min_hadith") and not pd.isna(r.group_id):
-            gid = int(r.group_id)
+            gid = getattr(r, "report_id", int(r.group_id))
+            if pd.isna(gid):
+                rows.append(res)
+                continue
             hch = [c for c in W.chains(gid) if c[1] == int(r.hadith_id)]
             succ, _ = W.graph(gid)
             X = None
@@ -602,7 +605,7 @@ def result_text(row, kind: str) -> str:
     return "not scored"
 
 
-def write_results(v: pd.DataFrame, out: dict[str, pd.DataFrame]) -> None:
+def write_results(v: pd.DataFrame, out: dict[str, pd.DataFrame], target=None) -> None:
     """Fill out/verdicts.parquet `result` from the scores (the claim's own row in each scored table)."""
     nick = dict(data.views().sql("SELECT id, nickname FROM rawis").fetchall())
 
@@ -629,17 +632,81 @@ def write_results(v: pd.DataFrame, out: dict[str, pd.DataFrame]) -> None:
             res[int(cid)] = f"{int(found.sum())} of {len(x)} named companions found (group, siblings or topic)"
     v = v.copy()
     v["result"] = [res.get(int(c), "not scored") for c in v["claim_id"]]
-    v.to_parquet(verdicts.out_path(), index=False)
+    if target:
+        v["result"] = v["result"].str.replace("group", "saying")
+    v.to_parquet(target or verdicts.out_path(), index=False)
 
 
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
     if cmd in ("score", "all"):
         out = score()
+        if cmd == "all":
+            score_sayings()
         print({k: len(v) for k, v in out.items()})
     if cmd in ("report", "all"):
         from itibar import critics_report
         print(critics_report.write())
+
+
+class SayingWorld(World):
+    """Use PR 27's integer cluster keys inside the existing scorers. Restore source IDs on output."""
+    def __init__(self, v):
+        super().__init__()
+        base = paths.OUT_DIR / "sayings"
+        con = self.con
+        for name in ("records", "chains", "edges"):
+            con.read_parquet(str(base / f"{name}.parquet")).create_view("unit_" + name)
+        self.rec = con.sql("""SELECT cluster_key, derived_code_classical, derived_code_source,
+            code_source_template, recorded_grade AS matn_no_group, kappa_all, kappa_above_matruk,
+            kappa_saduq_up, kappa_thiqa_up, number_class, code_v2_ibn_hajar_classical,
+            code_v2_ibn_hajar_source, code_v2_ibn_al_salah_classical, code_v2_ibn_al_salah_source
+            FROM unit_records WHERE unit='C'""").df().set_index("cluster_key")
+        self.ch = con.sql("SELECT * FROM unit_chains WHERE unit='C'").df()
+        con.register("claims", v[["hadith_id"]].drop_duplicates())
+        self.keys = con.sql("""SELECT hadith_id, min(cluster_key) AS cluster_key, min(cluster_id) AS cluster_id,
+            CASE WHEN count(DISTINCT unit_id)=1 THEN min(unit_id) END AS report_id
+            FROM unit_chains JOIN claims USING(hadith_id) WHERE unit='R'
+            GROUP BY 1 HAVING count(DISTINCT cluster_key)=1""").df()
+        con.register("placed", self.keys)
+        con.execute("""CREATE TEMP TABLE needed AS
+            SELECT DISTINCT cluster_id AS uid FROM placed UNION SELECT report_id FROM placed""")
+        for key, sid, hid, bid, people in con.sql("""SELECT unit_id, sanad_id, hadith_id, book_id,
+            list(rawi_id ORDER BY pos) FROM unit_chains JOIN needed ON uid=unit_id
+            JOIN sanad_rawis USING(sanad_id) GROUP BY ALL ORDER BY sanad_id""").fetchall():
+            self._chains.setdefault(key, []).append((sid, hid, bid, people))
+        self.ids = dict(zip(self.keys.cluster_key, self.keys.cluster_id))
+        for key, u, w, on, cont in con.sql("""SELECT unit_id,u,v,on_path,continuity FROM unit_edges
+                JOIN needed ON uid=unit_id""").fetchall():
+            succ, contd = self._graph.setdefault(key, ({}, {}))
+            contd[u, w] = cont
+            if on:
+                succ.setdefault(u, []).append(w)
+
+    def load_graphs(self, gids):
+        pass  # Prefetched with the chains.
+
+    def graph(self, gid):
+        return self._graph.get(self.ids.get(gid, gid), ({}, {}))
+
+    def chains(self, gid):
+        return self._chains.get(self.ids.get(gid, gid), [])
+
+
+def score_sayings():
+    v = pd.read_parquet(verdicts.out_path())
+    world = SayingWorld(v)
+    claims = v.rename(columns={"group_id": "theme"}).merge(world.keys, on="hadith_id", how="left")
+    claims = claims.rename(columns={"cluster_key": "group_id"})
+    taf = score_tafarrud(claims, world)
+    results = {"tafarrud": taf, "gharib": score_gharib(claims, world, taf),
+               "words": score_words(claims, world), "attribution": score_attribution(claims, world)}
+    target = paths.OUT_DIR / "sayings"
+    write_results(v.merge(world.keys, on="hadith_id"), results, target / "verdicts.parquet")
+    for name, df in results.items():
+        df = df.drop(columns=["result"], errors="ignore")
+        df.drop(columns="group_id").rename(columns={"theme": "group_id"}).to_parquet(
+            paths.OUT_DIR / "sayings" / f"{name}.parquet", index=False)
 
 
 if __name__ == "__main__":

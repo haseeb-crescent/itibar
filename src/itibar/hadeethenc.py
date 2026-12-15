@@ -144,7 +144,7 @@ def match(items, hadith_tokens, idf, hadith_group, min_share=MIN_SHARE, min_marg
     return out
 
 
-def build(source=SOURCE, output=OUTPUT):
+def build(source=SOURCE, output=OUTPUT, *, sayings=False):
     import duckdb
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -156,10 +156,14 @@ def build(source=SOURCE, output=OUTPUT):
     con = duckdb.connect()
     con.execute(f"CREATE VIEW hadiths AS SELECT * FROM read_parquet('{paths.PARQUET_DIR / 'hadiths.parquet'}')")
     rows = con.execute("SELECT id, group_id, nass, matn_start, matn_end FROM hadiths WHERE group_id IS NOT NULL").fetchall()
+    if sayings:
+        rows = con.execute("""SELECT DISTINCT t.version_id, u.cluster_id, t.raw, NULL, NULL
+            FROM read_parquet(?) t JOIN read_parquet(?) u USING(version_id)""",
+            [str(paths.OUT_DIR / f"{name}.parquet") for name in ("texts", "units")]).fetchall()
     from itibar.matn import _matn
     hadith_tokens, hadith_group, df = {}, {}, defaultdict(int)
     for hid, gid, nass, start, end in rows:
-        tokens = set(lists.tokens(_matn(nass, start, end)))
+        tokens = set(lists.tokens(nass if sayings else _matn(nass, start, end)))
         hadith_tokens[hid], hadith_group[hid] = tokens, gid
         for token in tokens:
             df[token] += 1
@@ -174,7 +178,7 @@ def build(source=SOURCE, output=OUTPUT):
         if gid not in best or (share, -int(hid)) > (best[gid][1], -int(best[gid][0])):
             best[gid] = (hid, share, runner)
     table = pa.table({
-        "group_id": pa.array(sorted(best), pa.int64()),
+        ("cluster_id" if sayings else "group_id"): pa.array(sorted(best), pa.string() if sayings else pa.int64()),
         "hadeethenc_id": [best[g][0] for g in sorted(best)],
         "title": [by_id[best[g][0]]["title"] for g in sorted(best)],
         "text": [by_id[best[g][0]]["hadeeth"] for g in sorted(best)],

@@ -48,6 +48,8 @@ class Presentation:
         self.shells.append({"route": route, "title": title, "context": payload(context)})
 
     def evidence(self, name, key, value, key_column="group_id"):
+        if key_column == "group_id" and getattr(self, "sayings", False):
+            key_column = "cluster_key"
         if value is None:
             return
         if name not in self.writers:
