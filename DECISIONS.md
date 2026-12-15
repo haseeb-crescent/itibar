@@ -3405,3 +3405,17 @@ on that union. With no carrier, record wording_unresolved regardless of theme κ
 Otherwise use meaning_only when only the theme or pool reaches ten and below
 when neither does. Meaning entries use the theme or pool alone. Entries without
 a confirmed theme remain unmatched. Keep the old single-theme and auto results.
+
+**D258 · 2026-12-15.** Before collecting the saying translations, compare
+DeepSeek V4.1 Flash 1214 and Muse Ember 1.1 Free on new distinct Arabic
+sources only. Reuse exact hashes first, preferring the same kind and giving
+openings priority for new duplicates across kinds. Within each kind flag
+the lowest 5% (round up, break ties by source SHA) of cosine similarities
+from climb v2 multilingual E5 large, query prefix on both sides, averaging
+normalized windows for long texts. Also flag differences in normalized
+proper names (fold diacritics, patronymics and spelling variants), number
+multisets including written numbers, presence of negation, or word counts
+where the shorter is below two thirds of the longer. Count overlapping
+reasons separately. Send the union once to gpt-6.3-astra at low effort,
+in place of the sample check. Keep DeepSeek elsewhere. Preserve both
+readings and record the choice, corrections and uncertainties.
