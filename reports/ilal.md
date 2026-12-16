@@ -573,12 +573,55 @@ This is the closest the data come to asking whether the critics knew something b
 
 ## Reproduction note
 
-### Site release check · 15 December 2026
+### Deterministic release build · 16 December 2026
+
+Two independent runs of the linker and mapper at
+`b5c8996050700fd74bc255a64d31a6e5437ee072` used the same source files with
+`PYTHONHASHSEED=1` and `271828`. Both Parquet files passed a byte comparison
+(`cmp`). The SHA-256 values were identical across runs.
+
+| File | Rows | SHA-256 |
+|---|---:|---|
+| links.parquet | 23,694 | `8981f6f9bcb890fdaf1dc803deb12b98d675b962982c249c2a3598247bb2e6b5` |
+| version_chains.parquet | 984,630 | `e137c8ae04d7d7fe80ceea5093134140c2d42f05306447239703c4910a374c66` |
+
+Equal inverse document frequencies now sort by word. Equal candidate weights,
+companion counts and version overlaps sort by ID. The mapper sums word
+weights in a fixed order. It preserves ties between disputed versions and
+uses the lowest tied version ID for the accompanying relation.
+
+All 23,694 keys (label set and case ID) survive. Compared with the published
+links, 651 rows differ (218 final, 223 Claude, 210 Codex). There are 447
+cluster changes, 193 candidate-count changes and 15 companion changes, with
+overlap. Compared with the working copy, 195 rows differ. Compared with
+the 15 December preview, 199 differ (186 candidate counts and 13 companions).
+No selected version, theme, confidence, link score or split changed.
+
+Joining the mappings on label set, case, dispute, source and chain ID found
+2,169 additional rows against 15 December and no dropped rows. All additions
+are supplemental chains at exactly 0.5, the inclusive text threshold.
+
+We reran T1–T6 once on the verified pair. Across all three label sets,
+no prediction score changed in either half from 15 December. Some T2 and T3
+estimates moved. Against the registered
+tables, only S in final held-out T4(b) moves, from *not met* to *unclear*.
+The rerun recovers 15 of 107 phrases (14.0%, 95% interval 6.1–23.9%),
+against 6.8% for the placebo. The registered result was 17 of 107 (15.9%).
+**The cause of the drop from 15.9% to 14.0% remains unknown.** The previous
+links and mapping also gave 14.0% on the current inputs. In the separate
+post hoc test by wording, the result is 10 of 80 (12.5%).
+
+The [source record](../config/release_sources.json) covers both files and
+the test outputs. The [cell comparisons](ilal/rebuild.json) ending in
+`_to_deterministic` compare the registered and 15 December results with this
+build. The earlier comparisons below describe the 15 December build.
+
+### Earlier site release check · 15 December 2026
 
 The [committed tables](ilal/tests/) preserve the registered results. The release keeps them
-under `ilal/registered/` and carries the current rerun under `ilal/tests/`. The
+under `ilal/registered/` and carries the 16 December rerun under `ilal/tests/`. The
 [changed cells](ilal/rebuild.json) give before and after values by JSON path for T1–T6,
-excluding elapsed times. Each comparison ends at the same fresh run. The original
+excluding elapsed times. The original comparisons end at the 15 December run. The original
 predictions above have not been rescored in place.
 
 | File | Producer evidence | SHA-256 prefix | Rows |

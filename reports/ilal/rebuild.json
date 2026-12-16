@@ -4218,5 +4218,3153 @@
       0.18739495798319328,
       0.17983193277310927
     ]
+  },
+  "held_out/registered_to_deterministic": {
+    "/sets/claude/T1/base/below_among_near/hi": [
+      0.8500510204081632,
+      0.8504078197433711
+    ],
+    "/sets/claude/T1/base/below_among_near/lo": [
+      0.7654613977999193,
+      0.7661971830985915
+    ],
+    "/sets/claude/T1/base/below_among_near/n": [
+      382,
+      383
+    ],
+    "/sets/claude/T1/base/below_among_near/point": [
+      0.8089005235602095,
+      0.8093994778067886
+    ],
+    "/sets/claude/T1/base/by_work/ibn_abi_hatim/above": [
+      0.017777777777777778,
+      0.01775147928994083
+    ],
+    "/sets/claude/T1/base/by_work/ibn_abi_hatim/below": [
+      0.08296296296296296,
+      0.08284023668639054
+    ],
+    "/sets/claude/T1/base/by_work/ibn_abi_hatim/elsewhere": [
+      0.05037037037037037,
+      0.05029585798816568
+    ],
+    "/sets/claude/T1/base/by_work/ibn_abi_hatim/exact": [
+      0.08296296296296296,
+      0.08284023668639054
+    ],
+    "/sets/claude/T1/base/by_work/ibn_abi_hatim/n": [
+      675,
+      676
+    ],
+    "/sets/claude/T1/base/by_work/ibn_abi_hatim/one_off_student": [
+      0.02962962962962963,
+      0.03106508875739645
+    ],
+    "/sets/claude/T1/base/by_work/ibn_abi_hatim/one_off_teacher": [
+      0.022222222222222223,
+      0.022189349112426034
+    ],
+    "/sets/claude/T1/base/by_work/ibn_abi_hatim/partial": [
+      0.7140740740740741,
+      0.7130177514792899
+    ],
+    "/sets/claude/T1/base/exact_or_partial/hi": [
+      0.837914788206755,
+      0.8379146497958452
+    ],
+    "/sets/claude/T1/base/exact_or_partial/lo": [
+      0.804769109805147,
+      0.8044959128065395
+    ],
+    "/sets/claude/T1/base/exact_or_partial/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T1/base/exact_or_partial/point": [
+      0.822354590049054,
+      0.8220665499124343
+    ],
+    "/sets/claude/T1/base/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T1/base/no_common_link": [
+      351,
+      350
+    ],
+    "/sets/claude/T1/base/shares/above/lo": [
+      0.007336388348624045,
+      0.007333768771699368
+    ],
+    "/sets/claude/T1/base/shares/above/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T1/base/shares/above/point": [
+      0.011212333566923615,
+      0.011208406304728547
+    ],
+    "/sets/claude/T1/base/shares/below/hi": [
+      0.09534645723503028,
+      0.09531100812666772
+    ],
+    "/sets/claude/T1/base/shares/below/lo": [
+      0.0724129257182509,
+      0.07236368013109176
+    ],
+    "/sets/claude/T1/base/shares/below/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T1/base/shares/below/point": [
+      0.08339173090399439,
+      0.08336252189141856
+    ],
+    "/sets/claude/T1/base/shares/elsewhere/hi": [
+      0.052651694850544606,
+      0.052650383325069515
+    ],
+    "/sets/claude/T1/base/shares/elsewhere/lo": [
+      0.035161642067464666,
+      0.035144113336590135
+    ],
+    "/sets/claude/T1/base/shares/elsewhere/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T1/base/shares/elsewhere/point": [
+      0.04379817799579538,
+      0.043782837127845885
+    ],
+    "/sets/claude/T1/base/shares/exact/hi": [
+      0.08075783693852338,
+      0.08075570498690891
+    ],
+    "/sets/claude/T1/base/shares/exact/lo": [
+      0.05811557476620455,
+      0.05808864371456039
+    ],
+    "/sets/claude/T1/base/shares/exact/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T1/base/shares/exact/point": [
+      0.06902592852137351,
+      0.06900175131348511
+    ],
+    "/sets/claude/T1/base/shares/one_off_student/hi": [
+      0.03138612232362232,
+      0.03175015460729746
+    ],
+    "/sets/claude/T1/base/shares/one_off_student/lo": [
+      0.019208462782630966,
+      0.019568697564135703
+    ],
+    "/sets/claude/T1/base/shares/one_off_student/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T1/base/shares/one_off_student/point": [
+      0.024877365101611773,
+      0.025218914185639228
+    ],
+    "/sets/claude/T1/base/shares/one_off_teacher/hi": [
+      0.01949756280464942,
+      0.019490254872563718
+    ],
+    "/sets/claude/T1/base/shares/one_off_teacher/lo": [
+      0.009747766940220863,
+      0.00974437148217636
+    ],
+    "/sets/claude/T1/base/shares/one_off_teacher/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T1/base/shares/one_off_teacher/point": [
+      0.014365802382620883,
+      0.01436077057793345
+    ],
+    "/sets/claude/T1/base/shares/partial/hi": [
+      0.7714457110786573,
+      0.771428821441072
+    ],
+    "/sets/claude/T1/base/shares/partial/lo": [
+      0.7340267051081638,
+      0.7336147421931736
+    ],
+    "/sets/claude/T1/base/shares/partial/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T1/base/shares/partial/point": [
+      0.7533286615276804,
+      0.7530647985989493
+    ],
+    "/sets/claude/T1/full/below_among_near/hi": [
+      0.8364508447160317,
+      0.8372120841215089
+    ],
+    "/sets/claude/T1/full/below_among_near/lo": [
+      0.7526034954896906,
+      0.7532117487842624
+    ],
+    "/sets/claude/T1/full/below_among_near/n": [
+      402,
+      403
+    ],
+    "/sets/claude/T1/full/below_among_near/point": [
+      0.7935323383084577,
+      0.794044665012407
+    ],
+    "/sets/claude/T1/full/by_work/ibn_abi_hatim/above": [
+      0.02130681818181818,
+      0.02127659574468085
+    ],
+    "/sets/claude/T1/full/by_work/ibn_abi_hatim/below": [
+      0.08238636363636363,
+      0.08226950354609928
+    ],
+    "/sets/claude/T1/full/by_work/ibn_abi_hatim/elsewhere": [
+      0.05113636363636364,
+      0.05106382978723404
+    ],
+    "/sets/claude/T1/full/by_work/ibn_abi_hatim/exact": [
+      0.08948863636363637,
+      0.08936170212765958
+    ],
+    "/sets/claude/T1/full/by_work/ibn_abi_hatim/n": [
+      704,
+      705
+    ],
+    "/sets/claude/T1/full/by_work/ibn_abi_hatim/one_off_student": [
+      0.028409090909090908,
+      0.029787234042553193
+    ],
+    "/sets/claude/T1/full/by_work/ibn_abi_hatim/one_off_teacher": [
+      0.024147727272727272,
+      0.024113475177304965
+    ],
+    "/sets/claude/T1/full/by_work/ibn_abi_hatim/partial": [
+      0.703125,
+      0.7021276595744681
+    ],
+    "/sets/claude/T1/full/exact_or_partial/hi": [
+      0.8329988253132498,
+      0.8327196410847724
+    ],
+    "/sets/claude/T1/full/exact_or_partial/lo": [
+      0.8029246848950258,
+      0.802710151887418
+    ],
+    "/sets/claude/T1/full/exact_or_partial/n": [
+      2924,
+      2925
+    ],
+    "/sets/claude/T1/full/exact_or_partial/point": [
+      0.8187414500683995,
+      0.8184615384615385
+    ],
+    "/sets/claude/T1/full/n": [
+      2924,
+      2925
+    ],
+    "/sets/claude/T1/full/no_common_link": [
+      281,
+      280
+    ],
+    "/sets/claude/T1/full/shares/above/hi": [
+      0.017966644781154166,
+      0.01796648631204284
+    ],
+    "/sets/claude/T1/full/shares/above/lo": [
+      0.008881198751708277,
+      0.008881058461025982
+    ],
+    "/sets/claude/T1/full/shares/above/n": [
+      2924,
+      2925
+    ],
+    "/sets/claude/T1/full/shares/above/point": [
+      0.012995896032831737,
+      0.012991452991452991
+    ],
+    "/sets/claude/T1/full/shares/below/hi": [
+      0.09454112137720863,
+      0.09451044680243202
+    ],
+    "/sets/claude/T1/full/shares/below/lo": [
+      0.07354405756173767,
+      0.07354344338355721
+    ],
+    "/sets/claude/T1/full/shares/below/n": [
+      2924,
+      2925
+    ],
+    "/sets/claude/T1/full/shares/below/point": [
+      0.08378932968536251,
+      0.08376068376068375
+    ],
+    "/sets/claude/T1/full/shares/elsewhere/hi": [
+      0.0514980886893385,
+      0.05149675237850666
+    ],
+    "/sets/claude/T1/full/shares/elsewhere/lo": [
+      0.035974181204310444,
+      0.0359738776209963
+    ],
+    "/sets/claude/T1/full/shares/elsewhere/n": [
+      2924,
+      2925
+    ],
+    "/sets/claude/T1/full/shares/elsewhere/point": [
+      0.04377564979480164,
+      0.04376068376068376
+    ],
+    "/sets/claude/T1/full/shares/exact/hi": [
+      0.08289991188439066,
+      0.08287176930209862
+    ],
+    "/sets/claude/T1/full/shares/exact/lo": [
+      0.06200007820262761,
+      0.06198004088535651
+    ],
+    "/sets/claude/T1/full/shares/exact/n": [
+      2924,
+      2925
+    ],
+    "/sets/claude/T1/full/shares/exact/point": [
+      0.07216142270861833,
+      0.07213675213675214
+    ],
+    "/sets/claude/T1/full/shares/one_off_student/hi": [
+      0.031855816816840826,
+      0.03205354214496556
+    ],
+    "/sets/claude/T1/full/shares/one_off_student/lo": [
+      0.019856277749867618,
+      0.019884724881497895
+    ],
+    "/sets/claude/T1/full/shares/one_off_student/n": [
+      2924,
+      2925
+    ],
+    "/sets/claude/T1/full/shares/one_off_student/point": [
+      0.0253077975376197,
+      0.02564102564102564
+    ],
+    "/sets/claude/T1/full/shares/one_off_teacher/lo": [
+      0.010839028830657195,
+      0.010838762336384507
+    ],
+    "/sets/claude/T1/full/shares/one_off_teacher/n": [
+      2924,
+      2925
+    ],
+    "/sets/claude/T1/full/shares/one_off_teacher/point": [
+      0.015389876880984952,
+      0.015384615384615385
+    ],
+    "/sets/claude/T1/full/shares/partial/hi": [
+      0.7638399826107246,
+      0.7633012855801535
+    ],
+    "/sets/claude/T1/full/shares/partial/lo": [
+      0.7284838366606562,
+      0.7281134863908441
+    ],
+    "/sets/claude/T1/full/shares/partial/n": [
+      2924,
+      2925
+    ],
+    "/sets/claude/T1/full/shares/partial/point": [
+      0.7465800273597811,
+      0.7463247863247863
+    ],
+    "/sets/claude/T1/predictions/0/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T1/predictions/1/n": [
+      382,
+      383
+    ],
+    "/sets/claude/T1/predictions/2/n": [
+      2854,
+      2855
+    ],
+    "/sets/claude/T2/model/coef/city": [
+      0.01955732229939117,
+      0.01969236195385129
+    ],
+    "/sets/claude/T2/model/coef/connected": [
+      0.009175364578879554,
+      0.002691695458422697
+    ],
+    "/sets/claude/T2/model/coef/disconnected": [
+      1.176646470600385,
+      1.185940795442161
+    ],
+    "/sets/claude/T2/model/coef/extra_narrator": [
+      0.4068199566617671,
+      0.3985903005834975
+    ],
+    "/sets/claude/T2/model/coef/grade": [
+      0.2937649004867989,
+      0.2913483783417729
+    ],
+    "/sets/claude/T2/model/coef/lines": [
+      0.746712585182238,
+      0.7613486287304848
+    ],
+    "/sets/claude/T2/model/coef/raised": [
+      -0.3502713198466297,
+      -0.3428586965451362
+    ],
+    "/sets/claude/T2/model/coef/special": [
+      3.009305813892627,
+      3.0054399314787705
+    ],
+    "/sets/claude/T2/model/coef/stopped_companion": [
+      1.9775845437570947,
+      1.9539626091794722
+    ],
+    "/sets/claude/T2/model/coef/stopped_successor": [
+      0.9786897269259626,
+      0.9709313921849931
+    ],
+    "/sets/claude/T2/model/coef/trodden": [
+      -0.8074310969013091,
+      -0.8419077996471263
+    ],
+    "/sets/claude/T2/model/cv_accuracy": [
+      0.7719398188723342,
+      0.7719384052849321
+    ],
+    "/sets/claude/T2/model/folds/0": [
+      0.8021472392638037,
+      0.8052147239263804
+    ],
+    "/sets/claude/T2/model/folds/1": [
+      0.7730061349693251,
+      0.7699386503067485
+    ],
+    "/sets/claude/T2/model/folds/2": [
+      0.7607361963190185,
+      0.7653374233128835
+    ],
+    "/sets/claude/T2/model/folds/3": [
+      0.783410138248848,
+      0.7818740399385561
+    ],
+    "/sets/claude/T2/model/folds/4": [
+      0.7403993855606759,
+      0.7373271889400922
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/hi": [
+      0.7539080699128913,
+      0.7558907499048344
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/lo": [
+      0.6542265177870048,
+      0.6593886462882096
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/n": [
+      410,
+      449
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/point": [
+      0.7024390243902439,
+      0.7060133630289532
+    ],
+    "/sets/claude/T2/residual/hi": [
+      0.2695521814956366,
+      0.268855471561327
+    ],
+    "/sets/claude/T2/residual/lo": [
+      0.23044236467169765,
+      0.22956300027734702
+    ],
+    "/sets/claude/T2/residual/point": [
+      0.2501534683855126,
+      0.24953959484346225
+    ],
+    "/sets/claude/T3/variants/extra/A/hi": [
+      0.6001615611303139,
+      0.5996744500108334
+    ],
+    "/sets/claude/T3/variants/extra/A/lo": [
+      0.5202761646429157,
+      0.5200336398141931
+    ],
+    "/sets/claude/T3/variants/extra/A/n": [
+      1036,
+      1038
+    ],
+    "/sets/claude/T3/variants/extra/A/point": [
+      0.5598194130925508,
+      0.5593525179856115
+    ],
+    "/sets/claude/T3/variants/extra/E/hi": [
+      0.6010355171037349,
+      0.6009656516979136
+    ],
+    "/sets/claude/T3/variants/extra/E/lo": [
+      0.5423634536998994,
+      0.5422713243454691
+    ],
+    "/sets/claude/T3/variants/extra/E/n": [
+      1036,
+      1038
+    ],
+    "/sets/claude/T3/variants/extra/E/point": [
+      0.5712114505182575,
+      0.5709822934034163
+    ],
+    "/sets/claude/T3/variants/extra/agree_majority/hi": [
+      0.856790776822168,
+      0.8566312851192567
+    ],
+    "/sets/claude/T3/variants/extra/agree_majority/lo": [
+      0.7950073587840939,
+      0.7945722086302875
+    ],
+    "/sets/claude/T3/variants/extra/agree_majority/n": [
+      495,
+      497
+    ],
+    "/sets/claude/T3/variants/extra/agree_majority/point": [
+      0.8289473684210527,
+      0.8277972027972028
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/hi": [
+      0.01860270029926943,
+      0.018239419159193162
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/lo": [
+      -0.02625448077813586,
+      -0.026019313380155767
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/n": [
+      1036,
+      1038
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/point": [
+      -0.002786636304470075,
+      -0.0030591983118969674
+    ],
+    "/sets/claude/T3/variants/extra/excess/hi": [
+      0.020055563392222434,
+      0.019146302922965236
+    ],
+    "/sets/claude/T3/variants/extra/excess/lo": [
+      -0.042019899896159084,
+      -0.04277460100872018
+    ],
+    "/sets/claude/T3/variants/extra/excess/point": [
+      -0.010088764723504898,
+      -0.010888102110094201
+    ],
+    "/sets/claude/T3/variants/extra/n": [
+      1036,
+      1038
+    ],
+    "/sets/claude/T3/variants/extra/n_majority": [
+      495,
+      497
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/hi": [
+      -0.006033762009182412,
+      -0.005596458579200183
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/lo": [
+      -0.04376050908131793,
+      -0.042608673450754246
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/n": [
+      1036,
+      1038
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/point": [
+      -0.025081461919400482,
+      -0.024296752585338435
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/hi": [
+      0.001558242297084296,
+      0.0011781882757311147
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/lo": [
+      -0.07304182565743407,
+      -0.07304018548115461
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/point": [
+      -0.03517022664290538,
+      -0.03518485469543264
+    ],
+    "/sets/claude/T4/b/above_placebo/hi": [
+      0.09131340579710144,
+      0.05652915019762845
+    ],
+    "/sets/claude/T4/b/above_placebo/lo": [
+      -0.05556666666666666,
+      -0.07917613636363638
+    ],
+    "/sets/claude/T4/b/above_placebo/point": [
+      0.00851063829787234,
+      -0.019148936170212762
+    ],
+    "/sets/claude/T4/b/hit/hi": [
+      0.1490171137835337,
+      0.11363636363636363
+    ],
+    "/sets/claude/T4/b/hit/point": [
+      0.06382978723404255,
+      0.0425531914893617
+    ],
+    "/sets/claude/T4/b/placebo/hi": [
+      0.08695652173913042,
+      0.1
+    ],
+    "/sets/claude/T4/b/placebo/lo": [
+      0.025580158337456707,
+      0.02886666666666667
+    ],
+    "/sets/claude/T4/b/placebo/point": [
+      0.05531914893617022,
+      0.061702127659574474
+    ],
+    "/sets/claude/T4/c/above_placebo/hi": [
+      0.2042852998065764,
+      0.22353208556149734
+    ],
+    "/sets/claude/T4/c/above_placebo/lo": [
+      -0.014610906862745096,
+      0.006246811224489786
+    ],
+    "/sets/claude/T4/c/above_placebo/point": [
+      0.09803921568627451,
+      0.11960784313725488
+    ],
+    "/sets/claude/T4/c/placebo/hi": [
+      0.26666666666666666,
+      0.242013829787234
+    ],
+    "/sets/claude/T4/c/placebo/lo": [
+      0.1321309523809524,
+      0.11525023984649825
+    ],
+    "/sets/claude/T4/c/placebo/point": [
+      0.196078431372549,
+      0.17450980392156865
+    ],
+    "/sets/codex/T2/model/coef/city": [
+      -0.06051131184478423,
+      -0.062308118265331544
+    ],
+    "/sets/codex/T2/model/coef/connected": [
+      -0.040858706779029565,
+      -0.03951005080552412
+    ],
+    "/sets/codex/T2/model/coef/disconnected": [
+      0.9692229815519491,
+      0.9788454331406965
+    ],
+    "/sets/codex/T2/model/coef/extra_narrator": [
+      0.7777612907400161,
+      0.7761593936053884
+    ],
+    "/sets/codex/T2/model/coef/grade": [
+      0.26745156051417424,
+      0.2664083652317533
+    ],
+    "/sets/codex/T2/model/coef/lines": [
+      0.6031550930897974,
+      0.6172552588410362
+    ],
+    "/sets/codex/T2/model/coef/raised": [
+      -0.04898077398873185,
+      -0.055364071849921585
+    ],
+    "/sets/codex/T2/model/coef/special": [
+      3.9335484013449933,
+      3.9042097760511156
+    ],
+    "/sets/codex/T2/model/coef/stopped_companion": [
+      2.29956820804209,
+      2.2876087844515025
+    ],
+    "/sets/codex/T2/model/coef/stopped_successor": [
+      1.6544780164667376,
+      1.639479304897965
+    ],
+    "/sets/codex/T2/model/coef/trodden": [
+      -0.7734472969012444,
+      -0.7904258566480045
+    ],
+    "/sets/codex/T2/model/cv_accuracy": [
+      0.7653125,
+      0.7665624999999999
+    ],
+    "/sets/codex/T2/model/folds/0": [
+      0.7640625,
+      0.765625
+    ],
+    "/sets/codex/T2/model/folds/1": [
+      0.7828125,
+      0.7859375
+    ],
+    "/sets/codex/T2/model/folds/2": [
+      0.784375,
+      0.7859375
+    ],
+    "/sets/codex/T2/model/folds/3": [
+      0.753125,
+      0.7515625
+    ],
+    "/sets/codex/T2/model/folds/4": [
+      0.7421875,
+      0.74375
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/hi": [
+      0.7485894588960392,
+      0.7349537360579208
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/lo": [
+      0.63505640540264,
+      0.6292776099433492
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/n": [
+      370,
+      418
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/point": [
+      0.6945945945945946,
+      0.6866028708133971
+    ],
+    "/sets/codex/T2/residual/hi": [
+      0.3049925486378274,
+      0.30369160258773326
+    ],
+    "/sets/codex/T2/residual/lo": [
+      0.2655233420848035,
+      0.2645674528171257
+    ],
+    "/sets/codex/T2/residual/point": [
+      0.28375,
+      0.2825
+    ],
+    "/sets/codex/T3/variants/extra/A/hi": [
+      0.5830047071380847,
+      0.5822450953828995
+    ],
+    "/sets/codex/T3/variants/extra/A/lo": [
+      0.49391535074400245,
+      0.4946016094643125
+    ],
+    "/sets/codex/T3/variants/extra/A/n": [
+      998,
+      1000
+    ],
+    "/sets/codex/T3/variants/extra/A/point": [
+      0.5381145692377086,
+      0.5379434216434665
+    ],
+    "/sets/codex/T3/variants/extra/E/hi": [
+      0.5924482906683972,
+      0.5917578373540398
+    ],
+    "/sets/codex/T3/variants/extra/E/lo": [
+      0.5262707052151587,
+      0.5264000120718031
+    ],
+    "/sets/codex/T3/variants/extra/E/n": [
+      998,
+      1000
+    ],
+    "/sets/codex/T3/variants/extra/E/point": [
+      0.5588637934128693,
+      0.5583250646094388
+    ],
+    "/sets/codex/T3/variants/extra/agree_majority/hi": [
+      0.8597947955476362,
+      0.8598108721509464
+    ],
+    "/sets/codex/T3/variants/extra/agree_majority/lo": [
+      0.7868086598872419,
+      0.786851554936532
+    ],
+    "/sets/codex/T3/variants/extra/agree_majority/n": [
+      438,
+      439
+    ],
+    "/sets/codex/T3/variants/extra/agree_majority/point": [
+      0.8234758871701547,
+      0.8237965485921889
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/hi": [
+      0.009272403664139487,
+      0.009461599452013138
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/lo": [
+      -0.034738381780843194,
+      -0.034146930727760205
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/n": [
+      998,
+      1000
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/point": [
+      -0.013086993676388508,
+      -0.01275381853140647
+    ],
+    "/sets/codex/T3/variants/extra/excess/hi": [
+      0.007175585544612063,
+      0.007514494047233972
+    ],
+    "/sets/codex/T3/variants/extra/excess/lo": [
+      -0.048952826012698084,
+      -0.048630217195803224
+    ],
+    "/sets/codex/T3/variants/extra/excess/n": [
+      331,
+      332
+    ],
+    "/sets/codex/T3/variants/extra/excess/point": [
+      -0.019414748129850834,
+      -0.019536455538331762
+    ],
+    "/sets/codex/T3/variants/extra/n": [
+      998,
+      1000
+    ],
+    "/sets/codex/T3/variants/extra/n_against": [
+      331,
+      332
+    ],
+    "/sets/codex/T3/variants/extra/n_majority": [
+      438,
+      439
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/hi": [
+      -0.003606159514994688,
+      -0.0037224313962466956
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/lo": [
+      -0.04047368830984523,
+      -0.04034465808665508
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/n": [
+      998,
+      1000
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/point": [
+      -0.022331664947936813,
+      -0.022546239913489946
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/hi": [
+      -0.0063008820334016745,
+      -0.005242897226819316
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/lo": [
+      -0.07943149968701277,
+      -0.07968413967117288
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/n": [
+      331,
+      332
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/point": [
+      -0.04174641307778765,
+      -0.04208269545182171
+    ],
+    "/sets/codex/T4/b/above_placebo/hi": [
+      0.18827079107505065,
+      0.17928076837167747
+    ],
+    "/sets/codex/T4/b/above_placebo/lo": [
+      0.04019117647058824,
+      0.03190091958168049
+    ],
+    "/sets/codex/T4/b/above_placebo/point": [
+      0.11574074074074074,
+      0.10648148148148151
+    ],
+    "/sets/codex/T4/b/hit/hi": [
+      0.25005081300813004,
+      0.24108630952380952
+    ],
+    "/sets/codex/T4/b/hit/lo": [
+      0.09900990099009901,
+      0.0908886158886159
+    ],
+    "/sets/codex/T4/b/hit/point": [
+      0.17592592592592593,
+      0.16666666666666666
+    ],
+    "/sets/codex/T4/b/placebo/hi": [
+      0.0973153599143698,
+      0.09618119266055043
+    ],
+    "/sets/codex/T4/b/placebo/lo": [
+      0.029785796434732614,
+      0.029238450008816797
+    ],
+    "/sets/codex/T4/c/above_placebo/hi": [
+      0.3650191441441441,
+      0.35833896396396414
+    ],
+    "/sets/codex/T4/c/above_placebo/lo": [
+      0.13456965412572888,
+      0.1316131498470948
+    ],
+    "/sets/codex/T4/c/above_placebo/point": [
+      0.24545454545454548,
+      0.24272727272727276
+    ],
+    "/sets/codex/T4/c/hit/hi": [
+      0.5151674641148325,
+      0.5049346226119636
+    ],
+    "/sets/codex/T4/c/hit/lo": [
+      0.29241423670668953,
+      0.2818181818181818
+    ],
+    "/sets/codex/T4/c/hit/point": [
+      0.4,
+      0.39090909090909093
+    ],
+    "/sets/codex/T4/c/placebo/hi": [
+      0.19814285714285707,
+      0.19245632424877707
+    ],
+    "/sets/codex/T4/c/placebo/lo": [
+      0.11486776859504132,
+      0.10892959622873541
+    ],
+    "/sets/codex/T4/c/placebo/point": [
+      0.15454545454545454,
+      0.14818181818181816
+    ],
+    "/sets/final/T2/model/coef/city": [
+      -0.07151589786720573,
+      -0.0726763065709897
+    ],
+    "/sets/final/T2/model/coef/connected": [
+      -0.3669009416037872,
+      -0.3759909641943836
+    ],
+    "/sets/final/T2/model/coef/disconnected": [
+      0.5524108431944632,
+      0.5538937435525474
+    ],
+    "/sets/final/T2/model/coef/extra_narrator": [
+      0.8023880581115491,
+      0.7994527181004079
+    ],
+    "/sets/final/T2/model/coef/grade": [
+      0.23193676859715767,
+      0.23221876003808317
+    ],
+    "/sets/final/T2/model/coef/lines": [
+      0.6503254347030073,
+      0.6657637573748435
+    ],
+    "/sets/final/T2/model/coef/raised": [
+      -0.29170020618065456,
+      -0.2918715384383298
+    ],
+    "/sets/final/T2/model/coef/special": [
+      3.446817716268063,
+      3.4211740757261917
+    ],
+    "/sets/final/T2/model/coef/stopped_companion": [
+      2.0619665108700147,
+      2.0466195323975853
+    ],
+    "/sets/final/T2/model/coef/stopped_successor": [
+      1.6355933564824559,
+      1.6291465926985287
+    ],
+    "/sets/final/T2/model/coef/trodden": [
+      -0.7579312216700705,
+      -0.7586459235514227
+    ],
+    "/sets/final/T2/model/cv_accuracy": [
+      0.7565665541140927,
+      0.7592846759898475
+    ],
+    "/sets/final/T2/model/folds/0": [
+      0.7647058823529411,
+      0.7677224736048266
+    ],
+    "/sets/final/T2/model/folds/1": [
+      0.7613293051359517,
+      0.7658610271903323
+    ],
+    "/sets/final/T2/model/folds/2": [
+      0.7477341389728097,
+      0.7522658610271903
+    ],
+    "/sets/final/T2/model/folds/4": [
+      0.7462235649546828,
+      0.7477341389728097
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/hi": [
+      0.7435325470289639,
+      0.7333453237410071
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/lo": [
+      0.6308829725510782,
+      0.6231884057971014
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/n": [
+      382,
+      429
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/point": [
+      0.6884816753926701,
+      0.6806526806526807
+    ],
+    "/sets/final/T2/residual/hi": [
+      0.309425541337502,
+      0.3078644535387945
+    ],
+    "/sets/final/T2/residual/lo": [
+      0.2678362064624018,
+      0.26664684677023937
+    ],
+    "/sets/final/T2/residual/point": [
+      0.28752642706131076,
+      0.28662035638779826
+    ],
+    "/sets/final/T3/variants/extra/A/hi": [
+      0.5949005024696454,
+      0.5942216278003387
+    ],
+    "/sets/final/T3/variants/extra/A/lo": [
+      0.5145003530990246,
+      0.5144875984793608
+    ],
+    "/sets/final/T3/variants/extra/A/n": [
+      1007,
+      1010
+    ],
+    "/sets/final/T3/variants/extra/A/point": [
+      0.555351401010565,
+      0.5548947849954254
+    ],
+    "/sets/final/T3/variants/extra/E/hi": [
+      0.6019596628055705,
+      0.6018633802341262
+    ],
+    "/sets/final/T3/variants/extra/E/lo": [
+      0.5439387523061773,
+      0.5438905303877064
+    ],
+    "/sets/final/T3/variants/extra/E/n": [
+      1007,
+      1010
+    ],
+    "/sets/final/T3/variants/extra/E/point": [
+      0.5723000563378137,
+      0.5722946530358232
+    ],
+    "/sets/final/T3/variants/extra/agree_majority/hi": [
+      0.8663517791935358,
+      0.8666038079857299
+    ],
+    "/sets/final/T3/variants/extra/agree_majority/lo": [
+      0.7936659857886572,
+      0.7942771923730122
+    ],
+    "/sets/final/T3/variants/extra/agree_majority/n": [
+      457,
+      458
+    ],
+    "/sets/final/T3/variants/extra/agree_majority/point": [
+      0.8331846565566459,
+      0.8334817453250223
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/hi": [
+      0.011000813996131861,
+      0.010390627660644422
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/lo": [
+      -0.03376773067119426,
+      -0.034512541635505316
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/n": [
+      1007,
+      1010
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/point": [
+      -0.010048523730915512,
+      -0.010528145037096048
+    ],
+    "/sets/final/T3/variants/extra/excess/hi": [
+      0.017763001888255046,
+      0.01759812315658218
+    ],
+    "/sets/final/T3/variants/extra/excess/lo": [
+      -0.0428305739275215,
+      -0.042821480792928655
+    ],
+    "/sets/final/T3/variants/extra/excess/point": [
+      -0.012395435115512051,
+      -0.012563850904278452
+    ],
+    "/sets/final/T3/variants/extra/n": [
+      1007,
+      1010
+    ],
+    "/sets/final/T3/variants/extra/n_majority": [
+      457,
+      458
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/hi": [
+      -0.007530584500580852,
+      -0.007666108220661528
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/lo": [
+      -0.0452804250630717,
+      -0.0454212979091254
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/n": [
+      1007,
+      1010
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/point": [
+      -0.02683595288547842,
+      -0.026979786892266107
+    ],
+    "/sets/final/T3/variants/extra/shift_against/hi": [
+      -0.0024273602888880783,
+      -0.0025393911860166346
+    ],
+    "/sets/final/T3/variants/extra/shift_against/lo": [
+      -0.07731000639537916,
+      -0.07739318707697557
+    ],
+    "/sets/final/T3/variants/extra/shift_against/point": [
+      -0.03923138800099047,
+      -0.03954363779654456
+    ],
+    "/sets/final/T4/b/above_placebo/hi": [
+      0.18674778761061947,
+      0.17504807692307692
+    ],
+    "/sets/final/T4/b/above_placebo/lo": [
+      0.005391629493571238,
+      -0.017937580142883307
+    ],
+    "/sets/final/T4/b/above_placebo/point": [
+      0.08878504672897196,
+      0.07196261682242992
+    ],
+    "/sets/final/T4/b/hit/hi": [
+      0.25247243705775874,
+      0.23854225866688317
+    ],
+    "/sets/final/T4/b/hit/lo": [
+      0.07607157506152584,
+      0.061224489795918366
+    ],
+    "/sets/final/T4/b/hit/point": [
+      0.1588785046728972,
+      0.14018691588785046
+    ],
+    "/sets/final/T4/b/placebo/hi": [
+      0.10522098214285713,
+      0.10289653361344538
+    ],
+    "/sets/final/T4/b/placebo/lo": [
+      0.04085700039888314,
+      0.03900000000000001
+    ],
+    "/sets/final/T4/b/placebo/point": [
+      0.07009345794392523,
+      0.06822429906542055
+    ],
+    "/sets/final/T4/c/above_placebo/hi": [
+      0.31566265527950305,
+      0.321062030075188
+    ],
+    "/sets/final/T4/c/above_placebo/lo": [
+      0.112621359223301,
+      0.12861797924297924
+    ],
+    "/sets/final/T4/c/above_placebo/point": [
+      0.2073394495412844,
+      0.21651376146788992
+    ],
+    "/sets/final/T4/c/placebo/hi": [
+      0.2186274509803921,
+      0.20619447923692066
+    ],
+    "/sets/final/T4/c/placebo/lo": [
+      0.12276330376940132,
+      0.11517646563342318
+    ],
+    "/sets/final/T4/c/placebo/point": [
+      0.1688073394495413,
+      0.15963302752293576
+    ],
+    "/sets/final/T4/predictions/1/score": [
+      "not met",
+      "unclear"
+    ]
+  },
+  "held_out/phase1_to_deterministic": {
+    "/sets/claude/T2/model/coef/city": [
+      0.019636087077231638,
+      0.01969236195385129
+    ],
+    "/sets/claude/T2/model/coef/connected": [
+      0.0028640546094619414,
+      0.002691695458422697
+    ],
+    "/sets/claude/T2/model/coef/disconnected": [
+      1.1853658524007191,
+      1.185940795442161
+    ],
+    "/sets/claude/T2/model/coef/extra_narrator": [
+      0.3987147973373049,
+      0.3985903005834975
+    ],
+    "/sets/claude/T2/model/coef/grade": [
+      0.2917354405204972,
+      0.2913483783417729
+    ],
+    "/sets/claude/T2/model/coef/lines": [
+      0.7631477709204174,
+      0.7613486287304848
+    ],
+    "/sets/claude/T2/model/coef/raised": [
+      -0.34427005891920537,
+      -0.3428586965451362
+    ],
+    "/sets/claude/T2/model/coef/special": [
+      3.0002255633897956,
+      3.0054399314787705
+    ],
+    "/sets/claude/T2/model/coef/stopped_companion": [
+      1.9539579683051633,
+      1.9539626091794722
+    ],
+    "/sets/claude/T2/model/coef/stopped_successor": [
+      0.9662125224884986,
+      0.9709313921849931
+    ],
+    "/sets/claude/T2/model/coef/trodden": [
+      -0.851807447244147,
+      -0.8419077996471263
+    ],
+    "/sets/claude/T2/model/cv_accuracy": [
+      0.7716316568186745,
+      0.7719384052849321
+    ],
+    "/sets/claude/T2/model/folds/2": [
+      0.7638036809815951,
+      0.7653374233128835
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/hi": [
+      0.7579669872195163,
+      0.7558907499048344
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/lo": [
+      0.6601523476523476,
+      0.6593886462882096
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/n": [
+      447,
+      449
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/point": [
+      0.7069351230425056,
+      0.7060133630289532
+    ],
+    "/sets/claude/T3/variants/extra/A/hi": [
+      0.5995245511778808,
+      0.5996744500108334
+    ],
+    "/sets/claude/T3/variants/extra/A/lo": [
+      0.5198513736965182,
+      0.5200336398141931
+    ],
+    "/sets/claude/T3/variants/extra/A/n": [
+      1036,
+      1038
+    ],
+    "/sets/claude/T3/variants/extra/A/point": [
+      0.5594215996384998,
+      0.5593525179856115
+    ],
+    "/sets/claude/T3/variants/extra/E/hi": [
+      0.6004567746029954,
+      0.6009656516979136
+    ],
+    "/sets/claude/T3/variants/extra/E/lo": [
+      0.5420481855503948,
+      0.5422713243454691
+    ],
+    "/sets/claude/T3/variants/extra/E/n": [
+      1036,
+      1038
+    ],
+    "/sets/claude/T3/variants/extra/E/point": [
+      0.5707759901567301,
+      0.5709822934034163
+    ],
+    "/sets/claude/T3/variants/extra/agree_majority/hi": [
+      0.856790776822168,
+      0.8566312851192567
+    ],
+    "/sets/claude/T3/variants/extra/agree_majority/lo": [
+      0.7950073587840939,
+      0.7945722086302875
+    ],
+    "/sets/claude/T3/variants/extra/agree_majority/n": [
+      495,
+      497
+    ],
+    "/sets/claude/T3/variants/extra/agree_majority/point": [
+      0.828646748681898,
+      0.8277972027972028
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/hi": [
+      0.018584086980273154,
+      0.018239419159193162
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/lo": [
+      -0.02621500044972094,
+      -0.026019313380155767
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/n": [
+      1036,
+      1038
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/point": [
+      -0.0027353926549596678,
+      -0.0030591983118969674
+    ],
+    "/sets/claude/T3/variants/extra/excess/hi": [
+      0.02017527938155823,
+      0.019146302922965236
+    ],
+    "/sets/claude/T3/variants/extra/excess/lo": [
+      -0.04203529997647285,
+      -0.04277460100872018
+    ],
+    "/sets/claude/T3/variants/extra/excess/point": [
+      -0.010044290427533381,
+      -0.010888102110094201
+    ],
+    "/sets/claude/T3/variants/extra/n": [
+      1036,
+      1038
+    ],
+    "/sets/claude/T3/variants/extra/n_majority": [
+      495,
+      497
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/hi": [
+      -0.00603598536382639,
+      -0.005596458579200183
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/lo": [
+      -0.04378553740981003,
+      -0.042608673450754246
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/n": [
+      1036,
+      1038
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/point": [
+      -0.025146604204789987,
+      -0.024296752585338435
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/hi": [
+      0.0015212400729996691,
+      0.0011781882757311147
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/lo": [
+      -0.07304182565743407,
+      -0.07304018548115461
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/point": [
+      -0.03519089463232337,
+      -0.03518485469543264
+    ],
+    "/sets/codex/T2/model/coef/city": [
+      -0.06165211080164408,
+      -0.062308118265331544
+    ],
+    "/sets/codex/T2/model/coef/connected": [
+      -0.037885441877767594,
+      -0.03951005080552412
+    ],
+    "/sets/codex/T2/model/coef/disconnected": [
+      0.979713014527153,
+      0.9788454331406965
+    ],
+    "/sets/codex/T2/model/coef/extra_narrator": [
+      0.774735921645347,
+      0.7761593936053884
+    ],
+    "/sets/codex/T2/model/coef/grade": [
+      0.2666187882870107,
+      0.2664083652317533
+    ],
+    "/sets/codex/T2/model/coef/lines": [
+      0.6182843095712046,
+      0.6172552588410362
+    ],
+    "/sets/codex/T2/model/coef/raised": [
+      -0.05801559576191945,
+      -0.055364071849921585
+    ],
+    "/sets/codex/T2/model/coef/special": [
+      3.8988484511946053,
+      3.9042097760511156
+    ],
+    "/sets/codex/T2/model/coef/stopped_companion": [
+      2.285295286408267,
+      2.2876087844515025
+    ],
+    "/sets/codex/T2/model/coef/stopped_successor": [
+      1.6384235987776372,
+      1.639479304897965
+    ],
+    "/sets/codex/T2/model/coef/trodden": [
+      -0.7868001770857559,
+      -0.7904258566480045
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/hi": [
+      0.7340160254666158,
+      0.7349537360579208
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/lo": [
+      0.6267281105990783,
+      0.6292776099433492
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/n": [
+      416,
+      418
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/point": [
+      0.6850961538461539,
+      0.6866028708133971
+    ],
+    "/sets/codex/T2/residual/hi": [
+      0.3037870607102619,
+      0.30369160258773326
+    ],
+    "/sets/codex/T2/residual/lo": [
+      0.2645701862387488,
+      0.2645674528171257
+    ],
+    "/sets/codex/T2/residual/point": [
+      0.2828125,
+      0.2825
+    ],
+    "/sets/codex/T3/variants/extra/A/hi": [
+      0.5827461442051628,
+      0.5822450953828995
+    ],
+    "/sets/codex/T3/variants/extra/A/lo": [
+      0.4943612647122111,
+      0.4946016094643125
+    ],
+    "/sets/codex/T3/variants/extra/A/n": [
+      999,
+      1000
+    ],
+    "/sets/codex/T3/variants/extra/A/point": [
+      0.5381834613646633,
+      0.5379434216434665
+    ],
+    "/sets/codex/T3/variants/extra/E/hi": [
+      0.5920151354473234,
+      0.5917578373540398
+    ],
+    "/sets/codex/T3/variants/extra/E/lo": [
+      0.5263596768494918,
+      0.5264000120718031
+    ],
+    "/sets/codex/T3/variants/extra/E/n": [
+      999,
+      1000
+    ],
+    "/sets/codex/T3/variants/extra/E/point": [
+      0.5586617092922114,
+      0.5583250646094388
+    ],
+    "/sets/codex/T3/variants/extra/agree_majority/hi": [
+      0.8590741416068223,
+      0.8598108721509464
+    ],
+    "/sets/codex/T3/variants/extra/agree_majority/lo": [
+      0.7867047219914014,
+      0.786851554936532
+    ],
+    "/sets/codex/T3/variants/extra/agree_majority/n": [
+      438,
+      439
+    ],
+    "/sets/codex/T3/variants/extra/agree_majority/point": [
+      0.822992700729927,
+      0.8237965485921889
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/hi": [
+      0.009735327657169668,
+      0.009461599452013138
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/lo": [
+      -0.034219831693595805,
+      -0.034146930727760205
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/n": [
+      999,
+      1000
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/point": [
+      -0.012804707197697857,
+      -0.01275381853140647
+    ],
+    "/sets/codex/T3/variants/extra/excess/hi": [
+      0.008235292399031252,
+      0.007514494047233972
+    ],
+    "/sets/codex/T3/variants/extra/excess/lo": [
+      -0.04826808373307625,
+      -0.048630217195803224
+    ],
+    "/sets/codex/T3/variants/extra/excess/point": [
+      -0.01886945084252937,
+      -0.019536455538331762
+    ],
+    "/sets/codex/T3/variants/extra/n": [
+      999,
+      1000
+    ],
+    "/sets/codex/T3/variants/extra/n_majority": [
+      438,
+      439
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/hi": [
+      -0.002729501284069949,
+      -0.0037224313962466956
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/lo": [
+      -0.03987215664538209,
+      -0.04034465808665508
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/n": [
+      999,
+      1000
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/point": [
+      -0.021800879351462965,
+      -0.022546239913489946
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/hi": [
+      -0.00490853572968288,
+      -0.005242897226819316
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/lo": [
+      -0.07874505086431377,
+      -0.07968413967117288
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/point": [
+      -0.040670330193992334,
+      -0.04208269545182171
+    ],
+    "/sets/final/T2/model/coef/city": [
+      -0.07345011503321187,
+      -0.0726763065709897
+    ],
+    "/sets/final/T2/model/coef/connected": [
+      -0.37459834817801607,
+      -0.3759909641943836
+    ],
+    "/sets/final/T2/model/coef/disconnected": [
+      0.5552321309186534,
+      0.5538937435525474
+    ],
+    "/sets/final/T2/model/coef/extra_narrator": [
+      0.7985370461847304,
+      0.7994527181004079
+    ],
+    "/sets/final/T2/model/coef/grade": [
+      0.2327711270145122,
+      0.23221876003808317
+    ],
+    "/sets/final/T2/model/coef/lines": [
+      0.6678317406793244,
+      0.6657637573748435
+    ],
+    "/sets/final/T2/model/coef/raised": [
+      -0.29063204946490284,
+      -0.2918715384383298
+    ],
+    "/sets/final/T2/model/coef/special": [
+      3.417568630314506,
+      3.4211740757261917
+    ],
+    "/sets/final/T2/model/coef/stopped_companion": [
+      2.0489772991477637,
+      2.0466195323975853
+    ],
+    "/sets/final/T2/model/coef/stopped_successor": [
+      1.6291330011280871,
+      1.6291465926985287
+    ],
+    "/sets/final/T2/model/coef/trodden": [
+      -0.7784513969434641,
+      -0.7586459235514227
+    ],
+    "/sets/final/T2/model/cv_accuracy": [
+      0.7586804463825967,
+      0.7592846759898475
+    ],
+    "/sets/final/T2/model/folds/1": [
+      0.7643504531722054,
+      0.7658610271903323
+    ],
+    "/sets/final/T2/model/folds/4": [
+      0.7462235649546828,
+      0.7477341389728097
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/hi": [
+      0.7353011877828055,
+      0.7333453237410071
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/lo": [
+      0.6244079124428098,
+      0.6231884057971014
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/n": [
+      427,
+      429
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/point": [
+      0.6814988290398126,
+      0.6806526806526807
+    ],
+    "/sets/final/T2/residual/hi": [
+      0.3081758424884697,
+      0.3078644535387945
+    ],
+    "/sets/final/T2/residual/lo": [
+      0.26712457193146094,
+      0.26664684677023937
+    ],
+    "/sets/final/T2/residual/point": [
+      0.28692237994563574,
+      0.28662035638779826
+    ],
+    "/sets/final/T3/variants/extra/A/hi": [
+      0.5945817490494296,
+      0.5942216278003387
+    ],
+    "/sets/final/T3/variants/extra/A/lo": [
+      0.514680102870939,
+      0.5144875984793608
+    ],
+    "/sets/final/T3/variants/extra/A/n": [
+      1007,
+      1010
+    ],
+    "/sets/final/T3/variants/extra/A/point": [
+      0.5551977920883164,
+      0.5548947849954254
+    ],
+    "/sets/final/T3/variants/extra/E/hi": [
+      0.601790723631258,
+      0.6018633802341262
+    ],
+    "/sets/final/T3/variants/extra/E/lo": [
+      0.5441421067267722,
+      0.5438905303877064
+    ],
+    "/sets/final/T3/variants/extra/E/n": [
+      1007,
+      1010
+    ],
+    "/sets/final/T3/variants/extra/E/point": [
+      0.5724028630998261,
+      0.5722946530358232
+    ],
+    "/sets/final/T3/variants/extra/agree_majority/hi": [
+      0.8661753021564577,
+      0.8666038079857299
+    ],
+    "/sets/final/T3/variants/extra/agree_majority/lo": [
+      0.7936594906539796,
+      0.7942771923730122
+    ],
+    "/sets/final/T3/variants/extra/agree_majority/n": [
+      457,
+      458
+    ],
+    "/sets/final/T3/variants/extra/agree_majority/point": [
+      0.8330357142857143,
+      0.8334817453250223
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/hi": [
+      0.010976232486813193,
+      0.010390627660644422
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/lo": [
+      -0.03404571626522621,
+      -0.034512541635505316
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/n": [
+      1007,
+      1010
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/point": [
+      -0.01030482632900614,
+      -0.010528145037096048
+    ],
+    "/sets/final/T3/variants/extra/excess/hi": [
+      0.016683492265711152,
+      0.01759812315658218
+    ],
+    "/sets/final/T3/variants/extra/excess/lo": [
+      -0.043392486468001985,
+      -0.042821480792928655
+    ],
+    "/sets/final/T3/variants/extra/excess/point": [
+      -0.013129646610383936,
+      -0.012563850904278452
+    ],
+    "/sets/final/T3/variants/extra/n": [
+      1007,
+      1010
+    ],
+    "/sets/final/T3/variants/extra/n_majority": [
+      457,
+      458
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/hi": [
+      -0.00759503682921258,
+      -0.007666108220661528
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/lo": [
+      -0.045415869639328574,
+      -0.0454212979091254
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/n": [
+      1007,
+      1010
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/point": [
+      -0.02691826054423761,
+      -0.026979786892266107
+    ],
+    "/sets/final/T3/variants/extra/shift_against/hi": [
+      -0.002803794466277545,
+      -0.0025393911860166346
+    ],
+    "/sets/final/T3/variants/extra/shift_against/lo": [
+      -0.07772178289193478,
+      -0.07739318707697557
+    ],
+    "/sets/final/T3/variants/extra/shift_against/point": [
+      -0.040047907154621545,
+      -0.03954363779654456
+    ]
+  },
+  "development/registered_to_deterministic": {
+    "/sets/claude/G2/placebo_b": [
+      0.04,
+      0.03833333333333334
+    ],
+    "/sets/claude/T2/model/coef/city": [
+      -0.02944006453480664,
+      -0.022290792558712264
+    ],
+    "/sets/claude/T2/model/coef/connected": [
+      0.20226789153356667,
+      0.18407576465659004
+    ],
+    "/sets/claude/T2/model/coef/disconnected": [
+      1.2925844961673782,
+      1.3185175254113406
+    ],
+    "/sets/claude/T2/model/coef/extra_narrator": [
+      0.22274113253091835,
+      0.22669681356851176
+    ],
+    "/sets/claude/T2/model/coef/grade": [
+      0.3655671204104423,
+      0.36624289571017715
+    ],
+    "/sets/claude/T2/model/coef/lines": [
+      0.7285878634584498,
+      0.7445805363022948
+    ],
+    "/sets/claude/T2/model/coef/raised": [
+      -0.6963194678558695,
+      -0.671583894225802
+    ],
+    "/sets/claude/T2/model/coef/special": [
+      3.014649501380182,
+      3.0041081786456307
+    ],
+    "/sets/claude/T2/model/coef/stopped_companion": [
+      1.1314622739830187,
+      1.1161468312090532
+    ],
+    "/sets/claude/T2/model/coef/stopped_successor": [
+      1.490370659966514,
+      1.4638254065793233
+    ],
+    "/sets/claude/T2/model/coef/trodden": [
+      -1.0135141541704904,
+      -0.9948219173110535
+    ],
+    "/sets/claude/T2/model/cv_accuracy": [
+      0.7839035722112645,
+      0.7847924611001534
+    ],
+    "/sets/claude/T2/model/folds/0": [
+      0.7899408284023669,
+      0.7914201183431953
+    ],
+    "/sets/claude/T2/model/folds/2": [
+      0.75,
+      0.7485207100591716
+    ],
+    "/sets/claude/T2/model/folds/3": [
+      0.7866666666666666,
+      0.7822222222222223
+    ],
+    "/sets/claude/T2/model/folds/4": [
+      0.8074074074074075,
+      0.8162962962962963
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/hi": [
+      0.7866130378872213,
+      0.7740641837602799
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/lo": [
+      0.6866498988620319,
+      0.6609800510612736
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/n": [
+      473,
+      508
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/point": [
+      0.7378435517970402,
+      0.718503937007874
+    ],
+    "/sets/claude/T2/residual/hi": [
+      0.262610073017542,
+      0.26278551301093905
+    ],
+    "/sets/claude/T2/residual/lo": [
+      0.22273375899496575,
+      0.22343186028434733
+    ],
+    "/sets/claude/T2/residual/point": [
+      0.2433392539964476,
+      0.24363528715216104
+    ],
+    "/sets/claude/T3/variants/extra/A/hi": [
+      0.6026870728544179,
+      0.6020148700900205
+    ],
+    "/sets/claude/T3/variants/extra/A/lo": [
+      0.5153432287488945,
+      0.5148953071804023
+    ],
+    "/sets/claude/T3/variants/extra/A/n": [
+      1039,
+      1041
+    ],
+    "/sets/claude/T3/variants/extra/A/point": [
+      0.5591656638588046,
+      0.5587174348697395
+    ],
+    "/sets/claude/T3/variants/extra/E/hi": [
+      0.5990702459607592,
+      0.5988752935542457
+    ],
+    "/sets/claude/T3/variants/extra/E/lo": [
+      0.5315589668446066,
+      0.531504935493622
+    ],
+    "/sets/claude/T3/variants/extra/E/n": [
+      1039,
+      1041
+    ],
+    "/sets/claude/T3/variants/extra/E/point": [
+      0.5649845465269965,
+      0.5648155542385312
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/hi": [
+      0.027932621891970846,
+      0.027368525000114666
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/lo": [
+      -0.02227215657825437,
+      -0.022774980467932023
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/n": [
+      1039,
+      1041
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/point": [
+      0.0018489471497616773,
+      0.001563563892193397
+    ],
+    "/sets/claude/T3/variants/extra/excess/hi": [
+      0.008351836135747965,
+      0.0069470925907614296
+    ],
+    "/sets/claude/T3/variants/extra/excess/lo": [
+      -0.056278173222618105,
+      -0.05669269111918423
+    ],
+    "/sets/claude/T3/variants/extra/excess/n": [
+      337,
+      339
+    ],
+    "/sets/claude/T3/variants/extra/excess/point": [
+      -0.026440653917127226,
+      -0.0272352792846322
+    ],
+    "/sets/claude/T3/variants/extra/n": [
+      1039,
+      1041
+    ],
+    "/sets/claude/T3/variants/extra/n_against": [
+      337,
+      339
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/hi": [
+      -0.005905134531546644,
+      -0.006407349963136485
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/lo": [
+      -0.05427041663362132,
+      -0.05441693079470154
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/n": [
+      1039,
+      1041
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/point": [
+      -0.031142918265514425,
+      -0.03162050741494485
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/hi": [
+      -0.021088149578603547,
+      -0.022963443666703887
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/lo": [
+      -0.09017940506492801,
+      -0.09145049677942628
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/n": [
+      337,
+      339
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/point": [
+      -0.05758357218264165,
+      -0.05885578669957705
+    ],
+    "/sets/claude/T4/b/above_placebo/hi": [
+      0.04259335154826958,
+      0.0446517857142857
+    ],
+    "/sets/claude/T4/b/above_placebo/lo": [
+      -0.04483189655172414,
+      -0.043756250000000003
+    ],
+    "/sets/claude/T4/b/above_placebo/point": [
+      -0.006666666666666667,
+      -0.005000000000000001
+    ],
+    "/sets/claude/T4/b/placebo/hi": [
+      0.06666666666666667,
+      0.06452603282399547
+    ],
+    "/sets/claude/T4/b/placebo/lo": [
+      0.01929824561403509,
+      0.017456501831501832
+    ],
+    "/sets/claude/T4/b/placebo/point": [
+      0.04,
+      0.03833333333333334
+    ],
+    "/sets/claude/T4/c/above_placebo/hi": [
+      0.2575816761363636,
+      0.25261718749999984
+    ],
+    "/sets/claude/T4/c/above_placebo/lo": [
+      0.014252645502645505,
+      -0.019053884711779465
+    ],
+    "/sets/claude/T4/c/above_placebo/point": [
+      0.13387096774193552,
+      0.10967741935483873
+    ],
+    "/sets/claude/T4/c/hit/hi": [
+      0.4655231459612659,
+      0.43284825870646765
+    ],
+    "/sets/claude/T4/c/hit/lo": [
+      0.1883566691230656,
+      0.15789473684210525
+    ],
+    "/sets/claude/T4/c/hit/point": [
+      0.3225806451612903,
+      0.2903225806451613
+    ],
+    "/sets/claude/T4/c/placebo/hi": [
+      0.2466742424242424,
+      0.23790196743554948
+    ],
+    "/sets/claude/T4/c/placebo/lo": [
+      0.12541313559322034,
+      0.12140873015873016
+    ],
+    "/sets/claude/T4/c/placebo/point": [
+      0.1887096774193548,
+      0.18064516129032257
+    ],
+    "/sets/codex/G2/placebo_b": [
+      0.0984126984126984,
+      0.08888888888888889
+    ],
+    "/sets/codex/T2/model/coef/city": [
+      0.024707318751126573,
+      0.026566608081907094
+    ],
+    "/sets/codex/T2/model/coef/connected": [
+      -0.010352055225532343,
+      -0.03501066905533175
+    ],
+    "/sets/codex/T2/model/coef/disconnected": [
+      1.2128194157192815,
+      1.2197543150573296
+    ],
+    "/sets/codex/T2/model/coef/extra_narrator": [
+      0.8087791558738652,
+      0.817316433464973
+    ],
+    "/sets/codex/T2/model/coef/grade": [
+      0.34905823349444864,
+      0.34772482130648746
+    ],
+    "/sets/codex/T2/model/coef/lines": [
+      0.6660303259088927,
+      0.6831403622354792
+    ],
+    "/sets/codex/T2/model/coef/raised": [
+      -0.3867643696985373,
+      -0.3644575239189425
+    ],
+    "/sets/codex/T2/model/coef/special": [
+      3.5377240615388015,
+      3.5339137424606792
+    ],
+    "/sets/codex/T2/model/coef/stopped_companion": [
+      1.5864714394637505,
+      1.5570366939493163
+    ],
+    "/sets/codex/T2/model/coef/stopped_successor": [
+      2.905853320960755,
+      2.883853606052244
+    ],
+    "/sets/codex/T2/model/coef/trodden": [
+      -0.8598940781394894,
+      -0.8820966743050301
+    ],
+    "/sets/codex/T2/model/cv_accuracy": [
+      0.779043143030408,
+      0.781692367668717
+    ],
+    "/sets/codex/T2/model/folds/0": [
+      0.7647058823529411,
+      0.7691176470588236
+    ],
+    "/sets/codex/T2/model/folds/1": [
+      0.788235294117647,
+      0.7867647058823529
+    ],
+    "/sets/codex/T2/model/folds/3": [
+      0.8058823529411765,
+      0.8088235294117647
+    ],
+    "/sets/codex/T2/model/folds/4": [
+      0.7466863033873343,
+      0.7540500736377025
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/hi": [
+      0.7578500005482035,
+      0.7510593481611979
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/lo": [
+      0.6529957598634882,
+      0.6249774096385542
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/n": [
+      434,
+      464
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/point": [
+      0.7050691244239631,
+      0.6853448275862069
+    ],
+    "/sets/codex/T2/residual/hi": [
+      0.29319615611996636,
+      0.2946377462518499
+    ],
+    "/sets/codex/T2/residual/lo": [
+      0.2571850305534151,
+      0.2583888638055741
+    ],
+    "/sets/codex/T2/residual/point": [
+      0.2750809061488673,
+      0.2765519270373639
+    ],
+    "/sets/codex/T3/variants/extra/A/hi": [
+      0.5874194323910849,
+      0.5867601339243332
+    ],
+    "/sets/codex/T3/variants/extra/A/lo": [
+      0.5033965454811596,
+      0.5030183662384103
+    ],
+    "/sets/codex/T3/variants/extra/A/n": [
+      1027,
+      1028
+    ],
+    "/sets/codex/T3/variants/extra/A/point": [
+      0.5440436241610739,
+      0.5435875943000839
+    ],
+    "/sets/codex/T3/variants/extra/E/hi": [
+      0.5882191920679926,
+      0.5879983558576549
+    ],
+    "/sets/codex/T3/variants/extra/E/lo": [
+      0.5227439949506009,
+      0.5226286668764509
+    ],
+    "/sets/codex/T3/variants/extra/E/n": [
+      1027,
+      1028
+    ],
+    "/sets/codex/T3/variants/extra/E/point": [
+      0.5542406724656227,
+      0.5541223384416097
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/hi": [
+      0.023110238057726662,
+      0.02281081284818806
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/lo": [
+      -0.026583669664543928,
+      -0.026839425602523316
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/n": [
+      1027,
+      1028
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/point": [
+      -0.0020327889273650153,
+      -0.0023773282340631024
+    ],
+    "/sets/codex/T3/variants/extra/excess/hi": [
+      0.005762074249992398,
+      0.0055354144334463775
+    ],
+    "/sets/codex/T3/variants/extra/excess/lo": [
+      -0.05314619604119733,
+      -0.053280739878559295
+    ],
+    "/sets/codex/T3/variants/extra/excess/n": [
+      346,
+      347
+    ],
+    "/sets/codex/T3/variants/extra/excess/point": [
+      -0.024049609579009895,
+      -0.024282870937488238
+    ],
+    "/sets/codex/T3/variants/extra/n": [
+      1027,
+      1028
+    ],
+    "/sets/codex/T3/variants/extra/n_against": [
+      346,
+      347
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/hi": [
+      0.012298530867450388,
+      0.012252048540195005
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/lo": [
+      -0.03910998092172907,
+      -0.03941335876823592
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/n": [
+      1027,
+      1028
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/point": [
+      -0.014877230071707466,
+      -0.015063535704926108
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/hi": [
+      -0.0061712100058536135,
+      -0.007111174927564347
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/lo": [
+      -0.06793489202878909,
+      -0.06808274124318234
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/n": [
+      346,
+      347
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/point": [
+      -0.03892683965071736,
+      -0.039346406642414344
+    ],
+    "/sets/codex/T4/b/above_placebo/hi": [
+      0.17899191337719295,
+      0.18701800847457625
+    ],
+    "/sets/codex/T4/b/above_placebo/lo": [
+      -0.01772235576923077,
+      -0.004500983656174333
+    ],
+    "/sets/codex/T4/b/above_placebo/point": [
+      0.0761904761904762,
+      0.0857142857142857
+    ],
+    "/sets/codex/T4/b/placebo/hi": [
+      0.15076384382435642,
+      0.14109150674336537
+    ],
+    "/sets/codex/T4/b/placebo/lo": [
+      0.05038305129214219,
+      0.042564588490099003
+    ],
+    "/sets/codex/T4/b/placebo/point": [
+      0.0984126984126984,
+      0.08888888888888889
+    ],
+    "/sets/codex/T4/c/above_placebo/hi": [
+      0.3836163093507752,
+      0.3886305359101397
+    ],
+    "/sets/codex/T4/c/above_placebo/lo": [
+      0.12880859375000003,
+      0.10878
+    ],
+    "/sets/codex/T4/c/above_placebo/point": [
+      0.25348837209302316,
+      0.23953488372093024
+    ],
+    "/sets/codex/T4/c/hit/hi": [
+      0.5697637559808612,
+      0.5608316364309516
+    ],
+    "/sets/codex/T4/c/hit/lo": [
+      0.30836222490201987,
+      0.28096694214876033
+    ],
+    "/sets/codex/T4/c/hit/point": [
+      0.4418604651162791,
+      0.4186046511627907
+    ],
+    "/sets/codex/T4/c/placebo/hi": [
+      0.2351213790289678,
+      0.22390017739074353
+    ],
+    "/sets/codex/T4/c/placebo/lo": [
+      0.13901985486797017,
+      0.1328085761667851
+    ],
+    "/sets/codex/T4/c/placebo/point": [
+      0.18837209302325586,
+      0.17906976744186048
+    ],
+    "/sets/final/G2/placebo_b": [
+      0.09568965517241382,
+      0.09482758620689656
+    ],
+    "/sets/final/T2/model/coef/city": [
+      -0.026432332551811502,
+      -0.025348295835415046
+    ],
+    "/sets/final/T2/model/coef/connected": [
+      -0.15597897878567973,
+      -0.17387918746400088
+    ],
+    "/sets/final/T2/model/coef/disconnected": [
+      0.9594463383723004,
+      0.9745717175354984
+    ],
+    "/sets/final/T2/model/coef/extra_narrator": [
+      0.8445474574264787,
+      0.8456502680700075
+    ],
+    "/sets/final/T2/model/coef/grade": [
+      0.3304643767488834,
+      0.32885636702486837
+    ],
+    "/sets/final/T2/model/coef/lines": [
+      0.7005516076995932,
+      0.7131143385862535
+    ],
+    "/sets/final/T2/model/coef/raised": [
+      -0.5228339420714955,
+      -0.5070162459652875
+    ],
+    "/sets/final/T2/model/coef/special": [
+      3.3231410147115894,
+      3.311023342984798
+    ],
+    "/sets/final/T2/model/coef/stopped_companion": [
+      1.3505226664192267,
+      1.3309693785852454
+    ],
+    "/sets/final/T2/model/coef/stopped_successor": [
+      1.9225087085751835,
+      1.896303555638472
+    ],
+    "/sets/final/T2/model/coef/trodden": [
+      -0.9177044446448526,
+      -0.8857830219837832
+    ],
+    "/sets/final/T2/model/cv_accuracy": [
+      0.7711813770624273,
+      0.7720143121875036
+    ],
+    "/sets/final/T2/model/folds/0": [
+      0.7813370473537604,
+      0.7883008356545961
+    ],
+    "/sets/final/T2/model/folds/1": [
+      0.7883008356545961,
+      0.7896935933147632
+    ],
+    "/sets/final/T2/model/folds/2": [
+      0.745125348189415,
+      0.7506963788300836
+    ],
+    "/sets/final/T2/model/folds/3": [
+      0.7768479776847977,
+      0.7698744769874477
+    ],
+    "/sets/final/T2/model/folds/4": [
+      0.7642956764295676,
+      0.7615062761506276
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/hi": [
+      0.7607816227499458,
+      0.7447851245349806
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/lo": [
+      0.6590249826332134,
+      0.6386215992075376
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/n": [
+      463,
+      496
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/point": [
+      0.7084233261339092,
+      0.6895161290322581
+    ],
+    "/sets/final/T2/residual/hi": [
+      0.2845684843840991,
+      0.28555514394853526
+    ],
+    "/sets/final/T2/residual/lo": [
+      0.2495941612152516,
+      0.25077760436604923
+    ],
+    "/sets/final/T2/residual/point": [
+      0.26644370122630995,
+      0.26727982162764774
+    ],
+    "/sets/final/T3/variants/extra/A/hi": [
+      0.5998526827182205,
+      0.5994165843291512
+    ],
+    "/sets/final/T3/variants/extra/A/lo": [
+      0.522596212692534,
+      0.5219799070080393
+    ],
+    "/sets/final/T3/variants/extra/A/n": [
+      1083,
+      1084
+    ],
+    "/sets/final/T3/variants/extra/A/point": [
+      0.5614803024273777,
+      0.5610337972166998
+    ],
+    "/sets/final/T3/variants/extra/E/hi": [
+      0.6013957323684835,
+      0.6011161803928214
+    ],
+    "/sets/final/T3/variants/extra/E/lo": [
+      0.5340861388388373,
+      0.5340047433955353
+    ],
+    "/sets/final/T3/variants/extra/E/n": [
+      1083,
+      1084
+    ],
+    "/sets/final/T3/variants/extra/E/point": [
+      0.5670264905515128,
+      0.5668572183257594
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/hi": [
+      0.02606886794839858,
+      0.025909685463760723
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/lo": [
+      -0.022235446362975312,
+      -0.022406425094236238
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/n": [
+      1083,
+      1084
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/point": [
+      0.0016592962001167617,
+      0.0013763332077773704
+    ],
+    "/sets/final/T3/variants/extra/excess/hi": [
+      0.014265815909221628,
+      0.012910553006916537
+    ],
+    "/sets/final/T3/variants/extra/excess/lo": [
+      -0.04850962475826529,
+      -0.048710431920938914
+    ],
+    "/sets/final/T3/variants/extra/excess/n": [
+      353,
+      355
+    ],
+    "/sets/final/T3/variants/extra/excess/point": [
+      -0.018148036985377033,
+      -0.018992133744369033
+    ],
+    "/sets/final/T3/variants/extra/n": [
+      1083,
+      1084
+    ],
+    "/sets/final/T3/variants/extra/n_against": [
+      353,
+      355
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/hi": [
+      0.0005483613595850687,
+      4.6652214250956155e-05
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/lo": [
+      -0.04377872038333617,
+      -0.04467537981640781
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/n": [
+      1083,
+      1084
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/point": [
+      -0.022059472704648742,
+      -0.02255163000494819
+    ],
+    "/sets/final/T3/variants/extra/shift_against/hi": [
+      -0.004820932769029643,
+      -0.005471313210775944
+    ],
+    "/sets/final/T3/variants/extra/shift_against/lo": [
+      -0.0718100571804352,
+      -0.07314514687424871
+    ],
+    "/sets/final/T3/variants/extra/shift_against/n": [
+      353,
+      355
+    ],
+    "/sets/final/T3/variants/extra/shift_against/point": [
+      -0.040207509690025775,
+      -0.041543763749317224
+    ],
+    "/sets/final/T4/b/above_placebo/hi": [
+      0.18296491228070172,
+      0.1857201889020071
+    ],
+    "/sets/final/T4/b/above_placebo/lo": [
+      -0.00888605054283368,
+      -0.009314236111111113
+    ],
+    "/sets/final/T4/b/above_placebo/point": [
+      0.08534482758620689,
+      0.08620689655172414
+    ],
+    "/sets/final/T4/b/placebo/hi": [
+      0.1581261233660131,
+      0.15558510638297873
+    ],
+    "/sets/final/T4/b/placebo/lo": [
+      0.042570507050705066,
+      0.04184930702372563
+    ],
+    "/sets/final/T4/b/placebo/point": [
+      0.09568965517241382,
+      0.09482758620689656
+    ],
+    "/sets/final/T4/c/above_placebo/hi": [
+      0.3671879731775903,
+      0.3535067965935146
+    ],
+    "/sets/final/T4/c/above_placebo/lo": [
+      0.08879698113207549,
+      0.05573093220338983
+    ],
+    "/sets/final/T4/c/above_placebo/point": [
+      0.2243697478991597,
+      0.19831932773109245
+    ],
+    "/sets/final/T4/c/hit/hi": [
+      0.5582011980267794,
+      0.5352133388566693
+    ],
+    "/sets/final/T4/c/hit/lo": [
+      0.2621359223300971,
+      0.23076923076923078
+    ],
+    "/sets/final/T4/c/hit/point": [
+      0.4117647058823529,
+      0.37815126050420167
+    ],
+    "/sets/final/T4/c/placebo/hi": [
+      0.23445463414634143,
+      0.22931153116102498
+    ],
+    "/sets/final/T4/c/placebo/lo": [
+      0.13981406810035843,
+      0.13010671840892554
+    ],
+    "/sets/final/T4/c/placebo/point": [
+      0.18739495798319328,
+      0.17983193277310927
+    ]
+  },
+  "development/phase1_to_deterministic": {
+    "/sets/claude/T1/base/partial_position/below": [
+      1434,
+      1433
+    ],
+    "/sets/claude/T1/base/partial_position/one_off_student": [
+      544,
+      545
+    ],
+    "/sets/claude/T1/full/partial_position/below": [
+      1451,
+      1450
+    ],
+    "/sets/claude/T1/full/partial_position/one_off_student": [
+      546,
+      547
+    ],
+    "/sets/claude/T2/model/coef/city": [
+      -0.021395300013900345,
+      -0.022290792558712264
+    ],
+    "/sets/claude/T2/model/coef/connected": [
+      0.18517284636329415,
+      0.18407576465659004
+    ],
+    "/sets/claude/T2/model/coef/disconnected": [
+      1.3210889681620912,
+      1.3185175254113406
+    ],
+    "/sets/claude/T2/model/coef/extra_narrator": [
+      0.22609595377659147,
+      0.22669681356851176
+    ],
+    "/sets/claude/T2/model/coef/grade": [
+      0.36576519960630755,
+      0.36624289571017715
+    ],
+    "/sets/claude/T2/model/coef/lines": [
+      0.7462861058903222,
+      0.7445805363022948
+    ],
+    "/sets/claude/T2/model/coef/raised": [
+      -0.6669000446908203,
+      -0.671583894225802
+    ],
+    "/sets/claude/T2/model/coef/special": [
+      2.9933951079292775,
+      3.0041081786456307
+    ],
+    "/sets/claude/T2/model/coef/stopped_companion": [
+      1.1198426146307845,
+      1.1161468312090532
+    ],
+    "/sets/claude/T2/model/coef/stopped_successor": [
+      1.4665498252910516,
+      1.4638254065793233
+    ],
+    "/sets/claude/T2/model/coef/trodden": [
+      -1.0172269805150496,
+      -0.9948219173110535
+    ],
+    "/sets/claude/T2/model/cv_accuracy": [
+      0.7850883190883191,
+      0.7847924611001534
+    ],
+    "/sets/claude/T2/model/folds/1": [
+      0.7840236686390533,
+      0.7855029585798816
+    ],
+    "/sets/claude/T2/model/folds/2": [
+      0.7514792899408284,
+      0.7485207100591716
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/hi": [
+      0.7799000644181014,
+      0.7740641837602799
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/lo": [
+      0.6659763465082941,
+      0.6609800510612736
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/n": [
+      505,
+      508
+    ],
+    "/sets/claude/T2/picks/unfamiliar_route/point": [
+      0.7227722772277227,
+      0.718503937007874
+    ],
+    "/sets/claude/T3/variants/extra/A/hi": [
+      0.6026934746932494,
+      0.6020148700900205
+    ],
+    "/sets/claude/T3/variants/extra/A/lo": [
+      0.5155421295587572,
+      0.5148953071804023
+    ],
+    "/sets/claude/T3/variants/extra/A/n": [
+      1038,
+      1041
+    ],
+    "/sets/claude/T3/variants/extra/A/point": [
+      0.5593900481540931,
+      0.5587174348697395
+    ],
+    "/sets/claude/T3/variants/extra/E/hi": [
+      0.5991718760823577,
+      0.5988752935542457
+    ],
+    "/sets/claude/T3/variants/extra/E/lo": [
+      0.5315474615977099,
+      0.531504935493622
+    ],
+    "/sets/claude/T3/variants/extra/E/n": [
+      1038,
+      1041
+    ],
+    "/sets/claude/T3/variants/extra/E/point": [
+      0.5649437431079998,
+      0.5648155542385312
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/hi": [
+      0.028005007616067716,
+      0.027368525000114666
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/lo": [
+      -0.022047993688076195,
+      -0.022774980467932023
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/n": [
+      1038,
+      1041
+    ],
+    "/sets/claude/T3/variants/extra/beyond_placebo/point": [
+      0.0021172118423043815,
+      0.001563563892193397
+    ],
+    "/sets/claude/T3/variants/extra/excess/hi": [
+      0.007236835423436575,
+      0.0069470925907614296
+    ],
+    "/sets/claude/T3/variants/extra/excess/lo": [
+      -0.05649261955466561,
+      -0.05669269111918423
+    ],
+    "/sets/claude/T3/variants/extra/excess/n": [
+      338,
+      339
+    ],
+    "/sets/claude/T3/variants/extra/excess/point": [
+      -0.026993573746029384,
+      -0.0272352792846322
+    ],
+    "/sets/claude/T3/variants/extra/n": [
+      1038,
+      1041
+    ],
+    "/sets/claude/T3/variants/extra/n_against": [
+      338,
+      339
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/hi": [
+      -0.006251808017952513,
+      -0.006407349963136485
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/lo": [
+      -0.05427061914399993,
+      -0.05441693079470154
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/n": [
+      1038,
+      1041
+    ],
+    "/sets/claude/T3/variants/extra/placebo_against/point": [
+      -0.03147335168257543,
+      -0.03162050741494485
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/hi": [
+      -0.02208928720223371,
+      -0.022963443666703887
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/lo": [
+      -0.09106675816525743,
+      -0.09145049677942628
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/n": [
+      338,
+      339
+    ],
+    "/sets/claude/T3/variants/extra/shift_against/point": [
+      -0.058466925428604814,
+      -0.05885578669957705
+    ],
+    "/sets/codex/T1/base/partial_position/below": [
+      1301,
+      1300
+    ],
+    "/sets/codex/T1/base/partial_position/one_off_student": [
+      545,
+      546
+    ],
+    "/sets/codex/T1/full/partial_position/below": [
+      1314,
+      1313
+    ],
+    "/sets/codex/T1/full/partial_position/one_off_student": [
+      550,
+      551
+    ],
+    "/sets/codex/T2/model/coef/city": [
+      0.02856476025718805,
+      0.026566608081907094
+    ],
+    "/sets/codex/T2/model/coef/connected": [
+      -0.03374310998995634,
+      -0.03501066905533175
+    ],
+    "/sets/codex/T2/model/coef/disconnected": [
+      1.2199182790634098,
+      1.2197543150573296
+    ],
+    "/sets/codex/T2/model/coef/extra_narrator": [
+      0.8195439740822206,
+      0.817316433464973
+    ],
+    "/sets/codex/T2/model/coef/grade": [
+      0.34739986892806435,
+      0.34772482130648746
+    ],
+    "/sets/codex/T2/model/coef/lines": [
+      0.6811125239439878,
+      0.6831403622354792
+    ],
+    "/sets/codex/T2/model/coef/raised": [
+      -0.36197111274089666,
+      -0.3644575239189425
+    ],
+    "/sets/codex/T2/model/coef/special": [
+      3.539859202035091,
+      3.5339137424606792
+    ],
+    "/sets/codex/T2/model/coef/stopped_companion": [
+      1.555723674481789,
+      1.5570366939493163
+    ],
+    "/sets/codex/T2/model/coef/stopped_successor": [
+      2.882950306165566,
+      2.883853606052244
+    ],
+    "/sets/codex/T2/model/coef/trodden": [
+      -0.8916756673286996,
+      -0.8820966743050301
+    ],
+    "/sets/codex/T2/model/cv_accuracy": [
+      0.7802213462704669,
+      0.781692367668717
+    ],
+    "/sets/codex/T2/model/folds/0": [
+      0.7661764705882353,
+      0.7691176470588236
+    ],
+    "/sets/codex/T2/model/folds/1": [
+      0.7852941176470588,
+      0.7867647058823529
+    ],
+    "/sets/codex/T2/model/folds/2": [
+      0.7911764705882353,
+      0.7897058823529411
+    ],
+    "/sets/codex/T2/model/folds/3": [
+      0.8058823529411765,
+      0.8088235294117647
+    ],
+    "/sets/codex/T2/model/folds/4": [
+      0.7525773195876289,
+      0.7540500736377025
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/hi": [
+      0.7537833727228523,
+      0.7510593481611979
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/lo": [
+      0.6284895350718499,
+      0.6249774096385542
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/n": [
+      462,
+      464
+    ],
+    "/sets/codex/T2/picks/unfamiliar_route/point": [
+      0.6883116883116883,
+      0.6853448275862069
+    ],
+    "/sets/codex/T2/residual/hi": [
+      0.295225452384232,
+      0.2946377462518499
+    ],
+    "/sets/codex/T2/residual/lo": [
+      0.2588012144503513,
+      0.2583888638055741
+    ],
+    "/sets/codex/T2/residual/point": [
+      0.27684613121506324,
+      0.2765519270373639
+    ],
+    "/sets/codex/T3/variants/extra/A/hi": [
+      0.5874195808907212,
+      0.5867601339243332
+    ],
+    "/sets/codex/T3/variants/extra/A/lo": [
+      0.5037991755577037,
+      0.5030183662384103
+    ],
+    "/sets/codex/T3/variants/extra/A/n": [
+      1026,
+      1028
+    ],
+    "/sets/codex/T3/variants/extra/A/point": [
+      0.5442719261435166,
+      0.5435875943000839
+    ],
+    "/sets/codex/T3/variants/extra/E/hi": [
+      0.5882576808252014,
+      0.5879983558576549
+    ],
+    "/sets/codex/T3/variants/extra/E/lo": [
+      0.5227444797288183,
+      0.5226286668764509
+    ],
+    "/sets/codex/T3/variants/extra/E/n": [
+      1026,
+      1028
+    ],
+    "/sets/codex/T3/variants/extra/E/point": [
+      0.554237206528764,
+      0.5541223384416097
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/hi": [
+      0.023302852329478357,
+      0.02281081284818806
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/lo": [
+      -0.02633428321294116,
+      -0.026839425602523316
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/n": [
+      1026,
+      1028
+    ],
+    "/sets/codex/T3/variants/extra/beyond_placebo/point": [
+      -0.0017975949655216908,
+      -0.0023773282340631024
+    ],
+    "/sets/codex/T3/variants/extra/excess/hi": [
+      0.005790005267540856,
+      0.0055354144334463775
+    ],
+    "/sets/codex/T3/variants/extra/excess/lo": [
+      -0.0531201297085871,
+      -0.053280739878559295
+    ],
+    "/sets/codex/T3/variants/extra/excess/n": [
+      346,
+      347
+    ],
+    "/sets/codex/T3/variants/extra/excess/point": [
+      -0.024021125970377206,
+      -0.024282870937488238
+    ],
+    "/sets/codex/T3/variants/extra/n": [
+      1026,
+      1028
+    ],
+    "/sets/codex/T3/variants/extra/n_against": [
+      346,
+      347
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/hi": [
+      0.012249170713265095,
+      0.012252048540195005
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/lo": [
+      -0.0391107716218506,
+      -0.03941335876823592
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/n": [
+      1026,
+      1028
+    ],
+    "/sets/codex/T3/variants/extra/placebo_against/point": [
+      -0.014905713680340152,
+      -0.015063535704926108
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/hi": [
+      -0.0061712100058536135,
+      -0.007111174927564347
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/lo": [
+      -0.06793489202878909,
+      -0.06808274124318234
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/n": [
+      346,
+      347
+    ],
+    "/sets/codex/T3/variants/extra/shift_against/point": [
+      -0.03892683965071736,
+      -0.039346406642414344
+    ],
+    "/sets/final/T1/base/partial_position/below": [
+      1329,
+      1328
+    ],
+    "/sets/final/T1/base/partial_position/one_off_student": [
+      558,
+      559
+    ],
+    "/sets/final/T1/full/partial_position/below": [
+      1343,
+      1342
+    ],
+    "/sets/final/T1/full/partial_position/one_off_student": [
+      563,
+      564
+    ],
+    "/sets/final/T2/model/coef/city": [
+      -0.02330602496840799,
+      -0.025348295835415046
+    ],
+    "/sets/final/T2/model/coef/connected": [
+      -0.17145918967934623,
+      -0.17387918746400088
+    ],
+    "/sets/final/T2/model/coef/disconnected": [
+      0.9765979246987607,
+      0.9745717175354984
+    ],
+    "/sets/final/T2/model/coef/extra_narrator": [
+      0.8479644908746244,
+      0.8456502680700075
+    ],
+    "/sets/final/T2/model/coef/grade": [
+      0.328945618158549,
+      0.32885636702486837
+    ],
+    "/sets/final/T2/model/coef/lines": [
+      0.7120362915489498,
+      0.7131143385862535
+    ],
+    "/sets/final/T2/model/coef/raised": [
+      -0.5027804815677857,
+      -0.5070162459652875
+    ],
+    "/sets/final/T2/model/coef/special": [
+      3.3057571402651678,
+      3.311023342984798
+    ],
+    "/sets/final/T2/model/coef/stopped_companion": [
+      1.328649649773284,
+      1.3309693785852454
+    ],
+    "/sets/final/T2/model/coef/stopped_successor": [
+      1.8965871249983863,
+      1.896303555638472
+    ],
+    "/sets/final/T2/model/coef/trodden": [
+      -0.8894290017471453,
+      -0.8857830219837832
+    ],
+    "/sets/final/T2/model/cv_accuracy": [
+      0.772013923691643,
+      0.7720143121875036
+    ],
+    "/sets/final/T2/model/folds/0": [
+      0.7896935933147632,
+      0.7883008356545961
+    ],
+    "/sets/final/T2/model/folds/4": [
+      0.7601115760111576,
+      0.7615062761506276
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/hi": [
+      0.74760625,
+      0.7447851245349806
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/lo": [
+      0.6372860825437957,
+      0.6386215992075376
+    ],
+    "/sets/final/T2/picks/unfamiliar_route/point": [
+      0.6915322580645161,
+      0.6895161290322581
+    ],
+    "/sets/final/T2/residual/hi": [
+      0.28555920687962244,
+      0.28555514394853526
+    ],
+    "/sets/final/T2/residual/lo": [
+      0.2502856024746098,
+      0.25077760436604923
+    ],
+    "/sets/final/T3/variants/extra/A/hi": [
+      0.6000724184397078,
+      0.5994165843291512
+    ],
+    "/sets/final/T3/variants/extra/A/lo": [
+      0.5231160217523587,
+      0.5219799070080393
+    ],
+    "/sets/final/T3/variants/extra/A/n": [
+      1082,
+      1084
+    ],
+    "/sets/final/T3/variants/extra/A/point": [
+      0.5617038216560509,
+      0.5610337972166998
+    ],
+    "/sets/final/T3/variants/extra/E/hi": [
+      0.6013971756774973,
+      0.6011161803928214
+    ],
+    "/sets/final/T3/variants/extra/E/lo": [
+      0.5340477890990833,
+      0.5340047433955353
+    ],
+    "/sets/final/T3/variants/extra/E/n": [
+      1082,
+      1084
+    ],
+    "/sets/final/T3/variants/extra/E/point": [
+      0.5669868248763077,
+      0.5668572183257594
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/hi": [
+      0.026329058216412456,
+      0.025909685463760723
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/lo": [
+      -0.021957180365813102,
+      -0.022406425094236238
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/n": [
+      1082,
+      1084
+    ],
+    "/sets/final/T3/variants/extra/beyond_placebo/point": [
+      0.0019253495292834767,
+      0.0013763332077773704
+    ],
+    "/sets/final/T3/variants/extra/excess/hi": [
+      0.013275438544037158,
+      0.012910553006916537
+    ],
+    "/sets/final/T3/variants/extra/excess/lo": [
+      -0.04851073355100219,
+      -0.048710431920938914
+    ],
+    "/sets/final/T3/variants/extra/excess/n": [
+      354,
+      355
+    ],
+    "/sets/final/T3/variants/extra/excess/point": [
+      -0.018733914792361493,
+      -0.018992133744369033
+    ],
+    "/sets/final/T3/variants/extra/n": [
+      1082,
+      1084
+    ],
+    "/sets/final/T3/variants/extra/n_against": [
+      354,
+      355
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/hi": [
+      0.00017289285264772286,
+      4.6652214250956155e-05
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/lo": [
+      -0.04440463260734347,
+      -0.04467537981640781
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/n": [
+      1082,
+      1084
+    ],
+    "/sets/final/T3/variants/extra/placebo_against/point": [
+      -0.022399693684814675,
+      -0.02255163000494819
+    ],
+    "/sets/final/T3/variants/extra/shift_against/hi": [
+      -0.004820932769029643,
+      -0.005471313210775944
+    ],
+    "/sets/final/T3/variants/extra/shift_against/lo": [
+      -0.07274853259644677,
+      -0.07314514687424871
+    ],
+    "/sets/final/T3/variants/extra/shift_against/n": [
+      354,
+      355
+    ],
+    "/sets/final/T3/variants/extra/shift_against/point": [
+      -0.04113360847717617,
+      -0.041543763749317224
+    ]
   }
 }

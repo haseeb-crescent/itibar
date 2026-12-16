@@ -1,8 +1,8 @@
 {
   "ilal/links.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "753e06c47c8f7008d3646d6d24bf2e15f2ece066d4fd9fc9e44770ee144c60b1",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "8981f6f9bcb890fdaf1dc803deb12b98d675b962982c249c2a3598247bb2e6b5",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -10,9 +10,9 @@
     ]
   },
   "ilal/version_chains.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "f3c316792bcf5edb41e6f0dc944bb305b7278a5686716dfd4ba0fd8ccf6cd7bd",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "e137c8ae04d7d7fe80ceea5093134140c2d42f05306447239703c4910a374c66",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -20,9 +20,9 @@
     ]
   },
   "ilal/tests/development/results.json": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "042994c58e9178ec59962548ce6f613c4bf2eab8ddfb066e5a5759784bc59ffb",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "dadd65bf946d04ba88463fd0d12498512d4ddb95a1cdad17026950c61c1de1ed",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -30,9 +30,9 @@
     ]
   },
   "ilal/tests/development/t1_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "9d066a1782443b5494999b7d0588aaeb90dc6c35a27e061da544b4f1b6d0fe90",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "7372cb9e3097803f5384dfa0426231e72afd293453ec68c50611cbf942345d48",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -40,9 +40,9 @@
     ]
   },
   "ilal/tests/development/t1_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "e4e7254273446cf5a5ea47e81208084be0ecd3703bc23ce0f2d25b7208e77c44",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "deea4deed4bc409075042b99a13c3513dbac2e73678a6139837d96b8101dd766",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -50,9 +50,9 @@
     ]
   },
   "ilal/tests/development/t1_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "37bf83d3328aefae57adb1fbc44e88ad7ecd0e8033bb90fae48f80cde18c6f0c",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "c531b864f4f74227068795f0c29db4369108f9177dab9c38dafe8987ab3998ea",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -60,9 +60,9 @@
     ]
   },
   "ilal/tests/development/t2_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "3a5c63f81f064457d7c1ed9880a723427e850f2056838e8b676436dccf63534f",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "2dac979138cb7e88b7229eec4b86eff0bdd1ccc2efc2d8478ce9585664495f7b",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -70,9 +70,9 @@
     ]
   },
   "ilal/tests/development/t2_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "f6e800835dac48561cb8dad9ee9f104dceb3fc21b6cca16fd71b7495daca82e3",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "c27722f53122d372b3f0a0da0d41abd340897ae8e35013dc738168df0b8aa4d7",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -80,9 +80,9 @@
     ]
   },
   "ilal/tests/development/t2_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "1e7328116c4f9ab2dfa601cfccc6f9cb0d0039e6b31fe018f917728294a1fffd",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "d17adaebc8c06e65503a66a819bf2757668697eb6241bf4eeaab5f7aa16a5c1e",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -90,8 +90,8 @@
     ]
   },
   "ilal/tests/development/t2_scored_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "e90f10b09a50ce1ab862723c0e60076cf1c3e3a89b280e3a168347e66687c5db",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -100,8 +100,8 @@
     ]
   },
   "ilal/tests/development/t2_scored_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "c27b9702145a2be5e9a16eba8c49d0982cb12493d026cbf8c558820c0c1ad7e8",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -110,8 +110,8 @@
     ]
   },
   "ilal/tests/development/t2_scored_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "9388a538a5bace8c0ff9445468adc8072c82e2b8ee79a80e6791db1358a82b1f",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -120,8 +120,8 @@
     ]
   },
   "ilal/tests/development/t3_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "88af4d0651219857055a92e46482800bf05b98b5cf3965b2951c0bf503367483",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -130,8 +130,8 @@
     ]
   },
   "ilal/tests/development/t3_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "931d108a2fca1f821940f640b094149e01e673c64fdba89055b8349cab1e4c3b",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -140,8 +140,8 @@
     ]
   },
   "ilal/tests/development/t3_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "6915d4f06223ffc6176bf3a587abfb4afd22d088a9efecd1c9b5e99d7c59c4a7",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -150,8 +150,8 @@
     ]
   },
   "ilal/tests/development/t4_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "aea39419647cf110ce2c0469eadf6554436fe4e67013252df65694446a52df4a",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -160,8 +160,8 @@
     ]
   },
   "ilal/tests/development/t4_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "d23b4b2af3bbf059d9b201a575f7405a2f4fd9d840dbc01877e38b8484e2a950",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -170,8 +170,8 @@
     ]
   },
   "ilal/tests/development/t4_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "7053ba5ffbae8f29d3bd95e736cda8523eeec3d98cdd2f4b48d779d0875d50df",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -180,9 +180,9 @@
     ]
   },
   "ilal/tests/held_out/results.json": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "e83171aecebda00b2d4ebab027bf45e373f970a65f2fe0d950b100b1e3146cd6",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "49504da2d9ff80e63ab1f553eff6d870c4c169e5dcfb702c2d22b7c3c1b678da",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -190,9 +190,9 @@
     ]
   },
   "ilal/tests/held_out/t1_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "40f1313aacf16068f6607b7e2d0b5520d21ab760a116c6acfc0e76b358d8d9b0",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "ef84715f0f487e43b323bdb9f56b2ca1c6c63793b4f76bb9d19e537b1a146c5f",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -200,9 +200,9 @@
     ]
   },
   "ilal/tests/held_out/t1_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "051f0b2a6db768b0d44cf2101bfa8f8726e2a8770f61cb91e14c2fd99d3db5fa",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "e04a27aa2eb08efa1074bb5f6869fd1b17a6eca0a572dd843bb9522205b1e942",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -210,9 +210,9 @@
     ]
   },
   "ilal/tests/held_out/t1_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "eeeac4d5923ea9a79515b86573ab106b00a3c8c5a1b30aaf55194ad477eb8fff",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "8c1eeacdadc0643bd71e04f46d5f7394e3acf16d63299a7d3c23503edcaf555b",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -220,9 +220,9 @@
     ]
   },
   "ilal/tests/held_out/t2_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "effc22926d137277e1b7ab228d90a19e12cbee90c33eeeff1081cf92448996e7",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "5cb6286e4c32389156c77f2463efc19d1bdf7f24ad23254650d8c6799e173a06",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -230,9 +230,9 @@
     ]
   },
   "ilal/tests/held_out/t2_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "6d29d0454fb96c2211318a6c99664a61b91b437769b9828250bd948dc63deba6",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "870f028d77284f1c149cfb13fc3073d2e2136212a9ab29ad9bf9716c1f54579c",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -240,9 +240,9 @@
     ]
   },
   "ilal/tests/held_out/t2_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "4ba832de2fe895d482fb51aa1f649f633c74ad87b55b8e82efdf21837411d295",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "5f15bc0fd16771ec135841e3325509d95ba20eae8d605ec171a8be27126949d4",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -250,8 +250,8 @@
     ]
   },
   "ilal/tests/held_out/t2_scored_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "99f687beec3c82d7e5564c29b901ea7de5cd12c57b3227586f9c1b599edd67ff",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -260,8 +260,8 @@
     ]
   },
   "ilal/tests/held_out/t2_scored_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "cdc828f5529981588c7aaa54c4c5b2fc64ca15b508629a3be813e1f44c51abbc",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -270,8 +270,8 @@
     ]
   },
   "ilal/tests/held_out/t2_scored_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "8fe8ee8e68379d3da6c7b5a0e0f7efcec92ddbb2a8dc197cf73d9dfcd6f14aeb",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -280,8 +280,8 @@
     ]
   },
   "ilal/tests/held_out/t3_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "ed415007be8ce745bf9ca277026bac00078b4b6c23b36b77498295aec5c4aa6b",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -290,8 +290,8 @@
     ]
   },
   "ilal/tests/held_out/t3_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "4815f2df27ab1c6a8dad4760634a0e1f6a7e379a46a9afa52a01ada07d89a369",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -300,8 +300,8 @@
     ]
   },
   "ilal/tests/held_out/t3_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "e03c860d92a797dd310b17cc68e871866bbed77d85552f8210e3665364b9dd83",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -310,8 +310,8 @@
     ]
   },
   "ilal/tests/held_out/t4_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "cf893549e90d44d1f7422294422643bff8a52cf31568a42cd51eeb3e12163558",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -320,8 +320,8 @@
     ]
   },
   "ilal/tests/held_out/t4_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "ebc8c0240da33c38a13b438655b9ef7131d93985e0b86c2f7eaacafb6911e948",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -330,8 +330,8 @@
     ]
   },
   "ilal/tests/held_out/t4_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "56ba29f7066ee242bf7bd1601c352be6404932332c952b7a688ac3bb2d493c06",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -340,8 +340,8 @@
     ]
   },
   "ilal/tests/replication.json": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "2d92e57702f719cb96cae8f4505e7bca0fe4103fa5e038ffe9d6f791c0b75782",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -350,9 +350,9 @@
     ]
   },
   "ilal/tests/sayings/development/results.json": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "02ab4f841d2c44a6d823204ac96b551821dd22eecfbde6a4af49f13e72fdb7cb",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "ddafe7aa2885885235f8d6a46a984e25229e20625a35f9cb3d563db021622908",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -360,8 +360,8 @@
     ]
   },
   "ilal/tests/sayings/development/t1_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "4aefc680e7a5fc981e5a18792184163f00de74c8843e9e13c74c86f51145ad9d",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -370,8 +370,8 @@
     ]
   },
   "ilal/tests/sayings/development/t1_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "28d325b63414407031200b4b7a30dc301a7f415f7f6f997021c5822e9b03c64b",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -380,8 +380,8 @@
     ]
   },
   "ilal/tests/sayings/development/t1_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "26722e4e47faf93541c04d81e8f62c5f14a466c5a198a276828a11a6245a598d",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -390,8 +390,8 @@
     ]
   },
   "ilal/tests/sayings/development/t2_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "1a646c4264a3543fc139419e1e6150dc181068303cda405eeb869f06915467fd",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -400,8 +400,8 @@
     ]
   },
   "ilal/tests/sayings/development/t2_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "f5c6f2ce581796a798ab4697bf14e91124e8179b595de5b1f2641673bfef230a",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -410,8 +410,8 @@
     ]
   },
   "ilal/tests/sayings/development/t2_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "b5f3aaa10b07e6d1f122c9a154680f1d80da37c8de46241f6cb5edf01fe2a843",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -420,8 +420,8 @@
     ]
   },
   "ilal/tests/sayings/development/t2_scored_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "6f4745c10c9094a7333f918e0cf5cb834ba7eb5d73e7a6c68c94875b5786285d",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -430,8 +430,8 @@
     ]
   },
   "ilal/tests/sayings/development/t2_scored_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "744e4b888bba5770cf399f780c1f56791c8f6e6f3fba04e6721147a54d4a16e1",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -440,8 +440,8 @@
     ]
   },
   "ilal/tests/sayings/development/t2_scored_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "9a01595d441c5c6ea3f8067b8253e4cc882cb9c5b6af27a35d5a7eb5cd40978f",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -450,8 +450,8 @@
     ]
   },
   "ilal/tests/sayings/development/t3_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "32a72e64c296078449b7f7057594b1ab7aeb4d20d2e8c40b23f46a7fb3bcd924",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -460,8 +460,8 @@
     ]
   },
   "ilal/tests/sayings/development/t3_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "756156991d692e11fe73cc1a85660ed9ca45ab34c8107bd67feb59fd912df47c",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -470,8 +470,8 @@
     ]
   },
   "ilal/tests/sayings/development/t3_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "1bcb61eee2ca4d99efed57e4b70be324fa3d2741b748b529b458aab5081984c1",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -480,8 +480,8 @@
     ]
   },
   "ilal/tests/sayings/development/t4_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "38e61c1696aab6ac346cb484ae84ccfc8c5ed4d0a521bfc6fd161fcf0cdc472c",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -490,8 +490,8 @@
     ]
   },
   "ilal/tests/sayings/development/t4_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "81968528333b532aee83485390337450a93c45a1cabc30c123b4ac085242789f",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -500,8 +500,8 @@
     ]
   },
   "ilal/tests/sayings/development/t4_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "27fbc845749c1dfb26ca3da830ee0d8d0b061f22a6ba47689c5091ac74fcfdb1",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -510,9 +510,9 @@
     ]
   },
   "ilal/tests/sayings/held_out/results.json": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "2ea17dbb7bacad40f5f79786f45a6185d0b88d39f08b49c78cfb89e4cd1764a1",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "b50b83974539c37632289679411230079546f3e5cbf3cad3034d51da1698204e",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
@@ -520,8 +520,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t1_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "4effdca00fede92749b7fce2ca9715a414cbafab17dbf067d1b6b0ce609ca525",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -530,8 +530,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t1_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "fe811467eca27753640d236fa74fd1c4e6392a0d322768b0906dffca292e9a6b",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -540,8 +540,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t1_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "6306d9cbf0a69e6fd39b2d687fb2bb7228c467e8abaf85ca5824782033560f16",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -550,8 +550,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t2_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "4b8c5cbb22cbc309db552a8ad38acafe6960fc4a54164b153c6985e3dd93e340",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -560,8 +560,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t2_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "c912ee0212e00c8a161c58365847abfa1e3e5b9139963f8df6a54936fe44c69d",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -570,8 +570,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t2_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "6b52fc707485d59990c764ed73a2e3c6b9d42f3a09efd4a848d0ac0ab8b216fe",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -580,8 +580,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t2_scored_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "6343c6c8de94a45d7112c21547b26358be8327410c70896ab14fa1738ba4bb2f",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -590,8 +590,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t2_scored_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "57a6a033378d4aee20d2ca5d10032d670d805c11e9121dcaa3c905eb5d3cd6b9",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -600,8 +600,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t2_scored_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "225dd7b15de2a54f2b1096bc320e63c109ff6536458509d8a02435a7e8cfa007",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -610,8 +610,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t3_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "888c87caa880922ad31fa991570abf12d3d713aa588deceee196b1e4b5b2f37f",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -620,8 +620,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t3_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "7f0497da51a78d9be101ec7b92fdd7be5191ab22048854730616b5bc69f6a448",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -630,8 +630,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t3_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "f5f7e9ba54bbe4dd9d2a155eae20579eb9cf7012e145ca86e647e6e93effe4b0",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -640,8 +640,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t4_claude.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "8a1fc29e81853a130a05cdd58b2cbbaa09277ad3ab3dbdfbd8deab9baba76fb8",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -650,8 +650,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t4_codex.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "a5534328a7ee78816a4c37d0da1d32bee55c19669b46217fd27c5d9dd19f03c6",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -660,8 +660,8 @@
     ]
   },
   "ilal/tests/sayings/held_out/t4_final.parquet": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
     "sha256": "fefe2c462558a3e1e962a754bb4ca39bd8eeeec5f8333f5a2d41329a7b9cdc7b",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
@@ -670,9 +670,9 @@
     ]
   },
   "ilal/tests/sayings/replication.json": {
-    "worktree": "site-release",
-    "commit": "e1f57c053228b8cff5ad11a19505a326c20f51f8",
-    "sha256": "e1ab558f3dcf1d00d8da65781693b2cd162f646174bc8e3c6863cb2610b9d670",
+    "worktree": "site-release-v2",
+    "commit": "b5c8996050700fd74bc255a64d31a6e5437ee072",
+    "sha256": "a71fd97beb8238603188b08ae9bc91e3cb1a7660acda6390ecd230d6fd85a518",
     "check": "Isolated full rebuild, see reports/ilal.md",
     "paths": [
       "src/itibar/ilal",
