@@ -3449,6 +3449,13 @@ producer commit and digests in config/release_sources.json. Keep these inputs
 isolated from the working outputs. See reports/ilal.md for the controlled
 comparisons. A compiler witness from Mālik alone cannot flag under D220.
 
+**Amended 2026-12-16.** Use word order for tied IDF and ascending
+IDs for equal candidate weights, companion counts and version overlap.
+Fix chain ordering and sparse summation order. Preserve version ties in the
+mapping with the relation from the first tied ID. Record both code hashes in
+reports/ilal/tests/amended.json. Verify byte equality under two hash seeds
+before the separate rerun. Keep the registered results as stored.
+
 **D261 · 2026-12-15.** Stage exact key membership with D225. The theme directory
 opens separate saying bundles. Group-only cases stay at theme scope. Show list
 entries once per directory and only on their carriers in wording. Standard book
