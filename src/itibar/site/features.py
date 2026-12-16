@@ -9,6 +9,7 @@ import duckdb
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from itibar.numbering import standard_ref
 from itibar.site.presentation import Presentation
 from itibar.site.repack import index
 
@@ -92,6 +93,9 @@ def wording(release, source, writer):
         measures = "tells.class_w, tells.recurrence, tells.incompat_share, tells.change_rate, tells.multiplier" if round2 else (
             "NULL AS class_w, NULL AS recurrence, NULL AS incompat_share, NULL AS change_rate, NULL AS multiplier")
         join = "LEFT JOIN telling tells USING (site_id, reading_id)" if round2 else ""
+        citations = {vid: (book, no, standard_ref(hid)) for vid, book, no, hid in con.sql("""
+            SELECT DISTINCT t.version_id, t.book_id, t.no_inbook, t.hadith_id FROM t
+            SEMI JOIN s USING(version_id)""").fetchall()}
         sites = rows(con, f"""
             WITH units AS (SELECT DISTINCT version_id, group_id, cluster_id FROM u WHERE group_id IS NOT NULL),
             readings AS (
@@ -125,6 +129,7 @@ def wording(release, source, writer):
                 current, reading_rows = next(groups, (None, ()))
             if readings or key in summary:
                 writer.evidence("wording", key, {"record": record, "readings": readings,
+                                "citations": {v: citations[v] for row in readings for v in row["versions"]},
                                 "fit": summary.get(key), "entries": placements.get(key, [])},
                                 key_column="cluster_key" if scoped else "group_id")
 
@@ -151,6 +156,13 @@ def audit(release, writer):
     if not (base / "link_comparisons.jsonl").is_file():
         return
     compared = group(jsonl(base / "link_comparisons.jsonl"), "group_id")
+    if (release / "sayings/chains.parquet").exists():
+        with duckdb.connect() as con:
+            locations = dict(con.sql("SELECT sanad_id, cluster_id FROM read_parquet(?) WHERE unit='C'",
+                                     params=[str(release / "sayings/chains.parquet")]).fetchall())
+        for routes in compared.values():
+            for route in routes:
+                route["cluster"] = locations.get(route["sanad_id"])
     impact = group(jsonl(base / "impact.jsonl"), "group_id")
     mapped = group((item for item in jsonl(base / "map.jsonl") if item.get("group_id") is not None), "group_id")
     for key in sorted(compared.keys() | impact.keys() | mapped.keys()):
@@ -163,6 +175,8 @@ def stage_sections(release, source):
         wording(release, source, writer)
         identity(release, writer)
         audit(release, writer)
+        from itibar.site import studies
+        studies.stage(release, writer)
     finally:
         writer.close()
     for name, keys in writer.keys.items():

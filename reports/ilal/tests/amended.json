@@ -1,5 +1,5 @@
 {
- "note": "Files changed after the freeze (reports/ilal/tests/frozen.json), each with the decision that records it. The held-out results stay as stored: the half is not rerun. `make ilal-check-frozen` accepts a frozen file only at its frozen hash or at the hash recorded here.",
+ "note": "Files changed after the freeze (reports/ilal/tests/frozen.json), each with the decision that records it. The held-out results stay as stored: release reproduction runs are kept separately from the registered tables. `make ilal-check-frozen` accepts a frozen file only at its frozen hash or at the hash recorded here.",
  "files": {
   "src/itibar/ilal/tests.py": {
    "sha256": "c95140340d44fb86ce7721de225204a37cacce2b1c6ee69685f62f44f16f2810",
@@ -14,6 +14,20 @@
     "change": "T2 reads the route and townsman flags with `flag()`, which takes numpy booleans as true; `x is True` read them as false (2 held-out pairs on the final labels).",
     "held_out": "stored results unchanged; a rerun would differ in T2's picks, residual and model on those pairs only"
    }
+  },
+  "src/itibar/ilal/link.py": {
+   "sha256": "4d35ec2acc96f1d8f5cf4f9eee34faa6ba1f2ce6e878e7052e935bc7ac537123",
+   "decision": "D260",
+   "after": "dea0397",
+   "change": "Use fixed word and ID tie breaks for candidates, versions and companions. Sum word weights in fixed order.",
+   "held_out": "Registered results unchanged. No prediction score moved from the 15 December reproduction. See reports/ilal.md for T4(b)."
+  },
+  "src/itibar/ilal/mapping.py": {
+   "sha256": "300af7a9e36be12f0342ec89d4ab33a5a8471e38c019f7e9e2a4a760de45e4fe",
+   "decision": "D260",
+   "after": "dea0397",
+   "change": "Order chains and sparse word weights consistently. Preserve tied versions with a stable relation label.",
+   "held_out": "Registered results unchanged. No prediction score moved from the 15 December reproduction. See reports/ilal.md for T4(b)."
   }
  }
 }

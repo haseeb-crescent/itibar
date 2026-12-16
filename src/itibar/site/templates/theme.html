@@ -1,18 +1,22 @@
 {% extends 'base.html' %}
+{% from 'components.html' import reference %}
+{% block head %}<script type=module src="{{ root }}assets/evidence.js"></script>{% endblock %}
 {% block content %}
-<article class="report" id="theme-list">
+<article class="report" id="theme-list" data-dataset-page=report data-group="{{ theme.group_id }}">
 <header class="report-head">
 <p class="crumb"><a href="{{ root }}search/">Search sayings</a> / Theme {{ theme.group_id }}</p>
-<h1>{{ rows|length }} sayings</h1>
-<p>{{ theme.kappa_all or 0 }} independent lines in meaning (κ), {{ theme.kappa_thiqa_up or 0 }} with trustworthy narrators only. {{ theme.unplaced }} chains could not be placed in a saying.</p>
+<h1>{{ rows|length }} sayings in this theme</h1>
+<p>By wording each saying has its own chains. The theme combines them by meaning.</p>
+<p>{{ theme.kappa_all or 0 }} independent lines in meaning, {{ theme.kappa_thiqa_up or 0 }} with trustworthy narrators only. {{ theme.unplaced }} chains could not be placed in a saying.</p>
 {% if theme.number_class %}<p>Number class in meaning · {{ theme.number_class|replace('_', ' ') }}</p>{% endif %}
 {% if theme.matn_no_group is not none %}<p>Source grade code for the theme · {{ theme.matn_no_group }}</p>{% endif %}
 </header>
 <ol class="report-list">
 {% for row in rows %}
 <li><h2 lang="ar" dir="rtl"><a href="{{ root }}reports/{{ row.group_id }}/">{{ row.opening }}</a></h2>
-<p>{{ row.n_chains }} chains · κ in wording {{ row.kappa_all or 0 }}</p>
+{% if row.summary_ref %}<p>{{ reference(*row.summary_ref) }}</p>{% endif %}
+<p>{{ row.n_chains }} chains · {{ row.kappa_all or 0 }} independent lines in wording</p>
 <p dir="auto">{{ companions[row.group_id]|join('، ') or 'No companion identified' }}</p></li>
 {% endfor %}
-</ol></article>
+</ol>{% if show_findings %}<!--sections-->{% endif %}</article>
 {% endblock %}

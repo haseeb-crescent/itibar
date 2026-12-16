@@ -811,7 +811,7 @@ How far the corpus falls short of honest transmission is still not measured. The
 
 **Against the three accounts.** On the held-out half the skeptic's account (S) has no prediction met and 4 not met, real transmission (R) 2 met and 3 not met, the classical critics' (C) none met and 4 not met; the rest are unclear, too few or not scored. R's two are the same as in round 1: the lines of late companions sit inside another companion's wording only slightly more often than other lines (+3.3 points, less than the plan counts as material), and different companions' versions are mostly independent (13.7% nested), with no material difference by the critics' ratings. No account fits as it was stated.
 
-**Report 319 at يحيى بن سعيد الأنصاري.** 85 versions on 28 student lines; the node does not pass (p = 0.974). The readings that vary below him (68 in all; the 10 held by the most versions), with the student lines that hold each, the lines with two or more versions where every one holds it, how many meaning groups the alternation recurs in, and its weight:
+**ʿUmar’s saying in theme 319 at يحيى بن سعيد الأنصاري.** 85 versions on 28 student lines; the node does not pass (p = 0.974). The readings that vary below him (68 in all; the 10 held by the most versions), with the student lines that hold each, the lines with two or more versions where every one holds it, how many meaning groups the alternation recurs in, and its weight:
 
 | reading | instead of | versions | student lines | whole lines | recurs in | weight |
 |---|---|---|---|---|---|---|

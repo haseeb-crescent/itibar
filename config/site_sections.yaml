@@ -4,6 +4,7 @@ report:
     file: site/wording.parquet
     key: group_id
     template: wording
+    intro: These differences are measured in wording within this saying.
     title: How the wording varies
     arabic: اختلاف الألفاظ
     glossary: [independent-lines]
@@ -12,9 +13,73 @@ report:
     file: site/audit.parquet
     key: group_id
     template: audit
+    intro: This comparison with the six books covers the theme in meaning, including other sayings.
     title: Al-Mizzī’s index of the six books
     arabic: تحفة الأشراف
     glossary: [chain]
+  - id: ilal
+    order: 30
+    file: site/ilal.parquet
+    key: cluster_key
+    template: ilal
+    title: The critics’ case files
+    arabic: كتب العلل
+    intro: These cases are linked by wording. The pivot is where versions diverge. Each preference belongs to the critic.
+    glossary: []
+  - id: theme-ilal
+    order: 40
+    file: site/theme-ilal.parquet
+    key: group_id
+    template: ilal
+    title: Case files linked only by meaning
+    arabic: علل المعنى
+    intro: These disputes were placed in this theme by meaning. Their exact saying is unresolved.
+    glossary: []
+  - id: climb
+    order: 50
+    file: site/climb.parquet
+    key: cluster_key
+    template: climb
+    title: The climb · study sample
+    arabic: دراسة الرفع والوقف
+    intro: This saying was sampled by wording. Two readers looked for a twin with a different attribution, in the same words or expressing the same ruling.
+    glossary: []
+  - id: studies
+    order: 60
+    file: site/studies.parquet
+    key: cluster_key
+    template: studies
+    title: Published hand studies
+    arabic: الدراسات المنشورة
+    intro: The case selects versions by wording. Its results cover that study’s selection of texts and chains.
+    glossary: []
+  - id: lists
+    order: 70
+    file: site/lists.parquet
+    key: cluster_key
+    template: lists
+    title: The mutawātir lists
+    arabic: المتواتر
+    intro: Each entry compares the author’s companions with counts in wording across all supporting sayings and in meaning across confirmed themes.
+    glossary: []
+  - id: theme-lists
+    order: 80
+    file: site/theme-lists.parquet
+    key: group_id
+    template: lists
+    title: Lists in meaning
+    arabic: المتواتر بالمعنى
+    intro: These entries name the theme. Each count in wording covers all the sayings supporting that entry.
+    glossary: []
+  - id: dated
+    order: 90
+    file: site/dated.parquet
+    key: cluster_key
+    template: dated
+    title: The network over time
+    arabic: طرق الحديث عبر الزمن
+    intro: These are independent lines in wording by the death year of the recording compiler, in AH.
+    glossary: []
 narrator:
   - id: classical-identity
     order: 10

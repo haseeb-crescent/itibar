@@ -1,5 +1,14 @@
 {% extends 'base.html' %}
 {% block content %}
-<header class=simple-heading><h1>Findings</h1></header>
-<ul class=files>{% for slug, title in items %}<li><a href="{{ slug }}/">{{ title }}</a></li>{% endfor %}</ul>
+<header class=simple-heading><h1>What we found</h1>
+{% if report_url %}<p><a href="{{ report_url }}">Technical report</a></p>{% endif %}</header>
+{% for id, question, slugs in questions %}
+<section class="page-section question" id="{{ id }}">
+<h2>{{ question }}</h2>
+<p>{% for source, sentence in answers[id] %}<a href="{{ links[source] }}">{{ sentence }}</a> {% endfor %}</p>
+<ul>{% for slug in slugs %}<li><a href="{{ slug }}/">{{ items[slug] }}</a></li>{% endfor %}
+{% if id == 'checks' %}<li><a href="../gold/">The gold set</a></li>{% endif %}
+{% if id == 'transmission' %}<li><a href="../cases/">Replication scoreboard and cases</a></li>{% endif %}</ul>
+</section>
+{% endfor %}
 {% endblock %}

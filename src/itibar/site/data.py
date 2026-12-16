@@ -9,6 +9,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 import yaml
 
+from itibar.numbering import standard_ref
 from itibar import data, gold, grades, mudallisin, paths, translate
 from itibar.matn import _matn
 
@@ -238,13 +239,13 @@ class Corpus:
             WHERE e.group_id BETWEEN ? AND ? ORDER BY e.group_id, u, v
         """, window))
         refs = grouped(query(self.con, """
-            SELECT DISTINCT h.group_id, h.book_id, h.no_inbook
+            SELECT DISTINCT h.group_id, h.book_id, h.no_inbook, h.id AS hadith_id
             FROM members h JOIN selection USING (group_id)
             WHERE h.group_id BETWEEN ? AND ? ORDER BY 1, 2, 3
         """, window))
         texts = self.representatives(lo, hi)
         chains = grouped(query(self.con, """
-            SELECT c.group_id, c.sanad_id, c.book_id, h.no_inbook, s.matn AS recorded_grade, c.matn_no,
+            SELECT c.group_id, c.sanad_id, c.book_id, c.hadith_id, h.no_inbook, s.matn AS recorded_grade, c.matn_no,
                    c.defects_v2_ibn_hajar, c.defects_v2_ibn_al_salah, c.unnamed_companion,
                    c.book_role_positions, c.connected, c.code_v2_ibn_hajar, c.rule_v2_ibn_hajar,
                    list(struct_pack(rawi := p.rawi_id, word := w.word_raw, norm := w.word) ORDER BY p.pos)
@@ -260,6 +261,9 @@ class Corpus:
         for row in records:
             gid = row["group_id"]
             text = texts.get(gid, {})
+            for ref in [*refs[gid], *chains[gid], text]:
+                if ref.get("hadith_id"):
+                    ref["standard"] = standard_ref(ref["hadith_id"])
             yield row, nodes[gid], edges[gid], refs[gid], text, chains[gid]
 
     def representatives(self, lo, hi):

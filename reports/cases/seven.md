@@ -30,11 +30,11 @@ Each row compares another pupil of the same teacher with a restored compiler lin
 | Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
 |---|---|---|---|---|---|---|---|
 | r7272 → r6659 | 3482000, 14753300 | معمر بن أبي عمرو الأزدي (r7633) | 20 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
-| r7272 → r6659 | 3482000, 14753300 | يونس بن يزيد الأيلي (r8621) | 17 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 6 readable |
-| r7272 → r6659 | 3482000, 14753300 | عقيل بن خالد الأيلي (r5688) | 12 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
-| r7272 → r6659 | 3482000, 14753300 | شعيب بن أبي حمزة الأموي (r3801) | 10 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 5 readable |
+| r7272 → r6659 | 3482000, 14753300 | يونس بن يزيد الأيلي (r8621) | 17 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 6 readable |
+| r7272 → r6659 | 3482000, 14753300 | عقيل بن خالد الأيلي (r5688) | 12 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
+| r7272 → r6659 | 3482000, 14753300 | شعيب بن أبي حمزة الأموي (r3801) | 10 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 5 readable |
 | r7272 → r6659 | 3482000, 14753300 | فليح بن سليمان الأسلمي (r6437) | 3 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
-| r7272 → r6659 | 3482000, 14753300 | محمد بن عبد الله الزهري (r7133) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r7272 → r6659 | 3482000, 14753300 | محمد بن عبد الله الزهري (r7133) | 3 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
 | r7272 → r6659 | 3482000, 14753300 | عبد الرحمن بن أبي الزناد القرشي (r4264) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 | r7272 → r6659 | 3482000, 14753300 | عبد الرحيم بن عبد العزيز (r21056) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
 

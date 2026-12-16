@@ -35,9 +35,11 @@ We asked three questions of about 8,000 such cases.
 
 *Added after the scored run (§17).* **Which way did they lean?** When two versions differed only in whether the report was raised to the Prophet or stopped at a companion, the critics chose the stopped one 87% of the time. When one chain was connected and the other broken, they chose the broken one 65% of the time. They suspected the fuller, neater version, because a careless transmitter tends to tidy a report up. Take al-Tirmidhī's case 81. Wuhayb transmitted a report with an unnamed man in the chain; Mālik and others had it without him. al-Bukhārī leaned toward Wuhayb's longer chain. When he died, one independent line carried it against seven. All sixteen lines written later carry the shorter chain. So the later record moved away from him. But that is what we would see if he was wrong, and also what we would see if he was right and later transmitters dropped the unnamed man as they went. The later record cannot tell those apart.
 
-Splitting T3 by direction shows where this matters. Where a critic preferred a broken chain over a connected one, later lines moved away from his choice by more than chance would (14 points). That is the tidying both readings expect. Where he preferred a longer chain, as al-Bukhārī did here, there is no pattern across cases (within a point of chance), so case 81 is one case, not a trend. For stopped versions the corpus is silent: it only records reports raised to the Prophet.
+Splitting T3 by direction shows where this matters. Where a critic preferred a broken chain over a connected one, later lines moved away from his choice by more than chance would (14 points). That is the tidying both readings expect. Where he preferred a longer chain, as al-Bukhārī did here, there is no pattern across cases (within a point of chance), so case 81 is one case, not a trend. This test omits stopped versions. The climb study looks for them separately.
 
-What this cannot show. A critic who memorised vast numbers of routes may have known chains that were only written down later, so this is not a test of foresight. The later books are a sample of what survived, and they leave out versions stopped at a companion. And a match between the critics and Ibn Ḥajar's grades is the tradition agreeing with itself. What the tests do show is that the critics were careful, consistent counters who knew where disagreements sat. Whether their firm verdicts fared better than their hesitant ones, the data are too thin to say.
+In the held-out cases the pivot was the common link in 7.8% of the original tests (using a companion bundle where possible) and 8.3% by wording. The share at a partial common link fell from 74.5% to 53.3%. Another version of the dispute can fall in a different saying in the same theme.
+
+What this cannot show. A critic who memorised vast numbers of routes may have known chains that were only written down later, so this is not a test of foresight. The later books are a sample of what survived, and this test leaves out versions stopped at a companion. And a match between the critics and Ibn Ḥajar's grades is the tradition agreeing with itself. What the tests do show is that the critics were careful, consistent counters who knew where disagreements sat. Whether their firm verdicts fared better than their hesitant ones, the data are too thin to say.
 
 ## 1. Sources and labels
 
@@ -571,11 +573,105 @@ This is the closest the data come to asking whether the critics knew something b
 
 ## Reproduction note
 
-The climb rebuild reproduced every headline. On the final reference half, supplemental
-T3 has 1,006 cases against 1,007, T4(b) is 14.0% against 15.9% (two of 107 phrases),
-and the Claude T1 base differs by one. Rebuilt shared inputs, particularly the
-supplemental chains and identity layer, are the likely cause. All conclusions and
-pass/fail results are unchanged. The [committed tables](ilal/tests/) remain the record.
+### Deterministic release build · 16 December 2026
+
+Two independent runs of the linker and mapper at
+`b5c8996050700fd74bc255a64d31a6e5437ee072` used the same source files with
+`PYTHONHASHSEED=1` and `271828`. Both Parquet files passed a byte comparison
+(`cmp`). The SHA-256 values were identical across runs.
+
+| File | Rows | SHA-256 |
+|---|---:|---|
+| links.parquet | 23,694 | `8981f6f9bcb890fdaf1dc803deb12b98d675b962982c249c2a3598247bb2e6b5` |
+| version_chains.parquet | 984,630 | `e137c8ae04d7d7fe80ceea5093134140c2d42f05306447239703c4910a374c66` |
+
+Equal inverse document frequencies now sort by word. Equal candidate weights,
+companion counts and version overlaps sort by ID. The mapper sums word
+weights in a fixed order. It preserves ties between disputed versions and
+uses the lowest tied version ID for the accompanying relation.
+
+All 23,694 keys (label set and case ID) survive. Compared with the published
+links, 651 rows differ (218 final, 223 Claude, 210 Codex). There are 447
+cluster changes, 193 candidate-count changes and 15 companion changes, with
+overlap. Compared with the working copy, 195 rows differ. Compared with
+the 15 December preview, 199 differ (186 candidate counts and 13 companions).
+No selected version, theme, confidence, link score or split changed.
+
+Joining the mappings on label set, case, dispute, source and chain ID found
+2,169 additional rows against 15 December and no dropped rows. All additions
+are supplemental chains at exactly 0.5, the inclusive text threshold.
+
+We reran T1–T6 once on the verified pair. Across all three label sets,
+no prediction score changed in either half from 15 December. Some T2 and T3
+estimates moved. Against the registered
+tables, only S in final held-out T4(b) moves, from *not met* to *unclear*.
+The rerun recovers 15 of 107 phrases (14.0%, 95% interval 6.1–23.9%),
+against 6.8% for the placebo. The registered result was 17 of 107 (15.9%).
+**The cause of the drop from 15.9% to 14.0% remains unknown.** The previous
+links and mapping also gave 14.0% on the current inputs. In the separate
+post hoc test by wording, the result is 10 of 80 (12.5%).
+
+The [source record](../config/release_sources.json) covers both files and
+the test outputs. The [cell comparisons](ilal/rebuild.json) ending in
+`_to_deterministic` compare the registered and 15 December results with this
+build. The earlier comparisons below describe the 15 December build.
+
+### Earlier site release check · 15 December 2026
+
+The [committed tables](ilal/tests/) preserve the registered results. The release keeps them
+under `ilal/registered/` and carries the 16 December rerun under `ilal/tests/`. The
+[changed cells](ilal/rebuild.json) give before and after values by JSON path for T1–T6,
+excluding elapsed times. The original comparisons end at the 15 December run. The original
+predictions above have not been rescored in place.
+
+| File | Producer evidence | SHA-256 prefix | Rows |
+|---|---|---|---:|
+| Previous links | Release manifest for checkout `77b3a06`, producer `2ca482257232a87f6f731a6920a5ad8080bc8f68` | 59012cadfa8e | 23,694 |
+| Working links | Climb rebuild on 12 December, tree at write time `bfe65a360f4ae9a57ef06a9082e3d6fb1064a6f6` | 1f54b8786bfd | 23,694 |
+| Release candidate | Isolated rebuild on `e1f57c053228b8cff5ad11a19505a326c20f51f8` | 753e06c47c8f | 23,694 |
+
+The working links and mapping were written at 17:12:35 and 17:17:03 EST. The climb
+reflog brackets both writes between bfe65a3 at 17:11:35 and f971e29 at 17:19:22.
+There is no launch SHA attached to those working files. The linker and mapper are
+unchanged across these revisions (introduced at 36b13bc and 856fcc9 respectively).
+The manifest identifies the earlier producer directly. The working-tree attribution is
+an inference from the timestamps. The new build has its own full digests in
+[release_sources.json](../config/release_sources.json).
+
+We joined on label set and case ID. There were no added or dropped keys. Column
+counts overlap.
+
+| Comparison | Changed rows | Final / Claude / Codex | Cluster | Evidence | Companion |
+|---|---:|---|---:|---:|---:|
+| Previous → working | 614 | 204 / 208 / 202 | 447 | 158 | 13 |
+| Previous → fresh | 615 | 203 / 206 / 206 | 447 | 159 | 13 |
+| Working → fresh | 165 | 57 / 56 / 52 | 0 | 155 | 10 |
+
+All 447 new cluster assignments agree with the version-to-cluster table. The selected
+version, theme, score, confidence and split are unchanged. The evidence changes
+against the fresh file affect only the candidate count. The linker takes a bounded
+set of rare words and uses the first tied companion in an unordered chain query.
+Those choices are sensitive to iteration order. The three hashes identify actual
+runs, without assuming a later rerun will be byte-identical.
+
+We also rebuilt `version_chains.parquet` (983,085 previous, 982,727 working,
+982,461 fresh). On the same current inputs we ran both halves and all three label
+sets with (1) previous links and mapping, (2) previous links and fresh mapping
+and (3) fresh links and mapping. Changing links alone moved T1 and T2. In held-out
+T1 only Claude moved, from 2,854 to 2,855 base disputes. With both replacements,
+the final held-out T2 unfamiliar-route denominator went from 429 to 427 and the
+model’s cross-validated accuracy from 0.75898 to 0.75868. The mapping also moved
+T3’s supplemental estimates. Its final held-out denominator is 1,007 in both
+the old-pair and fresh runs, against 1,006 in the working run. No T1–T6 prediction
+changed score between these controlled runs.
+
+**The fresh run differs from the registered tables.** In all three controlled runs,
+final held-out T4(b) recovers 14.0% of the 107 phrases against the registered
+15.9%. The score for S changes from *not met* to *unclear*. This occurs even
+with the previous pair. The changed links cannot explain it. No other registered
+T1–T6 score changed. T7 uses separate network and wording inputs. In Little’s
+wording comparison the rerun counts 13 entries and 20.0% at the named narrators,
+against 15 and 16.7% registered. The hub comparisons are unchanged.
 
 ## Saying-level comparison (post hoc)
 

@@ -21,7 +21,7 @@ For each saying it merges the chains carrying that text into one graph and measu
 - **A derived grade with a receipt.** The grade the classical narrator ratings imply, with every
   step written out.
 
-The machinery issues no verdicts of its own and uses no machine learning. Every number traces to
+The machinery issues no verdicts of its own. The graph calculations use fixed rules. The studies document model readings and the climb’s retrieval models separately. Every number traces to
 the source data. The corpus inputs and rules are open.
 
 ### Checked against the classical scholars
@@ -39,7 +39,10 @@ companions; 22 more test the corroborated grade, the number class, the classical
 on tadlīs, the unnamed companion and narrators whose standing depends on the link; 8 more are the critics' own claims
 quoted from the texts (al-Ṭabarānī's tafarrud, al-Tirmidhī's ḥasan gharīb, ḥasan ṣaḥīḥ and «وفي الباب», al-Ḥākim's
 «على شرط» and al-Dhahabī's correction of it); 5 more check the network over time, two of them against a dispute in
-Western scholarship. The test suite asserts every one, the narrow cases down to the exact narrators.
+Western scholarship. The suite checks the recorded measurements, down to the exact narrators in narrow cases.
+[Al-Kattānī entry 10 (K10)](reports/gold.md) is a documented disagreement with the label.
+Ibn al-Ṣalāḥ’s *mashhūr* describes fame. The count class differs, with 18 independent lines
+in the full wording bundle and 19 in meaning.
 
 ### What it finds
 
@@ -115,34 +118,35 @@ and receipt one click further down for anyone checking the work ([docs/prompts/s
 DECISIONS D97–D105, D122).
 
 * **Search** in English or Arabic: a few words of the hadith, a narrator's name, a book, or a book and number
-  ("Bukhari 1"). Results carry the English title, the Arabic opening, the major collections, the independent
+  ("Bukhari 3138", "Muslim 1907a", "Abu Dawud 2201", "Malik 61/1"). Results carry the English title, the Arabic opening, the major collections, the independent
   lines and the classical term of the best chain; filter by topic, collection, grade and number class.
   **Browse** by topic, collection, notable narrator, or the famous reports.
-* **A report page** answers first and shows the evidence after: the English title and Arabic opening with the
+* **A saying page** opens with the Arabic text and an English title where available, with the
   collections that record it; *At a glance* — sentences generated from the record (how many companions, how
   many independent lines with everyone and with trustworthy narrators only, the bottleneck, where it spreads,
-  the classical grade of its best chain beside the grade the dataset records), each linked to the section that
+  the rule-based grade of its best chain beside the lowest recorded chain code in that saying), each linked to the section that
   computes it; *How it reached the books* — the transmission tree as generations, named where few and grouped
   where many, with the independent lines drawn in colour and a filter in words (Everyone · Excluding abandoned
   narrators · Truthful and above · Trustworthy only) that says what changes; *Why this grade* — the best chain
   with each narrator's rating, the rule in one sentence, the weak point and the second chain that covers it;
   the books, every chain, the classical notes (with the critics' own remarks on the report, quoted from the
-  corpus text, from PR 7's `out/verdicts.parquet`), and *For specialists*: κ and κ_lower at each step, the cut
+  corpus text, from `out/sayings/verdicts.parquet`), and *For specialists*: κ and κ_lower at each step, the cut
   vertices, common links, number class and dates, every receipt, the full graph and the record as JSON.
 * **A narrator page** says who he was (English and Arabic names, generation, dates in AH and CE, where he lived),
   his rating on Ibn Ḥajar's twelve-step scale with its meaning, tadlīs and conditional rulings, his place in
   transmission, his main teachers and students, and what the critics said about him.
 * **The glossary** defines every term the site uses, in plain English with the Arabic and its source; every
   term on a page shows its definition on hover or tap.
-* **English.** A saying can use a HadeethEnc match of its own or an existing translation
-  of its exact Arabic opening. Otherwise the reader sees Arabic alone. 1,438 sayings match
-  HadeethEnc. 39,409 saying openings have no machine translation (38,796 distinct strings).
-  The separate translation queue is `out/sayings/missing_openings.parquet`. No translations were commissioned.
+* **English.** Machine translations are a reading aid beside the Arabic. No research number uses them.
+  English covers 43,242 of 43,243 saying openings and all 42,998 nonempty full texts selected
+  from the best chains. One opening remains in Arabic. These are page counts including exact reuse.
+  The new readings carry the model name (DeepSeek V4.1 Flash 1214, Muse Ember 1.1 Free or GPT-6.3 Astra).
+  Human titles from HadeethEnc take precedence where available. See the [selection and checks](translations/SAYINGS.md).
 * **Links.** `/reports/<gid>/` lists sayings by distinct member count, their companions, κ in meaning and unplaced chains.
   A lone saying also appears there. `/reports/<gid>/<anchor>/` identifies `c<gid>-<anchor>`.
   “Read the full text” uses the version carrying the best single chain, starting at the companion’s narrative.
-  Book references use the source’s own hadith-kg numbering. The published revision remains pinned
-  until the next site release. The screenshots below show the earlier theme reader.
+  Standard references link to Sunnah.com beside the hadith-kg number. Only exact crosswalk
+  hits enter standard-number search. The screenshots below show the earlier theme reader.
 
 | Report 319 at a glance | The tree, trustworthy narrators only, independent lines drawn | Why this grade (a corroborated chain) |
 |---|---|---|
@@ -152,8 +156,8 @@ DECISIONS D97–D105, D122).
 
 The [Hugging Face dataset](https://huggingface.co/datasets/HacCH/itibar) is the source for the site’s
 evidence. GitHub Pages builds from `config/site.yaml`’s dataset commit. Report and narrator pages
-answer in HTML. The browser loads the tree, chains, receipts, wording, classical identity and
-al-Mizzī comparison as needed. The Dataset page shows file checksums and row counts, and Findings
+answer in HTML. The browser loads the tree, chains, receipts, wording, classical identity,
+al-Mizzī audit, disputes, list entries, studies and dated networks as needed. The Dataset page shows file checksums and row counts, and Findings
 links the committed plain-words passages and regenerated figures to their rows.
 
 ```bash
@@ -180,7 +184,8 @@ and [DECISIONS](DECISIONS.md#site).
 
 After `make bundles text`, run `make sayings saying-english verdicts lists gold`.
 Use `out/sayings/index.parquet` for one row per saying, with page URLs and paired counts.
-The English step matches the committed HadeethEnc data locally. With PR 27 and the existing
+The English step matches the committed HadeethEnc data locally. Run `make translate-status` to count
+coverage with the saved machine translations and exact reuse (D258). With PR 27 and the existing
 ʿilal and wording outputs present, `make saying-ilal` regenerates the post hoc comparisons.
 None of these targets runs the full network. `make ci` exercises the pipeline on a sample.
 Its text frequencies differ from the corpus, so `make gold-membership` freezes only gold chain
@@ -235,6 +240,20 @@ The source database is read-only input: opened `mode=ro&immutable=1`, never modi
 committed. Revision and digest are pinned in `config/source.yaml`.
 
 ## Data and provenance
+
+### Reading the two levels and the references
+
+Read a theme as a count in meaning and a saying as a count in wording. The saying is
+a working floor and the theme a ceiling. A split can hide routes and a mistaken merge
+can mix texts. For a list wording, D257 counts the union of chains in supporting
+sayings. The recorded grade belongs to the theme. For the saying we reconstruct
+a comparison from the lowest recorded chain code.
+
+Edition numbers come from [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api/tree/df57907be35291c91ad6a6691180e22ca9920784)
+(Unlicense, pinned at `df57907be35291c91ad6a6691180e22ca9920784`). Only the crosswalk
+is distributed. It preserves all parts of a range and displays the first citation.
+The Muwaṭṭaʾ uses Sunnah.com book/hadith numbering. Unmatched records retain their
+hadith-kg numbers. See [coverage and controls](reports/numbering.md).
 
 Input: [emadjumaah/hadith-kg](https://huggingface.co/datasets/emadjumaah/hadith-kg), file
 `hadith-kg.db` (CC-BY-4.0), built by [emadjumaah/hadith](https://github.com/emadjumaah/hadith)
@@ -1358,7 +1377,7 @@ A case states what each method concludes and why they part. It gives no verdict 
 | `out/unnamed_tops.parquet` | every chain top that is the unnamed person: mention, designation, method, class, phrase (PR 6 §1) |
 | `out/narrators.parquet` | the narrator census (one row per narrator on any bundle) |
 | `out/narrator_links.parquet` | teacher → student pairs over every bundle's on-route links, counted in reports and chains (the site's teachers and students) |
-| `translations/<kind>.parquet` | the English layer for the site — books, topics, places, critics, narrators, report openings and texts — one row per item with its Arabic source, source hash, producer, model and prompt hash (D102); `translations/checks.parquet` the second-pass check; `translations/hadeethenc.parquet` and `translations/source/hadeethenc_en.jsonl` HadeethEnc's human translations and their join (D101). Nothing computed reads them |
+| `translations/<kind>.parquet` | the English layer for the site — books, topics, places, critics, narrators, report openings and texts — one row per item with its Arabic source, source hash, producer, model and prompt hash (D102); `translations/checks.parquet` the second-pass check; `translations/hadeethenc.parquet` and `translations/source/hadeethenc_en.jsonl` HadeethEnc's human translations and their join (D101). The saying readings, alternatives, corrections and `agreement.parquet` document D258. No research number uses them |
 | `out/texts.parquet` | one row per version (block of a record): raw text and offsets, comparison tokens and their segment labels, kind, chains and attribution (`attrib_basis`, `attrib_chains`, `meeting_rawi`, `designated_rawi`, `alt_chains`), references, stated differences, cuts, companions, book copies (D124–D133) |
 | `out/morph.parquet` | CAMeL Tools analyses (roots, lemmas, POS) per word type of the comparison layer (D131) |
 | `out/units.parquet` | one row per version × companion: text cluster, report, how it joined (text or reference), weight (D134–D136) |

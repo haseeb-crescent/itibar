@@ -542,7 +542,7 @@ Headline numbers under each run:
 
 **Against the three accounts.** Of the scored predictions, the skeptic's account (S) has 1 met and 3 not met; real transmission (R) 2 and 3; the classical critics' (C) 0 and 5. The rest are unclear (§11). No account fits as it was stated. The words follow the chains far more often than chance would allow, so chains and wording are not unrelated. How far they fall short of honest transmission cannot be measured: no simulated world reproduces the corpus, whose versions sort by line less well than in the honest worlds but sit with another line no more often than in them. Something in the corpus blurs the lines without pulling a version toward any particular other line. Wording that drew together across all lines over time would do it; so would a test that sees less in real texts than in simulated ones. This run cannot tell which. Of the predictions scored directly, real transmission's are met on the companions' independence and on the late companions, the skeptic's on the dives, and the classical critics' on none: a weak narrator's line changes the text no more often than a trusted one's, and the higher flagged share under distrusted carriers is matched in the honest worlds, where it comes from the shape of the trees alone.
 
-**One saying, step by step: report 319.** ʿUmar's «إنما الأعمال بالنيات» is the classic case of a famous saying on a single strand: ʿUmar, ʿAlqama b. Waqqāṣ, Muḥammad b. Ibrāhīm al-Taymī, Yaḥyā b. Saʿīd al-Anṣārī, and then a fan of students from Yaḥyā on. Here it has 94 versions as ʿUmar's, in 43 compilers' books.
+**One saying, step by step: ʿUmar’s saying in theme 319.** ʿUmar's «إنما الأعمال بالنيات» is the classic case of a famous saying on a single strand: ʿUmar, ʿAlqama b. Waqqāṣ, Muḥammad b. Ibrāhīm al-Taymī, Yaḥyā b. Saʿīd al-Anṣārī, and then a fan of students from Yaḥyā on. Here it has 94 versions as ʿUmar's, in 43 compilers' books.
 
 Above Yaḥyā there is almost nothing to test. ʿAlqama has 2 student lines, too few ways of arranging them for any answer (10). Muḥammad b. Ibrāhīm has 3, but 88 of his 93 versions come through Yaḥyā (one of the others names a Yaḥyā b. Saʿīd resolved as al-Qaṭṭān, born the year after Muḥammad b. Ibrāhīm died), so the test can say little (p = 0.415).
 
@@ -552,7 +552,7 @@ So for this saying the words neither confirm nor contradict that Yaḥyā's stud
 
 The first hadith of al-Bukhārī's Ṣaḥīḥ comes from al-Ḥumaydī from Sufyān b. ʿUyayna from Yaḥyā. 3a found it to be a copy of al-Ḥumaydī's own Musnad (no. 30): the same text, except that al-Bukhārī's lacks the first of the two emigration clauses («فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله»). A copy is not counted as new evidence (D148), so al-Bukhārī's omission does not enter the test as a variant of its own.
 
-The nodes of report 319 (T is the share of versions whose nearest version from another book is on their own branch; the null mean is the same share with the branches shuffled within books):
+The nodes of ʿUmar’s saying in theme 319 (T is the share of versions whose nearest version from another book is on their own branch; the null mean is the same share with the branches shuffled within books):
 
 | depth | narrator | versions | branches | arrangements | p | T | null mean |  |
 |---|---|---|---|---|---|---|---|---|

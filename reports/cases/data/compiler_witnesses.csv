@@ -59,26 +59,26 @@ fitr,أحمد بن شعيب النسائي (r9880),أحمد بن محمد الط
 fitr,أحمد بن شعيب النسائي (r9880),أحمد بن محمد الطحاوي (r10306),جعفر بن محمد الفريابي (r13810),1,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
 fitr,أحمد بن شعيب النسائي (r9880),أحمد بن محمد الطحاوي (r10306),الحسن بن خضر الأسيوطي (r14726),1,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
 fitr,أحمد بن شعيب النسائي (r9880),أحمد بن محمد الطحاوي (r10306),حمزة بن محمد الكناني (r15867),1,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),عبيد الله بن عمر العدوي (r5421),58,no_reading,0 flags / 0 readable,no_sign,0 flags / 27 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),أيوب السختياني (r746),23,no_reading,0 flags / 0 readable,no_sign,0 flags / 17 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),عمر بن نافع القرشي (r6013),14,no_reading,0 flags / 0 readable,no_sign,0 flags / 12 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),الليث بن سعد الفهمي (r6641),13,no_reading,0 flags / 0 readable,no_sign,0 flags / 6 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),الضحاك بن عثمان الحزامي (r1490),11,no_reading,0 flags / 0 readable,no_sign,0 flags / 8 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),عبد الله بن عمر العدوي (r4968),10,no_reading,0 flags / 0 readable,no_sign,0 flags / 4 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),عبيد الله بن عمر العدوي (r5421),58,no_reading,0 flags / 0 readable,cannot flag,0 flags / 27 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),أيوب السختياني (r746),23,no_reading,0 flags / 0 readable,cannot flag,0 flags / 17 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),عمر بن نافع القرشي (r6013),14,no_reading,0 flags / 0 readable,cannot flag,0 flags / 12 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),الليث بن سعد الفهمي (r6641),13,no_reading,0 flags / 0 readable,cannot flag,0 flags / 6 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),الضحاك بن عثمان الحزامي (r1490),11,no_reading,0 flags / 0 readable,cannot flag,0 flags / 8 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),عبد الله بن عمر العدوي (r4968),10,no_reading,0 flags / 0 readable,cannot flag,0 flags / 4 readable
 fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),محمد بن عبد الرحمن الأنصاري (r7057),5,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),يونس بن يزيد الأيلي (r8621),4,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),أيوب بن موسى القرشي (r774),3,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),نجيح بن عبد الرحمن السندي (r7877),3,no_reading,0 flags / 0 readable,no_sign,0 flags / 3 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),سليمان بن طرخان التيمي (r3601),2,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),يونس بن يزيد الأيلي (r8621),4,no_reading,0 flags / 0 readable,cannot flag,0 flags / 2 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),أيوب بن موسى القرشي (r774),3,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),نجيح بن عبد الرحمن السندي (r7877),3,no_reading,0 flags / 0 readable,cannot flag,0 flags / 3 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),سليمان بن طرخان التيمي (r3601),2,no_reading,0 flags / 0 readable,cannot flag,0 flags / 2 readable
 fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),سليمان بن موسى القرشي (r3630),2,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),شعيب بن أبي حمزة الأموي (r3801),2,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),شعيب بن أبي حمزة الأموي (r3801),2,no_reading,0 flags / 0 readable,cannot flag,0 flags / 2 readable
 fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),يحيى بن سعيد الأنصاري (r8272),2,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),المعلى بن إسماعيل المدني (r31898),2,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),المعلى بن إسماعيل (r31899),2,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),سفيان بن عيينة الهلالي (r3443),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),المعلى بن إسماعيل المدني (r31898),2,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),المعلى بن إسماعيل (r31899),2,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),سفيان بن عيينة الهلالي (r3443),1,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
 fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),سليمان بن موسى القرشي (r3631),1,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),ابن إسحاق القرشي (r6811),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
-fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),يونس بن عبيد العبدي (r8616),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),ابن إسحاق القرشي (r6811),1,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
+fitr,نافع مولى ابن عمر (r7863),مالك بن أنس الأصبحي (r6659),يونس بن عبيد العبدي (r8616),1,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
 ifk,يحيى بن آدم الأموي (r8192),إسحاق بن راهويه المروزي (r927),الحسين بن الأسود العجلي (r1337),1,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
 hijra,عبد الرزاق بن همام الحميري (r4533),إسحاق بن راهويه المروزي (r927),محمد بن يحيى الذهلي (r7323),4,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
 hijra,عبد الرزاق بن همام الحميري (r4533),إسحاق بن راهويه المروزي (r927),محمد بن أبي عمر العدني (r7317),2,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
@@ -161,12 +161,12 @@ trip,سفيان بن عيينة الهلالي (r3443),الحميدي عبد ا�
 trip,عبد العزيز بن أبي حازم المخزومي (r4553),الحميدي عبد الله بن الزبير (r4698),محمد بن زنبور المكي (r6970),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
 trip,قتيبة بن سعيد الثقفي (r6460),أحمد بن شعيب النسائي (r9880),محمد بن الحسين الآجري (r27715),1,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
 trip,معمر بن أبي عمرو الأزدي (r7633),عبد الرزاق بن همام الحميري (r4533),عبد الأعلى بن عبد الأعلى القرشي (r4207),5,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
-trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),الليث بن سعد الفهمي (r6641),6,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
-trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),بكر بن مضر القرشي (r1940),5,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
-trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),عبد العزيز بن أبي حازم المخزومي (r4553),3,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
-trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),نافع بن يزيد الكلاعي (r7787),3,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
-trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),عبد العزيز بن محمد الدراوردي (r4591),2,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
-trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),عبد الله بن جعفر الزهري (r4763),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
+trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),الليث بن سعد الفهمي (r6641),6,no_reading,0 flags / 0 readable,cannot flag,0 flags / 2 readable
+trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),بكر بن مضر القرشي (r1940),5,no_reading,0 flags / 0 readable,cannot flag,0 flags / 2 readable
+trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),عبد العزيز بن أبي حازم المخزومي (r4553),3,no_reading,0 flags / 0 readable,cannot flag,0 flags / 2 readable
+trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),نافع بن يزيد الكلاعي (r7787),3,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
+trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),عبد العزيز بن محمد الدراوردي (r4591),2,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
+trip,يزيد بن الهاد الليثي (r8452),مالك بن أنس الأصبحي (r6659),عبد الله بن جعفر الزهري (r4763),1,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
 contagion,إسماعيل بن علية الأسدي (r1003),أحمد بن حنبل الشيباني (r488),يعقوب بن إبراهيم العبدي (r8514),2,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
 contagion,إسماعيل بن علية الأسدي (r1003),أحمد بن حنبل الشيباني (r488),ابن أبي شيبة العبسي (r5049),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
 contagion,الحكم بن نافع البهراني (r1382),أحمد بن حنبل الشيباني (r488),عبد الله بن عبد الرحمن الدارمي (r4900),3,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
@@ -260,9 +260,9 @@ see,حميد بن أبي حميد الطويل (r2531),إسماعيل بن جع�
 see,حميد بن أبي حميد الطويل (r2531),إسماعيل بن جعفر الأنصاري (r1012),محمد بن إبراهيم السلمي (r6795),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
 see,حميد بن أبي حميد الطويل (r2531),إسماعيل بن جعفر الأنصاري (r1012),محمد بن جعفر الأنصاري (r6905),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
 see,عبد الله بن بكر الباهلي (r4746),أحمد بن حنبل الشيباني (r488),علي بن معبد المصري (r24848),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
-see,عبد الله بن ذكوان القرشي (r4798),مالك بن أنس الأصبحي (r6659),شعيب بن أبي حمزة الأموي (r3801),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
-see,عبد الله بن ذكوان القرشي (r4798),مالك بن أنس الأصبحي (r6659),عبد الرحمن بن أبي الزناد القرشي (r4264),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
-see,عبد الله بن ذكوان القرشي (r4798),مالك بن أنس الأصبحي (r6659),ورقاء بن عمر اليشكري (r8149),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
+see,عبد الله بن ذكوان القرشي (r4798),مالك بن أنس الأصبحي (r6659),شعيب بن أبي حمزة الأموي (r3801),1,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
+see,عبد الله بن ذكوان القرشي (r4798),مالك بن أنس الأصبحي (r6659),عبد الرحمن بن أبي الزناد القرشي (r4264),1,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
+see,عبد الله بن ذكوان القرشي (r4798),مالك بن أنس الأصبحي (r6659),ورقاء بن عمر اليشكري (r8149),1,no_reading,0 flags / 0 readable,cannot flag,0 flags / 1 readable
 see,محمد بن إبراهيم السلمي (r6795),أحمد بن حنبل الشيباني (r488),محمد بن المثنى العنزي (r6861),1,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
 see,معاوية بن عمرو الأزدي (r7589),أحمد بن حنبل الشيباني (r488),أحمد بن أبي رجاء الهروي (r459),2,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
 see,معاوية بن عمرو الأزدي (r7589),أحمد بن حنبل الشيباني (r488),محمد بن أحمد الأزدي (r28164),1,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable
@@ -364,11 +364,11 @@ syria,يحيى بن إسحاق البجلي (r8215),أحمد بن حنبل ال�
 syria,يحيى بن إسحاق البجلي (r8215),أحمد بن حنبل الشيباني (r488),زهير بن حرب الحرشي (r3036),1,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
 book,يزيد بن هارون الواسطي (r8488),أحمد بن حنبل الشيباني (r488),عبيد الله بن سعيد اليشكري (r5390),2,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
 seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),معمر بن أبي عمرو الأزدي (r7633),20,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
-seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),يونس بن يزيد الأيلي (r8621),17,no_reading,0 flags / 0 readable,no_sign,0 flags / 6 readable
-seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),عقيل بن خالد الأيلي (r5688),12,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
-seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),شعيب بن أبي حمزة الأموي (r3801),10,no_reading,0 flags / 0 readable,no_sign,0 flags / 5 readable
+seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),يونس بن يزيد الأيلي (r8621),17,no_reading,0 flags / 0 readable,cannot flag,0 flags / 6 readable
+seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),عقيل بن خالد الأيلي (r5688),12,no_reading,0 flags / 0 readable,cannot flag,0 flags / 2 readable
+seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),شعيب بن أبي حمزة الأموي (r3801),10,no_reading,0 flags / 0 readable,cannot flag,0 flags / 5 readable
 seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),فليح بن سليمان الأسلمي (r6437),3,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
-seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),محمد بن عبد الله الزهري (r7133),3,no_reading,0 flags / 0 readable,no_sign,0 flags / 2 readable
+seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),محمد بن عبد الله الزهري (r7133),3,no_reading,0 flags / 0 readable,cannot flag,0 flags / 2 readable
 seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),عبد الرحمن بن أبي الزناد القرشي (r4264),2,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
 seven,محمد بن شهاب الزهري (r7272),مالك بن أنس الأصبحي (r6659),عبد الرحيم بن عبد العزيز (r21056),2,no_reading,0 flags / 0 readable,no_reading,0 flags / 0 readable
 ubada,مسدد بن مسرهد الأسدي (r7426),أبو داود السجستاني (r3567),بكر بن حماد التاهرتي (r46158),2,no_reading,0 flags / 0 readable,no_sign,0 flags / 1 readable

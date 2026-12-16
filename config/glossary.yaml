@@ -24,9 +24,9 @@ terms:
     arabic: حديث
     short: All the recorded versions of one saying or event, gathered from every book that has it.
     body: >-
-      The dataset groups the narrations that carry the same meaning into one report (it calls
-      them meaning groups). A report page brings together every chain of every version in every
-      book. Report numbers on this site are the dataset's group numbers.
+      A theme is a hadith-kg meaning group. A saying groups versions by wording within
+      the theme. The first number in a reader address identifies the theme. The second
+      identifies the saying. A companion report follows one companion within that saying.
     source: The dataset (hadith-kg), which groups narrations by meaning.
     see: [hadith, dataset]
 
@@ -63,7 +63,7 @@ terms:
     short: The text of the hadith itself — the words the chain passed on.
     body: >-
       The versions of one report differ in wording, length and detail. This site shows one full
-      text and the report's opening as the dataset records them.
+      version from the best chain and the most common opening among the saying’s records.
     source: Ibn al-Ṣalāḥ, Muqaddima.
     see: [isnad]
 
@@ -259,8 +259,7 @@ terms:
       This site never grades a report itself. It shows two attributed grades side by side. "By
       the classical rules, from the narrators' ratings" is what Ibn Ḥajar's rules give when they
       are applied mechanically to the critics' ratings of the narrators in each chain, with the
-      corroboration rules; every step is shown. "Recorded in the dataset" is the grade the
-      dataset's editors attached to the report.
+      corroboration rules. The recorded comparison depends on the unit being read.
     source: Ibn al-Ṣalāḥ, Muqaddima; Ibn Ḥajar, Nuzhat al-Naẓar.
     see: [sahih, hasan, daif, classical-rules, recorded-grade]
 
@@ -282,10 +281,10 @@ terms:
   - id: recorded-grade
     term: recorded in the dataset
     arabic: حكم المصدر
-    short: The grade the dataset's editors attached to the report; shown as they record it, labelled as theirs.
+    short: The source grade for a theme, or the lowest recorded chain code for a saying.
     body: >-
-      The source dataset (hadith-kg) records a grade for every report and every chain. It is the
-      dataset's own, not a classical critic's quoted verdict, and not this site's.
+      The editors assigned grades to themes. For a saying the comparison uses the lowest
+      available recorded code among its chains. Ties go to the smallest chain identifier.
     source: hadith-kg, meaning_groups and sanads.
     see: [dataset, grade]
 

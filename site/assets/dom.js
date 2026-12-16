@@ -27,3 +27,14 @@ export async function readJson(url) {
   }
   return response.json();
 }
+
+export function reference(no, standard, fallback = "") {
+  const span = el("span", "", "nums");
+  if (standard) {
+    span.append(link(standard[1], standard[0]));
+    if (standard[1].includes("/malik/")) span.append(" (Sunnah.com book/hadith)");
+    span.append(" · ");
+  } else if (fallback) span.append(fallback, " ");
+  span.append(`hadith-kg no. ${no ?? "—"}`);
+  return span;
+}

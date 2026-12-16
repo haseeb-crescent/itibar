@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import json
 import yaml
 
 from itibar import data, load, paths, pipeline
@@ -27,6 +28,16 @@ def entries() -> list[dict]:
     deviations (so a new mechanism can be checked on an existing scope unchanged)."""
     with open(paths.GOLD_FILE, encoding="utf-8") as f:
         es = yaml.safe_load(f)["entries"]
+    # The full-corpus match is frozen for fixture use. Recompute every graph below.
+    with (paths.ROOT / "reports/lists/entries.jsonl").open() as stream:
+        bundles = {int(r["entry"]): r for r in map(json.loads, stream)
+                   if r["list"] == "kattani" and r.get("carriers") and r["entry"].isdigit()}
+    for entry in es:
+        if "wording_entry" in entry:
+            bundle = bundles[entry["wording_entry"]]
+            if bundle["groups"] != [entry["group_id"]] or entry["cluster_id"] != bundle["cluster"]:
+                raise ValueError(f"Wrong D257 theme or navigation anchor for {entry['id']}")
+            entry["carriers"] = bundle["carriers"]
     by_id = {e["id"]: e for e in es}
     for e in es:
         src = e.get("scope_from")
@@ -57,8 +68,8 @@ def evaluate(entry: dict, con=None, corpus: load.Corpus | None = None) -> Result
     membership = (paths.FIXTURE_DIR / "gold_membership.parquet" if paths.PARQUET_DIR == paths.FIXTURE_DIR / "parquet"
                   else paths.OUT_DIR / "sayings/chains.parquet")
     placed = con.execute("""SELECT sanad_id, companion FROM read_parquet(?)
-        WHERE cluster_id=? AND group_id=? AND unit='R'""",
-        [str(membership), cid, gid]).fetchall()
+        WHERE cluster_id IN (SELECT unnest(?)) AND group_id=? AND unit='R'""",
+        [str(membership), entry.get("carriers", [cid]), gid]).fetchall()
     companion = entry.get("report_companion", scope.get("companion"))
     sids = {sid for sid, cp in placed if companion is None or cp == companion}
     chains = [ch for ch in chains if ch.sanad_id in sids]
@@ -84,7 +95,9 @@ def evaluate(entry: dict, con=None, corpus: load.Corpus | None = None) -> Result
     mgd = mg.iloc[0].to_dict() if len(mg) else {}
     mgd["matn_no"] = min((c.matn_no for c in kept if c.matn_no is not None), default=None)
     idx = sibling_index_for(gid, kept, con, corpus) if "alt_siblings" in entry["expect"].get("chain_v2", {}) else None
-    out = pipeline.analyse_group(gid, kept, corpus, mgd, idx)
+    from itibar import sayings
+    params = {"unit_params": sayings.rules("saying")} if entry.get("carriers") else {}
+    out = pipeline.analyse_group(gid, kept, corpus, mgd, idx, **params)
     rec = out["record"]
     if rec.get("status") != "ok":
         res.failures.append(f"no analysable chains in scope (status {rec.get('status')})")
@@ -436,8 +449,9 @@ def report() -> tuple[str, bool]:
         o = r.observed
         obs_by[e["id"]] = o
         cuts = ", ".join(names.get(_rid(x), x) if x.startswith("r") else x for x in o.get("cut_vertices", []))
+        unit = f"D257 · K{e['wording_entry']} ({len(e['carriers'])} sayings)" if e.get("carriers") else e["cluster_id"]
         lines.append(
-            f"| {e['id']} | {e['cluster_id']} | {e['class']} | {'yes' if r.ok else 'NO'} | "
+            f"| {e['id']} | {unit} | {e['class']} | {'yes' if r.ok else 'NO'} | "
             f"{o.get('scope_chains', '')} ({o.get('kept_chains', '')}) | {o.get('kappa_all', '')} | "
             f"{o.get('kappa_above_matruk', '')} | {o.get('kappa_saduq_up', '')} | {o.get('kappa_thiqa_up', '')} | "
             f"{o.get('kappa_lower_all', '')} | {o.get('kappa_lower_source_all', '')} | {o.get('companions', '')} | {cuts} |")
@@ -462,6 +476,11 @@ def report() -> tuple[str, bool]:
         lines.append(f"| {e['id']} | {o.get('number_class')} | {o.get('number_class_width')} | {o.get('tafarrud_layers')} | "
                      f"{o.get('in_sahihayn')} | {o.get('rule_v2_ibn_hajar')} → {o.get('code_v2_ibn_hajar')} | "
                      f"{o.get('rule_v2_ibn_al_salah')} → {o.get('code_v2_ibn_al_salah')} | {chain} |")
+    lines += ["", "## Wording bundles and disagreements", "",
+              "K refers to al-Kattānī’s entry. The assertion tests a measured fact. A pass does not imply agreement with the classical label.", ""]
+    for entry in entries():
+        if entry.get("carriers"):
+            lines.append(f"- **{entry['id']}** · " + ", ".join(entry["carriers"]) + "." + (" " + entry["disagreement"] if entry.get("disagreement") else ""))
     lines += ["", "## Whole-group records", ""] + detail + [""]
     return "\n".join(lines), all_ok
 
@@ -484,7 +503,7 @@ def freeze_membership():
     con = data.views()
     import pyarrow as pa
     con.register("gold_clusters", pa.table(
-        {"cluster_id": sorted({e["cluster_id"] for e in entries()})}))
+        {"cluster_id": sorted({cid for e in entries() for cid in e.get("carriers", [e["cluster_id"]])})}))
     con.execute(f"""COPY (SELECT cluster_id, group_id, sanad_id, companion, unit
         FROM '{paths.OUT_DIR}/sayings/chains.parquet' JOIN gold_clusters USING(cluster_id)
         WHERE unit='R' ORDER BY cluster_id,sanad_id)

@@ -7,7 +7,7 @@
   <h1>{{ heading or heading_ar }}</h1>
   {% if heading %}<p class="opening" lang="ar" dir="rtl">{{ heading_ar }}</p>{% endif %}
   {% if subtitle and subtitle != heading %}<p class="quiet">{{ subtitle }}</p>{% endif %}
-  <p class="quiet">{{ number(total) }} {{ 'report' if total == 1 else 'reports' }}{% if kind == 'topic' %}, the most widely narrated first{% else %}, in the order of the book{% endif %}.</p>
+  <p class="quiet">{{ number(total) }} {{ 'saying' if total == 1 else 'sayings' }}{% if kind == 'topic' %}, the most widely narrated first{% else %}, in the order of the book{% endif %}.</p>
 </header>
 <ul class="results" data-list data-pages="{{ pages }}">{% for c in cards %}{{ report_card(c) }}{% endfor %}</ul>
 {% if pages %}<p><button type="button" data-more>Show more</button> <span class="quiet" role="status"></span></p>{% endif %}

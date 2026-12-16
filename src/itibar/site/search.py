@@ -14,7 +14,8 @@ import unicodedata
 from base64 import b64encode
 from collections import defaultdict
 
-from itibar import lists
+from itibar import lists, numbering
+import pyarrow.parquet as pq
 from itibar.site.pages import save_json
 
 TOKEN_SHARDS = 512
@@ -24,14 +25,14 @@ POPULAR_TERM = 520
 OPENING_CHARS = 180
 DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 ALIASES = {
-    1: ["bukhari", "sahih bukhari", "sahih al bukhari", "صحيح البخاري", "البخاري"],
+    1: ["bukhari", "al bukhari", "sahih bukhari", "sahih al bukhari", "صحيح البخاري", "البخاري"],
     2: ["muslim", "sahih muslim", "صحيح مسلم", "مسلم"],
-    3: ["tirmidhi", "jami tirmidhi", "jami al tirmidhi", "sunan al tirmidhi", "الترمذي"],
-    4: ["abu dawud", "sunan abu dawud", "sunan abi dawud", "أبو داود", "أبي داود"],
-    5: ["nasai", "sunan al nasai", "النسائي"],
-    6: ["ibn majah", "sunan ibn majah", "ابن ماجه"],
+    3: ["tirmidhi", "al tirmidhi", "جامع الترمذي", "سنن الترمذي", "jami tirmidhi", "jami al tirmidhi", "sunan al tirmidhi", "الترمذي"],
+    4: ["abu dawud", "سنن أبي داود", "sunan abu dawud", "sunan abi dawud", "أبو داود", "أبي داود"],
+    5: ["nasai", "al nasai", "سنن النسائي", "sunan al nasai", "النسائي"],
+    6: ["ibn majah", "سنن ابن ماجه", "sunan ibn majah", "ابن ماجه"],
     7: ["darimi", "sunan al darimi", "الدارمي"],
-    8: ["malik", "muwatta malik", "muwatta", "موطأ مالك"],
+    8: ["malik", "مالك", "الموطأ", "موطأ", "al muwatta", "muwatta malik", "muwatta", "موطأ مالك"],
     9: ["ahmad", "musnad ahmad", "مسند أحمد"],
     45: ["tabarani", "musnad al shamiyyin", "الطبراني"],
 }
@@ -106,6 +107,11 @@ class SearchIndex:
         self.postings = defaultdict(set)
         self.docs = defaultdict(dict)
         self.citations = defaultdict(set)
+        self.crosswalk = defaultdict(list)
+        file = numbering.paths.OUT_DIR / numbering.SNAPSHOT.name
+        for row in pq.read_table(file if file.exists() else numbering.SNAPSHOT).to_pylist():
+            if row["number"]:
+                self.crosswalk[row["hadith_id"]].append(numbering.cite(row))
 
     def _add(self, doc, head, body):
         for word in head:
@@ -123,7 +129,11 @@ class SearchIndex:
         body = set(lists.tokens(text)) | {w for t in english_body for w in english_tokens(t)}
         self._add(rank, head, body)
         for ref in references:
-            if ref["no_inbook"] is not None:
+            if ref["book_id"] in numbering.BOOKS and "hadith_id" in ref:
+                # A source record may cover several edition numbers. Only exact hits qualify.
+                for number in self.crosswalk[ref["hadith_id"]]:
+                    self.citations[number].add((ref["book_id"], rank, str(ref["no_inbook"]), *ref["standard"]))
+            elif ref["no_inbook"] is not None:
                 number = str(ref["no_inbook"]).translate(DIGITS)
                 self.citations[number].add((ref["book_id"], rank))
 
@@ -151,7 +161,7 @@ class SearchIndex:
         n_reports = sum(1 for shard_docs in self.docs.values() for d in shard_docs if d >= 0)
         save_json(dest / "meta.json", {
             "normalization": lists.NORMALIZE_VERSION, "english": ENGLISH_VERSION, "tokens": TOKEN_SHARDS,
-            "refs": REFERENCE_SHARDS, "docs": DOC_SHARD_SIZE, "token_buckets": sorted(tokens),
+            "standard": list(numbering.BOOKS), "refs": REFERENCE_SHARDS, "docs": DOC_SHARD_SIZE, "token_buckets": sorted(tokens),
             "reference_buckets": sorted(refs), "document_buckets": sorted(self.docs), "popular": popular,
             "reports": n_reports, **(extra or {}),
         })

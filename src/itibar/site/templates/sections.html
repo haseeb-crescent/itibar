@@ -1,5 +1,1 @@
-<div data-sections>
-{% for section in declared %}
-<section id="{{ section.id }}" class=page-section><h2>{{ section.title }} <bdi lang=ar dir=rtl>{{ section.arabic }}</bdi></h2><div data-section-content></div></section>
-{% endfor %}
-</div>
+<div data-sections="{{ declared|map(attribute='id')|join(' ') }}"{% if children %} data-children="{{ children }}"{% endif %}></div>

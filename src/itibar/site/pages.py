@@ -140,6 +140,8 @@ def markdown(text, origin, root):
             path, _, fragment = href.partition("#")
             special = {"DATA_LICENSE.md": "downloads/", "reports/gold.md": "gold/",
                        "reports/residue.md": "residue/"}
+            if origin == PurePosixPath("reports/cases") and re.fullmatch(r"[A-Za-z_0-9-]+\.md", path):
+                special[path] = f"cases/{path[:-3]}/"
             token.attrSet("href", (root + special[path] if path in special else f"{REPOSITORY}/blob/main/{origin / path}")
                           + (f"#{fragment}" if fragment else ""))
         return renderer.renderToken(tokens, i, options, env)
@@ -171,6 +173,13 @@ class Pages:
         return folder
 
     def themes(self, corpus, catalog):
+        from itibar.numbering import standard_ref
+        for key, hid, n in corpus.con.sql("""
+            SELECT group_id, id, no_inbook FROM members ORDER BY group_id, book_id, no_inbook, id
+        """).fetchall():
+            row = catalog[corpus.urls[key]]
+            if not row.get("summary_ref") or not row["summary_ref"][1]:
+                row["summary_ref"] = (n, standard_ref(hid))
         ids = sorted(corpus.themes)
         starts = list(range(0, len(ids), 500))
         for page, start in enumerate(starts, 1):
@@ -187,6 +196,8 @@ class Pages:
 
     def report(self, corpus, row, nodes, edges, references, representative, chains, route_narrators):
         gid = row["group_id"]
+        summary_ref = next((r for r in references if r.get("standard")), None)
+        summary_ref = summary_ref or (references[0] if references else None)
         names = view.Names(corpus, route_narrators)
         steps = receipts(row, representative)
         cases = corpus.gold[gid]
@@ -208,14 +219,14 @@ class Pages:
         title = title_head or opening or f"Report {gid}"
         head = view.header(corpus, row, references)
         groups = view.book_groups(corpus, references)
-        critics = critics_view(corpus.verdicts.get(gid, []), names)
+        critics = critics_view(corpus.verdicts.get(gid, []), names, references)
         specialist = view.specialist(row, steps, names, cases) if row["status"] == "ok" else None
         key_id = row.get("cluster_key", gid)
         single = "theme" in row and len(corpus.members[row["theme"]]) == 1
         if self.publication:
             self.publication.shell(
                 f"reports/{gid}", title, report={key: row.get(key) for key in ("group_id", "status", "n_chains", "cluster_key", "theme", "parent", "kappa_all")},
-                opening=opening, title_en=title_en, title_head=title_head, title_rest=title_rest, head={**head, "chips": head["chips"][:2]},
+                summary_ref=summary_ref, opening=opening, title_en=title_en, title_head=title_head, title_rest=title_rest, head={**head, "chips": head["chips"][:2]},
                 title_model=(machine_title or {}).get("model") if "theme" in row else None,
                 title_source="human" if human and human.get("title") else ("machine" if machine_title else None),
                 human={"url": human["url"]} if human else None, glance=glance, why=serial_grade(why),
@@ -344,9 +355,13 @@ class Pages:
                      (view.grade_terms(catalog[g]["rule_v2_ibn_hajar"], catalog[g]["code_v2_ibn_hajar"])[0]
                       if catalog[g]["rule_v2_ibn_hajar"] else None)] for g in gids]
 
-        def paged(folder, gids):
+        def paged(folder, gids, citations=None):
             for i, start in enumerate(range(BROWSE_TEASER, len(gids), ROUTE_PAGE), 1):
-                save_json(folder / "list" / f"{i}.json.gz", entries(gids[start:start + ROUTE_PAGE]))
+                batch = entries(gids[start:start + ROUTE_PAGE])
+                if citations:
+                    for item in batch:
+                        item.append(citations[item[0]])
+                save_json(folder / "list" / f"{i}.json.gz", batch)
             return (len(gids) - BROWSE_TEASER + ROUTE_PAGE - 1) // ROUTE_PAGE if len(gids) > BROWSE_TEASER else 0
 
         by_rank = lambda gids: sorted((g for g in gids if g in catalog), key=lambda g: ranks[g])
@@ -369,10 +384,16 @@ class Pages:
                 self.page(f"browse/topics/{node['id']}", "browse_list.html", node["en"] or node["name"],
                           heading=node["en"], heading_ar=node["name"], kind="topic", parent=parent,
                           cards=[card(g) for g in gids[:BROWSE_TEASER]], total=len(gids), pages=pages)
-        refs = corpus.book_reports()
+        from itibar.numbering import standard_ref
+        refs = defaultdict(dict)
+        for b, key, hid, n in corpus.con.sql("""
+                SELECT book_id, group_id, id, no_inbook FROM members
+                ORDER BY book_id, no_inbook, id""").fetchall():
+            url = corpus.urls[key] if hasattr(corpus, "urls") else key
+            if url in catalog:
+                refs[b].setdefault(url, []).append((n, standard_ref(hid)))
         books = []
         for book_id, rows in sorted(refs.items()):
-            rows = [r for r in rows if r[1] in catalog]
             if not rows:
                 continue
             en, title, ar, author = corpus.book(book_id)
@@ -380,12 +401,11 @@ class Pages:
                     "count": len(rows), "tasnif": corpus.books[book_id]["tasnif_no"]}
             books.append(info)
             folder = self.dist / "browse" / "collections" / str(book_id)
-            gids = [g for _, g in rows]
-            pages = paged(folder, gids)
-            numbers = {g: n for n, g in rows}
+            gids = list(rows)
+            pages = paged(folder, gids, rows)
             self.page(f"browse/collections/{book_id}", "browse_list.html", info["title"] or ar, heading=info["title"],
                       heading_ar=ar, subtitle=info["en"], kind="collection",
-                      cards=[{**card(g), "number": numbers[g]} for g in gids[:BROWSE_TEASER]], total=len(gids), pages=pages)
+                      cards=[{**card(g), "references": rows[g]} for g in gids[:BROWSE_TEASER]], total=len(gids), pages=pages)
         groups = []
         for key, label, glossary_id, test in view.BOOK_GROUPS:
             members = [b for b in books if test(corpus.books[b["id"]]) and not any(b in g["books"] for g in groups)]
@@ -425,7 +445,10 @@ class Pages:
                     "kept": int(kept[1]) if kept else None,
                     "last_died": names.died(line[-1]) if line else None, "case": example,
                     "grade": view.grade_html(row["rule_v2_ibn_hajar"], row["code_v2_ibn_hajar"])}
-        self.page("", "home.html", "How hadith reached the books", walk=walk,
+        from itibar.site.questions import QUESTIONS
+        self.page("", "home.html", questions=QUESTIONS, title="How hadith reached the books", walk=walk,
+                  themes=len(getattr(corpus, "themes", {})),
+                  chained_themes=corpus.con.sql("SELECT count(*) FROM records WHERE n_chains>0").fetchall()[0][0],
                   total=len(catalog), chained=sum(r["status"] == "ok" for r in catalog.values()))
         self.page("search", "search.html", "Search")
         readme = (paths.ROOT / "README.md").read_text(encoding="utf-8")
@@ -482,7 +505,7 @@ def chain_data(corpus, chains, route_narrators, names):
             links.extend((display_id, words.setdefault(word and f"{word}|{gloss}", len(words))))
         grade = chain["recorded_grade"] or corpus.scale.hukm_codes.get(chain["matn_no"])
         rows.append([chain["sanad_id"], chain["book_id"], chain["no_inbook"],
-                     grade_labels.setdefault(grade, len(grade_labels)), links, chain.get("code_v2_ibn_hajar")])
+                     grade_labels.setdefault(grade, len(grade_labels)), links, chain.get("code_v2_ibn_hajar"), chain.get("standard")])
     return {"people": people, "words": list(words), "grades": list(grade_labels), "rows": rows}
 
 
@@ -493,18 +516,21 @@ CRITICS = {"al-Tabarani": "al-Ṭabarānī", "al-Bayhaqi": "al-Bayhaqī", "al-Ti
 GRADE_WORDS = {"حسن": "ḥasan", "صحيح": "ṣaḥīḥ", "غريب": "gharīb", "ضعيف": "ḍaʿīf", "مرسل": "mursal", "منكر": "munkar",
                "مشهور": "mashhūr", "sahih_isnad": "ṣaḥīḥ al-isnād", "sahih": "ṣaḥīḥ", "mursal": "mursal", "mashhur": "mashhūr"}
 COLLECTION = {"البخاري": "al-Bukhārī", "مسلم": "Muslim"}
-CRITIC_SHOWN = 6
 
 
-def critics_view(verdicts, names):
+
+def critics_view(verdicts, names, references=()):
     """The critics' own remarks (PR 7's out/verdicts.parquet): an English summary by claim type, the Arabic
-    quote and the citation; at most CRITIC_SHOWN per report, the rest counted. PR 7's scores stay in its report."""
+    quote and the citation; all distinct claims. PR 7's scores stay in its report."""
+    from itibar.numbering import standard_ref
     out = []
+    numbers = {ref.get("hadith_id"): ref.get("no_inbook") for ref in references}
     for v in verdicts:
         summary = critic_summary(v, names)
         if summary and not any(o["summary"] == summary and o["quote"] == v.get("quote") for o in out):
-            out.append({"summary": summary, "quote": v.get("quote"), "citation": v.get("citation"), "url": v.get("url")})
-    return {"shown": out[:CRITIC_SHOWN], "more": max(0, len(out) - CRITIC_SHOWN)} if out else None
+            out.append({"summary": summary, "quote": v.get("quote"), "citation": v.get("citation"), "url": v.get("url"),
+                        "number": numbers.get(v.get("hadith_id")), "standard": standard_ref(v["hadith_id"]) if v.get("hadith_id") else None})
+    return {"shown": out, "more": 0} if out else None
 
 
 def critic_summary(v, names):

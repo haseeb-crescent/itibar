@@ -48,28 +48,28 @@ The post hoc column puts the two Muwaṭṭaʾ recensions (3497000 and 14783100)
 
 | Pupil of Nāfiʿ | Chains | D220 | Versions | Post hoc | Versions |
 |---|---|---|---|---|---|
-| عبيد الله بن عمر العدوي (r5421) | 58 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 27 readable |
-| أيوب السختياني (r746) | 23 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 17 readable |
-| عمر بن نافع القرشي (r6013) | 14 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 12 readable |
-| الليث بن سعد الفهمي (r6641) | 13 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 6 readable |
-| الضحاك بن عثمان الحزامي (r1490) | 11 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 8 readable |
-| عبد الله بن عمر العدوي (r4968) | 10 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 4 readable |
+| عبيد الله بن عمر العدوي (r5421) | 58 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 27 readable |
+| أيوب السختياني (r746) | 23 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 17 readable |
+| عمر بن نافع القرشي (r6013) | 14 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 12 readable |
+| الليث بن سعد الفهمي (r6641) | 13 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 6 readable |
+| الضحاك بن عثمان الحزامي (r1490) | 11 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 8 readable |
+| عبد الله بن عمر العدوي (r4968) | 10 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 4 readable |
 | محمد بن عبد الرحمن الأنصاري (r7057) | 5 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
-| يونس بن يزيد الأيلي (r8621) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
-| أيوب بن موسى القرشي (r774) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
-| نجيح بن عبد الرحمن السندي (r7877) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
-| سليمان بن طرخان التيمي (r3601) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| يونس بن يزيد الأيلي (r8621) | 4 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
+| أيوب بن موسى القرشي (r774) | 3 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| نجيح بن عبد الرحمن السندي (r7877) | 3 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 3 readable |
+| سليمان بن طرخان التيمي (r3601) | 2 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
 | سليمان بن موسى القرشي (r3630) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
-| شعيب بن أبي حمزة الأموي (r3801) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| شعيب بن أبي حمزة الأموي (r3801) | 2 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
 | يحيى بن سعيد الأنصاري (r8272) | 2 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
-| المعلى بن إسماعيل المدني (r31898) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
-| المعلى بن إسماعيل (r31899) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
-| سفيان بن عيينة الهلالي (r3443) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| المعلى بن إسماعيل المدني (r31898) | 2 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| المعلى بن إسماعيل (r31899) | 2 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| سفيان بن عيينة الهلالي (r3443) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
 | سليمان بن موسى القرشي (r3631) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
-| ابن إسحاق القرشي (r6811) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
-| يونس بن عبيد العبدي (r8616) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| ابن إسحاق القرشي (r6811) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| يونس بن عبيد العبدي (r8616) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
 
-Mālik’s 84 chains all use فرض and none use أمر. Ten of al-Layth’s 13 use أمر. That verb contrast distinguishes the lines. Separately, D220 with the compiler witnesses flags none of six readable al-Layth versions or of 89 readable pupil versions overall. Sixteen lines give no sign and four remain unreadable. Neither observation proves independent transmission.
+Mālik’s 84 chains all use فرض and none use أمر. Ten of al-Layth’s 13 use أمر. That verb contrast distinguishes the lines. Separately, D220 with the compiler witnesses flags none of six readable al-Layth versions or of 89 readable pupil versions overall. Sixteen lines cannot flag and four remain unreadable. Neither observation proves independent transmission.
 
 ### Compiler witnesses · post hoc
 

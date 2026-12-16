@@ -61,6 +61,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Install dependencies
         run: uv sync --frozen
+      - name: Install Graphviz for the case trees if needed
+        run: command -v dot || (sudo apt-get update && sudo apt-get install -y graphviz)
       - name: Build and check the pinned dataset site
         timeout-minutes: 10
         run: make site site-check

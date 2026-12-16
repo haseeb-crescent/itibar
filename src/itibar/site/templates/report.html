@@ -1,13 +1,14 @@
 {% extends 'base.html' %}
-{% from 'components.html' import arab, t, mt_label, rating, chain_strip, classical_case with context %}
+{% from 'components.html' import reference, arab, t, mt_label, rating, chain_strip, classical_case with context %}
 {% block head %}{% if lazy %}<script type=module src="{{ root }}assets/report-page.js"></script>{% elif report.status == 'ok' %}<script type=module src="{{ root }}assets/report.js"></script>{% endif %}{% endblock %}
 {% block content %}
-<article class="report"{% if report.cluster_key %} data-saying{% endif %} data-group="{{ report.cluster_key or report.group_id }}"{% if lazy %} data-dataset-page=report{% endif %}>
+<article class="report"{% if report.cluster_key %} data-saying data-theme="{{ report.theme }}"{% endif %} data-group="{{ report.cluster_key or report.group_id }}"{% if lazy %} data-dataset-page=report{% endif %}>
 <header class="report-head">
-  <p class="crumb"><a href="{{ root }}search/">Reports</a> <span aria-hidden="true">/</span> Report {{ report.group_id }}{% if gold_cases %} <span class="tag">A classical example</span>{% endif %}</p>
+  <p class="crumb"><a href="{{ root }}search/">{{ 'Sayings' if report.cluster_key else 'Reports' }}</a> / {{ 'Saying' if report.cluster_key else 'Report' }} {{ report.group_id }}{% if gold_cases %} <span class="tag">A classical example</span>{% endif %}</p>
   {% if report.parent %}
-  <p><a href="{{ root }}reports/{{ report.theme }}/">Theme {{ report.theme }}</a> · {{ report.kappa_all or 0 }} independent lines in wording · {{ report.parent.kappa_all or 0 }} in meaning · {{ report.parent.kappa_thiqa_up or 0 }} in meaning with trustworthy narrators · {{ report.parent.unplaced }} unplaced chains in the theme</p>
+  <p><a href="{{ root }}reports/{{ report.theme }}/">Theme {{ report.theme }}</a> · {{ report.parent.kappa_all or 0 }} independent lines in meaning · {{ report.parent.kappa_thiqa_up or 0 }} with trustworthy narrators · {{ report.parent.unplaced }} unplaced chains in the theme</p>
   {% endif %}
+  {% if summary_ref %}<p class=meta>{{ reference(summary_ref.no_inbook, summary_ref.standard) }}</p>{% endif %}
   {% if title_en %}
   <h1 class="title-en">{{ title_head }}{% if title_rest and not lazy %}<span class="title-rest"> {{ title_rest }}</span>{% endif %}</h1>
   <p class="opening" lang="ar" dir="rtl">{{ opening|truncate(180) if lazy else opening }}</p>
@@ -20,7 +21,7 @@
   <div class="recorded-in">
     <span class="label">Recorded in</span>
     <ul class="chips">
-      {% for book in head.chips %}<li><a href="#book-{{ book.id }}" title="{{ book.ar }}">{{ book.short }}{% if book.numbers %} <span class="num">hadith-kg no. {{ book.numbers[0] }}{% if book.numbers|length > 1 %} +{{ book.numbers|length - 1 }}{% endif %}</span>{% endif %}</a></li>{% endfor %}
+      {% for book in head.chips %}<li><a href="#book-{{ book.id }}" title="{{ book.ar }}">{{ book.short }}</a></li>{% endfor %}
       {% if head.more %}<li><a href="#books" class="more">{% if head.chips %}+{{ number(head.more) }} more{% else %}{{ number(head.more) }}{% endif %} {{ 'book' if head.more == 1 else 'books' }}</a></li>{% endif %}
     </ul>
   </div>
@@ -29,7 +30,7 @@
   <details class="fulltext" data-evidence-toggle><summary>Read the full text</summary><div data-evidence="fulltext"></div></details>
   {% elif not lazy and representative.content %}
   <details class="fulltext">
-    <summary>Read the full text{% if representative_book %} <span class="quiet">— {{ representative_book.short }}{% if representative.no_inbook %}, hadith-kg no. {{ representative.no_inbook }}{% endif %}</span>{% endif %}</summary>
+    <summary>Read the full text{% if representative_book %} <span class="quiet">— {{ representative_book.short }}{% if representative.no_inbook %}, {{ reference(representative.no_inbook, representative.standard) }}{% endif %}</span>{% endif %}</summary>
     <div class="parallel">
       <blockquote class="ar-text" lang="ar" dir="rtl">{{ representative.content }}</blockquote>
       {% if machine_text %}<div class="en-text"><p>{{ machine_text.en }}</p><p class="provenance">{{ mt_label() }}{% if report.theme and machine_text.model %} · {{ machine_text.model }}{% endif %}</p></div>{% endif %}
@@ -46,7 +47,8 @@
 </header>
 
 <section id="glance" class="glance">
-  <h2>At a glance</h2>
+  <h2>At a glance{% if report.cluster_key %} · this wording{% endif %}</h2>
+  {% if report.cluster_key and not report.kappa_all %}<p>{{ report.kappa_all or 0 }} independent lines in wording.</p>{% endif %}
   {% if glance.tiles and not lazy %}
   <dl class="tiles">
     {% for tile in glance.tiles %}<div><dt><a href="{{ tile.href }}">{{ tile.label }}</a></dt><dd>{{ number(tile.n) }}</dd></div>{% endfor %}
@@ -129,7 +131,7 @@
     <ul class="book-list">
       {% for book in group.books %}
       <li id="book-{{ book.id }}"><b>{{ book.title or book.en or '' }}</b> {{ arab(book.ar) }}
-        {% if book.numbers %}<span class="nums">hadith-kg no. {{ book.numbers[:16]|join(', ') }}{% if book.numbers|length > 16 %} and {{ book.numbers|length - 16 }} more{% endif %}</span>{% endif %}</li>
+        {% for no, ref in book.references %}<span class=nums>{{ reference(no, ref) }}</span>{% endfor %}</li>
       {% endfor %}
     </ul>
   </details>

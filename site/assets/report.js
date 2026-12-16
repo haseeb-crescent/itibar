@@ -1,4 +1,4 @@
-import { arabic, el, link, readJson } from "./dom.js";
+import { reference, arabic, el, link, readJson } from "./dom.js";
 import { mountGraph } from "./graph.js";
 import { mountStory } from "./story.js";
 import "./glossary.js";
@@ -203,7 +203,7 @@ if (chains) {
     const item = el("li", "", "chain-row");
     item.id = `chain-${id}`;
     const head = el("p", "", "chain-head");
-    head.append(el("strong", bookName(book)), ` hadith-kg no. ${no ?? "—"} · `, chainAnchor(id));
+    head.append(reference(no, row[6], bookName(book)), " · ", chainAnchor(id));
     if (collection.grades[grade]) {
       head.append(el("span", " · recorded in the dataset: ", "quiet"), arabic(collection.grades[grade]));
     }

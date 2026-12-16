@@ -15,29 +15,29 @@ the column after it names the first hypothesis attaining it.
 | la-yuminu-ahadukum | c1581-1300 | aziz | yes | 93 (93) | 4 | 4 | 4 | 2 | 4 | unmerged | 4 |  |
 | buniya-al-islam | c523-700 | mashhur | yes | 167 (167) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عبد الله بن عمر العدوي |
 | mighfar-mutabaat | c376-172400 | gharib-with-mutabaat | yes | 361 (361) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | أنس بن مالك الأنصاري |
-| man-kadhaba | c1-10700 | mutawatir | yes | 1047 (1047) | 53 | 44 | 17 | 13 | 51 | nocompat | 60 |  |
+| man-kadhaba | D257 · K2 (11 sayings) | mutawatir | yes | 1342 (1342) | 59 | 50 | 21 | 13 | 56 | nocompat | 63 |  |
 | mash-alal-khuffayn | c3-19800 | mutawatir | yes | 1173 (1173) | 44 | 34 | 14 | 13 | 41 | nocompat | 51 |  |
 | raf-al-yadayn | c31-88500 | mutawatir | yes | 145 (145) | 2 | 2 | 2 | 2 | 2 | unmerged | 2 |  |
 | al-hawd | c55-611700 | mutawatir | yes | 157 (157) | 11 | 10 | 8 | 4 | 11 | unmerged | 11 |  |
 | al-shafaa | c145-610100 | mutawatir | yes | 81 (81) | 3 | 3 | 2 | 2 | 3 | unmerged | 4 |  |
 | ruyat-allah | c771-76700 | mutawatir | yes | 279 (279) | 4 | 3 | 3 | 3 | 4 | unmerged | 4 |  |
 | sabat-ahruf | c162-225200 | mutawatir | yes | 204 (204) | 11 | 10 | 8 | 7 | 11 | unmerged | 13 |  |
-| man-bana-masjidan | c338-43400 | mutawatir | yes | 232 (232) | 20 | 13 | 7 | 7 | 19 | nocompat | 21 |  |
+| man-bana-masjidan | D257 · K55 (3 sayings) | mutawatir | yes | 238 (238) | 20 | 13 | 7 | 7 | 19 | nocompat | 21 |  |
 | nadara-allah | c206-1499700 | mutawatir | yes | 300 (300) | 16 | 15 | 6 | 3 | 16 | unmerged | 18 |  |
-| al-mar-maa-man-ahabba | c78-572900 | mutawatir | yes | 213 (213) | 11 | 7 | 4 | 2 | 11 | unmerged | 13 |  |
+| al-mar-maa-man-ahabba | D257 · K246 (7 sayings) | mutawatir | yes | 502 (502) | 15 | 11 | 7 | 4 | 15 | unmerged | 18 |  |
 | al-dajjal | c28-284500 | mutawatir | yes | 33 (33) | 4 | 4 | 1 | 1 | 4 | unmerged | 4 |  |
 | adhab-al-qabr | c189-129400 | mutawatir | yes | 199 (199) | 8 | 8 | 7 | 6 | 8 | unmerged | 9 |  |
 | al-walad-lil-firash | c185-628100 | mutawatir | yes | 139 (139) | 12 | 10 | 4 | 4 | 12 | unmerged | 12 |  |
 | man-hamala-alayna-al-silah | c588-718000 | mutawatir | yes | 18 (18) | 2 | 2 | 2 | 1 | 2 | unmerged | 2 |  |
-| bada-al-islam-gharib | c497-724300 | mutawatir | yes | 191 (191) | 14 | 7 | 4 | 1 | 13 | nocompat | 16 |  |
+| bada-al-islam-gharib | D257 · K20 (4 sayings) | mutawatir | yes | 195 (195) | 14 | 7 | 4 | 1 | 13 | nocompat | 16 |  |
 | siwak-muhammad-b-amr | c121-84300 | hasan-raised-by-other-routes | yes | 381 (381) | 17 | 14 | 7 | 4 | 16 | nocompat | 19 |  |
 | sandals-asim-b-ubaydallah | c2031-1342500 | hasan-li-ghayrihi-witnesses-outside-the-group | yes | 47 (47) | 1 | 1 | 0 | 0 | 1 | unmerged | 1 | عامر بن ربيعة العنزي, عبد الله بن عامر العنزي, عاصم بن عبيد الله القرشي |
 | maqbul-repaired | c3487-1352400 | maqbul-with-mutabaa | yes | 28 (28) | 3 | 1 | 1 | 0 | 2 | nocompat | 4 |  |
 | fatal-not-repaired | c7688-18161700 | fatal-weakness | yes | 4 (4) | 1 | 0 | 0 | 0 | 1 | unmerged | 1 | أبو سعيد الخدري, أبو صالح السمان, سهيل بن أبي صالح السمان |
 | innama-number-class | c319-100 | gharib | yes | 289 (275) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عمر بن الخطاب العدوي, علقمة بن وقاص العتواري, محمد بن إبراهيم القرشي, يحيى بن سعيد الأنصاري |
 | la-yuminu-number-class | c1581-1300 | aziz | yes | 66 (66) | 2 | 2 | 2 | 2 | 2 | unmerged | 2 |  |
-| man-kadhaba-number-class | c1-10700 | mutawatir | yes | 1047 (1047) | 53 | 44 | 17 | 13 | 51 | nocompat | 60 |  |
-| mashhur-al-muslim | c218-900 | mashhur | yes | 178 (178) | 5 | 5 | 2 | 2 | 4 | nocompat | 5 |  |
+| man-kadhaba-number-class | D257 · K2 (11 sayings) | mutawatir | yes | 1342 (1342) | 59 | 50 | 21 | 13 | 56 | nocompat | 63 |  |
+| mashhur-al-muslim | D257 · K10 (4 sayings) | mashhur | yes | 358 (358) | 18 | 16 | 7 | 5 | 18 | unmerged | 19 |  |
 | innama-qarain | c319-100 | qarain | yes | 289 (275) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عمر بن الخطاب العدوي, علقمة بن وقاص العتواري, محمد بن إبراهيم القرشي, يحيى بن سعيد الأنصاري |
 | gharib-not-in-sahihayn | c3487-1352400 | qarain | yes | 11 (11) | 1 | 1 | 1 | 0 | 1 | unmerged | 1 | أبو سعيد الخدري, الحسن البصري, سفيان الثوري |
 | muanan-tier-2-in-muslim | c3-19800 | tadlis-tier-2 | yes | 179 (179) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | جرير بن عبد الله البجلي |
@@ -51,7 +51,7 @@ the column after it names the first hypothesis attaining it.
 | ikhtilat-said-b-abi-aruba-before | c13-95200 | conditional-ikhtilat | yes | 250 (250) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | أنس بن مالك الأنصاري |
 | simak-from-ikrima | c407-1245800 | conditional-from-shaykh | yes | 64 (64) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عبد الله بن العباس القرشي |
 | muanan-tier-4-covered-ibn-ishaq | c37-1268400 | tadlis-tier-4-tasrih | yes | 97 (97) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عبادة بن الصامت الأنصاري |
-| kattani-man-kadhaba | c1-10700 | list-match | yes | 1047 (1047) | 53 | 44 | 17 | 13 | 51 | nocompat | 60 |  |
+| kattani-man-kadhaba | D257 · K2 (11 sayings) | list-match | yes | 1342 (1342) | 59 | 50 | 21 | 13 | 56 | nocompat | 63 |  |
 | tabarani-tafarrud-nafi-ibn-ishaq | c12641-27665400 | critic-tafarrud | yes | 2 (2) | 1 | 1 | 0 | 0 | 1 | unmerged | 1 | الأغر المزني, عبد الله بن عمر العدوي, نافع مولى ابن عمر, ابن إسحاق القرشي, عبد الرحمن بن سلمة الرازي, محمد بن شعيب الأصبهاني, سليمان بن أحمد الطبراني, c145 |
 | tabarani-tafarrud-ibn-suqa-hafs | c10011-27320200 | critic-tafarrud | yes | 4 (4) | 1 | 0 | 0 | 0 | 1 | unmerged | 1 | عبد الله بن عمر العدوي, وبرة بن عبد الرحمن المسلي, محمد بن سوقة الغنوي, حفص بن أبي داود الأسدي, يحيى بن سعيد العطار, أحمد بن محمد الأزدي |
 | tabarani-tafarrud-broken-by-later-book | c11754-8142200 | critic-tafarrud | yes | 3 (3) | 1 | 1 | 0 | 0 | 1 | unmerged | 1 | أنس بن مالك الأنصاري, الربيع بن أنس البكري, عيسى بن ماهان الرازي |
@@ -60,9 +60,9 @@ the column after it names the first hypothesis attaining it.
 | tirmidhi-wafi-al-bab-siblings | c9736-1261400 | critic-wafi | yes | 2 (2) | 1 | 0 | 0 | 0 | 1 | unmerged | 1 | سمرة بن جندب الفزاري, الحسن البصري, إسماعيل بن مسلم المكي, محمد بن إبراهيم السلمي, محمد بن بشار العبدي |
 | hakim-shart-shaykhayn-holds | c13468-6424100 | critic-shart | yes | 3 (3) | 1 | 1 | 0 | 0 | 1 | unmerged | 1 | أبو هريرة الدوسي, سليمان بن مهران الأعمش, محمد بن ميمون المروزي |
 | hakim-shart-corrected-by-dhahabi | c437-1819900 | critic-shart | yes | 27 (27) | 1 | 1 | 1 | 0 | 1 | unmerged | 1 | عائشة بنت أبي بكر الصديق |
-| network-innama-outside-umar | c319-100 | network | yes | 307 (307) | 4 | 3 | 1 | 1 | 4 | unmerged | 4 |  |
-| network-talab-al-ilm | c392-2682500 | network | yes | 134 (134) | 10 | 5 | 1 | 0 | 10 | unmerged | 10 |  |
-| network-man-kadhaba-by-261 | c1-10700 | network | yes | 1047 (1047) | 53 | 44 | 17 | 13 | 51 | nocompat | 60 |  |
+| network-innama-outside-umar | D257 · K1 (2 sayings) | network | yes | 309 (309) | 4 | 3 | 1 | 1 | 4 | unmerged | 4 |  |
+| network-talab-al-ilm | D257 · K6 (4 sayings) | network | yes | 141 (141) | 10 | 5 | 1 | 0 | 10 | unmerged | 10 |  |
+| network-man-kadhaba-by-261 | D257 · K2 (11 sayings) | network | yes | 1342 (1342) | 59 | 50 | 21 | 13 | 56 | nocompat | 63 |  |
 | network-juynboll-ayyub-dive | c44-141300 | network | yes | 620 (620) | 11 | 9 | 8 | 5 | 10 | nocompat | 14 |  |
 | network-cook-la-taktubu | c1855-1236100 | network | yes | 39 (39) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | أبو سعيد الخدري, عطاء بن يسار الهلالي, زيد بن أسلم القرشي |
 
@@ -102,7 +102,7 @@ both rulesets for the group's v2 chain; for chain-level entries, the selected ch
 | innama-number-class | gharib_mutlaq | gharib_mutlaq | [1, 2, 5] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
 | la-yuminu-number-class | aziz | aziz | [] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
 | man-kadhaba-number-class | mutawatir_count | mutawatir_count | [] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
-| mashhur-al-muslim | mashhur | aziz | [] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
+| mashhur-al-muslim | mutawatir_count | mashhur | [] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
 | innama-qarain | gharib_mutlaq | gharib_mutlaq | [1, 2, 5] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
 | gharib-not-in-sahihayn | gharib_mutlaq | gharib_mutlaq | [1, 3, 8] | False | hasan_li_ghayrihi → 1 | hasan_li_ghayrihi → 1 |  |
 | muanan-tier-2-in-muslim | gharib_mutlaq | gharib_mutlaq | [1] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  sanad 9754: ibn_hajar sahih_li_dhatihi, defects [], notes ['muanan_accepted_tier_2'] |
@@ -130,6 +130,21 @@ both rulesets for the group's v2 chain; for chain-level entries, the selected ch
 | network-man-kadhaba-by-261 | mutawatir_count | mutawatir_count | [] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
 | network-juynboll-ayyub-dive | mutawatir_count | mashhur | [] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
 | network-cook-la-taktubu | gharib_mutlaq | gharib_mutlaq | [1, 2, 3] | True | sahih_li_dhatihi → 0 | sahih_li_dhatihi → 0 |  |
+
+## Wording bundles and disagreements
+
+K refers to al-Kattānī’s entry. The assertion tests a measured fact. A pass does not imply agreement with the classical label.
+
+- **man-kadhaba** · c1-10500, c1-10600, c1-10700, c1-1607500, c1-17577900, c1-2664000, c1-3663000, c1-5135200, c1-5281300, c1-5821200, c1-70174600.
+- **man-bana-masjidan** · c338-31025300, c338-43400, c338-58410700.
+- **al-mar-maa-man-ahabba** · c78-16321600, c78-17147200, c78-26792800, c78-343500, c78-5048200, c78-54723300, c78-572900.
+- **bada-al-islam-gharib** · c497-37652400, c497-48654500, c497-70089600, c497-724300.
+- **man-kadhaba-number-class** · c1-10500, c1-10600, c1-10700, c1-1607500, c1-17577900, c1-2664000, c1-3663000, c1-5135200, c1-5281300, c1-5821200, c1-70174600.
+- **mashhur-al-muslim** · c218-1000, c218-1496800, c218-5286500, c218-900. Ibn al-Ṣalāḥ calls this saying mashhūr because it was famous among specialists and others. His label measures fame. The numerical class differs. Al-Kattānī’s entry 10 has 18 independent lines in wording and 19 in meaning.
+- **kattani-man-kadhaba** · c1-10500, c1-10600, c1-10700, c1-1607500, c1-17577900, c1-2664000, c1-3663000, c1-5135200, c1-5281300, c1-5821200, c1-70174600.
+- **network-innama-outside-umar** · c319-100, c319-66206500.
+- **network-talab-al-ilm** · c392-14072700, c392-18383600, c392-2682500, c392-70696100.
+- **network-man-kadhaba-by-261** · c1-10500, c1-10600, c1-10700, c1-1607500, c1-17577900, c1-2664000, c1-3663000, c1-5135200, c1-5281300, c1-5821200, c1-70174600.
 
 ## Whole-group records
 

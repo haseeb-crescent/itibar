@@ -3,7 +3,7 @@
 <form class="lookup{% if large %} lookup-large{% endif %}" action="{{ root }}search/" role="search">
   <label for="{{ input_id }}">Search in English or Arabic</label>
   <input id="{{ input_id }}" type="search" name="q" dir="auto" autocomplete="off" maxlength="180"
-         placeholder="actions are by intentions · إنما الأعمال · al-Zuhrī" value="{{ value }}" required>
+         placeholder="Bukhari 3138 · إنما الأعمال" value="{{ value }}" required>
   <button>Search</button>
 </form>
 {% endmacro %}
@@ -70,7 +70,7 @@
   <li class=link-prophet>the Prophet</li>
   {% for p in chain.people %}<li{% if p.node in weak %} class=weak{% endif %}>{{ p.html }} {% if p.role == 'book' %}<span class="badge compiler">compiler</span>{% elif p.role != 'gap' %}{{ rating(p.level, p.label) }}{% endif %}{% if p.node in weak %} <span class=weak-mark>weak point</span>{% endif %}</li>
   {% endfor %}
-  <li class=link-book>{{ chain.book }}{% if chain.number %} <span class=quiet>hadith-kg no. {{ chain.number }}</span>{% endif %}</li>
+  <li class=link-book>{{ chain.book }}{% if chain.number %} <span class=quiet>{{ reference(chain.number, chain.standard) }}</span>{% endif %}</li>
 </ol>
 {% endmacro %}
 {% macro classical_case(case) %}
@@ -80,7 +80,7 @@
   {% endfor %}
   <p class="case-result"><strong>What itibar finds:</strong>
   {% if case.scoped['κ all'] %}{{ case.scoped['κ all'] }} {{ 'independent line' if case.scoped['κ all'] == '1' else 'independent lines' }} with everyone counted and {{ case.scoped['κ thiqa+'] }} with trustworthy narrators only{% if case.scope and case.scope.companion %}, counting only the chains through the companion the account names{% endif %}{% if case.scoped['scope chains (kept)'] %} ({{ case.scoped['scope chains (kept)'] }} chains){% endif %}.{% endif %}
-  {% if case.scoped.pass == 'yes' %}This matches the classical account.{% else %}This does not match the classical account.{% endif %}</p>
+  {% if case.carriers %}In wording across {{ case.carriers|length }} sayings (al-Kattānī {{ case.wording_entry }}).{% else %}Measured within this saying.{% endif %} {{ case.disagreement or '' }}</p>
   {% if case.known_deviations %}
   <details><summary>{{ case.known_deviations|length }} documented {{ 'deviation' if case.known_deviations|length == 1 else 'deviations' }}</summary>
     <ul>{% for item in case.known_deviations %}<li>{{ item.reason }} <span class="quiet">(chains {{ item.sanad_ids|join(', ') }})</span></li>{% endfor %}</ul>
@@ -88,10 +88,13 @@
   {% endif %}
 </div>
 {% endmacro %}
+{% macro reference(no, standard) -%}
+{% if standard %}<a href="{{ standard[1] }}">{{ standard[0] }}</a>{% if '/malik/' in standard[1] %} (Sunnah.com book/hadith){% endif %} · {% endif %}hadith-kg no. {{ no if no is not none else '—' }}
+{%- endmacro %}
 {% macro report_card(c) %}
 <li class="result">
   <h3><a href="{{ root }}reports/{{ c.gid }}/">{% if c.title %}{{ c.title }}{% else %}<span lang="ar" dir="rtl">{{ c.opening or ('Report ' ~ c.gid) }}</span>{% endif %}</a></h3>
   {% if c.title and c.opening %}<p class="ar" lang="ar" dir="rtl">{{ c.opening[:160] }}{% if c.opening|length > 160 %}…{% endif %}</p>{% endif %}
-  <p class="meta">{% if c.number %}<span>hadith-kg no. <b>{{ c.number }}</b></span>{% endif %}<span><b>{{ c.k or 0 }}</b> {{ 'independent line' if c.k == 1 else 'independent lines' }}</span>{% if c.grade %}<span>best chain <b>{{ c.grade }}</b> by the classical rules</span>{% endif %}{% if c.chains %}<span>{{ number(c.chains) }} chains</span>{% endif %}</p>
+  <p class="meta">{% for no, ref in c.references %}<span>{{ reference(no, ref) }}</span>{% endfor %}<span><b>{{ c.k or 0 }}</b> {{ 'independent line' if c.k == 1 else 'independent lines' }} in wording</span>{% if c.grade %}<span>best chain <b>{{ c.grade }}</b> by the classical rules</span>{% endif %}{% if c.chains %}<span>{{ number(c.chains) }} chains</span>{% endif %}</p>
 </li>
 {% endmacro %}
