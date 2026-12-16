@@ -11,7 +11,7 @@
   {% if title_en %}
   <h1 class="title-en">{{ title_head }}{% if title_rest and not lazy %}<span class="title-rest"> {{ title_rest }}</span>{% endif %}</h1>
   <p class="opening" lang="ar" dir="rtl">{{ opening|truncate(180) if lazy else opening }}</p>
-  <p class="provenance">{% if title_source == 'human' %}Title from <a href="{{ human.url }}">HadeethEnc.com</a>{% elif lazy %}Machine translation{% else %}{{ mt_label() }}{% endif %}</p>
+  <p class="provenance">{% if title_source == 'human' %}Title from <a href="{{ human.url }}">HadeethEnc.com</a>{% elif title_model %}Machine translation · {{ title_model }}{% elif lazy %}Machine translation{% else %}{{ mt_label() }}{% endif %}</p>
   {% else %}
   <h1 class="opening opening-title" lang="ar" dir="rtl">{{ (opening|truncate(180) if lazy else opening) or ('Report ' ~ report.group_id) }}</h1>
   <p class="provenance quiet">English translation not yet available for this report.</p>
@@ -32,7 +32,7 @@
     <summary>Read the full text{% if representative_book %} <span class="quiet">— {{ representative_book.short }}{% if representative.no_inbook %}, hadith-kg no. {{ representative.no_inbook }}{% endif %}</span>{% endif %}</summary>
     <div class="parallel">
       <blockquote class="ar-text" lang="ar" dir="rtl">{{ representative.content }}</blockquote>
-      {% if machine_text %}<div class="en-text"><p>{{ machine_text.en }}</p><p class="provenance">{{ mt_label() }}</p></div>{% endif %}
+      {% if machine_text %}<div class="en-text"><p>{{ machine_text.en }}</p><p class="provenance">{{ mt_label() }}{% if report.theme and machine_text.model %} · {{ machine_text.model }}{% endif %}</p></div>{% endif %}
     </div>
     {% if human and human.text %}
     <div class="human-translation">

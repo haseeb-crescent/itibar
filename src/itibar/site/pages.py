@@ -216,6 +216,7 @@ class Pages:
             self.publication.shell(
                 f"reports/{gid}", title, report={key: row.get(key) for key in ("group_id", "status", "n_chains", "cluster_key", "theme", "parent", "kappa_all")},
                 opening=opening, title_en=title_en, title_head=title_head, title_rest=title_rest, head={**head, "chips": head["chips"][:2]},
+                title_model=(machine_title or {}).get("model") if "theme" in row else None,
                 title_source="human" if human and human.get("title") else ("machine" if machine_title else None),
                 human={"url": human["url"]} if human else None, glance=glance, why=serial_grade(why),
                 has_story=payload is not None, has_text=bool(representative.get("content")),
@@ -239,6 +240,7 @@ class Pages:
         folder = self.page(
             f"reports/{gid}", "report.html", title, report=row, opening=opening, title_en=title_en,
             title_head=title_head, title_rest=title_rest, has_story=payload is not None,
+            title_model=(machine_title or {}).get("model") if "theme" in row else None,
             title_source="human" if human and human.get("title") else ("machine" if machine_title else None),
             human=human, machine_text=machine_text, representative=representative,
             representative_book=representative_book, head=head, glance=glance,

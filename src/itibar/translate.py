@@ -112,7 +112,7 @@ def prompt_sha(kind: str) -> str:
 # ---------------------------------------------------------------- the files
 
 def path(kind: str, root: Path = DIR) -> Path:
-    if kind not in KINDS:
+    if kind not in KINDS + ("saying_opening", "saying_text"):
         raise ValueError(f"Unknown translation kind {kind}")
     return root / f"{kind}.parquet"
 
@@ -142,9 +142,11 @@ def _order(key: str):
 def load(root: Path = DIR) -> dict[str, dict[str, dict]]:
     """Every kind, for display: key -> {en, extra fields, producer, model, source_sha}."""
     out = {}
-    for kind in KINDS:
+    for kind in KINDS + ("saying_opening", "saying_text"):
         items = {}
         for key, row in read(kind, root).items():
+            if kind.startswith("saying_") and (key != row["source_sha"] or sha(row["source"]) != key):
+                continue
             item = {"en": row["en"], "producer": row["producer"], "model": row["model"],
                     "source_sha": row["source_sha"]}
             item.update(json.loads(row["extra"]) if row.get("extra") else {})
@@ -254,22 +256,30 @@ def fixture_groups():
 
 # ---------------------------------------------------------------- commands
 
-def pending(kinds, groups, dest: Path, root: Path = DIR, chunk: int | None = None, limit: int | None = None):
+def pending(kinds, groups, dest: Path, root: Path = DIR, chunk: int | None = None, limit: int | None = None, sayings=False):
     """Write the missing or stale items as JSONL work sets (one file per chunk) for a session or a batch."""
     dest.mkdir(parents=True, exist_ok=True)
     summary = {}
-    for kind, entries in items(kinds, groups).items():
-        done = read(kind, root)
+    if sayings:
+        from itibar.saying_english import sources
+        batches, summary = sources(groups, root)
+        kinds = tuple(k for k in batches if k in kinds)
+    else:
+        batches = items(kinds, groups)
+    for kind in kinds:
+        entries = batches[kind]
+        done = {} if sayings else read(kind, root)
         todo = [(key, source, context) for key, (source, context) in entries.items()
                 if key not in done or done[key]["source_sha"] != sha(source)]
         todo = todo[:limit] if limit else todo
-        size = chunk or CHUNK[kind] * 10
+        size = chunk or CHUNK[kind] * (1 if sayings else 10)
         for n, start in enumerate(range(0, len(todo), size), 1):
             with (dest / f"{kind}-{n:04d}.jsonl").open("w", encoding="utf-8") as out:
                 for key, source, context in todo[start:start + size]:
                     out.write(json.dumps({"kind": kind, "key": key, "source": source, "source_sha": sha(source),
                                           "context": context}, ensure_ascii=False, default=str) + "\n")
-        summary[kind] = {"items": len(entries), "translated": len(entries) - len(todo), "pending": len(todo)}
+        if not sayings:
+            summary[kind] = {"items": len(entries), "translated": len(entries) - len(todo), "pending": len(todo)}
     (dest / "PROMPTS.md").write_text("".join(f"## {kind}\n\nprompt_sha {prompt_sha(kind)}\n\n```\n{prompt(kind)}\n```\n\n"
                                              for kind in kinds), encoding="utf-8")
     return summary
@@ -297,6 +307,9 @@ def status(groups=None, root: Path = DIR):
             producers[row["producer"]] = producers.get(row["producer"], 0) + 1
         out[kind] = {"items": len(entries), "current": current, "stale": sum(
             1 for k, (s, _) in entries.items() if k in done and done[k]["source_sha"] != sha(s)), "producers": producers}
+    if (paths.OUT_DIR / "sayings/index.parquet").exists():
+        from itibar.saying_english import sources
+        out.update(sources(groups, root)[1])
     return out
 
 
@@ -395,6 +408,7 @@ def main():
         p.add_argument("--fixture", action="store_true", help="limit reports and narrators to the committed fixture")
         if name == "pending":
             p.add_argument("--out", type=Path, required=True)
+            p.add_argument("--sayings", action="store_true")
             p.add_argument("--chunk", type=int)
             p.add_argument("--limit", type=int)
         if name == "import":
@@ -403,6 +417,13 @@ def main():
             p.add_argument("--model", default=MODEL)
         if name == "api":
             p.add_argument("--model", default=MODEL)
+            p.add_argument("--backend", choices=("anthropic", "go"), default="anthropic")
+            p.add_argument("--work", type=Path, default=paths.ROOT / ".ci-out/saying-english")
+    p = sub.add_parser("import-sayings")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--reselect", action="store_true", help="replay D258 from saved readings and verdicts")
+    mode.add_argument("--retry", choices=("ember", "deepseek"), help="make one Go pass on the worst 500")
+    p.add_argument("--work", type=Path, default=paths.ROOT / ".ci-out/saying-english")
     p = sub.add_parser("sample")
     p.add_argument("--n", type=int, default=200)
     p.add_argument("--seed", type=int, default=2026)
@@ -416,13 +437,20 @@ def main():
     kinds = tuple(k for k in getattr(args, "kinds", "").split(",") if k)
     groups = fixture_groups() if getattr(args, "fixture", False) else None
     if args.command == "pending":
-        result = pending(kinds, groups, args.out, chunk=args.chunk, limit=args.limit)
+        result = pending(kinds, groups, args.out, chunk=args.chunk, limit=args.limit, sayings=args.sayings)
     elif args.command == "import":
         result = import_files(args.files, args.producer, args.model, groups)
     elif args.command == "status":
         result = status(groups)
+    elif args.command == "api" and args.backend == "go":
+        from itibar import opencode_go, saying_english
+        todo, result = saying_english.sources(groups)
+        opencode_go.collect({k: v for k, v in todo.items() if k in kinds}, args.work)
     elif args.command == "api":
         result = api(kinds, groups, model=args.model)
+    elif args.command == "import-sayings":
+        from itibar.saying_import import import_sayings, reselect
+        result = reselect(args.work) if args.reselect else import_sayings(args.work, args.retry)
     elif args.command == "sample":
         result = sample(args.n, args.seed, args.out)
     elif args.command == "record-checks":

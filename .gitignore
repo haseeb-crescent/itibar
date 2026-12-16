@@ -26,3 +26,4 @@ bench/wording2/stock/
 
 .env
 .ci-run.log
+/.translation-backup/

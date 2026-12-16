@@ -2,6 +2,7 @@
 from collections import defaultdict
 
 from itibar import translate
+from itibar.saying_english import lookup
 from itibar.site.data import Corpus, grouped, query
 
 
@@ -37,7 +38,7 @@ class SayingCorpus(Corpus):
         c.execute(f"""CREATE TEMP TABLE members AS SELECT DISTINCT h.id, cluster_key group_id,
             h.book_id,h.no_inbook,h.taraf_nass FROM hadiths h JOIN '{self.out}/units.parquet' u
             ON u.hadith_id=h.id JOIN selected USING(cluster_id)""")
-        self.openings = {r["source_sha"]: r for r in self.english.get("opening", {}).values()}
+        self.readings = lookup(self.english)
         self.human = {}
         if (base / "hadeethenc.parquet").exists():
             for r in query(c, f"SELECT * FROM '{base}/hadeethenc.parquet' JOIN selected USING(cluster_id)"):
@@ -57,10 +58,8 @@ class SayingCorpus(Corpus):
                 self.companions[self.urls[key]].append(self.person(cp)[2] if cp > 0 else "Unnamed")
 
     def en(self, kind, key, source):
-        if kind == "opening":
-            return self.openings.get(translate.sha(source)) if source else None
-        if kind == "text":
-            return None
+        if kind in self.readings:
+            return self.readings[kind].get(translate.sha(source)) if source else None
         return super().en(kind, key, source)
 
     def catalog(self):

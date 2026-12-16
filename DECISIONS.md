@@ -3405,3 +3405,35 @@ on that union. With no carrier, record wording_unresolved regardless of theme κ
 Otherwise use meaning_only when only the theme or pool reaches ten and below
 when neither does. Meaning entries use the theme or pool alone. Entries without
 a confirmed theme remain unmatched. Keep the old single-theme and auto results.
+
+**D258 · 2026-12-15.** Amended after the first saying translations. English
+is a reading aid beside the Arabic. It contributes to no research number.
+Reuse exact Arabic hashes across openings and best-chain texts (D255),
+preferring the same kind. Keep theme translations and human matches intact.
+For new items prefer DeepSeek V4.1 Flash 1214 and fill gaps with Muse
+Ember 1.1 Free. Both used the D102 prompts through OpenCode Go. DeepSeek
+approached its plan limit, so Ember finished the remaining queue.
+
+The original bottom-five-percent and hard-fact screen sent too many
+ordinary wording differences to review. In particular capitalization was
+mistaken for names. We stopped review, retained the 20,246 completed
+gpt-6.3-astra judgments, and retired that screen. For pairs use cosine
+similarity from climb v2 multilingual E5 large with query prefixes on both
+sides, pooling all windows. Flag openings below 0.85 and texts below 0.90.
+For Ember-only texts flag fewer than 0.7 English words per Arabic word.
+Rank by score divided by the applicable cutoff, lowest first, breaking
+ties by source hash. Retranslate at most 500 once in batches of up to ten.
+
+**Amended 2026-12-16.** A completed verdict always wins. Restore the 59
+verdicts displaced by retries. For other items accept a retry that meets
+the E5 cutoff against either reading. If an Ember-only full text was too
+short, also accept a retry reaching 0.7 English words per Arabic word.
+Comparing a complete translation to a placeholder like “x” rejected 20
+good texts. Keep the original DeepSeek openings for 7bf4532f87ab87de and
+733bc22d11c744df and leave f7b8af1fe226edfa in Arabic.
+
+Replace 23 damaged readings and 33 misuses of “bottleneck” with targeted
+DeepSeek translations. In a narration, تفرد به X means “X alone narrated
+it”. Strip leading separators and capitalize the first letter of full
+texts for display. Preserve the raw readings and record the corrections
+separately. No new judgments are needed.
