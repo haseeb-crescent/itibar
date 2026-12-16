@@ -6,6 +6,7 @@ it. Grades are classical terms with their attribution; nothing is phrased as the
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from functools import lru_cache
 
@@ -103,6 +104,60 @@ def book_view(corpus, book_id, numbers=None):
     en, title, ar, author = corpus.book(book_id)
     return {"id": book_id, "en": en, "title": title or (SHORT_BOOK.get(book_id)), "ar": ar, "author": author,
             "short": SHORT_BOOK.get(book_id) or title or en, "numbers": numbers or []}
+
+
+_HARAKAT = re.compile(r"[\u064B-\u0652\u0670\u0640]")
+_POINTER = re.compile(r"(?:^| )(?:ف?ذكره|ف?ذكر (?:ال)?حديث|ف?ذكر (?:مثل|نحو|معنا)\w*|ب?مثله|ب?نحوه|بمعناه|بهذا|باسناده|"
+                      r"مثل (?:ذلك|حديث)|نحو (?:ذلك|حديث))(?= |$)")
+_EXCEPT = re.compile(r"(?:^| )(?:غير انه|الا انه|غير ان)(?= |$)")
+_COMMON = None
+
+
+def _words(text):
+    text = _HARAKAT.sub("", text or "")
+    text = re.sub("[أإآٱ]", "ا", text).replace("ة", "ه").replace("ى", "ي").replace("ؤ", "ء").replace("ئ", "ء")
+    return [w for w in re.split(r"[^\u0621-\u064A]+", text) if w]
+
+
+def _stem(word):
+    """A word without the attached و, ف, ب, ل and the article, so «فكبر» and «كبر» compare equal."""
+    word = re.sub(r"^(?:[وف](?=..))?(?:[بل](?=...))?(?:ال(?=..))?", "", word)
+    return word
+
+
+def pointer_only(representative, opening):
+    """Whether the best chain's record gives no words of this saying, so the page must not show it as the saying.
+
+    "refers": the text table marks a record with no text (a chain alone, a remark alone) or one that is only
+    «بمثله», «نحوه» and the like; or the record points back («فذكره», «بهذا الإسناد», a reference the text table
+    found), quotes no speech, its narrative runs to at most 200 characters, and it holds fewer than a quarter of
+    the first eight content words of the saying's own opening. "differs": the same, stating a difference
+    («غير أنه قال»). "part": a later block of its record, of at most twelve words, sharing no word with the opening.
+    """
+    global _COMMON
+    kind = representative.get("text_kind")
+    if kind is None:
+        return None
+    if kind in ("same_as", "similar_to", "no_text") or representative.get("no_text_reason"):
+        return "refers"
+    if _COMMON is None:
+        _COMMON = set(_words("قال قالت عن في من على إلى أن أو ما لا و يا رسول الله صلى عليه وسلم النبي ثم هو هي كان قد لم"))
+    segments = json.loads(representative.get("text_segments") or "[]")
+    labels = {s[0] for s in segments}
+    words = _words(representative.get("content") or "")
+    joined = " ".join(words)
+    want = [_stem(w) for w in _words(opening) if w not in _COMMON][:8]
+    have = {_stem(w) for w in words}
+    shared = sum(w in have for w in want) / len(want) if want else 1.0
+    if "quoted" in labels or shared >= .25:
+        return None
+    if "reference" in labels or _POINTER.search(joined):
+        if sum(end - start for label, start, end in segments if label == "frame") > 200:
+            return None    # a long narrative around the pointer can carry the saying in other words
+        return "differs" if kind.endswith("_except") or _EXCEPT.search(joined) else "refers"
+    if representative.get("text_position") == "post" and shared == 0 and len(words) <= 12:
+        return "part"
+    return None
 
 
 def header(corpus, row, references):
@@ -671,6 +726,44 @@ def row_gen(story, item_id):
         if item_id in row["items"]:
             return row["gen"]
     return None
+
+
+def first_row_note(story, record):
+    """One line when the tree's first row holds more people than the companions the lead sentence gives.
+
+    The lead (`glance`) names up to four people who report the saying from the Prophet himself, or counts the
+    record's named `companions` when there are more; the first row also holds unnamed people of that generation and
+    people who heard it from another narrator."""
+    n_comp = record.get("companions") or 0
+    if not story or not n_comp:
+        return None
+    nodes, teachers = story["nodes"], story["teachers"]
+    kinds = ("narrator", "ucomp", "mubham")
+    top = [k for k, n in nodes.items() if n["kind"] in kinds and any(t == "P" for _, t in teachers.get(k, ()))]
+    if not top:
+        return None
+    row = [k for k, n in nodes.items() if n["kind"] in kinds and n.get("layer") == 1]
+    lead = [k for k in top if nodes[k]["kind"] == "narrator"] if len(top) > 4 else top
+    if len(top) > 4 and len(lead) != n_comp or not set(lead) <= set(row) or len(row) <= len(lead):
+        return None
+    rest = [k for k in row if k not in lead]
+    if len(lead) == 1:
+        parts = ["the companion named above"]
+    else:
+        parts = [f"the {len(lead):,} companions {'counted' if len(top) > 4 else 'named'} above"]
+    unnamed = [k for k in rest if nodes[k]["kind"] == "ucomp"]
+    unknown = [k for k in rest if nodes[k]["kind"] == "mubham"]
+    via = [k for k in rest if nodes[k]["kind"] == "narrator"]
+    if unnamed:
+        parts.append(f"{len(unnamed):,} unnamed {'companion' if len(unnamed) == 1 else 'companions'}")
+    if unknown:
+        parts.append(f"{len(unknown):,} unnamed {'narrator' if len(unknown) == 1 else 'narrators'}")
+    if via:
+        same = all(nodes.get(t, {}).get("layer") == 1 for k in via for _, t in teachers.get(k, ()))
+        parts.append(f"{len(via):,} who heard it from {'another companion' if same else 'another narrator'} "
+                     "rather than from the Prophet")
+    listed = ", ".join(parts[:-1]) + (" and " if len(parts) == 2 else ", and ") + parts[-1]
+    return f"The tree’s first row holds {len(row):,} people: {listed}."
 
 
 def group_label(item, story, names, gen):

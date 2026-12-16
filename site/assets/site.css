@@ -408,6 +408,8 @@ td.n { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; 
 .inline-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; list-style: none }
 .prose table, [data-sections] table { display: block; overflow-x: auto; max-width: 100% }
 .prose, [data-sections], .finding-figure, .simple-heading { overflow-wrap: anywhere; min-width: 0 }
+/* A table cell keeps whole words: "anywhere" lets a column shrink to a letter ("gro up"); a wide table scrolls. */
+.prose th, .prose td, [data-sections] th, [data-sections] td { overflow-wrap: normal; word-break: normal }
 [data-sections] [data-evidence-toggle] { padding-block: .5rem }
 .prose pre { overflow: auto; max-width: 100%; padding: .75rem; background: var(--soft) }
 .files { overflow-wrap: anywhere; list-style: none; padding: 0 }

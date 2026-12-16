@@ -59,15 +59,20 @@ PLAIN = {
                   ("climb", "The fair samples cannot tell us which form generally came first.")],
     },
     "checks": {
-        "answer": "Partly. Compared with al-Mizzī's classical index of the six main books, 78.4% of the narrator links "
-                  "his index could confirm agree with the dataset. Counting the links his index could not confirm, "
-                  "18.6% do.",
+        "answer": "Partly. Of 113,947 narrator links compared with al-Mizzī's classical index of the six main books, "
+                  "21,217 were the same person, 86,894 fit but could not be confirmed (mostly because his index gives "
+                  "too short a name to be sure, or the audit could not read the whole chain), 5,360 appear on only one "
+                  "side and are still open, and 476 looked like a different person.",
         "limit": "Both the coverage of the comparison and the hand-checked accuracy of its matching fell below the "
                  "bars set before the audit, so these figures describe what the audit could check, not the dataset's "
                  "error rate.",
         "note": "",
-        "facts": [("audit_external", "| All | 18.6% [18.3%, 18.9%] (21,217/113,947) | 78.4%"),
-                  ("audit_external", "The mapping bar **did not pass**")],
+        # 5,360 = 4,930 missing in the corpus + 430 extra in it, the two one-sided rows of the report's table.
+        "facts": [("audit_external", "(21,217/113,947)"), ("audit_external", "| same person | 21,217 |"),
+                  ("audit_external", "| compatible unconfirmed | 86,894 |"),
+                  ("audit_external", "10,403 came from incompletely parsed occurrences"),
+                  ("audit_external", "| missing in corpus | 4,930 |"), ("audit_external", "| extra in corpus | 430 |"),
+                  ("audit_external", "| different person | 476 |"), ("audit_external", "The mapping bar **did not pass**")],
     },
 }
 

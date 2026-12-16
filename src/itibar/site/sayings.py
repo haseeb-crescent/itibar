@@ -107,6 +107,7 @@ class SayingCorpus(Corpus):
     def representatives(self, lo, hi):
         return {r["group_id"]: r for r in query(self.con, f"""
             SELECT r.group_id, t.hadith_id,t.book_id,t.no_inbook,t.raw AS content,
+                   t.kind text_kind,t.no_text_reason,t.segments text_segments,t.position text_position,
                    h.matn_no text_code,h.matn text_grade,s.id sanad_id,s.matn chain_grade,s.matn_no chain_code,s.hukum
             FROM reports r JOIN chains c ON c.group_id=r.group_id AND c.sanad_id=r.derived_best_sanad_id
             JOIN '{self.out}/texts.parquet' t USING(version_id)

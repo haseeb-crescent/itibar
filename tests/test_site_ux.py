@@ -245,3 +245,44 @@ def test_a_lost_line_names_the_narrator_who_fails_not_a_trusted_one():
     assert node == "r3" and every
     people[3] = {"rank_no": 3}                                  # now only the compiler fails, in his role: no example
     assert view.failing_example(story, ["r1"], "thiqa_up", people) == (None, False)
+
+
+def test_a_record_that_only_points_back_is_not_shown_as_the_saying():
+    opening = "إن دماءكم وأموالكم وأعراضكم عليكم حرام كحرمة يومكم هذا"
+    def rep(text, kind="partial", segments=(), position="main"):
+        return {"content": text, "text_kind": kind, "text_segments": json.dumps(list(segments)), "text_position": position}
+    assert view.pointer_only(rep("بمثله", "same_as"), opening) == "refers"
+    assert view.pointer_only(rep("، قَالَ : خَطَبَنَا رَسُولُ اللَّهِ ﷺ يَوْمَ النَّحْرِ ، فَذَكَرَ مَعْنَاهُ"), opening) == "refers"
+    assert view.pointer_only(rep("فَذَكَرَ مِثْلَهُ ، غَيْرَ أَنَّهُ قَالَ : يَوْمَ عَرَفَةَ"), opening) == "differs"
+    # The saying's own words, even behind a «فذكره», are the saying.
+    assert view.pointer_only(rep("فذكره وقال فإن دماءكم وأموالكم وأعراضكم عليكم حرام"), opening) is None
+    assert view.pointer_only(rep("قال : إِنَّ دِمَاءَكُمْ وَأَمْوَالَكُمْ حَرَامٌ", "full", [["quoted", 8, 30]]), opening) is None
+    # A long story around the pointer can tell the saying in other words.
+    assert view.pointer_only(rep("فذكره " + "و" * 10, segments=[["frame", 0, 240]]), opening) is None
+    # A few words from later in the record that share nothing with the saying.
+    assert view.pointer_only(rep("ولم يذكر سفيان", "full", position="post"), opening) == "part"
+    assert view.pointer_only(rep("ولم يذكر سفيان", "full"), opening) is None
+    assert view.pointer_only({"content": "بمثله"}, opening) is None
+
+
+def test_the_first_row_line_explains_people_the_lead_does_not_count():
+    def story(people, n_comp):
+        nodes = {"P": {"kind": "prophet", "layer": 0}}
+        teachers = {}
+        for node, kind, layer, teacher in people:
+            nodes[node] = {"kind": kind, "layer": layer}
+            teachers[node] = [(1, teacher)]
+        return {"nodes": nodes, "teachers": teachers}, {"companions": n_comp}
+    direct = [(f"r{n}", "narrator", 1, "P") for n in range(6)]
+    s, record = story(direct + [("u1", "ucomp", 1, "P"), ("r9", "narrator", 1, "r0")], 6)
+    assert view.first_row_note(s, record) == ("The tree’s first row holds 8 people: the 6 companions counted above, "
+                                              "1 unnamed companion, and 1 who heard it from another companion "
+                                              "rather than from the Prophet.")
+    s, record = story(direct[:2] + [("r9", "narrator", 1, "r20"), ("r20", "narrator", 2, "r0")], 2)
+    assert view.first_row_note(s, record) == ("The tree’s first row holds 3 people: the 2 companions named above and "
+                                              "1 who heard it from another narrator rather than from the Prophet.")
+    s, record = story(direct[:1] + [("r9", "narrator", 1, "r0")], 1)
+    assert view.first_row_note(s, record).startswith("The tree’s first row holds 2 people: the companion named above and 1")
+    s, record = story(direct, 6)
+    assert view.first_row_note(s, record) is None
+    assert view.first_row_note(None, record) is None

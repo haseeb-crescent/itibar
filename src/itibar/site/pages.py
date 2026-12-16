@@ -216,16 +216,20 @@ class Pages:
         steps = receipts(row, representative)
         cases = corpus.gold[gid]
         opening = row["opening"] or ""
+        pointer = view.pointer_only(representative, opening) if representative.get("content") is not None else None
+        for marker in ("text_kind", "no_text_reason", "text_segments", "text_position"):
+            representative.pop(marker, None)
         human = corpus.human.get(gid)
         machine_title = corpus.en("opening", gid, opening)
         title_en = (machine_title or {}).get("en") or (human or {}).get("title")
         text_key = f"{gid}:{representative.get('hadith_id')}"
         machine_text = corpus.en("text", text_key, representative.get("content")) if representative.get("content") else None
-        story = payload = outline = why = None
+        story = payload = outline = why = first_row = None
         if row["status"] == "ok":
             story = storylib.build(row, nodes, edges, steps, list(corpus.scale.thresholds))
             if story is not None:
                 payload, outline = view.story_payload(story, names, corpus, row, steps, cases)
+                first_row = view.first_row_note(story, row)
             why = view.why_grade(row, {c["sanad_id"]: c for c in chains}, steps, names, corpus)
         glance = view.glance(row, names, story, cases, steps, why)
         representative_book = view.book_view(corpus, representative["book_id"]) if representative.get("book_id") else None
@@ -251,7 +255,7 @@ class Pages:
                 glance={"sentences": [], "shell_sentences": glance["shell_sentences"]}, has_more=bool(glance["more"]),
                 why=serial_grade(why),
                 theme_size=len(corpus.members[row["theme"]]) if "theme" in row else None,
-                has_story=payload is not None, has_text=bool(representative.get("content")),
+                has_story=payload is not None, first_row=first_row, has_text=bool(representative.get("content")), pointer=pointer,
                 has_books=bool(groups), has_classical=bool(cases or critics), gold_cases=bool(cases),
             )
             if single:
@@ -271,10 +275,10 @@ class Pages:
             return
         folder = self.page(
             f"reports/{gid}", "report.html", title, report=row, opening=opening, title_en=title_en,
-            title_head=title_head, title_rest=title_rest, has_story=payload is not None,
+            title_head=title_head, title_rest=title_rest, has_story=payload is not None, first_row=first_row,
             title_model=(machine_title or {}).get("model") if "theme" in row else None,
             title_source="machine" if machine_title else ("human" if human and human.get("title") else None),
-            human=human, machine_text=machine_text, representative=representative,
+            human=human, machine_text=machine_text, representative=representative, pointer=pointer,
             representative_book=representative_book, head=head, glance=glance,
             outline=outline, why=why, groups=groups, spec=specialist,
             gold_cases=cases, critics=critics, summary_ref=summary_ref,

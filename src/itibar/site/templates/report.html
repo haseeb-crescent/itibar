@@ -15,10 +15,7 @@
   {% endif %}
 </header>
 
-{% if lazy and has_text %}
-<section id=text class=saying-text aria-label="The saying"><div data-evidence="fulltext"></div></section>
-{% elif not lazy and representative.content %}
-<section id=text class=saying-text aria-label="The saying">
+{% macro saying_body() %}
   <div class="parallel">
     {% if machine_text %}<div class="en-text"><p>{{ machine_text.en }}</p><p class="provenance">{{ mt_label() }}</p></div>{% endif %}
     <blockquote class="ar-text" lang="ar" dir="rtl">{{ representative.content }}</blockquote>
@@ -32,8 +29,13 @@
     <p class="provenance">From <a href="{{ human.url }}">HadeethEnc.com</a> (The Encyclopedia of Translated Prophetic Hadiths), reproduced unmodified{% if human.retrieved %}; retrieved {{ human.retrieved }}{% endif %}. It may translate a longer or slightly different wording of the saying.</p>
   </div>
   {% endif %}
-</section>
-{% endif %}
+{% endmacro %}
+{% if not pointer %}{% if lazy and has_text %}
+<section id=text class=saying-text aria-label="The saying"><div data-evidence="fulltext"></div></section>
+{% elif not lazy and representative.content %}
+<section id=text class=saying-text aria-label="The saying">
+{{ saying_body() }}</section>
+{% endif %}{% endif %}
 
 <section id="glance" class="glance">
   <h2>How it reached the books</h2>
@@ -50,6 +52,7 @@
 <section id="tree" class="tree" data-story>
   <h2>The chains, drawn as a tree</h2>
   <p class="lede">Each row is a {{ t('generation', 'generation') }} of narrators, from the Prophet at the top to the books at the bottom. Each name passed the saying to the names below it. Tap a name to see who they were.</p>
+  {% if first_row %}<p class="quiet first-row">{{ first_row }}</p>{% endif %}
   <div class="story" data-story-canvas><p class="quiet loading">Drawing the tree…</p></div>
   {% if not lazy %}<details class=outline hidden><summary>Read the tree as a list</summary><ol></ol></details>{% endif %}
   <noscript><a href="{{ root }}downloads/">Tree data</a></noscript>
@@ -93,6 +96,14 @@
     <p><span class="attribution">{% if report.cluster_key %}The source dataset’s best grade for any chain of this saying{% else %}{{ t('recorded-grade', 'The source dataset’s own grade') }}{% endif %}:</span> {{ why.recorded }}</p>
     {% if not lazy %}<p class="quiet">{% if report.cluster_key %}The dataset’s editors grade each chain; this is the strongest of those grades among the chains of this saying.{% else %}This is the grade the dataset’s editors attached to the report.{% endif %}</p>{% endif %}
   </div>
+</section>
+{% endif %}
+
+{% if pointer and (has_text if lazy else representative.content) %}
+<section id=text class="saying-text pointer-text">
+  <h2>The best chain’s record</h2>
+  <p>{% if pointer == 'part' %}The best chain’s record gives only these few words, not this wording.{% else %}The best chain’s record only refers back to this wording{% if pointer == 'differs' %}, noting a difference{% endif %}.{% endif %}</p>
+  {% if lazy %}<div data-evidence="fulltext"></div>{% else %}{{ saying_body() }}{% endif %}
 </section>
 {% endif %}
 

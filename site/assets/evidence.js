@@ -57,7 +57,8 @@ function fulltext(target, { representative, book, machine, human }) {
     term.className = "term";
     label.append(term, " · the Arabic is the text");
     if (machine.model) {
-      const note = details("Details", document.createTextNode(`Translated by ${machine.model}.`));
+      const corrected = /:hand-correction$/.test(machine.producer || "") ? ", then corrected by hand against the Arabic" : "";
+      const note = details("Details", document.createTextNode(`Translated by ${machine.model}${corrected}.`));
       note.className = "model-note";
       label.append(" ", note);
     }

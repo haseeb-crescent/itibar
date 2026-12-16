@@ -5,7 +5,7 @@
 {% block content %}
 <section class="hero">
   <h1>How each hadith reached the books</h1>
-  <p>A hadith is a saying of the Prophet Muḥammad, passed on by word of mouth from one narrator to the next until scholars wrote it down in books. itibar draws every recorded chain of those narrators and sets it beside what the classical scholars wrote, without judging whether a saying is authentic.</p>
+  <p>A hadith is a report of something the Prophet Muhammad said or did, passed from teacher to student until it reached the books we have. itibar draws every recorded chain of narrators and sets it beside what the classical scholars wrote, without judging whether a saying is authentic.</p>
   {{ lookup(root, 'home-query', large=true) }}
   <p class=quiet>It covers {{ number(total) }} sayings. A saying here is one wording{% if themes %}; sayings that mean the same thing in different words are gathered into {{ number(themes) }} themes{% endif %}. {{ number(chained) }} of the sayings have a recorded chain of narrators.</p>
 </section>

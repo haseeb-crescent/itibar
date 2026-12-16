@@ -3483,3 +3483,21 @@ the English title is the translation of that opening. HadeethEnc titles name a
 whole hadith, so they stay with HadeethEnc’s translation. Theme lists title each
 saying by its first clause, as its own page does. Decision numbers, file paths
 and build commands move from finding and case pages to “How this was made”.
+
+**D264 · 2026-12-16.** What a saying page shows as the text must be what its
+source says. Eighteen English renderings that added words the Arabic does not
+have, or misread a phrase, were corrected by hand against the Arabic
+(`saying_corrections.parquet`, producer `session:2026-12-16:hand-correction`);
+the page says so beside the model’s name. Where the best chain’s record only
+points back to another wording, the page does not lead with it: the title and
+the Arabic opening carry the words, and the record follows lower down under one
+plain line. A record counts as a pointer when the text table finds no text of
+its own (same as, similar to, no text, or a chain or remark alone), or when it
+points back (a reference segment or «فذكره», «بمثله», «بهذا الإسناد» and the
+like), quotes no speech, has at most 200 characters of narrative, and holds
+fewer than a quarter of the first eight content words of the saying’s opening;
+a later block of at most twelve words sharing no word with the opening counts
+too. This marks 3,052 sayings. When the tree’s first row holds
+more people than the lead counts (unnamed companions, or people of that
+generation who heard the saying from another narrator), one line says who they
+are. The fourth finding gives the audit’s link counts in place of its rates.
