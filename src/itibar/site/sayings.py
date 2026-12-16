@@ -53,9 +53,10 @@ class SayingCorpus(Corpus):
                 self.verdicts.setdefault(self.urls[r["k"]], []).append(r)
         self.companions = defaultdict(list)
         for key, cp in c.sql(f"""SELECT cluster_key,companion FROM '{base}/records.parquet'
-                JOIN selected USING(cluster_key) WHERE unit='R' ORDER BY companion""").fetchall():
+                JOIN selected USING(cluster_key) WHERE unit='R' ORDER BY n_chains DESC, companion""").fetchall():
             if cp != -3:
-                self.companions[self.urls[key]].append(self.person(cp)[2] if cp > 0 else "Unnamed")
+                en, short, ar = self.person(cp) if cp > 0 else (None, None, None)
+                self.companions[self.urls[key]].append(short or en or ar if cp > 0 else "an unnamed companion")
 
     def en(self, kind, key, source):
         if kind in self.readings:
@@ -69,7 +70,7 @@ class SayingCorpus(Corpus):
             row["members"] = sizes[key]
             url = self.urls[key]
             row["group_id"] = url
-            row["title_en"] = self.human.get(url, {}).get("title") or row["title_mt"]
+            row["title_en"] = row["title_mt"] or self.human.get(url, {}).get("title")
         return {self.urls[k]: r for k, r in rows.items()}
 
     def topic_tree(self):

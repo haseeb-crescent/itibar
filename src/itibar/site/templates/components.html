@@ -26,8 +26,8 @@
   <div class="gold-result">
     <strong>itibar’s scoped result</strong>
     <p>Checks {{ 'passed' if case.scoped.pass == 'yes' else 'failed' }}.
-    {% if case.scoped['κ all'] %}Independent routes (κ) <strong>{{ case.scoped['κ all'] }}</strong> with everyone and <strong>{{ case.scoped['κ thiqa+'] }}</strong> with thiqa and above.{% endif %}
-    {% if case.scoped['cut vertices (all)'] %} Cut vertices {{ arab(case.scoped['cut vertices (all)']) }}.{% endif %}</p>
+    {% if case.scoped['κ all'] %}{{ t('independent-lines', 'Independent lines') }} (κ): <strong>{{ case.scoped['κ all'] }}</strong> with everyone counted and <strong>{{ case.scoped['κ thiqa+'] }}</strong> with trustworthy narrators only.{% endif %}
+    {% if case.scoped['cut vertices (all)'] %} {{ t('bottleneck', 'Bottlenecks') }}: {{ arab(case.scoped['cut vertices (all)']) }}.{% endif %}</p>
     <details><summary>Scope and validation evidence</summary>
       {% if case.notes %}<p dir="auto">{{ case.notes }}</p>{% endif %}
       <dl class="pairs">
@@ -52,7 +52,7 @@
 {% macro report_links(root, gids, catalog) %}
 <ul class="report-links">
 {% for gid in gids %}
-<li><a href="{{ root }}reports/{{ gid }}/">{{ arab(catalog[gid].opening or 'Report') }}<span class="quiet">#{{ gid }}</span></a></li>
+<li><a href="{{ root }}reports/{{ gid }}/">{{ arab(catalog[gid].opening or 'Saying') }}<span class="quiet">#{{ gid }}</span></a></li>
 {% endfor %}
 </ul>
 {% endmacro %}
@@ -93,8 +93,8 @@
 {%- endmacro %}
 {% macro report_card(c) %}
 <li class="result">
-  <h3><a href="{{ root }}reports/{{ c.gid }}/">{% if c.title %}{{ c.title }}{% else %}<span lang="ar" dir="rtl">{{ c.opening or ('Report ' ~ c.gid) }}</span>{% endif %}</a></h3>
+  <h3><a href="{{ root }}reports/{{ c.gid }}/">{% if c.title %}{{ c.title }}{% else %}<span lang="ar" dir="rtl">{{ c.opening or ('Saying ' ~ c.gid) }}</span>{% endif %}</a></h3>
   {% if c.title and c.opening %}<p class="ar" lang="ar" dir="rtl">{{ c.opening[:160] }}{% if c.opening|length > 160 %}…{% endif %}</p>{% endif %}
-  <p class="meta">{% for no, ref in c.references %}<span>{{ reference(no, ref) }}</span>{% endfor %}<span><b>{{ c.k or 0 }}</b> {{ 'independent line' if c.k == 1 else 'independent lines' }} in wording</span>{% if c.grade %}<span>best chain <b>{{ c.grade }}</b> by the classical rules</span>{% endif %}{% if c.chains %}<span>{{ number(c.chains) }} chains</span>{% endif %}</p>
+  <p class="meta">{% for no, ref in c.references %}<span>{{ reference(no, ref) }}</span>{% endfor %}<span><b>{{ c.k or 0 }}</b> {{ 'independent line' if c.k == 1 else 'independent lines' }}</span>{% if c.grade %}<span>best chain <b>{{ c.grade }}</b> by the classical rules</span>{% endif %}{% if c.chains %}<span>{{ number(c.chains) }} chains</span>{% endif %}</p>
 </li>
 {% endmacro %}

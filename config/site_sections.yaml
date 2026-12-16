@@ -4,7 +4,7 @@ report:
     file: site/wording.parquet
     key: group_id
     template: wording
-    intro: These differences are measured in wording within this saying.
+    intro: Where the records of a saying differ from one another, word by word.
     title: How the wording varies
     arabic: اختلاف الألفاظ
     glossary: [independent-lines]
@@ -13,7 +13,7 @@ report:
     file: site/audit.parquet
     key: group_id
     template: audit
-    intro: This comparison with the six books covers the theme in meaning, including other sayings.
+    intro: Al-Mizzī’s classical index of the six main books, compared with the chains here. The comparison covers the whole theme, the other sayings with this meaning included.
     title: Al-Mizzī’s index of the six books
     arabic: تحفة الأشراف
     glossary: [chain]
@@ -24,7 +24,7 @@ report:
     template: ilal
     title: The critics’ case files
     arabic: كتب العلل
-    intro: These cases are linked by wording. The pivot is where versions diverge. Each preference belongs to the critic.
+    intro: Classical critics set the chains of a hadith side by side and chose between them. These case files are linked to the saying by its wording. The pivot is the narrator after whom the chains differ. Each preference is the critic’s own.
     glossary: []
   - id: theme-ilal
     order: 40
@@ -33,16 +33,16 @@ report:
     template: ilal
     title: Case files linked only by meaning
     arabic: علل المعنى
-    intro: These disputes were placed in this theme by meaning. Their exact saying is unresolved.
+    intro: These case files were placed in this theme by meaning; which of its sayings they discuss is not settled.
     glossary: []
   - id: climb
     order: 50
     file: site/climb.parquet
     key: cluster_key
     template: climb
-    title: The climb · study sample
+    title: Companion or Prophet? · study sample
     arabic: دراسة الرفع والوقف
-    intro: This saying was sampled by wording. Two readers looked for a twin with a different attribution, in the same words or expressing the same ruling.
+    intro: The saying was in the sample of the study on whether words first told as a companion’s came to be told as the Prophet’s. Two readers looked for a twin of it told with the other speaker, in the same words or giving the same ruling.
     glossary: []
   - id: studies
     order: 60
@@ -51,7 +51,7 @@ report:
     template: studies
     title: Published hand studies
     arabic: الدراسات المنشورة
-    intro: The case selects versions by wording. Its results cover that study’s selection of texts and chains.
+    intro: A published study read this hadith closely. Its results cover the texts and chains that study chose.
     glossary: []
   - id: lists
     order: 70
@@ -60,7 +60,7 @@ report:
     template: lists
     title: The mutawātir lists
     arabic: المتواتر
-    intro: Each entry compares the author’s companions with counts in wording across all supporting sayings and in meaning across confirmed themes.
+    intro: Classical scholars listed the hadith carried by very many lines (mutawātir). Each entry compares the companions the author names with the counts here, by wording across every saying that supports it and by meaning across its themes.
     glossary: []
   - id: theme-lists
     order: 80
@@ -76,9 +76,9 @@ report:
     file: site/dated.parquet
     key: cluster_key
     template: dated
-    title: The network over time
+    title: Independent lines over time
     arabic: طرق الحديث عبر الزمن
-    intro: These are independent lines in wording by the death year of the recording compiler, in AH.
+    intro: The independent lines of a saying counted at each date, by the death year (AH) of the compiler who recorded them.
     glossary: []
 narrator:
   - id: classical-identity

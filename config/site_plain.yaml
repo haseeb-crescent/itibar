@@ -1,0 +1,48 @@
+# Plain-words openings for case pages on the site. The committed case report stays as it is and follows on
+# the page under "In the report's own words". Every number in an opening is listed under facts, as the report
+# writes it, and the site build fails if the report stops saying it.
+cases:
+  aisha_marital_age:
+    facts:
+      - "six (in some versions seven) and that the marriage began when she was nine"
+      - "Hishām b. ʿUrwa (d. 146–147)"
+      - "Hishām carries 53% of the report's 243 chains, from 23 students. 21 of those 23 students are placed in Iraq"
+      - "129 of the report's 243 chains (53%) pass through him"
+      - "Our network makes Hishām a partial common link, not the common link"
+      - "Of the 13 routes Little calls secondary: - 1 reads as borrowed; - 1 is split; - 5 show no sign; - 6 cannot be read"
+      - "the instrument misses about two planted dives in three"
+      - "Whether the report goes back beyond Hishām is not a question this machinery answers"
+    text: |
+      In this saying ʿĀʾisha reports that the Prophet married her when she was six (seven in some wordings) and that
+      the marriage began when she was nine. This page sets two readings of its chains side by side, a historian's and
+      the classical scholars', and shows what the chains themselves record. It does not judge whether the saying is
+      authentic.
+
+      **What Joshua Little argues.** His Oxford thesis (2022) reads the chains and the wording together. He argues
+      that:
+
+      - every wording goes back to one narrator, Hishām b. ʿUrwa (d. 146–147);
+      - the chains that reach ʿĀʾisha without Hishām were borrowed from wordings already in circulation, so they are
+        not separate witnesses;
+      - the different ages grew out of Hishām's own "six or seven … nine";
+      - Hishām spread the saying in Iraq, after he moved there.
+
+      **What the classical scholars record.** The books give the saying from Hishām, from his father ʿUrwa, from
+      ʿĀʾisha, and along other chains as well. Two classical critics, al-Bukhārī and al-Dāraquṭnī, discuss one of
+      those other chains and prefer the wording in which Abū ʿUbayda does not name his father, Ibn Masʿūd, as his
+      source. The biographical dictionaries record what critics said about what Hishām narrated in Iraq.
+
+      **What the chains show.**
+
+      - Hishām is on 129 of the saying's 243 chains (53%). They come from 23 of his students, and itibar's narrator
+        table places 21 of those 23 in Iraq. On this, the chains agree with Little.
+      - The two readings part over the chains that avoid Hishām. They reach ʿĀʾisha through narrators of their own.
+        Little reads them as borrowed. itibar's map counts each as a separate line, so on the map the saying first
+        spreads at ʿĀʾisha herself, and Hishām is one of several later narrators where it spreads again.
+      - A test of the wording asks whether those other chains use words closer to Hishām's than to the rest. Little
+        names 13 sets of them. 1 reads as borrowed, 1 is split, 5 show no sign and 6 cannot be read. In trials where
+        borrowings were planted on purpose, the test missed about two in three, so "no sign" is not evidence against
+        Little.
+
+      Whether the saying goes back beyond Hishām is a question these methods cannot settle. The sections below give
+      the evidence for each step.

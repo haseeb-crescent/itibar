@@ -16,14 +16,14 @@ for (const details of document.querySelectorAll(".more-reports")) {
     if (pending) return;
     pending = true;
     prev.disabled = next.disabled = true;
-    status.textContent = "Loading report links…";
+    status.textContent = "Loading the sayings…";
     try {
       if (!cache.has(page)) cache.set(page, await readJson(`./reports/${role}-${page}.json.gz`));
       const items = cache.get(page).map(([gid, title, opening]) => {
         const item = el("li");
         const anchor = link(`${root}reports/${gid}/`);
         if (title) anchor.append(el("span", title, "en"));
-        anchor.append(opening ? arabic(opening) : el("span", `Report ${gid}`));
+        anchor.append(opening ? arabic(opening) : el("span", `Saying ${gid}`));
         item.append(anchor);
         return item;
       });
@@ -32,7 +32,7 @@ for (const details of document.querySelectorAll(".more-reports")) {
       status.textContent = `Page ${current} of ${pages}`;
       pagination.hidden = Number(pages) === 1;
     } catch {
-      status.textContent = "The report links could not load. Reopen the list to try again.";
+      status.textContent = "The sayings could not load. Reopen the list to try again.";
     } finally {
       pending = false;
       prev.disabled = current <= 1;

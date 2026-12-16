@@ -100,8 +100,9 @@ def test_report_and_narrator_page_builders(tmp_path):
     pages.report(corpus, *args)
     report_path = tmp_path / "reports/42/index.html"
     html = report_path.read_text()
-    assert "نص الحديث" in html and "At a glance" in html and "Why this grade" in html
-    assert "By the classical rules, from the narrators’ ratings" in html and "Recorded in the dataset" in html
+    assert "نص الحديث" in html and "How it reached the books" in html and "How the classical rules grade its chains" in html
+    assert "By the classical rules, from the narrators’ ratings" in html and "The source dataset’s own grade" in html
+    assert html.index("نص الحديث") < html.index("How it reached the books") < html.index("How the classical rules")
     assert "What the critics said" not in html and "@root/" not in html
     for part in ("story.json.gz", "record.json.gz", "chains.json.gz", "graph.json.gz"):
         assert (report_path.parent / part).is_file()
@@ -129,7 +130,7 @@ def test_report_and_narrator_page_builders(tmp_path):
     pages.report(corpus, {"group_id": 0, "status": "no_chains", "opening": "غير منشور"},
                  [], [], [], {}, [], set())
     html = (tmp_path / "reports/0/index.html").read_text()
-    assert "no chains" in html and "How it reached the books" not in html
+    assert "no chain of narrators" in html and "drawn as a tree" not in html
 
 
 def test_search_index_reads_titles_text_names_and_citations(tmp_path):

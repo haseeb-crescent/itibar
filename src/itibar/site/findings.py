@@ -10,7 +10,8 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from itibar.site.pages import markdown, REPOSITORY
-from itibar.site.questions import QUESTIONS, ANSWERS
+from itibar.site import plainmd
+from itibar.site.questions import QUESTIONS, PLAIN, LINKS
 from itibar.site.case_graph import case_content
 from itibar.site.repack import index, repack
 
@@ -126,40 +127,46 @@ def svg(title, values):
     return "".join([*pieces, "</g></svg>"])
 
 
+def report_path(slug):
+    return {"replication": "reports/cases/replication.md", "levels": "README.md"}.get(slug, f"reports/{slug}.md")
+
+
 def pages(renderer, reports_dir, table_file, source_commit, repo_url, report_url=""):
     table_rows = pq.read_table(table_file).to_pylist()
-    items, passages, links = {}, {}, {}
+    texts = {}
     for key, slug, title, heading, figure_title, source, _, _ in FINDINGS:
-        path = {"replication": "reports/cases/replication.md", "levels": "README.md"}.get(slug, f"reports/{slug}.md")
+        path = report_path(slug)
         report = reports_dir.parent / path
         data = [row for row in table_rows if row["finding_id"] == key]
-        text = report.read_text(encoding="utf-8")
+        text = texts[slug] = report.read_text(encoding="utf-8")
         if slug == "levels":
             passage = text.split("### What it finds", 1)[1].split("[Full counts]", 1)[0].strip()
         else:
             passage = plain_words(text, heading)
-        passages[slug] = " ".join(passage.replace("*", "").split())
+        passage, decisions, files = plainmd.tidy(passage)
         content = markdown(passage, PurePosixPath(path).parent, "../../")
         full = f"{REPOSITORY}/blob/{source_commit}/{path}"
         anchor = next((line.strip("# ") for line in text.splitlines()
                        if line.startswith("#") and heading and re.fullmatch(heading, line.strip("# "))), "")
-        links[slug] = full + ("#" + re.sub(r"[^\w -]", "", anchor.lower()).replace(" ", "-") if anchor else "")
         folder = renderer.page(
-            f"findings/{slug}", "finding.html", title, content=content, figure=figure_title if data else None,
+            f"findings/{slug}", "finding.html", LINKS.get(slug, title), content=content, figure=figure_title if data else None,
             figure_rows=data, sources=sorted({row.get("source") or source for row in data}), key=key,
-            dataset_url=repo_url, full_report=full)
+            dataset_url=repo_url, full_report=full, decisions=plainmd.unique(decisions), files=plainmd.unique(files),
+            decisions_url=f"{REPOSITORY}/blob/{source_commit}/DECISIONS.md",
+            question=next((q for q in QUESTIONS if slug in q[2]), None), report_name=path,
+            anchor=full + ("#" + re.sub(r"[^\w -]", "", anchor.lower()).replace(" ", "-") if anchor else ""))
         if data:
             (folder / "figure.svg").write_text(svg(figure_title, data), encoding="utf-8")
-        items[slug] = title
-    for sentences in ANSWERS.values():
-        for slug, sentence in sentences:
-            if sentence not in passages[slug]:
-                raise ValueError(f"Summary missing from {slug}: {sentence}")
-    renderer.page("findings", "findings.html", "Findings", items=items, questions=QUESTIONS, answers=ANSWERS,
-                  links=links, report_url=report_url)
+    for answer in PLAIN.values():
+        for slug, fact in answer["facts"]:
+            if fact not in texts[slug]:
+                raise ValueError(f"{slug} no longer says {fact!r}: update the answer in questions.py")
+    renderer.page("findings", "findings.html", "Findings", questions=QUESTIONS, plain=PLAIN, links=LINKS,
+                  report_url=report_url)
 
 
-def case_pages(renderer, directory, cases, commit):
+def case_pages(renderer, directory, cases, commit, leads=None):
+    leads = leads if leads is not None else case_leads(directory)
     pages = {}
     for path in sorted(directory.glob("*.md")):
         heading, body = path.read_text().split("\n", 1)
@@ -169,8 +176,52 @@ def case_pages(renderer, directory, cases, commit):
         title, body = pages[name]
         root = "../../" if slug else "../"
         info = cases.get(name, {})
-        renderer.page(f"cases/{slug}".rstrip("/"), "case.html", title,
-                      content=case_content(body, PurePosixPath("reports/cases"), root, renderer.dist / "cases" / slug),
+        lead = leads.get(name)
+        if lead:
+            flat = " ".join(body.split())
+            for fact in lead["facts"]:
+                if fact not in flat:
+                    raise ValueError(f"cases/{name} no longer says {fact!r}: update config/site_plain.yaml")
+        opening, own, rest, notes, decisions, files = plainmd.case(body, lead and lead["text"])
+        origin = PurePosixPath("reports/cases")
+        renderer.page(f"cases/{slug}".rstrip("/"), "case.html", title if slug else "Case studies",
+                      opening=markdown(opening, origin, root), lead=bool(lead),
+                      own=markdown(own, origin, root) if own.strip() else "",
+                      content=case_content(rest, origin, root, renderer.dist / "cases" / slug),
+                      notes=markdown(notes, origin, root) if notes else "", decisions=decisions, files=files,
                       full_report=f"{REPOSITORY}/blob/{commit}/reports/cases/{name}.md",
+                      decisions_url=f"{REPOSITORY}/blob/{commit}/DECISIONS.md",
                       has_data=bool(cases), groups=info.get("groups", []), sayings=[cid[1:].replace("-", "/") for cid in info.get("sayings", [])],
-                      catalogue={} if slug else {s: t for s, (t, _) in pages.items() if s != "replication"})
+                      catalogue=case_catalogue(pages) if not slug else {})
+
+
+def case_leads(directory):
+    import yaml
+    from itibar import paths
+    config = paths.CONFIG_DIR / "site_plain.yaml"
+    return (yaml.safe_load(config.read_text(encoding="utf-8")) or {}).get("cases", {}) if config.is_file() else {}
+
+
+# The case index groups the cases by subject; a case missing here falls under "Other cases".
+CASE_TOPICS = (
+    ("Worked cases, in depth", ("innama_al_amal", "man_kadhaba", "aisha_marital_age")),
+    ("Worship and daily life", ("fitr", "tah", "five", "see", "dye", "fly", "trip")),
+    ("Law and government", ("adul", "riba", "rule", "ubada", "kal")),
+    ("Illness, death and destiny", ("ruq", "contagion", "cry", "child", "unborn")),
+    ("The Prophet’s life", ("iqra", "hijra", "hud", "ifk", "murder", "camel", "unw", "flag")),
+    ("Revelation, faith and scripture", ("seven", "book", "straight", "syria", "stone")),
+    ("How the comparison works", ("README", "borrowing")),
+)
+
+
+def case_catalogue(pages):
+    listed, out = set(), []
+    for label, slugs in CASE_TOPICS:
+        items = [(s, pages[s][0]) for s in slugs if s in pages]
+        listed.update(slugs)
+        if items:
+            out.append((label, items))
+    other = [(s, t) for s, (t, _) in pages.items() if s not in listed and s != "replication"]
+    if other:
+        out.append(("Other cases", other))
+    return out

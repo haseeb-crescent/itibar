@@ -21,7 +21,7 @@
 <thead><tr><th scope="col">Level</th><th scope="col">In English</th><th scope="col">The Arabic terms</th><th scope="col">What it means</th></tr></thead>
 <tbody>{% for n, level in levels.items() %}<tr><td class="n">{{ n }}</td><td><span class="badge lv{{ n }}">{{ level.name }}</span></td><td><bdi lang="ar" dir="rtl">{{ level.arabic }}</bdi> <span class="quiet">{{ level.translit }}</span></td><td>{{ level.meaning }}</td></tr>{% endfor %}</tbody>
 </table>
-<p>The filter in each report’s tree counts lines with <strong>everyone</strong>; <strong>excluding abandoned narrators</strong> (levels 1–9); <strong>truthful and above</strong> (levels 1–4); or <strong>trustworthy only</strong> (levels 1–3).</p>
+<p>The filter in each saying’s tree counts lines with <strong>everyone</strong>; <strong>excluding abandoned narrators</strong> (levels 1–9); <strong>truthful and above</strong> (levels 1–4); or <strong>trustworthy only</strong> (levels 1–3).</p>
 <h2 id="generations">The twelve generations</h2>
 <p>Ibn Ḥajar’s generations (<i>ṭabaqāt</i>), with his examples. The dataset continues the count for later narrators, roughly one generation every 25 years.</p>
 <ol class="generations">{% for n, g in generations.items() %}<li value="{{ n }}"><strong>{{ g.name }}</strong> <bdi lang="ar" dir="rtl">{{ g.arabic }}</bdi>{% if g.example %} <span class="quiet">— e.g. {{ g.example }}</span>{% endif %}</li>{% endfor %}</ol>

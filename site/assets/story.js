@@ -1,6 +1,6 @@
 // The story view: generations as rows of named people and labelled groups, links drawn behind them.
 // Everything shown comes from story.json.gz, written by src/itibar/site/story.py and view.py.
-import { el, readJson } from "./dom.js";
+import { el, link, readJson } from "./dom.js";
 import { glossary } from "./glossary.js";
 
 const THRESHOLDS = ["all", "above_matruk", "saduq_up", "thiqa_up"];
@@ -64,10 +64,74 @@ function controls(section, root) {
   return { canvas, sentence, legend: legendList, panel, toggle };
 }
 
+// Rating dots in five tones (site.css .lv1–.lv12), with what each tone means.
+const TONES = [
+  [[1, 2, 3], 3, "a companion or rated trustworthy"],
+  [[4], 4, "rated truthful"],
+  [[5, 6, 8], 8, "rated with some weakness"],
+  [[7, 9], 9, "of unknown standing"],
+  [[10, 11, 12], 10, "abandoned or accused of lying"],
+];
+
+// A short key to the marks this tree uses: only what appears in it.
+function treeKey(data, root) {
+  const people = Object.values(data.people || {});
+  const roles = new Set(people.flatMap(person => person.roles || []));
+  const levels = new Set(people.map(person => person.level).filter(Boolean));
+  const key = el("dl", "", "tree-key");
+  const add = (sample, text) => {
+    const term = el("dt");
+    term.append(sample);
+    const description = el("dd");
+    if (text instanceof Node) description.append(text); else description.textContent = text;
+    key.append(term, description);
+  };
+  const lines = el("span", "", "key-lines");
+  lines.append(el("span", "", "key-line thin"), el("span", "", "key-line thick"));
+  add(lines, "A link from teacher to student. The thicker it is, the more chains run along it.");
+  const tones = TONES.filter(([members]) => members.some(level => levels.has(level)));
+  if (tones.length) {
+    const dots = el("span", "", "key-dots");
+    const words = document.createDocumentFragment();
+    words.append("The critics’ ");
+    words.append(link(`${root}glossary/#rating`, "rating"));
+    words.append(" of the narrator: ");
+    tones.forEach(([, level, text], n) => {
+      dots.append(el("span", "", `dot lv${level}`));
+      const swatch = el("span", "", `dot lv${level}`);
+      words.append(n ? ", " : "", swatch, " ", text);
+    });
+    words.append(".");
+    add(dots, words);
+  }
+  if (roles.has("cl")) {
+    const text = document.createDocumentFragment();
+    text.append("The first narrator who passed it to several students who each carried it on: the ",
+      link(`${root}glossary/#common-link`, "common link"), ".");
+    add(el("span", "spreads here", "role"), text);
+  }
+  if (roles.has("cut0")) add(el("span", "bottleneck", "role cut"), "Every chain passes through this narrator.");
+  if (roles.has("scut")) {
+    const scoped = people.find(person => (person.roles || []).includes("scut"));
+    const k = data.th?.all?.k;
+    const text = `The classical scholars count only the chains through ${scoped?.scope || "one companion"}. On those, the chains pass through this narrator, one after another: a single line.`
+      + (k > 1 ? ` The ${k} independent lines above also count the chains through the other companions, which give the saying other paths around this narrator.` : "");
+    add(el("span", "single line", "role cut"), text);
+  }
+  if (data.items.some(item => ["group", "band", "books"].includes(item.k))) {
+    add(el("span", "", "key-group"), "Several narrators or books shown together. Tap to list them.");
+  }
+  const wrap = el("details", "", "tree-key-wrap");
+  wrap.open = true;
+  wrap.append(el("summary", "Key"), key);
+  return wrap;
+}
+
 export async function mountStory(section, root, dataPromise = readJson("./story.json.gz")) {
   const { canvas, sentence, legend, panel, toggle } = controls(section, root);
   const data = await dataPromise;
   const terms = await glossary(root).catch(() => null);
+  canvas.before(treeKey(data, root));
   const chips = [];
   let bit = 0;
   let showLines = false;
@@ -254,7 +318,7 @@ export async function mountStory(section, root, dataPromise = readJson("./story.
       const cut = /^cut(\d)$/.exec(role);
       if (cut) roles.push(`a bottleneck — every line passes through ${node.startsWith("u") ? "this companion" : "him"} — ${["with everyone counted", "excluding abandoned narrators", "with truthful narrators and above", "with trustworthy narrators only"][Number(cut[1])]}`);
     }
-    add("In this report", roles.join("; "));
+    add("In this saying", roles.join("; "));
     box.append(facts);
     if (person.rid) {
       const more = el("a", "Narrator page →");

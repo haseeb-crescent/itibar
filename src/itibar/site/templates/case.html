@@ -1,18 +1,55 @@
 {% extends 'base.html' %}
 {% block content %}
 <header class=simple-heading>
-<p class=crumb><a href="{{ root }}findings/replication/">Hand studies</a>{% if not catalogue %} / <a href="../">Scoreboard</a>{% endif %}</p>
+<p class=crumb><a href="{{ root }}findings/">Findings</a>{% if not catalogue %} / <a href="../">Case studies</a>{% endif %}</p>
+{% if catalogue %}
+<h1>Case studies</h1>
+<p class=lede>Each case takes one saying that a published study, or the classical scholars, have read closely, and sets that reading beside what the chains in itibar show. A case says where the readings agree, where they part and why, and what it cannot show. It gives no verdict on whether any saying is authentic.</p>
+{% else %}
+<p class=label>A case study</p>
 <h1>{{ title }}</h1>
-{% if groups or sayings %}
-<p>Measured on the selected versions and chains in these themes by meaning{% for gid in groups %} · <a href="{{ root }}reports/{{ gid }}/">{{ gid }}</a>{% endfor %}.</p>
-<details><summary>Open the sayings by wording ({{ sayings|length }})</summary>
-<ul class=inline-links>{% for path in sayings %}<li><a href="{{ root }}reports/{{ path }}/">{{ path }}</a></li>{% endfor %}</ul></details>
 {% endif %}
-{% if catalogue %}<p><a href="#all-cases">Browse the cases</a></p>{% endif %}
 </header>
+{% if catalogue %}
+<section class=page-section id=all-cases>
+<h2>The cases, by subject</h2>
+{% for label, items in catalogue %}
+<details class=case-topic{% if loop.first %} open{% endif %}><summary>{{ label }} <span class=count>({{ items|length }})</span></summary>
+<ul>{% for slug, heading in items %}<li><a href="{{ slug }}/">{{ heading }}</a></li>{% endfor %}</ul>
+</details>
+{% endfor %}
+</section>
+<section class=page-section id=scoreboard>
+<h2>How the published studies and itibar compare</h2>
+<p>The scoreboard counts, across every case, how often the narrators a study names as the points where a saying spreads are the ones itibar finds.</p>
+<details class=more-details><summary>Open the full scoreboard</summary>
+<article class=prose>{{ opening }}{{ content }}</article>
+</details>
+</section>
+{% else %}
+<section class="page-section prose plain-words" id=plain>
+{% if lead %}<h2>In plain words</h2>{% endif %}
+{{ opening }}
+{% if own %}<details class=more-details><summary>The report’s own summary, in its research terms</summary>{{ own }}</details>{% endif %}
+</section>
+{% if groups or sayings %}
+<section class=page-section id=sayings-read>
+<h2>The sayings this case reads</h2>
+<p>The case reads the wordings of the saying, and their chains, inside {% if groups|length == 1 %}this theme{% else %}these themes{% endif %} (a theme gathers the sayings that share a meaning):{% for gid in groups %} <a href="{{ root }}reports/{{ gid }}/">theme {{ gid }}</a>{% if not loop.last %},{% endif %}{% endfor %}.</p>
+<details><summary>Open each wording ({{ sayings|length }})</summary>
+<ul class=inline-links>{% for path in sayings %}<li><a href="{{ root }}reports/{{ path }}/">{{ path }}</a></li>{% endfor %}</ul></details>
+</section>
+{% endif %}
 <article class=prose>{{ content }}</article>
-<p><a href="{{ full_report }}">Source report</a>{% if has_data %} · <a href="{{ root }}downloads/files/cases/1/">Case data</a>{% endif %}</p>
-{% if catalogue %}<section id=all-cases><h2>All cases and methods</h2>
-<ul>{% for slug, heading in catalogue.items() %}<li><a href="{{ slug }}/">{{ heading }}</a></li>{% endfor %}</ul>
-</section>{% endif %}
+{% endif %}
+<section class="page-section made" id=made>
+<h2>How this was made</h2>
+{% if notes %}<div class=prose>{{ notes }}</div>{% endif %}
+<ul>
+<li><a href="{{ full_report }}">The report this page is built from</a>, on GitHub</li>
+{% if has_data %}<li><a href="{{ root }}downloads/files/cases/1/">The case data</a></li>{% endif %}
+{% if decisions %}<li>Decisions recorded before or during the work: {{ decisions|join(', ') }}, in <a href="{{ decisions_url }}">the decision log</a></li>{% endif %}
+{% if files %}<li>Files and commands: {% for f in files %}<code>{{ f }}</code>{% if not loop.last %} · {% endif %}{% endfor %}</li>{% endif %}
+</ul>
+</section>
 {% endblock %}

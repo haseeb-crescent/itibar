@@ -50,19 +50,34 @@ function fulltext(target, { representative, book, machine, human }) {
   const parallel = el("div", "", "parallel");
   const quote = el("blockquote", representative.content, "ar-text");
   quote.lang = "ar"; quote.dir = "rtl";
-  parallel.append(quote);
   if (machine) {
     const english = el("div", "", "en-text");
-    english.append(paragraph(machine.en), paragraph(machine.model ? `Machine translation · ${machine.model}` : "Machine translation", "provenance"));
+    const label = el("div", "", "provenance");
+    const term = link(`${root}glossary/#machine-translation`, "Machine translation");
+    term.className = "term";
+    label.append(term, " · the Arabic is the text");
+    if (machine.model) {
+      const note = details("Details", document.createTextNode(`Translated by ${machine.model}.`));
+      note.className = "model-note";
+      label.append(" ", note);
+    }
+    english.append(paragraph(machine.en), label);
     parallel.append(english);
   }
+  parallel.append(quote);
   target.append(parallel);
-  if (book) target.prepend(reference(representative.no_inbook, representative.standard, book.short || book.title));
+  if (book) {
+    const where = paragraph(`The text as ${book.short || book.title} records it: `, "provenance");
+    where.append(reference(representative.no_inbook, representative.standard));
+    target.append(where);
+  }
   if (human?.text) {
     const translation = el("div", "", "human-translation");
     const credit = paragraph("From ", "provenance");
-    credit.append(source(human.url, "HadeethEnc.com"), `, reproduced unmodified${human.retrieved ? `; retrieved ${human.retrieved}` : ""}. This translation may follow a different version of the report.`);
-    translation.append(paragraph("A human translation of this report", "label"), el("blockquote", human.text), credit);
+    credit.append(source(human.url, "HadeethEnc.com"), `, reproduced unmodified${human.retrieved ? `; retrieved ${human.retrieved}` : ""}. It may translate a longer or slightly different wording of the saying.`);
+    translation.append(paragraph("A human translation", "label"));
+    if (human.title) translation.append(el("p", `“${human.title}”`, "human-title"));
+    translation.append(el("blockquote", human.text), credit);
     target.append(translation);
   }
 }
@@ -227,7 +242,7 @@ function specialists(target, spec) {
   }
   const tools = el("div");
   tools.dataset.specialistTools = "";
-  const download = link(rowLink("site/record-reader.parquet", key), "Download this report’s record (JSON)", "button");
+  const download = link(rowLink("site/record-reader.parquet", key), "Download this saying’s record (JSON)", "button");
   download.dataset.downloadRecord = "";
   target.append(facts, tools, download);
   document.dispatchEvent(new Event("itibar:specialists"));
@@ -258,7 +273,7 @@ function roles(target, groups) {
 }
 
 function people(target, data) {
-  target.append(paragraph("Those he most often narrates from, and who most often narrate from him, counted in reports.", "lede"));
+  target.append(paragraph("Those he most often narrates from, and who most often narrate from him, counted in sayings.", "lede"));
   const columns = el("div", "", "people-cols");
   for (const label of ["Teachers", "Students"]) {
     const field = label.toLowerCase();
@@ -266,7 +281,7 @@ function people(target, data) {
     entries.append(el("h3", `${label} (${number(data[`n_${field}`])})`));
     if (!data[field].length) {
       entries.append(paragraph(field === "teachers" ? "He is the first link in every chain he appears in."
-        : "No one narrates from him in these chains. He wrote the reports down himself.", "quiet"));
+        : "No one narrates from him in these chains. He wrote the sayings down himself.", "quiet"));
     }
     entries.append(list(data[field].map(item => {
         const person = el("span");

@@ -1,14 +1,19 @@
 {% extends 'base.html' %}
 {% block content %}
 <header class=simple-heading><h1>What we found</h1>
+<p class="lede">Four questions about how the hadith, the sayings of the Prophet Muḥammad, reached the books. Each answer gives its number, then what the number cannot show, then the pages with the evidence. Nothing here says whether any saying is authentic.</p>
+<p class="words">Words used here: a <a class=term href="{{ root }}glossary/#saying">saying</a> is one wording of a hadith, with every chain that carries it. A <a class=term href="{{ root }}glossary/#chain">chain</a> is one path of named narrators from the Prophet to a book. <a class=term href="{{ root }}glossary/#independent-lines">Independent lines</a> are paths that share no narrator. A <a class=term href="{{ root }}glossary/#companion">companion</a> knew the Prophet and is the first narrator on a chain. Years are AH, counted from the Prophet’s move to Medina in 622 CE.</p>
 {% if report_url %}<p><a href="{{ report_url }}">Technical report</a></p>{% endif %}</header>
 {% for id, question, slugs in questions %}
 <section class="page-section question" id="{{ id }}">
 <h2>{{ question }}</h2>
-<p>{% for source, sentence in answers[id] %}<a href="{{ links[source] }}">{{ sentence }}</a> {% endfor %}</p>
-<ul>{% for slug in slugs %}<li><a href="{{ slug }}/">{{ items[slug] }}</a></li>{% endfor %}
-{% if id == 'checks' %}<li><a href="../gold/">The gold set</a></li>{% endif %}
-{% if id == 'transmission' %}<li><a href="../cases/">Replication scoreboard and cases</a></li>{% endif %}</ul>
+<p class="answer-text">{{ plain[id].answer }}</p>
+{% if plain[id].note %}<p class="note">{{ plain[id].note }}</p>{% endif %}
+<p class="limit"><strong>What it cannot show.</strong> {{ plain[id].limit }}</p>
+<h3 class="label">The evidence</h3>
+<ul class="evidence-links">{% for slug in slugs %}<li><a href="{{ slug }}/">{{ links[slug] }}</a></li>{% endfor %}
+{% if id == 'checks' %}<li><a href="../gold/">The classical test cases, each checked against what itibar computes</a></li>{% endif %}
+{% if id == 'transmission' %}<li><a href="../cases/">Case studies of single hadith, beside published studies</a></li>{% endif %}</ul>
 </section>
 {% endfor %}
 {% endblock %}

@@ -15,20 +15,41 @@ terms:
     body: >-
       Each hadith has two parts: the chain of people who passed it on (the isnad) and the words
       they passed on (the matn). The same saying is usually recorded many times, in many books,
-      through different chains. itibar treats all of those records of one saying as one report.
+      through different chains. itibar gathers the records of one wording into a saying, and the
+      sayings that share a meaning into a theme.
     source: The general usage of the hadith sciences.
-    see: [isnad, matn, report]
+    see: [isnad, matn, saying, theme]
 
   - id: report
     term: report
     arabic: حديث
-    short: All the recorded versions of one saying or event, gathered from every book that has it.
+    short: The research reports' general word for a hadith; on this site, a saying (one wording) or a theme (one meaning).
     body: >-
-      A theme is a hadith-kg meaning group. A saying groups versions by wording within
-      the theme. The first number in a reader address identifies the theme. The second
-      identifies the saying. A companion report follows one companion within that saying.
+      A theme is a hadith-kg meaning group. A saying gathers the records of one wording within
+      the theme. In an address such as reports/319/100/, the first number is the theme and the
+      second the saying. A companion report follows the chains of one companion within that saying.
     source: The dataset (hadith-kg), which groups narrations by meaning.
-    see: [hadith, dataset]
+    see: [saying, theme, hadith, dataset]
+
+  - id: saying
+    term: saying
+    short: One wording of a hadith, gathered from every book that records it, with all of its chains.
+    body: >-
+      The books record the same words many times, each time with its own chain of narrators.
+      itibar gathers those records into one saying, with one page each. Sayings that share a
+      meaning in different words stay separate and are grouped into a theme.
+    source: itibar's grouping by wording within the dataset's meaning groups.
+    see: [theme, chain, hadith]
+
+  - id: theme
+    term: theme
+    short: The sayings that share one meaning, in different wordings.
+    body: >-
+      The dataset's editors grouped the hadith records by meaning; each group is a theme. Within a
+      theme itibar separates the wordings into sayings. Because a theme joins several wordings, its
+      counts are larger than any one saying's.
+    source: The dataset (hadith-kg), which groups narrations by meaning.
+    see: [saying, report]
 
   - id: isnad
     term: isnad
@@ -37,9 +58,9 @@ terms:
     short: The chain of named people who passed a hadith on, from the compiler of a book back to the Prophet.
     body: >-
       A compiler writes "A told us, from B, from C, from the Prophet". That list of names is the
-      isnad. Hadith critics judged a report first by its isnad: whether every link is a person
+      isnad. Hadith critics judged a hadith first by its isnad: whether every link is a person
       they could identify and trust, and whether each one really heard it from the one before.
-      Overlaying every isnad of one report gives a branching tree from the Prophet to the books,
+      Overlaying every isnad of one saying gives a branching tree from the Prophet to the books,
       which this site draws.
     source: Ibn al-Ṣalāḥ, Muqaddima; Ibn Ḥajar, Nuzhat al-Naẓar.
     see: [chain, matn, transmission-tree]
@@ -50,8 +71,8 @@ terms:
     translit: sanad / ṭarīq
     short: One isnad as written in one book — one path of named people from the Prophet to that book.
     body: >-
-      A report with 300 chains was written down 300 times with a list of names each time. Chains
-      share people: most chains of a famous report pass through the same few early narrators and
+      A saying with 300 chains was written down 300 times with a list of names each time. Chains
+      share people: most chains of a famous saying pass through the same few early narrators and
       then divide among their students.
     source: The hadith sciences call a chain a sanad and a route a ṭarīq.
     see: [isnad, independent-lines]
@@ -62,8 +83,8 @@ terms:
     translit: matn
     short: The text of the hadith itself — the words the chain passed on.
     body: >-
-      The versions of one report differ in wording, length and detail. This site shows one full
-      version from the best chain and the most common opening among the saying’s records.
+      The records of one saying differ in small details and length, and the sayings of one theme
+      differ in wording. This site shows one full text from the best chain and the most common opening among the saying’s records.
     source: Ibn al-Ṣalāḥ, Muqaddima.
     see: [isnad]
 
@@ -75,7 +96,7 @@ terms:
     body: >-
       The companions are the first generation of narrators. The critics did not rate them as they
       rated later narrators: they are all treated as trustworthy, so a companion's name is never
-      the weak point of a chain. How many companions narrate a report is the first measure of how
+      the weak point of a chain. How many companions narrate a saying is the first measure of how
       widely it was known.
     source: Ibn Ḥajar's definition, Nuzhat al-Naẓar p. 111.
     see: [successor, unnamed-companion, generation]
@@ -108,28 +129,28 @@ terms:
   - id: transmission-tree
     term: transmission tree
     arabic: شجرة الإسناد
-    short: Every chain of a report drawn at once, from the Prophet at the top to the books at the bottom.
+    short: Every chain of a saying drawn at once, from the Prophet at the top to the books at the bottom.
     body: >-
       Specialists call it the isnad bundle. Where a generation holds only a few narrators the
       tree names them; where it holds many it groups them ("26 students of Yaḥyā b. Saʿīd").
       The thickness of a link shows how many chains run along it.
     source: The isnad bundle of Western hadith studies (Schacht, Juynboll); the classical critics
-      did the same thing by hand when they gathered a report's chains (iʿtibār).
+      did the same thing by hand when they gathered a hadith's chains (iʿtibār).
     see: [isnad, independent-lines, corroboration]
 
   - id: independent-lines
     term: independent lines
     arabic: الطرق المستقلة
-    short: The largest number of routes from the Prophet to the books that share no narrator at all.
+    short: The largest number of paths from the Prophet to the books that share no narrator at all.
     body: >-
-      If every chain passes through one man, the report has one independent line, however many
-      books record it: everything depends on him. If two routes share no one, a mistake or a
+      If every chain passes through one man, the saying has one independent line, however many
+      books record it: everything depends on him. If two paths share no one, a mistake or a
       fabrication by any single narrator could not explain both. itibar counts the largest set of
-      such routes exactly (mathematicians call this number the vertex connectivity, κ, and
+      such paths exactly (mathematicians call this number the vertex connectivity, κ, and
       Menger's theorem guarantees it equals the fewest narrators whose removal would cut every
-      route). It is counted four times: with everyone, and keeping only narrators above three
+      path). It is counted four times: with everyone, and keeping only narrators above three
       steps of the critics' scale.
-    source: itibar's measure of what the classical critics assessed when they counted a report's
+    source: itibar's measure of what the classical critics assessed when they counted a hadith's
       routes (ṭuruq).
     see: [bottleneck, reliability-filter, number-class]
 
@@ -137,10 +158,10 @@ terms:
     term: bottleneck
     arabic: تفرد / مدار
     translit: tafarrud
-    short: A narrator through whom every route passes — remove him and the report could not have reached the books.
+    short: A narrator through whom every chain passes — remove him and the saying could not have reached the books.
     body: >-
       The classical term is tafarrud: a narrator "was alone" in narrating it at that point.
-      A report has a bottleneck only when it has a single independent line. Specialists call a
+      A saying has a bottleneck only when it has a single independent line. Specialists call a
       bottleneck a cut vertex.
     source: Ibn Ḥajar, Nuzhat al-Naẓar pp. 42–57 (the gharīb); graph theory for "cut vertex".
     see: [independent-lines, gharib, common-link]
@@ -151,11 +172,11 @@ terms:
     translit: madār al-isnād
     short: The earliest narrator at which the chains begin to spread to several students who carry it on.
     body: >-
-      Above the common link the report runs through few people; from him on it spreads. Western
+      Above the common link the saying runs through few people; from him on it spreads. Western
       scholars (Joseph Schacht, G. H. A. Juynboll) named this point the common link and read his
-      death year as the latest date by which the report was in circulation. The classical
+      death year as the latest date by which the saying was in circulation. The classical
       critics speak of the pivot of the chains (madār). itibar marks a narrator as a common link
-      when at least two of his students carry the report on into the books, and no earlier
+      when at least two of his students carry the saying on into the books, and no earlier
       narrator does the same.
     source: Schacht (1950) and Juynboll (2007) for the term; the classical madār.
     see: [bottleneck, terminus]
@@ -198,7 +219,7 @@ terms:
   - id: number-class
     term: number class
     arabic: أقسام الخبر باعتبار عدد طرقه
-    short: The classical sorting of a report by how many routes carry it — gharīb, ʿazīz, mashhūr or mutawātir.
+    short: The classical sorting of a hadith by how many independent lines carry it — gharīb, ʿazīz, mashhūr or mutawātir.
     body: >-
       Ibn Ḥajar sorts reports by the number of their routes. itibar reads the class from the
       independent lines with everyone counted: one line is gharīb, two ʿazīz, three to nine
@@ -216,7 +237,7 @@ terms:
     body: >-
       Gharīb muṭlaq ("absolutely singular") when the single narrator is at the root, the
       companion's end; gharīb nisbī ("relatively singular") when it is further down. A gharīb
-      report can still be ṣaḥīḥ: "Actions are only by intentions" is the classical example.
+      saying can still be ṣaḥīḥ: "Actions are only by intentions" is the classical example.
     source: Ibn Ḥajar, Nuzhat al-Naẓar.
     see: [number-class, bottleneck]
 
@@ -256,7 +277,7 @@ terms:
     translit: ḥukm
     short: The classical verdict on a chain — ṣaḥīḥ, ḥasan or ḍaʿīf — read from its narrators' ratings and its continuity.
     body: >-
-      This site never grades a report itself. It shows two attributed grades side by side. "By
+      This site never grades a saying itself. It shows two attributed grades side by side. "By
       the classical rules, from the narrators' ratings" is what Ibn Ḥajar's rules give when they
       are applied mechanically to the critics' ratings of the narrators in each chain, with the
       corroboration rules. The recorded comparison depends on the unit being read.
@@ -281,10 +302,11 @@ terms:
   - id: recorded-grade
     term: recorded in the dataset
     arabic: حكم المصدر
-    short: The source grade for a theme, or the lowest recorded chain code for a saying.
+    short: The grade the dataset's editors recorded — for a theme its own grade, for a saying the best grade recorded for any of its chains.
     body: >-
-      The editors assigned grades to themes. For a saying the comparison uses the lowest
-      available recorded code among its chains. Ties go to the smallest chain identifier.
+      The editors assigned grades to themes and codes to chains (0 ṣaḥīḥ, 1 ḥasan, 2 and above
+      weaker). For a saying the comparison uses the lowest code among its chains, its best
+      recorded grade. Ties go to the smallest chain identifier.
     source: hadith-kg, meaning_groups and sanads.
     see: [dataset, grade]
 
@@ -296,7 +318,7 @@ terms:
     body: >-
       Ṣaḥīḥ li-dhātihi ("sound in itself") is a chain that meets the conditions on its own.
       Ṣaḥīḥ li-ghayrihi ("sound through support") is a ḥasan chain raised to ṣaḥīḥ because
-      another chain of the same report covers its weaker narrators.
+      another chain of the same saying covers its weaker narrators.
     source: Ibn al-Ṣalāḥ, Muqaddima; Ibn Ḥajar, Nuzhat al-Naẓar p. 66.
     see: [grade, hasan, corroboration]
 
@@ -333,7 +355,7 @@ terms:
     translit: iʿtibār
     short: A second chain that avoids a chain's weak narrator, so that his weakness no longer decides the grade.
     body: >-
-      Gathering a report's chains to see what supports what is called iʿtibār, the name of this
+      Gathering a saying's chains to see what supports what is called iʿtibār, the name of this
       project. A supporting chain is a mutābaʿa ("following") when it reaches the same companion
       — complete (tāmma) when it meets the weak narrator's own teacher, partial (qāṣira) when it
       meets the chain higher up — and a shāhid ("witness") when it comes from another companion.
@@ -403,7 +425,7 @@ terms:
       Tiers 1 and 2: their "from" is accepted. Tier 3: accepted only where they state that they
       heard it; uncovered, it is a light weakness another chain can repair. Tiers 4 and 5: their
       "from" is not accepted and no other chain repairs it. A "from" in the Ṣaḥīḥayn, or covered
-      by "he told us" in another chain of the same report, is not counted as a weakness.
+      by "he told us" in another chain of the same saying, is not counted as a weakness.
     source: Ibn Ḥajar, Ṭabaqāt al-Mudallisīn pp. 13–14; al-Nawawī, Sharḥ Muslim 1/33.
     see: [tadlis]
 
@@ -454,7 +476,7 @@ terms:
   - id: terminus
     term: date of spread
     arabic: الوفاة
-    short: The death year of the common link — the latest date by which, on the chains' own evidence, the report was in circulation.
+    short: The death year of the common link — the latest date by which, on the chains' own evidence, the saying was in circulation.
     body: >-
       Years are given in the Islamic calendar (AH) with the Common Era equivalent. Where the
       sources give a range or several dates, the original wording is kept.
@@ -484,11 +506,11 @@ terms:
     arabic: hadith-kg
     short: hadith-kg, the open corpus of 715,790 narrations in 425 books that this site is built from (CC-BY 4.0).
     body: >-
-      Its narrator identifications, its grouping of narrations into reports, its narrator ratings
+      Its narrator identifications, its grouping of narrations into themes, its narrator ratings
       and its recorded grades are its editors' work. itibar computes on them and says so wherever
       a number depends on them.
     source: emadjumaah/hadith-kg on Hugging Face.
-    see: [report, recorded-grade]
+    see: [theme, recorded-grade]
 
   - id: machine-translation
     term: machine translation

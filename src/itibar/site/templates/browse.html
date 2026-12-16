@@ -2,40 +2,46 @@
 {% from 'components.html' import arab, t, report_card with context %}
 {% block description %}<meta name="description" content="How each hadith reached the books, chain by chain: every chain of transmission drawn and explained, with the evidence behind every number.">{% endblock %}
 {% block content %}
-<header class="hero"><h1>Browse</h1><p>Every report sits under a subject, in one or more books, and on the lines of its narrators. Start from any of them.</p></header>
-<nav class="glossary-index" aria-label="On this page"><a href="#famous">Famous sayings</a>{% if themes %}<a href="{{ root }}browse/themes/1/">All themes</a>{% endif %}<a href="#topics">Topics</a><a href="#collections">Collections</a><a href="#narrators">Notable narrators</a></nav>
+<header class="hero"><h1>Browse</h1><p>Find a saying by its subject, by the book that records it, or by a narrator it passed through. A {{ t('saying', 'saying') }} is one wording of a hadith, with every {{ t('chain', 'chain') }} of narrators that carries it to the books; {{ t('independent-lines', 'independent lines') }} are chains that share no narrator.</p></header>
+<nav class="glossary-index" aria-label="On this page"><a href="#famous">Famous sayings</a>{% if themes %}<a href="{{ root }}browse/themes/1/">All themes</a>{% endif %}<a href="#topics">Topics</a><a href="#collections">Books</a><a href="#narrators">Narrators</a></nav>
 
 <section class="page-section" id="famous">
   <h2>Famous sayings</h2>
-  <p class="lede">The classical examples itibar checks against the books — the textbook cases of a single line and of mass transmission.</p>
-  <ul class="results">{% for c in famous %}{{ report_card(c) }}{% endfor %}</ul>
-  <h3>Narrated by the most companions</h3>
-  <ul class="results">{% for c in widest %}{{ report_card(c) }}{% endfor %}</ul>
+  <p class="lede">The textbook examples the classical scholars use, from a saying carried by a single line to one carried by very many.</p>
+  <ul class="results">{% for c in famous[:6] %}{{ report_card(c) }}{% endfor %}</ul>
+  {% if famous|length > 6 %}<details class="more-details"><summary>The other {{ famous|length - 6 }} famous sayings</summary>
+  <ul class="results">{% for c in famous[6:] %}{{ report_card(c) }}{% endfor %}</ul></details>{% endif %}
+  <details class="more-details"><summary>The {{ widest|length }} sayings narrated by the most companions</summary>
+  <ul class="results">{% for c in widest %}{{ report_card(c) }}{% endfor %}</ul></details>
 </section>
 
 <section class="page-section" id="topics">
   <h2>Topics</h2>
-  <p class="lede">The dataset’s subject index, its top two levels.</p>
-  <ul class="topic-list">
+  <p class="lede">The dataset’s subject index. Open a subject to see its parts; the number is how many sayings each holds.</p>
+  <div class="topic-groups">
   {% for root_topic in roots %}
-    <li><strong>{{ root_topic.en or '' }}</strong> {{ arab(root_topic.name) }} <span class="count">{{ number(root_topic.count) }}</span>
-      <ul>{% for child in root_topic.children if child.count %}<li><a href="{{ root }}browse/topics/{{ child.id }}/">{{ child.en or child.name }}</a> <span class="count">{{ number(child.count) }}</span></li>{% endfor %}</ul>
-    </li>
+    <details class="topic-group"><summary><strong>{{ root_topic.en or root_topic.name }}</strong> {% if root_topic.en %}{{ arab(root_topic.name) }}{% endif %} <span class="count">{{ number(root_topic.count) }}</span></summary>
+      <ul class="topic-list">{% for child in root_topic.children if child.count %}<li><a href="{{ root }}browse/topics/{{ child.id }}/">{{ child.en or child.name }}</a> <span class="count">{{ number(child.count) }}</span></li>{% endfor %}</ul>
+    </details>
   {% endfor %}
-  </ul>
+  </div>
 </section>
 
 <section class="page-section" id="collections">
-  <h2>Collections</h2>
+  <h2>Books</h2>
+  <p class="lede">The collections the sayings were recorded in, grouped by kind. The number is how many sayings each book holds.</p>
   {% for group in groups %}
-  <h3>{% if group.term %}{{ t(group.term, group.label) }}{% else %}{{ group.label }}{% endif %}</h3>
+  <details class="topic-group"{% if loop.first %} open{% endif %}><summary><strong>{% if group.term %}{{ t(group.term, group.label) }}{% else %}{{ group.label }}{% endif %}</strong> <span class="count">{{ group.books|length }} {{ 'book' if group.books|length == 1 else 'books' }}</span></summary>
   <ul class="book-list">{% for b in group.books %}<li><a class="book-title" href="{{ root }}browse/collections/{{ b.id }}/">{{ b.title or b.ar }}</a> {% if b.title %}{{ arab(b.ar) }}{% endif %} <span class="nums">{{ number(b.count) }} sayings</span></li>{% endfor %}</ul>
+  </details>
   {% endfor %}
 </section>
 
 <section class="page-section" id="narrators">
-  <h2>Notable narrators</h2>
-  <p class="lede">The narrators from whom the most sayings begin to spread — the {{ t('common-link', 'common links') }}.</p>
-  <ol class="people-list">{% for n in narrators %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">{{ number(n.cl) }} sayings</span></li>{% endfor %}</ol>
+  <h2>Narrators where the most sayings spread</h2>
+  <p class="lede">A {{ t('common-link', 'common link') }} is the narrator at whom a saying’s chains first spread out to several students. These narrators are the common link of the most sayings.</p>
+  <ol class="people-list">{% for n in narrators[:10] %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">{{ number(n.cl) }} sayings</span></li>{% endfor %}</ol>
+  {% if narrators|length > 10 %}<details class="more-details"><summary>The next {{ narrators|length - 10 }}</summary>
+  <ol class="people-list" start="11">{% for n in narrators[10:] %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">{{ number(n.cl) }} sayings</span></li>{% endfor %}</ol></details>{% endif %}
 </section>
 {% endblock %}

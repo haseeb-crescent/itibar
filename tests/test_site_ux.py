@@ -68,7 +68,7 @@ def test_story_payload_and_sentences_restate_the_record():
     assert validate.story_problems("story", payload) == []
     glance = view.glance(record, names, story, [], steps)
     text = " ".join(str(s) for s in glance["sentences"])
-    assert "Every line passes through" in text and "bottleneck" in text
+    assert "Every chain passes through" in text and "bottleneck" in text
     assert [t["n"] for t in glance["tiles"]] == [record["companions"], 1, record["kappa_thiqa_up"], 8]
     assert "This hadith is" not in text and "κ" not in text
     sentence = str(view.threshold_sentence("thiqa_up", record, story, names, steps, corpus.people))
@@ -82,13 +82,13 @@ def test_the_lines_sentence_counts_one_line_in_the_singular():
 
     def lines_sentence(k_all, k_thiqa):
         glance = view.glance({**record, "kappa_all": k_all, "kappa_thiqa_up": k_thiqa}, names, story, [], steps)
-        return next(str(s) for s in glance["sentences"] if "when everyone is counted" in str(s))
+        return next(str(s) for s in glance["sentences"] if "when only" in str(s))
 
     one = lines_sentence(1, 1)
-    assert "along 1 " in one and "and that line remains with" in one and "all 1" not in one
-    assert "and all 3 remain with" in lines_sentence(3, 3)
-    assert "and 2 with" in lines_sentence(3, 2)
-    assert "but none is made up of" in lines_sentence(3, 0)
+    assert "a single line" in one and "and that line stays when only" in one and "all 1" not in one
+    assert "make 3 " in lines_sentence(3, 3) and "and all 3 stay when only" in lines_sentence(3, 3)
+    assert "and 2 stay when only" in lines_sentence(3, 2)
+    assert "and none is left when only" in lines_sentence(3, 0)
 
 
 class FakeCorpus:

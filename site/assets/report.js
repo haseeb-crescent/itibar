@@ -45,7 +45,7 @@ if (tools) {
   tools.innerHTML = `<h3>Receipts</h3><div class="receipts">${RECEIPTS.map(([key, label]) =>
     `<details class="receipt" data-receipt="${key}"><summary>${label}</summary><div class="receipt-content"></div></details>`).join("")}</div>
   <details class="full-graph" data-graph><summary>The full graph: every narrator <span class="quiet">(best on a larger screen)</span></summary>
-  <div class="graph-viewport"><canvas tabindex="0" aria-label="Every narrator and link of this report" aria-describedby="graph-instructions"></canvas>
+  <div class="graph-viewport"><canvas tabindex="0" aria-label="Every narrator and link of this saying" aria-describedby="graph-instructions"></canvas>
   <p class="graph-message" aria-live="polite">Loading the graph…</p>
   <div class="zoom-controls" aria-label="Graph zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit">Fit</button></div></div>
   <div class="node-info" aria-live="polite" hidden></div>
@@ -97,7 +97,7 @@ function stepsElement(steps) {
     if (sanad_id != null) item.append(el("p", "", "quiet"), chainAnchor(sanad_id));
     if (routes?.length) {
       const details = el("details");
-      details.append(el("summary", `${routes.length} vertex-disjoint routes, each link citing a chain`));
+      details.append(el("summary", `${routes.length} independent lines, each link citing a chain`));
       const paths = el("ol", "", "routes-receipt");
       for (const route of routes) {
         const path = el("li");

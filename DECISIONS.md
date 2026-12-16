@@ -3468,3 +3468,18 @@ a theme route and no placed saying route. Rebuild the navigation index with
 `python -m itibar.site.theme_routes`. Use the theme graph for these links,
 keep the source ratings and Arabic quotations, and attach the usual identity
 section when the narrator has one. Never assign a route to a saying by default.
+
+**D263 · 2026-12-16.** Plain words on the site (wording, order and layout only;
+no new research, claims or numbers). Supersede D256’s budget: the pinned site
+may use the host’s whole 1,000,000,000-byte limit, because clear explanations
+on every saying page cost more than 5,500 bytes a saying. Keep the 24 KiB limit
+for each reader shell. One word per idea: a saying is one wording, a theme is the
+sayings with one meaning, a chain is one path of narrators, independent lines
+share no narrator. Superseding D261’s verbatim rule, the four answers on the
+findings page are plain restatements. Each number and qualifier they rely on is
+quoted from its report and checked at build time, and so is every number in a
+case’s plain-words opening (config/site_plain.yaml). Beside an Arabic opening,
+the English title is the translation of that opening. HadeethEnc titles name a
+whole hadith, so they stay with HadeethEnc’s translation. Theme lists title each
+saying by its first clause, as its own page does. Decision numbers, file paths
+and build commands move from finding and case pages to “How this was made”.

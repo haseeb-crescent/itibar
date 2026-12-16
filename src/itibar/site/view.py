@@ -151,8 +151,9 @@ def _plural(n, one, many=None):
 
 
 def glance(record, names, story, cases, steps, why=None):
-    """Three to five sentences and four tiles, each restating a stored value."""
-    s, tiles = [], []
+    """Two or three plain sentences on how the saying reached the books ("shell_sentences", shown first),
+    then the details ("more"): where it spreads, its classical count and its grade. Each restates a stored value."""
+    s, more, tiles = [], [], []
     top = []
     if story:
         first_row = [k for k, n in story["nodes"].items() if n["kind"] in ("narrator", "ucomp", "mubham")
@@ -161,74 +162,86 @@ def glance(record, names, story, cases, steps, why=None):
     n_comp = record.get("companions") or 0
     chains, books = record.get("n_chains") or 0, record.get("n_books") or 0
     if record["status"] != "ok":
-        sentence = Markup("The dataset records no chains for this report, so there is nothing to trace.")
-        return {"sentences": [sentence], "shell_sentences": [sentence], "tiles": []}
+        sentence = Markup("The books record no chain of narrators for this saying, so there is no path to trace.")
+        return {"sentences": [sentence], "shell_sentences": [sentence], "more": [], "tiles": []}
+    chain_words = Markup("{n} {chains}").format(n=f"{chains:,}", chains=term("chain", "chain" if chains == 1 else "chains"))
+    in_books = Markup(" in {b}").format(b=_plural(books, "book")) if books else Markup("")
     if n_comp and top:
-        named = [names.html(k) + Markup(f' <span class=quiet>({_plural(story["weight"][k], "chain")})</span>')
-                 if i == 0 and len(top) > 1 else names.html(k) for i, k in enumerate(top[:4])]
+        named = [names.html(k) for k in top[:4]]
         if len(top) > 4:
-            lead = Markup("{n} {companions} narrate it in the dataset, most often {names}.").format(
-                n=n_comp, companions=term("companion", "companions"), names=join(named[:3]))
+            lead = Markup("It reached the books from {n} {companions}, most often {names}, along {chains}{books}.").format(
+                n=n_comp, companions=term("companion", "companions of the Prophet"), names=join(named[:3]),
+                chains=chain_words, books=in_books)
         elif len(top) == 1:
-            lead = Markup("One {companion} narrates it: {name}.").format(companion=term("companion", "companion"), name=named[0])
+            lead = Markup("It reached the books from one {companion}, {name}, along {chains}{books}.").format(
+                companion=term("companion", "companion of the Prophet"), name=named[0], chains=chain_words, books=in_books)
         else:
-            lead = Markup("{n} {companions} narrate it: {names}.").format(
-                n=len(top), companions=term("companion", "companions"), names=join(named))
-        s.append(_linked(lead, "tree"))
+            lead = Markup("It reached the books from {n} {companions} ({names}) along {chains}{books}.").format(
+                n=len(top), companions=term("companion", "companions of the Prophet"), names=join(named),
+                chains=chain_words, books=in_books)
+        s.append(lead)
     elif record.get("kappa_zero_reason"):
-        s.append(Markup("No chain in the dataset reaches the Prophet through a named {companion}: {why}.").format(
-            companion=term("companion", "companion"), why=ZERO_REASONS.get(record["kappa_zero_reason"], "")))
+        s.append(Markup("{chains} are recorded, but none reaches the Prophet through a named {companion} without a gap: {why}.").format(
+            chains=_cap(chain_words), companion=term("companion", "companion"), why=ZERO_REASONS.get(record["kappa_zero_reason"], "")))
 
     k_all, k_thiqa = record.get("kappa_all") or 0, record.get("kappa_thiqa_up") or 0
-    lines = term("independent-lines", "independent lines" if k_all != 1 else "independent line")
     if k_all:
-        if k_thiqa == k_all:
-            tail = Markup("and that line remains with {only}" if k_all == 1 else "and all {n} remain with {only}").format(
-                n=k_thiqa, only=term("reliability-filter", "trustworthy narrators only"))
-        elif k_thiqa == 0:
-            tail = Markup("but none is made up of {only}").format(only=term("reliability-filter", "trustworthy narrators only"))
+        lines = term("independent-lines", "independent lines" if k_all != 1 else "independent line")
+        if k_all == 1:
+            head = Markup("All of them run along a single line: there is no second path that avoids its narrators")
         else:
-            tail = Markup("and {n} with {only}").format(n=k_thiqa, only=term("reliability-filter", "trustworthy narrators only"))
-        s.append(_linked(Markup("Its {chains} reach the books along {k} {lines} when everyone is counted, {tail}.").format(
-            chains=_plural(chains, "chain"), k=k_all, lines=lines, tail=tail), "tree"))
+            head = Markup("Together they make {k} {lines}: separate paths that share no narrator").format(k=k_all, lines=lines)
+        trusted = term("reliability-filter", "narrators the critics rated trustworthy")
+        if k_thiqa == k_all:
+            tail = Markup(", and {that} {stays} when only {trusted} are counted").format(
+                that="that line" if k_all == 1 else f"all {k_all}", stays="stays" if k_all == 1 else "stay", trusted=trusted)
+        elif k_thiqa == 0:
+            tail = Markup(", and none is left when only {trusted} are counted").format(trusted=trusted)
+        else:
+            tail = Markup(", and {n} {stays} when only {trusted} are counted").format(
+                n=k_thiqa, stays="stays" if k_thiqa == 1 else "stay", trusted=trusted)
+        s.append(_linked(head + tail + Markup("."), "tree"))
+
+    scoped = None
+    for case in cases:
+        scoped = scoped_sentence(case, record, names)
+        if scoped:
+            s.append(_linked(scoped, "classical"))
+            break
 
     cuts = list(record.get("cut_vertices") or [])
     cut_thiqa = list(record.get("cut_vertices_thiqa_up") or [])
     if k_all == 1 and cuts:
         people = [c for c in cuts if not c.startswith("b")]
-        s.append(_linked(Markup("Every line passes through {names}: {bottleneck}.").format(
+        sentence = _linked(Markup("Every chain passes through {names}: {bottleneck}.").format(
             names=join([_dated(names, story, c) for c in people]),
-            bottleneck=term("bottleneck", "the " + ("bottleneck" if len(people) == 1 else "bottlenecks"))), "specialists"))
+            bottleneck=term("bottleneck", "the narrow point" if len(people) == 1 else "the narrow points")), "specialists")
+        (more if scoped else s).append(sentence)
     elif k_all > 1 and k_thiqa == 1 and cut_thiqa:
-        s.append(_linked(Markup("With trustworthy narrators only, every line passes through {names}.").format(
+        more.append(_linked(Markup("Counting only trustworthy narrators, every remaining chain passes through {names}.").format(
             names=join([names.html(c) for c in cut_thiqa])), "tree"))
     elif k_all > 1:
-        s.append(Markup("No single narrator carries every line."))
-
-    nc = vocab.number_class(record.get("number_class"))
-    if nc:
-        s.append(_linked(Markup("By the number of its lines it is {term} <bdi lang=ar dir=rtl>{ar}</bdi> "
-                                "<span class=gloss>({gloss})</span> in the classical {nc}.").format(
-            term=term(nc["glossary"], nc["term"]), ar=nc["arabic"], gloss=nc["gloss"],
-            nc=term("number-class", "sorting of reports")), "specialists"))
-
-    for case in cases:
-        sentence = scoped_sentence(case, record, names)
-        if sentence:
-            s.append(_linked(sentence, "classical"))
-            break
+        more.append(Markup("No single narrator carries every line."))
 
     shell_sentences = list(s)
     spread = spread_sentence(record, names, story, steps)
     if spread:
-        s.append(_linked(spread, "specialists"))
+        more.append(_linked(spread, "specialists"))
+
+    nc = vocab.number_class(record.get("number_class"))
+    if nc:
+        more.append(_linked(Markup("By the number of its independent lines, the classical {nc} calls it {term} "
+                                   "<bdi lang=ar dir=rtl>{ar}</bdi> <span class=gloss>({gloss})</span>.").format(
+            term=term(nc["glossary"], nc["term"]), ar=nc["arabic"], gloss=nc["gloss"],
+            nc=term("number-class", "count of lines")), "specialists"))
 
     grade = grade_sentence(record)
     if grade:
-        s.append(_linked(grade, "grade"))
+        more.append(_linked(grade, "grade"))
     weak = weak_sentence(why)
     if weak:
-        s.append(_linked(weak, "grade"))
+        more.append(_linked(weak, "grade"))
+    s.extend(more)
 
     tiles = [
         {"n": n_comp, "label": "companions" if n_comp != 1 else "companion", "term": "companion", "href": "#tree"},
@@ -237,14 +250,14 @@ def glance(record, names, story, cases, steps, why=None):
         {"n": k_thiqa, "label": "with trustworthy narrators only", "term": "reliability-filter", "href": "#tree"},
         {"n": chains, "label": f"chains in {_plural(books, 'book')}", "term": "chain", "href": "#chains"},
     ]
-    return {"sentences": s, "shell_sentences": shell_sentences, "tiles": tiles}
+    return {"sentences": s, "shell_sentences": shell_sentences, "more": more, "tiles": tiles}
 
 
 ZERO_REASONS = {
     "no_chains": "it has no chains",
     "no_companion_end": "every chain stops at a Successor, an unnamed person or an undescribed narrator",
     "broken_only": "every chain that reaches a companion carries a marked break",
-    "other": "the chains that reach a companion do not join into an unbroken route",
+    "other": "the chains that reach a companion do not join into an unbroken path",
 }
 
 
@@ -272,14 +285,14 @@ def spread_sentence(record, names, story, steps):
         node = links[0]
         died = vocab.died(years.get(node), raws.get(node))
         n = len(branches.get(node, []))
-        return Markup("It begins to spread at {who}{died}{students}: the {cl}.").format(
-            who=names.html(node), died=Markup(", {d}").format(d=died) if died else Markup(""), cl=head,
-            students=Markup(", whose {n} carry it on").format(n=_plural(n, "student")) if n else Markup(""))
+        return Markup("It first spreads at {who}{died}{students}. That narrator is its {cl}.").format(
+            who=names.html(node), died=Markup(" ({d})").format(d=died) if died else Markup(""), cl=head,
+            students=Markup(": {n} carry it on from him").format(n=_plural(n, "student")) if n else Markup(""))
     if len(links) <= 3:
-        return Markup("It begins to spread at {n} points ({cl}s): {who}.").format(
+        return Markup("It first spreads at {n} narrators, each passing it to several students ({cl}s): {who}.").format(
             n=len(links), cl=head, who=join([names.html(n) for n in links]))
     ordered = sorted(links, key=lambda n: -len(branches.get(n, [])))
-    return Markup("It spreads from {n} different narrators ({cl}s), among them {who}.").format(
+    return Markup("It spreads from {n} different narrators, each passing it to several students ({cl}s), among them {who}.").format(
         n=len(links), cl=head, who=join([names.html(n) for n in ordered[:3]]))
 
 
@@ -298,20 +311,27 @@ def scoped_sentence(case, record, names):
     who = names.html(f"r{companion}")
     deviations = int(total) - int(kept_n) if total.isdigit() and kept_n.isdigit() else 0
     other = (record.get("n_chains") or 0) - (int(total) if total.isdigit() else 0)
-    sentence = Markup("The classical account counts only the chains through {who}. Counting those {n} chains")
-    sentence = sentence.format(who=who, n=f"{int(total):,}" if total.isdigit() else total)
-    if deviations:
-        sentence += Markup(" less {d} documented deviations").format(d=deviations)
     k = scoped["κ all"]
-    sentence += Markup(", itibar finds {k} {lines}").format(
-        k=k, lines=term("independent-lines", "independent line" if k == "1" else "independent lines"))
-    if cut:
-        sentence += Markup(", through {names} one after another").format(names=join([names.html(c) for c in cut]))
-    if k == "1":
-        sentence += Markup(": {g} in that account").format(g=term("gharib", "gharīb"))
+    n = f"{int(total):,}" if total.isdigit() else total
+    sentence = Markup("The classical scholars count only the chains through {who}, {n} here.").format(who=who, n=n)
+    # The documented deviations are itibar's exceptions (a misread name, a dropped link, a route against the
+    # documented single line), not chains the scholars set aside; the classical section lists each with its reason.
+    apart = Markup("Apart from {d} with a documented reason (listed below), ").format(
+        d="one" if deviations == 1 else deviations) if deviations else Markup("")
+    people = [c for c in cut if not c.startswith(("b", "r" + str(companion)))]
+    if k == "1" and people:
+        sentence += Markup(" {apart}{every} through {names} one after another: a single line, which they call {g}").format(
+            apart=apart, every="every one passes" if deviations else "Every one passes",
+            names=join([names.html(c) for c in people]), g=term("gharib", "gharīb"))
+    else:
+        sentence += Markup(" {apart}{on} itibar finds {k} {lines}").format(
+            apart=apart, on="on them" if deviations else "On them", k=k,
+            lines=term("independent-lines", "independent line" if k == "1" else "independent lines"))
+        if k == "1":
+            sentence += Markup(", which they call {g}").format(g=term("gharib", "gharīb"))
     sentence += Markup(".")
     if other > 0:
-        sentence += Markup(" The other {n} through other companions are outside that account.").format(n=_plural(other, "chain"))
+        sentence += Markup(" The count above also includes the other {n} through other companions.").format(n=_plural(other, "chain"))
     return sentence
 
 
@@ -352,7 +372,7 @@ def weak_sentence(why):
         return Markup("Its weak point is {who}; a second chain that avoids {them} raises it.").format(
             who=who, them="him" if len(weak) == 1 else "them")
     if rule == "daif":
-        return Markup("Its weak point is {who}, and no other chain of the report avoids {them}.").format(
+        return Markup("Its weak point is {who}, and no other chain of this saying avoids {them}.").format(
             who=who, them="him" if len(weak) == 1 else "them")
     return Markup("Its weak point is {who}, a weakness the rules do not let another chain repair.").format(who=who)
 
@@ -362,15 +382,17 @@ def grade_sentence(record):
     if rule is None:
         return None
     other = record.get("rule_v2_ibn_al_salah"), record.get("code_v2_ibn_al_salah")
-    best = Markup("By the {rules}, from the narrators' ratings, its best chain is {grade}").format(
+    best = Markup("Applying the {rules} to the narrators' ratings, its best chain is {grade}").format(
         rules=term("classical-rules", "classical rules"), grade=grade_html(rule, code))
     if other != (rule, code) and other[0] is not None:
         best += Markup(" on Ibn Ḥajar's reading and {g} on Ibn al-Ṣalāḥ's").format(g=grade_html(*other))
     recorded = record.get("matn_no_group")
-    label = ("the lowest recorded chain code in this saying" if record.get("cluster_key")
-             else term("recorded-grade", "the dataset's recorded grade"))
-    best += Markup(". For comparison, {recorded} gives {g}.").format(
-        recorded=label, g=recorded_html(recorded, record.get("recorded_label")))
+    if record.get("cluster_key"):
+        best += Markup(". For comparison, the best grade the source dataset records for any of its chains is {g}.").format(
+            g=recorded_html(recorded, record.get("recorded_label")))
+    else:
+        best += Markup(". For comparison, {recorded} gives {g}.").format(
+            recorded=term("recorded-grade", "the source dataset's own grade"), g=recorded_html(recorded, record.get("recorded_label")))
     return best
 
 
@@ -500,8 +522,8 @@ def why_grade(record, chains_by_id, steps, names, corpus):
             grade=grade, weak=weak + verb, weak_cap=weak + verb, them="him" if len(weak_nodes) <= 1 else "them",
             it="it" if len(phrases) <= 1 else "each",
             a_weakness="a light weakness" if len(phrases) <= 1 else "light weaknesses",
-            covered="another chain in the report avoids it" if len(phrases) <= 1 else "other chains in the report avoid each of them",
-            uncovered="no other chain in the report avoids it" if len(phrases) <= 1 else "no set of other chains in the report avoids them all",
+            covered="another chain of this saying avoids it" if len(phrases) <= 1 else "other chains of this saying avoid each of them",
+            uncovered="no other chain of this saying avoids it" if len(phrases) <= 1 else "no set of other chains of this saying avoids them all",
             defects=join(phrases) if phrases else Markup("a light weakness"),
             defects_cap=_cap(join(phrases)) if phrases else Markup("A weakness"))
         witnesses = []
