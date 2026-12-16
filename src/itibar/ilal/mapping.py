@@ -125,9 +125,9 @@ class World:
         self.copies = copy_chains()
         # corpus chains of the linked groups
         con.register("ilal_groups", pd.DataFrame({"g": sorted(groups)}))
-        rows = con.sql("""SELECT s.group_id, s.id, s.hadith_id, list(sr.rawi_id ORDER BY sr.pos)
+        rows = con.sql("""SELECT s.group_id, s.id, s.hadith_id, list(sr.rawi_id ORDER BY sr.pos, sr.rawi_id)
                           FROM sanads s JOIN sanad_rawis sr ON sr.sanad_id = s.id
-                          WHERE s.group_id IN (SELECT g FROM ilal_groups) GROUP BY 1, 2, 3""").fetchall()
+                          WHERE s.group_id IN (SELECT g FROM ilal_groups) GROUP BY 1, 2, 3 ORDER BY 1, 2, 3""").fetchall()
         net = pd.read_parquet(paths.OUT_DIR / "network" / "chains.parquet",
                               columns=["sanad_id", "book_id", "first_written", "passage_pos", "passage_book",
                                        "compiler_at_pos0"]).set_index("sanad_id")
@@ -167,7 +167,7 @@ class World:
     def _extra(self, pivots: set[int]) -> None:
         """Supplemental chains with a pivot at a settled position (D200: high confidence only)."""
         x = pq.read_table(paths.OUT_DIR / "chains_extra.parquet",
-                          columns=["sanad_id", "hadith_id", "book_id", "rawis", "links", "form"]).to_pandas()
+                          columns=["sanad_id", "hadith_id", "book_id", "rawis", "links", "form"]).to_pandas().sort_values("sanad_id")
         self.extra: list[Ch] = []
         self.extra_at: dict[int, list[int]] = defaultdict(list)
         for sid, hid, bk, rw, lk, form in zip(x["sanad_id"], x["hadith_id"], x["book_id"], x["rawis"], x["links"],
@@ -220,7 +220,7 @@ class World:
             self.idf[i] = math.log((nd + 1) / (df[w] + 0.5))
 
         def mat(rows):
-            ind = [vocab[w] for ws in rows for w in ws]
+            ind = [vocab[w] for ws in rows for w in sorted(ws)]
             ptr = np.cumsum([0] + [len(ws) for ws in rows])
             return sparse.csr_matrix((np.ones(len(ind)), ind, ptr), shape=(len(rows), len(vocab)))
 
@@ -408,7 +408,7 @@ def assign(ch: Ch, i: int, versions: list[Version], W: World) -> tuple[str, str 
     top = max(s for s, _, _ in best)
     tied = sorted(vid for s, vid, _ in best if s == top)
     if len(tied) > 1:
-        return "tie", next(r for s, _, r in best if s == top), tied, top
+        return "tie", next(r for s, vid, r in best if s == top and vid == tied[0]), tied, top
     return tied[0], next(r for s, vid, r in best if vid == tied[0]), [], top
 
 

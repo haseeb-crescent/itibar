@@ -64,9 +64,9 @@ class Corpus:
     def __init__(self, con=None):
         con = con or data.views()
         t = time.time()
-        rows = con.sql("""SELECT s.group_id, s.id, list(sr.rawi_id ORDER BY sr.pos) r
+        rows = con.sql("""SELECT s.group_id, s.id, list(sr.rawi_id ORDER BY sr.pos, sr.rawi_id) r
                           FROM sanads s JOIN sanad_rawis sr ON sr.sanad_id = s.id
-                          WHERE s.group_id IS NOT NULL GROUP BY 1, 2""").fetchall()
+                          WHERE s.group_id IS NOT NULL GROUP BY 1, 2 ORDER BY 1, 2""").fetchall()
         self.chains: dict[int, list[tuple[int, ...]]] = defaultdict(list)
         self.members: dict[int, set[int]] = defaultdict(set)
         self.groups_of: dict[int, set[int]] = defaultdict(set)
@@ -97,7 +97,7 @@ class Corpus:
                         gids.append(int(g))
                         vwords.append(ws)
                         vids.append(int(vid))
-        order = np.argsort(np.array(gids, dtype=np.int64), kind="stable")
+        order = np.lexsort((vids, gids))  # first maximum within a group has the lowest version ID
         self.vgroup = np.array(gids, dtype=np.int64)[order]
         self.vid = np.array(vids, dtype=np.int64)[order]
         un = pq.read_table(paths.OUT_DIR / "units.parquet", columns=["version_id", "cluster_id"]).to_pandas()
@@ -117,7 +117,7 @@ class Corpus:
             for w in ws:
                 post[w].append(i)
         self.post = {w: np.array(ix, dtype=np.int32) for w, ix in post.items()}
-        self.vweight = np.array([sum(self.idf[w] for w in ws) for ws in vwords])
+        self.vweight = np.array([sum(self.idf[w] for w in sorted(ws)) for ws in vwords])
         self.words = defaultdict(set)
         for g, ws in zip(self.vgroup, vwords):
             self.words[int(g)] |= ws
@@ -203,19 +203,19 @@ def link_case(corp: Corpus, case: dict, nm: pd.DataFrame, stop: set[str]) -> dic
         for p in set(pivots):
             cand |= corp.groups_of.get(p, set())
     else:
-        named = sorted({*route, *carriers, *comp}, key=lambda r: len(corp.groups_of.get(r, ())))
+        named = sorted({*route, *carriers, *comp}, key=lambda r: (len(corp.groups_of.get(r, ())), r))
         named = [r for r in named if corp.groups_of.get(r)]
         if len(named) >= 2:
             cand |= corp.groups_of[named[0]] & corp.groups_of[named[1]]
         elif named:
             cand |= corp.groups_of[named[0]]
     # the groups richest in the case's rarest words
-    rare = sorted({x for x in open_ws + case_ws if x in corp.idf}, key=lambda x: -corp.idf[x])[: cfg["rare_words"]]
+    rare = sorted({x for x in open_ws + case_ws if x in corp.idf}, key=lambda x: (-corp.idf[x], x))[: cfg["rare_words"]]
     hits = Counter()
     for x in rare:
         for g in corp.by_word.get(x, ()):
             hits[g] += corp.idf[x]
-    cand |= {g for g, _ in hits.most_common(cfg["text_candidates"])}
+    cand.update(sorted(hits, key=lambda g: (-hits[g], g))[:cfg["text_candidates"]])
     if not cand:
         res["reason"] = "no_candidate"
         return res
@@ -283,10 +283,11 @@ def link_case(corp: Corpus, case: dict, nm: pd.DataFrame, stop: set[str]) -> dic
     tops = corp.tops[g]
     cc = [x for x in comp if tops.get(x, 0)]
     if cc:
-        res["companion_rawi"] = cc[0]
+        res["companion_rawi"] = min(cc)
     elif not (nm["role"] == "companion").any():
         through = Counter(ch[-1] for ch in corp.chains[g] if pivot is not None and pivot in ch)
-        res["companion_rawi"] = (through or tops).most_common(1)[0][0] if (through or tops) else None
+        counts = through or tops
+        res["companion_rawi"] = min(counts, key=lambda r: (-counts[r], r), default=None)
     return res
 
 
@@ -401,11 +402,11 @@ def draw_gold(n: int | None = None) -> list[dict]:
     share = df["work"].value_counts(normalize=True)
     want = {w: max(cfg["min_per_work"], round(n * s)) for w, s in share.items()}
     while sum(want.values()) > n:
-        big = max(want, key=want.get)
+        big = min(want, key=lambda w: (-want[w], w))
         want[big] -= 1
     out = []
     for w, k in want.items():
-        out.extend(df[df["work"] == w].sort_values("h").head(k).to_dict("records"))
+        out.extend(df[df["work"] == w].sort_values(["h", "case_id"]).head(k).to_dict("records"))
     return sorted(out, key=lambda r: r["case_id"])
 
 
