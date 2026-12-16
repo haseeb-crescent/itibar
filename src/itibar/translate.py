@@ -419,9 +419,8 @@ def main():
             p.add_argument("--model", default=MODEL)
             p.add_argument("--backend", choices=("anthropic", "go"), default="anthropic")
             p.add_argument("--work", type=Path, default=paths.ROOT / ".ci-out/saying-english")
-    p = sub.add_parser("review-sayings")
-    p.add_argument("--early", action="store_true")
-    p.add_argument("--workers", type=int, default=6)
+    p = sub.add_parser("import-sayings")
+    p.add_argument("--retry", choices=("ember", "deepseek"), help="make one Go pass on the worst 500")
     p.add_argument("--work", type=Path, default=paths.ROOT / ".ci-out/saying-english")
     p = sub.add_parser("sample")
     p.add_argument("--n", type=int, default=200)
@@ -447,9 +446,9 @@ def main():
         opencode_go.collect({k: v for k, v in todo.items() if k in kinds}, args.work)
     elif args.command == "api":
         result = api(kinds, groups, model=args.model)
-    elif args.command == "review-sayings":
-        from itibar.saying_review import early, review
-        result = early(args.work, workers=args.workers) if args.early else review(args.work)
+    elif args.command == "import-sayings":
+        from itibar.saying_import import import_sayings
+        result = import_sayings(args.work, args.retry)
     elif args.command == "sample":
         result = sample(args.n, args.seed, args.out)
     elif args.command == "record-checks":

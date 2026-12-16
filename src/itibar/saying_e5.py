@@ -44,6 +44,7 @@ def scores(pairs):
         vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
         if not np.isfinite(vectors).all():
             raise ValueError("Invalid E5 output")
+        print("E5 pairs", start + len(texts) // 2, "/", len(pairs), flush=True)
         yield from (vectors[::2] * vectors[1::2]).sum(axis=1).clip(-1, 1).tolist()
 
 

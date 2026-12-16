@@ -3406,16 +3406,24 @@ Otherwise use meaning_only when only the theme or pool reaches ten and below
 when neither does. Meaning entries use the theme or pool alone. Entries without
 a confirmed theme remain unmatched. Keep the old single-theme and auto results.
 
-**D258 · 2026-12-15.** Before collecting the saying translations, compare
-DeepSeek V4.1 Flash 1214 and Muse Ember 1.1 Free on new distinct Arabic
-sources only. Reuse exact hashes first, preferring the same kind and giving
-openings priority for new duplicates across kinds. Within each kind flag
-the lowest 5% (round up, break ties by source SHA) of cosine similarities
-from climb v2 multilingual E5 large, query prefix on both sides, averaging
-normalized windows for long texts. Also flag differences in normalized
-proper names (fold diacritics, patronymics and spelling variants), number
-multisets including written numbers, presence of negation, or word counts
-where the shorter is below two thirds of the longer. Count overlapping
-reasons separately. Send the union once to gpt-6.3-astra at low effort,
-in place of the sample check. Keep DeepSeek elsewhere. Preserve both
-readings and record the choice, corrections and uncertainties.
+**D258 · 2026-12-15.** Amended after the first saying translations. English
+is a reading aid beside the Arabic. It contributes to no research number.
+Reuse exact Arabic hashes across openings and best-chain texts (D255),
+preferring the same kind. Keep theme translations and human matches intact.
+For new items prefer DeepSeek V4.1 Flash 1214 and fill gaps with Muse
+Ember 1.1 Free. Both used the D102 prompts through OpenCode Go. DeepSeek
+approached its plan limit, so Ember finished the remaining queue.
+
+The original bottom-five-percent and hard-fact screen sent too many
+ordinary wording differences to review. In particular capitalization was
+mistaken for names. We stopped review, retained the 20,246 completed
+gpt-6.3-astra judgments, and retired that screen. For pairs use cosine
+similarity from climb v2 multilingual E5 large with query prefixes on both
+sides, pooling all windows. Flag openings below 0.85 and texts below 0.90.
+For Ember-only texts flag fewer than 0.7 English words per Arabic word.
+Rank by score divided by the applicable cutoff, lowest first, breaking
+ties by source hash. Retranslate at most 500 once in batches of up to ten.
+This last check takes precedence over earlier decisions. Show the new
+reading if it reaches the kind’s cutoff against either earlier reading.
+Otherwise leave the Arabic alone. Keep the original choice outside the cap.
+Record the readings, scores, decisions and omissions for inspection.

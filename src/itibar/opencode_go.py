@@ -48,6 +48,14 @@ def catalog():
     return models
 
 
+def require_free_ember():
+    verbose = cli("models", PROVIDER, "--verbose").stdout
+    section = verbose.split(f"{PROVIDER}/{SECOND}\n", 1)[1].split("\nopencode-go/")[0]
+    cost = json.loads(section)["cost"]
+    if cost.get("input") != 0 or cost.get("output") != 0:
+        raise RuntimeError("Ember is no longer free")
+
+
 def configure(directory, model):
     cwd = directory / model
     cwd.mkdir(parents=True, exist_ok=True)
