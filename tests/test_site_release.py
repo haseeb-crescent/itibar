@@ -106,3 +106,13 @@ def test_theme_only_narrator_routes_keep_the_original_urls(tmp_path):
                                   person=person, level=vocab.level(person["rank"]), declared=[], lazy=True)
     html = (folder / "index.html").read_text()
     assert "reports/1341/" in html and "by meaning" in html and "by wording" in html
+
+
+def test_english_note_tracks_the_pinned_edition():
+    assert not dataset.english_note({})
+    note = dataset.english_note({"saying_english": {
+        "saying_opening": {"items": 1200, "current": 1199},
+        "saying_text": {"items": 917, "current": 917},
+    }})
+    assert "1,199 of 1,200" in note and "917 of 917" in note
+    assert all(name in note for name in ("DeepSeek", "Ember", "GPT-6.3 Astra"))

@@ -187,6 +187,7 @@ def build(dest, local=None):
                               revision=revision_label, file_url="../../../../dataset" if local else file_url, files=files[start:start + page_size],
                               category=category, current=i, pages=total_pages)
         renderer.page("downloads", "dataset.html", "Dataset", repo_url=remote, file_url=file_url,
+                      english_note=dataset.english_note(manifest),
                       revision=revision_label, manifest=manifest, files=core, collections=menu, sayings="sayings" in collections)
         renderer.page("evidence", "evidence.html", "Evidence rows")
         # Between the site merge and the release pin, newer reports exist only on main.

@@ -13,6 +13,20 @@ from itibar.site import vocab
 SAFE_FILE = re.compile(r"[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*")
 
 
+def english_note(manifest):
+    """Count page occurrences, including exact reuse. Older pins lack D258."""
+    coverage = manifest.get("saying_english")
+    if not coverage:
+        return ""
+    opening, text = coverage["saying_opening"], coverage["saying_text"]
+    return (
+        f"English covers {opening['current']:,} of {opening['items']:,} saying openings and "
+        f"{text['current']:,} of {text['items']:,} nonempty best-chain texts, counting each page that reuses a reading. "
+        "The new readings carry the model name (DeepSeek V4.1 Flash 1214, Muse Ember 1.1 Free or GPT-6.3 Astra). "
+        "Machine translations are a reading aid beside the Arabic. No research number uses them."
+    )
+
+
 def safe_path(name):
     path = PurePosixPath(name)
     if path.as_posix() != name or not all(SAFE_FILE.fullmatch(part) for part in path.parts):

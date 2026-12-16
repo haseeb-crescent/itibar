@@ -214,3 +214,23 @@ def test_replication_study_is_encoded_before_its_run():
     assert cl["hub"]["name"] and len(cl["cl"]) == 6 and len(cl["pcl"]) == 6 and len(cl["not_cl"]) == 8
     r = json.loads((RES / "replication.json").read_text())
     assert [s["study"] for s in r["studies"]] == ["little_2022"]
+
+
+def test_link_ties_ignore_posting_and_chain_order(monkeypatch):
+    from types import SimpleNamespace
+
+    config = dict(L.lcfg(), rare_words=1, text_candidates=1, min_score=0)
+    monkeypatch.setattr(L, "lcfg", lambda: config)
+    monkeypatch.setattr(L, "words_of_text", lambda *args: ["z", "a"])
+    names = pd.DataFrame(columns=["confidence", "rawi_id", "role", "dispute", "pos", "key"])
+    corpus = SimpleNamespace(
+        idf={"z": 1, "a": 1}, post={"a": np.array([0]), "z": np.array([0])},
+        by_word={"z": [3], "a": [2, 1]}, nv=1, group_start=np.array([0]),
+        vweight=np.array([2]), group_pos={1: 0}, members={1: {7, 9}}, words={},
+        chains={1: []}, vid=[10], cluster={10: "c1-10"}, tops={1: {9: 1, 7: 1}},
+    )
+    for _ in range(2):
+        result = L.link_case(corpus, {"kind": "case", "opening": "a"}, names, set())
+        assert (result["group_id"], result["companion_rawi"]) == (1, 7)
+        corpus.by_word["a"].reverse()
+        corpus.tops[1] = dict(reversed(corpus.tops[1].items()))

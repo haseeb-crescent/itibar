@@ -33,6 +33,9 @@ KEYS = {
     "identity/cards.parquet": "rawi_id", "identity/links.parquet": "rawi_id",
 }
 REQUIRED = {
+    *(f"translations/{name}.parquet" for name in (
+        "saying_opening", "saying_text", "saying_deepseek", "saying_ember", "saying_retries",
+        "saying_corrections", "agreement", "checks")),
     "standard_numbers.parquet", "sayings/index.parquet", "cases/catalogue.jsonl", "lists/entries.jsonl",
     "network_units/units.parquet", "network_units/tightened_chronology_units.parquet",
     "ilal/links.parquet", "ilal/version_chains.parquet", "climb/v2/frame.parquet",
@@ -85,7 +88,7 @@ FAMILIES = {
     "audit_external": ("Al-Mizzī entry, occurrence, route comparison, or scratch bundle", "D185–D191"),
     "ilal": ("Critic’s case, version, name, or corpus link described by the table name", "D208–D217"),
     "climb": ("Saying, transmission, or family described by the table name", "D232–D248"),
-    "translations": ("Translated item or checked translation", "D101–D102, D122"),
+    "translations": ("Reading or comparison by source and kind", "D101–D102, D122, D258"),
     "site": ("Keyed display input projected from the release, or navigation asset", "D222–D224"),
 }
 FIELDS = {
@@ -219,6 +222,10 @@ the D257 wording bundles. A theme groups records by meaning. A saying groups
 versions by wording inside a theme. A split can hide routes and a merge can
 combine texts, so the saying is a working floor and the theme a ceiling.
 Counts for a list wording use the union of its supported sayings.
+
+{dataset.english_note(manifest)}
+The `translations/` directory includes the selected saying readings, DeepSeek and
+Ember alternatives, retries, corrections and the comparison file `agreement.parquet`.
 
 Use `records.parquet` for themes, `sayings/index.parquet` for addresses and
 `sayings/records.parquet` for measurements (C by wording, R within a Companion).
@@ -410,6 +417,9 @@ def package(dest, *, fixture=False):
                 if rel in publish_keys:
                     entry["key"] = publish_keys[rel]
                 manifest["files"].append(entry)
+        if not fixture:
+            from itibar.saying_english import sources as english_sources
+            manifest["saying_english"] = english_sources(root=release / "translations")[1]
         dump(release / "manifest.json", manifest)
         (release / "README.md").write_text(card(manifest), encoding="utf-8")
         if dest.exists():

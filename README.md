@@ -39,7 +39,10 @@ companions; 22 more test the corroborated grade, the number class, the classical
 on tadlīs, the unnamed companion and narrators whose standing depends on the link; 8 more are the critics' own claims
 quoted from the texts (al-Ṭabarānī's tafarrud, al-Tirmidhī's ḥasan gharīb, ḥasan ṣaḥīḥ and «وفي الباب», al-Ḥākim's
 «على شرط» and al-Dhahabī's correction of it); 5 more check the network over time, two of them against a dispute in
-Western scholarship. The test suite asserts every one, the narrow cases down to the exact narrators.
+Western scholarship. The suite checks the recorded measurements, down to the exact narrators in narrow cases.
+[Al-Kattānī entry 10 (K10)](reports/gold.md) is a documented disagreement with the label.
+Ibn al-Ṣalāḥ’s *mashhūr* describes fame. The count class differs, with 18 independent lines
+in the full wording bundle and 19 in meaning.
 
 ### What it finds
 
@@ -134,10 +137,11 @@ DECISIONS D97–D105, D122).
   transmission, his main teachers and students, and what the critics said about him.
 * **The glossary** defines every term the site uses, in plain English with the Arabic and its source; every
   term on a page shows its definition on hover or tap.
-* **English.** A saying can use a HadeethEnc match of its own or an existing translation
-  of its exact Arabic opening. Otherwise the reader sees Arabic alone. 1,438 sayings match
-  HadeethEnc. 39,409 saying openings have no machine translation (38,796 distinct strings).
-  The separate translation queue is `out/sayings/missing_openings.parquet`. These figures describe the D255 snapshot before the English release.
+* **English.** Machine translations are a reading aid beside the Arabic. No research number uses them.
+  English covers 43,242 of 43,243 saying openings and all 42,998 nonempty full texts selected
+  from the best chains. One opening remains in Arabic. These are page counts including exact reuse.
+  The new readings carry the model name (DeepSeek V4.1 Flash 1214, Muse Ember 1.1 Free or GPT-6.3 Astra).
+  Human titles from HadeethEnc take precedence where available. See the [selection and checks](translations/SAYINGS.md).
 * **Links.** `/reports/<gid>/` lists sayings by distinct member count, their companions, κ in meaning and unplaced chains.
   A lone saying also appears there. `/reports/<gid>/<anchor>/` identifies `c<gid>-<anchor>`.
   “Read the full text” uses the version carrying the best single chain, starting at the companion’s narrative.
@@ -180,7 +184,8 @@ and [DECISIONS](DECISIONS.md#site).
 
 After `make bundles text`, run `make sayings saying-english verdicts lists gold`.
 Use `out/sayings/index.parquet` for one row per saying, with page URLs and paired counts.
-The English step matches the committed HadeethEnc data locally. With PR 27 and the existing
+The English step matches the committed HadeethEnc data locally. Run `make translate-status` to count
+coverage with the saved machine translations and exact reuse (D258). With PR 27 and the existing
 ʿilal and wording outputs present, `make saying-ilal` regenerates the post hoc comparisons.
 None of these targets runs the full network. `make ci` exercises the pipeline on a sample.
 Its text frequencies differ from the corpus, so `make gold-membership` freezes only gold chain
@@ -1372,7 +1377,7 @@ A case states what each method concludes and why they part. It gives no verdict 
 | `out/unnamed_tops.parquet` | every chain top that is the unnamed person: mention, designation, method, class, phrase (PR 6 §1) |
 | `out/narrators.parquet` | the narrator census (one row per narrator on any bundle) |
 | `out/narrator_links.parquet` | teacher → student pairs over every bundle's on-route links, counted in reports and chains (the site's teachers and students) |
-| `translations/<kind>.parquet` | the English layer for the site — books, topics, places, critics, narrators, report openings and texts — one row per item with its Arabic source, source hash, producer, model and prompt hash (D102); `translations/checks.parquet` the second-pass check; `translations/hadeethenc.parquet` and `translations/source/hadeethenc_en.jsonl` HadeethEnc's human translations and their join (D101). Nothing computed reads them |
+| `translations/<kind>.parquet` | the English layer for the site — books, topics, places, critics, narrators, report openings and texts — one row per item with its Arabic source, source hash, producer, model and prompt hash (D102); `translations/checks.parquet` the second-pass check; `translations/hadeethenc.parquet` and `translations/source/hadeethenc_en.jsonl` HadeethEnc's human translations and their join (D101). The saying readings, alternatives, corrections and `agreement.parquet` document D258. No research number uses them |
 | `out/texts.parquet` | one row per version (block of a record): raw text and offsets, comparison tokens and their segment labels, kind, chains and attribution (`attrib_basis`, `attrib_chains`, `meeting_rawi`, `designated_rawi`, `alt_chains`), references, stated differences, cuts, companions, book copies (D124–D133) |
 | `out/morph.parquet` | CAMeL Tools analyses (roots, lemmas, POS) per word type of the comparison layer (D131) |
 | `out/units.parquet` | one row per version × companion: text cluster, report, how it joined (text or reference), weight (D134–D136) |
