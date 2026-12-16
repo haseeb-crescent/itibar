@@ -1,9 +1,56 @@
-# Saying reader · phase 1 checks
+# Saying reader · local release checks
 
-This is a local release rehearsal from the 15 December main snapshot
+## Phase 2 · 16 December 2026
+
+Rebased on PR #33 (`df5828f`). D258 covers the English selection. D259–D262
+cover the site and release changes. The public dataset pin remains unchanged.
+The following measurements come from the local package at `37319af`. Upload,
+tagging, the pin PR, live checks and screenshot replacement await the merges.
+
+* The README’s 39,409 missing openings described the earlier queue. The
+  README, downloads page and card now give 43,242 of 43,243 saying openings
+  and all 42,998 eligible best-chain texts. These are page occurrences,
+  including reuse. One opening remains in Arabic at `/reports/376/18190400/`.
+  Human titles take precedence on 1,438 pages. The new readings name DeepSeek,
+  Ember or GPT-6.3 Astra. Earlier reused readings retain their original labels.
+  Machine translations are a reading aid. No research number uses them.
+* The README now distinguishes tests of measurements from agreement with
+  classical labels. K10 is a documented disagreement. The gold inventory below
+  still applies.
+* The [reproduction note](ilal.md#reproduction-note) gives both SHA-256
+  digests, the mapping changes and T4(b). The deterministic build uses
+  `$ITIBAR_OUT_DIR/site-release-v2/ilal/`. The [source records](../config/release_sources.json)
+  cover all 68 files. The original frozen hashes and registered scores remain
+  intact. D260 records the two amendments to the code.
+* The staged dataset contains 2,372 manifest entries (11,771,278,848 bytes).
+  All committed translation data files matched their source bytes, including
+  Ember’s readings and the agreement file.
+
+The page counts by kind below are unchanged. The preview has 108,970 HTML
+pages, including 100,715 reader shells. It uses 440,871,328 of 487,836,500
+bytes under D256. The largest shell is 7,950 bytes, below 24 KiB. From
+staged inputs the Pages build took 44.27 seconds and `make site-check`
+58.59 seconds. This excludes remote transfer, installation and deployment.
+
+Chrome checked 66 pages at each width without errors, including every case
+and finding. The seven collections, Arabic aliases, absent-number result,
+Little’s reciprocal links, the ʿilal chain link and Jābir’s al-Jiʿrāna text
+passed local checks. The opening labels were counted across all saying pages
+and a full text was opened under each new title model. Cold first contentful
+paint used the five-run method described below.
+
+| Page | 1280 px | 390 px |
+|---|---:|---:|
+| D223 baseline, report 319 | 40 ms | 576 ms |
+| Theme 319 | 40 ms | 484 ms |
+| Saying 29/292100 | 40 ms | 464 ms |
+
+## Phase 1 · before English
+
+This was a local release rehearsal from the 15 December main snapshot
 `e1f57c0`. The public pin is still `49c1920cea9d0751310dab228bb24a677d50ee3d`.
 The proposed Hugging Face tag is `itibar-sayings-v1`. No upload or tagging
-took place. The English release and the live screenshots follow PR 33.
+took place. The English rehearsal follows PR 33. The screenshots await deployment.
 
 ## What changed in the copy
 
@@ -49,9 +96,8 @@ with trustworthy narrators, with 16 and seven under the attested check.
 The downloaded manifest at the old pin matched the previous staged manifest.
 The [reproduction note](ilal.md#reproduction-note) and [cell differences](ilal/rebuild.json)
 separate 614 prior-to-working and 615 prior-to-fresh changed link rows, the mapping
-changes and the independent shift in T4(b). Use the isolated files in
-`$ITIBAR_OUT_DIR/site-release/ilal/` with the SHA-256 checks in
-[release_sources.json](../config/release_sources.json). The working files are intact.
+changes and the independent shift in T4(b). These checks used the first isolated files in
+`$ITIBAR_OUT_DIR/site-release/ilal/`. The working files are intact.
 
 ## Local rehearsal before PR 33
 
