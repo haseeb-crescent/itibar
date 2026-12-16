@@ -6469,7 +6469,6 @@
 {"kind": "saying_opening", "key": "33633339716fb2de", "reason": "The animals are implicit, and the precise referent is absent from the fragment."}
 {"kind": "saying_opening", "key": "5dd75aa181577ecd", "reason": "The reading and intended meaning of أنيسين later in the source are unclear."}
 {"kind": "saying_opening", "key": "9edf55fe0f917c73", "reason": "The upper well may be a place name."}
-{"kind": "saying_opening", "key": "fdbe6dda1ba2a651", "reason": "retry failed similarity or validation"}
 {"kind": "saying_opening", "key": "fdbe6dda1ba2a651", "reason": "The isolated unvocalized word could be a noun, a name or a verb."}
 {"kind": "saying_opening", "key": "64cc5b7660ab692a", "reason": "The unvocalized place name القرد is read here as al-Qarad."}
 {"kind": "saying_opening", "key": "1f534d84ab1e7d1a", "reason": "The unvocalized فعلت could also mean “I did.”"}
@@ -7463,23 +7462,4 @@
 {"kind": "saying_text", "key": "4878e873abf54af4", "reason": "The supplied vocalization of يُرَوَّحْ is unusual, though the context favors the sense of developing an odor."}
 {"kind": "saying_text", "key": "b1b8c5363657ed94", "reason": "The reading and meaning of بالسلا are uncertain. The rendering ‘with thorns’ assumes a reference to sharp spines."}
 {"kind": "saying_text", "key": "fa2c154b296a46f7", "reason": "The syntax also permits Allah as the implicit subject of the verbs. The precise mystical sense of yufnīhim is uncertain."}
-{"kind": "saying_text", "key": "441e085ba0addbea", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "715c4eb1803e983f", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "532b97e72e13337d", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "f31e53a0f391f76a", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "fa162e634ac79e56", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "8d44e9f012cc5040", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "2a5168e0ddaaa1cb", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "45bc009779f1b0cc", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "c57015219a13ab1d", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "8651c9e95a1eac14", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "8640ce916f7ab028", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "41b1f054f59923a4", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "f427bf75748803c5", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "acb16d12840d07cf", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "d605d6e4cb02fdb8", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "c14f1bb2fba03519", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "5d391fb2c0002e78", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "ec1f8366b4852d6d", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "44779c370bd5eb3f", "reason": "retry failed similarity or validation"}
-{"kind": "saying_text", "key": "3732a6d19a82e6e6", "reason": "retry failed similarity or validation"}
+{"kind": "saying_opening", "key": "f7b8af1fe226edfa", "reason": "Arabic only after review"}

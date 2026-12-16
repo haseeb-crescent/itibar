@@ -1,5 +1,6 @@
 """D258: select English for the reader, with a bounded Go-only repair pass."""
 import json
+import re
 import sqlite3
 import threading
 from collections import Counter
@@ -98,17 +99,34 @@ def repair(rows, todo, work, retry):
     return retries
 
 
-def choose(rows, data, decisions, retries, work):
-    """The retry overrides earlier choices only on independent similarity to an earlier reading."""
+ORIGINAL_OPENINGS = {"7bf4532f87ab87de", "733bc22d11c744df"}
+ARABIC_ONLY = "f7b8af1fe226edfa"
+
+
+def reader_text(en):
+    """Drop separators carried over from the chain, preserving paired quotes and brackets."""
+    en = re.sub(r"^[\s,:;./…—–،؛-]+", "", en)
+    for i, letter in enumerate(en):
+        if letter.isupper() or letter.islower():
+            return en[:i] + letter.upper() + en[i + 1:]
+    return en
+
+
+def choose(rows, data, decisions, retries, work, corrections=None):
+    """Keep the original screen scores even when a saved decision controls display."""
+    corrections = corrections or {}
+    best = {r["key"]: r["retry_similarity"] for r in rows if r.get("retry_similarity") is not None}
     inputs, keys = [], []
     for k, item in retries.items():
+        if k in best:
+            continue
         for model in go.ROUTES:
             if (model, k) in data:
                 keys.append(k)
                 inputs.append((item["en"], data[model, k]["en"]))
-    best = {}
-    for k, score in zip(keys, similarities(inputs, work), strict=True):
-        best[k] = max(score, best.get(k, -1))
+    if inputs:
+        for k, score in zip(keys, similarities(inputs, work), strict=True):
+            best[k] = max(score, best.get(k, -1))
     selected = {}
     for row in rows:
         kind, key = row["kind"], row["key"]
@@ -123,9 +141,20 @@ def choose(rows, data, decisions, retries, work):
             elif d["choice"] == "fixed":
                 pick = dict(a, en=display(d["en"].strip()), producer="codex:referee", model=HISTORICAL_MODEL,
                             prompt_sha=HISTORICAL_PROMPTS[kind])
-        if row["retry"]:
-            row["retry_similarity"] = best.get(key)
-            pick = retries[key] if best.get(key, -1) >= CUTOFF[kind] else None
+        elif kind == "opening" and key in ORIGINAL_OPENINGS:
+            pick = data[PRIMARY, key]
+        elif kind == "opening" and key == ARABIC_ONLY:
+            pick = None
+        elif key in corrections:
+            pick = corrections[key]
+        elif row["retry"]:
+            retry = retries.get(key)
+            recovered = (kind == "text" and row.get("word_ratio") is not None and row["word_ratio"] < .7
+                         and retry and len(retry["en"].split()) / max(1, len(retry["source"].split())) >= .7)
+            pick = retry if recovered or best.get(key, -1) >= CUTOFF[kind] else None
+        row["retry_similarity"] = best.get(key)
+        if pick and kind == "text":
+            pick = dict(pick, en=reader_text(pick["en"]))
         if pick:
             if not pick["en"] or pick["source_sha"] != key or tr.sha(pick["source"]) != key:
                 raise ValueError(key)
@@ -182,6 +211,43 @@ def store(rows, data, decisions, retries, selected, root):
                 f.write(json.dumps(item, ensure_ascii=False) + "\n")
         for file in stage.iterdir():
             file.replace(root / file.name)
+
+
+def reselect(work, root=tr.DIR):
+    """Replay the release from the original readings without changing any raw receipt."""
+    def table(name):
+        return pq.read_table(root / (name + ".parquet")).to_pylist()
+
+    rows = table("agreement")
+    data = {(r["model"], r["key"]): r for name in ("saying_deepseek", "saying_ember") for r in table(name)}
+    retries = {r["key"]: r for r in table("saying_retries")}
+    corrections = {r["key"]: r for r in table("saying_corrections")}
+    decisions = prior_decisions(work)
+    for row in rows:
+        decision = decisions.get(row["key"], {})
+        if (row["verdict_digest"], row["verdict"]) != (decision.get("digest"), decision.get("choice")):
+            raise ValueError(f"Historical decision mismatch for {row['key']}")
+    selected = choose(rows, data, decisions, retries, work, corrections)
+    withheld = [r for r in rows if r["key"] not in selected]
+    if [r["key"] for r in withheld] != [ARABIC_ONLY]:
+        raise ValueError("Unexpected omissions in D258 replay")
+    with TemporaryDirectory(dir=root) as scratch:
+        stage = Path(scratch)
+        for kind in KINDS:
+            items = {r["key"]: selected[r["key"]] for r in rows if r["kind"] == kind and r["key"] in selected}
+            tr.write("saying_" + kind, items, stage)
+        pq.write_table(pa.Table.from_pylist(rows), stage / "agreement.parquet", compression="zstd")
+        with (stage / "unsure.jsonl").open("w") as out:
+            for line in (root / "unsure.jsonl").read_text().splitlines():
+                item = json.loads(line)
+                if item["kind"].startswith("saying_") and item["reason"] in (
+                        "retry failed similarity or validation", "Arabic only after review"):
+                    continue
+                print(line, file=out)
+            print(json.dumps(dict(kind="saying_opening", key=ARABIC_ONLY, reason="Arabic only after review")), file=out)
+        for file in stage.iterdir():
+            file.replace(root / file.name)
+    return Counter(r["model"] or "Arabic" for r in rows)
 
 
 def import_sayings(work, retry=None, root=tr.DIR):

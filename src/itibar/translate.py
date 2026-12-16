@@ -420,7 +420,9 @@ def main():
             p.add_argument("--backend", choices=("anthropic", "go"), default="anthropic")
             p.add_argument("--work", type=Path, default=paths.ROOT / ".ci-out/saying-english")
     p = sub.add_parser("import-sayings")
-    p.add_argument("--retry", choices=("ember", "deepseek"), help="make one Go pass on the worst 500")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--reselect", action="store_true", help="replay D258 from saved readings and verdicts")
+    mode.add_argument("--retry", choices=("ember", "deepseek"), help="make one Go pass on the worst 500")
     p.add_argument("--work", type=Path, default=paths.ROOT / ".ci-out/saying-english")
     p = sub.add_parser("sample")
     p.add_argument("--n", type=int, default=200)
@@ -447,8 +449,8 @@ def main():
     elif args.command == "api":
         result = api(kinds, groups, model=args.model)
     elif args.command == "import-sayings":
-        from itibar.saying_import import import_sayings
-        result = import_sayings(args.work, args.retry)
+        from itibar.saying_import import import_sayings, reselect
+        result = reselect(args.work) if args.reselect else import_sayings(args.work, args.retry)
     elif args.command == "sample":
         result = sample(args.n, args.seed, args.out)
     elif args.command == "record-checks":

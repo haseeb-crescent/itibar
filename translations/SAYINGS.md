@@ -45,16 +45,33 @@ when available. Omitting `--retry` permits only a local import.
 3. Divide each score by its threshold and take the lowest 500 failing
    items at most. The remaining items keep the selection from step 1.
    Request a fresh translation in groups of ten within each kind.
-4. Use the new version only if it reaches the E5 threshold against at
-   least one earlier reading. Otherwise withhold English for that item.
-   Check coverage and build an unpublished local preview before release.
+4. Keep every finished verdict, even when a retry passed. This restored
+   59 displaced decisions. Otherwise accept a retry if it passes E5
+   against either reading. For a text flagged for length, also accept
+   a retry at or above 0.70 words per source word. This recovered 20
+   texts whose first answers were often just “x”.
+5. Keep DeepSeek’s original openings for `7bf4532f87ab87de` and
+   `733bc22d11c744df`. Leave `f7b8af1fe226edfa` in Arabic.
+6. A separate DeepSeek pass covered 23 full texts with residual Arabic,
+   Korean or damaged characters and 33 uses of “bottleneck” (32 texts
+   and one opening). Six batches of up to ten used the text prompt with
+   the glossary entry for تفرد به X changed to “X alone narrated it”.
+   For display, remove leading separators and capitalize the first
+   letter of full texts. Keep paired quotes and parentheses intact.
+
+To replay the amended selection locally, run
+`uv run python -m itibar.translate import-sayings --reselect --work PATH`
+with the archived verdicts.db in PATH. This checks the archived decisions
+against the agreement file and uses the saved readings and corrections.
+No translation or review calls are made.
 
 ## Receipts
 
 The reader uses saying_opening.parquet and saying_text.parquet. Each
 contains the actual producer, model, prompt hash and Arabic source hash.
 The separate saying_deepseek.parquet, saying_ember.parquet and
-saying_retries.parquet retain the alternative readings. agreement.parquet
+saying_retries.parquet retain the alternative readings.
+saying_corrections.parquet holds the 56 targeted translations. agreement.parquet
 holds the original similarity or word ratio, flag, retry selection, best
 retry similarity, historical verdict and final model. A null final model
 means English was withheld. checks.parquet retains prior decisions and

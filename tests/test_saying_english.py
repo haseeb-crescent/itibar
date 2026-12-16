@@ -107,7 +107,7 @@ def test_repair_once_and_test_against_either_reading(tmp_path, monkeypatch):
     monkeypatch.setattr(ship, "similarities", lambda pairs, work: [.7, .9] * 10 + [.89])
     selected = ship.choose(rows, data, {}, retries, tmp_path)
     assert len(selected) == 10 and last not in selected
-    assert {r["en"] for r in selected.values()} == {"replacement"}
+    assert {r["en"] for r in selected.values()} == {"Replacement"}
 
 
 def test_stale_source_never_shown(tmp_path):
@@ -128,3 +128,22 @@ def test_provider_retry_checks_all_attempts():
     first["info"]["modelID"] = go.SECOND
     with pytest.raises(RuntimeError, match="mismatch"):
         go.parse(session, go.PRIMARY, batch)
+
+
+def test_short_reading_recovery_and_verdict_priority(tmp_path, monkeypatch):
+    source = " ".join(["نص"] * 10)
+    key = tr.sha(source)
+    row = dict(key=key, kind="text", word_ratio=.1, retry=True)
+    first = dict(source=source, source_sha=key, model=go.SECOND, en="x")
+    retry = dict(first, en=", : he alone narrated it in this form")
+    data = {(go.SECOND, key): first}
+    monkeypatch.setattr(ship, "similarities", lambda pairs, work: [.2] * len(pairs))
+    assert ship.choose([row], data, {}, {key: retry}, tmp_path)[key]["en"] == "He alone narrated it in this form"
+    assert retry["en"].startswith(", :")
+    data[go.PRIMARY, key] = dict(first, model=go.PRIMARY)
+    d = dict(choice="fixed", en="“the earlier correction”", digest="abc")
+    row["word_ratio"] = None
+    monkeypatch.setattr(ship, "similarities", lambda pairs, work: [.98] * len(pairs))
+    selected = ship.choose([row], data, {key: d}, {key: retry}, tmp_path)
+    assert selected[key]["en"] == "“The earlier correction”"
+    assert row["model"] == ship.HISTORICAL_MODEL

@@ -3423,7 +3423,17 @@ sides, pooling all windows. Flag openings below 0.85 and texts below 0.90.
 For Ember-only texts flag fewer than 0.7 English words per Arabic word.
 Rank by score divided by the applicable cutoff, lowest first, breaking
 ties by source hash. Retranslate at most 500 once in batches of up to ten.
-This last check takes precedence over earlier decisions. Show the new
-reading if it reaches the kind’s cutoff against either earlier reading.
-Otherwise leave the Arabic alone. Keep the original choice outside the cap.
-Record the readings, scores, decisions and omissions for inspection.
+
+**Amended 2026-12-16.** A completed verdict always wins. Restore the 59
+verdicts displaced by retries. For other items accept a retry that meets
+the E5 cutoff against either reading. If an Ember-only full text was too
+short, also accept a retry reaching 0.7 English words per Arabic word.
+Comparing a complete translation to a placeholder like “x” rejected 20
+good texts. Keep the original DeepSeek openings for 7bf4532f87ab87de and
+733bc22d11c744df and leave f7b8af1fe226edfa in Arabic.
+
+Replace 23 damaged readings and 33 misuses of “bottleneck” with targeted
+DeepSeek translations. In a narration, تفرد به X means “X alone narrated
+it”. Strip leading separators and capitalize the first letter of full
+texts for display. Preserve the raw readings and record the corrections
+separately. No new judgments are needed.
