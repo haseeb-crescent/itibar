@@ -22,7 +22,6 @@ def english_note(manifest):
     return (
         f"English covers {opening['current']:,} of {opening['items']:,} saying openings and "
         f"{text['current']:,} of {text['items']:,} nonempty best-chain texts, counting each page that reuses a reading. "
-        "The new readings carry the model name (DeepSeek V4.1 Flash 1214, Muse Ember 1.1 Free or GPT-6.3 Astra). "
         "Machine translations are a reading aid beside the Arabic. No research number uses them."
     )
 

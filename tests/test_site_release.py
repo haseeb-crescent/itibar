@@ -130,4 +130,56 @@ def test_english_note_tracks_the_pinned_edition():
         "saying_text": {"items": 917, "current": 917},
     }})
     assert "1,199 of 1,200" in note and "917 of 917" in note
-    assert all(name in note for name in ("DeepSeek", "Ember", "GPT-6.3 Astra"))
+    # Model names belong in the translation tables and the method's AI section, not in the reader's notes.
+    assert not any(name in note for name in ("DeepSeek", "Ember", "GPT", "Claude"))
+
+
+MODEL_NAMES = re.compile(r"claude|codex|gpt-|deepseek|ember|sonnet|opus|haiku|openai|anthropic|opencode", re.I)
+
+
+def _words(markdown):
+    text = re.sub(r"\]\([^)]*\)", "]", markdown)
+    return len([w for w in re.findall(r"\S+", text) if re.search(r"\w", w)])
+
+
+def _ai_section(markdown):
+    return markdown.split("## How AI was used", 1)[1].split("\n## ", 1)[0]
+
+
+def test_method_page_is_plain_and_shares_its_ai_section_with_the_definitions():
+    method = (paths.ROOT / "docs" / "method.md").read_text(encoding="utf-8")
+    methods = (paths.ROOT / "docs" / "METHODS.md").read_text(encoding="utf-8")
+    assert _ai_section(method) == _ai_section(methods)
+    prose = re.sub(r"\]\([^)]*\)", "]", method)
+    assert not re.search(r"\bD\d{1,3}\b|\bPR \d|`|\bκ|_[a-z]", prose), "no decision codes, PR numbers, paths or variables"
+    assert 1000 <= _words(method) <= 1200
+    # Model names appear on the site only in the method page's AI section.
+    assert not MODEL_NAMES.search(method.replace(_ai_section(method), ""))
+
+
+def test_readme_is_short_and_names_no_models():
+    readme = (paths.ROOT / "README.md").read_text(encoding="utf-8")
+    assert _words(readme) < 1000
+    assert not MODEL_NAMES.search(readme)
+    for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", readme):
+        if not target.startswith(("http://", "https://")):
+            assert (paths.ROOT / target).exists(), target
+
+
+def test_method_and_residue_pages_render(tmp_path):
+    pages = Pages(tmp_path)
+    method = (paths.ROOT / "docs" / "method.md").read_text(encoding="utf-8")
+    from itibar.site.pages import markdown
+    from pathlib import PurePosixPath
+    html = str(markdown(method.split("\n", 1)[1], PurePosixPath("docs"), "../"))
+    assert 'href="../residue/"' in html and 'href="../gold/"' in html
+    assert "https://github.com/haseeb-crescent/itibar/blob/main/docs/METHODS.md" in html
+    assert "https://github.com/haseeb-crescent/itibar/blob/main/reports/audit_external.md" in html
+    folder = pages.page("residue", "residue.html", "Where the two grades differ",
+                        report="https://github.com/haseeb-crescent/itibar/blob/main/reports/residue.md")
+    page = (folder / "index.html").read_text()
+    assert "blob/main/reports/residue.md" in page and "5,774 of the 20,282" in page
+    residue = (paths.REPORTS_DIR / "residue.md").read_text(encoding="utf-8")
+    for fact in ("**5,774 of 20,282 groups disagree** (28.5%)", "| aggregation | 2,612 |", "| chain | 88 |",
+                 "| substance | 3,074 |", "| total | 5,774 | 100% | 3,281 | 2,493 |"):
+        assert fact in residue, f"the residue page quotes {fact!r}: update residue.html"
