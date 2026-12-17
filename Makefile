@@ -12,7 +12,7 @@ CI_OUT  ?= .ci-out
 
 .PHONY: text text-report text-repro bench bench-params labels-pending labels-import labels-report
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
-.PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-units network-variants network-report network-gold gold gates test figures fixture ci site site-check site-fixture render-gold clean
+.PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-units network-variants network-report network-gold gold gates test figures fixture ci ci-pipeline ci-test site site-check site-fixture render-gold clean
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
 .PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree ilal-check-frozen ilal-held-out
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
@@ -160,32 +160,44 @@ figures:
 fixture:
 	$(PY) -m itibar.fixture
 
-## make ci: the whole pipeline and test suite on the fixture (no 1.6 GB download)
+## make ci: the whole pipeline and test suite on the fixture (no 1.6 GB download). CI runs the two halves in
+## separate jobs: ci-pipeline writes .ci-out, and ci-test runs the tests on it in parallel.
+CI_ENV     = ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT)
+CI_WORKERS ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
+
 ci:
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.words
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.unnamed
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.matn
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.pipeline
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.verdicts extract
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.critics score
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.network
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.versions
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.chains_extra --serial
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.climb --fixture
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.morph
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.units
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.sayings
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.text.align
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording.run
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording.analysis
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.split
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.measure
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.run2 --half development
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.wording2.analysis2 --half development
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.ilal.names usage
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.cases all --skeleton --out $(CURDIR)/$(CI_OUT)/cases
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PY) -m itibar.network_units --fixture --workers 3
-	ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT) $(PYTEST) -q
+	$(MAKE) ci-pipeline
+	$(MAKE) ci-test
+
+ci-pipeline:
+	$(CI_ENV) $(PY) -m itibar.words
+	$(CI_ENV) $(PY) -m itibar.unnamed
+	$(CI_ENV) $(PY) -m itibar.matn
+	$(CI_ENV) $(PY) -m itibar.pipeline
+	$(CI_ENV) $(PY) -m itibar.verdicts extract
+	$(CI_ENV) $(PY) -m itibar.critics score
+	$(CI_ENV) $(PY) -m itibar.network --workers $(CI_WORKERS)
+	$(CI_ENV) $(PY) -m itibar.text.versions
+	$(CI_ENV) $(PY) -m itibar.chains_extra --serial
+	$(CI_ENV) $(PY) -m itibar.climb --fixture
+	@# morph and units each read only texts.parquet, and write files the other does not read
+	$(CI_ENV) $(PY) -m itibar.text.morph & m=$$!; $(CI_ENV) $(PY) -m itibar.text.units; u=$$?; wait $$m && exit $$u
+	@# sayings reads units.parquet and chains.parquet; align reads texts, units and morph; neither reads the other
+	$(CI_ENV) $(PY) -m itibar.sayings & s=$$!; $(CI_ENV) $(PY) -m itibar.text.align; a=$$?; wait $$s && exit $$a
+	@# network_units reads the network, chains, texts, units, coverage and morph files written above and writes only
+	@# network_units/; the wording and case steps beside it write their own folders and do not read that one
+	$(CI_ENV) $(PY) -m itibar.network_units --fixture --workers $(CI_WORKERS) & n=$$!; \
+	  $(CI_ENV) $(PY) -m itibar.wording.run && \
+	  $(CI_ENV) $(PY) -m itibar.wording.analysis && \
+	  $(CI_ENV) $(PY) -m itibar.wording2.split && \
+	  $(CI_ENV) $(PY) -m itibar.wording2.measure && \
+	  $(CI_ENV) $(PY) -m itibar.wording2.run2 --half development && \
+	  $(CI_ENV) $(PY) -m itibar.wording2.analysis2 --half development && \
+	  $(CI_ENV) $(PY) -m itibar.ilal.names usage && \
+	  $(CI_ENV) $(PY) -m itibar.cases all --skeleton --out $(CURDIR)/$(CI_OUT)/cases; w=$$?; wait $$n && exit $$w
+
+ci-test:
+	$(CI_ENV) $(PYTEST) -q -n auto
 
 ## The text layer (3a, DECISIONS D124-D158): versions tied to chains, text clusters and reports, the sites where
 ## versions differ, their classes, and the meaning labels -> out/texts.parquet, out/units.parquet, out/sites.parquet,

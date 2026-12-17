@@ -10,8 +10,57 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  # A push to main whose code is exactly what a pull request run already passed (same tree) is not tested again:
+  # the `passed` job below leaves a marker named after the tree it tested, and this job looks for it.
+  tested:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      passed: ${{ steps.look.outputs.passed }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tree=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq .commit.tree.sha)
+          found=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=tested-$tree" \
+            --jq '[.artifacts[] | select(.expired | not)] | length')
+          echo "tree $tree: $found earlier passing run(s)"
+          if [ "$found" -gt 0 ]; then echo passed=true; else echo passed=false; fi >> "$GITHUB_OUTPUT"
+
+  pipeline:
+    needs: tested
+    if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Restore the pinned morphology database (text layer)
+        uses: actions/cache@v4
+        with:
+          path: data/camel
+          key: camel-calima-msa-r13-195bc25a
+      - name: Pipeline on the committed fixture
+        run: make ci-pipeline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-out
+          path: .ci-out
+          include-hidden-files: true
+          compression-level: 1
+          retention-days: 3
+
+  tests:
+    needs: pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -27,8 +76,31 @@ jobs:
         with:
           path: data/camel
           key: camel-calima-msa-r13-195bc25a
-      - name: Pipeline and tests on the committed fixture
-        run: make ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-out
+          path: .ci-out
+      - name: Tests on the pipeline's output, in parallel
+        run: make ci-test
+
+  site:
+    needs: pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Graphviz
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+      - name: Install dependencies
+        run: uv sync --frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-out
+          path: .ci-out
       - name: Render a gold bundle
         run: |
           ITIBAR_PARQUET_DIR=$PWD/tests/fixture/parquet ITIBAR_OUT_DIR=$PWD/.ci-out ITIBAR_FIGURES_DIR=$PWD/.ci-out/figures \
@@ -37,6 +109,22 @@ jobs:
             uv run itibar show 319 > /dev/null
       - name: Build and check the fixture site
         run: make site-fixture
+
+  passed:
+    needs: [pipeline, tests, site]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Name the tested tree
+        id: tree
+        run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
+      - run: echo "${{ github.sha }}" > tested.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested-${{ steps.tree.outputs.tree }}
+          path: tested.txt
+          retention-days: 90
 
   pages:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
