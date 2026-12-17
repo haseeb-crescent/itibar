@@ -75,6 +75,10 @@ def test_all_finding_sentences_are_sourced_and_every_case_is_reachable(tmp_path)
         assert (tmp_path / "cases" / path.stem / "index.html").exists()
     assert "cannot flag" in (tmp_path / "cases/fitr/index.html").read_text()
     assert "tree.svg" in (tmp_path / "cases/aisha_marital_age/index.html").read_text()
+    # Every catalogue case opens in plain words; the worked cases and the method pages open in their own.
+    own = {"innama_al_amal", "man_kadhaba", "borrowing", "replication", "README"}
+    assert set(findings.case_leads(cases)) == {path.stem for path in cases.glob("*.md")} - own
+    assert "<h2>In plain words</h2>" in (tmp_path / "cases/fly/index.html").read_text()
     with (cases / "data/compiler_witnesses.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if "(r6659)" in r["compiler"]]
     assert sum(r["post hoc"] == "cannot flag" for r in rows) == 29

@@ -26,8 +26,12 @@ INTERNAL = re.compile(r"sahih_li|hasan_li|_v2|\bv[12]\b|ordinal|hadith-kg scale|
 VERDICT = re.compile(r"\b(this|the) (hadith|report) is (weak|sound|authentic|fabricated|sahih|da.if)\b", re.I)
 
 
+SKIPPED = ("code", "pre", "script", "style", "title")
+
+
 class PageLinks(HTMLParser):
-    """Links and anchors, and the visible text outside code, pre and scripts (with where #specialists starts)."""
+    """Links and anchors, and the visible text outside code, pre, scripts and the source's own words (an element
+    marked data-source, such as the English of a saying's opening), with where #specialists starts."""
 
     def __init__(self):
         super().__init__()
@@ -35,14 +39,18 @@ class PageLinks(HTMLParser):
         self.links = set()
         self.text = []
         self.skip = 0
+        self.sources = []
         self.specialists_at = None
         self.dataset_page = None
         self.evidence = set()
         self.has_section_mount = False
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("code", "pre", "script", "style", "title"):
+        if tag in SKIPPED:
             self.skip += 1
+        elif any(name == "data-source" for name, _ in attrs):
+            self.skip += 1
+            self.sources.append(tag)
         for name, value in attrs:
             if value and name == "id":
                 self.anchors.add(value)
@@ -58,7 +66,9 @@ class PageLinks(HTMLParser):
                 self.links.add(value)
 
     def handle_endtag(self, tag):
-        if tag in ("code", "pre", "script", "style", "title") and self.skip:
+        if self.skip and (tag in SKIPPED or self.sources[-1:] == [tag]):
+            if tag not in SKIPPED:
+                self.sources.pop()
             self.skip -= 1
 
     def handle_data(self, data):

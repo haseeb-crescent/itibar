@@ -16,7 +16,7 @@
 <ol class="report-list theme-sayings">
 {% for row in rows %}
 {% set n, kl = row.n_chains or 0, row.kappa_all or 0 %}
-<li><h2 class="saying-title"><a href="{{ root }}reports/{{ row.group_id }}/">{% if row.title_en %}{{ heads[row.group_id][0] }}{% if heads[row.group_id][1] %}…{% endif %}{% else %}<span lang="ar" dir="rtl">{{ row.opening }}</span>{% endif %}</a></h2>
+<li><h2 class="saying-title"><a href="{{ root }}reports/{{ row.group_id }}/">{% if row.title_en %}{{ heads[row.group_id] }}{% else %}<span lang="ar" dir="rtl">{{ row.opening }}</span>{% endif %}</a></h2>
 {% if row.title_en %}<p class="ar" lang="ar" dir="rtl">{{ row.opening|truncate(160) }}</p>{% endif %}
 <p class="meta">{{ number(n) }} {{ 'chain' if n == 1 else 'chains' }} · {{ kl }} independent {{ 'line' if kl == 1 else 'lines' }}{% set cs = companions[row.group_id] %}{% if cs %} · from {{ cs[:3]|join(', ') }}{% if cs|length > 3 %} and {{ cs|length - 3 }} more{% endif %}{% else %} · no companion identified{% endif %}{% if row.summary_ref %} · {{ reference(*row.summary_ref) }}{% endif %}</p></li>
 {% endfor %}

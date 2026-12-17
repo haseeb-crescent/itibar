@@ -28,7 +28,8 @@
 </section>
 {% else %}
 <section class="page-section prose plain-words" id=plain>
-{% if lead %}<h2>In plain words</h2>{% endif %}
+{% if lead %}<h2>In plain words</h2>
+<p class=words>Words used here: a <a class=term href="{{ root }}glossary/#chain">chain</a> is one path of named narrators from the Prophet to a book. A <a class=term href="{{ root }}glossary/#companion">companion</a> knew the Prophet and is the first narrator on a chain. A saying <a class=term href="{{ root }}glossary/#common-link">spreads</a> from a narrator when several of his students pass it on. Years are AH, counted from the Prophet’s move to Medina in 622 CE.</p>{% endif %}
 {{ opening }}
 {% if own %}<details class=more-details><summary>The report’s own summary, in its research terms</summary>{{ own }}</details>{% endif %}
 </section>
