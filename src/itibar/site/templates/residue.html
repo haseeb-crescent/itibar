@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="simple-heading"><h1>{{ title }}</h1></header>
+<article class="prose">
+<p>The source database gives each theme a recorded grade. itibar works out a grade of its own from the narrators’ ratings by the <a class=term href="{{ root }}glossary/#classical-rules">classical rules</a>. For 5,774 of the 20,282 themes with chains (28.5%), the two differ. Neither is treated as the right one: the residue report sorts every difference by where it starts.</p>
+<ul>
+<li><strong>The theme’s grade and its best chain (2,612 themes).</strong> The source grades the theme differently from its own best chain, most often lower. The data do not record why.</li>
+<li><strong>Reading a chain (88 themes).</strong> The grade the source records for its best chain differs from what the source’s own way of grading chains gives for it.</li>
+<li><strong>The rules themselves (3,074 themes).</strong> The source grades a chain from its narrators’ levels by a fixed template. The classical rules also weigh concealed gaps, narrators whose standing depends on their teacher, and support from other chains.</li>
+</ul>
+<p>Across all the differences, itibar’s grade is the more generous one in 3,281 themes and the stricter one in 2,493.</p>
+<p><a href="{{ report }}">The full residue report</a> gives every cause with its count, the narrators most often involved, and fifty examples.</p>
+</article>
+{% endblock %}

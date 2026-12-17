@@ -128,7 +128,7 @@ def svg(title, values):
 
 
 def report_path(slug):
-    return {"replication": "reports/cases/replication.md", "levels": "README.md"}.get(slug, f"reports/{slug}.md")
+    return {"replication": "reports/cases/replication.md", "levels": "docs/METHODS.md"}.get(slug, f"reports/{slug}.md")
 
 
 def pages(renderer, reports_dir, table_file, source_commit, repo_url, report_url=""):

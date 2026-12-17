@@ -20,7 +20,7 @@ The tiers, in Ibn Hajar's words (introduction, printed pp. 13-14):
   5  من ضعف بأمر آخر سوى التدليس فحديثهم مردود ولو صرحوا بالسماع
 
 No model: names are normalized with lists.normalize (v1) and scored by idf-weighted
-token overlap; nothing is confirmed beyond the documented auto rule (README).
+token overlap; nothing is confirmed beyond the documented auto rule (docs/METHODS.md).
 """
 
 from __future__ import annotations

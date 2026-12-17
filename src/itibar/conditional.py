@@ -21,7 +21,7 @@ only through some students (Ibn Lahīʿa through the ʿAbādila), sound before h
             lists/conditional_confirmed.csv (auto rows rewritten; human rows kept exactly as the
             user left them), lists/conditional.yaml (the rows in force: auto, human and two_family)
 
-Kinds and effects (README, D71-D74):
+Kinds and effects (docs/METHODS.md, D71-D74):
   from_shaykh        weak or sound from named teachers only            condition: teacher ids
   region_of_shaykh   sound from the people of his land only             condition: a region tag
   via_student        sound only through named students                  condition: student ids

@@ -184,7 +184,7 @@ def open_succ(B: Bundle, corpus: Corpus, min_ordinal: int, source: str) -> dict[
 def kappas(gid: int, chains: list[Chain], corpus: Corpus, source: str | None = None,
            trust: str = "node") -> dict[str, tuple[int, int]]:
     """{threshold: (kappa, open kappa)}; from the companion `source` in K, else from the Prophet.
-    trust node: the threshold drops narrators from the union graph (README's kappa). attested: it drops whole
+    trust node: the threshold drops narrators from the union graph (the κ of docs/METHODS.md). attested: it drops whole
     chains first, so no route can be spliced from a chain that fails it."""
     src = source or PROPHET
     out, B, prev = {}, None, -1
@@ -203,7 +203,7 @@ def kappas(gid: int, chains: list[Chain], corpus: Corpus, source: str | None = N
 
 
 def kappa_lower(gid: int, chains: list[Chain], corpus: Corpus, source: str | None = None) -> dict[str, int]:
-    """κ_lower by the README's three hypotheses, at each threshold."""
+    """κ_lower by the three hypotheses of docs/METHODS.md, at each threshold."""
     B = bundle_mod.build(gid, chains, corpus)
     src = source or PROPHET
     bad = {e for e, v in continuity(B, corpus)[0].items() if v == "incompatible"}
@@ -479,7 +479,7 @@ class World:
     first_seen: np.ndarray                   # rawi id -> the first year any dated chain names him (0 = never)
     breaking: dict[int, list[tuple[int, int]]]          # group -> [(claim_id, sanad_id)] (P9)
     passage: str = "report"                  # the book rule (§2.2)
-    trust: str = "node"                      # what a threshold drops: narrators (README) or whole chains
+    trust: str = "node"                      # what a threshold drops: narrators (docs/METHODS.md) or whole chains
     drop_incompatible: bool = False          # leave out chains with a continuity-incompatible link
     rule: ContinuityRule | None = None
 

@@ -1,0 +1,105 @@
+# Method
+
+itibar gathers every recorded chain of narrators for each hadith, joins them into one picture, and measures how the
+saying reached the books. It applies the classical rules step by step, shows its working and gives no verdict of
+its own. The [full definitions](METHODS.md) and the [record of every decision](../DECISIONS.md) are on GitHub.
+
+## Where the data comes from
+
+The chains, narrators, books and ratings come from the
+[Hadith Knowledge Graph](https://huggingface.co/datasets/emadjumaah/hadith-kg), an open database under the CC BY 4.0
+licence: 715,790 narrations with 577,024 recorded chains through 49,844 narrators. It was built from a 2017 copy of an
+Arabic hadith project that it does not name. So who each name refers to, the grouping by meaning, the ratings and the
+recorded grades are that project's work, and their origin cannot be traced. itibar checks them where it can, against
+[al-Mizzī's index of the six main books](../reports/audit_external.md) and the printed narrator dictionaries.
+
+## Chains, sayings and themes
+
+A chain is one path of narrators from the Prophet to a book. For each saying, itibar draws all its chains as one tree,
+with each narrator appearing once, wherever chains meet.
+
+A saying is one wording: versions close enough to be the same text, grouped by a fixed rule that looks only at the
+words. A theme is a group of sayings with one meaning, as the source database groups them: 43,243 sayings in 20,745
+themes. Counting by saying can split a hadith and hide lines; counting by theme can join different texts. So the
+saying's count is a floor and the theme's a ceiling, and the site shows both.
+
+## Independent lines
+
+Two lines are independent when they share no narrator. itibar counts the most chains that can be picked with no
+narrator in common. By Menger's theorem this equals the fewest narrators whose removal would cut every chain, so a
+count of one means a single narrator carries them all.
+
+The count is repeated for everyone, without the narrators the critics abandoned, for truthful narrators and above,
+and for trustworthy narrators only. A narrator who fails a level removes his whole chain, since the links above him
+reach us only through him.
+
+## Whose ratings, and how the grade is worked out
+
+Each narrator has a level on Ibn Ḥajar's twelve-step scale, from companion (1) to liar (12). A check of 40 narrators
+against the printed books found that for narrators of the six main collections
+these levels follow *Taḥrīr Taqrīb al-Tahdhīb*, Maʿrūf and al-Arnaʾūṭ's revision of Ibn Ḥajar; for everyone else
+they are the source's editors' own verdicts. Narrators who hid gaps in their chains are ruled on from Ibn Ḥajar's
+*Ṭabaqāt al-Mudallisīn*.
+
+The grade follows the classical rules. A chain is as strong as its weakest narrator, and a missing link caps it. A
+light weakness can be made up by another chain that avoids the weak point; a severe one cannot. Where the scholars
+read a rule in two ways, both are computed. Every step is written out on the saying page, beside the source's own
+grade, and [the residue](../reports/residue.md) sorts every difference between the two by its cause.
+
+## How the claims were tested
+
+- **Known cases.** Every build checks itibar against cases the classical works describe, such as "Actions are only by
+  intentions", carried by one narrator in each of four generations. The [gold set](../reports/gold.md) explains each
+  difference.
+- **Predictions first.** Each study of transmission published what each account predicts, and how it would be scored,
+  before the test ran.
+- **Half the data held back.** For the second wording study and the critics' case files, the method was built on one
+  half of the data and run once on the other, and only that run is scored. The climb study sealed a sample the same
+  way.
+- **Failures reported.** Failed tests stay in the reports. For example, the simulated histories meant to measure how
+  far the record falls short of honest transmission did not reproduce the real texts, so no rate is claimed.
+
+## How AI was used
+
+Language models did four jobs. Every label keeps the name of the model that wrote it.
+
+- **English translations.** Most saying translations are by DeepSeek V4.1 Flash and Muse Ember 1.1. For 20,246 items
+  an early check flagged, GPT-6.3 Astra chose one or wrote its own. Names, places, critics and the English first made
+  for themes are by Claude Haiku 5.5 and Claude Sonnet 5.5, with Claude Opus 5.5 checking samples. Multilingual E5
+  large, a text-similarity model, flagged readings to redo. Eighteen texts were corrected by hand. Human translations
+  from HadeethEnc.com are shown wherever they exist.
+- **The critics' case files.** Claude Sonnet 5.5 and GPT-6.2 Sol each labelled all 7,898 cases in four classical books
+  of hidden defects (ʿilal): who narrated what, which version the critic preferred, and how sure he was. Every name had
+  to be a quotation found in the case. They agreed on the critic's first verdict 93.4% of the time; where they
+  differed, GPT-6.2 Sol settled the case without knowing which model wrote which label.
+- **The meaning labels.** Claude Sonnet 5.5 labelled whether 2,997 differences between versions change the meaning,
+  Claude Opus 5.5 checked 140, and GPT-6.2 Sol labelled them again; the two agreed on 86.4%. The labels help weight
+  differences in the second wording study.
+- **The climb study.** Claude Sonnet 5.5 and GPT-6.3 Astra each judged whether two texts were the same report and who
+  the speaker and teacher were, on candidates found by a word search and multilingual E5 large.
+
+No person graded these labels. A planned hand check of the case files was not done, so the label sets are compared
+only with each other.
+
+No independent-line count and no grade uses a model. They follow fixed rules from the chains and the ratings. Sayings
+are grouped from their words alone; the rule's one cut-off was chosen by testing it on 800 pairs of versions that
+Claude Sonnet 5.5 labelled. Themes come from the source database, which does not say how they were formed.
+
+## What itibar cannot tell you
+
+- **Whether a hadith is authentic.** It reports the chains and what the classical rules give.
+- **What the record does not show.** A chain that was borrowed or made up without leaving a trace looks like any
+  other. A book's date is only the latest a line can have been written down, not when it began.
+- **More than its source allows.** Mistakes in the source's names, groupings and ratings carry into every count. Of
+  113,947 narrator links compared with al-Mizzī, 21,217 were confirmed and 476 looked wrong; the rest are unsettled.
+- **Anything from the English.** The translations are a reading aid; the Arabic is the text.
+
+## How to check a number or reuse the data
+
+- On a saying page, **For specialists** gives each count with the steps behind it, and the chains to download.
+- The [dataset on Hugging Face](https://huggingface.co/datasets/HacCH/itibar) lists every file with its row count and
+  checksum.
+- The [code](https://github.com/haseeb-crescent/itibar) rebuilds every output from the pinned source database, with
+  the same numbers on every run.
+- The data are under CC BY 4.0, crediting the Hadith Knowledge Graph, and the code under MIT. To cite itibar, use the
+  [citation file](../CITATION.cff) and give the dataset revision.

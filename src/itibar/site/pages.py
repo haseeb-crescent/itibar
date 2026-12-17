@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import posixpath
 import re
 import shutil
 from collections import defaultdict
@@ -129,11 +130,12 @@ def markdown(text, origin, root):
         href = token.attrGet("href")
         if href and not href.startswith(("#", "https://", "http://", "mailto:")):
             path, _, fragment = href.partition("#")
+            path = posixpath.normpath((origin / path).as_posix()) if path else path
             special = {"DATA_LICENSE.md": "downloads/", "reports/gold.md": "gold/",
                        "reports/residue.md": "residue/"}
-            if origin == PurePosixPath("reports/cases") and re.fullmatch(r"[A-Za-z_0-9-]+\.md", path):
-                special[path] = f"cases/{path[:-3]}/"
-            token.attrSet("href", (root + special[path] if path in special else f"{REPOSITORY}/blob/main/{origin / path}")
+            if origin == PurePosixPath("reports/cases") and re.fullmatch(r"reports/cases/[A-Za-z_0-9-]+\.md", path):
+                special[path] = f"cases/{path[14:-3]}/"
+            token.attrSet("href", (root + special[path] if path in special else f"{REPOSITORY}/blob/main/{path}")
                           + (f"#{fragment}" if fragment else ""))
         return renderer.renderToken(tokens, i, options, env)
 
@@ -234,7 +236,6 @@ class Pages:
             self.publication.shell(
                 f"reports/{gid}", title, report={key: row.get(key) for key in ("group_id", "status", "n_chains", "n_books", "cluster_key", "theme", "parent", "kappa_all")},
                 summary_ref=summary_ref, opening=opening, title_en=title_en, title_head=title_head, title_rest=title_rest, head={**head, "chips": head["chips"][:2]},
-                title_model=(machine_title or {}).get("model") if "theme" in row else None,
                 title_source="machine" if machine_title else ("human" if human and human.get("title") else None),
                 human={"url": human["url"]} if human else None,
                 glance={"sentences": [], "shell_sentences": glance["shell_sentences"]}, has_more=bool(glance["more"]),
@@ -261,7 +262,6 @@ class Pages:
         folder = self.page(
             f"reports/{gid}", "report.html", title, report=row, opening=opening, title_en=title_en,
             title_head=title_head, title_rest=title_rest, has_story=payload is not None, first_row=first_row,
-            title_model=(machine_title or {}).get("model") if "theme" in row else None,
             title_source="machine" if machine_title else ("human" if human and human.get("title") else None),
             human=human, machine_text=machine_text, representative=representative, pointer=pointer,
             representative_book=representative_book, head=head, glance=glance,
@@ -452,13 +452,11 @@ class Pages:
                   chained_themes=corpus.con.sql("SELECT count(*) FROM records WHERE n_chains>0").fetchall()[0][0],
                   total=len(catalog), chained=sum(r["status"] == "ok" for r in catalog.values()))
         self.page("search", "search.html", "Search")
-        readme = (paths.ROOT / "README.md").read_text(encoding="utf-8")
-        definitions = readme[readme.index("## Data and provenance"):readme.index("## Outputs")]
+        method = (paths.ROOT / "docs" / "method.md").read_text(encoding="utf-8")
         self.page("method", "prose.html", "Method",
-                  content=markdown(definitions, PurePosixPath("."), "../"))
-        self.page("residue", "prose.html", "The residue",
-                  content=markdown((reports_dir / "residue.md").read_text(encoding="utf-8").split("\n", 1)[1],
-                                   PurePosixPath("reports"), "../"))
+                  content=markdown(method.split("\n", 1)[1], PurePosixPath("docs"), "../"))
+        self.page("residue", "residue.html", "Where the two grades differ",
+                  report=f"{REPOSITORY}/blob/main/reports/residue.md")
         self.page("gold", "gold.html", "The gold set", entries=[c for c in corpus.cases if c["group_id"] in catalog])
         self.page("figures", "figures.html", "Corpus figures", figures=FIGURES)
         self.page("downloads", "downloads.html", "Downloads", files=downloadable, figures=FIGURES)

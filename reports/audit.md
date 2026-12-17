@@ -703,7 +703,7 @@ PR 4 accepted a route spliced from several chains in the union graph: 725 of its
 
 ### 11.3 §2 Tiered tadlīs, the hearing check, the Ṣaḥīḥayn convention
 
-Ibn Hajar's *Ṭabaqāt al-Mudallisīn* (Shamela 1186, ed. al-Qaryūtī): 152 entries parsed (tiers 1: 33, 2: 33, 3: 50, 4: 12, 5: 24; the book states 152, tier heads 33, 33, 50, 12, 24). Joined to `rawis` by deterministic name matching (README): 92 entries auto-confirmed, 0 by the reviewer, 60 awaiting review in `lists/mudallisin_confirmed.csv`.
+Ibn Hajar's *Ṭabaqāt al-Mudallisīn* (Shamela 1186, ed. al-Qaryūtī): 152 entries parsed (tiers 1: 33, 2: 33, 3: 50, 4: 12, 5: 24; the book states 152, tier heads 33, 33, 50, 12, 24). Joined to `rawis` by deterministic name matching (docs/METHODS.md): 92 entries auto-confirmed, 0 by the reviewer, 60 awaiting review in `lists/mudallisin_confirmed.csv`.
 Of the 83 narrators the source flags (`has_tadlis = 1`), 58 are matched to the book (tier 1: 4, 2: 8, 3: 25, 4: 10, 5: 11) and 25 are not (unmatched or pending review; they take `untiered_tadlis`, tier 3). 34 narrators matched to the book are not flagged by the source (`mudallis_set: source_flag` leaves them without a tadlīs defect; variant `mudallis_union` adds them).
 
 Flagged narrators without a confirmed tier: الحسن البصري (r1239), الحكم بن عتيبة الكندي (r1372), المطلب بن عبد الله المخزومي (r1643), شعيب بن رزيق المقدسي (r3809), صدقة بن يسار الجزري (r3928), عبد الرحمن بن يزيد السلمي (r4514), عقبة بن عبد الله الأصم (r5676), علي بن عبد العزيز الفزاري (r5806), عيسى بن طهمان الجشمي (r6314), محمد بن ثور الصنعاني (r6896), محمد بن عيسى النقاش (r7230), محمد بن عيسى البغدادي (r7232), مطرف بن مازن الكناني (r7533), واصل بن عبد الرحمن الرقاشي (r8120), إبراهيم بن زكريا العبدستاني (r11465), جعفر بن محمد المستغفري (r13823), الحكم بن عتيبة العجلي (r15578), عبد الله بن محمد الحارثي (r23172), عبد الله بن مراون الحراني (r23191), عطية بن بقية الحمصي (r23567), محمد بن عبد الملك الواسطي (r29842), محمد بن عمر الأندلسي (r30256), محمد بن محمد البخاري (r30543), محمد بن يوسف المهلبي (r31096), عثمان بن محمد المخرمي (r54113).
@@ -831,7 +831,7 @@ Effect: agreement 0.7153 with `unknown_repair: named_elsewhere`, 0.7141 without 
 
 ### 11.9 PR 6 §1 The unnamed companion
 
-5,040 chains end in the unnamed person (`اسم مبهم`, r1131). His designation is read from `hadiths.nass`: the mention (`hadith_rawis` offsets, the chain aligned as in `words.py`) and the words after it up to the next mention, a delimiter or a transmission word (README). How the mention was found:
+5,040 chains end in the unnamed person (`اسم مبهم`, r1131). His designation is read from `hadiths.nass`: the mention (`hadith_rawis` offsets, the chain aligned as in `words.py`) and the words after it up to the next mention, a delimiter or a transmission word (docs/METHODS.md). How the mention was found:
 
 | method | chain tops |
 |---|---|
@@ -999,7 +999,7 @@ The residue table before and after (narrators most often weakest in the disagree
 
 ### 11.10 PR 6 §2 Conditional narrator rulings
 
-**Seed** (227 narrators looked up; a narrator can carry several reasons): PR 5's residue table 14, a conditional label 53, the source's `has_ikhtilat` flag 161, the brief's named cases 14, an entry of al-Kawākib al-Nayyirāt 46, of al-ʿAlāʾī's al-Mukhtaliṭīn 37, of al-Ightibāṭ 58, of Ibn Rajab's section 46 (entries matched to `rawis` by the mudallisin matcher, D71). Their entries were fetched from Shamela (`lists/source/conditional_taqrib.jsonl`) and accepted after an identity check (README): Taqrīb 109, Taḥrīr 109. al-Kawākib al-Nayyirāt (Shamela 309, `lists/source/kawakib_309.jsonl`): 70 entries parsed, 46 matched to `rawis` by the mudallisin matcher's auto rule.
+**Seed** (227 narrators looked up; a narrator can carry several reasons): PR 5's residue table 14, a conditional label 53, the source's `has_ikhtilat` flag 161, the brief's named cases 14, an entry of al-Kawākib al-Nayyirāt 46, of al-ʿAlāʾī's al-Mukhtaliṭīn 37, of al-Ightibāṭ 58, of Ibn Rajab's section 46 (entries matched to `rawis` by the mudallisin matcher, D71). Their entries were fetched from Shamela (`lists/source/conditional_taqrib.jsonl`) and accepted after an identity check (docs/METHODS.md): Taqrīb 109, Taḥrīr 109. al-Kawākib al-Nayyirāt (Shamela 309, `lists/source/kawakib_309.jsonl`): 70 entries parsed, 46 matched to `rawis` by the mudallisin matcher's auto rule.
 
 **Rulings by kind and status** (`lists/conditional_confirmed.csv`; `human` rows are the reviewer's):
 
@@ -1385,7 +1385,7 @@ Report 319 (إنما الأعمال بالنيات, D110): `above_matruk` 4 → 
 
 ### 13.4 Published numbers that moved
 
-`reports/threshold_rule_moves.csv` lists every number in the README and its screenshots (`docs/site/`), the reports and the figures' data that the rule moved (of this audit, §8–§12; §1–§7 describe the source and read no κ), under structure version 5 and after it, one row per number (written once when the rule changed; the reports themselves are regenerated). *Before* is version 5's code with its reports regenerated, so that nothing stale in the committed reports counts as a move. The site's text is generated from these: each report page restates its record (§13.1–13.3 count those), the Method page is the README's definitions, the residue page is reports/residue.md, and the figures page shows the figures. Numbers at `all`, the derived grades and the network report (whose definitions were committed before its corpus run) do not move. By file:
+`reports/threshold_rule_moves.csv` lists every number in the README and its screenshots (`docs/site/`), the reports and the figures' data that the rule moved (of this audit, §8–§12; §1–§7 describe the source and read no κ), under structure version 5 and after it, one row per number (written once when the rule changed; the reports themselves are regenerated). *Before* is version 5's code with its reports regenerated, so that nothing stale in the committed reports counts as a move. The site's text is generated from these: each report page restates its record (§13.1–13.3 count those), the Method page was then the README's definitions (since moved to docs/METHODS.md), the residue page was reports/residue.md, and the figures page shows the figures. Numbers at `all`, the derived grades and the network report (whose definitions were committed before its corpus run) do not move. By file:
 
 | file | numbers | quantities |
 |---|---|---|
