@@ -53,9 +53,10 @@ class SayingCorpus(Corpus):
                 self.verdicts.setdefault(self.urls[r["k"]], []).append(r)
         self.companions = defaultdict(list)
         for key, cp in c.sql(f"""SELECT cluster_key,companion FROM '{base}/records.parquet'
-                JOIN selected USING(cluster_key) WHERE unit='R' ORDER BY companion""").fetchall():
+                JOIN selected USING(cluster_key) WHERE unit='R' ORDER BY n_chains DESC, companion""").fetchall():
             if cp != -3:
-                self.companions[self.urls[key]].append(self.person(cp)[2] if cp > 0 else "Unnamed")
+                en, short, ar = self.person(cp) if cp > 0 else (None, None, None)
+                self.companions[self.urls[key]].append(short or en or ar if cp > 0 else "an unnamed companion")
 
     def en(self, kind, key, source):
         if kind in self.readings:
@@ -69,7 +70,7 @@ class SayingCorpus(Corpus):
             row["members"] = sizes[key]
             url = self.urls[key]
             row["group_id"] = url
-            row["title_en"] = self.human.get(url, {}).get("title") or row["title_mt"]
+            row["title_en"] = row["title_mt"] or self.human.get(url, {}).get("title")
         return {self.urls[k]: r for k, r in rows.items()}
 
     def topic_tree(self):
@@ -106,6 +107,7 @@ class SayingCorpus(Corpus):
     def representatives(self, lo, hi):
         return {r["group_id"]: r for r in query(self.con, f"""
             SELECT r.group_id, t.hadith_id,t.book_id,t.no_inbook,t.raw AS content,
+                   t.kind text_kind,t.no_text_reason,t.segments text_segments,t.position text_position,
                    h.matn_no text_code,h.matn text_grade,s.id sanad_id,s.matn chain_grade,s.matn_no chain_code,s.hukum
             FROM reports r JOIN chains c ON c.group_id=r.group_id AND c.sanad_id=r.derived_best_sanad_id
             JOIN '{self.out}/texts.parquet' t USING(version_id)

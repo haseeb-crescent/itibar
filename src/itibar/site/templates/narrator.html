@@ -3,7 +3,7 @@
 {% block head %}{% if lazy %}<script type=module src="{{ root }}assets/evidence.js"></script>{% elif more %}<script type=module src="{{ root }}assets/narrator.js"></script>{% endif %}{% endblock %}
 {% macro report_item(gid) %}
 {% set r = catalog[gid] %}
-<li><a href="{{ root }}reports/{{ gid }}/">{% if r.title_en %}<span class=en>{{ r.title_en }}</span>{% else %}<span lang=ar dir=rtl>{{ (r.opening or 'Report')[:90] }}{% if (r.opening or '')|length > 90 %}…{% endif %}</span>{% endif %}</a></li>
+<li><a href="{{ root }}reports/{{ gid }}/">{% if r.title_en %}<span class=en>{{ r.title_en }}</span>{% else %}<span lang=ar dir=rtl>{{ (r.opening or 'Saying')[:90] }}{% if (r.opening or '')|length > 90 %}…{% endif %}</span>{% endif %}</a></li>
 {% endmacro %}
 {% block content %}
 <article class="narrator"{% if lazy %} data-dataset-page=narrator data-rawi="{{ person.id }}"{% endif %}>
@@ -56,8 +56,8 @@
   He carries <b>{{ number(role_counts.routes) }}</b> sayings on a line.</p>
   {% else %}<dl class="role-counts">
     <div><dt><a href="{{ root }}glossary/#common-link">sayings spread from him</a></dt><dd>{{ number(role_counts.common) }}</dd></div>
-    <div><dt><a href="{{ root }}glossary/#bottleneck">reports pass only through him</a></dt><dd>{{ number(role_counts.cut) }}</dd></div>
-    <div><dt>reports he carries on a line</dt><dd>{{ number(role_counts.routes) }}</dd></div>
+    <div><dt><a href="{{ root }}glossary/#bottleneck">sayings pass only through him</a></dt><dd>{{ number(role_counts.cut) }}</dd></div>
+    <div><dt>sayings he carries on a line</dt><dd>{{ number(role_counts.routes) }}</dd></div>
   </dl>{% endif %}
   {% if lazy %}<div data-evidence=roles></div>{% else %}
   {% for key, label in roles.items() %}
@@ -81,12 +81,12 @@
 {% elif teachers or students %}
 <section class="page-section" id="people">
   <h2>Teachers and students</h2>
-  <p class="lede">Those he most often narrates from, and who most often narrate from him, across every report in the dataset (counted in reports).</p>
+  <p class="lede">Those he most often narrates from, and who most often narrate from him, across every saying in the dataset (counted in sayings).</p>
   <div class="people-cols">
     <div><h3>Teachers <span class="quiet">({{ number(n_teachers) }})</span></h3>
       <ul class=people-list>{% for p in teachers %}<li>{{ p.html }} <span class=quiet>{{ number(p.reports) }}</span></li>{% else %}<li class="quiet">He is the first link in every chain he appears in.</li>{% endfor %}</ul></div>
     <div><h3>Students <span class="quiet">({{ number(n_students) }})</span></h3>
-      <ul class=people-list>{% for p in students %}<li>{{ p.html }} <span class=quiet>{{ number(p.reports) }}</span></li>{% else %}<li class="quiet">No one narrates from him in these chains; he wrote the reports down himself.</li>{% endfor %}</ul></div>
+      <ul class=people-list>{% for p in students %}<li>{{ p.html }} <span class=quiet>{{ number(p.reports) }}</span></li>{% else %}<li class="quiet">No one narrates from him in these chains; he wrote the sayings down himself.</li>{% endfor %}</ul></div>
   </div>
 </section>
 {% endif %}

@@ -1,6 +1,7 @@
 """Release invariants that do not require the full dataset or a network connection."""
 import csv
 import json
+from html import unescape
 import re
 from collections import defaultdict
 
@@ -51,11 +52,21 @@ def test_all_finding_sentences_are_sourced_and_every_case_is_reachable(tmp_path)
     series = tmp_path / "empty.parquet"
     pq.write_table(pa.table({"finding_id": []}), series)
     findings.pages(renderer, paths.REPORTS_DIR, series, "main", "../dataset")
-    html = (tmp_path / "findings/index.html").read_text()
+    html = unescape((tmp_path / "findings/index.html").read_text())
     assert "Technical report" not in html
-    for key, sentences in findings.ANSWERS.items():
-        assert f"id={key}" in html and 2 <= len(sentences) <= 4
-        assert all(sentence in html for _, sentence in sentences)
+    for key, answer in findings.PLAIN.items():
+        assert re.search(rf'id="?{key}"?[ >]', html) and answer["answer"] in html and answer["limit"] in html
+        assert answer["facts"] and all(slug in findings.LINKS for slug, _ in answer["facts"])
+    # Each answer comes before its limit, and the limit before the links to the evidence.
+    assert html.index(findings.PLAIN["critics"]["answer"]) < html.index(findings.PLAIN["critics"]["limit"]) < html.index("The evidence", html.index(findings.PLAIN["critics"]["limit"]))
+    # A plain-words opening fails the build when its report stops saying what it quotes.
+    try:
+        findings.case_pages(renderer, paths.REPORTS_DIR / "cases", {}, "main",
+                            {"fly": {"facts": ["a number the report never gives"], "text": "x"}})
+    except ValueError as error:
+        assert "cases/fly" in str(error)
+    else:
+        raise AssertionError("an unsourced fact passed")
     findings.pages(renderer, paths.REPORTS_DIR, series, "main", "../dataset", "https://example.org/paper")
     assert "https://example.org/paper" in (tmp_path / "findings/index.html").read_text()
     cases = paths.REPORTS_DIR / "cases"

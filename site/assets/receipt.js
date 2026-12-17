@@ -11,7 +11,7 @@ const index = params.has("row") ? Number(params.get("row")) : null;
 async function show() {
   const source = await sourceFile(file);
   if (!params.has("key") || !source) {
-    status.textContent = "Choose an evidence link from a report, narrator, or finding.";
+    status.textContent = "Choose an evidence link from a saying, narrator, or finding.";
     return;
   }
   const rows = await lookup(file, key);

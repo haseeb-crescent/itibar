@@ -71,7 +71,10 @@ The reader uses saying_opening.parquet and saying_text.parquet. Each
 contains the actual producer, model, prompt hash and Arabic source hash.
 The separate saying_deepseek.parquet, saying_ember.parquet and
 saying_retries.parquet retain the alternative readings.
-saying_corrections.parquet holds the 56 targeted translations. agreement.parquet
+saying_corrections.parquet holds the 56 targeted translations and 18 corrections
+made by hand against the Arabic (producer `session:2026-12-16:hand-correction`,
+D264): each cuts words the Arabic does not have or fixes a misread phrase, and
+keeps the model of the reading it corrects. agreement.parquet
 holds the original similarity or word ratio, flag, retry selection, best
 retry similarity, historical verdict and final model. A null final model
 means English was withheld. checks.parquet retains prior decisions and

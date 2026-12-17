@@ -36,7 +36,7 @@ const differences = {
 
 function wording(target, [data], definition, key, cid) {
   if (!data) {
-    target.append(el("p", "The alignment records no differing readings for this report."));
+    target.append(el("p", "The alignment records no differing readings for this saying."));
     return;
   }
   const opening = el("p");
@@ -161,13 +161,13 @@ const categories = {
 
 function audit(target, [data], definition, key) {
   if (!data) {
-    target.append(el("p", "The audit did not map an occurrence in al-Mizzī’s index to this report."));
+    target.append(el("p", "The audit did not map an occurrence in al-Mizzī’s index to this saying."));
     return;
   }
   const { routes, impact, mapped } = data;
   const intro = el("p", "The audit mapped ");
-  intro.append(receipt(definition, key, formatted(mapped.length)), " index occurrences to this report and compared ",
-    receipt(definition, key, formatted(routes.length)), " candidate routes. The occurrence map includes uncertain matches.");
+  intro.append(receipt(definition, key, formatted(mapped.length)), " index occurrences to this saying and compared ",
+    receipt(definition, key, formatted(routes.length)), " candidate chains. The occurrence map includes uncertain matches.");
   target.append(intro);
   if (impact.length) {
     const { before, after } = impact[0];
@@ -178,7 +178,7 @@ function audit(target, [data], definition, key) {
     line.append(receipt(definition, key, changed.length ? `${changed.join(", ")} changed` : "the measured bundle stayed the same"),
       stayed.length && changed.length ? ` while ${stayed.join(", ")} stayed the same.` : ".");
     target.append(line);
-  } else target.append(el("p", "This report was outside the audit’s scratch comparison."));
+  } else target.append(el("p", "This saying was outside the audit’s scratch comparison."));
   for (const route of routes) {
     const content = el("div");
     const claim = el("blockquote"); claim.append(arabic(route.raw_occurrence)); content.append(claim);
@@ -189,7 +189,7 @@ function audit(target, [data], definition, key) {
     }
     content.append(citation(route.citation), " · ", route.cluster ? chainLink(route.sanad_id, route.cluster) : el("span", `Corpus chain ${route.sanad_id}`));
     const panel = el("details");
-    panel.append(el("summary", route.exact ? "Route agrees" : route.complete ? "Route comparison" : "Partial route comparison"), content);
+    panel.append(el("summary", route.exact ? "Chain agrees" : route.complete ? "Chain comparison" : "Partial chain comparison"), content);
     target.append(panel);
   }
 }
@@ -244,7 +244,7 @@ const positions = {
 };
 const decisions = {
   prefer: "preferred", both: "accepted both forms", reject: "rejected", none: "gave no preference",
-  unresolvable: "left the choice unresolved", whole: "addressed the report as a whole",
+  unresolvable: "left the choice unresolved", whole: "addressed the hadith as a whole",
 };
 const versionName = id => String(id).replace(/^v(\d+)$/, "version $1");
 const nameOf = name => critics[name] || name?.replaceAll("_", " ") || "Unnamed critic";
@@ -316,7 +316,7 @@ function lists(target, [entries]) {
   }
 }
 const comparisons = {
-  aisha_marital_age: "Hishām carries most chains. Counting the routes Little treats as secondary places the common link at ʿĀʾisha.",
+  aisha_marital_age: "Hishām carries most chains. Counting the chains Little treats as secondary as separate lines places the common link at ʿĀʾisha.",
   man_kadhaba: "All the companions Ibn Ḥajar calls sound appear on the chains. His companion count and the independent lines measure different things.",
   innama_al_amal: "The single early line dominates. The books here record fewer students below Yaḥyā than the classical estimates.",
 };
@@ -326,7 +326,7 @@ function studies(target, [cases]) {
     const counts = Object.entries(data.counts || {}).map(([label, n]) => {
       const [kind, result] = label.split("/");
       const subject = {hub: "leading branch", partial: "partial link", branch: "branch", wording: "wording",
-        independent: "independent route", context: "context", date: "date", place: "place"}[kind] || kind;
+        independent: "independent line", context: "context", date: "date", place: "place"}[kind] || kind;
       const outcome = {open: "left open", present: "found", observed: "observed", unseen: "unseen",
         agree: "matched", different: "differed", bound: "bounded by a book date", residence: "residence only"}[result];
       return outcome ? `${subject} · ${n} ${outcome}` : `${n} ${kind.replaceAll("_", " ")}`;

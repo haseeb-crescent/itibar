@@ -14,7 +14,6 @@ SITE_LIMIT = 1_000_000_000
 HTML_LIMIT = 192 * 1024
 GRAPH_LIMIT = 192 * 1024
 REPORT_LIMIT = 256 * 1024
-SHELL_SITE_LIMIT = 250_000_000
 SHELL_HTML_LIMIT = 24 * 1024
 
 
@@ -117,11 +116,8 @@ def check(dest):
     total = sum(files.values())
     problems = []
     pinned = "assets/dataset.json" in files
-    budget = SHELL_SITE_LIMIT if pinned else SITE_LIMIT
-    if pinned:
-        # D256. Budget the additional canonical URLs separately from the D224 tree.
-        sayings = sum(bool(re.fullmatch(r"reports/\d+/\d+/index.html", name)) for name in html)
-        budget += min(250_000_000, 5_500 * sayings)
+    # D263: the pinned site may use the host's whole limit (D256's 250 MB + 5,500 bytes a saying is superseded).
+    budget = SITE_LIMIT
     if total >= budget:
         problems.append(f"Publish tree is {total:,} bytes, with a budget of {budget:,}")
     if pinned:

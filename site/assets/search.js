@@ -180,8 +180,8 @@ function narratorCard(doc) {
   }
   const info = el("p", "", "meta");
   if (died) info.append(el("span", `d. ${died} AH`));
-  info.append(el("span", `on a line in ${routes.toLocaleString()} ${routes === 1 ? "report" : "reports"}`));
-  if (cl) info.append(el("span", `common link in ${cl.toLocaleString()} ${cl === 1 ? "report" : "reports"}`));
+  info.append(el("span", `on a chain in ${routes.toLocaleString()} ${routes === 1 ? "saying" : "sayings"}`));
+  if (cl) info.append(el("span", `${cl.toLocaleString()} ${cl === 1 ? "saying spreads" : "sayings spread"} from him`));
   item.append(info);
   return item;
 }
@@ -235,7 +235,7 @@ async function render(token, books = []) {
   const other = kind === "reports" ? found.narrators.length : found.reports.length;
   status.textContent = hits.length
     ? `${hits.length.toLocaleString()} ${kind === "reports" ? (hits.length === 1 ? "saying" : "sayings") : (hits.length === 1 ? "narrator" : "narrators")}` +
-      (other ? ` · ${other.toLocaleString()} ${kind === "reports" ? "narrators" : "reports"} also match (change “Show”)` : "")
+      (other ? ` · ${other.toLocaleString()} ${kind === "reports" ? "narrators" : "sayings"} also match (change “Show”)` : "")
     : "No matches. Try fewer words, another spelling, or the Arabic.";
 }
 

@@ -3468,3 +3468,36 @@ a theme route and no placed saying route. Rebuild the navigation index with
 `python -m itibar.site.theme_routes`. Use the theme graph for these links,
 keep the source ratings and Arabic quotations, and attach the usual identity
 section when the narrator has one. Never assign a route to a saying by default.
+
+**D263 · 2026-12-16.** Plain words on the site (wording, order and layout only;
+no new research, claims or numbers). Supersede D256’s budget: the pinned site
+may use the host’s whole 1,000,000,000-byte limit, because clear explanations
+on every saying page cost more than 5,500 bytes a saying. Keep the 24 KiB limit
+for each reader shell. One word per idea: a saying is one wording, a theme is the
+sayings with one meaning, a chain is one path of narrators, independent lines
+share no narrator. Superseding D261’s verbatim rule, the four answers on the
+findings page are plain restatements. Each number and qualifier they rely on is
+quoted from its report and checked at build time, and so is every number in a
+case’s plain-words opening (config/site_plain.yaml). Beside an Arabic opening,
+the English title is the translation of that opening. HadeethEnc titles name a
+whole hadith, so they stay with HadeethEnc’s translation. Theme lists title each
+saying by its first clause, as its own page does. Decision numbers, file paths
+and build commands move from finding and case pages to “How this was made”.
+
+**D264 · 2026-12-16.** What a saying page shows as the text must be what its
+source says. Eighteen English renderings that added words the Arabic does not
+have, or misread a phrase, were corrected by hand against the Arabic
+(`saying_corrections.parquet`, producer `session:2026-12-16:hand-correction`);
+the page says so beside the model’s name. Where the best chain’s record only
+points back to another wording, the page does not lead with it: the title and
+the Arabic opening carry the words, and the record follows lower down under one
+plain line. A record counts as a pointer when the text table finds no text of
+its own (same as, similar to, no text, or a chain or remark alone), or when it
+points back (a reference segment or «فذكره», «بمثله», «بهذا الإسناد» and the
+like), quotes no speech, has at most 200 characters of narrative, and holds
+fewer than a quarter of the first eight content words of the saying’s opening;
+a later block of at most twelve words sharing no word with the opening counts
+too. This marks 3,052 sayings. When the tree’s first row holds
+more people than the lead counts (unnamed companions, or people of that
+generation who heard the saying from another narrator), one line says who they
+are. The fourth finding gives the audit’s link counts in place of its rates.

@@ -153,7 +153,9 @@ class Corpus:
             human = self.human.get(gid) or {}
             machine = self.en("opening", gid, row["opening"])
             row["title_mt"] = (machine or {}).get("en")
-            row["title_en"] = human.get("title") or row["title_mt"]
+            # Beside the Arabic opening the title must translate that opening: HadeethEnc's titles name a
+            # whole hadith, often a longer or differently worded one, so they stay with its translation.
+            row["title_en"] = row["title_mt"] or human.get("title")
         return rows
 
     def book_reports(self):

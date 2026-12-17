@@ -68,6 +68,8 @@ EFFECT_WORDS = {"none": "recorded; not applied, since no chain shows the conditi
                 "defect:light": "on such links his narration counts as a light weakness",
                 "level:3": "on such links he counts as trustworthy", "level:4": "on such links he counts as truthful"}
 ROUTE_PAGE = 75
+HOME_EXAMPLE = "innama-al-amal"
+SEE_LINK = re.compile(r"\s*<a class=see href=#\w+ title=\"How this is computed\">↓</a>")
 TAG_INDENT = re.compile(r"(?m)^[ \t]+(?=<)")
 
 
@@ -81,6 +83,12 @@ def split_title(text, longest=64):
         if len(head.split()) >= 3 and len(head) <= longest + 16:
             return head, text[match.start() + 1:].strip()
     return text, ""
+
+
+def short_title(text):
+    """A saying's title in a list: the first clause of a long title, as its own page heading shows it."""
+    head, rest = split_title(text)
+    return head + "…" if rest else head
 
 
 PRE = re.compile(r"(<pre\b.*?</pre>|<textarea\b.*?</textarea>)", re.S)
@@ -157,6 +165,7 @@ class Pages:
     def __init__(self, dist: Path, publication=None):
         self.dist = dist
         self.publication = publication
+        self.example = None   # the home page's traced saying: its plain sentences and story key
         self.templates = Environment(
             loader=FileSystemLoader(Path(__file__).parent / "templates"),
             autoescape=select_autoescape(), trim_blocks=True, lstrip_blocks=True,
@@ -191,8 +200,13 @@ class Pages:
             if len(urls) == 1:
                 continue
             rows = sorted((catalog[u] for u in urls), key=lambda r: (-r["members"], r["group_id"]))
-            self.page(f"reports/{gid}", "theme.html", f"Theme {gid}", theme=theme, rows=rows,
-                      companions=corpus.companions)
+            # Each title as its first clause, as on the saying pages: the rest of a long machine title can carry
+            # an editor's note from the Arabic source, which the site must not state in its own words.
+            heads = {r["group_id"]: split_title(r.get("title_en")) for r in rows}
+            lead = heads[rows[0]["group_id"]][0] if rows else None
+            self.page(f"reports/{gid}", "theme.html", lead or f"Theme {gid}", theme=theme, rows=rows, heads=heads,
+                      companions=corpus.companions, number_class=vocab.number_class(theme.get("number_class")),
+                      grade_code=vocab.grade_code(theme["matn_no_group"]) if theme.get("matn_no_group") is not None else None)
 
     def report(self, corpus, row, nodes, edges, references, representative, chains, route_narrators):
         gid = row["group_id"]
@@ -202,35 +216,46 @@ class Pages:
         steps = receipts(row, representative)
         cases = corpus.gold[gid]
         opening = row["opening"] or ""
+        pointer = view.pointer_only(representative, opening) if representative.get("content") is not None else None
+        for marker in ("text_kind", "no_text_reason", "text_segments", "text_position"):
+            representative.pop(marker, None)
         human = corpus.human.get(gid)
         machine_title = corpus.en("opening", gid, opening)
-        title_en = (human or {}).get("title") or (machine_title or {}).get("en")
+        title_en = (machine_title or {}).get("en") or (human or {}).get("title")
         text_key = f"{gid}:{representative.get('hadith_id')}"
         machine_text = corpus.en("text", text_key, representative.get("content")) if representative.get("content") else None
-        story = payload = outline = why = None
+        story = payload = outline = why = first_row = None
         if row["status"] == "ok":
             story = storylib.build(row, nodes, edges, steps, list(corpus.scale.thresholds))
             if story is not None:
                 payload, outline = view.story_payload(story, names, corpus, row, steps, cases)
+                first_row = view.first_row_note(story, row)
             why = view.why_grade(row, {c["sanad_id"]: c for c in chains}, steps, names, corpus)
         glance = view.glance(row, names, story, cases, steps, why)
         representative_book = view.book_view(corpus, representative["book_id"]) if representative.get("book_id") else None
         title_head, title_rest = split_title(title_en)
-        title = title_head or opening or f"Report {gid}"
+        title = title_head or opening or f"Saying {gid}"
         head = view.header(corpus, row, references)
         groups = view.book_groups(corpus, references)
         critics = critics_view(corpus.verdicts.get(gid, []), names, references)
         specialist = view.specialist(row, steps, names, cases) if row["status"] == "ok" else None
         key_id = row.get("cluster_key", gid)
         single = "theme" in row and len(corpus.members[row["theme"]]) == 1
+        if payload is not None and any(case["id"] == HOME_EXAMPLE for case in cases):
+            self.example = {"key": key_id, "url": gid, "sentences": [
+                Markup(SEE_LINK.sub("", str(s)).replace(" (listed below)", " (listed on its page)"))
+                for s in glance["shell_sentences"]]}
         if self.publication:
             self.publication.shell(
-                f"reports/{gid}", title, report={key: row.get(key) for key in ("group_id", "status", "n_chains", "cluster_key", "theme", "parent", "kappa_all")},
+                f"reports/{gid}", title, report={key: row.get(key) for key in ("group_id", "status", "n_chains", "n_books", "cluster_key", "theme", "parent", "kappa_all")},
                 summary_ref=summary_ref, opening=opening, title_en=title_en, title_head=title_head, title_rest=title_rest, head={**head, "chips": head["chips"][:2]},
                 title_model=(machine_title or {}).get("model") if "theme" in row else None,
-                title_source="human" if human and human.get("title") else ("machine" if machine_title else None),
-                human={"url": human["url"]} if human else None, glance=glance, why=serial_grade(why),
-                has_story=payload is not None, has_text=bool(representative.get("content")),
+                title_source="machine" if machine_title else ("human" if human and human.get("title") else None),
+                human={"url": human["url"]} if human else None,
+                glance={"sentences": [], "shell_sentences": glance["shell_sentences"]}, has_more=bool(glance["more"]),
+                why=serial_grade(why),
+                theme_size=len(corpus.members[row["theme"]]) if "theme" in row else None,
+                has_story=payload is not None, first_row=first_row, has_text=bool(representative.get("content")), pointer=pointer,
                 has_books=bool(groups), has_classical=bool(cases or critics), gold_cases=bool(cases),
             )
             if single:
@@ -239,7 +264,7 @@ class Pages:
                 "fulltext": {"representative": representative, "book": representative_book,
                              "machine": machine_text, "human": human},
                 "books": groups, "classical": {"cases": cases, "critics": critics},
-                "glance": glance["sentences"], "grade": serial_grade(why),
+                "glance": glance["more"], "grade": serial_grade(why),
                 "specialists": specialist,
             })
             if row["status"] == "ok":
@@ -250,13 +275,14 @@ class Pages:
             return
         folder = self.page(
             f"reports/{gid}", "report.html", title, report=row, opening=opening, title_en=title_en,
-            title_head=title_head, title_rest=title_rest, has_story=payload is not None,
+            title_head=title_head, title_rest=title_rest, has_story=payload is not None, first_row=first_row,
             title_model=(machine_title or {}).get("model") if "theme" in row else None,
-            title_source="human" if human and human.get("title") else ("machine" if machine_title else None),
-            human=human, machine_text=machine_text, representative=representative,
+            title_source="machine" if machine_title else ("human" if human and human.get("title") else None),
+            human=human, machine_text=machine_text, representative=representative, pointer=pointer,
             representative_book=representative_book, head=head, glance=glance,
             outline=outline, why=why, groups=groups, spec=specialist,
-            gold_cases=cases, critics=critics,
+            gold_cases=cases, critics=critics, summary_ref=summary_ref,
+            theme_size=len(corpus.members[row["theme"]]) if "theme" in row else None,
             thresholds=[(k, vocab.threshold(k)) for k in corpus.scale.thresholds],
             chain_books=sorted({c["book_id"] for c in chains}, key=lambda b: (b not in view.MAJOR, view.MAJOR.index(b) if b in view.MAJOR else b)),
             number_class=vocab.number_class(row.get("number_class")))
@@ -346,12 +372,12 @@ class Pages:
             row = catalog[gid]
             grade = row["rule_v2_ibn_hajar"]
             terms = view.grade_terms(grade, row["code_v2_ibn_hajar"]) if grade else None
-            return {"gid": gid, "title": row["title_en"], "opening": row["opening"], "k": row["kappa_all"],
+            return {"gid": gid, "title": short_title(row["title_en"]), "opening": row["opening"], "k": row["kappa_all"],
                     "chains": row["n_chains"], "grade": terms[0] if terms else None,
                     "cls": (vocab.number_class(row["number_class"]) or {}).get("term")}
 
         def entries(gids):
-            return [[g, catalog[g]["title_en"], (catalog[g]["opening"] or "")[:90], catalog[g]["kappa_all"],
+            return [[g, short_title(catalog[g]["title_en"]), (catalog[g]["opening"] or "")[:90], catalog[g]["kappa_all"],
                      (view.grade_terms(catalog[g]["rule_v2_ibn_hajar"], catalog[g]["code_v2_ibn_hajar"])[0]
                       if catalog[g]["rule_v2_ibn_hajar"] else None)] for g in gids]
 
@@ -434,19 +460,9 @@ class Pages:
                   generations=g["generations"], tiers=g["tadlis_tiers"])
 
     def corpus_pages(self, corpus, catalog, reports_dir, figures_dir, downloadable):
-        example = next((c for c in corpus.cases if c["id"] == "innama-al-amal" and c["group_id"] in catalog), None)
-        walk = None
-        if example:
-            row = catalog[example["group_id"]]
-            names = view.Names(corpus, corpus.routes())
-            line = (example.get("expect", {}).get("cut_vertices_eq") or {}).get("all") or []
-            kept = re.search(r"\((\d+)\)", example["scoped"].get("scope chains (kept)", ""))
-            walk = {"row": row, "line": [names.html(n) for n in line], "last": names.html(line[-1]) if line else None,
-                    "kept": int(kept[1]) if kept else None,
-                    "last_died": names.died(line[-1]) if line else None, "case": example,
-                    "grade": view.grade_html(row["rule_v2_ibn_hajar"], row["code_v2_ibn_hajar"])}
-        from itibar.site.questions import QUESTIONS
-        self.page("", "home.html", questions=QUESTIONS, title="How hadith reached the books", walk=walk,
+        from itibar.site.questions import QUESTIONS, PLAIN
+        self.page("", "home.html", questions=QUESTIONS, plain=PLAIN, title="How hadith reached the books",
+                  example=self.example,
                   themes=len(getattr(corpus, "themes", {})),
                   chained_themes=corpus.con.sql("SELECT count(*) FROM records WHERE n_chains>0").fetchall()[0][0],
                   total=len(catalog), chained=sum(r["status"] == "ok" for r in catalog.values()))

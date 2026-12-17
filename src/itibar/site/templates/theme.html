@@ -1,22 +1,32 @@
 {% extends 'base.html' %}
-{% from 'components.html' import reference %}
+{% from 'components.html' import reference, t, mt_label with context %}
 {% block head %}<script type=module src="{{ root }}assets/evidence.js"></script>{% endblock %}
 {% block content %}
+{% set lead = rows[0] if rows else {} %}
+{% set k, kt, unplaced = theme.kappa_all or 0, theme.kappa_thiqa_up or 0, theme.unplaced or 0 %}
 <article class="report" id="theme-list" data-dataset-page=report data-group="{{ theme.group_id }}">
 <header class="report-head">
 <p class="crumb"><a href="{{ root }}search/">Search sayings</a> / Theme {{ theme.group_id }}</p>
-<h1>{{ rows|length }} sayings in this theme</h1>
-<p>By wording each saying has its own chains. The theme combines them by meaning.</p>
-<p>{{ theme.kappa_all or 0 }} independent lines in meaning, {{ theme.kappa_thiqa_up or 0 }} with trustworthy narrators only. {{ theme.unplaced }} chains could not be placed in a saying.</p>
-{% if theme.number_class %}<p>Number class in meaning · {{ theme.number_class|replace('_', ' ') }}</p>{% endif %}
-{% if theme.matn_no_group is not none %}<p>Source grade code for the theme · {{ theme.matn_no_group }}</p>{% endif %}
+<p class="label">A theme{% if rows %}: {{ rows|length }} {{ 'saying' if rows|length == 1 else 'sayings' }} with the same meaning{% endif %}</p>
+<h1 class="title-en">{{ title }}</h1>
+{% if lead.title_en %}<p class="opening" lang="ar" dir="rtl">{{ lead.opening|truncate(180) }}</p>{% if lead.title_mt %}<div class="provenance">{{ mt_label() }}</div>{% endif %}{% endif %}
+<p class="lede">A saying is one wording, with its own {{ t('chain', 'chains') }} of narrators. A theme gathers the sayings that say the same thing in different words. The title above is the English of the most widely recorded wording; each wording is listed below.</p>
+<p>{% if rows|length > 1 %}Counting the chains of all {{ rows|length }} sayings together{% else %}Counting all its chains{% endif %}, the theme has {{ k }} {{ t('independent-lines', 'independent line' if k == 1 else 'independent lines') }} (separate paths that share no narrator), {{ kt }} with trustworthy narrators only.{% if unplaced %} {{ number(unplaced) }} of its {{ 'chain' if unplaced == 1 else 'chains' }} could not be matched to one wording, so {{ 'it is' if unplaced == 1 else 'they are' }} counted here but not under any saying.{% endif %}</p>
 </header>
-<ol class="report-list">
+<ol class="report-list theme-sayings">
 {% for row in rows %}
-<li><h2 lang="ar" dir="rtl"><a href="{{ root }}reports/{{ row.group_id }}/">{{ row.opening }}</a></h2>
-{% if row.summary_ref %}<p>{{ reference(*row.summary_ref) }}</p>{% endif %}
-<p>{{ row.n_chains }} chains · {{ row.kappa_all or 0 }} independent lines in wording</p>
-<p dir="auto">{{ companions[row.group_id]|join('، ') or 'No companion identified' }}</p></li>
+{% set n, kl = row.n_chains or 0, row.kappa_all or 0 %}
+<li><h2 class="saying-title"><a href="{{ root }}reports/{{ row.group_id }}/">{% if row.title_en %}{{ heads[row.group_id][0] }}{% if heads[row.group_id][1] %}…{% endif %}{% else %}<span lang="ar" dir="rtl">{{ row.opening }}</span>{% endif %}</a></h2>
+{% if row.title_en %}<p class="ar" lang="ar" dir="rtl">{{ row.opening|truncate(160) }}</p>{% endif %}
+<p class="meta">{{ number(n) }} {{ 'chain' if n == 1 else 'chains' }} · {{ kl }} independent {{ 'line' if kl == 1 else 'lines' }}{% set cs = companions[row.group_id] %}{% if cs %} · from {{ cs[:3]|join(', ') }}{% if cs|length > 3 %} and {{ cs|length - 3 }} more{% endif %}{% else %} · no companion identified{% endif %}{% if row.summary_ref %} · {{ reference(*row.summary_ref) }}{% endif %}</p></li>
 {% endfor %}
-</ol>{% if show_findings %}<!--sections-->{% endif %}</article>
+</ol>
+{% if theme.number_class or theme.matn_no_group is not none %}
+<section class="page-section theme-classical">
+<h2>How the classical terms describe the theme</h2>
+{% if number_class %}<p>By the number of its independent lines, the classical {{ t('number-class', 'count of lines') }} calls the theme {{ t(number_class.glossary, number_class.term) }} ({{ number_class.gloss }}).</p>{% endif %}
+{% if grade_code %}<p>The source dataset’s editors grade the theme as a whole {{ grade_code.term }} ({{ grade_code.gloss }}). This is their grade, not a verdict of this site.</p>{% endif %}
+</section>
+{% endif %}
+{% if show_findings %}<!--sections-->{% endif %}</article>
 {% endblock %}

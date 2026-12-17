@@ -1,46 +1,53 @@
 {% extends 'base.html' %}
 {% from 'components.html' import lookup, t with context %}
-{% block description %}<meta name="description" content="How each hadith reached the books, chain by chain: every chain of transmission drawn and explained, with the evidence behind every number.">{% endblock %}
+{% block description %}<meta name="description" content="How each hadith reached the books: every recorded chain of narrators drawn, explained and set beside what the classical scholars wrote.">{% endblock %}
+{% block head %}{% if example %}<script type=module src="{{ root }}assets/home.js"></script>{% endif %}{% endblock %}
 {% block content %}
 <section class="hero">
   <h1>How each hadith reached the books</h1>
-  <p>Find a saying and follow its chains through the books. See which lines share a narrator and how the wording varies.</p>
-  <p class=quiet>{{ number(total) }} sayings by wording{% if themes %} in {{ number(themes) }} themes by meaning{% endif %}. {{ number(chained) }} sayings{% if themes %} and {{ number(chained_themes) }} themes{% endif %} have recorded chains.</p>
+  <p>A hadith is a report of something the Prophet Muhammad said or did, passed from teacher to student until it reached the books we have. itibar draws every recorded chain of narrators and sets it beside what the classical scholars wrote, without judging whether a saying is authentic.</p>
   {{ lookup(root, 'home-query', large=true) }}
+  <p class=quiet>It covers {{ number(total) }} sayings. A saying here is one wording{% if themes %}; sayings that mean the same thing in different words are gathered into {{ number(themes) }} themes{% endif %}. {{ number(chained) }} of the sayings have a recorded chain of narrators.</p>
 </section>
 
-{% if show_findings %}
-<section class=page-section id=findings>
-  <h2><a href="{{ root }}findings/">What we found</a></h2>
-  <ol class=questions>{% for slug, question, pages in questions %}<li><a href="{{ root }}findings/#{{ slug }}">{{ question }}</a></li>{% endfor %}</ol>
-  <!--report-link-->
+{% if example %}
+<section class="page-section" id="example">
+  <h2>One saying, traced</h2>
+  <p class="lede">“Actions are judged by intentions” is the classical scholars’ textbook example of a saying carried, at its start, by a single line of narrators. Here is how it reached the books.</p>
+  <div class="glance-text">{% for s in example.sentences %}<p>{{ s }}</p>{% endfor %}</div>
+  <div class="tree home-tree" data-story data-home-story data-key="{{ example.key }}" data-url="{{ example.url }}">
+    <p class="lede">Each row is a {{ t('generation', 'generation') }} of narrators, from the Prophet at the top to the books at the bottom. Each name passed the saying to the names below it.</p>
+    <div class="story" data-story-canvas><p class="quiet loading">Drawing the tree…</p></div>
+  </div>
+  <p><a class="button primary" href="{{ root }}reports/{{ example.url }}/">Open this saying: its text, every chain and its grade</a></p>
 </section>
 {% endif %}
-{% if walk %}
-<section class="page-section" id="example">
-  <h2>One report in sixty seconds</h2>
-  <p class="lede">“Actions are only by intentions” opens the Ṣaḥīḥ of al-Bukhārī. Here is what its page tells you.</p>
-  <ol class="walk">
-    <li><div><h3>{{ number(walk.row.n_chains) }} chains carry this wording</h3><p>The dataset holds {{ number(walk.row.n_chains) }} {{ t('chain', 'chains') }} for it in {{ number(walk.row.n_books) }} books, from al-Bukhārī and Muslim to late collections.</p></div></li>
-    <li><div><h3>Through one man in each early generation</h3>
-      <ul class="mini-chain"><li>the Prophet</li>{% for name in walk.line %}<li>{{ name }}</li>{% endfor %}<li class="fan">his students, and theirs</li></ul>
-      <p>{% if walk.kept %}{{ number(walk.kept) }} of its chains run{% else %}Its chains run{% endif %} through these four, one after another: a {{ t('gharib', 'gharīb') }} report, as Ibn Ḥajar describes it. It spreads only after {{ walk.last }}{% if walk.last_died %}, {{ walk.last_died }}{% endif %}.</p></div></li>
-    <li><div><h3>A few other lines</h3><p>Chains through three other companions also reach the books. Counted together, {{ walk.row.kappa_all }} {{ t('independent-lines', 'independent lines') }} share no narrator; keeping only narrators rated trustworthy, {{ walk.row.kappa_thiqa_up }} {{ 'remains' if walk.row.kappa_thiqa_up == 1 else 'remain' }}.</p></div></li>
-    <li><div><h3>What the dataset records</h3><p>Compare the recorded grades and narrator ratings alongside the chains. They do not settle whether the saying is authentic.</p></div></li>
-    <li><div><h3>Check the chains</h3><p>Open the evidence to see the recorded chains behind the count.</p>
-      <p><a class="button primary" href="{{ root }}reports/{{ walk.row.group_id }}/">Open the saying</a></p></div></li>
-  </ol>
+
+{% if show_findings and plain %}
+<section class=page-section id=findings>
+  <h2>What we found</h2>
+  <p class="lede">Four questions. Each answer gives the number behind it, then what that number cannot show.</p>
+  {% for id, question, pages in questions %}
+  <div class="answer">
+    <h3><a href="{{ root }}findings/#{{ id }}">{{ question }}</a></h3>
+    <p>{{ plain[id].answer }}</p>
+    {% if plain[id].note %}<p class="note">{{ plain[id].note }}</p>{% endif %}
+    <p class="limit"><strong>What it cannot show.</strong> {{ plain[id].limit }}</p>
+  </div>
+  {% endfor %}
+  <p><a href="{{ root }}findings/">Every finding, with the evidence behind it</a></p>
+  <!--report-link-->
 </section>
 {% endif %}
 
 <section class="page-section" id="explore">
   <h2>Explore</h2>
   <div class="entry-points">
-    <a href="{{ root }}browse/#famous"><h3>Famous sayings</h3><p>The classical examples: the single lines and the mass-transmitted.</p></a>
-    <a href="{{ root }}browse/#topics"><h3>By topic</h3><p>Faith, prayer, trade, the end of days — the dataset’s subject index.</p></a>
-    <a href="{{ root }}browse/#collections"><h3>By collection</h3><p>Al-Bukhārī, Muslim, the Sunan and the Musnads.</p></a>
-    <a href="{{ root }}browse/#narrators"><h3>By narrator</h3><p>The men and women from whom reports spread.</p></a>
-    <a href="{{ root }}glossary/"><h3>Glossary</h3><p>The terms used here, in plain English.</p></a>
+    <a href="{{ root }}browse/#famous"><h3>Famous sayings</h3><p>The classical examples, from sayings carried by one line to those carried by very many.</p></a>
+    <a href="{{ root }}browse/#topics"><h3>By topic</h3><p>Faith, prayer, trade, the end of days.</p></a>
+    <a href="{{ root }}browse/#collections"><h3>By book</h3><p>Al-Bukhārī, Muslim, the Sunan, the Musnads and later collections.</p></a>
+    <a href="{{ root }}browse/#narrators"><h3>By narrator</h3><p>The men and women from whom sayings spread.</p></a>
+    <a href="{{ root }}glossary/"><h3>Glossary</h3><p>Every term on the site, in plain English.</p></a>
     <a href="{{ root }}method/"><h3>Method and data</h3><p>How the numbers are computed, and the files to check them.</p></a>
   </div>
 </section>
