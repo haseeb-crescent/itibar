@@ -46,3 +46,779 @@ cases:
 
       Whether the saying goes back beyond Hishām is a question these methods cannot settle. The sections below give
       the evidence for each step.
+  fitr:
+    facts:
+      - "Ömer Faruk Akpınar, G.H.A. Juynboll’ün Nâfi’ Hakkındaki İddialarına H. Motzki’nin Verdiği Yanıtın Değerlendirilmesi, Marife 13.3 (2013)"
+      - "Bilal Ahmad Qureshi, Isnād cum Matn Analysis of Zakāt al-Fiṭr Traditions: An Analysis of Harald Motzki’s Method. Hamdard Islamicus 44.4 (2021)"
+      - "Abdul Hakim Wahid, The Authenticity of Hadith Narrated by Nafi’ the Mawla of Ibn ‘Umar. ICQHS 2017, ASSEHR 137 (2018)"
+      - "Their 250 distinct chains give"
+      - "r7863 · chains 246 · pupils 21"
+      - "r6659 · chains 84 · pupils 17"
+      - "r5421 · chains 58 · pupils 14"
+      - "r746 · chains 23 · pupils 6"
+      - "r6641 · chains 13 · pupils 6"
+      - "Earliest book bound **179 AH** · موطأ مالك رواية يحيى الليثي"
+    text: |
+      Ibn ʿUmar reports that the Prophet made the alms at the end of Ramadan a duty and set the amount to
+      give.
+
+      **What the studies argue.** Three studies look at the saying as told by Nāfiʿ, the freed slave of Ibn
+      ʿUmar. Ömer Faruk Akpınar (2013) weighs Harald Motzki's reply to G.H.A. Juynboll's claims about Nāfiʿ
+      and follows Motzki: several of Nāfiʿ's students give different wordings with overlapping content, which
+      supports crediting the saying to Nāfiʿ. Abdul Hakim Wahid (2018) also finds it spreading from Nāfiʿ.
+      Bilal Ahmad Qureshi (2021) questions parts of Motzki's method, such as the idea that a more detailed
+      wording must be later.
+
+      **What the chains show.** itibar finds 250 chains, and Nāfiʿ is on 246 of them with 21 students. His
+      students Mālik (84 chains, 17 students), ʿUbayd Allāh b. ʿUmar (58, 14), Ayyūb (23, 6) and al-Layth b.
+      Saʿd (13, 6) each passed it on widely. On every narrator it can test, itibar agrees with the studies.
+
+      **What this cannot settle.** The original wording, which Akpınar says cannot be fixed, and whether a
+      longer wording is a later one: itibar has no test for either. The oldest book that has the saying is
+      Mālik's *Muwaṭṭaʾ* (179 AH).
+  tah:
+    facts:
+      - "Mustafa Aydın, Tahiyyat Duası ile İlgili Rivâyetlerin İsnad ve Metin Tahlili. Turkish Academic Research Review - Türk Akademik Araştırmalar Dergisi 8 (1), 207–230 (2023)"
+      - "The author reports no substantial semantic disagreement among the four recensions"
+      - "Their 640 distinct chains give"
+      - "as the leading branching narrator (302 chains)"
+      - "the study describes ten isnads for Abu Wail’s Ibn Masʿud narration"
+    text: |
+      This is the greeting recited in prayer, the taḥiyyāt, in the form taught by Ibn Masʿūd. Mustafa Aydın
+      (2023) compares four forms of it, finds no real difference in meaning between them and judges Ibn
+      Masʿūd's the strongest. Both are judgements about the texts, which itibar has no test for, so there is
+      little here to compare: itibar can only add that 302 of the 640 chains it finds go through Ibn Masʿūd's
+      student Abū Wāʾil, where the study looked at ten.
+  five:
+    facts:
+      - "Abdulhakim Ay, “Beş Şey Fıtrattandır” Hadisinin İsnâd ve Metin Açısından Analizi, HADITH 9 (2022)"
+      - "| أبو هريرة الدوسي (r4396) | 114 |"
+      - "r7272 · chains 94 · pupils 8"
+      - "(r3443) | 38 | 13 | 219 |"
+      - "5/80 texts contain the marker"
+      - "The source index classifies every record in group 516 as raised."
+      - "Earliest book bound **154 AH** · الجامع لمعمر بن راشد"
+    text: |
+      In this saying the Prophet names five practices that belong to natural human disposition, among them
+      trimming the moustache.
+
+      **What the study argues.** Abdulhakim Ay (2022) finds that for its first three generations, from Abū
+      Hurayra through Saʿīd b. al-Musayyab to al-Zuhrī, the saying went through one narrator at a time, and
+      spread widely only after al-Zuhrī. He separates two wordings, one of which names the toothstick in place
+      of trimming the moustache, and compares versions that stop at Abū Hurayra with versions that give the
+      words to the Prophet.
+
+      **What the chains show.** All 114 chains itibar finds begin with Abū Hurayra. The saying spreads most
+      from al-Zuhrī, on 94 of them with 8 students, which agrees with the study; Sufyān b. ʿUyayna carries the
+      largest of his student lines, with 38 chains. The toothstick wording is in 5 of the 80 texts itibar
+      read.
+
+      **What this cannot settle.** Whether the saying began as Abū Hurayra's own words: every version itibar
+      holds gives it to the Prophet, so there is nothing to compare. The oldest book that has it is Maʿmar b.
+      Rāshid's *Jāmiʿ* (154 AH).
+  see:
+    facts:
+      - "Ali Fuat Futsi, “Hz. Peygamber’in ‘Arkamdan da Görüyorum’ İfadesinin Yer Aldığı Rivayetler (Kütüb-i Sitte Öncesi Kaynaklar Özelinde Bir İsnad-Metin Analizi),” Düzce İlahiyat Dergisi 9/1 (2025)"
+      - "The study limits its transmission analysis to five works predating the six canonical collections."
+      - "64/64 texts contain the marker"
+    text: |
+      In this saying the Prophet tells his followers to straighten their rows in prayer, adding that he sees
+      them even behind his back. Ali Fuat Futsi (2025) compares the versions in five books older than the six
+      best-known collections and concludes that their differences in wording do not change the shared meaning;
+      that is a judgement about the texts and names no narrator, so there is little for itibar to compare,
+      beyond finding the words about seeing behind his back in all 64 texts it read.
+  dye:
+    facts:
+      - "Ahmed El Shamsy, The Curious Case of Early Muslim Hair Dyeing. In P. M. Sijpesteijn and C. Adang, eds., Islam at 250. Studies in Memory of G.H.A. Juynboll, Brill, 2020"
+      - "Their 75 distinct chains give"
+      - "as the leading branching narrator (56 chains)"
+      - "r5594 · chains 54 · pupils 2"
+      - "r4903 · chains 13 · pupils 3"
+      - "Filtering removes 53 distinct chains (dates 7, critic 50, borrowed 0, overlaps counted once). The remaining 22 give"
+      - "agree r5594 · chains 3 · pupils 2"
+      - "Earliest book bound **230 AH** · الطبقات الكبرى لابن سعد"
+    text: |
+      In this saying the Prophet tells his followers to change the colour of their grey hair and not to
+      imitate the Jews.
+
+      **What the study argues.** Ahmed El Shamsy (2020) traces the saying to two narrators of the generation
+      after the companions, ʿUrwa b. al-Zubayr and Abū Salama b. ʿAbd al-Raḥmān, each of whom passed it to
+      more than one student.
+
+      **What the chains show.** itibar finds 75 chains. ʿUrwa is on 54 of them with 2 students, and Abū Salama
+      on 13 with 3, both as the study says. The saying spreads most from ʿUrwa's son Hishām, on 56 chains. But
+      the classical critics rejected 50 of the chains, and once those and a few others are set aside only 22
+      remain: ʿUrwa is then on just 3, and the widest spread moves to Abū Salama.
+
+      **What this cannot settle.** Whether the critics were right about the chains they rejected: itibar
+      reports their judgement and does not make its own. The oldest book that has the saying is Ibn Saʿd's
+      *Ṭabaqāt* (230 AH).
+  fly:
+    facts:
+      - "Abdul Mufid, Abdul Sattar and Idris Ahmad Rifai, Track Dating Hadith Fly Wings: A Study of Harald Motzki’s Isnad-cum-Matn Method and Science, Esensia 24.1 (2023)"
+      - "Earliest book bound 180 AH vs 100–125 AH"
+      - "Their 68 distinct chains give"
+      - "as the leading branching narrator (18 chains)"
+      - "r5462 · chains 12 · pupils 4"
+      - "r3574 · chains 4 · pupils 2"
+      - "r1012 · chains 3 · pupils 3"
+      - "Earliest book bound **180 AH** · حديث إسماعيل بن جعفر"
+    text: |
+      In this saying the Prophet says that if a fly falls into a drink it should be dipped in fully, because
+      one of its wings carries disease and the other its cure.
+
+      **What the study argues.** Abdul Mufid, Abdul Sattar and Idris Ahmad Rifai (2023), following Harald
+      Motzki's method, trace the versions they collected to ʿUtba b. Muslim. Two of his students, Sulaymān b.
+      Bilāl and Ismāʿīl b. Jaʿfar, each passed it to more than one person, and they date its spread to the
+      first quarter of the second Islamic century (100–125 AH).
+
+      **What the chains show.** itibar finds 68 chains. ʿUtba is on 12 of them with 4 students, and the lines
+      through Sulaymān (4 chains, 2 students) and Ismāʿīl (3 chains, 3 students) match the study. But across
+      all the chains the saying spreads most from another narrator, Ibn ʿAjlān, on 18. The oldest book that
+      has it, the collection of Ismāʿīl b. Jaʿfar's ḥadīth (180 AH), fits the study's date but cannot confirm
+      it.
+
+      **What this cannot settle.** Why the widest spread is at Ibn ʿAjlān rather than ʿUtba, and when the
+      saying first spread: a count of chains shows where a saying spread widest, not when or from whom it
+      began.
+  trip:
+    facts:
+      - "Goldziher’s claim that the three-mosque report was politically fabricated through al-Zuhrī"
+      - "M. J. Kister, Sanctity Joint and Divided. On Holy Places in the Islamic Tradition. Jerusalem Studies in Arabic and Islam 20 (1996)"
+      - "M. J. Kister, “You Shall Only Set Out for Three Mosques”. A Study of an Early Tradition. Le Muséon 82 (1969)"
+      - "Hüseyin Kandemir, An Examination of the Hadith of Shadd al-Rihāl with Respect to Isnād and Matn: Historical and Modern Perspectives. Batman Akademi Dergisi 9.2 (2025)"
+      - "Survey of fifty reports across ten transmission routes from early hadith collections, representing seven Companions"
+      - "Their 214 distinct chains give"
+      - "as the leading branching narrator (79 chains)"
+      - "(r3260) | 74 | | أبو هريرة الدوسي (r4396) | 51 | | بصرة بن أبي بصرة الغفاري (r1916) | 34 | | عبد الله بن عمرو السهمي (r4980) | 14 |"
+      - "absent r4980 · chains 0 · pupils 0"
+      - "Earliest book bound **179 AH** · موطأ مالك رواية يحيى الليثي"
+    text: |
+      In this saying the Prophet says that journeys should be made only to three mosques: the Sacred Mosque in
+      Mecca, his own mosque in Medina, and the mosque in Jerusalem.
+
+      **What the studies argue.** M. J. Kister (1969, 1996) calls it a very early saying that won general
+      acceptance only after a struggle early in the second Islamic century, and sees the limit to three
+      mosques as a later extension of an older recommendation centred on Mecca and Medina. Hüseyin Kandemir
+      (2025) surveys fifty reports along ten routes from seven companions, the largest from Abū Saʿīd
+      al-Khudrī and the next from Abū Hurayra.
+
+      **What the chains show.** itibar finds 214 chains, which begin with several companions: 74 with Abū
+      Saʿīd, 51 with Abū Hurayra, 34 with Baṣra b. Abī Baṣra and fewer with others. The saying spreads most
+      from Qazaʿa b. Yaḥyā, on 79 chains. The route Kandemir gives to ʿAbd Allāh b. ʿAmr has 14 chains, but
+      none remain once itibar sets aside chains that fail its date check or that the classical critics
+      rejected.
+
+      **What this cannot settle.** When the saying won acceptance, and Goldziher's old claim, reported by
+      Kandemir, that it was made up for political ends: counting chains cannot answer either. The oldest book
+      that has it is Mālik's *Muwaṭṭaʾ* (179 AH).
+  adul:
+    facts:
+      - "Pavel Pavlovitch, “Early Development of the Tradition of the Self-Confessed Adulterer in Islam. An Isnād and Matn Analysis,” Al-Qanṭara 31.2 (2010)"
+      - "Mohammad Said Alrahawan, “Brevity in Ḥadīth Texts: Dating of Short and Long Versions of Ḥadīth based on Lapidation,” Australian Journal of Islamic Studies 5.1 (2020)"
+      - "Earliest book bound 179 AH vs 101–125 AH"
+      - "Muḥammad ibn ʿAmr as the common source for the long report through five students"
+      - "Their 378 distinct chains give"
+      - "r7272 · chains 99 · pupils 10"
+      - "r7225 · chains 14 · pupils 5"
+      - "0/291 texts contain the marker"
+      - "Earliest book bound **179 AH** · موطأ مالك رواية يحيى الليثي"
+    text: |
+      This is the story of a man who confessed to the Prophet that he had committed adultery, and was stoned.
+      Many versions name him as Māʿiz.
+
+      **What the studies argue.** Pavel Pavlovitch (2010) finds the earliest version circulating with al-Zuhrī
+      in the first quarter of the second Islamic century (101–125 AH), as an unnamed man's confession. He
+      credits the later conditions, on sanity, marriage and the number of confessions, to ʿAbd al-Razzāq.
+      Mohammad Said Alrahawan (2020) traces a long version, from Abū Hurayra, to Muḥammad b. ʿAmr, who passed
+      it to five students, and argues that some short versions were cut down from the full story.
+
+      **What the chains show.** itibar finds 378 chains. The story spreads most from al-Zuhrī, on 99 chains
+      with 10 students, which agrees with Pavlovitch. Muḥammad b. ʿAmr is on 14 chains with 5 students, as
+      Alrahawan says, but he is not the main point of spread over the whole set. The oldest book that has the
+      story is Mālik's *Muwaṭṭaʾ* (179 AH), which fits Pavlovitch's earlier date but cannot confirm it.
+
+      **What this cannot settle.** itibar's search found ʿAbd al-Razzāq's added conditions in none of the 291
+      texts it read, but a search for set words can miss them, so this does not decide the point. Nor can
+      counting chains say which version came first.
+  riba:
+    facts:
+      - "Arif Budiman, Fathul Mu’in, and Qurrota A’yun, “Dating of Hadith About Riba; The Reflection Theory of Isnad Cum Matn Analyzed by Harald Motzki,” Takwil: Journal of Quran and Hadith Studies 1, no. 1 (2022)"
+      - "Of 28 candidate versions, 4 carry the selected report. Their 5 distinct chains give"
+      - "r7430 · chains 5 · pupils 2"
+    text: |
+      This saying says that usury has seventy-three doors. Arif Budiman, Fathul Mu'in and Qurrota A'yun (2022)
+      trace it to the companion Ibn Masʿūd and name three of his students as points where it spread; itibar
+      has only 5 chains for this wording, which agree that one of them, Masrūq, passed it to 2 students, and
+      are too few to test the rest or to say where the saying began.
+  rule:
+    facts:
+      - "Maʿṣūma Rayyān and Muḥammad Kāẓim Raḥmān Sitāyesh, Tārīkhguzārī-yi ḥadīth-i “lan yaflaḥ qawm wallaw amrahum imraʾatan” bar asās-i ravish-i taḥlīl-i matn va asnād, ʿUlūm-i Ḥadīth 20 (75) (2015)"
+      - "Their 23 distinct chains give"
+      - "as the leading branching narrator (17 chains)"
+      - "r7929 · chains 23 · pupils 3 · Companion position"
+      - "Earliest book bound **200 AH** · تفسير يحيى بن سلام"
+      - "Earliest book bound 200 AH vs 50–100 AH"
+    text: |
+      This saying holds that a people who give their affairs to a woman will not prosper.
+
+      **What the study argues.** Maʿṣūma Rayyān and Muḥammad Kāẓim Raḥmān Sitāyesh (2015) trace it to the
+      companion Abū Bakra and argue that it spread in Basra. They tie it to his reason for staying out of the
+      Battle of the Camel, and tentatively date it to the second half of the first Islamic century, when he
+      was justifying that choice.
+
+      **What the chains show.** itibar reads the 23 chains that begin with Abū Bakra. The saying spreads at
+      al-Ḥasan al-Baṣrī, who is on 17 of them, and the three students who carry most of those, ʿAwf, Ḥumayd
+      and Mubārak, are all recorded as living in Basra. That fits the study's Basran picture. Abū Bakra passed
+      the saying to 3 students, but a claim about a companion is outside what itibar measures.
+
+      **What this cannot settle.** The oldest book that has it, Yaḥyā b. Sallām's commentary on the Quran,
+      dates from 200 AH. That shows the saying existed by then, not when it was first told (the study proposes
+      50–100 AH). Nothing in the chains can test the link to the Battle of the Camel.
+  ubada:
+    facts:
+      - "Pavel Pavlovitch, The ʿUbāda b. al-Ṣāmit Tradition at the Crossroads of Methodology. Journal of Arabic and Islamic Studies 11 (2011)"
+      - "Likely circulated an early short exegetical report concerning Qurʾan 4:15, not the dual-penalty maxim."
+      - "By the early third century AH, expanded revelation versions and the penalty tradition had been combined and attributed back to earlier transmitters."
+      - "Their 123 distinct chains give"
+      - "as the leading branching narrator (117 chains)"
+      - "(r6458) | 65 | 7 | 211 |"
+      - "r3795 · chains 25 · pupils 9"
+      - "Earliest book bound **204 AH** · اختلاف الحديث للشافعي"
+    text: |
+      In this saying, told by the companion ʿUbāda b. al-Ṣāmit, the Prophet says that God has now "made a way"
+      for those guilty of unlawful sex, and sets two penalties: a hundred lashes and a year's exile for the
+      unmarried, a hundred lashes and stoning for the married.
+
+      **What the study argues.** Pavel Pavlovitch (2011) argues that the saying joins two pieces that began
+      apart: the rule on the two penalties, and an account of a revelation that frames it. He suggests that
+      al-Ḥasan al-Baṣrī passed on only a short comment on a verse of the Quran (Q 4:15), not the rule itself,
+      and that Shuʿba b. al-Ḥajjāj was the first to spread the rule.
+
+      **What the chains show.** itibar finds 123 chains, and al-Ḥasan is on 117 of them, so by count he is
+      where the saying spreads, with his student Qatāda on 65. Shuʿba is on 25 chains with 9 students: a real
+      point of spread, but not the main one.
+
+      **What this cannot settle.** Counting cannot decide this disagreement. Pavlovitch argues that by the
+      early third Islamic century the full saying had been credited back to earlier narrators, and a count
+      takes the chains as they stand. The oldest book that has the saying is al-Shāfiʿī's *Ikhtilāf al-ḥadīth*
+      (204 AH).
+  kal:
+    facts:
+      - "Pavel Pavlovitch, “Some Sunni Ḥadīth on the Qurʾānic Term Kalāla: An Attempt at Historical Reconstruction,” Islamic Law and Society 19 (2012)"
+      - "Jens Scheiner, Isnād-cum-matn Analysis and Kalāla: Some Critical Reflections. Journal of the American Oriental Society 139.2 (2019)"
+      - "initially associated with Q 4:12 and later transferred to Q 4:176"
+      - "Their 57 distinct chains give"
+      - "as the leading branching narrator (26 chains)"
+      - "(r3281) | 11 | 5 | 241 |"
+      - "r1003 · chains 6 · pupils 3"
+      - "34/46 texts contain the marker"
+      - "Earliest book bound **179 AH** · موطأ مالك برواية أبي مصعب الزهري"
+    text: |
+      This saying is about kalāla, a word in the Quran's verses on inheritance. In it the Prophet tells
+      someone who asked about kalāla that the "summer verse" is enough.
+
+      **What the studies argue.** Pavel Pavlovitch (2012) finds the advice to look to the summer verse to be
+      the stable core, with the setting of a sermon added later. He treats Ibn ʿUlayya as a point where a
+      question-and-answer form spread. He credits the saying to Ibn Abī ʿArūba only tentatively, and to his
+      teacher Qatāda with even less certainty. Jens Scheiner (2019), reviewing the work, reports Pavlovitch's
+      view that "the summer verse" first meant Q 4:12 and later Q 4:176.
+
+      **What the chains show.** itibar finds 57 chains, and the saying spreads most from Qatāda, who is on 26
+      of them: the narrator Pavlovitch is least sure of. Ibn Abī ʿArūba is on 11 with 5 students. Ibn ʿUlayya
+      is on 6 chains with 3 students, as the study says. The summer-verse advice is in 34 of the 46 texts
+      itibar read.
+
+      **What this cannot settle.** A count of chains shows where a saying spread widest, not whether Qatāda
+      really told it, or when "the summer verse" came to mean a different verse. The oldest book that has the
+      saying is Mālik's *Muwaṭṭaʾ*, in the version of Abū Muṣʿab (179 AH).
+  ruq:
+    facts:
+      - "Aisha Geissinger, “Will You Not Teach ruqyat al-namla to This (Woman) …?” Notes on a Hadith’s Historical Uncertainties and Its Role in Translations of Muḥammad. In Petra M. Sijpesteijn and Camilla Adang, eds., Islam at 250: Studies in Memory of G.H.A. Juynboll, Brill, 2020"
+      - "Their 34 distinct chains give"
+      - "as the leading branching narrator (28 chains)"
+      - "r3436 · chains 11 · pupils 6"
+      - "r6864 · chains 13 · pupils 2"
+      - "r3891 · chains 14 · pupils 2"
+      - "r4586 · chains 13 · pupils 5"
+      - "r7272 · chains 3 · pupils 2"
+      - "Teaching the namla incantation, with and without the writing comparison"
+      - "Earliest book bound **154 AH** · الجامع لمعمر بن راشد"
+    text: |
+      In this saying the Prophet asks a woman to teach another woman the charm for the namla, the "ant-sore".
+      Some wordings add "as you taught her writing".
+
+      **What the study argues.** Aisha Geissinger (2020) sorts the chains into wordings with the incantation
+      alone and wordings that also mention writing. She names Sufyān al-Thawrī as the main point of spread for
+      the incantation-only wording, which she ties to southern Iraq, with Ibn al-Munkadir as a smaller point
+      in Medina. For the writing wording she names Ṣāliḥ b. Kaysān in Medina and two links in Syria, ʿAbd
+      al-ʿAzīz b. ʿUmar and al-Zuhrī.
+
+      **What the chains show.** itibar finds 34 chains and reads both wordings together. Ibn al-Munkadir (13
+      chains) and Ṣāliḥ b. Kaysān (14) each passed the saying to 2 students, as the study says. Both heard it
+      from Abū Bakr b. Sulaymān of Medina, who is on 28 chains and is where itibar finds it spreading most.
+      Sufyān is on 11 chains with 6 students, but over both wordings together he is not the main point. ʿAbd
+      al-ʿAzīz (13 chains) and al-Zuhrī (3) are both there.
+
+      **What this cannot settle.** Whether the incantation-only wording, counted alone, spreads from Sufyān,
+      and where each wording circulated: itibar has no test for either. The oldest book that has the saying is
+      Maʿmar b. Rāshid's *Jāmiʿ* (154 AH).
+  contagion:
+    facts:
+      - "Salih Kesgin, “(Hastalıkta) Bulaşıcılık Yoktur” Hadisinin İsnad ve Metin Açısından Tahlili, Hitit Üniversitesi İlahiyat Fakültesi Dergisi 13.26 (2014)"
+      - "Kutub al-Sittah; 29 routes attributed to six Companions"
+      - "Their 434 distinct chains give"
+      - "as the leading branching narrator (109 chains)"
+      - "(r8621) | 45 | 2 | 197 |"
+      - "313/317 texts contain the marker"
+      - "Raw difference of +405 chains against the paper’s 29 paths."
+      - "Earliest book bound **154 AH** · الجامع لمعمر بن راشد"
+    text: |
+      In this saying the Prophet says that there is no contagion. Some versions add clauses about bad omens.
+
+      **What the study argues.** Salih Kesgin (2014) studies 29 paths from six companions in the six
+      best-known collections. He compares how the wording varies, asks whether a clause about omens was added
+      on the lines through Yūnus b. Yazīd, and concludes that the saying denies contagion as a force of its
+      own, while allowing that disease passes between people by God's will.
+
+      **What the chains show.** Searching all the books it holds, itibar finds 434 chains, far more than the
+      study's 29; the two sets have not been matched one by one. The saying spreads most from al-Zuhrī, on 109
+      chains, and his student Yūnus b. Yazīd is on 45 of them. "No contagion" itself is in 313 of the 317
+      texts itibar read.
+
+      **What this cannot settle.** What the saying means, and whether the omen clause was added on Yūnus's
+      line: itibar has no test for either. The oldest book that has it is Maʿmar b. Rāshid's *Jāmiʿ* (154 AH).
+  cry:
+    facts:
+      - "G.H.A. Juynboll, The man kadhaba tradition and the prohibition of lamenting the dead. An investigation into the concept of mutawātir. Muslim Tradition, CUP, 1983"
+      - "Ayşe Yasemin Saitoğulları, Hz. Aişe’nin itirazı bağlamında ölünün arkasından ağlamayla ilgili rivayetlerin isnad-metin analizi (Yıldırım Beyazıt Üniversitesi, MA thesis, 2018)"
+      - "Their 241 distinct chains give"
+      - "as the leading branching narrator (63 chains)"
+      - "r6659 · chains 29 · pupils 10"
+      - "155/169 texts contain the marker"
+      - "Earliest book bound **179 AH** · موطأ مالك رواية يحيى الليثي"
+    text: |
+      This saying holds that the dead are punished for their family's weeping over them. In many versions
+      ʿĀʾisha objects when it is reported from Ibn ʿUmar, and gives her own account, about a Jewish woman.
+
+      **What the studies argue.** G.H.A. Juynboll (1983) finds the saying going round both on its own and
+      inside stories, with words for both weeping and wailing, and separates weeping reports from Medina from
+      wailing material mostly from Iraq. Ayşe Yasemin Saitoğulları (2018) compares the versions in detail: she
+      follows one shared line through Mālik and his student Qutayba, and sets out what each of ʿĀʾisha's
+      versions contains.
+
+      **What the chains show.** itibar finds 241 chains, and the saying spreads most from Ibn Abī Mulayka, on
+      63 of them. Mālik's line is there, with 29 chains and 10 students. The saying itself is in 155 of the
+      169 texts itibar read.
+
+      **What this cannot settle.** Where the weeping and wailing forms each came from, and how ʿĀʾisha's
+      versions relate to one another: itibar has no test for regions or for what a story contains. The oldest
+      book that has the saying is Mālik's *Muwaṭṭaʾ* (179 AH).
+  child:
+    facts:
+      - "Nejla Hacıoğlu, “Ümmü Süleym ile İlgili Bir Hadis Rivayetinin İsnad ve Metin Analizi,” Şarkiyat 13.1 (2021)"
+      - "The study identifies 18 transmission paths in hadith sources, all ultimately from Anas; ten transmit through Thabit al-Bunani, four through Ibn Sirin"
+      - "Of 70 candidate versions, 20 carry the selected report. Their 21 distinct chains give"
+      - "as the leading branching narrator (9 chains)"
+      - "r720 · chains 18 · pupils 6"
+      - "0/18 texts contain the marker"
+      - "Raw difference of +3 chains against the paper’s 18 paths. Overlap is unaligned, so the number of additional routes is unknown."
+      - "Earliest book bound **230 AH** · الطبقات الكبرى لابن سعد"
+    text: |
+      This saying tells of the death of the young son of Abū Ṭalḥa and Umm Sulaym, and of how Umm Sulaym broke
+      the news to her husband that night.
+
+      **What the study argues.** Nejla Hacıoğlu (2021) finds 18 paths, all from the companion Anas b. Mālik:
+      ten through Thābit al-Bunānī and four through Ibn Sīrīn. She argues that the fuller descriptions of Umm
+      Sulaym making herself ready for her husband come on the paths of Sulaymān b. al-Mughīra, and that the
+      earliest path, Maʿmar's, does not have them.
+
+      **What the chains show.** itibar finds 21 chains. Anas is on 18 of them and passed the story to 6
+      students; the study, too, traces every path to him. Of the narrators below him, the one it spreads from
+      most is ʿAbd Allāh b. ʿAwn, on 9 chains. itibar's search found the fuller description in none of the 18
+      texts it read, but a search for set words can miss the same idea told in other words.
+
+      **What this cannot settle.** Whether the study's 18 paths and itibar's 21 chains are the same ones: the
+      two lists have not been matched one by one. The oldest book that has the story is Ibn Saʿd's *Ṭabaqāt*
+      (230 AH).
+  unborn:
+    facts:
+      - "Thomas Eich, The Topos of the Unborn in Early Islamic Predestination Debates. A Study of the ḥadīṯ of Ḥuḏayfa Ibn Asīd in Ṣaḥīḥ Muslim, Rocznik Orientalistyczny 74.1 (2021)"
+      - "Their 72 distinct chains give"
+      - "as the leading branching narrator (72 chains)"
+      - "r3443 · chains 24 · pupils 12"
+      - "r5223 · chains 6 · pupils 3"
+      - "r5147 · chains 7 · pupils 4"
+      - "r6123 · chains 44 · pupils 3"
+      - "Earliest book bound **219 AH** · مسند الحميدي"
+    text: |
+      In this saying, told by the companion Ḥudhayfa b. Asīd, the Prophet describes an angel who comes to the
+      embryo in the womb and writes down its destiny.
+
+      **What the study argues.** Thomas Eich (2021) studies the versions gathered in Muslim's *Ṣaḥīḥ*. He maps
+      three local points of spread, ʿAmr b. Dīnār, Abū al-Zubayr and Yaḥyā b. Abī Bukayr, and narrators after
+      them where the saying branched again, such as Sufyān b. ʿUyayna, Ibn Jurayj and Ibn Wahb. He doubts some
+      smaller lines, and argues that Muslim's ordering of the chapter shapes how readers understand the
+      embryo's stages and predestination.
+
+      **What the chains show.** All 72 chains itibar finds go through Ḥudhayfa's student Abū al-Ṭufayl. Every
+      narrator Eich names is there, and where he maps a branching, itibar agrees: Sufyān b. ʿUyayna is on 24
+      chains with 12 students, Ibn Jurayj on 6 with 3, and Ibn Wahb on 7 with 4. ʿAmr b. Dīnār has the largest
+      line, with 44 chains.
+
+      **What this cannot settle.** Eich's points about how the texts were edited and what Muslim meant by his
+      arrangement concern the texts and the book, which itibar has no test for. The oldest book that has the
+      saying is al-Ḥumaydī's *Musnad* (219 AH).
+  iqra:
+    facts:
+      - "Andreas Görke and Gregor Schoeler, The Earliest Writings on the Life of Muḥammad: The ʿUrwa Corpus and the Non-Muslim Sources (Gerlach Press, 2024 English edition)"
+      - "Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad? A Debate,” Der Islam 89 (2012)"
+      - "Mustafa Kaya and Mohammad Zuhair Al-Mohammad, “Oryantalistlerin Hz. Muhammed’in Hayatıyla İlgili Hadislere Yaklaşımı. Stephen Shoemaker Örneği,” Akif 53.2 (2023)"
+      - "Their 70 distinct chains give"
+      - "as the leading branching narrator (70 chains)"
+      - "r7272 · chains 70 · pupils 7"
+      - "(r7633) | 37 | 5 | 211 |"
+      - "r5594 · chains 69 · pupils 1"
+      - "| ʿUrwa → al-Zuhrī | 69 | | ʿUrwa → Hishām | 0 |"
+      - "Earliest book bound **211 AH** · مصنف عبد الرزاق"
+    text: |
+      This is ʿĀʾisha's account of how revelation to the Prophet began, in which he is told to "read".
+
+      **What the studies argue.** Andreas Görke and Gregor Schoeler (2024) name al-Zuhrī as the source of the
+      best-attested and most detailed version, and take short fragments passed on by Hishām b. ʿUrwa as a
+      separate line from ʿUrwa b. al-Zubayr. With Harald Motzki (2012) they argue that this supports crediting
+      much of the story to ʿUrwa, and that Ibn Isḥāq and Ibn Saʿd shortened the long version rather than
+      passing on short originals. Mustafa Kaya and Mohammad Zuhair Al-Mohammad (2023) reject Stephen
+      Shoemaker's objection to comparing the short forms with the long ones.
+
+      **What the chains show.** All 70 chains itibar finds go through al-Zuhrī, who passed the story to 7
+      students; 37 chains go on through Maʿmar b. Rāshid. This agrees with the first study. 69 chains run from
+      ʿUrwa to al-Zuhrī and none to Hishām, so here ʿUrwa has a single student and the story cannot be seen
+      spreading from him.
+
+      **What this cannot settle.** With no chain through Hishām, his fragments cannot be checked here, so
+      whether the story goes back to ʿUrwa stays open. The oldest book that has it is ʿAbd al-Razzāq's
+      *Muṣannaf* (211 AH).
+  hijra:
+    facts:
+      - "Andreas Görke and Gregor Schoeler, The Earliest Writings on the Life of Muḥammad: The ʿUrwa Corpus and the Non-Muslim Sources (Gerlach Press, 2024 English edition)"
+      - "Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad? A Debate,” Der Islam 89 (2012)"
+      - "Mustafa Kaya and Mohammad Zuhair Al-Mohammad, “Oryantalistlerin Hz. Muhammed’in Hayatıyla İlgili Hadislere Yaklaşımı. Stephen Shoemaker Örneği,” Akif 53.2 (2023)"
+      - "Their 35 distinct chains give"
+      - "as the leading branching narrator (33 chains)"
+      - "(r7272) | 28 | 4 | 238 |"
+      - "(r8055) | 4 | 2 | 256 |"
+      - "(r6811) | 1 | 1 | 238 |"
+      - "Earliest book bound **238 AH** · مسند إسحاق بن راهويه"
+    text: |
+      This is ʿĀʾisha's account of her parents and of the emigration to Medina.
+
+      **What the studies argue.** Andreas Görke and Gregor Schoeler (2024) treat it as part of the material
+      that goes back to ʿUrwa b. al-Zubayr. With Harald Motzki (2012) they argue that ʿUrwa's account of the
+      emigration is restrained in its legendary content, unlike a later, more mythical version credited to
+      Wahb. Mustafa Kaya and Mohammad Zuhair Al-Mohammad (2023) dispute what Stephen Shoemaker concluded from
+      the differences between its versions.
+
+      **What the chains show.** itibar finds 35 chains, and 33 go through ʿUrwa. He passed the account to
+      al-Zuhrī (28 chains), Hishām b. ʿUrwa (4) and Ibn Isḥāq (1), so it spreads from him. That is consistent
+      with the studies' view of it as ʿUrwa's material, but does not test it.
+
+      **What this cannot settle.** Every claim the studies make here is about the text: how legendary it is,
+      and what its differences mean. Counting chains tests none of them. The oldest book that has it is Isḥāq
+      b. Rāhawayh's *Musnad* (238 AH).
+  hud:
+    facts:
+      - "Andreas Görke and Gregor Schoeler, The Earliest Writings on the Life of Muḥammad: The ʿUrwa Corpus and the Non-Muslim Sources (Gerlach Press, 2024 English edition)"
+      - "Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad? A Debate,” Der Islam 89 (2012)"
+      - "r7272 · chains 19 · pupils 2"
+      - "(r7633) | 17 | 3 | 256 |"
+      - "| ʿUrwa → al-Zuhrī | 19 | | ʿUrwa → Hishām | 0 |"
+      - "0/10 texts contain the marker"
+      - "Earliest book bound **256 AH** · صحيح البخاري"
+    text: |
+      This is the account of the Prophet's expedition to al-Ḥudaybiya and the treaty agreed there.
+
+      **What the studies argue.** Andreas Görke and Gregor Schoeler (2024), and the two with Harald Motzki
+      (2012), trace the account to ʿUrwa b. al-Zubayr through two of his students. Al-Zuhrī's versions differ
+      in detail but are closer to each other than to the version of ʿUrwa's son Hishām, which they find at
+      least partly independent of al-Zuhrī. They also argue that some of the treaty's own wording can be
+      recovered.
+
+      **What the chains show.** All 19 chains itibar finds run from ʿUrwa to al-Zuhrī, who passed the account
+      to 2 students, so itibar agrees that it spreads from al-Zuhrī. Of those chains, 17 go on through Maʿmar
+      b. Rāshid. No chain runs through Hishām, so his version cannot be compared here. itibar's search found
+      the treaty phrases in none of the 10 texts it read, but a search for set words misses the same phrase in
+      other words.
+
+      **What this cannot settle.** Whether Hishām's version is independent of al-Zuhrī's, and how much of the
+      wording goes back to ʿUrwa. The oldest book that has the account is al-Bukhārī's *Ṣaḥīḥ* (256 AH).
+  ifk:
+    facts:
+      - "Andreas Görke and Gregor Schoeler, The Earliest Writings on the Life of Muḥammad: The ʿUrwa Corpus and the Non-Muslim Sources (Gerlach Press, 2024 English edition)"
+      - "Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad? A Debate,” Der Islam 89 (2012)"
+      - "Andreas Görke and Harald Motzki, “Tilman Nagels Kritik an der Isnad-cum-matn-Analyse. Eine Replik,” Asiatische Studien 68.2 (2014)"
+      - "Their 453 distinct chains give"
+      - "as the leading branching narrator (405 chains)"
+      - "| ʿUrwa → al-Zuhrī | 108 | | ʿUrwa → Hishām | 17 |"
+      - "r8055 · chains 17 · pupils 3"
+      - "r5594 · chains 126 · pupils 3"
+      - "Earliest book bound **211 AH** · مصنف عبد الرزاق"
+    text: |
+      This is the account of the slander against ʿĀʾisha, the Prophet's wife, and of what followed.
+
+      **What the studies argue.** Andreas Görke and Gregor Schoeler (2024), and the two with Harald Motzki
+      (2012), trace the story to ʿUrwa b. al-Zubayr through two students who tell it differently: al-Zuhrī's
+      fuller account, and a shorter one from ʿUrwa's son Hishām. They argue that the differences show two
+      separate lines of transmission from one shared source, ʿUrwa.
+
+      **What the chains show.** itibar finds 453 chains. Al-Zuhrī is on 405 of them, and the story spreads
+      most from him. 108 chains run from ʿUrwa to al-Zuhrī and 17 from ʿUrwa to Hishām, who passed it to 3
+      students, so Hishām's separate line is there, as the studies say. ʿUrwa himself is on 126 chains with 3
+      students; itibar puts the widest spread one step later, at al-Zuhrī.
+
+      **What this cannot settle.** Even if the story goes back to ʿUrwa, that does not show the events
+      happened as told, a line Andreas Görke and Harald Motzki (2014) draw themselves. The oldest book that
+      has the story is ʿAbd al-Razzāq's *Muṣannaf* (211 AH).
+  murder:
+    facts:
+      - "Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad? A Debate,” Der Islam 89 (2012)"
+      - "Bilal Ahmad, “Traditions about the Murder of Ibn Abī al-Ḥuqayq: Harald Motzki’s Isnād cum Matan Analysis Revisited,” Al-‘Ulūm Journal of Islamic Studies 4 (2) (2023)"
+      - "Their 29 distinct chains give"
+      - "r6155 · chains 18 · pupils 4"
+      - "(r982) | 10 | 3 | 256 |"
+      - "r7272 · chains 5 · pupils 3"
+      - "The Kufan Abū Isḥāq and Medinan al-Zuhrī bundles are distinct."
+      - "Earliest book bound **224 AH** · الأموال للقاسم بن سلام"
+    text: |
+      This is al-Barāʾ's account of the mission sent to kill Abū Rāfiʿ Ibn Abī l-Ḥuqayq.
+
+      **What the studies argue.** Andreas Görke, Harald Motzki and Gregor Schoeler (2012) find several
+      separate accounts of the killing. They accept al-Zuhrī as the source of one, and argue that Abū Isḥāq
+      al-Sabīʿī is the real source of another, al-Barāʾ's detailed version. Bilal Ahmad (2023) revisits
+      Motzki's analysis. He reports Isrāʾīl as a further point of spread among the detailed versions, and
+      questions the weight Motzki gave to al-Wāqidī and his handling of the transmission before Abū Isḥāq.
+
+      **What the chains show.** For al-Barāʾ's account itibar finds 29 chains. Abū Isḥāq is on 18 and passed
+      it to 4 students, which agrees with the study; the largest of his student lines is Isrāʾīl's, with 10
+      chains. Al-Zuhrī's account is a separate one, from Medina rather than Kufa, and he is on only 5 of these
+      chains.
+
+      **What this cannot settle.** What happened on the mission, and who told Abū Isḥāq: Ahmad's objections
+      concern the texts and the sources, which itibar has no test for. The oldest book that has the account is
+      al-Qāsim b. Sallām's *Kitāb al-Amwāl* (224 AH).
+  camel:
+    facts:
+      - "Rabia Zahide Damar, Câbir b. Abdullah’ın Devesi İle İlgili Rivayetlerin (Leyletü’l-Ba‘Îr) İsnad-Metin Analizi, Dinbilimleri Akademik Araştırma Dergisi 25 (2), 1343–1373 (2025)"
+      - "tracing thirteen Successor transmitters from Jābir"
+      - "Their 29 distinct chains give"
+      - "as the leading branching narrator (17 chains)"
+      - "r4099 · chains 17 · pupils 1"
+      - "r3182 · chains 3 · pupils 1"
+      - "r8181 · chains 9 · pupils 1"
+      - "Earliest book bound **241 AH** · مسند أحمد بن حنبل"
+    text: |
+      This is Jābir b. ʿAbd Allāh's story of his tired camel, which the Prophet made go faster and then
+      offered to buy.
+
+      **What the study argues.** Rabia Zahide Damar (2025) follows the story through thirteen students of
+      Jābir. In some versions the Prophet strikes or prods the camel; in others it speeds up because he prayed
+      for it or blessed it. She finds the prayer and blessing only on some lines, through three of the
+      students, al-Shaʿbī among them, and judges them a later addition by narrators.
+
+      **What the chains show.** itibar finds 29 chains. Al-Shaʿbī is on 17 of them and passed the story to a
+      single student, Zakariyyāʾ b. Abī Zāʾida of Kufa, who passed it to several, so itibar finds it spreading
+      from Zakariyyāʾ. The lines through Sālim b. Abī al-Jaʿd (3 chains) and Wahb b. Kaysān (9) are there too.
+      For the other two students the study links to the prayer wording, Abū al-Zubayr and Abū al-Mutawakkil,
+      and for ʿAṭāʾ b. Abī Rabāḥ, itibar could not match a single line.
+
+      **What this cannot settle.** Whether the prayer and blessing were added later: itibar has no test for
+      when a wording entered a story. The oldest book that has it is Aḥmad b. Ḥanbal's *Musnad* (241 AH).
+  unw:
+    facts:
+      - "Nicolet Boekhoff-van der Voort, “Untangling the ‘Unwritten Documents’ of the Prophet Muḥammad. An Isnād-cum-Matn Analysis of Interwoven Traditions.” Religions 12.8 (2021)"
+      - "consistent with his death in 160 AH"
+      - "Earliest book bound 211 AH vs 125–160 AH"
+      - "Their 68 distinct chains give"
+      - "as the leading branching narrator (35 chains)"
+      - "0/46 texts contain the marker"
+      - "Earliest book bound **211 AH** · مصنف عبد الرزاق"
+    text: |
+      In this saying the Prophet, in his last illness, asks for writing materials so that he can write a
+      document that will keep his community from going astray, and those present disagree. In some versions
+      women in the house speak up.
+
+      **What the study argues.** Nicolet Boekhoff-van der Voort (2021) untangles several stories woven
+      together in the versions. She traces the women's part to two narrators, Hishām b. Saʿd (died 160 AH) and
+      Layth b. Abī Sulaym, dates it to the second quarter or middle of the second Islamic century (about
+      125–160 AH), and treats Hishām's version as secondary to those from Ibn ʿAbbās and Abū al-Zubayr.
+
+      **What the chains show.** itibar finds 68 chains, spreading most from Saʿīd b. Jubayr, on 35 of them. It
+      could not match Hishām's line to a single route, and its search found Layth's wording of the woman's
+      rebuke in none of the 46 texts it read, though a search for set words can miss the same idea told
+      otherwise.
+
+      **What this cannot settle.** When the women's part entered the story: itibar has neither the route nor
+      the wording to test it, and the oldest book that has the saying, ʿAbd al-Razzāq's *Muṣannaf* (211 AH),
+      is later than the study's dates.
+  flag:
+    facts:
+      - "Abdul Muiz Amir, Akbar, Faiq Ainurrofiq and Muhamad Widus Sempo, Analizing Isnad-cum-Matn of Tauḥid Phrase on Prophet’s Flag Hadith. Jurnal Studi Ilmu-Ilmu al-Qur’an dan Hadis 22.1 (2021)"
+      - "Of 234 candidate versions, 23 carry the selected report. Their 31 distinct chains give"
+      - "as the leading branching narrator (23 chains)"
+      - "r16050 · chains 20 · pupils 3"
+      - "(r16050) | 13 | 3 | 307 |"
+      - "r800 · chains 17 · pupils 4"
+      - "r4598 · chains 1 · pupils 1"
+      - "1/21 texts contain the marker"
+      - "Earliest book bound **275 AH** · سنن ابن ماجه"
+    text: |
+      This saying describes the Prophet's flags: his standard was black and his banner white. One wording adds
+      that the declaration of God's oneness was written on it.
+
+      **What the study argues.** Abdul Muiz Amir and three co-authors (2021) argue that the wordings go back
+      to one narrator, Ḥayyān b. ʿUbayd Allāh. The written declaration, they say, comes only on the line of
+      one of his students, ʿAbd al-Ghaffār b. Dāwūd, which they connect with Egypt. Another student, Ibrāhīm
+      b. al-Ḥajjāj of Basra, gives the colours alone.
+
+      **What the chains show.** itibar finds 31 chains. Ḥayyān is on 20 of them and passed the saying to 3
+      students, but itibar puts the main point of spread one step earlier, at his teacher Abū Mijlaz, on 23
+      chains (13 of them go on through Ḥayyān). Ibrāhīm's line is there, with 17 chains and 4 students. ʿAbd
+      al-Ghaffār's line is a single chain with a single student, so itibar cannot see a spread there. The
+      written declaration is in 1 of 21 wordings, as the study says.
+
+      **What this cannot settle.** Where the longer wording began, and whether its place was Egypt: itibar has
+      no test for that. The oldest book that has the saying is Ibn Mājah's *Sunan* (275 AH).
+  seven:
+    facts:
+      - "Abdulhadi Faqhi Zadeh and Fatemeh Dastranj, Dating the Ḥadīth of “Seven Aḥruf (Letters)” Based on the Combined Isnād-Text Analysis Method, Studies of Quran Reading 13.24 (2025)"
+      - "Their 102 distinct chains give"
+      - "as the leading branching narrator (101 chains)"
+      - "r7272 · chains 101 · pupils 9"
+      - "r6659 · chains 28 · pupils 11"
+      - "r6641 · chains 16 · pupils 3"
+      - "Earliest book bound **154 AH** · الجامع لمعمر بن راشد"
+    text: |
+      In this saying ʿUmar and Hishām b. Ḥakīm disagree over how a chapter of the Quran, Sūrat al-Furqān, is
+      recited, and the Prophet says that the Quran was revealed in seven modes (aḥruf).
+
+      **What the study argues.** Abdulhadi Faqhi Zadeh and Fatemeh Dastranj (2025) find that the versions of
+      this dispute go back to al-Zuhrī, and that two narrators after him, Mālik and al-Layth b. Saʿd, each
+      passed it to several students. They also argue that the companions' reaction suggests formal differences
+      in reading the Quran were not yet widespread.
+
+      **What the chains show.** itibar finds 102 chains, and all but one go through al-Zuhrī, who passed the
+      story to 9 students. Mālik is on 28 chains with 11 students and al-Layth on 16 with 3. On each narrator
+      the study names as a point of spread, itibar agrees.
+
+      **What this cannot settle.** What the companions' reaction says about how the Quran was read at the
+      time: that is a reading of the story, which a count of chains cannot test. The oldest book that has it
+      is Maʿmar b. Rāshid's *Jāmiʿ* (154 AH).
+  book:
+    facts:
+      - "Journal of Religion & The Contemporary World 10, no. 1 (2023)"
+      - "Of 132 candidate versions, 15 carry the selected report. Their 26 distinct chains give"
+      - "as the leading branching narrator (25 chains)"
+      - "r1686 · chains 24 · pupils 1 · Companion position"
+      - "(r2358) | 24 | 9 | 241 |"
+      - "13/15 texts contain the marker"
+      - "Earliest book bound **241 AH** · مسند أحمد بن حنبل"
+    text: |
+      In this saying the Prophet says that he was given the Book, the Quran, and something like it along with
+      it.
+
+      **What the study argues.** Fahimeh Gholaminezhad and Hossein Sattar (2023) date the saying from its
+      chains and its wording. They argue that it goes back to a single companion, al-Miqdām b. Maʿdī Karib,
+      that it was passed on in Syria, and that some wordings add explanations about the Quran and its like to
+      the plain "and its like with it".
+
+      **What the chains show.** itibar finds 26 chains. Al-Miqdām is on 24 of them and passed the saying to a
+      single student. itibar's count names the next narrator, ʿAbd al-Raḥmān b. Abī ʿAwf, as the point where
+      it spreads, on 25 chains, but 24 of those go on through one student, Ḥarīz b. ʿUthmān, recorded in Ḥimṣ
+      in Syria among other places, who passed it to 9. That fits the study's Syrian picture. "And its like
+      with it" is in 13 of the 15 wordings.
+
+      **What this cannot settle.** The study's main claim is about the companion himself, and itibar does not
+      measure claims about companions. The oldest book that has the saying is Aḥmad b. Ḥanbal's *Musnad* (241
+      AH).
+  straight:
+    facts:
+      - "Fatih Çimen, İstikâmet Hadisinin İsnad ve Metin Analizi, Hadis Tetkikleri Dergisi 15.1 (2017)"
+      - "The study lists the report in 21 works by 19 authors"
+      - "Their 112 distinct chains give"
+      - "r7272 · chains 48 · pupils 7"
+      - "r8055 · chains 39 · pupils 15"
+      - "r8550 · chains 21 · pupils 2"
+      - "Filtering removes 30 distinct chains (dates 2, critic 28, borrowed 0, overlaps counted once)."
+      - "different r7272 · chains 19 · pupils 5"
+      - "Earliest book bound **197 AH** · الجامع في الحديث لابن وهب"
+    text: |
+      In this saying the companion Sufyān b. ʿAbd Allāh asks the Prophet for advice he can hold to. The
+      Prophet tells him to say "I believe in God" and then stand firm, and, asked what he should fear most,
+      points to his own tongue.
+
+      **What the study argues.** Fatih Çimen (2017) finds the saying in 21 works by 19 authors. He names
+      al-Zuhrī as the main narrator it passed through, reaching him by several routes, with Hishām b. ʿUrwa
+      and Yaʿlā b. ʿAṭāʾ among the other lines, and finds the version in Ibn Wahb's early collection close to
+      a much later one.
+
+      **What the chains show.** itibar finds 112 chains. Al-Zuhrī is on 48 with 7 students, the widest spread,
+      as the study says; Hishām is on 39 chains with 15 students and Yaʿlā on 21 with 2. But the classical
+      critics rejected 28 of the chains. Once those and two others are set aside, al-Zuhrī is on 19 chains and
+      the widest spread moves to ʿUrwa b. al-Zubayr.
+
+      **What this cannot settle.** Whether the critics were right about the chains they rejected: itibar
+      reports their judgement and does not make its own. The oldest book that has the saying is Ibn Wahb's
+      *Jāmiʿ* (197 AH).
+  syria:
+    facts:
+      - "Elaheh Shahpasand and Zahra Mollaei Eshqabad, “Analysis of the text and references in the Report Attributed to Zayd ibn Thabit on the Compilation of the Qur’an and the Merit of al-Sham,” Journal of Ketab-e Qayyem 15.2 (2025)"
+      - "Identifies Yazid b. Abi Habib (d. 128 AH) as the principal common link"
+      - "Their 36 distinct chains give"
+      - "as the leading branching narrator (36 chains)"
+      - "Withhold automatic identity agreement."
+      - "(r8213) | 26 | 2 | 235 |"
+      - "15/23 texts contain the marker"
+      - "Earliest book bound **235 AH** · مسند ابن أبي شيبة"
+    text: |
+      In this saying Zayd b. Thābit recalls being with the Prophet as the Quran was gathered, and the Prophet
+      praising Syria. Some versions have only the gathering of the Quran, others only the praise of Syria.
+
+      **What the study argues.** Elaheh Shahpasand and Zahra Mollaei Eshqabad (2025) trace the versions to
+      Yazīd b. Abī Ḥabīb (died 128 AH) and infer that the saying went round in Egypt before his death. They
+      tie the opening about the Quran to the line through Yaḥyā b. Ayyūb and to versions from Iraq, and read
+      the praise of Syria against the politics of Umayyad rule.
+
+      **What the chains show.** All 36 chains itibar finds pass through one narrator, whom the chains
+      themselves name as Yazīd b. Abī Ḥabīb. But itibar's dictionary gives that narrator a different name, so
+      it does not count this as agreement with the study. Yaḥyā b. Ayyūb is on 26 of the chains. The opening
+      about the Quran is in 15 of the 23 texts itibar read.
+
+      **What this cannot settle.** Who that narrator is, until the names are reconciled, and whether the
+      praise of Syria served a political purpose. The oldest book that has the saying is Ibn Abī Shayba's
+      *Musnad* (235 AH).
+  stone:
+    facts:
+      - "Nancy Saki, Zohreh Babaahmadi Milani, Mina Shamkhi, and Sima Albooghobysh, “Dating the Ḥadīth ‘Thawbī Yā Ḥajar’ through Combined Isnād and Matn Analysis,” Comparative Hadith Sciences 12 (23) (2025)"
+      - "placement of Q 33:69"
+      - "Their 40 distinct chains give"
+      - "as the leading branching narrator (15 chains)"
+      - "r4396 · chains 39 · pupils 6 · Companion position"
+      - "r6256 · chains 11 · pupils 2"
+      - "25/26 texts contain the marker"
+      - "Earliest book bound **135 AH** · صحيفة همام بن منبه"
+    text: |
+      In this story Moses, who bathes apart from the other Israelites, calls out to a stone that has his
+      garment.
+
+      **What the study argues.** Nancy Saki and three co-authors (2025) find the chains coming together at the
+      companion Abū Hurayra, the earliest source they can identify, with ʿAwf b. Abī Jamīla a key narrator
+      later on. The core story stays stable, with small differences such as the number of blows and where a
+      verse of the Quran (Q 33:69) is placed, and later versions tie the story more and more to that verse.
+
+      **What the chains show.** itibar finds 40 chains. Abū Hurayra is on 39 of them with 6 students, but a
+      claim about a companion is outside what itibar measures. ʿAwf is there, on 11 chains with 2 students,
+      and below the companions the story spreads most from ʿAbd al-Razzāq, on 15. The call to the stone is in
+      25 of the 26 texts itibar read.
+
+      **What this cannot settle.** How the story came to be tied to the verse: itibar has no test for that.
+      The oldest book that has the story is the collection of Hammām b. Munabbih (135 AH).
