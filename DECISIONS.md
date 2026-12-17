@@ -3501,3 +3501,22 @@ too. This marks 3,052 sayings. When the tree’s first row holds
 more people than the lead counts (unnamed companions, or people of that
 generation who heard the saying from another narrator), one line says who they
 are. The fourth finding gives the audit’s link counts in place of its rates.
+
+**D265 · 2026-12-17.** Every saying page gives the whole English of its opening
+beside the Arabic opening it translates, pointer pages included. Before this,
+28,041 of the 43,243 lazily rendered pages showed only the first clause, and on
+2,100 pointer pages the rest appeared nowhere. The short headline above it, and
+the title in theme lists, is still the first clause (D263), unless that clause
+stops where someone starts to speak (“They said”, “He said”, “She asked”, or a
+clause that introduces words after a colon). Then it ends at the sentence or the
+narrative before those words, and failing that runs on to the next clause or
+sentence that does not stop there (`src/itibar/site/headline.py`). Nothing is
+dropped, since the full sentence follows. Headlines on those pages ending in
+“said” fall from 3,889 to 7, each a complete statement (“what he said”). HadeethEnc
+titles stay whole. Each catalogue case except the three worked cases opens in
+plain words (`config/site_plain.yaml`, under D263’s rule that every number is
+quoted from the report and checked at build time). The opening says what the
+saying is about, what the named study argued, what the chains show against it,
+and what they cannot settle. It uses English names for narrators and gives no
+verdict on authenticity. Where the chains can test little (riba, see, tah), the
+opening says so in a few sentences.
