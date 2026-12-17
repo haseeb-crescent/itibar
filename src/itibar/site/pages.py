@@ -19,6 +19,7 @@ from itibar.site.data import receipts
 from itibar.site import story as storylib
 from itibar.site import view, vocab
 from itibar.site.graph import graph_data
+from itibar.site.headline import short_title, split_title
 
 
 REPOSITORY = "https://github.com/haseeb-crescent/itibar"
@@ -71,24 +72,6 @@ ROUTE_PAGE = 75
 HOME_EXAMPLE = "innama-al-amal"
 SEE_LINK = re.compile(r"\s*<a class=see href=#\w+ title=\"How this is computed\">↓</a>")
 TAG_INDENT = re.compile(r"(?m)^[ \t]+(?=<)")
-
-
-def split_title(text, longest=64):
-    """A long English opening shown as a heading and its continuation: the first clause of at least three
-    words becomes the heading; nothing is dropped."""
-    if not text or len(text) <= longest:
-        return text, ""
-    for match in re.finditer(r"[;:,—]\s", text):
-        head = text[:match.start()]
-        if len(head.split()) >= 3 and len(head) <= longest + 16:
-            return head, text[match.start() + 1:].strip()
-    return text, ""
-
-
-def short_title(text):
-    """A saying's title in a list: the first clause of a long title, as its own page heading shows it."""
-    head, rest = split_title(text)
-    return head + "…" if rest else head
 
 
 PRE = re.compile(r"(<pre\b.*?</pre>|<textarea\b.*?</textarea>)", re.S)
@@ -200,10 +183,10 @@ class Pages:
             if len(urls) == 1:
                 continue
             rows = sorted((catalog[u] for u in urls), key=lambda r: (-r["members"], r["group_id"]))
-            # Each title as its first clause, as on the saying pages: the rest of a long machine title can carry
+            # Each title as its headline, as on the saying pages: the rest of a long machine title can carry
             # an editor's note from the Arabic source, which the site must not state in its own words.
-            heads = {r["group_id"]: split_title(r.get("title_en")) for r in rows}
-            lead = heads[rows[0]["group_id"]][0] if rows else None
+            heads = {r["group_id"]: short_title(r.get("title_en")) for r in rows}
+            lead = split_title(rows[0].get("title_en"))[0] if rows else None
             self.page(f"reports/{gid}", "theme.html", lead or f"Theme {gid}", theme=theme, rows=rows, heads=heads,
                       companions=corpus.companions, number_class=vocab.number_class(theme.get("number_class")),
                       grade_code=vocab.grade_code(theme["matn_no_group"]) if theme.get("matn_no_group") is not None else None)
@@ -233,7 +216,9 @@ class Pages:
             why = view.why_grade(row, {c["sanad_id"]: c for c in chains}, steps, names, corpus)
         glance = view.glance(row, names, story, cases, steps, why)
         representative_book = view.book_view(corpus, representative["book_id"]) if representative.get("book_id") else None
-        title_head, title_rest = split_title(title_en)
+        # A headline shortens the English of the opening, which the page also gives in full beside the Arabic. A
+        # HadeethEnc title names the whole hadith instead, so it stays whole.
+        title_head, title_rest = split_title(title_en) if machine_title else (title_en, "")
         title = title_head or opening or f"Saying {gid}"
         head = view.header(corpus, row, references)
         groups = view.book_groups(corpus, references)

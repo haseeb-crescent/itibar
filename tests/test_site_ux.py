@@ -218,6 +218,13 @@ def test_checks_flag_internal_identifiers_and_verdicts():
     assert any("sahih_li" in p for p in problems) and any("verdict" in p for p in problems)
     assert any("κ outside" in p for p in problems)
     assert not any("kappa_all" in p for p in problems)   # code is the specialists' notation
+    # The English of a source's opening is the source speaking ("…this hadith is fabricated in matn and isnad"), and
+    # what follows it is the site again.
+    parser = validate.PageLinks()
+    parser.feed('<p class="opening-en" data-source>I saw marzanjūsh; this hadith is fabricated in matn and isnad</p>'
+                '<p>This hadith is weak.</p>')
+    assert [p for p in validate.page_text_problems("reports/1/index.html", parser) if "verdict" in p] == [
+        "reports/1/index.html: verdict in the site's own words: 'This hadith is weak'"]
 
 
 def test_weak_narrators_are_paired_with_their_own_defects():
@@ -286,3 +293,62 @@ def test_the_first_row_line_explains_people_the_lead_does_not_count():
     s, record = story(direct, 6)
     assert view.first_row_note(s, record) is None
     assert view.first_row_note(None, record) is None
+
+
+def test_a_headline_never_stops_where_someone_starts_to_speak():
+    from itibar.site.headline import short_title, split_title
+    counsel = ("Religion is sincere counsel. They said: To whom, O Messenger of Allah? He said: To Allah, His Book, "
+               "His Messenger, the leaders of the Muslims and their common folk")
+    heads = {
+        counsel: "Religion is sincere counsel.",                                   # 397/711600: the sentence before
+        "For the traveler, three days and their nights, and for the resident, a day and a night": "For the traveler",
+        "He took al-Ḥasan and al-Ḥusayn by the hand and said: Whoever loves me and these two, their father and mother, "
+        "will be with me in my rank…": "He took al-Ḥasan and al-Ḥusayn by the hand",  # the narrative before "and said"
+        "The Messenger of Allah ﷺ said: Whoever believes in Allah and the Last Day, let him speak good or keep silent":
+            "The Messenger of Allah ﷺ said: Whoever believes in Allah and the Last Day",  # on to the next clause
+        "I came to Ubayy b. Kaʿb and said: O Abū al-Mundhir, which verse of the Book of Allah is greatest? He said: "
+        "Allah and His Messenger know best": "I came to Ubayy b. Kaʿb",            # "b." is part of a name
+        "If we left this door for women—Nāfiʿ said: Ibn ʿUmar did not enter through it until he died":
+            "If we left this door for women",
+        # "called" here is the call to prayer, and "what … says" gives the words: neither leaves anything hanging.
+        "When the prayer is called, there is no prayer except the obligatory one": "When the prayer is called",
+        "The angels attend the dying and say Amen to what his family says, for the gaze follows the spirit when it "
+        "leaves": "The angels attend the dying and say Amen to what his family says",
+        # An opening the source itself cuts off at "Thābit said…".
+        "Nothing in the world was dearer to me than the palm of the Messenger of Allah ﷺ. Thābit said…":
+            "Nothing in the world was dearer to me than the palm of the Messenger of Allah ﷺ.",
+        "Listen to what your master says": "Listen to what your master says",
+    }
+    for text, expected in heads.items():
+        head, rest = split_title(text)
+        assert head == expected, text
+        # Nothing is dropped: the headline and the rest are the whole opening.
+        assert text.startswith(head) and (rest == "" if head == text else text.endswith(rest))
+    assert short_title(counsel) == "Religion is sincere counsel…"
+    assert short_title("Listen to what your master says") == "Listen to what your master says"
+    assert split_title(None) == (None, "")
+
+
+def test_a_saying_page_gives_the_whole_english_opening_beside_the_arabic(tmp_path):
+    from itibar.site.headline import split_title
+    from itibar.site.pages import Pages
+    english = ("Religion is sincere counsel. They said: To whom, O Messenger of Allah? He said: To Allah, His Book, "
+               "His Messenger, the leaders of the Muslims and their common folk")
+    arabic = "الدين النصيحة قالوا لمن يا رسول الله قال لله ولكتابه ولرسوله ولأئمة المسلمين وعامتهم"
+    head, rest = split_title(english)
+
+    def page(**context):
+        folder = Pages(tmp_path).page("reports/397/711600", "report.html", head, lazy=True, declared=[],
+                                      report={"group_id": "397/711600", "status": "ok", "n_chains": 3,
+                                              "cluster_key": 5, "theme": 397},
+                                      opening=arabic, title_source="machine", pointer="refers", has_text=True,
+                                      glance={"sentences": [], "shell_sentences": []}, **context)
+        return (folder / "index.html").read_text()
+
+    html = page(title_en=english, title_head=head, title_rest=rest)
+    assert "<h1 class=title-en>Religion is sincere counsel.</h1>" in html
+    pair = html[html.index("<div class=opening-pair>"):html.index("</div>", html.index("<div class=opening-pair>"))]
+    assert english in pair and arabic in pair
+    # A headline that is the whole opening is not repeated.
+    html = page(title_en="Religion is sincere counsel", title_head="Religion is sincere counsel", title_rest="")
+    assert "opening-pair" not in html and html.count("Religion is sincere counsel") == 2   # <title> and <h1>
