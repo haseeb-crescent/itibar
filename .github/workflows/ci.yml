@@ -59,6 +59,7 @@ jobs:
 
   tests:
     needs: pipeline
+    if: ${{ !cancelled() && needs.pipeline.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -85,6 +86,7 @@ jobs:
 
   site:
     needs: pipeline
+    if: ${{ !cancelled() && needs.pipeline.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -110,17 +112,32 @@ jobs:
       - name: Build and check the fixture site
         run: make site-fixture
 
+  # The one result to read: red unless the pipeline, the tests and the site check all succeeded here, or this exact
+  # tree already passed. The conditions are spelled out because GitHub otherwise skips every job after a skipped one,
+  # and a run whose tests were skipped shows as green.
   passed:
-    needs: [pipeline, tests, site]
+    needs: [tested, pipeline, tests, site]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Require every part, or an earlier pass of the same tree
+        env:
+          EARLIER: ${{ needs.tested.outputs.passed }}
+          RESULTS: ${{ needs.pipeline.result }} ${{ needs.tests.result }} ${{ needs.site.result }}
+        run: |
+          echo "pipeline, tests, site: $RESULTS; passed earlier: ${EARLIER:-no}"
+          [ "$EARLIER" = true ] || [ "$RESULTS" = "success success success" ]
       - uses: actions/checkout@v4
+        if: needs.tested.outputs.passed != 'true'
       - name: Name the tested tree
+        if: needs.tested.outputs.passed != 'true'
         id: tree
-        run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
-      - run: echo "${{ github.sha }}" > tested.txt
+        run: |
+          echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
+          echo "$GITHUB_SHA" > tested.txt
       - uses: actions/upload-artifact@v4
+        if: needs.tested.outputs.passed != 'true'
         with:
           name: tested-${{ steps.tree.outputs.tree }}
           path: tested.txt
