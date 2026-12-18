@@ -669,7 +669,8 @@ def example(ex: dict) -> str:
     if hu:
         txt += (
             "\n\nThe first hadith of al-Bukhārī's Ṣaḥīḥ comes from al-Ḥumaydī from Sufyān b. ʿUyayna from Yaḥyā. "
-            f"3a found it to be a copy of al-Ḥumaydī's own Musnad (no. {hu['no_inbook']}): the same text, except "
+            f"3a found it to be a copy of al-Ḥumaydī's own Musnad (record {hu['no_inbook']} in the source; no. 28 in the "
+            "printed editions of al-Aʿẓamī and Ḥusayn Asad): the same text, except "
             "that al-Bukhārī's lacks the first of the two emigration clauses («فمن كانت هجرته إلى الله ورسوله فهجرته "
             "إلى الله ورسوله»). A copy is not counted as new evidence (D148), so al-Bukhārī's omission does not enter "
             "the test as a variant of its own.")

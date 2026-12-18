@@ -590,6 +590,8 @@ itself, book 8609, begins after the introduction):
 > السادسة: مَن ليس له من الحديث إلا القليل، ولم يثْبُت فيه ما يُترك حديثه من أجله، وإليه الإشارة بلفظ: مقبول، حيث يتابع، وإلا فَليِّنُ الحديث.
 > السابعة: مَن رَوَى عنه أكثرُ من واحد ولم يُوثّقْ، وإليه الإشارة بلفظ: مستور، أو مجهول الحال.
 
+**What the reports call *distrusted*.** In the study reports, a *distrusted* narrator is one at levels 8–12 (weak, unknown, abandoned, accused of lying, liar) or with no level at all. That puts three different things together: men the critics judged weak or liars, men they did not know (level 9, *majhūl*, which is not a judgement that a man was weak), and men the source leaves ungraded. Ungraded men are likelier in late books, which the gradings cover less well. The public report calls the group *weak or unknown*. The prediction files keep the word as it was committed, and the paper counts the three separately.
+
 ### Weakness classes — `config/grades.yaml: weakness`
 
 | class | members | why |
