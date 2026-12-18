@@ -585,12 +585,18 @@ date the origin of a saying or settle the authenticity of a particular report.
 """
 
 
+RERUN = ("*The scored tables were rerun on 18 December 2026 with the eight chains corrected in D269. No outcome changed. "
+         "The numbers from before are in [the report at 4ab188b](https://github.com/haseeb-crescent/itibar/blob/4ab188b/reports/"
+         "network_units.md). The counts in the critics’ screen moved for another reason: they read the ʿilal links as "
+         "rebuilt on 16 December (D260).*")
+
+
 def render(dest: Path):
     def read(name):
         return pd.read_parquet(dest / f"{name}.parquet")
 
     conclusion = plain_chronology(read)
-    sections = ["# The network, one saying at a time", "**Post hoc robustness study**",
+    sections = ["# The network, one saying at a time", "**Post hoc robustness study**", RERUN,
                 "## 1. In plain words", conclusion, mixing_tables(read), network_tables(read), scorecard(read),
                 headline_table(read), "## 5. Chronology and homonyms", chronology_overview(read), date_positions(read),
                 audit_tables(read, "tightened_"), audit_tables(read, ""),

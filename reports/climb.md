@@ -759,6 +759,10 @@ Reader agreement alone would hide that result.
 The following development report, its original cutoffs, missing readings and
 links describe the first run. The second run above supersedes its gate status.
 
+**Rebuilt on 18 December 2026.** The development tables in the dataset were rebuilt with the eight chains corrected in
+D269. Only rows that use six of those chains changed. No selected cutoff, gate, control or result did, so the numbers
+below are the same as [at 4ab188b](https://github.com/haseeb-crescent/itibar/blob/4ab188b/reports/climb.md).
+
 **Development report · no held-out score.** The source credits 310,676 records to companions or successors. In the development half, 3,343 candidate families cross an attribution boundary after removing copies. A stricter cutoff leaves 2,865. The instrument misses too many known comparisons to estimate how often sayings moved, identify who moved them, or measure how often critics noticed. The counts below describe the surviving records and the limits of matching them.
 
 ## 1. What the books contain
@@ -812,7 +816,7 @@ Sonnet read [800 development pairs](../labels/climb/README.md) in 30 score-by-le
 | Same text | .75 | 98.3% (96.6–99.5) | 23.7% (18.8–29.4) | 92.0% |
 | Text or ruling | .45 | 91.2% (87.6–94.1) | 50.0% (42.8–56.7) | 86.5% |
 
-[Full grid](../labels/climb/calibration.json). Sampling probabilities weight each resolved pair. Intervals resample blocks 999 times with θ fixed. Both point estimates meet their registered precision cutoffs. The recall denominator contains only retrieved candidates. Losses before retrieval and further losses during complete-linkage clustering are outside these intervals. The inclusive threshold does not by itself establish a common ruling.
+[Full grid](../labels/climb/calibration.json). In the dataset’s copy, `climb/pairs/calibration.json`, rebuilt on 18 December 2026, only the two entries at θ = .60 differ, because of a rounding fix made on 12 December. The selected cutoffs are the same. Sampling probabilities weight each resolved pair. Intervals resample blocks 999 times with θ fixed. Both point estimates meet their registered precision cutoffs. The recall denominator contains only retrieved candidates. Losses before retrieval and further losses during complete-linkage clustering are outside these intervals. The inclusive threshold does not by itself establish a common ruling.
 
 **The family gate did not pass.** Thirty [critic targets](../labels/climb/critic_targets.csv) were frozen from frequent linked disputes before calibration. These supply a Prophetic version and the critic’s named pivot. They lack independently hand-anchored stopped version IDs and cannot replace the required thirty manual families. Of the eleven version anchors in development, only two occurred in a P/C candidate family. Neither shared ID equalled the recorded pivot. [Lookup results](climb/targets.csv) leave the other nineteen unassessed. A discrepancy can reflect the scope of the dispute, a missed witness or a different definition of a pivot. No inference is drawn from it about a critic.
 
