@@ -786,7 +786,8 @@ def branching(B: Bundle, on: set[str], sub: dict[str, set[str]], layer: dict[str
         def branches(v: str) -> list[str]:
             return sorted(w for w in sub.get(v, ()) if qualifies(v, w))
     else:
-        st = students(B, on, sub)
+        # under `compiler_terminal: node` a compiler ends the graph, so he is in no condensation and no candidate
+        st = {v: ws for v, ws in students(B, on, sub).items() if v in narr_on}
         points = {v for v, ws in st.items() if len(ws) >= R.pupils}
         P = {v for v, ws in st.items() if len(ws & points) >= R.students}
 

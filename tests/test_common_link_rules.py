@@ -119,6 +119,19 @@ def test_record_carries_both_rules():
     assert r2["common_links"] == ["r3"]
 
 
+def test_a_common_link_who_compiled_a_book_ends_the_graph_under_the_old_compiler_setting():
+    """`make stages` reruns the records with `compiler_terminal: node`, where a compiler's node is the end of the line:
+    he is no branching point there, under either rule, and the record is still written."""
+    books = {i + 1: {"author_no": 100 + i, "compiler_rawi": x} for i, x in enumerate(X)}
+    c = corpus(books | {10: {"author_no": 110, "compiler_rawi": L}})         # the common link himself compiled a book
+    chs = fan((S[0], X[0]), (S[0], X[1]), (S[1], X[2]), (S[1], X[3]), (S[2], X[4]), (S[2], X[5]))
+    chs.append(chain(10, L, T, P))
+    mg = {"matn_no": 0, "nass": "", "sahaba_qty": 1}
+    assert pipeline.analyse_group(1, chs, c, mg)["record"]["common_links_juynboll"] == ["r3"]
+    with override({"structure": {"structure": {"compiler_terminal": "node"}}}):
+        assert pipeline.analyse_group(1, chs, c, mg)["record"]["common_links_juynboll"] == []
+
+
 def test_every_common_link_variant_is_valid():
     his = {"juynboll", "juynboll_strict", "juynboll_sources"}
     assert his <= set(N.common_link_variants())
