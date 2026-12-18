@@ -9,7 +9,8 @@ import re
 import shutil
 import subprocess
 import tempfile
-from pathlib import Path
+from collections import Counter, defaultdict
+from pathlib import Path, PurePosixPath
 
 import duckdb
 import pyarrow.parquet as pq
@@ -114,6 +115,24 @@ FIELDS = {
     "payload": "JSON-encoded, keyed viewing data, including the source fields used by the reader",
 }
 
+# The dataset's front page. Hugging Face refused it at 1.28 MB, with an entry for every file, and has accepted 0.57 MB.
+CARD_LIMIT = 500_000
+SMALL_FILE, MANY_FILES = 1_000_000, 30
+# The same tables built again for every stage or variant: one entry for the whole folder.
+RERUNS = {
+    "network/variants": "The network tables built again under each variant in `config/structure.yaml`, one folder for each",
+    "stages": "Chains and records after each cumulative correction in `config/stages/`, one folder for each stage",
+    "wording2/run_development/variants": "The development run’s tables built again under each changed setting, one folder for each",
+    "wording2/run_held_out/variants": "The held-out run’s tables built again under each changed setting, one folder for each",
+}
+# What the folders of many small files hold. A folder not named here keeps its files' own description.
+BATCHES = {
+    "climb/repair/labels": "Saved reading batches from the climb study’s repair, with the gold set and the agreement between readers",
+    "climb/v2": "The climb study’s samples, reader checks, results and summaries. Its larger files have their own entries",
+    "climb/v2/receipts/a": "Saved reading batches from study A of the climb study, one file for each batch",
+    "climb/v2/receipts/b": "Saved reading batches from study B of the climb study, one file for each batch",
+}
+
 
 def git(*args):
     return subprocess.check_output(["git", "-C", str(paths.ROOT), *args], text=True).strip()
@@ -197,6 +216,22 @@ def stat(file, rel, source, provenance):
     return result
 
 
+def card_entries(files):
+    """(name, files) for each entry on the front page: a table on its own, or a folder and what it stands for."""
+    files = [f for f in files if not f["file"].endswith((".index", ".index.json"))]
+    small = {f["file"] for f in files if "columns" not in f and f["bytes"] < SMALL_FILE}
+    crowded = {folder for folder, n in Counter(str(PurePosixPath(name).parent) for name in small).items()
+               if n > MANY_FILES}
+    listed = defaultdict(list)
+    for file in files:
+        name, parent = file["file"], str(PurePosixPath(file["file"]).parent)
+        folder = next((root for root in RERUNS if name.startswith(root + "/")), None)
+        if folder is None and name in small and parent in crowded:
+            folder = parent
+        listed[f"{folder}/" if folder else name].append(file)
+    return listed
+
+
 def card(manifest):
     intro = f"""---
 license: cc-by-4.0
@@ -237,8 +272,8 @@ carry it.
 - The critics' case files keep their registered tables in `ilal/registered/`, the rerun in
   `ilal/tests/` and the cell comparisons in `ilal/rebuild.json`. The climb study's saved batches
   are under `climb/v2/receipts/`, by study.
-- [The machine-readable manifest](manifest.json) lists the row counts, SHA-256 checksums and
-  upstream provenance.
+- [The machine-readable manifest](manifest.json) lists every file with its row count, SHA-256
+  checksum and upstream provenance, and the columns of every Parquet table.
 
 ## English
 
@@ -264,20 +299,34 @@ Cite as Haseeb Chaudhry, *Itibar, Hadith Transmission*, Hugging Face dataset
 [the Itibar source commit]({REPOSITORY}/commit/{manifest['itibar_commit']}).
 
 ## Files
+
+A folder of many small files has one entry, and so does a folder that holds the same tables again
+for each stage or variant. Its row count is the sum over its files, without the JSON files, which
+have none. [The manifest](manifest.json) lists each of those files, and the columns of each table.
 """
     bits = [intro]
-    for file in manifest["files"]:
-        if file["file"].endswith((".index", ".index.json")):
-            continue
+    for name, files in card_entries(manifest["files"]).items():
+        file = files[0]
         decisions = (f" Decisions {file['decision']} in [DECISIONS.md]({REPOSITORY}/blob/main/DECISIONS.md)."
                      if re.match(r"D\d", file["decision"]) else "")
-        bits.append(f"\n### `{file['file']}`\n\n{file['grain']}.{decisions}\n"
+        if name.endswith("/"):
+            folder = name.rstrip("/")
+            grain = RERUNS.get(folder) or BATCHES.get(folder, file["grain"])
+            bits.append(f"\n### `{name}`\n\n{grain}.{decisions}\n"
+                        f"\nFiles: {len(files)} · rows: {sum(f.get('rows', 0) for f in files)} · "
+                        f"bytes: {sum(f['bytes'] for f in files)}.\n")
+            continue
+        bits.append(f"\n### `{name}`\n\n{file['grain']}.{decisions}\n"
                     f"\nRows: {file.get('rows', '—')} · bytes: {file['bytes']} · SHA-256: `{file['sha256']}`.\n")
         if columns := file.get("columns"):
             bits.append("\n| Column | Meaning |\n| --- | --- |\n")
-            for name, col in columns.items():
-                bits.append(f"| `{name}` | {col['meaning']} |\n")
-    return "".join(bits)
+            for column, col in columns.items():
+                bits.append(f"| `{column}` | {col['meaning']} |\n")
+    page = "".join(bits)
+    if (size := len(page.encode("utf-8"))) >= CARD_LIMIT:
+        raise ValueError(f"The dataset's front page is {size:,} bytes, over the {CARD_LIMIT:,} it may take. "
+                         "Give the folders with the most files one entry each (RERUNS, MANY_FILES).")
+    return page
 
 
 def stage_keyed(src, target, key, source_hash, packing):

@@ -4,12 +4,15 @@ import json
 from html import unescape
 import re
 from collections import defaultdict
+from types import SimpleNamespace
 
+import duckdb
 import pyarrow as pa
 import pyarrow.parquet as pq
+import pytest
 
 from itibar import gold, numbering, paths
-from itibar.site import dataset, findings, studies
+from itibar.site import dataset, findings, publish, studies
 from itibar.site.deploy import section_selector
 from itibar.site.pages import Pages
 from itibar.site.search import SearchIndex
@@ -183,3 +186,62 @@ def test_method_and_residue_pages_render(tmp_path):
     for fact in ("**5,774 of 20,282 groups disagree** (28.5%)", "| aggregation | 2,612 |", "| chain | 88 |",
                  "| substance | 3,074 |", "| total | 5,774 | 100% | 3,281 | 2,493 |"):
         assert fact in residue, f"the residue page quotes {fact!r}: update residue.html"
+
+
+def _manifest(files):
+    return {"itibar_commit": "0" * 40, "files": sorted(files, key=lambda f: f["file"])}
+
+
+def _file(name, size, **more):
+    return {"file": name, "bytes": size, "sha256": "0" * 64, "grain": "A row", "decision": "", **more}
+
+
+def test_front_page_keeps_tables_and_gives_crowded_folders_one_entry():
+    table = {"rows": 9, "columns": {"group_id": {"type": "int64", "meaning": "The theme"}}}
+    batches = [_file(f"climb/v2/receipts/a/a-{n:04}.jsonl", 10, rows=2) for n in range(40)]
+    files = [*batches, _file("climb/v2/receipts/a/all.jsonl", 2_000_000, rows=80), _file("records.parquet", 100, **table),
+             _file("stages/s0/records.parquet", 100, **table), _file("stages/s1/records.parquet", 100, **table),
+             _file("stages/s1/notes.json", 5), _file("figures/one.csv", 10, rows=3), _file("records.index", 1)]
+    page = publish.card(_manifest(files))
+    assert re.findall(r"(?m)^### `(.*)`$", page) == [
+        "climb/v2/receipts/a/", "climb/v2/receipts/a/all.jsonl", "figures/one.csv", "records.parquet", "stages/"]
+    assert "Files: 40 · rows: 80 · bytes: 400." in page and "Files: 3 · rows: 18 · bytes: 205." in page
+    assert page.count("| `group_id` | The theme |") == 1
+    wide = {f"column_{n}": {"type": "int64", "meaning": "x" * 60} for n in range(8000)}
+    with pytest.raises(ValueError, match="front page"):
+        publish.card(_manifest([_file("wide.parquet", 100, rows=1, columns=wide)]))
+
+
+def test_front_page_stays_under_half_a_megabyte(tmp_path):
+    """Hugging Face refuses a longer page, and only when a release is uploaded. The committed files are most of the
+    release's files; the stage and variant tables below stand for those a full run writes."""
+    files = [publish.stat(src, rel, None, {}) for rel, src in publish.entries(tmp_path, set())]
+    assert len(files) > 1000
+    columns = {f"column_{n}": {"type": "int64", "meaning": f"column {n}"} for n in range(60)}
+    files += [_file(f"{root}/{run}/{name}.parquet", 5_000_000, rows=1000, columns=columns)
+              for root in publish.RERUNS for run in range(14) for name in ("chains", "nodes", "units")]
+    page = publish.card(_manifest(files))
+    assert len(page.encode("utf-8")) < 500_000
+    listed = publish.card_entries(_manifest(files)["files"])
+    assert sorted(f["file"] for group in listed.values() for f in group) == sorted(f["file"] for f in files)
+    for folder in publish.RERUNS | publish.BATCHES:
+        assert f"### `{folder}/`" in page, f"no crowded folder {folder}: drop its description"
+
+
+def test_sayings_that_share_a_book_number_keep_one_order(tmp_path):
+    row = {"title_en": "A saying", "opening": "", "kappa_all": 1, "n_chains": 1, "rule_v2_ibn_hajar": None,
+           "number_class": None, "companions": 0}
+    book = {"id": 1, "name": "كتاب", "tasnif_no": 1}
+    tied = [(30, 7), (10, 7), (20, 7), (40, 6)]
+
+    def listed(order):
+        con = duckdb.connect()
+        con.execute("CREATE TABLE members (book_id INT, group_id INT, id INT, no_inbook INT)")
+        con.executemany("INSERT INTO members VALUES (1, ?, ?, 5)", order)
+        corpus = SimpleNamespace(con=con, books={1: book}, cases=[], topic_tree=lambda: [], people={},
+                                 book=lambda b: ("The Book", "Kitāb", "كتاب", "al-Muḥaddith"))
+        Pages(tmp_path).browse(corpus, {g: row for g, _ in order}, {}, {}, {})
+        html = (tmp_path / "browse/collections/1/index.html").read_text()
+        return [int(g) for g in re.findall(r"reports/(\d+)/", html)]
+
+    assert listed(tied) == listed(tied[::-1]) == [40, 10, 20, 30]

@@ -399,7 +399,7 @@ class Pages:
         refs = defaultdict(dict)
         for b, key, hid, n in corpus.con.sql("""
                 SELECT book_id, group_id, id, no_inbook FROM members
-                ORDER BY book_id, no_inbook, id""").fetchall():
+                ORDER BY book_id, no_inbook, id, group_id""").fetchall():
             url = corpus.urls[key] if hasattr(corpus, "urls") else key
             if url in catalog:
                 refs[b].setdefault(url, []).append((n, standard_ref(hid)))
