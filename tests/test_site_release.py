@@ -196,6 +196,16 @@ def _file(name, size, **more):
     return {"file": name, "bytes": size, "sha256": "0" * 64, "grain": "A row", "decision": "", **more}
 
 
+def test_wording_scores_are_published_without_the_folder_they_were_written_in(tmp_path):
+    src, target = tmp_path / "scores.json", tmp_path / "published.json"
+    scores = {"run": "/home/someone/itibar/out/wording2/run_held_out", "strict": False, "note": "«كذا»"}
+    src.write_text(json.dumps(scores, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    publish.stage_scores(src, target, "wording2/run_held_out/scores.json", publish.sha256(src))
+    assert target.read_text(encoding="utf-8") == src.read_text(encoding="utf-8").replace("/home/someone/itibar/out/", "")
+    with pytest.raises(ValueError, match="changed"):
+        publish.stage_scores(src, target, "wording2/run_held_out/scores.json", "0" * 64)
+
+
 def test_front_page_keeps_tables_and_gives_crowded_folders_one_entry():
     table = {"rows": 9, "columns": {"group_id": {"type": "int64", "meaning": "The theme"}}}
     batches = [_file(f"climb/v2/receipts/a/a-{n:04}.jsonl", 10, rows=2) for n in range(40)]

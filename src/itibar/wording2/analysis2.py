@@ -364,6 +364,7 @@ def score(half: str, variant: str | None = None) -> dict:
     s["readings_319"] = readings_319(c)
     s["telling_case"] = telling_case(c)
     s["half"], s["variant"] = half, variant
+    s["run"] = run2.run_dir(half, variant).relative_to(paths.OUT_DIR).as_posix()     # not the folder on this machine
     return s
 
 
