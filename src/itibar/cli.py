@@ -116,6 +116,10 @@ def show(gid: int, file=sys.stdout) -> None:
     p(f" common link(s) {len(cls)}: " + ", ".join(
         f"{nm(v)} (d. {d if d is not None else '?'})" for v, d in list(zip(cls, rec["cl_death_year"]))[:8])
       + (" …" if len(cls) > 8 else ""))
+    his = rec["common_links_juynboll"]
+    p(f" by Juynboll's rule {len(his)}: " + ", ".join(
+        f"{nm(v)} (d. {d if d is not None else '?'})" for v, d in list(zip(his, rec["cl_juynboll_death_year"]))[:8])
+      + (" …" if len(his) > 8 else ""))
     p(f" partial common links: k=2 {rec['n_pcl_k2']}, k=3 {rec['n_pcl_k3']} · single-strand nodes {rec['n_single_strand']}"
       f" · bypass paths {rec['bypass_paths']} (chains {rec['bypass_chains']}) of {rec['paths_total']}"
       + (" [acyclic reduction]" if rec["paths_on_acyclic_reduction"] else ""))

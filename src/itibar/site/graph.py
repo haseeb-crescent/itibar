@@ -5,7 +5,7 @@ from collections import defaultdict
 from itertools import zip_longest
 
 OVERVIEW_NODES = 220
-ON_PATH, COMMON_LINK, BOOK_ROLE, NARRATOR_PAGE, SINGLE_STRAND = 1, 2, 4, 8, 16
+ON_PATH, COMMON_LINK, BOOK_ROLE, NARRATOR_PAGE, SINGLE_STRAND, COMMON_LINK_JUYNBOLL = 1, 2, 4, 8, 16, 32
 
 
 def project_edges(nodes, edges, node_ids, collapse):
@@ -99,7 +99,8 @@ def graph_data(corpus, record, node_rows, edge_rows, route_narrators, receipt):
         flags = (int(n["on_path"]) * ON_PATH | int(n["common_link"]) * COMMON_LINK
                  | int(n["compiler_role"] or n["book_transmitter_role"]) * BOOK_ROLE
                  | int(n["kind"] == "narrator" and rid in route_narrators) * NARRATOR_PAGE
-                 | int(n["single_strand"]) * SINGLE_STRAND)
+                 | int(n["single_strand"]) * SINGLE_STRAND
+                 | int(n["common_link_juynboll"]) * COMMON_LINK_JUYNBOLL)
         by_id[key] = len(nodes)
         nodes.append([key, name, death, level, p.get("rank"), n["layer"], flags, cut[key], n["ordinal"]])
 
@@ -123,7 +124,8 @@ def graph_data(corpus, record, node_rows, edge_rows, route_narrators, receipt):
         for expanded in (False, True):
             shown, drawn = project_edges(nodes, edges, eligible, collapse=not expanded)
             if not expanded and len(shown) > OVERVIEW_NODES:
-                marked = [i for i in sorted(shown) if nodes[i][7] or nodes[i][6] & COMMON_LINK or nodes[i][0] == "P"]
+                marked = [i for i in sorted(shown) if nodes[i][7] or nodes[i][6] & (COMMON_LINK | COMMON_LINK_JUYNBOLL)
+                          or nodes[i][0] == "P"]
                 bands = defaultdict(list)
                 for i in sorted(shown, key=lambda i: (-weight[i], i)):
                     bands[nodes[i][5]].append(i)

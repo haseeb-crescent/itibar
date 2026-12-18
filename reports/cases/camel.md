@@ -2,6 +2,8 @@
 
 Of 253 candidate versions, 25 carry the selected report. Their 29 distinct chains give **زكريا بن أبي زائدة الوادعي (r3010)** as the leading branching narrator (17 chains). The unfiltered pool gives عامر الشعبي (r4099).
 
+By our rule the common link of these chains is **جابر بن عبد الله الأنصاري (r2069)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 2 common links: **زكريا بن أبي زائدة الوادعي (r3010)**, **عبد الوهاب بن عبد المجيد الثقفي (r5280)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 1 distinct chains (dates 1, critic 0, borrowed 0, overlaps counted once). The remaining 28 give **زكريا بن أبي زائدة الوادعي (r3010)**.
 
 Within the Six Books, 7 chains give زكريا بن أبي زائدة الوادعي (r3010). The wider search adds 22 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **241 AH** · مسند أحمد بن حنبل.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | p46 | 8 | branch | سالم بن أبي الجعد · The article places the route through Sālim b. Abī al-Jaʿd among versions in which the Prophet physically intervenes and the camel speeds up. | present | r3182 · chains 3 · pupils 1 | present r3182 · chains 3 · pupils 1 |
 | p46 | 10 | branch | وهب بن كيسان · The article describes Vehb b. Keysān’s route as a physical intervention version: the Prophet prods the exhausted camel with a stick. | present | r8181 · chains 9 · pupils 1 | present r8181 · chains 9 · pupils 1 |

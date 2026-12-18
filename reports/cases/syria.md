@@ -2,6 +2,8 @@
 
 Of 26 candidate versions, 24 carry the selected report. Their 36 distinct chains give **يزيد بن قيس الأزدي (r8366)** as the leading branching narrator (36 chains). The unfiltered pool gives يزيد بن قيس الأزدي (r8366).
 
+By our rule the common link of these chains is **يزيد بن قيس الأزدي (r8366)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+
 Filtering removes 1 distinct chains (dates 1, critic 0, borrowed 0, overlaps counted once). The remaining 35 give **يزيد بن قيس الأزدي (r8366)**.
 
 One chain in the Six Books gives no branching hub. The wider search adds 35 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **235 AH** · مسند ابن أبي شيبة.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | p89 | 14 | hub | يزيد بن أبي حبيب · Identifies Yazid b. Abi Habib (d. 128 AH) as the principal common link across the versions and infers Egyptian circulation before his death. | open | No unique route match | open No unique route match |
 | p89 | 9 | wording | The combined versions transmitted through Yahya b. Ayyub use the compilation wording; the study treats this component as a preface to the Syria-praise motif and associates its occurrence with Iraqi versions. | observed | 15/23 texts contain the marker | observed 15/23 texts contain the marker |

@@ -51,11 +51,12 @@
 <section class="page-section" id="role">
   <h2>His place in transmission</h2>
   {% if lazy %}
-  <p><b>{{ number(role_counts.common) }}</b> <a href="{{ root }}glossary/#common-link">sayings spread from him</a>.
+  <p><b>{{ number(role_counts.common) }}</b> <a href="{{ root }}glossary/#common-link">{{ 'saying spreads' if role_counts.common == 1 else 'sayings spread' }} from him</a>{% if role_counts.common_juynboll is defined %}, <b>{{ number(role_counts.common_juynboll) }}</b> by Juynboll’s rule{% endif %}.
   <b>{{ number(role_counts.cut) }}</b> <a href="{{ root }}glossary/#bottleneck">pass only through him</a>.
   He carries <b>{{ number(role_counts.routes) }}</b> sayings on a line.</p>
   {% else %}<dl class="role-counts">
     <div><dt><a href="{{ root }}glossary/#common-link">sayings spread from him</a></dt><dd>{{ number(role_counts.common) }}</dd></div>
+    {% if role_counts.common_juynboll is defined %}<div><dt><a href="{{ root }}glossary/#common-link">by Juynboll’s rule</a></dt><dd>{{ number(role_counts.common_juynboll) }}</dd></div>{% endif %}
     <div><dt><a href="{{ root }}glossary/#bottleneck">sayings pass only through him</a></dt><dd>{{ number(role_counts.cut) }}</dd></div>
     <div><dt>sayings he carries on a line</dt><dd>{{ number(role_counts.routes) }}</dd></div>
   </dl>{% endif %}

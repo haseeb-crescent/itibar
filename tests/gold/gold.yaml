@@ -48,14 +48,9 @@ entries:
   scope: {companion: 5913, threshold: all}
   deviation_key: [r5913, r5719, r6796, r8272]
   known_deviations:
-    - reason: "homonym misresolution: 'Yahya b. Sa'id' under al-Taymi (d. 119 in the data, 120 in Taqrib) resolved to al-Qattan (r8271, b. 120, layer 9); the student of al-Taymi is al-Ansari"
-      sanad_ids: [320050, 320051, 320052, 320053, 320054, 320055]
-      misresolution: {resolved: r8271, intended: r8272}
-    - reason: "dropped link: 'Alqama missing between 'Umar and al-Taymi (al-Humaydi's chain; al-Humaydi's own Musnad has 'Alqama)"
-      sanad_ids: [349231, 349232]
     - reason: "route from al-Taymi via Muhammad b. 'Amr b. 'Alqama al-Laythi (r7225, Taqrib level 5), against the documented tafarrud of Yahya; absent at saduq_up and above"
       sanad_ids: [469869, 483205, 523109, 523110, 540745]
-    - reason: "route from 'Alqama via Muhammad b. Sulayman b. Abi Hathma (r7002, Taqrib level 6, Tarikh Dimashq), against the documented tafarrud of al-Taymi; absent at saduq_up and above"
+    - reason: "route from 'Alqama via Muhammad b. Sulayman b. Abi Hathma (r7002, Taqrib level 6, Tarikh Dimashq), against the documented tafarrud of al-Taymi; absent at saduq_up and above. The text itself reads 'Muhammad b. Sulayman', so this is not the database's error"
       sanad_ids: [519989]
   expect:
     kappa_eq: {all: 1, thiqa_up: 1}
@@ -64,6 +59,8 @@ entries:
     min_students: {r8272: 25}                            # "a wide fan below him"
     death_year: {r8272: 143}                             # terminus of the cut vertex Yahya b. Sa'id al-Ansari
   notes: >
+    Eight more chains left this line until config/chain_corrections.yaml (D269): six had al-Qattan for al-Ansari, and two
+    lacked 'Alqama, whom their text names.
     Whole group 319 also carries routes via Abu Sa'id al-Khudri, Anas and Ibn 'Abbas that the
     classical sources do not count; its whole-group kappa is recorded in reports/gold.md.
 

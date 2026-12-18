@@ -50,5 +50,5 @@ case:
     quotes:
       - {source: fath_1673, page_id: 689, from: "وقد اخرج البخاري حديث من كذب علي ايضا", to: "صريحا"}
   pending:
-    - {who: "Juynboll", work: "Muslim Tradition (Cambridge 1983), ch. 3, and the Encyclopedia of Canonical Ḥadīth (2007)",
-       claims: "against the hadith's mass transmission: the common links of its companion bundles and their dates"}
+    - {who: "Juynboll", work: "Encyclopedia of Canonical Ḥadīth (2007), his entries on this saying",
+       claims: "the common links of its companion bundles and their dates. His chapter in Muslim Tradition is in lie.yaml"}

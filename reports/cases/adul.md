@@ -2,6 +2,8 @@
 
 Of 495 candidate versions, 304 carry the selected report. Their 378 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (99 chains). The unfiltered pool gives سماك بن حرب الذهلي (r3638).
 
+By our rule these chains have 7 common links, among them **بريدة بن الحصيب الأسلمي (r1841)**, **جابر بن سمرة العامري (r2065)**, **جابر بن عبد الله الأنصاري (r2069)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 4 common links, among them **داود بن أبي هند القشيري (r2772)**, **أبو هريرة الدوسي (r4396)**, **عكرمة مولى ابن عباس (r5703)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 3 distinct chains (dates 3, critic 0, borrowed 0, overlaps counted once). The remaining 375 give **محمد بن شهاب الزهري (r7272)**.
 
 Within the Six Books, 45 chains give محمد بن شهاب الزهري (r7272). The wider search adds 333 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **179 AH** · موطأ مالك رواية يحيى اللي
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | adul | 38 | hub | ابن شهاب الزهري · Pavlovitch locates the earliest version in al-Zuhrī’s circulation in the first quarter of the second Islamic century; he reconstructs it as an anonymous confession report without the later name and other stipulations. | agree | r7272 · chains 99 · pupils 10 | agree r7272 · chains 98 · pupils 9 |
 | adul | 38 | wording | عبد الرزاق الصنعاني · He attributes the expanded conditions of sanity and iḥṣān in the long version to ʿAbd al-Razzāq. | unseen | 0/291 texts contain the marker | unseen 0/287 texts contain the marker |

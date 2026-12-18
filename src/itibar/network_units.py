@@ -80,12 +80,23 @@ def oral_branch(gid, recs, world):
 
 
 def link_sets(gid, recs, world):
+    """k -> (common links, the other partial ones). Under another rule there is one row, k = 0: its common links, and
+    its own partial common links."""
     g = oral_branch(gid, recs, world)
+    if world.link_rule != "itibar":
+        b = structure.branching(g.B, g.on, g.sub, rule=world.link_rule)
+        return {0: (sorted(b.common_links), sorted(b.points - set(b.common_links)))}
     out = {}
     for k in (2, 3):
         b = structure.branching(g.B, g.on, g.sub, link_k=k)
         out[k] = (sorted(b.common_links), sorted(b.pcl[k] - set(b.common_links)))
     return out
+
+
+def out_dir(variant=None):
+    """The default run's tables, or those of a variant of config/common_link.yaml (`network_variants`)."""
+    d = paths.OUT_DIR / "network_units"
+    return d if variant is None else d / "variants" / variant
 
 
 SCORE_TABLES = ("links", "joins", "draws", "gains", "routes", "solitude", "tabarani")
@@ -104,6 +115,10 @@ def measure(c):
     w = WORLD
     out = defaultdict(list)
     for unit, uid, comp, chains in scopes(c):
+        if w.books is not None:
+            chains = [ch for ch in chains if ch.book_id in w.books]
+            if not chains:
+                continue
         b = unit_base(c, unit, uid, comp)
         estimator = {**b, "unit": "G" if unit == "C" else "K"}
         source = f"r{comp}" if unit == "R" and comp.isdigit() else None
@@ -123,8 +138,8 @@ def measure(c):
         out["gains"].extend(N.gain_rows(b, c.key, recs, {r["sanad_id"]: r["cls"] for r in joins}, w, source))
         if unit == "C" or comp.isdigit():
             out["draws"].extend(N.draw_rows(b, c.key, recs, w, source))
-        for k in (2, 3):
-            out["routes"].extend({**r, "k": k} for r in N.route_rows(b, c.key, recs, w, k))
+        for k in (2, 3) if w.link_rule == "itibar" else (0,):
+            out["routes"].extend({**r, "k": k} for r in N.route_rows(b, c.key, recs, w, k or None))
         if unit == "C":
             out["solitude"].extend({**r, **b} for r in N.solitude(c.key, recs, w))
             out["exceptions"].extend({**r, **b} for r in N.exception_rows(c.key, chains, w))
@@ -258,12 +273,21 @@ def main(argv=None):
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--stage", choices=["all", "network", "score", "audit", "mixing", "strays", "baseline", "tighten"], default="all")
     parser.add_argument("--fixture", action="store_true", help="Allow fixture inputs without identity and ʿilal tables")
+    parser.add_argument("--variant", choices=sorted(N.common_link_variants()),
+                        help="the network tables under another common-link rule or set of books; writes "
+                             "out/network_units/variants/<name> and nothing else")
     args = parser.parse_args(argv)
     if args.workers < 1:
         parser.error("--workers must be at least one")
-    dest = paths.OUT_DIR / "network_units"
+    dest = out_dir(args.variant)
     dest.mkdir(parents=True, exist_ok=True)
     con = data.views()
+    if args.variant:
+        by_group = load.chains_by_group(con)
+        world = N.world(con, by_group, variant=args.variant)
+        for name, df in measures(cluster_inputs(con, by_group), world, args.workers).items():
+            write(df, dest, name)
+        return
     if args.stage in ("all", "audit"):
         identity = paths.OUT_DIR / "identity"
         flags = chronology(con, load.corpus(con), None if args.fixture else identity)

@@ -1,0 +1,38 @@
+# Corrections to the source database's chains (DECISIONS D269). The database resolves every name in a chain to a person.
+# Where it picked a man who cannot be meant, or left out a man its own text names, the chain is corrected here, in the
+# open: which report, which chains, what changes, and on what evidence. data.views() applies this list wherever a stage
+# reads chains, and only where the chain still reads as `from` or `between` says, so applying it twice changes nothing.
+# The source file itself is never edited.
+#
+# Only what the evidence settles belongs here. A name the text really has stays, even when it is a slip. A route the
+# critics reject stays too: it was transmitted, and the network is there to show it.
+corrections:
+  - id: subki-yahya
+    hadith_id: 309968                   # al-Subkī, Muʿjam al-shuyūkh, "Actions are judged by intentions" (theme 319)
+    sanad_ids: [320050, 320051, 320052, 320053, 320054, 320055]
+    replace: {seq: 17, from: 8271, to: 8272}      # Yaḥyā b. Saʿīd: al-Qaṭṭān -> al-Anṣārī
+    written: "يَحْيَى بْنُ سَعِيدٍ"
+    why: >-
+      The text says only "Yaḥyā b. Saʿīd", between Jaʿfar b. ʿAwn and Muḥammad b. Ibrāhīm al-Taymī. The database took him
+      for Yaḥyā b. Saʿīd al-Qaṭṭān, who cannot have heard from al-Taymī: he says himself that he was born at the start of
+      120, and al-Taymī died in 119, 120 or 121.
+    evidence:
+      - {says: "al-Mizzī's entry for this saying (no. 10612) gives al-Anṣārī's name in full on this route. The project's report to the database's maintainer has listed the error since PR 19 (reports/audit_upstream.md, audit/mizzi_confirmed.jsonl)", url: "https://shamela.ws/book/11385/15281", cite: "al-Mizzī, Tuḥfat al-Ashrāf 11/91-92"}
+      - {says: "al-Qaṭṭān says that he was born at the beginning of the year 120", url: "https://shamela.ws/book/3722/16890", cite: "al-Mizzī, Tahdhīb al-Kamāl 31/341"}
+      - {says: "al-Taymī's death is given as 119, 120 or 121", url: "https://shamela.ws/book/3722/12816", cite: "al-Mizzī, Tahdhīb al-Kamāl 24/305"}
+      - {says: "Yaḥyā b. Saʿīd al-Anṣārī is listed among al-Taymī's students", url: "https://shamela.ws/book/3722/12815", cite: "al-Mizzī, Tahdhīb al-Kamāl 24/304"}
+      - {says: "Jaʿfar b. ʿAwn is listed among al-Anṣārī's students", url: "https://shamela.ws/book/3722/16898", cite: "al-Mizzī, Tahdhīb al-Kamāl 31/349"}
+      - {says: "In the whole database al-Qaṭṭān has this saying, or any other, from al-Taymī on these six chains only, and Jaʿfar b. ʿAwn has 68 chains from al-Anṣārī, 19 of them for this saying"}
+  - id: iyad-alqama
+    hadith_id: 342572                   # al-Qāḍī ʿIyāḍ, al-Ilmāʿ, the same saying, through al-Bukhārī and al-Ḥumaydī
+    sanad_ids: [349231, 349232]
+    insert: {rawi_id: 5719, between: [6796, 5913], start: 607, end: 637}      # ʿAlqama b. Waqqāṣ
+    written: "عَلْقَمَةَ بْنَ أَبِي وَقَّاصٍ"
+    why: >-
+      The text says that al-Taymī heard ʿAlqama, who heard ʿUmar. The chain in the database goes from al-Taymī straight to
+      ʿUmar, who died in 23, before al-Taymī was born. The text calls him "ʿAlqama b. Abī Waqqāṣ", a slip for ʿAlqama b.
+      Waqqāṣ, which may be why he was not matched.
+    evidence:
+      - {says: "The report's own text names him between the two"}
+      - {says: "ʿIyāḍ quotes the hadith from al-Bukhārī, and with ʿAlqama restored his chain matches al-Bukhārī's in full"}
+      - {says: "al-Taymī is listed among ʿAlqama's students", url: "https://shamela.ws/book/3722/10445", cite: "al-Mizzī, Tahdhīb al-Kamāl 20/314"}

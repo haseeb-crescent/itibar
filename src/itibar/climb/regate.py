@@ -7,7 +7,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from itibar import paths
+from itibar import data, paths
 from itibar.climb.blind import DEST, ROOT, read, write
 from itibar.climb.controls import book_control, chain_control
 from itibar.climb.ledger import common, routes, write_ledger
@@ -41,7 +41,7 @@ def build(c, theta, dest):
         ("verdicts", "ilal/verdicts"),
     ]:
         c.read_parquet(str(paths.OUT_DIR / f"{file}.parquet")).create_view(name)
-    c.read_parquet(str(paths.PARQUET_DIR / "sanad_rawis.parquet")).create_view("sr")
+    data.chain_table(c, "sr")
     c.sql("from people").create_view("rawis")
     routes(c)
     write_ledger(c, dest)

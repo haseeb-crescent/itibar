@@ -504,6 +504,8 @@ The chains decoded for records the corpus left unparsed count here only at posit
 
 Of 366 candidate versions, 162 carry the selected report. Their 200 distinct chains give **عروة بن الزبير الأسدي (r5594)** as the leading branching narrator (132 chains). The unfiltered pool gives عروة بن الزبير الأسدي (r5594).
 
+By our rule the common link of these chains is **عائشة بنت أبي بكر الصديق (r4049)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **عائشة بنت أبي بكر الصديق (r4049)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 4 distinct chains (dates 1, critic 3, borrowed 0, overlaps counted once). The remaining 196 give **عروة بن الزبير الأسدي (r5594)**.
 
 Within the Six Books, 30 chains give عروة بن الزبير الأسدي (r5594). The wider search adds 170 chains from other books.
@@ -518,7 +520,7 @@ Earliest book bound **197 AH** · موطأ عبد الله بن وهب.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | idlibi | 16 | branch | عروة بن الزبير → هشام بن عروة · Hishām reports through his father. | present | r8055 · chains 117 · pupils 22 | present r8055 · chains 117 · pupils 22 |
 | idlibi | 16 | independent | عروة بن الزبير → ابن شهاب الزهري · The Maʿmar route through al-Zuhrī and ʿUrwa counters a sole Hishām attribution. | present | r7272 · chains 14 · pupils 1 | present r7272 · chains 14 · pupils 1 |

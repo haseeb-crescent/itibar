@@ -79,20 +79,23 @@ the source the measure tests against.
 
 - **The single line agrees.** At every step of the line the classical authors name, our chains are nearly all on it.
   The structure is what Ibn al-Ṣalāḥ describes: single at the start, wide at the end. The network says the same in
-  its own terms. ʿUmar is the common link of his report, Yaḥyā a partial common link, and only
+  its own terms. ʿAlqama is the common link of ʿUmar's report, Yaḥyā a partial common link, and only
   {{structure.319.kappa.thiqa_up}} independent line remains when the threshold admits only thiqa narrators.
-- **Why the network puts the common link at ʿUmar, not at Yaḥyā.** The network's common link is the uppermost
-  narrator with two branches that each reach further branching (D14–D15). Two chains go from ʿUmar to al-Taymī
-  without ʿAlqama. That gives ʿUmar a second branch, and with it the common link. A few more chains reach al-Taymī
-  without Yaḥyā: Muḥammad b. ʿAmr's five, and six whose «يحيى بن سعيد» the corpus reads as al-Qaṭṭān (d. 198), who
-  cannot have heard al-Taymī. The network's rule counts every such route. The classical account weighs them and sets
-  them aside.
+- **Why the network puts the common link at ʿAlqama, not at Yaḥyā.** The network's common link is the uppermost
+  narrator with two branches that each reach a book or branch again (D14–D15). One chain, in a book of the sixth
+  century, names Muḥammad b. Sulaymān where the others name al-Taymī. That gives ʿAlqama a second branch, and with it
+  the common link. Five more chains reach al-Taymī through Muḥammad b. ʿAmr instead of Yaḥyā. The network's rule
+  counts every such route. The classical account weighs them and sets them aside. By Juynboll's own rule, which asks
+  for three students who each have two, the common link is Yaḥyā
+  ([both rules](../common_link_rules.md)).
+- **Two corrections.** Eight chains carried errors of the database, and the network named ʿUmar because of them. Six
+  had al-Qaṭṭān (born 120) hearing from al-Taymī (died about 120), where al-Anṣārī is meant. Two left out ʿAlqama,
+  whom their own text names. They are corrected in the open, with the evidence (`config/chain_corrections.yaml`, D269).
 - **The borrowing measure and the critics.** Abū Saʿīd's route and Muḥammad b. ʿAmr's route read as borrowed from
   Yaḥyā's versions. Al-Dāraquṭnī (dq:2269) and Abū Ḥātim (iah:0362) prefer Mālik's line through Yaḥyā to the Abū
   Saʿīd line through Mālik. Al-Dāraquṭnī (dq:0213) prefers Yaḥyā's form to the one Sahl b. Ṣuqayr gives through
   Muḥammad b. ʿAmr. The flag is weak support on its own (about twice as likely under a planted dive), so the measure
-  points the critics' way without settling the question. The route read as al-Qaṭṭān's also reads as borrowed, as a
-  misread «يحيى بن سعيد» would.
+  points the critics' way without settling the question.
 - **The counts of the spread.** Our {{hub.8272.students}} students below Yaḥyā are the students in the corpus's
   books, not every student the classical authors knew of. The gap to 250–700 is the gap between surviving written
   chains and the lists the counters compiled. Ibn Ḥajar's own count, under a hundred, is nearer ours.
@@ -103,14 +106,11 @@ the source the measure tests against.
 
 - **A verdict.** The case states what the classical account and the network each conclude about the structure. It
   does not judge the report.
-- **Juynboll's reading.** His entry on Yaḥyā b. Saʿīd in the Encyclopedia of Canonical Ḥadīth is listed as pending
-  in the encoding. It waits for the text and is not encoded from memory, so the comparison with a modern reading of
-  the same structure is not made yet.
-- **Identities.** Al-Qaṭṭān's six chains are a corpus reading the case can point to but not correct, and the
-  narrator table carries duplicate entries for some men: al-Taymī has a second id, under which a supplemental chain
-  adds him as a student of ʿAlqama.
-  The network's common link at ʿUmar rests on two chains that skip ʿAlqama, which a reader of the books might count
-  as a dropped name.
+- **All of Juynboll's entry.** His claims come from the entry on Yaḥyā b. Saʿīd in the *Encyclopedia of Canonical
+  Ḥadīth* and from the book's introduction, as far as its preview shows them. The
+  [catalogue comparison](#catalogue-comparison--actions-are-judged-by-intentions) below lists each one.
+- **Identities.** The narrator table carries duplicate entries for some men: al-Taymī has a second id, under which a
+  supplemental chain adds him as a student of ʿAlqama.
 - **Absence of borrowing.** The single route that shows no sign (Ibn ʿAbbās's, one version) is not cleared by it: the
   instrument misses about two planted dives in three.
 - **The supplemental chains.** Records the corpus left unparsed add {{supplemental.chains}} chains at settled positions.

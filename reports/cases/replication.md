@@ -12,38 +12,38 @@ That branching fits Wahid’s test and the patterns in Akpınar’s tables. Is t
 
 In a separate **post hoc** comparison we put Mālik’s own two Muwaṭṭaʾ recensions at his node and still count no copies. Sixteen pupil lines become readable. All 89 readable versions **cannot flag** under D220. **Both recensions have the same compiler.** D220 needs two distinct compilers on the source line for a feature to count in its favour, so these scores cannot cross the positive threshold. The verb split tells us that the lines differ in one word. The instrument asks whether a version shares diagnostic readings with Mālik more than with its own line. Neither test proves independence. D220’s calibration predates this change in eligibility. [Group 44](fitr.md) gives the power figures and both readings for every pupil.
 
-Qureshi objects to dating the more detailed version later on length alone. The confession case below shows why that matters. Juynboll’s 1993 article and Motzki’s reply still [await full text](README.md#waiting-for-full-text). Accounts of their positions in other papers receive no votes in their names.
+Qureshi objects to dating the more detailed version later on length alone. The confession case below shows why that matters. Juynboll’s 1993 article could not be obtained. The claims counted as his come from sentences that Motzki quotes word for word and from Juynboll’s own later summary. Motzki’s reply is [still to be encoded](README.md#waiting-for-full-text). A summary of a scholar’s position in someone else’s paper receives no vote in that scholar’s name.
 
 ## What agrees
 
-Across **32 reports and 39 publications**, the leading branching narrator matches **9 of 18** comparable hub claims. A proposed partial hub has at least two observed pupils in **19 of 20** comparable claims. The two tests ask different questions. Several narrators can branch in one report, but only one can lead the count. **Filtering costs one hub agreement (8 of 18) and leaves partial hubs at 19 of 20.**
+Across **33 reports and 41 publications**, the leading branching narrator matches **9 of 20** comparable hub claims. A proposed partial hub has at least two observed pupils in **28 of 31** comparable claims. The two tests ask different questions. Several narrators can branch in one report, but only one can lead the count. **Filtering costs one hub agreement (8 of 20) and leaves partial hubs at 28 of 31.** This test counts pupils and chains. It is not Juynboll’s rule: [the two rules are compared here](../common_link_rules.md#3-the-check-on-his-own-cases).
 
 | Measure | Claims | Face value | Unscored | Filtered |
 |---|---|---|---|---|
-| Leading hub | 23 | 9/18 | 5 | 8/18 |
-| Partial hub | 22 | 19/20 | 2 | 19/20 |
+| Leading hub | 25 | 9/20 | 5 | 8/20 |
+| Partial hub | 33 | 28/31 | 2 | 28/31 |
 | Named branch present | 30 | 26/26 | 4 | 25/26 |
 | Claimed independent route present | 8 | 5/5 | 3 | 5/5 |
-| Borrowing flag | 5 | 1/4 | 1 | 2/5 |
+| Borrowing flag | 11 | 2/5 | 6 | 3/6 |
 | Wording marker found | 42 | 18/24 | 18 | 18/24 |
 | Origin date | 9 | No equivalent test | 9 | No equivalent test |
 | Origin place | 3 | No equivalent test | 3 | No equivalent test |
 
-Each row counts claims, including separate scholarly readings of one report. The 35 contextual observations carry no score. Four hub proposals are at the Companion level and one has a name conflict. Two proposed partial links lack a unique match. A match on a branch means the named path is present. Names are resolved among people on the selected chains, so the branch rows measure coverage conditional on resolution. They are unsuitable as accuracy rates. The five observed paths claimed as independent remain **unresolved as to independence**. The borrowing row counts a flag among decisive instrument readings. Three show no sign and one further route splits. A negative reading cannot establish that a route was independent. See the [instrument and its limited sensitivity](borrowing.md).
+Each row counts claims, including separate scholarly readings of one report. The 43 contextual observations carry no score. Four hub proposals are at the Companion level and one has a name conflict. Two proposed partial links lack a unique match. A match on a branch means the named path is present. Names are resolved among people on the selected chains, so the branch rows measure coverage conditional on resolution. They are unsuitable as accuracy rates. The five observed paths claimed as independent remain **unresolved as to independence**. The borrowing row counts a flag among decisive instrument readings. Three show no sign and one further route splits. Four cannot be read and one has no unique match. A negative reading cannot establish that a route was independent. See the [instrument and its limited sensitivity](borrowing.md).
 
 The wording row tests only the presence of a specified marker. Six searches found no marker, including narrow Arabic formulations that may miss paraphrases. None of the 42 wording claims receives an automatic vote for **originality**. The nine date claims include seven numerical comparisons with the earliest compiler-death bound. That bound can exclude an origin later than the book, but cannot identify the first telling. Place comparisons use recorded residences only. One leading narrator lacks a recorded residence. For example, Shuʿba’s Basra and Wāsiṭ are consistent with Juynboll’s Iraqi account, and the earliest book bound of 154 AH falls inside his proposed interval. Neither observation locates the first telling.
 
 **What filtering changes.** D230–D231 keep the report, names and claim restrictions fixed. We remove the union once. D229’s dates screen requires impossible hearing dates and no listing by al-Mizzī. The other two sets come from the linked final critic rejections and D220 borrowed routes. We use the corpus removals in the selected clusters at either published branching threshold (2 or 3), across cluster and report networks. Every recorded occurrence of a flagged route goes. We then repeat the tests on surviving chains and their versions. The unscored count describes face value. The post hoc compiler comparison never feeds the screens.
 
-Critic rejections alone move both leaders. In [standing firm](straight.md), ʿUrwa overtakes al-Zuhrī, costing the agreement. In [dyeing grey hair](dye.md), Abū Salama overtakes Hishām without a scored hub claim. The critics’ screen also removes all 14 selected chains through Ibn ʿAmr in [the three mosques](trip.md). It leaves one of two readable Sharīk versions in [the marital-age comparison](aisha_marital_age.md). The one flag remains, so a split becomes a flag without any new positive evidence.
+Critic rejections alone move two leaders. In [standing firm](straight.md), ʿUrwa overtakes al-Zuhrī, costing the agreement. In [dyeing grey hair](dye.md), Abū Salama overtakes Hishām without a scored hub claim. In [the intentions case](innama_al_amal.md), setting aside one borrowed route moves the lead from ʿAlqama to al-Taymī, and no score changes. The critics’ screen also removes all 14 selected chains through Ibn ʿAmr in [the three mosques](trip.md). It leaves one of two readable Sharīk versions in [the marital-age comparison](aisha_marital_age.md). The one flag remains, so a split becomes a flag without any new positive evidence.
 
-**Compiler audit.** Across all 32 reports we checked the leader and every narrator with at least two named pupils whose line lacked eligible wording. We also traced copies to their originating compiler where available. [All pupil comparisons](data/compiler_witnesses.csv) give registered and post hoc readings side by side. Of 397 comparisons, 254 across 18 cases now return scores. The rest lack a reading. A single compiler on the restored side cannot supply a positive diagnostic feature. In [the stone case](stone.md) even ʿAbd al-Razzāq’s book points to Hammām’s text. The witness belongs at Hammām. The five comparisons there remain unreadable.
+**Compiler audit.** Across all 33 reports we checked the leader and every narrator with at least two named pupils whose line lacked eligible wording. We also traced copies to their originating compiler where available. [All pupil comparisons](data/compiler_witnesses.csv) give registered and post hoc readings side by side. Of 481 comparisons, 315 across 19 cases now return scores. The rest lack a reading. A single compiler on the restored side cannot supply a positive diagnostic feature. In [the stone case](stone.md) even ʿAbd al-Razzāq’s book points to Hammām’s text. The witness belongs at Hammām. The five comparisons there remain unreadable.
 
 ## How much work went into the comparison
 
 | Scope | Studies | Hub | Partial | Study IDs |
 |---|---|---|---|---|
-| Bundle and dives | 5 | 5/9 | 6/6 | corpus, debate, eich, little, wahid |
+| Bundle and dives | 7 | 5/11 | 15/17 | corpus, debate, eich, enc, little, nafi, wahid |
 | Bundle | 27 | 4/9 | 13/14 | adul, akpinar, brevity, dye, flag, fly, k12, kesgin, lie, p100, p15, p38, p46, p47, p48, p49, p50, p51, p72, p87, p89, p92, p93, ruq, seven, ubada, unw |
 | Focused comparison | 7 | — | — | idlibi, k3, k4, kaya, nagel, p20, scheiner |
 
@@ -51,11 +51,11 @@ The first group maps a bundle and discusses whether apparent alternative routes 
 
 ## Where the counts part
 
-* **Scale of the claim.** Eight of the nine different hub readings still have at least two pupils. A link for one recension can lose the count across the whole episode. In [the mission against Abū Rāfiʿ](murder.md), the Kufan Abū Isḥāq has 18 chains and four pupils, the Medinan al-Zuhrī five and three. The smaller line has the earlier book bound, 224 against 256 AH. The 2012 reply discusses both. Ahmad questions what one can infer above a common link. The corpus cannot fill in missing sīra material.
-* **One pupil left.** In [first revelation](iqra.md), 69 chains pass through ʿUrwa but all lead to the same next pupil. The report-wide test selects al-Zuhrī. In [the flag case](flag.md), only one pupil remains below ʿAbd al-Ghaffār on the specified line. This is the single partial-hub mismatch.
-* **Report boundaries.** The leading narrator changes in 12 of 32 cases when moving from the entire candidate pool to report-specific words and, where specified, a Companion. This is sensitivity to selection. It does not prove that every excluded fragment belongs to a different report. In [group 162](seven.md), hadith 162219 gives the saying without the dispute. The retained encounter has al-Zuhrī on 101 of 102 chains, with branching through Mālik and al-Layth.
-* **Identity and chronology.** Two named examples needed a raw-chain check. In [1341](fly.md), 30109 supports the name ʿUtba b. Muslim despite a conflicting nickname. In [3535](syria.md), both raw witnesses name Yazīd b. Abī Ḥabīb, but r8366 has a different name and nickname. That claim stays open. Across 17 reports, 52 distinct ordered pairs have a recorded teacher death before the pupil’s birth. Bad dates or a merged identity could cause this. We have no verified count of homonyms and attribute no disagreement to these flags alone.
-* **Coverage.** Expanding beyond the Six Books changes the leader in 7 of 28 cases with a six-book hub. In 4 more, the smaller sample has no branching hub. In [the fly report](fly.md) four chains in the Six Books put ʿUtba first. Adding 64 from other books moves Ibn ʿAjlān ahead. In [the contagion report](contagion.md), adding 380 leaves al-Zuhrī first. Kesgin counts 29 routes against 54 chain records here in the Six Books. Hacıoğlu counts 18 paths against [21 records](child.md). Neither subtraction identifies unseen routes without a witness-by-witness concordance. The index counts additional chain records outside the Six Books, not extra independent lines or a reconstruction of every author’s library.
+* **Scale of the claim.** Ten of the eleven different hub readings still have at least two pupils. A link for one recension can lose the count across the whole episode. In [the mission against Abū Rāfiʿ](murder.md), the Kufan Abū Isḥāq has 18 chains and four pupils, the Medinan al-Zuhrī five and three. The smaller line has the earlier book bound, 224 against 256 AH. The 2012 reply discusses both. Ahmad questions what one can infer above a common link. The corpus cannot fill in missing sīra material.
+* **One pupil left.** In [first revelation](iqra.md), 69 chains pass through ʿUrwa but all lead to the same next pupil. The report-wide test selects al-Zuhrī. In [the flag case](flag.md), only one pupil remains below ʿAbd al-Ghaffār on the specified line. Two more partial hubs do not match: in [the intentions case](innama_al_amal.md), Zuhayr b. Muḥammad and Yaḥyā b. Qazaʿa have one chain each.
+* **Report boundaries.** The leading narrator changes in 13 of 33 cases when moving from the entire candidate pool to report-specific words and, where specified, a Companion. This is sensitivity to selection. It does not prove that every excluded fragment belongs to a different report. In [group 162](seven.md), hadith 162219 gives the saying without the dispute. The retained encounter has al-Zuhrī on 101 of 102 chains, with branching through Mālik and al-Layth.
+* **Identity and chronology.** Two named examples needed a raw-chain check. In [1341](fly.md), 30109 supports the name ʿUtba b. Muslim despite a conflicting nickname. In [3535](syria.md), both raw witnesses name Yazīd b. Abī Ḥabīb, but r8366 has a different name and nickname. That claim stays open. Across 18 reports, 54 distinct ordered pairs have a recorded teacher death before the pupil’s birth. Bad dates or a merged identity could cause this. We have no verified count of homonyms and attribute no disagreement to these flags alone.
+* **Coverage.** Expanding beyond the Six Books changes the leader in 8 of 29 cases with a six-book hub. In 4 more, the smaller sample has no branching hub. In [the fly report](fly.md) four chains in the Six Books put ʿUtba first. Adding 64 from other books moves Ibn ʿAjlān ahead. In [the contagion report](contagion.md), adding 380 leaves al-Zuhrī first. Kesgin counts 29 routes against 54 chain records here in the Six Books. Hacıoğlu counts 18 paths against [21 records](child.md). Neither subtraction identifies unseen routes without a witness-by-witness concordance. The index counts additional chain records outside the Six Books, not extra independent lines or a reconstruction of every author’s library.
 
 ## When readings compete
 
@@ -73,14 +73,14 @@ The following contrasts are absent from the registered claims. They are not clai
 
 ## Limits of this pass
 
-The 116-entry census contains 62 Tier A records. These tables cover the 34 available complete studies and five related studies. This is a selection by access. A missing publication cannot contribute votes. The waiting list includes both Su studies (419 and 728), both Surraq chapters (4150), and the separate Shoemaker critique among the responses. Some studies cover several families or sources outside the indexed corpus. Results apply to the report and claims specified in each label. A page reference identifies where to check a paraphrase. It does not certify the entire reconstruction.
+The 116-entry census contains 62 Tier A records. These tables cover the 34 available complete studies, five related studies and two by Juynboll that were encoded without a complete file. This is a selection by access. A missing publication cannot contribute votes. The waiting list includes both Su studies (419 and 728), both Surraq chapters (4150), and the separate Shoemaker critique among the responses. Some studies cover several families or sources outside the indexed corpus. Results apply to the report and claims specified in each label. A page reference identifies where to check a paraphrase. It does not certify the entire reconstruction.
 
 ## Case index and reproduction
 
 | Groups | Report | Study IDs | Chains | Leading narrator | Outside six | Hub vs six |
 |---|---|---|---|---|---|---|
 | 1 | [Whoever deliberately lies about me](man_kadhaba.md) | lie | 1007 | شعبة بن الحجاج العتكي (r3795) | 990 | Changed |
-| 44 | [The Prophet prescribed the end-of-Ramadan alms](fitr.md) | akpinar, p20, wahid | 250 | نافع مولى ابن عمر (r7863) | 222 | Same |
+| 44 | [The Prophet prescribed the end-of-Ramadan alms](fitr.md) | akpinar, nafi, p20, wahid | 250 | نافع مولى ابن عمر (r7863) | 222 | Same |
 | 50 | [The prayer salutation](tah.md) | p72 | 640 | شقيق بن سلمة الأسدي (r3825) | 566 | Same |
 | 73 | [A man confesses adultery](adul.md) | adul, brevity | 378 | محمد بن شهاب الزهري (r7272) | 333 | Same |
 | 113, 176, 8340 | [The expedition and negotiations at Ḥudaybiya](hud.md) | corpus, debate | 19 | محمد بن شهاب الزهري (r7272) | 15 | Changed |
@@ -92,6 +92,7 @@ The 116-entry census contains 62 Tier A records. These tables cover the 34 avail
 | 217 | [The dead suffer from the living’s weeping](cry.md) | lie, p47 | 241 | عبد الله بن أبي مليكة القرشي (r4932) | 192 | Same |
 | 300 | [Journeys to three mosques](trip.md) | k3, k4, p100 | 214 | قزعة بن يحيى البصري (r6488) | 200 | Changed |
 | 307 | [Jābir’s exhausted camel](camel.md) | p46 | 29 | زكريا بن أبي زائدة الوادعي (r3010) | 22 | Same |
+| 319 | [Actions are judged by intentions](innama_al_amal.md) | enc | 328 | علقمة بن وقاص العتواري (r5719) | 302 | Changed |
 | 333, 2408, 2431 | [ʿĀʾisha’s age at marriage and consummation](aisha_marital_age.md) | idlibi, little | 200 | عروة بن الزبير الأسدي (r5594) | 170 | Same |
 | 377 | [I see you behind me during prayer](see.md) | p48 | 73 | حميد بن أبي حميد الطويل (r2531) | 67 | Same |
 | 378 | [Change grey hair and avoid imitating the Jews](dye.md) | dye | 75 | هشام بن عروة الأسدي (r8055) | 72 | Changed |

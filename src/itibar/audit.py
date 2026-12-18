@@ -82,9 +82,15 @@ def link_detail(nar: load.Narrators, teacher: int, student: int, rule: structure
     return verdict
 
 
+def chain_corrections() -> list[dict]:
+    """The chains config/chain_corrections.yaml corrects (D269). This audit describes the source, so it reads the chains
+    as the source has them and lists these errors as errors."""
+    return config.load("chain_corrections")["corrections"]
+
+
 def misresolution_table(c, nar: load.Narrators, nick: dict) -> tuple[str, int, int]:
-    """For every cross-name misresolution documented in tests/gold/gold.yaml (and
-    every candidate), check each chain's links into and out of the wrongly
+    """For every cross-name misresolution documented in tests/gold/gold.yaml or corrected in
+    config/chain_corrections.yaml (and every candidate), check each chain's links into and out of the wrongly
     resolved narrator against the continuity rule. Returns (markdown, caught, total)."""
     from itibar import gold
 
@@ -92,7 +98,13 @@ def misresolution_table(c, nar: load.Narrators, nick: dict) -> tuple[str, int, i
     rows = [("| gold entry | group | sanad | resolved (in the data) | intended | link above: teacher → resolved | "
              "link below: resolved → student | verdict | PR 1 rule |"), "|" + "---|" * 9]
     caught = total = 0
-    for e in gold.entries():
+    group = dict(c.sql("SELECT s.id, h.group_id FROM sanads s JOIN hadiths h ON h.id = s.hadith_id").fetchall()) \
+        if chain_corrections() else {}
+    fixed = [{"id": f"{x['id']} (corrected, D269)", "group_id": group[x["sanad_ids"][0]], "known_deviations": [
+        {"sanad_ids": x["sanad_ids"], "misresolution": {"resolved": f"r{x['replace']['from']}",
+                                                        "intended": f"r{x['replace']['to']}"}}]}
+             for x in chain_corrections() if "replace" in x and x["sanad_ids"][0] in group]
+    for e in [*fixed, *gold.entries()]:
         gid = int(e["group_id"])
         cases = [(d["misresolution"], [int(s) for s in d["sanad_ids"]], "documented")
                  for d in e.get("known_deviations") or [] if d.get("misresolution")]
@@ -140,6 +152,9 @@ def misresolution_rate(c) -> str:
         drop = sum(len(d["sanad_ids"]) for d in e.get("known_deviations") or []
                    if not d.get("misresolution") and "dropped link" in d.get("reason", ""))
         other = sum(len(d["sanad_ids"]) for d in e.get("known_deviations") or []) - mis - drop
+        here = {x.sanad_id for x in chains}
+        mis += sum(len(here & set(x["sanad_ids"])) for x in chain_corrections() if "replace" in x)
+        drop += sum(len(here & set(x["sanad_ids"])) for x in chain_corrections() if "insert" in x)
         rows.append({"entry": e["id"], "group": gid, "in_scope_chains": len(chains), "misresolution": mis,
                      "dropped_link": drop, "error_chains": mis + drop, "other_documented_routes": other,
                      "error_rate": (mis + drop) / len(chains) if chains else None})
@@ -147,7 +162,7 @@ def misresolution_rate(c) -> str:
     tot = t["in_scope_chains"].sum()
     err = t["error_chains"].sum()
     out = [("Every gold entry whose chains were inspected one by one (`deviation_key` and `known_deviations` in "
-            "`tests/gold/gold.yaml`): chains documented as a cross-name misresolution (`misresolution`) or a dropped "
+            "`tests/gold/gold.yaml`, with the chains `config/chain_corrections.yaml` corrects): chains documented as a cross-name misresolution (`misresolution`) or a dropped "
             "link, over the chains in the entry's scope. Other documented deviations (alternative routes the classical "
             "sources do not count) are listed but are not errors of the data. The four entries are hand-picked famous "
             "reports, so this is an indicative rate for the limitations section, not an estimate for the corpus.\n"),
@@ -159,7 +174,7 @@ def misresolution_rate(c) -> str:
 
 def build() -> str:
     t0 = time.time()
-    c = data.views()
+    c = data.views(correct=False)                        # the audit describes the source, errors and all
     scale = grades.load()
     q1 = lambda s: c.sql(s).fetchall()[0][0]  # noqa: E731
     df = lambda s: c.sql(s).df()  # noqa: E731
@@ -388,7 +403,7 @@ def build() -> str:
       f"{both:,} times (group × cluster). `kappa_lower` merges every cluster into one node. Misresolution across "
       "*different* full names is not caught by these clusters: e.g. `يحيى بن سعيد` resolved to al-Qattan (r8271, "
       "nickname `يحيى بن سعيد القطان`) where the student of al-Taymi is al-Ansari (r8272, `يحيى بن سعيد الأنصاري`) "
-      "in six chains of *innama al-a'mal* (tests/gold/gold.yaml). Same-name clusters by `nickname` alone would be "
+      "in six chains of *innama al-a'mal* (corrected since, D269). Same-name clusters by `nickname` alone would be "
       f"{q1('SELECT count(*) FROM (SELECT nickname FROM rawis WHERE is_stub = 0 GROUP BY 1 HAVING count(*) > 1)'):,}.\n")
     w("### 6.2 The 25 stubs\n")
     st = df("""SELECT r.id, r.name, count(sr.sanad_id) AS chain_links, min(sr.pos) AS min_pos, max(sr.pos) AS max_pos
@@ -497,7 +512,8 @@ def build() -> str:
     mt, caught, total = misresolution_table(c, nar, nick)
     w("Not mergeable without a name-resolution model (out of scope, §6.1). The continuity rule (§8.5) is the "
       "visible symptom: a wrongly resolved narrator often sits in the wrong generation for his teacher. For every "
-      "cross-name misresolution documented in `tests/gold/gold.yaml` (and the one candidate), the links into and "
+      "cross-name misresolution documented in `tests/gold/gold.yaml` or corrected in `config/chain_corrections.yaml` "
+      "(and the one candidate), the links into and "
       "out of the wrong narrator are checked against the corrected rule. *Caught* means at least one of them is "
       "incompatible, so the `nocompat` graph of `kappa_lower` removes that route.\n")
     w(mt)

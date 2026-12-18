@@ -2,7 +2,7 @@
 
 import duckdb
 
-from itibar import paths
+from itibar import data, paths
 from itibar.climb.census import development
 
 
@@ -20,8 +20,8 @@ def run():
         "edges": "identity/teachers_students",
     }.items():
         con.read_parquet(str(paths.OUT_DIR / f"{path}.parquet")).create_view(stem)
-    for stem, path in (("sr", "sanad_rawis"), ("rawis", "rawis")):
-        con.read_parquet(str(paths.PARQUET_DIR / f"{path}.parquet")).create_view(stem)
+    con.read_parquet(str(paths.PARQUET_DIR / "rawis.parquet")).create_view("rawis")
+    data.chain_table(con, "sr")
     con.execute("""
     CREATE TEMP TABLE copies AS SELECT unnest(chains) sid FROM t WHERE copy_of IS NOT NULL
         UNION SELECT unnest(chains) FROM extra WHERE copy_of IS NOT NULL;

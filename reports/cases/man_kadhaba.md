@@ -496,6 +496,8 @@ The chains decoded for records the corpus left unparsed count here only at posit
 
 Of 1210 candidate versions, 738 carry the selected report. Their 1007 distinct chains give **شعبة بن الحجاج العتكي (r3795)** as the leading branching narrator (137 chains). The unfiltered pool gives شعبة بن الحجاج العتكي (r3795).
 
+By our rule these chains have 37 common links, among them **البراء بن عازب الأنصاري (r1157)**, **الحارث بن ربعي السلمي (r1190)**, **الزبير بن العوام الأسدي (r1427)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 11 common links, among them **أبو سعيد الخدري (r3260)**, **سعيد بن عبيد الطائي (r3367)**, **سهل بن أبي سهل الرازي (r3666)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 62 distinct chains (dates 61, critic 0, borrowed 1, overlaps counted once). The remaining 945 give **شعبة بن الحجاج العتكي (r3795)**.
 
 Within the Six Books, 17 chains give شريك بن عبد الله القاضي (r3792). The wider search adds 990 chains from other books.
@@ -508,7 +510,7 @@ Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | lie | 33 | context | شعبة بن الحجاج · Juynboll examines Shuʿba’s part in the Iraqi transmission in al-Ṭayālisī. | open | No equivalent test | — |
 | lie | 33 | date | Juynboll places circulation of the dictum in Iraq in the second half of the second century AH. | bound | Earliest book bound 154 AH vs 150–200 AH | — |

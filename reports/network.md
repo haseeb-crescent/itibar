@@ -178,7 +178,7 @@ Oral chains only. A report can have several common links, and each (report, link
 | above matrūk | +0.2 [-1.7, +2.1] | 8,276 |
 | ṣadūq and above | -0.8 [-3.1, +1.6] | 5,265 |
 | thiqa and above | +0.1 [-2.6, +2.8] | 4,107 |
-| k = 3 (Juynboll's criterion) | -0.6 [-2.9, +1.8] | 6,225 |
+| k = 3 (three branches; not Juynboll's rule) | -0.6 [-2.9, +1.8] | 6,225 |
 | unambiguous passages | +0.1 [-1.7, +1.9] | 9,901 |
 | any compiler passage | +0.6 [-1.1, +2.6] | 9,482 |
 | no book cut | +0.3 [-1.4, +2.1] | 10,516 |
@@ -515,6 +515,8 @@ PR 7 lists 1,639 breaking chains for the 824 of his claims that only later books
 ## 7. Dives (Juynboll)
 
 In reports with an oral-only common link, each distinct oral route either passes through a common link, is a **dive** (it misses them all but reaches someone above one) or is independent: 317,053 through, 58,030 independent, 2,063 dive.
+
+The word is Juynboll's, but the common link here is found by this project's rule. His own rule is stricter, and under it dives are more common and later: [common_link_rules.md](common_link_rules.md), result 4.
 
 | first written | dives | distrusted | through | distrusted | dives that are single strands |
 |---|---|---|---|---|---|

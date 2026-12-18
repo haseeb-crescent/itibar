@@ -19,6 +19,10 @@ rules:
   juynboll: {kind: students, students: 3, pupils: 2}
   # The reading Motzki (2010, p. 57 and p. 80 n. 110) and others report: three students at each of the two steps.
   juynboll_strict: {kind: students, students: 3, pupils: 3}
+  # Two partial common links instead of three. Added after the check on his own cases failed (D270): he often calls a
+  # man a common link where he has only two, and so do Motzki (2010, p. 86) and Silfiani et al. (2026) read him. Used
+  # for the census only, and marked there as added after the results were known.
+  juynboll_loose: {kind: students, students: 2, pupils: 2}
 
 # Books by id. A set named here can be given to a network variant (`books`).
 book_sets:

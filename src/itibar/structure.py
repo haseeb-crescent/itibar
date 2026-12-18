@@ -655,6 +655,7 @@ class Branching:
     cl_in_cycle: bool
     qualifying: dict[str, list[str]]      # common link -> its qualifying branches (or students, Juynboll's rule)
     qualified: set[str]                   # every narrator the rule qualifies; the common links are the uppermost
+    points: set[str] = field(default_factory=set)   # the rule's partial common links (his: `pupils` students or more)
     rule: str = "itibar"
 
 
@@ -780,7 +781,7 @@ def branching(B: Bundle, on: set[str], sub: dict[str, set[str]], layer: dict[str
         pcl[k] = {v for v, q in nq.items() if q >= k}
     # common links: the qualified narrators with no qualified narrator above them
     if R.kind == "branches":
-        P = pcl[link_k]
+        P = points = pcl[link_k]
 
         def branches(v: str) -> list[str]:
             return sorted(w for w in sub.get(v, ()) if qualifies(v, w))
@@ -795,7 +796,8 @@ def branching(B: Bundle, on: set[str], sub: dict[str, set[str]], layer: dict[str
     common_links.sort(key=lambda v: (layer.get(v, 0), v))
     return Branching(
         narr_on=narr_on, narrator_role=has_nr, single_strand=ss, pcl=pcl, common_links=common_links,
-        cl_in_cycle=cl_in_cycle, qualifying={v: branches(v) for v in common_links}, qualified=P, rule=R.name)
+        cl_in_cycle=cl_in_cycle, qualifying={v: branches(v) for v in common_links}, qualified=P, points=points,
+        rule=R.name)
 
 
 def analyse(B: Bundle, corpus: Corpus) -> Structure:

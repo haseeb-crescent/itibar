@@ -18,6 +18,8 @@ export async function mountGraph(panel, dataPromise = readJson("graph.json.gz"))
   const output = panel.querySelector(".kappa-display strong");
   const { nodes, edges, views, selection, off_route, thresholds } = await dataPromise;
   if (!off_route) off.closest("label").hidden = true;
+  const key = panel.querySelector("[data-key-juynboll]");
+  if (key) key.hidden = !nodes.some(node => node[6] & 32);      // the dashed ring, only where there is one
   const pointers = new Map();
   let view, screen, w, h, scale, fitX, fitY, dx, dy, lastGesture;
   let expanded = false;
@@ -110,6 +112,7 @@ export async function mountGraph(panel, dataPromise = readJson("graph.json.gz"))
       const root = id === "P";
       const cut = Boolean(cuts & bit);
       const common = Boolean(flags & 2);
+      const juynboll = Boolean(flags & 32);
       const book = id.startsWith("b");
       const radius = Math.max(2.5, Math.min(6, CELL_X * sx / 4));
       context.globalAlpha = muted ? .64 : 1;
@@ -127,10 +130,18 @@ export async function mountGraph(panel, dataPromise = readJson("graph.json.gz"))
         context.arc(x, y, radius + 2.7, 0, 2 * Math.PI);
         context.stroke();
       }
+      if (juynboll) {
+        context.strokeStyle = colors.common;
+        context.setLineDash([2, 2]);
+        context.beginPath();
+        context.arc(x, y, radius + (cut && common ? 5.4 : 2.7), 0, 2 * Math.PI);
+        context.stroke();
+        context.setLineDash([]);
+      }
 
       // Give prominent nodes labels in the overview. Zoom reveals all labels.
-      if (root || cut || common || i === selected || (sx * CELL_X > 85 && sy * CELL_Y > 28)) {
-        annotations.push([i === selected ? 4 : root ? 3 : cut || common ? 2 : 1, name || id, x, y, radius]);
+      if (root || cut || common || juynboll || i === selected || (sx * CELL_X > 85 && sy * CELL_Y > 28)) {
+        annotations.push([i === selected ? 4 : root ? 3 : cut || common || juynboll ? 2 : 1, name || id, x, y, radius]);
       }
     }
     const labels = [];
@@ -201,6 +212,7 @@ export async function mountGraph(panel, dataPromise = readJson("graph.json.gz"))
     if (layer && !id.startsWith("b")) details.push(`Generation ${layer}`);
     if (cuts & (1 << threshold)) details.push("Cut vertex");
     if (flags & 2) details.push("Common link with everyone retained");
+    if (flags & 32) details.push("Common link, Juynboll’s rule, with everyone retained");
     if (ordinal != null && ordinal < thresholds[threshold]) details.push(flags & 4 ? "Below threshold · book role retained" : "Below threshold");
     if (details.length) info.append(el("span", details.join(" · "), "quiet"));
     if (label) {

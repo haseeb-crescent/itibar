@@ -12,7 +12,7 @@ CI_OUT  ?= .ci-out
 
 .PHONY: text text-report text-repro bench bench-params labels-pending labels-import labels-report
 .PHONY: translate translate-pending translate-import translate-status translate-sample translate-checks hadeethenc hadeethenc-fetch
-.PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-units network-variants network-report network-gold gold gates test figures fixture ci ci-pipeline ci-base ci-wording ci-network-units ci-test ci-test-main ci-test-rebuild ci-test-late site site-check site-fixture render-gold clean
+.PHONY: all setup data book-compilers audit words matn bundles stages narrators lists lists-fetch mudallisin mudallisin-fetch provenance-fetch conditional conditional-fetch residue residue-fetch source-template verdicts shahid-inspection chapters pools network network-units network-variants common-link-rules network-report network-gold gold gates test figures fixture ci ci-pipeline ci-base ci-wording ci-network-units ci-test ci-test-main ci-test-rebuild ci-test-late site site-check site-fixture render-gold clean
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
 .PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree ilal-check-frozen ilal-held-out
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
@@ -132,6 +132,16 @@ network-units:
 ## make network-variants: the same for every variant in config/structure.yaml -> out/network/variants/ (~40 min)
 network-variants:
 	$(PY) -m itibar.network --variant all
+
+## make common-link-rules: ours and Juynboll's common-link rule side by side (D266) -> out/common_link_rules/,
+##   reports/common_link_rules/ and reports/common_link_rules.md (~40 min). Needs the network, wording and ilal outputs.
+common-link-rules:
+	$(PY) -m itibar.network --variant common_link
+	$(PY) -m itibar.network_units --variant juynboll --workers $(NETWORK_UNITS_WORKERS)
+	$(PY) -m itibar.network_units --variant juynboll_sources --workers $(NETWORK_UNITS_WORKERS)
+	$(PY) -m itibar.common_link_rules all
+	$(PY) -m itibar.common_link_report tables
+	$(PY) -m itibar.common_link_report
 
 ## make network-report: score the predictions -> out/network/{stats,scores}.parquet, reports/network.md, fig8-fig13
 network-report:

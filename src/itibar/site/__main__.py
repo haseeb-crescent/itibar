@@ -132,7 +132,7 @@ def build(dest=DIST, *, source=paths.PARQUET_DIR, out=paths.OUT_DIR,
             topics = corpus.top_topics()
             variants = corpus.variant_openings()
             if units:
-                pages.themes(corpus, catalog)
+                pages.themes(corpus, catalog, routes)
             for lo in sorted({gid // 1000 * 1000 for gid in (corpus.urls if units else catalog)}):
                 for row, nodes, edges, references, representative, chains in corpus.batch(lo, lo + 999):
                     pages.report(corpus, row, nodes, edges, references, representative, chains, routes)
@@ -152,7 +152,8 @@ def build(dest=DIST, *, source=paths.PARQUET_DIR, out=paths.OUT_DIR,
                 person = corpus.people[rid]
                 en, short, ar = corpus.person(rid)
                 search.narrator(n, rid, [rid, short or en, ar, person.get("death_year"),
-                                         sum(1 for m in membership if m["common_link"]), len(membership)],
+                                         sum(1 for m in membership if m["common_link"]), len(membership),
+                                         sum(1 for m in membership if m["common_link_juynboll"])],
                                 (person["nickname"], person["name"]), (en or "", short or ""))
             search.write(staging / "search" / "index", search_books(corpus), search_meta(corpus, ranks))
             pages.browse(corpus, catalog, ranks, topics, census)

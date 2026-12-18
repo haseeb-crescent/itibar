@@ -38,8 +38,8 @@ typed.
 
 | encoding | hadith | sources | status |
 |---|---|---|---|
-| `classical_innama.yaml` | «إنما الأعمال بالنيات» | Ibn Ḥajar, *Fatḥ al-Bārī* 1/11; Ibn al-Ṣalāḥ pp. 268-271; al-Kattānī pp. 25-27 | **encoded**; Juynboll's claims wait for his *Encyclopedia* |
-| `classical_man_kadhaba.yaml` | «من كذب علي متعمدا» | Ibn al-Ṣalāḥ pp. 268-269; *Fatḥ al-Bārī* 1/202-204; al-Kattānī pp. 28-30 | **encoded**; Juynboll's claims wait for *Muslim Tradition* and the *Encyclopedia* |
+| `classical_innama.yaml` | «إنما الأعمال بالنيات» | Ibn Ḥajar, *Fatḥ al-Bārī* 1/11; Ibn al-Ṣalāḥ pp. 268-271; al-Kattānī pp. 25-27 | **encoded**; Juynboll's claims are in `enc.yaml` |
+| `classical_man_kadhaba.yaml` | «من كذب علي متعمدا» | Ibn al-Ṣalāḥ pp. 268-269; *Fatḥ al-Bārī* 1/202-204; al-Kattānī pp. 28-30 | **encoded**; Juynboll's claims in *Muslim Tradition* are in `lie.yaml`; his *Encyclopedia* entries are not encoded |
 
 `source/fath_1673.jsonl` and `source/salah_22870.jsonl` are the Shamela pages the encodings quote, fetched once through
 the public read-only endpoint (https://mcp.shamela.ws), one JSON line per page (book, page id, printed citation, text,

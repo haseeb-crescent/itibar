@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from itibar import paths
+from itibar import data, paths
 from itibar.climb.blind import ROOT, read, write
 from itibar.climb.packets import connection
 
@@ -73,7 +73,7 @@ def main(extend=False):
         seen = {k.get("group") for k in keys}
         used = {k["case"] for k in keys}
         main_lines = defaultdict(set)
-        c.read_parquet(str(paths.PARQUET_DIR / "sanad_rawis.parquet")).create_view("sr")
+        data.chain_table(c, "sr")
         for vid, person in c.sql(
             "with s as (select version_id,unnest(chains) sanad_id from texts) select version_id,rawi_id from s join sr using(sanad_id)"
         ).fetchall():

@@ -137,12 +137,74 @@ def write_duckdb(parquet_dir: Path) -> Path:
     return path
 
 
-def views(con: duckdb.DuckDBPyConnection | None = None, parquet_dir: Path | None = None) -> duckdb.DuckDBPyConnection:
-    """In-memory DuckDB connection with one view per Parquet table."""
+def _corrected(con: duckdb.DuckDBPyConnection, table: str, key: str, at: str, edits: list[tuple], src: str) -> str:
+    """SQL for `table` with the corrections' edits: ("replace", key, position, from, to) and ("insert", key, position
+    of the new row, {column: value}), the rows from there on moving down by one."""
+    names = [c[0] for c in con.execute(f"DESCRIBE SELECT * FROM {src}").fetchall()]
+    swap = " ".join(f"WHEN {key} = {k} AND {at} = {p} AND rawi_id = {a} THEN {b}"
+                    for kind, k, p, *v in edits if kind == "replace" for a, b in [v])
+    ins = [(k, p, v[0]) for kind, k, p, *v in edits if kind == "insert"]
+    move = " ".join(f"WHEN {key} = {k} AND {at} >= {p} THEN {at} + 1" for k, p, _ in ins)
+    cols = [f"CASE {swap} ELSE rawi_id END AS rawi_id" if c == "rawi_id" and swap else
+            f'CASE {move} ELSE {at} END AS {at}' if c == at and move else f'"{c}"' for c in names]
+    sql = f"SELECT {', '.join(cols)} FROM {src}"
+    for k, p, row in ins:
+        row = {key: k, at: p, **row}
+        sql += " UNION ALL SELECT " + ", ".join(f"CAST({row[c]} AS BIGINT)" for c in names)
+    return f"CREATE OR REPLACE VIEW {table} AS {sql}"
+
+
+def _apply_corrections(con: duckdb.DuckDBPyConnection, parquet_dir: Path, chains_as: str = "sanad_rawis") -> None:
+    """Correct the chains that config/chain_corrections.yaml names, where they still read as the source has them.
+    `chains_as`: the view of the chains to write; another name leaves the mentions (`hadith_rawis`) alone."""
+    files = {t: parquet_dir / f"{t}.parquet" for t in ("sanad_rawis", "hadith_rawis")}
+    if not files["sanad_rawis"].exists():
+        return
+    src = {t: f"read_parquet('{p.as_posix()}')" for t, p in files.items() if p.exists()}
+    chains, mentions = [], []
+    for c in config.load("chain_corrections")["corrections"]:
+        ids = ",".join(str(int(s)) for s in c["sanad_ids"])
+        rows = con.execute(f"SELECT sanad_id, pos, rawi_id, lead(rawi_id) OVER (PARTITION BY sanad_id ORDER BY pos) "
+                           f"FROM {src['sanad_rawis']} WHERE sanad_id IN ({ids}) ORDER BY 1, 2").fetchall()
+        hid = int(c["hadith_id"])
+        if "replace" in c:
+            r = c["replace"]
+            hit = [("replace", s, p, r["from"], r["to"]) for s, p, v, _ in rows if v == r["from"]]
+            chains += hit
+            mentions += [("replace", hid, r["seq"], r["from"], r["to"])] if hit else []
+        else:
+            r = c["insert"]
+            hit = [("insert", s, p + 1, {"rawi_id": r["rawi_id"]}) for s, p, v, w in rows if [v, w] == r["between"]]
+            chains += hit
+            if hit and "hadith_rawis" in src:
+                before = con.execute(f"SELECT max(seq) FROM {src['hadith_rawis']} WHERE hadith_id = {hid} "
+                                     f"AND \"end\" <= {r['start']}").fetchall()[0][0]
+                mentions.append(("insert", hid, before + 1,
+                                 {"rawi_id": r["rawi_id"], "start": r["start"], "end": r["end"]}))
+    if chains:
+        con.execute(_corrected(con, chains_as, "sanad_id", "pos", chains, src["sanad_rawis"]))
+    if mentions and "hadith_rawis" in src and chains_as == "sanad_rawis":
+        con.execute(_corrected(con, "hadith_rawis", "hadith_id", "seq", mentions, src["hadith_rawis"]))
+
+
+def chain_table(con: duckdb.DuckDBPyConnection, name: str = "sanad_rawis", parquet_dir: Path | None = None) -> None:
+    """The corrected chains as the view `name`, for a reader that opens its own tables instead of `views`."""
+    parquet_dir = parquet_dir or paths.PARQUET_DIR
+    con.execute(f"CREATE OR REPLACE VIEW {name} AS SELECT * FROM "
+                f"read_parquet('{(parquet_dir / 'sanad_rawis.parquet').as_posix()}')")
+    _apply_corrections(con, parquet_dir, name)
+
+
+def views(con: duckdb.DuckDBPyConnection | None = None, parquet_dir: Path | None = None,
+          correct: bool = True) -> duckdb.DuckDBPyConnection:
+    """In-memory DuckDB connection with one view per Parquet table, the chains as config/chain_corrections.yaml
+    corrects them. `correct=False`: as the source has them."""
     parquet_dir = parquet_dir or paths.PARQUET_DIR
     con = con or duckdb.connect()
     for p in sorted(parquet_dir.glob("*.parquet")):
         con.execute(f"CREATE OR REPLACE VIEW {p.stem} AS SELECT * FROM read_parquet('{p.as_posix()}')")
+    if correct:
+        _apply_corrections(con, parquet_dir)
     return con
 
 

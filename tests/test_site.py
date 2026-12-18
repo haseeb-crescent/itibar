@@ -125,7 +125,7 @@ def test_report_and_narrator_page_builders(tmp_path):
     assert "قال الناقد &lt;mark&gt;" in html and "Unlinked quote" not in html
 
     catalog = {42: {**row, "title_en": "The opening", "n_chains": 1}}
-    pages.narrator(corpus, 10, [{"group_id": 42, "common_link": False, "cut_vertex": True}], {}, catalog, {10: [], 20: []})
+    pages.narrator(corpus, 10, [{"group_id": 42, "common_link": False, "common_link_juynboll": False, "cut_vertex": True}], {}, catalog, {10: [], 20: []})
     html = (tmp_path / "narrators/10/index.html").read_text()
     assert "50 AH" in html and "tier 2" in html and "قول الناقد" in html and "Ibn Maʿīn" in html
     assert "https://shamela.ws/book/8609/549" in html and "../../reports/42/" in html and "The opening" in html

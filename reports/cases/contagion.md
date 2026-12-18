@@ -2,6 +2,8 @@
 
 Of 429 candidate versions, 332 carry the selected report. Their 434 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (109 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
+By our rule these chains have 10 common links, among them **القاسم بن عبد الرحمن الشامي (r1581)**, **جابر بن عبد الله الأنصاري (r2069)**, **حبيب بن أبي ثابت الأسدي (r2244)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 5 common links, among them **سماك بن حرب الذهلي (r3638)**, **أبو هريرة الدوسي (r4396)**, **قتادة بن دعامة السدوسي (r6458)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 15 distinct chains (dates 8, critic 7, borrowed 0, overlaps counted once). The remaining 419 give **محمد بن شهاب الزهري (r7272)**.
 
 Within the Six Books, 54 chains give محمد بن شهاب الزهري (r7272). The wider search adds 380 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | kesgin | 12 | wording | Compares variants of the no-contagion wording and analyzes a possible omen-related clause insertion in the relevant Yunus b. Yazid routes. | observed | 313/317 texts contain the marker | observed 301/305 texts contain the marker |
 | kesgin | 33 | context | Meaning of no contagion · Concludes the phrase rejects belief in contagion as an autonomous force, while allowing disease transmission by divine will. | open | No equivalent test | — |

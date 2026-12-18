@@ -171,14 +171,18 @@ terms:
     short: The earliest narrator at which the chains begin to spread to several students who carry it on.
     body: >-
       Above the common link the saying runs through few people; from him on it spreads. Joseph Schacht
-      named this point the common link, and G. H. A. Juynboll read his death year as the latest date by
-      which the saying was in circulation. itibar marks a narrator as a common link when at least two of
-      his students carry the saying on into the books, and no earlier narrator does. Juynboll's own rule
-      was stricter: at least three students, each of whom passed it on to several more. On his rule the
-      common link usually falls later. He also took the common link to be what the classical critics call
-      the madār, the narrator a report turns on. itibar's test of the critics' rulings finds that their
-      madār usually sits lower.
-    source: Schacht (1950) and Juynboll (2007) for the term; Özkan (2004) on the madār.
+      named this point the common link. G. H. A. Juynboll claimed more for him: the common link put the
+      saying into circulation, and was probably its author. itibar marks a narrator as a common link when
+      at least two of his students carry the saying on into the books, and no earlier narrator does.
+      Juynboll's own rule was stricter: at least three students, each of whom passed it to at least two
+      more. It finds a common link in 3,896 of the 20,282 themes, where itibar's rule finds one in 11,842.
+      In 439 of the 3,896 the two rules agree, and in 994 they share some of their common links. In the
+      other 2,463 his rule names only people later in the chains. This site shows both. Juynboll also held that the classical critics' word madār, the
+      narrator a report turns on, comes very close to his common link. itibar's test of the critics'
+      rulings finds that their madār usually sits lower.
+    source: >-
+      Schacht (1950) for the term; Juynboll, Encyclopedia of Canonical Ḥadīth (2007), pp. xx–xxv, for his
+      rule and his claim; Özkan (2004) on the madār.
     see: [bottleneck, terminus]
 
   - id: reliability-filter
@@ -480,7 +484,9 @@ terms:
     body: >-
       Years are given in the Islamic calendar (AH) with the Common Era equivalent. Where the
       sources give a range or several dates, the original wording is kept.
-    source: Juynboll's reading of the common link; the dates are the dataset's.
+    source: >-
+      The common link read as a date, after Schacht. Juynboll claimed more: that the common link put the
+      saying into circulation. The dates are the dataset's.
     see: [common-link]
 
   - id: sahihayn

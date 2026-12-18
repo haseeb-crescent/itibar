@@ -2,6 +2,8 @@
 
 Of 74 candidate versions, 53 carry the selected report. Their 68 distinct chains give **محمد بن عجلان القرشي (r7172)** as the leading branching narrator (18 chains). The unfiltered pool gives محمد بن أبي ذئب العامري (r7063).
 
+By our rule these chains have 3 common links: **أبو سعيد الخدري (r3260)**, **أبو هريرة الدوسي (r4396)**, **أنس بن مالك الأنصاري (r720)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **أبو هريرة الدوسي (r4396)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 6 distinct chains (dates 2, critic 4, borrowed 0, overlaps counted once). The remaining 62 give **محمد بن عجلان القرشي (r7172)**.
 
 Within the Six Books, 4 chains give عتبة بن أبي عتبة التميمي (r5462). The wider search adds 64 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **180 AH** · حديث إسماعيل بن جعفر.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | fly | 11 | hub | عتبة بن مسلم · The authors identify ʿUtba b. Muslim as the common link in the combined fly-report bundle. | different | r5462 · chains 12 · pupils 4 | different r5462 · chains 12 · pupils 4 |
 | fly | 11 | partial | عتبة بن مسلم → سليمان بن بلال · The authors identify Sulayman b. Bilal as a partial common link, transmitting to Khalid b. Makhlad and ʿAbd Allah b. Maslama. | agree | r3574 · chains 4 · pupils 2 | agree r3574 · chains 4 · pupils 2 |

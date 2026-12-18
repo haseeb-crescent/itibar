@@ -378,3 +378,181 @@ The chains decoded for records the corpus left unparsed count here only at posit
   instrument misses about two planted dives in three.
 - **The supplemental chains.** Records the corpus left unparsed add 14 chains at settled positions.
   Every measure above is without them (D200).
+
+## Catalogue comparison · Actions are judged by intentions
+
+Of 184 candidate versions, 164 carry the selected report. Their 328 distinct chains give **علقمة بن وقاص العتواري (r5719)** as the leading branching narrator (328 chains). The unfiltered pool gives محمد بن إبراهيم القرشي (r6796).
+
+Of 349 chains selected by wording, keep only those starting at عمر بن الخطاب العدوي (r5913).
+
+By our rule the common link of these chains is **علقمة بن وقاص العتواري (r5719)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **يحيى بن سعيد الأنصاري (r8272)** ([both rules](../common_link_rules.md)).
+
+Filtering removes 23 distinct chains (dates 22, critic 0, borrowed 1, overlaps counted once). The remaining 305 give **محمد بن إبراهيم القرشي (r6796)**. Removing borrowed routes alone moves the lead from علقمة بن وقاص العتواري (r5719) to محمد بن إبراهيم القرشي (r6796).
+
+Within the Six Books, 26 chains give يحيى بن سعيد الأنصاري (r8272). The wider search adds 302 chains from other books.
+
+Earliest book bound **179 AH** · موطأ مالك برواية محمد بن الحسن الشيباني.
+
+| Group | Candidates | Kept | Chains | Leading branch | Example | Kept? |
+|---|---|---|---|---|---|---|
+| 319 | 184 | 164 | 328 | علقمة بن وقاص العتواري (r5719) | 1 | yes |
+
+### Claims side by side
+
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+|---|---|---|---|---|---|---|
+| enc | xx | hub | يحيى بن سعيد الأنصاري · Yaḥyā is the clearest common link he found in the whole canonical literature, with six plausible partial common links. | different | r8272 · chains 323 · pupils 37 | different r8272 · chains 301 · pupils 37 |
+| enc | 677 | context | يحيى بن سعيد الأنصاري · Yaḥyā is the only transmitter with whom the tradition may be identified, and may have brought it into circulation. | open | No equivalent test | — |
+| enc | xx | partial | يحيى بن سعيد الأنصاري → مالك بن أنس · Mālik is a partial common link. | agree | r6659 · chains 31 · pupils 6 | agree r6659 · chains 29 · pupils 5 |
+| enc | xx | partial | يحيى بن سعيد الأنصاري → عبد الله بن المبارك · Ibn al-Mubārak is a partial common link. | agree | r4716 · chains 39 · pupils 8 | agree r4716 · chains 35 · pupils 8 |
+| enc | xx | partial | يحيى بن سعيد الأنصاري → سفيان بن عيينة · Ibn ʿUyayna is a partial common link. | agree | r3443 · chains 29 · pupils 8 | agree r3443 · chains 27 · pupils 8 |
+| enc | xx | partial | يحيى بن سعيد الأنصاري → يزيد بن هارون · Yazīd b. Hārūn is a partial common link. | agree | r8488 · chains 53 · pupils 14 | agree r8488 · chains 53 · pupils 14 |
+| enc | xx | partial | يحيى بن سعيد الأنصاري → حماد بن زيد · Ḥammād b. Zayd is a partial common link. | agree | r2491 · chains 28 · pupils 9 | agree r2491 · chains 28 · pupils 9 |
+| enc | xx | partial | يحيى بن سعيد الأنصاري → زهير بن محمد · Zuhayr b. Muḥammad is a partial common link. | different | r3041 · chains 1 · pupils 0 | different r3041 · chains 1 · pupils 0 |
+| enc | xx | partial | مالك بن أنس → يحيى بن قزعة · Yaḥyā b. Qazaʿa is a partial common link below Mālik. | different | r8325 · chains 1 · pupils 0 | different r8325 · chains 1 · pupils 0 |
+| enc | xx | partial | مالك بن أنس → القعنبي · Al-Qaʿnabī is a partial common link below Mālik. | agree | r5085 · chains 16 · pupils 7 | agree r5085 · chains 16 · pupils 7 |
+| enc | xxii | context | عبد الوهاب بن عبد المجيد · ʿAbd al-Wahhāb is only a seeming partial common link. | open | No equivalent test | — |
+| enc | xxii | context | سفيان الثوري · Al-Thawrī's line is a single strand. | open | No equivalent test | — |
+| enc | xxii | context | حفص بن غياث · Ḥafṣ b. Ghiyāth's line is a single strand. | open | No equivalent test | — |
+| enc | xxii | context | الليث بن سعد · Al-Layth b. Saʿd's line is a single strand. | open | No equivalent test | — |
+| enc | 676 | context | Most of the long list of men said to have heard the saying from Yaḥyā is apocryphal (n. 8). | open | No equivalent test | — |
+| enc | 676 | borrowed | محمد بن عمرو بن علقمة · The route from al-Rabīʿ b. Ziyād through Muḥammad b. ʿAmr b. ʿAlqama to Muḥammad b. Ibrāhīm passes Yaḥyā by and is a dive (n. 9, with Ibn Ḥajar's remark that al-Rabīʿ heard it from Yaḥyā himself). | looks_borrowed | r7225 · chains 5 · pupils 1 · 4 flags / 4 readable | looks_borrowed r7225 · chains 4 · pupils 1 · 3 flags / 3 readable |
+| enc | 676 | context | A route through Mālik, Zayd b. Aslam and Abū Saʿīd al-Khudrī in the Ḥilya is fabricated (nn. 4 and 9). | open | No equivalent test | — |
+
+### Compiler witnesses · post hoc
+
+Every full or partial version on these branching lines is a copy, with no eligible book witness at that node. Both readings remain no_reading (0 flags / 0 readable). Counts in parentheses give versions. r541 (1), r5051 (4), r5085 (13), r8613 (4), r12383 (4), r12862 (3), r14872 (3), r22678 (1), r26343 (1), r28283 (3), r30523 (7), r30718 (3), r31066 (9), r33083 (1), r46091 (1), r46120 (2), r46125 (5), r46126 (4), r46245 (2), r46822 (2), r46865 (1), r46976 (2), r47707 (1), r48156 (1), r63261 (1), r66178 (1), r66961 (1), r67688 (1), r75170 (1).
+
+Each row compares another pupil of the same teacher with a restored compiler line. The first column gives teacher → compiler. A source represented by only one compiler cannot meet D220’s two-compiler requirement for a positive flag. Round 2 detected 44/120 planted dives. At m3 = 1.462, [D220](borrowing.md) flagged 38.3% of planted dives (62.2% with evidence) and 31.3% of honest bypasses. That calibration predates this eligibility change. A flag gives weak support for borrowing. A negative reading cannot establish independence.
+
+| Source | Book versions | Other pupil | Chains | D220 | Versions | Post hoc | Versions |
+|---|---|---|---|---|---|---|---|
+| r3443 → r4698 | 15497400 | محمد بن عبد الله المقرئ (r7137) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15497400 | سعيد بن منصور الخراساني (r3401) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15497400 | عبد الله بن محمد القرشي (r5058) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15497400 | عبد الله بن يزيد العدوي (r5157) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15497400 | محمد بن أبي عمر العدني (r7317) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r3443 → r4698 | 15497400 | محمد بن يوسف الفريابي (r7345) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r3443 → r4698 | 15497400 | صفر بن إبراهيم البخاري (r73162) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7248 → r6817 | 235600 | يزيد بن سنان القرشي (r8427) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7248 → r6817 | 235600 | أحمد بن محمد البرتى (r10448) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7248 → r6817 | 235600 | عثمان بن سعيد الدارمي (r40841) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r7248 → r6817 | 235600 | أحمد بن داود المكي (r41185) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r7426 → r6817 | 363400 | يوسف بن يعقوب القاضي (r34419) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | يزيد بن هارون الواسطي (r8488) | 53 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 16 readable |
+| r8272 → r4716 | 66985700 | مالك بن أنس الأصبحي (r6659) | 31 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | سفيان بن عيينة الهلالي (r3443) | 29 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 7 readable |
+| r8272 → r4716 | 66985700 | حماد بن زيد الأزدي (r2491) | 28 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 9 readable |
+| r8272 → r4716 | 66985700 | جعفر بن عون القرشي (r2158) | 24 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 4 readable |
+| r8272 → r4716 | 66985700 | مروان بن معاوية الفزاري (r7408) | 20 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | عبد الرحمن بن عمرو الأوزاعي (r4457) | 12 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 7 readable |
+| r8272 → r4716 | 66985700 | سفيان الثوري (r3436) | 10 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 6 readable |
+| r8272 → r4716 | 66985700 | عبد الوهاب بن عبد المجيد الثقفي (r5280) | 10 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 5 readable |
+| r8272 → r4716 | 66985700 | مروان الأصفر (r7401) | 9 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r4716 | 66985700 | سليمان بن حيان الجعفري (r3580) | 6 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r8272 → r4716 | 66985700 | يحيى بن سعيد القطان (r8271) | 5 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 3 readable |
+| r8272 → r4716 | 66985700 | إبراهيم بن أدهم الزاهد (r788) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | عبد الرحمن بن محمد المحاربي (r4476) | 4 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r4716 | 66985700 | الليث بن سعد الفهمي (r6641) | 4 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8272 → r4716 | 66985700 | أبو حنيفة النعمان التيمي (r1734) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | شعبة بن الحجاج العتكي (r3795) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8272 → r4716 | 66985700 | ابن جريج المكي (r5223) | 3 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r4716 | 66985700 | يحيى بن أيوب الغافقي (r8213) | 3 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8272 → r4716 | 66985700 | زهير بن معاوية الجعفي (r3044) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8272 → r4716 | 66985700 | عمرو بن الحارث الأنصاري (r6080) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | عيسى بن يونس السبيعي (r6343) | 2 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 2 readable |
+| r8272 → r4716 | 66985700 | إسماعيل بن عياش العنسي (r1050) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r4716 | 66985700 | القاسم بن معن الهذلي (r1603) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | حفص بن غياث النخعي (r2448) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r4716 | 66985700 | خالد بن عبد الله الطحان (r2663) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r4716 | 66985700 | زهير بن محمد التميمي (r3041) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r4716 | 66985700 | سعيد بن مسلمة الأموي (r3399) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r4716 | 66985700 | سليمان بن بلال القرشي (r3574) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r4716 | 66985700 | شجاع بن الوليد السكوني (r3760) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | علي بن هاشم البريدي (r5824) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | عمر بن علي المقدمي (r5991) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | عمرو بن أبي قيس الرازي (r6070) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | عبد الله بن علي الهاشمي (r22625) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | عبد الله بن هاشم الزعفراني (r23321) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r4716 | 66985700 | الوليد بن حصين الشاعر (r33451) | 1 | no_reading | 0 flags / 0 readable | no_sign | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | يزيد بن هارون الواسطي (r8488) | 53 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 16 readable |
+| r8272 → r6659 | 14736100 | عبد الله بن المبارك الحنظلي (r4716) | 39 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | سفيان بن عيينة الهلالي (r3443) | 29 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 7 readable |
+| r8272 → r6659 | 14736100 | حماد بن زيد الأزدي (r2491) | 28 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 9 readable |
+| r8272 → r6659 | 14736100 | جعفر بن عون القرشي (r2158) | 24 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 4 readable |
+| r8272 → r6659 | 14736100 | مروان بن معاوية الفزاري (r7408) | 20 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | عبد الرحمن بن عمرو الأوزاعي (r4457) | 12 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 7 readable |
+| r8272 → r6659 | 14736100 | سفيان الثوري (r3436) | 10 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 6 readable |
+| r8272 → r6659 | 14736100 | عبد الوهاب بن عبد المجيد الثقفي (r5280) | 10 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 5 readable |
+| r8272 → r6659 | 14736100 | مروان الأصفر (r7401) | 9 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r6659 | 14736100 | سليمان بن حيان الجعفري (r3580) | 6 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 3 readable |
+| r8272 → r6659 | 14736100 | يحيى بن سعيد القطان (r8271) | 5 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 3 readable |
+| r8272 → r6659 | 14736100 | إبراهيم بن أدهم الزاهد (r788) | 4 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | عبد الرحمن بن محمد المحاربي (r4476) | 4 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r6659 | 14736100 | الليث بن سعد الفهمي (r6641) | 4 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
+| r8272 → r6659 | 14736100 | أبو حنيفة النعمان التيمي (r1734) | 3 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | شعبة بن الحجاج العتكي (r3795) | 3 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
+| r8272 → r6659 | 14736100 | ابن جريج المكي (r5223) | 3 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r6659 | 14736100 | يحيى بن أيوب الغافقي (r8213) | 3 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
+| r8272 → r6659 | 14736100 | زهير بن معاوية الجعفي (r3044) | 2 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
+| r8272 → r6659 | 14736100 | عمرو بن الحارث الأنصاري (r6080) | 2 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | عيسى بن يونس السبيعي (r6343) | 2 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 2 readable |
+| r8272 → r6659 | 14736100 | إسماعيل بن عياش العنسي (r1050) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r6659 | 14736100 | القاسم بن معن الهذلي (r1603) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | حفص بن غياث النخعي (r2448) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r6659 | 14736100 | خالد بن عبد الله الطحان (r2663) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r6659 | 14736100 | زهير بن محمد التميمي (r3041) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r6659 | 14736100 | سعيد بن مسلمة الأموي (r3399) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r6659 | 14736100 | سليمان بن بلال القرشي (r3574) | 1 | no_reading | 0 flags / 0 readable | no_reading | 0 flags / 0 readable |
+| r8272 → r6659 | 14736100 | شجاع بن الوليد السكوني (r3760) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | علي بن هاشم البريدي (r5824) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | عمر بن علي المقدمي (r5991) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | عمرو بن أبي قيس الرازي (r6070) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | عبد الله بن علي الهاشمي (r22625) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | عبد الله بن هاشم الزعفراني (r23321) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+| r8272 → r6659 | 14736100 | الوليد بن حصين الشاعر (r33451) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
+
+### Branches and places
+
+Direct pupils of the leading narrator, up to fifteen by chain count. Locations are recorded residences.
+
+| Pupil | Chains | Next pupils | First book AH | Places |
+|---|---|---|---|---|
+| محمد بن إبراهيم القرشي (r6796) | 327 | 2 | 179 | المدينة |
+| محمد بن سليمان الأنصاري (r7002) | 1 | 1 | 571 | المدينة |
+
+### People and critical discussions
+
+| ID | Display name | Residence | Death AH | Dictionary entries |
+|---|---|---|---|---|
+| r2491 | حماد بن زيد الأزدي | البصرة | 179 | [تهذيب الكمال في أسماء الرجال (٧/ ٢٣٩)](https://shamela.ws/book/3722/3462) |
+| r3041 | زهير بن محمد التميمي | الحجاز ، الشام ، مكة ، مرو ، خراسان ، العراق | 162 | [تهذيب الكمال في أسماء الرجال (٩/ ٤١٤)](https://shamela.ws/book/3722/4655) |
+| r3443 | سفيان بن عيينة الهلالي | الكوفة ، مكة ، الشام | 198 | [تهذيب الكمال في أسماء الرجال (١١/ ١٧٧)](https://shamela.ws/book/3722/5498) |
+| r4716 | عبد الله بن المبارك الحنظلي | خراسان ، مرو ، اليمن ، مصر ، الشام ، البصرة ، الكوفة | 181 | [تهذيب الكمال في أسماء الرجال (١٦/ ٥)](https://shamela.ws/book/3722/7999) |
+| r5085 | عبد الله بن مسلمة الحارثي | البصرة ، المدينة | 221 | [تهذيب الكمال في أسماء الرجال (١٦/ ١٣٦)](https://shamela.ws/book/3722/8130) |
+| r5719 | علقمة بن وقاص العتواري | المدينة | – | [تهذيب الكمال في أسماء الرجال (٢٠/ ٣١٣)](https://shamela.ws/book/3722/10444) |
+| r6659 | مالك بن أنس الأصبحي | المدينة | 179 | [تهذيب الكمال في أسماء الرجال (٢٧/ ٩١)](https://shamela.ws/book/3722/14481) |
+| r7225 | محمد بن عمرو الليثي | البصرة ، المدينة | 145 | [تهذيب الكمال في أسماء الرجال (٢٦/ ٢١٢)](https://shamela.ws/book/3722/13961) |
+| r8272 | يحيى بن سعيد الأنصاري | الأنبار ، المدينة ، بغداد | 143 | [الجرح والتعديل - ابن أبي حاتم (٩/ ١٤٧)](https://shamela.ws/book/2170/3908) · [تهذيب الكمال في أسماء الرجال (٣١/ ٣٤٦)](https://shamela.ws/book/3722/16895) |
+| r8325 | يحيى بن قزعة القرشي | مكة | – | No high-confidence link |
+| r8488 | يزيد بن هارون الواسطي | العراق ، واسط ، بخارى | 206 | [الجرح والتعديل - ابن أبي حاتم (٩/ ٢٩٥)](https://shamela.ws/book/2170/4056) · [تهذيب الكمال في أسماء الرجال (٣٢/ ٢٦١)](https://shamela.ws/book/3722/17376) |
+
+On 3 selected links the recorded teacher death precedes the pupil’s birth. r4312 → r1219, r22678 → r63246, r29539 → r13215
+
+| Case | Work | Citation | Link | Recorded preference | Local versions |
+|---|---|---|---|---|---|
+| dq:0213 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (٢/ ١٩١)](https://shamela.ws/book/9082/494) | high | v1 over v2، v3، v4 / v2 over v1 | v1 يَحْيَى بْنُ سَعِيدٍ الْأَنْصَارِيُّ raised, connected · v2 مُحَمَّدِ بْنِ عَمْرِو بْنِ عَلْقَمَةَ raised, connected · v3 حَجَّاجِ بْنِ أَرْطَاةَ raised, connected · v4  raised, connected · v1 عَبْدُ الْمَجِيدِ بْنُ عَبْدِ الْعَزِيزِ بْنِ أَبِي رَوَّادٍ raised, connected · v2 أَصْحَابُ مَالِكٍ الْحُفَّاظُ raised, connected |
+| dq:2269 | daraqutni_ilal | [علل الدارقطني = العلل الواردة في الأحاديث النبوية (١١/ ٢٥٣)](https://shamela.ws/book/9082/3992) | high | v2 over v1 | v1 عَبْدُ الْمَجِيدِ بْنُ عَبْدِ الْعَزِيزِ بْنِ أَبِي رَوَّادٍ raised, connected · v2 أَصْحَابُ مَالِكٍ raised, connected |
+| iah:0362 | ibn_abi_hatim | [العلل لابن أبي حاتم ت الحميد (٢/ ٢٦٤)](https://shamela.ws/book/1350/890) | high | v2 over v1 | v1 عبد المجيد بن (٣) عبد العزيز بْنِ أَبِي رَوَّاد raised, connected · v2  raised, connected |
+
+### Sources and scope
+
+**enc** · G.H.A. Juynboll, Encyclopedia of Canonical Ḥadīth. Leiden, Brill, 2007. General introduction, pp. xvii–xxxiii; entry on Yaḥyā b. Saʿīd al-Anṣārī, pp. 676–677, on no. 10612 in al-Mizzī's Tuḥfa.
+
+The routes in al-Mizzī's Tuḥfa al-ashrāf (vol. VIII, no. 10612) with the Muwaṭṭaʾ (al-Shaybānī's version), Ibn al-Mubārak, al-Ṭayālisī, al-Ḥumaydī, Ibn Abī Shayba and Ibn Ḥanbal (diagram 4, p. xxi; p. 676).
+
+**Bundle and dives.** Draws the bundle, names the common link and each partial common link, grades the single strands, and treats two routes that pass the common link by as dives (pp. xx–xxii, 676–677).
+
+Pages xx–xxii and 676–677 treat ʿUmar's report of the saying. Routes through other companions, which he counts as late single strands (p. 676), are outside the bundle he draws.
+
+[Scoring rules and cross-case results](replication.md)

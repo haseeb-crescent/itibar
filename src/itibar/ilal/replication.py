@@ -87,16 +87,24 @@ def resolve(name: str, on: set[int], names: dict[int, str]) -> list[int]:
     return [r for r in on if any(f.startswith(want) for f in names.get(r, "").split(" | "))]
 
 
-def context(*, sayings=False) -> dict:
-    """What T7 reads once for every study (and itibar.cases for one)."""
+def context(*, sayings=False, variant: str | None = None) -> dict:
+    """What T7 reads once for every study (and itibar.cases for one). `variant`: a network run under another
+    common-link rule or set of books (config/common_link.yaml, `network_variants`), with that rule's partial common
+    links from out/common_link_rules. The stored T7 result is the default's."""
+    if variant is not None and sayings:
+        raise ValueError("the variants are read for themes only")
     con = data.views()
     rw = con.sql("SELECT id, name, nickname, death_year FROM rawis").df()
     names = {int(i): f"{N.normalize_text(a or '')} | {N.normalize_text(b or '')}"
              for i, a, b in zip(rw["id"], rw["name"], rw["nickname"])}
     death = {int(i): d for i, d in zip(rw["id"], rw["death_year"]) if pd.notna(d)}
-    links = pd.read_parquet(paths.OUT_DIR / "network" / "links.parquet")
+    net = paths.OUT_DIR / "network"
+    links = pd.read_parquet((net if variant is None else net / "variants" / variant) / "links.parquet")
     rec = pd.read_parquet(paths.records_path(), columns=["group_id", "pcl_k2", "kappa_all", "n_chains"])
     rec = rec.set_index("group_id")
+    if variant is not None:
+        from itibar import common_link_rules
+        rec["pcl_k2"] = rec.index.map(common_link_rules.partial_links(variant))
     chains = pd.read_parquet(paths.OUT_DIR / "network" / "chains.parquet", columns=["group_id", "first_written"])
     first = chains.groupby("group_id")["first_written"].min()
     if sayings:

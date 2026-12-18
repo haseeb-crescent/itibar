@@ -17,7 +17,8 @@ class SayingCorpus(Corpus):
         base = self.out / "sayings"
         self.themes = {r["group_id"]: r for r in query(c, f"""
             SELECT group_id, kappa_all, kappa_above_matruk, kappa_saduq_up, kappa_thiqa_up, number_class, matn_no_group,
-                   coalesce(unplaced,0) unplaced FROM records JOIN selection USING(group_id)
+                   common_links, cl_death_year, cl_death_year_raw, common_links_juynboll, cl_juynboll_death_year,
+                   cl_juynboll_death_year_raw, coalesce(unplaced,0) unplaced FROM records JOIN selection USING(group_id)
             LEFT JOIN '{base}/unplaced.parquet' USING(group_id)""")}
         c.execute(f"""CREATE TEMP TABLE selected AS SELECT cluster_key, cluster_id, group_id theme
             FROM '{base}/records.parquet' JOIN selection USING(group_id) WHERE unit='C'""")
@@ -95,6 +96,7 @@ class SayingCorpus(Corpus):
         for rid, rows in self.routes().items():
             if rid in census:
                 census[rid].update(groups_on_route=len(rows), groups_common_link=sum(r["common_link"] for r in rows),
+                                   groups_common_link_juynboll=sum(r["common_link_juynboll"] for r in rows),
                                    groups_cut_all_roles=sum(r["cut_vertex"] for r in rows))
         return census
 

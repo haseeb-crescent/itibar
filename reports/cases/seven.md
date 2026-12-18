@@ -2,6 +2,8 @@
 
 Of 384 candidate versions, 56 carry the selected report. Their 102 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (101 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
+By our rule the common link of these chains is **هشام بن حكيم الأسدي (r8043)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **هشام بن حكيم الأسدي (r8043)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 0 distinct chains (dates 0, critic 0, borrowed 0, overlaps counted once). The remaining 102 give **محمد بن شهاب الزهري (r7272)**.
 
 Within the Six Books, 18 chains give محمد بن شهاب الزهري (r7272). The wider search adds 84 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | seven | 4 | hub | ابن شهاب الزهري · The focal ʿUmar–Hishām dispute reports identify al-Zuhrī as the primary common link. | agree | r7272 · chains 101 · pupils 9 | agree r7272 · chains 101 · pupils 9 |
 | seven | 4 | partial | مالك بن أنس · Mālik is identified as a secondary common link in the focal dispute reports. | agree | r6659 · chains 28 · pupils 11 | agree r6659 · chains 28 · pupils 11 |

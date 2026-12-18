@@ -2,6 +2,8 @@
 
 Of 644 candidate versions, 353 carry the selected report. Their 640 distinct chains give **شقيق بن سلمة الأسدي (r3825)** as the leading branching narrator (302 chains). The unfiltered pool gives شقيق بن سلمة الأسدي (r3825).
 
+By our rule these chains have 6 common links, among them **بشر بن عبيد الدراسي (r12823)**, **القاسم بن محمد التيمي (r1598)**, **عبد الله بن الزبير الأسدي (r4697)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 2 common links: **عبد الله بن مسعود (r5079)**, **أيمن بن نابل الحبشي (r743)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 63 distinct chains (dates 11, critic 55, borrowed 0, overlaps counted once). The remaining 577 give **شقيق بن سلمة الأسدي (r3825)**.
 
 Within the Six Books, 74 chains give شقيق بن سلمة الأسدي (r3825). The wider search adds 566 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **179 AH** · موطأ مالك برواية محمد بن �
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | p72 | 22 | context | عبد الله بن مسعود · The author assesses the Ibn Masʿud recension as the strongest among the compared versions, citing its presence in both Sahih collections, its larger number of isnads and narrator reliability. | open | No equivalent test | — |
 | p72 | 21 | wording | The author reports no substantial semantic disagreement among the four recensions, describing the differences in the salutation as small additions, letters or word order changes. | open | No equivalent test | open No equivalent test |

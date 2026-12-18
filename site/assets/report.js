@@ -54,7 +54,7 @@ if (tools) {
   <label><input type="checkbox" data-off-route> Include narrators off every route</label>
   <button type="button" data-expand hidden>Show all narrators</button>
   <output class="kappa-display" aria-live="polite">κ <strong>${kappas[0] ?? ""}</strong></output><span class="graph-count quiet"></span></div>
-  <p id="graph-instructions" class="quiet">Drag to pan; zoom with the buttons, a wheel or a pinch; select a node for details; arrow keys pan and [ ] step through nodes. Ringed: bottleneck. Square: common link.</p></details>`;
+  <p id="graph-instructions" class="quiet">Drag to pan; zoom with the buttons, a wheel or a pinch; select a node for details; arrow keys pan and [ ] step through nodes. Coloured outlines mark bottlenecks and common links<span data-key-juynboll hidden>; a dashed ring marks the common link by Juynboll’s rule</span>. Squares are books.</p></details>`;
 }
 
 // The full graph (specialists): loaded when opened.

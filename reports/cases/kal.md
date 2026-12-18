@@ -2,6 +2,8 @@
 
 Of 63 candidate versions, 48 carry the selected report. Their 57 distinct chains give **قتادة بن دعامة السدوسي (r6458)** as the leading branching narrator (26 chains). The unfiltered pool gives قتادة بن دعامة السدوسي (r6458).
 
+By our rule these chains have 2 common links: **عمر بن الخطاب العدوي (r5913)**, **أبو إسحاق السبيعي (r6155)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+
 Filtering removes 9 distinct chains (dates 2, critic 7, borrowed 0, overlaps counted once). The remaining 48 give **قتادة بن دعامة السدوسي (r6458)**.
 
 Within the Six Books, 9 chains give قتادة بن دعامة السدوسي (r6458). The wider search adds 48 chains from other books.
@@ -15,7 +17,7 @@ Earliest book bound **179 AH** · موطأ مالك برواية أبي مصعب
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | k12 | 42 | wording | The advice to consult the summer verse is the stable element. The sermon frame is later. | observed | 34/46 texts contain the marker | observed 27/39 texts contain the marker |
 | k12 | 38 | partial | إسماعيل بن علية · Ibn ʿUlayya is a partial link for a question and answer. | agree | r1003 · chains 6 · pupils 3 | agree r1003 · chains 5 · pupils 2 |

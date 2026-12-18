@@ -4,6 +4,8 @@ Of 38 candidate versions, 22 carry the selected report. Their 23 distinct chains
 
 Of 27 chains selected by wording, keep only those starting at نفيع بن مسروح الثقفي (r7929).
 
+By our rule the common link of these chains is **نفيع بن مسروح الثقفي (r7929)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+
 Filtering removes 0 distinct chains (dates 0, critic 0, borrowed 0, overlaps counted once). The remaining 23 give **الحسن البصري (r1239)**.
 
 Within the Six Books, 4 chains give الحسن البصري (r1239). The wider search adds 19 chains from other books.
@@ -16,7 +18,7 @@ Earliest book bound **200 AH** · تفسير يحيى بن سلام.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | p93 | 19 | hub | أبو بكرة · The authors identify Abū Bakra as the principal common link and earliest narrator in the mapped network. | open | r7929 · chains 23 · pupils 3 · Companion position | open r7929 · chains 23 · pupils 3 · Companion position |
 | p93 | 19 | place | The authors characterize the transmission network as Basran and argue that the report spread especially in Basra. | residence | البصرة | — |

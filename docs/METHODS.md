@@ -43,7 +43,7 @@ The textbook example, used as such by Ibn al-Salah, is *"Actions are only by int
 per generation for four generations, 'Umar → 'Alqama → Muhammad b. Ibrahim al-Taymi → Yahya b. Sa'id al-Ansari
 (d. 143 AH), and only then spread to many students. On its chains through 'Umar, itibar finds
 those same four narrators as the bottleneck on every route (κ = 1), with at least 25 students
-below Yahya. The 14 chains in the data that break the pattern are each listed with the reason.
+below Yahya. The 6 chains in the data that break the pattern are each listed with the reason.
 
 The gold set holds 22 structural cases like this from the classical literature: narrow reports that
 classical works trace through specific narrators, and *mutawatir* reports carried by ten or more
@@ -456,6 +456,39 @@ role that is not a single strand.
 So Mālik with the *Muwaṭṭaʾ* and one student who carries the report into another book has two
 qualifying branches. Structure version 3 made a compiler's whole node terminal (D14, D51).
 
+This is the project's own rule. It is not Juynboll's, and neither is `PCL_3`.
+
+**Juynboll's rule** (`config/common_link.yaml`, D266) asks for more. It is defined beside ours in
+`structure.branching`:
+
+    students(v)  = everyone (a narrator, an unnamed person, or a compiler who heard from v) whose direct teacher
+                   is v in a narrator-role occurrence on path. v's edge into his own book is not a student
+    point_p(v)   = v has at least p students
+    CL_(m,p)     = { v with at least m students who are point_p : no other such narrator can reach v }
+
+- `juynboll` = (3, 2). This is his: his *Encyclopedia of Canonical Ḥadīth* (2007) calls a pupil with "two or more
+  pupils" a partial common link (p. xx) and asks for three of them (pp. xxi–xxii).
+- `juynboll_strict` = (3, 3), the rule as Motzki and others report it, kept as robustness.
+- A thin strand (one student, one pupil, one book) counts for ours and not for his. His common link always has
+  two qualifying branches, so he is always one of our `PCL_2`: the same man as ours, or someone below him.
+- `common_link_rule: itibar` stays the default, because every committed prediction was registered against it. The
+  records carry his links beside ours (`common_links_juynboll`), and the site shows both.
+- His books (`juynboll_sources`, D267) are the Six Books with al-Nasāʾī's *Kubrā*, Mālik's *Muwaṭṭaʾ* in Yaḥyā
+  b. Yaḥyā's recension, and Ibn Abī Shayba's *Muṣannaf*.
+
+`python -m itibar.network --variant juynboll` (or `juynboll_strict`, `juynboll_sources`, `itibar_sources`) runs the
+whole network under another rule or on his books, and `network_units --variant` does the same for single sayings. In
+a run on his books, the date a route was first written stays the corpus's. Every result that depends on where the
+common link sits is set side by side in [reports/common_link_rules.md](../reports/common_link_rules.md)
+(`make common-link-rules`). Its predictions were committed first
+([common_link_rules_predictions.md](../reports/common_link_rules_predictions.md)).
+
+### Corrected chains
+`config/chain_corrections.yaml` lists chains whose stored narrators contradict their own text, each with its
+evidence (D269). `data.views()` and `data.chain_table()` apply them when the tables are read, so the source files are
+never changed and `correct=False` gives the source as it is. The held-out runs registered before D269 keep the data
+they were run on.
+
 ### Bypass paths
 Number of P → book paths in the on-path graph that avoid every common link (DP over a topological
 order; on the 322 cyclic bundles over a deterministic acyclic reduction, flagged
@@ -705,7 +738,9 @@ the share of his incoming links with a recovered word that are muʿanʿan. Compi
 (D61). Distributions of the common links' death
 years and tabaka by collection class (groups with a chain in the Ṣaḥīḥayn / in a `tasnif_no = 1`
 book / all) and the sanity check on al-Zuhrī, Qatāda, al-Aʿmash, Shuʿba and Mālik are in
-`reports/common_links.md`.
+`reports/common_links.md`. The same counts by Juynboll's rule stand beside ours (`groups_common_link_juynboll`, and a
+second panel in fig4). On themes, 10,940 of our 21,447 common links are companions (51.0%), and 1,249 of his 6,419
+(19.5%); the census by rule and set of books is in [common_link_rules.md](../reports/common_link_rules.md).
 
 ### Chapter census — `itibar.chapters`
 For every level-1 (13) and level-2 (362) node of `topics`: the distinct groups under it; the share
@@ -1365,7 +1400,10 @@ A case states what each method concludes and why they part. It gives no verdict 
 - **The cases** (`make case STUDY=<study>`, D221).
   - [ʿĀʾisha's marital age](../reports/cases/aisha_marital_age.md): Little 2022, from his summary.
   - [«إنما الأعمال بالنيات»](../reports/cases/innama_al_amal.md) and [«من كذب علي متعمدا»](../reports/cases/man_kadhaba.md):
-    the classical accounts, with Juynboll's claims waiting for his Encyclopedia.
+    the classical accounts.
+  - Juynboll's own studies: his *Encyclopedia* on "Actions are only by intentions", read in the publisher's preview,
+    and his 1993 article on Nāfiʿ, read through Motzki's quotations. His 1989 article on sayings about women still
+    waits for its text.
   - A case's own measures read only the versions that carry the report, because T7's meaning groups also hold other
     hadiths.
   - The studies still waiting for their PDFs are listed in the cases README.

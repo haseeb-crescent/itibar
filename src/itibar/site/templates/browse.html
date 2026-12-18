@@ -39,9 +39,9 @@
 
 <section class="page-section" id="narrators">
   <h2>Narrators where the most sayings spread</h2>
-  <p class="lede">A {{ t('common-link', 'common link') }} is the narrator at whom a saying’s chains first spread out to several students. These narrators are the common link of the most sayings.</p>
-  <ol class="people-list">{% for n in narrators[:10] %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">{{ number(n.cl) }} sayings</span></li>{% endfor %}</ol>
+  <p class="lede">A {{ t('common-link', 'common link') }} is the narrator at whom a saying’s chains first spread out to several students. These narrators are the common link of the most sayings. Juynboll’s own rule asks for three students who each passed it to at least two more, so it finds fewer.</p>
+  <ol class="people-list">{% for n in narrators[:10] %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">{{ number(n.cl) }} sayings; by Juynboll’s rule {{ number(n.clj) }}</span></li>{% endfor %}</ol>
   {% if narrators|length > 10 %}<details class="more-details"><summary>The next {{ narrators|length - 10 }}</summary>
-  <ol class="people-list" start="11">{% for n in narrators[10:] %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">{{ number(n.cl) }} sayings</span></li>{% endfor %}</ol></details>{% endif %}
+  <ol class="people-list" start="11">{% for n in narrators[10:] %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">{{ number(n.cl) }} sayings; by Juynboll’s rule {{ number(n.clj) }}</span></li>{% endfor %}</ol></details>{% endif %}
 </section>
 {% endblock %}

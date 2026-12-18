@@ -10,7 +10,8 @@ from functools import cached_property
 import pandas as pd
 import yaml
 
-from itibar import data, paths
+from itibar import common_link_rules as rules
+from itibar import data, load, paths
 from itibar.cases import borrow as B
 from itibar.cases import case as K
 from itibar.ilal import replication as R
@@ -99,6 +100,10 @@ class Inputs:
     @cached_property
     def instrument(self):
         return B.load()
+
+    @cached_property
+    def corpus(self):
+        return load.corpus()
 
 
 def hub(paths_by_id):
@@ -207,6 +212,23 @@ class Episode(K.Case):
                     note += f" Removing {cause} alone moves the lead from {self.label_for(self.top)} to {self.label_for(top)}."
                     break
         return note
+
+    def link_note(self):
+        """The common link of the selected chains by our rule and by Juynboll's own (DECISIONS D266)."""
+        chains = {c.sanad_id: c for g in sorted(self.gs) for c in load.chains_by_group(self.inputs.con, [g]).get(g, [])
+                  if c.sanad_id in self.path}
+        links = rules.links_of([chains[s] for s in sorted(chains)], self.inputs.corpus, min(self.gs))
+
+        def found(rule):
+            who = [f"**{self.label_for(v)}**" if isinstance(v, int) else "an unnamed companion" for v in links[rule]["links"]]
+            if not who:
+                return "these chains have no common link"
+            if len(who) == 1:
+                return f"the common link of these chains is {who[0]}"
+            some = f", among them {', '.join(who[:3])}" if len(who) > 3 else f": {', '.join(who)}"
+            return f"these chains have {len(who)} common links{some}"
+        return (f"By our rule {found('itibar')}. By Juynboll’s own rule, which asks for three students who each have two of "
+                f"their own, {found('juynboll')} ([both rules](../common_link_rules.md)).")
 
     def paths_for(self, texts):
         return {int(s): self.inputs.paths[s] for chains in texts.chains for s in chains if s in self.inputs.paths}
@@ -420,6 +442,7 @@ class Episode(K.Case):
             "groups": groups,
             "claims": results,
             "filtered": filtered,
+            "link_note": self.link_note(),
             "filter_note": self.filter_note(),
             "filtered_top": self.label_for(hub(self.kept)),
             "extension": self.extension(),
@@ -695,6 +718,7 @@ def render(row, studies):
             f"({r['through']} chains). The unfiltered pool gives {r['raw_top']}."
         ),
         r["scope"],
+        r["link_note"],
         r["filter_note"],
         (
             (

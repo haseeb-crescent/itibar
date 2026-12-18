@@ -3523,3 +3523,86 @@ saying is about, what the named study argued, what the chains show against it,
 and what they cannot settle. It uses English names for narrators and gives no
 verdict on authenticity. Where the chains can test little (riba, see, tah), the
 opening says so in a few sentences.
+
+**D266 · 2026-12-17.** Juynboll's common-link rule, beside ours. This project's reports credited him with numbers made
+by our rule. His rule is now defined beside ours in `structure.branching`, and every result that depends on where the
+common link sits is given under both (`reports/common_link_rules.md`). His rule is **(3, 2)**: a common link is the
+uppermost narrator with at least three students who each have at least two students.
+
+His own text fixes both numbers (*Encyclopedia of Canonical Ḥadīth*, Brill, 2007, read as page images in the
+publisher's preview):
+
+- p. xx, for the second: "When a pupil of a CL has himself two or more pupils, he is called a partial CL (henceforth:
+  PCL)."
+- pp. xxi–xxii, for the first: one cannot be sure of a CL "because he does not have three or more credible PCLs to
+  assess". A man with "no more than two believable PCLs" is only a seeming CL, (S)CL, and one with "only one PCL" an SCL.
+
+Others report three and three. Motzki (*Analysing Muslim Traditions*, 2010) has PCLs "with at least three pupils (as
+stipulated by Juynboll)" (p. 57; also p. 80 n. 110, pp. 133, 151 and 153), and Görke, Motzki and Schoeler (2012, p. 36)
+and Little (2022, p. 57) say the same. The primary text decides, so (3, 3) is kept as `juynboll_strict`, for robustness
+only. Motzki also quotes him with "two or three different strands straight to the collectors" (p. 86, from the 1993
+article, p. 235), and Kara (2014, n. 395) quotes the 1989 article with "two or more of their pupils"; both fit (3, 2).
+The 1989 and 1993 articles themselves could not be obtained.
+
+The ideal of branching points with three students all the way down is not built. Juynboll conceded that it is not met:
+"one of the admitted limitations to the diagram" (*Nāfiʿ*, p. 211, quoted by Motzki, p. 57). "Somewhat excessive" is
+Motzki's paraphrase, not a quotation.
+
+What he claimed for the common link is more than a date. The bundle serves "to identify the person who may be held to be
+a likely candidate for bringing (the wording of) that tradition into circulation" (p. xx). The glossary now says so.
+
+A student is anyone (a narrator, an unnamed person, or a compiler who heard from him) whose direct teacher he is in a
+narrator-role occurrence on path; his own book is not a student. Juynboll drew whole chains, so the census and the
+replication read uncut chains, while the network tests keep their cut at book copying (D109) for every rule.
+
+The default stays `itibar`, because the committed predictions were registered against it. The stored audit and ʿilal
+positions that the site quotes stay under our rule, since they belong to registered runs.
+
+**D267 · 2026-12-17.** Juynboll's books (`juynboll_sources`): 1, 2, 3, 4, 5, 6, 17, 8 and 62. He worked from al-Mizzī's
+*Tuḥfat al-ashrāf*, which covers the Six Books, with al-Nasāʾī mostly by the *Kubrā* (17) and otherwise by the *Mujtabā*
+(*Encyclopedia*, p. xxxi n. 5), so both are in. Mālik's *Muwaṭṭaʾ* (8) and Ibn Abī Shayba's *Muṣannaf* (62) are added
+after Motzki (2010, pp. 75–76, from the 1993 article, p. 229). The other *Muwaṭṭaʾ* recensions (25, 26, 27 and 46) are
+left out. His reference text is Yaḥyā b. Yaḥyā's (p. xxxii), and he turns to others only now and then, as to
+al-Shaybānī's for a saying Yaḥyā's lacks (p. 676 n. 4). Each extra recension would also give Mālik one more student in
+every saying of the *Muwaṭṭaʾ*, which Juynboll did not count. `juynboll_references` adds the twelve further collections
+he cites (pp. xxxii–xxxiii). It is used only for the check on his own cases.
+
+**D268 · 2026-12-17.** Where the setting lives. The rule, his books and the new network variants are in
+`config/common_link.yaml`, not in `config/structure.yaml`. That file is frozen with the ʿilal tests
+(`reports/ilal/tests/frozen.json`), and a new key in it would break a freeze that this work may not touch. The variants
+are `juynboll`, `juynboll_strict`, `juynboll_sources` (his rule on his books) and `itibar_sources` (our rule on his
+books), which was added so that a change of rule can be told from a change of books. In a run on his books the date a
+route was first written stays the corpus's, while the passages through a book are looked for only among his books.
+
+**D269 · 2026-12-17.** Eight corrected chains, in the open (`config/chain_corrections.yaml`). D227 says
+not to correct a chain silently. These corrections are listed with their evidence, applied when the tables are read
+(`data.views`, `data.chain_table`), and can be switched off (`correct=False`). The source files are not changed. All
+eight are for "Actions are only by intentions" (theme 319), and each chain's own text decides:
+
+- 320050–320055 (al-Subkī, *Muʿjam al-shuyūkh*) read «يحيى بن سعيد», stored as al-Qaṭṭān (8271). He says that he was born at the
+  start of 120, and al-Taymī died in 119, 120 or 121. Al-Anṣārī (8272) is meant. Al-Mizzī's entry for this saying names
+  him in full on the route, and the biographies list him as al-Taymī's student and Jaʿfar b. ʿAwn's teacher. The
+  project's report to the database's maintainer had listed the error (`reports/audit_upstream.md`), but nothing here
+  had applied it.
+- 349231 and 349232 (al-Qāḍī ʿIyāḍ, *al-Ilmāʿ*) name ʿAlqama between al-Taymī and ʿUmar, as «علقمة بن أبي وقاص», a slip
+  for Ibn Waqqāṣ. The stored chain leaves him out, so al-Taymī heard from a man who died before he was born.
+
+Six more chains break the usual pattern and stay as they are, because their texts do say it: 519989 (Muḥammad b.
+Sulaymān in al-Taymī's place) and the route of al-Rabīʿ b. Ziyād from Muḥammad b. ʿAmr (469869, 483205, 523109, 523110,
+540745), which the critics knew and judged a mistake. The gold case goes from 14 known exceptions to 6. Our rule now
+gives ʿAlqama for ʿUmar's report, not ʿUmar, and his gives Yaḥyā b. Saʿīd al-Anṣārī before and after.
+
+The other misidentifications confirmed in `reports/audit_upstream.md` are not applied here: that is its own piece of
+work, with its own effect on every result. The wording and ʿilal runs registered before this decision keep the data they
+were run on. The fixture's text digest (`tests/fixture/text_digest.json`) is rewritten for one changed cell: with ʿAlqama
+restored, ʿIyāḍ's chain in version 34257200 matches al-Bukhārī's in full, not in part.
+
+**D270 · 2026-12-17.** The check on his own cases failed, and the rule stays. The predictions say that on his books his
+rule should name his men more often than ours. It names 3 of 16, and ours 6. The cause was looked for before any other
+result was computed. It is not the graphs: where he gives a number of partial common links we count the same, and our
+counts match the six bundles that can be compared in Silfiani, Wahid and Kalsum (2026), who drew them by hand. He calls
+8 of the 16 a common link with two partial common links or fewer, against his own line; he counted from more collections
+than the nine; and in three cases he passes over a man above who also qualifies. No other pair of numbers separates the
+men he calls common links from those he doubts. So `juynboll` follows the rule as he wrote it, and the report says that
+his practice was looser. A looser reading, (2, 2), was added after this result (`juynboll_loose`). It appears in the
+census only, marked as later, and nothing is scored with it.

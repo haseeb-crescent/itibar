@@ -110,6 +110,8 @@ function treeKey(data, root) {
       link(`${root}glossary/#common-link`, "common link"), ".");
     add(el("span", "spreads here", "role"), text);
   }
+  if (roles.has("clj")) add(el("span", "Juynboll’s rule", "role"),
+    "The common link by Juynboll’s own rule: the first narrator with three students who each passed it to at least two more.");
   if (roles.has("cut0")) add(el("span", "bottleneck", "role cut"), "Every chain passes through this narrator.");
   if (roles.has("scut")) {
     const scoped = people.find(person => (person.roles || []).includes("scut"));
@@ -164,6 +166,7 @@ export async function mountStory(section, root, dataPromise = readJson("./story.
         if (person.level) chip.append(el("span", "", `dot lv${person.level}`));
         for (const role of person.roles || []) {
           if (role === "cl") chip.append(el("span", "spreads here", "role"));
+          if (role === "clj") chip.append(el("span", "Juynboll’s rule", "role"));
           if (role === "cut0") chip.append(el("span", "bottleneck", "role cut"));
           if (role === "scut" && !(person.roles || []).includes("cut0")) {
             const mark = el("span", "single line", "role cut");
@@ -314,6 +317,7 @@ export async function mountStory(section, root, dataPromise = readJson("./story.
     if (person.students) roles.push(`passes it to ${person.students.toLocaleString()} ${person.students === 1 ? "student" : "students"}`);
     for (const role of person.roles || []) {
       if (role === "cl") roles.push("the point where it begins to spread (common link)");
+      if (role === "clj") roles.push("the common link by Juynboll’s rule");
       if (role === "scut") roles.push(`in the classical account (the chains through ${person.scope}), every chain passes through ${node.startsWith("u") ? "this companion" : "him"}`);
       const cut = /^cut(\d)$/.exec(role);
       if (cut) roles.push(`a bottleneck — every line passes through ${node.startsWith("u") ? "this companion" : "him"} — ${["with everyone counted", "excluding abandoned narrators", "with truthful narrators and above", "with trustworthy narrators only"][Number(cut[1])]}`);

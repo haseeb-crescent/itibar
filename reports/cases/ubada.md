@@ -2,6 +2,8 @@
 
 Of 142 candidate versions, 100 carry the selected report. Their 123 distinct chains give **الحسن البصري (r1239)** as the leading branching narrator (117 chains). The unfiltered pool gives الحسن البصري (r1239).
 
+By our rule the common link of these chains is **عبادة بن الصامت الأنصاري (r4153)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **عبادة بن الصامت الأنصاري (r4153)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 5 distinct chains (dates 2, critic 3, borrowed 0, overlaps counted once). The remaining 118 give **الحسن البصري (r1239)**.
 
 Within the Six Books, 13 chains give الحسن البصري (r1239). The wider search adds 110 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **204 AH** · اختلاف الحديث للشافعي.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | ubada | 94 | context | الحسن البصري · Likely circulated an early short exegetical report concerning Qurʾan 4:15, not the dual-penalty maxim. | open | No equivalent test | — |
 | ubada | 95 | hub | شعبة بن الحجاج · Presented as the earliest disseminator of the non-revelation penalty tradition; the report known through him lacks the revelation preamble. | different | r3795 · chains 25 · pupils 9 | different r3795 · chains 25 · pupils 9 |

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import duckdb
 
-from itibar import paths
+from itibar import data, paths
 from itibar.text import gold as G
 from itibar.text import labels as LB
 from itibar.text import morph as M
@@ -84,7 +84,7 @@ class Data:
         self.con.sql(f"CREATE VIEW xs AS SELECT * FROM read_parquet('{o / 'sites.parquet'}') WHERE level = 'cluster'")
         self.con.sql(f"CREATE VIEW cov AS SELECT * FROM read_parquet('{o / 'coverage.parquet'}')")
         self.con.sql(f"CREATE VIEW books AS SELECT * FROM read_parquet('{p / 'books.parquet'}')")
-        self.con.sql(f"CREATE VIEW sr AS SELECT * FROM read_parquet('{p / 'sanad_rawis.parquet'}')")
+        data.chain_table(self.con, "sr", p)
         self.con.sql(f"CREATE VIEW rawis AS SELECT * FROM read_parquet('{p / 'rawis.parquet'}')")
 
     def q(self, sql: str) -> list[tuple]:

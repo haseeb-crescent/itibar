@@ -23,8 +23,8 @@ case:
   slug: innama_al_amal
   title: "Actions are judged by intentions"
   # The hub: where the classical account has it spread. Ibn Ḥajar accepts al-Ṭabarī's single line and places the
-  # spread at Yaḥyā b. Saʿīd; Juynboll's reading of the same structure (Yaḥyā its common link and originator) waits
-  # for his Encyclopedia (below).
+  # spread at Yaḥyā b. Saʿīd. Juynboll's reading of the same structure (Yaḥyā its common link, and the man who may
+  # have brought it into circulation) is encoded in enc.yaml.
   hub: {name: "يحيى بن سعيد الأنصاري", ref: "Fatḥ 1/11"}
   single_line:
     names: ["عمر بن الخطاب", "علقمة بن وقاص", "محمد بن إبراهيم التيمي", "يحيى بن سعيد الأنصاري"]
@@ -67,6 +67,3 @@ case:
       - {source: kattani_7016, page_id: 25, from: "قال الحافظ وقد ورد بلفظه", to: "وعمر"}
       - {source: fath_1673, page_id: 497, from: "وعرف بهذا التقرير غلط", to: "فيحتمل"}
       - {source: salah_22870, page_id: 265, from: "وحديث انما الاعمال بالنيات ليس", to: "ولم"}
-  pending:
-    - {who: "Juynboll", work: "Encyclopedia of Canonical Ḥadīth (Brill 2007), the entry on Yaḥyā b. Saʿīd al-Anṣārī",
-       claims: "Yaḥyā as the hadith's common link and its originator; the routes that bypass him as dives"}

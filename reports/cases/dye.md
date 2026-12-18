@@ -2,6 +2,8 @@
 
 Of 187 candidate versions, 52 carry the selected report. Their 75 distinct chains give **هشام بن عروة الأسدي (r8055)** as the leading branching narrator (56 chains). The unfiltered pool gives محمد بن مسلم القرشي (r7270).
 
+By our rule these chains have 2 common links: **أبو هريرة الدوسي (r4396)**, **عروة بن الزبير الأسدي (r5594)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 2 common links: **محمد بن عمرو الليثي (r7225)**, **هشام بن عروة الأسدي (r8055)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 53 distinct chains (dates 7, critic 50, borrowed 0, overlaps counted once). The remaining 22 give **أبو سلمة بن عبد الرحمن الزهري (r4903)**. Removing critic rejections alone moves the lead from هشام بن عروة الأسدي (r8055) to أبو سلمة بن عبد الرحمن الزهري (r4903).
 
 Within the Six Books, 3 chains give عروة بن الزبير الأسدي (r5594). The wider search adds 72 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **230 AH** · الطبقات الكبرى لابن سعد.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | dye | 238 | partial | عروة بن الزبير · The article identifies ʿUrwa b. al-Zubayr as a second-generation partial common link in the transmission of this exhortation. | agree | r5594 · chains 54 · pupils 2 | agree r5594 · chains 3 · pupils 2 |
 | dye | 238 | partial | أبو سلمة بن عبد الرحمن · The article identifies Abū Salama b. ʿAbd al-Raḥmān as a second-generation partial common link in the transmission of this exhortation. | agree | r4903 · chains 13 · pupils 3 | agree r4903 · chains 13 · pupils 3 |
