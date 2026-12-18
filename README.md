@@ -76,7 +76,10 @@ merged trees to the studies' tables, each with its row count and checksum. Start
 [docs/METHODS.md](docs/METHODS.md) defines every measure and lists every output.
 
 The source is the [Hadith Knowledge Graph](https://huggingface.co/datasets/emadjumaah/hadith-kg) by emadjumaah
-(CC BY 4.0), built from a 2017 copy of an Arabic hadith project that it does not name. Who each name refers to, the
+(CC BY 4.0), built from a 2017 copy of an Arabic hadith project that it does not name. That project is most likely
+Jawāmiʿ al-Kalim, the hadith database Islamweb publishes for Qatar's Ministry of Endowments: Mairaj Syed's
+[Hadith Network Project](https://mairajsyed.faculty.ucdavis.edu/?p=130) works from it, and its count of 49,845
+transmitters matches the corpus's 49,844 to one. Neither side has confirmed this yet. Who each name refers to, the
 grouping by meaning, the narrators' ratings and the recorded grades come from that project.
 Standard references come from
 [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) (Unlicense).

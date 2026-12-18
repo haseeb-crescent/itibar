@@ -550,7 +550,7 @@ At Yaḥyā there is plenty: 85 versions on 28 student lines. The plan expected 
 
 So for this saying the words neither confirm nor contradict that Yaḥyā's students received it separately from him. The words that vary are shared across his students. That is what one would see if transmitters and compilers knew the saying from more than one line, or if a famous text drifted towards its best-known form; the wording alone cannot tell which. The plan's expectation for 319 (§8) is not met.
 
-The first hadith of al-Bukhārī's Ṣaḥīḥ comes from al-Ḥumaydī from Sufyān b. ʿUyayna from Yaḥyā. 3a found it to be a copy of al-Ḥumaydī's own Musnad (no. 30): the same text, except that al-Bukhārī's lacks the first of the two emigration clauses («فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله»). A copy is not counted as new evidence (D148), so al-Bukhārī's omission does not enter the test as a variant of its own.
+The first hadith of al-Bukhārī's Ṣaḥīḥ comes from al-Ḥumaydī from Sufyān b. ʿUyayna from Yaḥyā. 3a found it to be a copy of al-Ḥumaydī's own Musnad (record 30 in the source; no. 28 in the printed editions of al-Aʿẓamī and Ḥusayn Asad): the same text, except that al-Bukhārī's lacks the first of the two emigration clauses («فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله»). A copy is not counted as new evidence (D148), so al-Bukhārī's omission does not enter the test as a variant of its own.
 
 The nodes of ʿUmar’s saying in theme 319 (T is the share of versions whose nearest version from another book is on their own branch; the null mean is the same share with the branches shuffled within books):
 
