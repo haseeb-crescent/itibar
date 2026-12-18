@@ -98,8 +98,11 @@ A rerun gives the same numbers, except where
 
 ## Cite it
 
-Haseeb Chaudhry, *Itibar, Hadith Transmission*, Hugging Face dataset `HacCH/itibar`. Give the dataset revision and the
-file or report you used. [CITATION.cff](CITATION.cff) has the details.
+> Chaudhry, Haseeb (2026). *Itibar, Hadith Transmission* (version `itibar-sayings-v1`, built from commit
+> [`9fc80fd`](https://github.com/haseeb-crescent/itibar/tree/9fc80fd2a1f2dd2d5858c24aab5685c58d5e4968)) [Dataset].
+> Hugging Face. <https://doi.org/10.57967/hf/12565>
+
+Add the file or report used; see [CITATION.cff](CITATION.cff).
 
 ## Licence
 
