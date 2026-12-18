@@ -21,8 +21,8 @@ grouped into 43,243 sayings within 20,745 themes. For each saying it merges the 
 - **Where it spreads:** the narrators at which a saying first fans out to many students.
 - **A grade with its working:** what the classical rules give from the narrators' ratings, with every step written out.
 
-itibar follows fixed rules and shows its working. It gives no verdict of its own on whether a hadith is authentic. The
-[method page](docs/method.md) explains how it works, how it was tested and what it cannot show.
+itibar gives no verdict of its own on whether a hadith is authentic. The [method page](docs/method.md)
+explains how it works, how it was tested and what it cannot show.
 
 ## What it found
 
@@ -39,11 +39,13 @@ itibar follows fixed rules and shows its working. It gives no verdict of its own
 - **The early books already hold most lines.** By 261 AH, when the compiler of Ṣaḥīḥ Muslim died, the books hold 98%
   of the trustworthy independent lines expected if each chain were equally likely to be recorded in any of a
   saying's books.
-- **The critics were careful counters.** Choosing between a form of a hadith that ends at the Prophet and one that
-  stops at a companion, the critics chose the one that stops 87% of the time. This was found after the scored run.
-- **Some sayings gained the Prophet's name late.** In 146 cases held back for the final test, where a saying was
-  found both as the Prophet's and as a companion's, the form naming the Prophet was recorded later 11.5 percentage points more often than chance would give. Counting every chain of the
-  saying, the difference was close to zero.
+- **The critics usually preferred the companion's version.** Choosing between a form of a hadith that ends at the
+  Prophet and one that stops at a companion, they chose the one that stops 87% of the time. This was found after the
+  scored run.
+- **Some chains gained the Prophet's name late, but the sayings did not.** In 146 held-back cases where a saying was
+  found both as the Prophet's and as a companion's, the chain naming the Prophet appeared later 11.5 percentage points
+  more often than chance would give. Counting every chain of the same saying, the gap was −0.5 points: the saying was
+  already told as the Prophet's elsewhere. This reading was written after the results were known.
 - **The grades differ from the source's in 28.5% of themes** (5,774 of 20,282), and
   [each difference is traced to its cause](reports/residue.md).
 - **Some tests failed, and the reports say so.** The simulated histories meant to measure how far the record falls
@@ -64,19 +66,19 @@ Arabic with an English translation, the tree of narrators, the independent lines
 with every step, and what the classical scholars said. Narrator pages give each person's rating and place in
 transmission.
 
-The English translations are a reading aid beside the Arabic, and no count or grade uses them. See
+The English is a reading aid beside the Arabic, and no count or grade uses it. See
 [how AI was used](docs/METHODS.md#how-ai-was-used).
 
 ## The data
 
 The [dataset on Hugging Face](https://huggingface.co/datasets/HacCH/itibar) holds every output, from the chains and
-merged trees to the studies' tables, each file with its row count and checksum. Start with `sayings/index.parquet`. [docs/METHODS.md](docs/METHODS.md)
-defines every measure and lists every output.
+merged trees to the studies' tables, each with its row count and checksum. Start with `sayings/index.parquet`.
+[docs/METHODS.md](docs/METHODS.md) defines every measure and lists every output.
 
 The source is the [Hadith Knowledge Graph](https://huggingface.co/datasets/emadjumaah/hadith-kg) by emadjumaah
 (CC BY 4.0), built from a 2017 copy of an Arabic hadith project that it does not name. Who each name refers to, the
 grouping by meaning, the narrators' ratings and the recorded grades come from that project.
-Standard references such as "Bukhari 3138" come from
+Standard references come from
 [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) (Unlicense).
 
 ## Reproduce it

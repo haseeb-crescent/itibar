@@ -7,7 +7,7 @@ names such as "PR 5" or "bucket 2" mark the stage of the work in which a definit
 
 ## How AI was used
 
-Language models did four jobs. Every label keeps the name of the model that wrote it.
+Language models did four research jobs. Every label names the model that wrote it.
 
 - **English translations.** Most saying translations are by DeepSeek V4.1 Flash and Muse Ember 1.1. For 20,246 items
   an early check flagged, GPT-6.3 Astra chose one or wrote its own. Names, places, critics and the English first made
@@ -15,21 +15,24 @@ Language models did four jobs. Every label keeps the name of the model that wrot
   large, a text-similarity model, flagged readings to redo. Eighteen texts were corrected by hand. Human translations
   from HadeethEnc.com are shown wherever they exist.
 - **The critics' case files.** Claude Sonnet 5.5 and GPT-6.2 Sol each labelled all 7,898 cases in four classical books
-  of hidden defects (ʿilal): who narrated what, which version the critic preferred, and how sure he was. Every name had
-  to be a quotation found in the case. They agreed on the critic's first verdict 93.4% of the time; where they
-  differed, GPT-6.2 Sol settled the case without knowing which model wrote which label.
+  of hidden defects (ʿilal): who narrated what, which version the critic preferred, and how sure he was. They
+  agreed on the critic's first verdict 93.4% of the time; where they differed, GPT-6.2 Sol settled the case without
+  knowing which model wrote which label.
 - **The meaning labels.** Claude Sonnet 5.5 labelled whether 2,997 differences between versions change the meaning,
   Claude Opus 5.5 checked 140, and GPT-6.2 Sol labelled them again; the two agreed on 86.4%. The labels help weight
   differences in the second wording study.
 - **The climb study.** Claude Sonnet 5.5 and GPT-6.3 Astra each judged whether two texts were the same report and who
   the speaker and teacher were, on candidates found by a word search and multilingual E5 large.
 
-No person graded these labels. A planned hand check of the case files was not done, so the label sets are compared
-only with each other.
+No person graded these labels, and a planned hand check of the case files was not done.
 
-No independent-line count and no grade uses a model. They follow fixed rules from the chains and the ratings. Sayings
-are grouped from their words alone; the rule's one cut-off was chosen by testing it on 800 pairs of versions that
-Claude Sonnet 5.5 labelled. Themes come from the source database, which does not say how they were formed.
+No independent-line count and no grade uses a model; both follow fixed rules. Sayings are grouped from their words
+alone; the rule's one cut-off was chosen by testing it on 800 pairs of versions that Claude Sonnet 5.5 labelled.
+The source database does not say how its themes were formed.
+
+AI coding assistants (Claude Code and Codex) wrote most of the code, working from my briefs, which remain in the
+repository history. The ideas behind itibar, including its questions, its methods and the design of each study, are my
+own. Every number comes from that code and can be rebuilt from the source.
 
 ## Results in brief
 
@@ -237,7 +240,8 @@ derived `book_compilers` table after a config change. `make shahid-inspection` r
 `reports/shahid_inspection.md` from the committed labels. On the fixture's groups the records are identical to the full run, except where a v2 grade rests on a
 witness from a sibling group the fixture does not carry — since PR 6 only the `siblings` variants, on 12 of its 347 groups with chains (it carries the siblings of the gold entries that
 assert one, and the full corpus's idf for its matns; DECISIONS D58).
-Outputs are deterministic (identical across processes and hash seeds).
+Output values are identical across processes and hash seeds. The row order of a few tables, and the order of the chain
+ids listed in a cell, can differ between runs.
 
 The source database is read-only input: opened `mode=ro&immutable=1`, never modified, never
 committed. Revision and digest are pinned in `config/source.yaml`.
