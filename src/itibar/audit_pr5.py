@@ -391,7 +391,7 @@ def _mudallisin_join(con) -> str:
     tt = Counter(e["tier"] for e in ents)
     lines = [f"Ibn Hajar's *Ṭabaqāt al-Mudallisīn* (Shamela 1186, ed. al-Qaryūtī): {len(ents)} entries parsed "
              f"(tiers {', '.join(f'{k}: {v}' for k, v in sorted(tt.items()))}; the book states 152, tier heads 33, 33, "
-             "50, 12, 24). Joined to `rawis` by deterministic name matching (README): "
+             "50, 12, 24). Joined to `rawis` by deterministic name matching (docs/METHODS.md): "
              f"{st.get('auto', 0)} entries auto-confirmed, {st.get('human', 0)} by the reviewer, "
              f"{st.get('needs_review', 0)} awaiting review in `lists/mudallisin_confirmed.csv`.",
              f"Of the {len(flagged)} narrators the source flags (`has_tadlis = 1`), {sum(1 for x in flagged if x in tiers)} "

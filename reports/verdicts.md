@@ -472,7 +472,7 @@ Each verdict claim against the codes of the critic's own chain (the hadith's cha
 
 ## 10. The classical definitions the claims are scored against
 
-Fetched from Shamela and matched byte for byte against the page text (`lists/source/critics_definitions.jsonl`, each with its page and URL); the README quotes them.
+Fetched from Shamela and matched byte for byte against the page text (`lists/source/critics_definitions.jsonl`, each with its page and URL); docs/METHODS.md quotes them.
 
 - `tirmidhi_hasan` — كتاب العلل الواقع بآخر جامع الترمذي - ت بشار, ص ٢٥١ ([642/74](https://shamela.ws/book/642/74)): «وَمَا ذَكَرْنَا فِي هَذَا الْكِتَابِ حَدِيثٌ حَسَنٌ فَإِنَّمَا أَرَدْنَا بِهِ حُسْنَ إِسْنَادِهِ عِنْدَنَا. كُلُّ حَدِيثٍ يُرْوَى لَا يَكُونُ فِي إِسْنَادِهِ مَنْ يُتَّهَمُ بِالْكَذِبِ، وَلَا يَكُونُ الْحَدِيثُ شَاذًّا، وَيُرْوَى مِنْ غَيْرِ وَجْهٍ نَحْوَ ذَلِكَ- فَهُوَ عِنْدَنَا حَدِيثٌ حَسَنٌ.»
 - `tirmidhi_gharib` — كتاب العلل الواقع بآخر جامع الترمذي - ت بشار, ص ٢٥١ ([642/75](https://shamela.ws/book/642/75)): «وَمَا ذَكَرْنَا فِي هَذَا الْكِتَابِ حَدِيثٌ غَرِيبٌ فَإِنَّ أَهْلَ الْحَدِيثِ يَسْتَغْرِبُونَ الْحَدِيثَ لِمَعَانٍ: رُبَّ حَدِيثٍ يَكُونُ غَرِيبًا لَا يُرْوَى إِلَّا مِنْ وَجْهٍ وَاحِدٍ،»

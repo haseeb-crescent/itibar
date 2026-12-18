@@ -391,7 +391,7 @@ def _defs() -> str:
         return ""
     L = ["## 10. The classical definitions the claims are scored against\n",
          "Fetched from Shamela and matched byte for byte against the page text (`lists/source/critics_definitions.jsonl`, "
-         "each with its page and URL); the README quotes them.\n"]
+         "each with its page and URL); docs/METHODS.md quotes them.\n"]
     for k, x in d.items():
         q = x["quote"].replace("\n", " ")
         L.append(f"- `{k}` — {x['book_title']}, {x.get('page_label') or ''} ([{x['book_id']}/{x['page_id']}]({x['url']})): "

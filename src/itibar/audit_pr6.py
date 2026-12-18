@@ -78,7 +78,7 @@ def unnamed_section(con, keep) -> str:
         return out[0] + "_(run `make words` first)_\n"
     out.append(f"{len(u):,} chains end in the unnamed person (`اسم مبهم`, r1131). His designation is read from "
                "`hadiths.nass`: the mention (`hadith_rawis` offsets, the chain aligned as in `words.py`) and the words "
-               "after it up to the next mention, a delimiter or a transmission word (README). How the mention was "
+               "after it up to the next mention, a delimiter or a transmission word (docs/METHODS.md). How the mention was "
                "found:\n")
     out.append(_md(u["method"].value_counts().rename_axis("method").reset_index(name="chain tops")))
     out.append("\n*sanad_fallback_text* (no mention of him at all): what stands before the matn is mostly the matn's own "
@@ -182,7 +182,7 @@ def conditional_section(con, keep, r, ch) -> str:
                f"al-Kawākib al-Nayyirāt {why.get('kawakib', 0)}, of al-ʿAlāʾī's al-Mukhtaliṭīn {why.get('alai', 0)}, of "
                f"al-Ightibāṭ {why.get('ightibat', 0)}, of Ibn Rajab's section {why.get('ibn_rajab', 0)} (entries matched "
                "to `rawis` by the mudallisin matcher, D71). Their entries were fetched from Shamela "
-               f"(`lists/source/conditional_taqrib.jsonl`) and accepted after an identity check (README): Taqrīb "
+               f"(`lists/source/conditional_taqrib.jsonl`) and accepted after an identity check (docs/METHODS.md): Taqrīb "
                f"{ok_t:,}, Taḥrīr {ok_h:,}. al-Kawākib al-Nayyirāt (Shamela 309, `lists/source/kawakib_309.jsonl`): "
                f"{len(kaw):,} entries parsed, {sum(1 for e in kaw if e.get('match_status') == 'auto'):,} matched to "
                "`rawis` by the mudallisin matcher's auto rule.\n")

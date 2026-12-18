@@ -115,7 +115,7 @@ class Matns:
         return float(self.idf[common].sum()), self.weight[h1], self.weight[h2]
 
     def overlap(self, h1: int, h2: int) -> float:
-        """The idf-weighted Dice coefficient 2 |A & B| / (|A| + |B|) (README; DECISIONS)."""
+        """The idf-weighted Dice coefficient 2 |A & B| / (|A| + |B|) (docs/METHODS.md; DECISIONS)."""
         if h1 == h2:
             return 1.0
         key = (h1, h2) if h1 < h2 else (h2, h1)

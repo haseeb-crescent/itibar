@@ -844,7 +844,7 @@ entries:
   notes: >
     Recorded, not resolved: the «حسن غريب» report is gharib by kappa (Anas a cut vertex) and has no route of
     saduq-or-better narrators throughout; the classical discussion of how a hasan report can be gharib is quoted in
-    the README (Ibn Hajar, Nuzha; Ibn Rajab, Sharh 'Ilal al-Tirmidhi).
+    docs/METHODS.md (Ibn Hajar, Nuzha; Ibn Rajab, Sharh 'Ilal al-Tirmidhi).
 
 - id: tirmidhi-hasan-sahih-kappa
   group_id: 14519

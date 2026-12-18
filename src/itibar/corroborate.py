@@ -32,7 +32,7 @@ none. The divergence class is read off the deepest node the witness shares with 
 chain above the covered position: the weak narrator's own teacher and the same
 companion -> mutabaa_tamma; the same companion higher up -> mutabaa_qasira; a different
 companion, or any witness from another group -> shahid; for a mursal chain, a witness
-through the mursil himself -> wasl. Every quantity is defined in README.md, every choice
+through the mursil himself -> wasl. Every quantity is defined in docs/METHODS.md, every choice
 in DECISIONS.md.
 """
 
@@ -503,7 +503,7 @@ SOURCE_MAP_LEVELS = ("level_5", "level_6")
 
 def code_under_map(v: Verdict, cc: ChainClass, g: ChainGrade, codes: str) -> int:
     """The verdict's code under a level -> code map (derive.codes; PR 7). The classical map is the ladder as
-    stated (README). Under the source map (levels 4-6 -> 1, the source's template) the codes that read a level
+    stated (docs/METHODS.md). Under the source map (levels 4-6 -> 1, the source's template) the codes that read a level
     change: a fatal chain keeps its v1 code and an unrepairable one max(v1 code, 2) under that map (identical in
     practice: those chains are code >= 2 under both), and a ḍaʿīf chain whose uncovered defects are all level-5
     or level-6 narrators (no structural defect, no ruling) is 1, the code the map gives those levels."""

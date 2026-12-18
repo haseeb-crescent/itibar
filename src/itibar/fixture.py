@@ -8,7 +8,7 @@ the narrators with conditional rulings in force and the ids their conditions nam
 topics are the sampled groups' leaves and their ancestors. matn_idf.parquet carries
 the full corpus's idf for the sampled matns, so shahid overlaps equal the full run's.
 Other groups' sibling witnesses are not in the fixture, so on those groups v2 can
-differ from the full run where a cross-group witness decided it (README)."""
+differ from the full run where a cross-group witness decided it (docs/METHODS.md)."""
 
 from __future__ import annotations
 

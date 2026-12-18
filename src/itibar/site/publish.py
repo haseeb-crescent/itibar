@@ -20,6 +20,7 @@ from itibar import paths
 from itibar.site import dataset
 from itibar.site.features import stage_sections
 from itibar.site.findings import table as findings_table
+from itibar.site.pages import REPOSITORY
 from itibar.site.presentation import Presentation, split_navigation
 from itibar.site.repack import index, repack
 
@@ -172,7 +173,7 @@ def entries(out, declared_buckets):
 def stat(file, rel, source, provenance):
     suffix = file.suffix
     category = rel.split("/")[0]
-    grain, decision = FAMILIES.get(category, GRAIN.get(file.stem, ("Stored pipeline row", "See the technical summary")))
+    grain, decision = FAMILIES.get(category, GRAIN.get(file.stem, ("Stored pipeline row", "")))
     result = {"file": rel, "bytes": file.stat().st_size, "sha256": sha256(file),
               "grain": grain, "decision": decision}
     if suffix == ".parquet":
@@ -197,7 +198,6 @@ def stat(file, rel, source, provenance):
 
 
 def card(manifest):
-    models = sorted({m for row in manifest["files"] for m in row.get("models", [])})
     intro = f"""---
 license: cc-by-4.0
 pretty_name: Itibar Hadith Transmission
@@ -207,56 +207,61 @@ tags:
 - arabic
 ---
 
-# Itibar
+# Itibar: hadith transmission
 
-Itibar measures how reports reached the hadith collections. It merges the recorded
-chains of a report into one graph, ties each wording to its transmitting chain, and
-derives classical grades from recorded narrator ratings with receipts for each step.
-The project reports the evidence and its scope. It issues no verdicts.
+Itibar measures how each hadith reached the collections. For every saying it merges the recorded
+chains of narrators into one graph, counts the independent lines that share no narrator, names
+the narrators every line passes through, and works out the grade the classical rules give from
+the narrators' ratings, with every step recorded. It follows fixed rules and issues no verdicts
+of its own. [The method](https://haseeb-crescent.github.io/itibar/method/) explains how it works,
+how it was tested and what it cannot show, and
+[the full definitions]({REPOSITORY}/blob/main/docs/METHODS.md) cover every table below.
 
-## What changed since 49c1920
+## Sayings and themes
 
-This edition adds the saying and companion layers, dated networks on those units,
-the case catalogue, climb studies A and B, the standard-number crosswalk and
-the D257 wording bundles. A theme groups records by meaning. A saying groups
-versions by wording inside a theme. A split can hide routes and a merge can
-combine texts, so the saying is a working floor and the theme a ceiling.
-Counts for a list wording use the union of its supported sayings.
+A saying is one wording: the versions inside a theme grouped by their words. A theme groups
+sayings by meaning, as the source database does. Counting by saying can split a hadith and hide
+lines, and counting by theme can join different texts, so read the saying's count as a floor and
+the theme's as a ceiling. A wording on the classical lists is counted over all the sayings that
+carry it.
+
+## Where to start
+
+- `sayings/index.parquet`: one row per saying, with its page address and paired counts.
+- `sayings/records.parquet`: the measures and their receipts for each saying (unit C) and for
+  each companion's report within it (unit R), joined on `unit_id`.
+- `records.parquet`: the same for themes. Join the chains and graphs by `group_id`.
+- Use `version_id` for wordings, `rawi_id` for the narrator census and identity cards, and
+  `entry_id` for the classical dictionaries. The supplemental chains are separately scoped
+  proposals, and the audit files keep their own denominators.
+- The critics' case files keep their registered tables in `ilal/registered/`, the rerun in
+  `ilal/tests/` and the cell comparisons in `ilal/rebuild.json`. The climb study's saved batches
+  are under `climb/v2/receipts/`, by study.
+- [The machine-readable manifest](manifest.json) lists the row counts, SHA-256 checksums and
+  upstream provenance.
+
+## English
 
 {dataset.english_note(manifest)}
-The `translations/` directory includes the selected saying readings, DeepSeek and
-Ember alternatives, retries, corrections and the comparison file `agreement.parquet`.
+`translations/` holds the selected saying readings, the first-pass alternatives, retries,
+corrections and the comparison of the readings (`agreement.parquet`). Each machine reading keeps
+its source and producer in its own columns, and
+[the method](https://haseeb-crescent.github.io/itibar/method/#how-ai-was-used) says how AI was used.
+Human translations come from HadeethEnc.com and keep its attribution and terms.
 
-Use `records.parquet` for themes, `sayings/index.parquet` for addresses and
-`sayings/records.parquet` for measurements (C by wording, R within a Companion).
-The original registered tables are in `ilal/registered/`, the rerun in `ilal/tests/`
-and the cell comparisons in `ilal/rebuild.json`. Saved climb batches are grouped
-by study under `climb/v2/receipts/`.
-
-## Attribution and citation
+## Source, licence and citation
 
 The tables are derived from [the Hadith Knowledge Graph (al-Jami’) by emadjumaah](https://huggingface.co/datasets/emadjumaah/hadith-kg),
-licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-The derived data use the same licence. See [the data licence notice](DATA_LICENSE.md).
-Human translations retain their HadeethEnc.com attribution and terms in the translation
-table and the [project README](https://github.com/haseeb-crescent/itibar#the-site).
-
-Machine translations carry source and model labels. The models in this edition
-are {", ".join(models)}. HadeethEnc is the human translation source.
+licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). That database was built from
+a 2017 copy of an Arabic hadith project that it does not name. The derived data use the same
+licence: see [the data licence notice](DATA_LICENSE.md).
 Standard numbers credit [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api/tree/df57907be35291c91ad6a6691180e22ca9920784)
 (Unlicense, commit `df57907be35291c91ad6a6691180e22ca9920784`). The crosswalk
 contains no edition text. Muwaṭṭaʾ citations use Sunnah.com book/hadith numbering.
 
 Cite as Haseeb Chaudhry, *Itibar, Hadith Transmission*, Hugging Face dataset
 `HacCH/itibar`. Include the dataset revision, the file or report, and
-[the Itibar source commit](https://github.com/haseeb-crescent/itibar/commit/{manifest['itibar_commit']}).
-
-Start with `sayings/index.parquet` for one row per saying. Use `sayings/records.parquet` (C or R) for receipts, joined on `unit_id`. For themes use `records.parquet` and join the chains and bundle graphs by `group_id`.
-Use `version_id` for wordings, `rawi_id` for the narrator census and identity cards,
-and `entry_id` for the classical dictionaries. The supplemental chains are separately
-scoped proposals. The audit files retain their own mapped-occurrence denominators.
-The keyed reader inputs are projections of these sources. [The machine-readable manifest](manifest.json)
-lists the row counts, SHA-256 checksums, and upstream provenance.
+[the Itibar source commit]({REPOSITORY}/commit/{manifest['itibar_commit']}).
 
 ## Files
 """
@@ -264,7 +269,9 @@ lists the row counts, SHA-256 checksums, and upstream provenance.
     for file in manifest["files"]:
         if file["file"].endswith((".index", ".index.json")):
             continue
-        bits.append(f"\n### `{file['file']}`\n\n{file['grain']}. Definitions: {file['decision']}.\n"
+        decisions = (f" Decisions {file['decision']} in [DECISIONS.md]({REPOSITORY}/blob/main/DECISIONS.md)."
+                     if re.match(r"D\d", file["decision"]) else "")
+        bits.append(f"\n### `{file['file']}`\n\n{file['grain']}.{decisions}\n"
                     f"\nRows: {file.get('rows', '—')} · bytes: {file['bytes']} · SHA-256: `{file['sha256']}`.\n")
         if columns := file.get("columns"):
             bits.append("\n| Column | Meaning |\n| --- | --- |\n")

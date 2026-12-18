@@ -2,7 +2,7 @@
 {% from 'components.html' import reference, arab, t, mt_label, rating, chain_strip, classical_case with context %}
 {% block head %}{% if lazy %}<script type=module src="{{ root }}assets/report-page.js"></script>{% elif report.status == 'ok' %}<script type=module src="{{ root }}assets/report.js"></script>{% endif %}{% endblock %}
 {% block content %}
-<article class="report"{% if report.cluster_key %} data-saying data-theme="{{ report.theme }}"{% endif %} data-group="{{ report.cluster_key or report.group_id }}"{% if lazy %} data-dataset-page=report{% endif %}>
+<article class="report"{% if report.cluster_key %} data-saying data-theme="{{ report.theme }}"{% endif %} data-group="{{ report.cluster_key or report.group_id }}"{% if report.kappa_all is not none %} data-lines="{{ report.kappa_all }}"{% endif %}{% if lazy %} data-dataset-page=report{% endif %}>
 <header class="report-head">
   <p class="crumb"><a href="{{ root }}search/">{{ 'Sayings' if report.cluster_key else 'Themes' }}</a> / {{ 'Saying' if report.cluster_key else 'Theme' }} {{ report.group_id }}{% if gold_cases %} <span class="tag">A classical example</span>{% endif %}</p>
   {% if title_en %}
@@ -15,7 +15,7 @@
   {% else %}
   <p class="opening" lang="ar" dir="rtl">{{ opening }}</p>
   {% endif %}
-  <div class="provenance">{% if title_source == 'human' %}Title from <a href="{{ human.url }}">HadeethEnc.com</a>{% else %}{{ mt_label() }}{% if title_model %} <details class=model-note><summary>Details</summary>The English title was translated by {{ title_model }}.</details>{% endif %}{% endif %}</div>
+  <div class="provenance">{% if title_source == 'human' %}Title from <a href="{{ human.url }}">HadeethEnc.com</a>{% else %}{{ mt_label() }}{% endif %}</div>
   {% else %}
   <h1 class="opening opening-title" lang="ar" dir="rtl">{{ (opening|truncate(180) if lazy else opening) or ('Saying ' ~ report.group_id) }}</h1>
   <p class="provenance quiet">No English translation yet for this saying.</p>

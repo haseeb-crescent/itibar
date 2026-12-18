@@ -29,8 +29,9 @@ def _forms() -> tuple[tuple[str, str, re.Pattern], ...]:
     return tuple(out)
 
 
-def precedence() -> list[str]:
-    return segment.config()["verdict_words"]["precedence"]
+@lru_cache(maxsize=1)
+def precedence() -> tuple[str, ...]:
+    return tuple(segment.config()["verdict_words"]["precedence"])
 
 
 def find(text: str) -> list[dict]:

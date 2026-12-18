@@ -191,7 +191,7 @@ def test_dives_and_through_routes(world):
 
 def test_a_second_chain_through_a_dive_makes_it_a_branch(world):
     """A dive is only ever a dive while nothing corroborates it: once a second line crosses it, the branch above
-    the common link qualifies, the link moves up, and the dive runs through it (README, a caveat of P10)."""
+    the common link qualifies, the link moves up, and the dive runs through it (docs/METHODS.md, a caveat of P10)."""
     dive, other = chain(3, 22, 17, 12, 10, 1), chain(3, 22, 17, 12, 2)
     assert N.common_links(7, early() + [dive], world.corpus) == ["r11"]
     assert N.common_links(7, early() + [dive, other], world.corpus) == ["r10"]

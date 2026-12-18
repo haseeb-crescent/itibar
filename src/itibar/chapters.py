@@ -56,7 +56,7 @@ def report(df: pd.DataFrame | None = None) -> str:
          "table of contents of the law and the creed; this census groups the meaning groups under each level-1",
          "and level-2 node (a group listed under several nodes counts in each). Shares are over groups with",
          "chains. κ_all = 1: one route at most at every cut (a single strand somewhere); κ_thiqa+ ≤ 1: at most one",
-         "route of thiqa-and-above narrators. Number class: width on Taqrīb layers 1–12 (README). v2 ≠ v1: the",
+         "route of thiqa-and-above narrators. Number class: width on Taqrīb layers 1–12 (docs/METHODS.md). v2 ≠ v1: the",
          f"derived grade changes once corroboration is applied (ruleset `{rs}`).", "",
          "## Level 1", "",
          "| chapter | groups (with chains) | κ_all = 1 | κ_thiqa+ ≤ 1 | median κ_all | gharīb muṭlaq | gharīb nisbī | ʿazīz | mashhūr | mutawātir (count) | v2 ≠ v1 |",

@@ -149,7 +149,7 @@ def section(r: pd.DataFrame) -> str:
       "under structure version 5 and after it, one row per number (written once when the rule changed; the reports "
       "themselves are regenerated). *Before* is version 5's code with its reports regenerated, so that nothing stale "
       "in the committed reports counts as a move. The site's text is generated from these: each report page restates "
-      "its record (§13.1–13.3 count those), the Method page is the README's definitions, the residue page is "
+      "its record (§13.1–13.3 count those), the Method page was then the README's definitions (since moved to docs/METHODS.md), the residue page was "
       "reports/residue.md, and the figures page shows the figures. Numbers at `all`, the derived grades and the "
       "network report (whose definitions were committed before its corpus run) do not move. By file:\n")
     by = moves.groupby("file").agg(numbers=("after", "size"), quantities=("quantity", lambda q: ", ".join(

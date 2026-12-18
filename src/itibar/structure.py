@@ -2,7 +2,7 @@
 thresholds (and kappa_lower, the minimum of kappa over three stated identity and
 continuity hypotheses), cut vertices, single strands, partial common links,
 common links, bypass paths, terminus and per-edge continuity. Every quantity is
-defined in README.md."""
+defined in docs/METHODS.md."""
 
 from __future__ import annotations
 
@@ -656,7 +656,7 @@ class Branching:
 def branching(B: Bundle, on: set[str], sub: dict[str, set[str]], layer: dict[str, int] | None = None,
               link_k: int | None = None) -> Branching:
     """The branching structure of the on-path graph (`on`, `sub`): the one definition of single strand, partial
-    common link (k) and common link (README). `layer` only orders the common links; `link_k` is the k of the
+    common link (k) and common link (docs/METHODS.md). `layer` only orders the common links; `link_k` is the k of the
     common links (config: structure.common_link_k)."""
     cfg = config.load("structure")["structure"]
     link_k = int(cfg["common_link_k"]) if link_k is None else link_k

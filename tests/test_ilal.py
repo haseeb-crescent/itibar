@@ -234,11 +234,12 @@ def test_gate_rejects_quotes_not_in_the_case_and_bad_references():
 
 def test_committed_label_sets_pass_the_gate():
     cases = labels.load_cases()
+    en = labels.enums()
     for fam in ("claude", "codex", "final"):
         rows = labels.read_family(fam)
         for cid, r in rows.items():
             assert r["source_sha"] == cases[cid]["sha"], cid
-            out, errs, _ = labels.check_row(labels.strip_derived(r), cases)
+            out, errs, _ = labels.check_row(labels.strip_derived(r), cases, en)
             assert not errs, (fam, cid, errs[:3])
 
 

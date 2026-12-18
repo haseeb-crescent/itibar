@@ -3,6 +3,7 @@ counts agree byte for byte, and their content matches the digest committed in te
 was made on another machine (CI runs this on Linux; the digest came from a Mac). Needs `make ci`'s earlier stages
 (.ci-out/chains.parquet and .ci-out/network/chains.parquet)."""
 import json
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -17,9 +18,10 @@ def builds(tmp_path_factory):
     if not (paths.PARQUET_DIR / "hadiths.parquet").exists():
         pytest.skip("no source parquet")
     root = tmp_path_factory.mktemp("repro")
-    a = D.rebuild(root / "a", workers=1, hashseed=1)
-    b = D.rebuild(root / "b", workers=3, hashseed=271828)
-    return a, b
+    with ThreadPoolExecutor(2) as pool:                 # the two builds share nothing but their read-only inputs
+        a = pool.submit(D.rebuild, root / "a", workers=1, hashseed=1)
+        b = pool.submit(D.rebuild, root / "b", workers=3, hashseed=271828)
+        return a.result(), b.result()
 
 
 def test_two_builds_agree_byte_for_byte(builds):

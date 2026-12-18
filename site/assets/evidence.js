@@ -8,6 +8,14 @@ const root = document.body.dataset.root;
 const kind = page.dataset.datasetPage;
 const key = Number(page.dataset.group ?? page.dataset.rawi);
 const number = value => value == null ? "—" : Number(value).toLocaleString("en");
+const count = (n, one, many = `${one}s`) => `${number(n)} ${Number(n) === 1 ? one : many}`;
+// The gold table's "total (kept)" cell: kept chains exclude the documented deviations listed under the case.
+function scopeChains(cell) {
+  const [total, kept = total] = String(cell ?? "").match(/\d+/g) || [];
+  if (!total) return "";
+  return kept === total ? count(total, "chain")
+    : `${number(kept)} of ${count(total, "chain")}, leaving out the documented deviations below`;
+}
 const paragraph = (text, style) => el("p", text, style);
 const list = (nodes, style) => {
   const ul = el("ul", "", style);
@@ -56,9 +64,8 @@ function fulltext(target, { representative, book, machine, human }) {
     const term = link(`${root}glossary/#machine-translation`, "Machine translation");
     term.className = "term";
     label.append(term, " · the Arabic is the text");
-    if (machine.model) {
-      const corrected = /:hand-correction$/.test(machine.producer || "") ? ", then corrected by hand against the Arabic" : "";
-      const note = details("Details", document.createTextNode(`Translated by ${machine.model}${corrected}.`));
+    if (/:hand-correction$/.test(machine.producer || "")) {
+      const note = details("Details", document.createTextNode("Machine translated, then corrected by hand against the Arabic."));
       note.className = "model-note";
       label.append(" ", note);
     }
@@ -161,7 +168,7 @@ function books(target, groups) {
       }
       items.append(row);
     }
-    const collection = details(`${group.label} · ${number(group.books.length)} books`, items);
+    const collection = details(`${group.label} · ${count(group.books.length, "book")}`, items);
     collection.className = "book-group";
     collection.open = index === 0;
     target.append(collection);
@@ -179,8 +186,15 @@ function classical(target, { cases, critics }) {
     }
     const scope = item.scoped;
     const result = paragraph("What itibar finds. ");
-    if (scope["κ all"]) result.append(`${scope["κ all"]} independent lines with everyone counted and ${scope["κ thiqa+"]} with trustworthy narrators only${item.scope?.companion ? ", through the companion the account names" : ""}${scope["scope chains (kept)"] ? ` (${scope["scope chains (kept)"]} chains)` : ""}. `);
-    result.append(item.carriers ? `In wording across ${item.carriers.length} sayings (al-Kattānī ${item.wording_entry}). ` : "Within this saying. ");
+    if (scope["κ all"]) {
+      const chains = scopeChains(scope["scope chains (kept)"]);
+      result.append(`${count(scope["κ all"], "independent line")} with everyone counted and ${number(scope["κ thiqa+"])} with trustworthy narrators only${item.scope?.companion ? ", counting only the chains through the companion the account names" : ""}${chains ? ` (${chains})` : ""}. `);
+    }
+    if (item.carriers) {
+      const here = page.dataset.lines;
+      result.append(`These counts take all ${number(item.carriers.length)} wordings of this hadith together (al-Kattānī’s list, entry ${item.wording_entry}); `
+        + (here ? `the ${number(here)} at the top of this page is this wording alone. ` : "the count at the top of this page is this wording alone. "));
+    } else result.append("Measured within this saying. ");
     if (item.disagreement) result.append(item.disagreement);
     view.append(result);
     if (item.known_deviations?.length) view.append(details("Documented deviations", list(item.known_deviations.map(row => `${row.reason} (chains ${row.sanad_ids.join(", ")})`))));

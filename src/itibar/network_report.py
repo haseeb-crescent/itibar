@@ -715,7 +715,7 @@ class Report:
                          "mudallisūn in the higher (worse) tiers have a *smaller* recorded share of «عن». This holds "
                          "after accounting for generation. One possible reason, which is not tested here, is "
                          "selection: from tier 3 up, critics accepted a mudallis only where he said he had heard "
-                         "(README, *Tadlīs in tiers*), so collectors had reason to record exactly those chains. There are only "
+                         "(docs/METHODS.md, *Tadlīs in tiers*), so collectors had reason to record exactly those chains. There are only "
                          f"{t1.n} such men. The critics saw much the same network, so any agreement here shows "
                          "**coherence, not independence**. It cannot show that the ratings were right."))
 

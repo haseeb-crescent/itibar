@@ -7,6 +7,9 @@ D80–D82, PR 7, `docs/prompts/pr-7.md`, D83–D96, the reading layer, `docs/pro
 network findings, `docs/prompts/network.md`, D106–D121, the English for the whole corpus,
 `docs/prompts/translate.md`, D122, and the thresholds on whole chains, `docs/prompts/threshold-rule.md`, D123) did not
 settle, with the alternatives.
+The build briefs for bucket 1, bucket 2, PR 2, PR 5, PR 6, PR 7, the site, the reading layer and the threshold rule
+were removed from the repository before publication; they are kept in its history at
+[75150f0](https://github.com/haseeb-crescent/itibar/tree/75150f007992a9463517d905d26242fb5724195a/docs/prompts).
 Numbers are from the full corpus (`reports/audit.md` has the evidence). Each entry names the config
 key that controls it, where there is one.
 Branches built in parallel: before merging, bring in main and renumber any new entries so they continue
@@ -142,7 +145,7 @@ from `max_rank` on 7,641 chains (1.32%): every one is a chain whose compiler is 
 narrator, the single documented class, asserted in the gates. Read literally (derived grade vs
 `max_rank` at > 99%), the brief's gate would sit at 98.68%.
 
-**D22. Companion counts and the band.** Four counts are stored (see README). The gate compares
+**D22. Companion counts and the band.** Four counts are stored (see docs/METHODS.md). The gate compares
 `companions_chain_end` with `sahaba_qty`: for the ten most-narrated groups upstream's recount ≤ ours ≤
 declared, and corpus-wide (declared ≥ 10) our median ratio lies inside upstream's spot-check range.
 Note: upstream's table puts group 1 at 64, not 63 (63 is group 2).
@@ -214,7 +217,7 @@ including an irsal marker at the chain end (`n_connected_chains` from PR 1 is re
 `n_chains_connected`). The converse of the gate does not hold: 13 groups have κ = 1 with no
 continuous chain, because chains broken at different places cover each other in the union graph
 (group 7978: one copy of the isnad has an inqita' marker mid-chain, another a ta'liq at the
-compiler's end). We keep them: routes are paths in the bundle by definition (README), and
+compiler's end). We keep them: routes are paths in the bundle by definition (docs/METHODS.md), and
 `n_chains_connected` / `bypass_chains` count attested chains. *Alternatives:* require each route to
 be attested by one chain (a different, chain-level measure, not κ); set κ_all = 0 for groups without
 chains (conflates "no data" with "no route").
@@ -264,7 +267,7 @@ all 22 entries pass unchanged under structure version 2.
 ## Bucket 2
 
 Classical sources were fetched from Shamela (public read-only MCP server) and matched character for
-character against the page; the README quotes each rule with its page. Where a source differs from
+character against the page; docs/METHODS.md quotes each rule with its page. Where a source differs from
 the brief's attribution, the entry says so (D55).
 
 **D35. Weakness classes by Taqrib level** (`grades.yaml: weakness`). Light (repairable): 5, 6, 7, 8;
@@ -337,7 +340,7 @@ Successor who names reliable people) are not encoded. Agreement: 72.33%.
 **D41. Divergence classes.** Read relative to the chain's topmost avoided position (for a mursal with
 nothing to avoid, the mursil): the deepest node the witness shares above it decides tāmma (the weak
 narrator's own teacher, same companion) vs qāṣira (higher, same companion); another companion is a
-shāhid (the *Nuzha*'s definitions, README). `wasl` names a witness through the mursil of a mursal.
+shāhid (the *Nuzha*'s definitions, docs/METHODS.md). `wasl` names a witness through the mursil of a mursal.
 *Alternative:* classify relative to the lowest avoided position (would call more follow-ups tāmma).
 
 **D42. Group grade v2 = the lowest v2 code over all chains**, ties: continuous, higher chain grade,
@@ -450,7 +453,7 @@ twelve levels are quoted from *Taḥrīr al-Taqrīb*, Shamela's copy of the Taqr
 The corrections are applied cumulatively in the brief's order, each one a config switch whose PR 4 value is kept
 (`config/stages/`, `make stages`); stage 0 reproduces PR 4's records exactly and audit §11.1 tabulates every stage.
 Classical passages were fetched from Shamela and checked character for character against the page text by a
-separate pass; the README quotes each with its page.
+separate pass; docs/METHODS.md quotes each with its page.
 
 **D56. A witness is one attested chain** (`derive.corroboration.witness: attested`). A mutābaʿa or shāhid is a
 narration recorded in a chain, so a witness is one `sanads` row: continuous (companion end, no break marker),
@@ -588,7 +591,7 @@ grandfather, 3 Taḥrīr entries cut by a page break, 1 found in the Taqrīb onl
 («بل: …»), the label is Taḥrīr's revision in 7 of 7; where it does not, the labels other than the ṣadūq formula are Ibn
 Hajar's wording in 12 of 13 (the 13th, «مختلف في صحبته», summarises the entry); the formula «صدوق حسن الحديث», Taḥrīr's
 own (it writes it in its revisions), stands for Ibn Hajar's «صدوق» (5), a qualified «صدوق» (2), and twice a verdict of
-another level («ثقة ورمي بالإرجاء», «لا بأس به»). Hence the README: for the Six Books' narrators the labels are
+another level («ثقة ورمي بالإرجاء», «لا بأس به»). Hence docs/METHODS.md: for the Six Books' narrators the labels are
 Taḥrīr's reading normalized by the source's editors; for the rest, the editors' own. The brief's premise holds with
 that qualification. `in_taqrib` is **not stored**: the only
 membership test available is name matching against the Taqrīb's ~8,800 entries, which is not reliable on this data
@@ -659,7 +662,7 @@ entries are fetched by name; an entry is accepted after an identity check (four 
 with a nisba of his nickname or nasab in the entry, or three with the source's label inside the entry), because
 the prefix reader of PR 5 lands on namesakes (it read «إبراهيم بن محمد الفزاري» for Ibn Abī Yaḥyā); vowelling notes
 inside a name («سماك بكسر أوله وتخفيف الميم ابن حرب») are skipped. Conditions are read by fixed patterns on the whole
-entry (the condition often follows the tabaqa: «من السابعة خلط بعد احتراق كتبه»), effects as in the README. The
+entry (the condition often follows the tabaqa: «من السابعة خلط بعد احتراق كتبه»), effects as in docs/METHODS.md. The
 books' matcher for entry heads is the mudallisin matcher with its rule (a), and, as its rule (b) used the source's
 `has_tadlis`, the source's `has_ikhtilat` flag as the independent second source (on the candidate and on no namesake,
 ism + father agreeing, margin ≥ 0.1, score ≥ 0.45: these heads give the name alone, without the nickname the
