@@ -4,6 +4,8 @@
 
 What 3a builds: every text of the corpus as a version tied to the chain that carries it, with what each token is; clusters of versions that are one saying, found from their words alone; and, inside each cluster, the sites where versions differ and how. Here each chain figure is a count (D145). The two wording studies compare the variations with the chains.
 
+**Which build.** The counts here describe the grouping that `make text` gives since D158, with 43,119 sayings. The published dataset, `itibar-sayings-v1`, has the build of 6 December 2026, with 43,243, so some counts differ from the site's. See [which build is published](../docs/METHODS.md#rebuilding-the-saying-layer).
+
 ## 1. Versions
 
 A record (one numbered hadith of a book) holds one block per chain-and-text unit: the main text, and any later chains the compiler adds with «مثله», «نحوه» or a text of their own. Every block is a version (`version_id` = hadith id × 100 + block). **748,848 versions** from 715,790 records in 425 books; 715,790 main blocks and 33,058 later blocks.

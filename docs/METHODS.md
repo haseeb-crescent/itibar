@@ -32,7 +32,8 @@ The source database does not say how its themes were formed.
 
 AI coding assistants (Claude Code and Codex) wrote most of the code, working from my briefs, which remain in the
 repository history. The ideas behind itibar, including its questions, its methods and the design of each study, are my
-own. Every number comes from that code and can be rebuilt from the source.
+own. Every number comes from that code and can be rebuilt from the source, the saved labels and the
+[published grouping into sayings](METHODS.md#rebuilding-the-saying-layer).
 
 ## Results in brief
 
@@ -187,6 +188,25 @@ show additional sections against that immutable release. See the [reading-layer 
 and [DECISIONS](../DECISIONS.md#site).
 
 ## Rebuilding the saying layer
+
+The saying layer in `itibar-sayings-v1` is the build of 6 December 2026, with 43,243 sayings. `make text` at this commit
+gives 43,119. A fix of 7 December (D158) merges 124 of the published sayings into 108 others, in 105 of the 20,745 themes.
+Nothing else moves.
+
+The published build is kept because other things rest on it:
+
+- the address of every saying's page, and the links between pages;
+- the English for each saying, and the tables by saying under `sayings/`;
+- [the network one saying at a time](../reports/network_units.md) and the counts by saying in
+  [the common-link comparison](../reports/common_link_rules.md);
+- the ʿilal links as rebuilt on 16 December, and the ʿilal comparisons by saying.
+
+Two sets of results use the later grouping instead: both wording studies, and the ʿilal links and tests as first
+registered. In those 105 themes a saying's wording results can cover more versions than its page does.
+[reports/text.md](../reports/text.md) also counts the later grouping.
+
+To work from the published build, take `texts`, `units`, `sites` and `coverage` from the dataset instead of running
+`make text`.
 
 After `make bundles text`, run `make sayings saying-english verdicts lists gold`.
 Use `out/sayings/index.parquet` for one row per saying, with page URLs and paired counts.
@@ -1218,8 +1238,9 @@ The findings are in [reports/text.md](../reports/text.md).
   2,987, κ 0.65); the contract takes other producers
   ([docs/prompts/labels-codex.md](prompts/labels-codex.md): `make labels-pending ROLE=codex`, then
   `make labels-import`), and `make text` then reports the agreement between the two families.
-- **Reproducible**: the layer rebuilds byte for byte under any hash seed and worker count, and its content is the
-  same on another machine (D158). `make text-repro` builds it twice and compares every output;
+- **Reproducible**: since D158 the layer rebuilds byte for byte under any hash seed and worker count, and its content is
+  the same on another machine. The published layer is the build before that fix
+  ([which build is published](#rebuilding-the-saying-layer)). `make text-repro` builds it twice and compares every output;
   `tests/test_reproducible.py` does the same for the fixture in CI and checks it against a digest committed from
   another machine (`tests/fixture/text_digest.json`).
 - **Gold and bench**: 49 hand-collated entries (`tests/gold/text_gold.yaml`, 233 of 233 checks pass) and a synthetic
@@ -1763,7 +1784,8 @@ result that uses the layer with and without it. The committed network and wordin
 analysis (3b) are the baseline. See [D200](../DECISIONS.md) for adoption of corrections.
 
 - `make audit-external` compares the *Tuḥfa* with the corpus and computes the
-  effects of the proposed identity changes in `out/identity_audit/`.
+  effects of the proposed identity changes in `out/identity_audit/`. It reads the
+  chains as the source has them, without D269's corrections, because it audits the source.
 - `make chains-extra` builds supplemental chains and versions after running both
   holdouts with and without the classical evidence. The files carry confidence
   for each position. `speaker_unconfirmed` marks a missing identification or

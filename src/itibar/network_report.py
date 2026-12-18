@@ -1065,7 +1065,7 @@ class Report:
                  f"[network_predictions.md](network_predictions.md), committed ({predictions_commit()}) before any "
                  "test was run. They are quoted here and not edited. Every score uses the committed definitions. "
                  "Where the data showed that a definition could mislead, a variant was added beside it, with the "
-                 "reason (DECISIONS D110, D116–D118).*", "",
+                 "reason (DECISIONS D110, D116–D118).*", "", RERUN, "",
                  "Three accounts are tested the same way. **S**: routes were added later. **R**: real transmission, "
                  "progressively recorded. **C**: the classical critics' own account, in which invention happened and "
                  "their ratings caught it. Intervals are 95% bootstraps over reports. This report describes the "
@@ -1074,6 +1074,11 @@ class Report:
                      self.filters, self.lists, self.gold, self.variants, self.unasked, self.closing):
             step()
         return "\n".join(self.L).rstrip() + "\n"
+
+
+RERUN = ("*The scored tables were rerun on 18 December 2026 with the eight chains corrected in D269. No outcome changed. "
+         "The numbers from before are in [the report at 4ab188b](https://github.com/haseeb-crescent/itibar/blob/4ab188b/reports/"
+         "network.md).*")
 
 
 def S_distrusted(v) -> bool | None:

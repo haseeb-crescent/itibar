@@ -10,11 +10,20 @@ The CSV inventories and the five traces are committed. Rebuild the larger tables
 * `pairs/candidates.parquet` contains both split assignments for reproducible blocking.
   Only the development sample goes to the reader. The inclusive threshold is never
   used to merge a textual family.
+* `pairs/calibration.json` scores each threshold on the development sample. The dataset
+  has the copy rebuilt on 18 December 2026. It differs from the original,
+  [labels/climb/calibration.json](../../labels/climb/calibration.json), only in the two
+  entries at .60, because of a rounding fix made on 12 December. The selected
+  thresholds are the same.
 * `development/0.75/` and `development/0.80/` contain separate partitions. Family IDs
   are minimum numeric member IDs within a partition. Join thresholds by version.
   `members` includes singletons. `multi` retains families spanning levels after copy
   exclusion and keeps the copy flag for tracing. `families` has one row per family
   and level, first book and route bounds, cluster IDs and observed speakers.
+  These tables were rebuilt on 18 December 2026 with the eight chains corrected in
+  D269. Only rows that use six of those chains changed, and no selected threshold, gate,
+  control or result did. [The report](../climb.md) gives the same numbers as at
+  [4ab188b](https://github.com/haseeb-crescent/itibar/blob/4ab188b/reports/climb.md).
 * `routes` preserves version and chain IDs. Nulls are unresolved. Only complete
   paths with a named endpoint enter stopped cuts. `positions` gives recorded residence
   and rank. `ledger` gives the cross-level pair and shared ID with habits and grade.
@@ -54,7 +63,8 @@ batch launcher refuses to repeat any batch with a marker or a receipt.
   by the double-precision score. Only the label-free text pass crosses the split.
   `split.parquet` fixes the anchor of every usable version before tuning.
   `development.parquet` keeps edges with both endpoints in development.
-  The decimal subdirectories contain the two development ledgers.
+  The decimal subdirectories contain the two development ledgers. Their `routes` were
+  also rebuilt on 18 December 2026, with the same six chains changed and no result.
 * [Receipts](../../labels/climb/repair/) use packet IDs for audit, chapter,
   shortlist and source judgments, and version pairs for calibration.
   The raw JSONL files ending in three digits wrap a batch response with its

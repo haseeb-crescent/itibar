@@ -256,6 +256,20 @@ def s_morph() -> str:
     ])
 
 
+PUBLISHED = 43_243        # sayings in itibar-sayings-v1: the build of 6 December 2026, kept (docs/METHODS.md)
+
+
+def s_build(d: Data) -> str:
+    n = d.one("SELECT count(DISTINCT cluster_id) FROM u")[0]
+    if n == PUBLISHED:
+        return (f"**Which build.** The counts here describe the published saying layer, the build of 6 December 2026, "
+                f"with {n:,} sayings. See [which build is published](../docs/METHODS.md#rebuilding-the-saying-layer).")
+    return (f"**Which build.** The counts here describe the grouping that `make text` gives since D158, with {n:,} "
+            f"sayings. The published dataset, `itibar-sayings-v1`, has the build of 6 December 2026, with "
+            f"{PUBLISHED:,}, so some counts differ from the site's. See [which build is "
+            f"published](../docs/METHODS.md#rebuilding-the-saying-layer).")
+
+
 def s_units(d: Data) -> str:
     n, grouped, in_u, by_text, by_ref = d.one(
         "SELECT (SELECT count(*) FROM t), (SELECT count(*) FROM t WHERE group_id IS NOT NULL), "
@@ -657,7 +671,7 @@ def build(out: Path = OUT) -> str:
         "cluster, the sites where versions differ and how. Nothing on real data compares wording with chains: "
         "every chain figure below is a count (D145). 3b runs those comparisons.",
         "",
-        s_versions(d), "", s_attribution(d), "", s_references(d), "", s_segments(d), "", s_collections(d), "",
+        s_build(d), "", s_versions(d), "", s_attribution(d), "", s_references(d), "", s_segments(d), "", s_collections(d), "",
         s_morph(), "", s_units(d), "", s_sites(d), "", s_branches(d), "", s_gold(), "", s_bench(d), "",
         s_labels(), "", s_limits(), "",
     ]

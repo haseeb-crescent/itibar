@@ -3619,3 +3619,13 @@ it, as in theme 319. Only what a visitor reads changes: the site, the glossary, 
 plain-words section of `reports/common_link_rules.md`. Code, stored columns and receipts keep their names
 (`common_links` is ours, `common_links_juynboll` his), and so do the registered reports. Where a findings page quotes
 such a report, the site puts in the new name and says so (`itibar.site.plainmd.our_name`).
+
+**D272 · 2026-12-18.** Which build is published, said where a reader meets it. The saying layer in `itibar-sayings-v1`
+stays the build of 6 December (43,243 sayings), although `make text` has given 43,119 since D158, because page addresses,
+the English and every table by saying rest on it. Both wording studies and the ʿilal runs as first registered used the
+later grouping, and keep it. `docs/METHODS.md` lists which is which. *Alternative:* republish on the later grouping, which
+would move pages and orphan translations to change 105 themes.
+- *The external audit reads the source's chains* (`data.views(correct=False)`). It audits the source, and its 13 receipts
+  quote the chains the source has. With D269's corrections on, the run without the identity evidence stopped at 320050.
+- *The wording runs' scores name their run by its place in the dataset*, not by the folder on the machine that ran them.
+  The stored runs are registered and `wording/analysis.py` is frozen, so the publisher changes the name in its copy.

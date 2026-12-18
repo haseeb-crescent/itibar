@@ -358,6 +358,20 @@ def stage_keyed(src, target, key, source_hash, packing):
         shutil.copyfile(file, target.with_name(name))
 
 
+def stage_scores(src, target, rel, source_hash):
+    """A wording run's scores, naming their run by its place in the dataset. The stored files name the folder on the
+    machine that ran them: the runs are registered and so is the code that writes it (wording/analysis.py), so the
+    folder is taken out here."""
+    data = src.read_bytes()
+    if hashlib.sha256(data).hexdigest() != source_hash:
+        raise ValueError(f"{rel} changed while being copied")
+    text = data.decode("utf-8")
+    run = f'"run": {json.dumps(json.loads(text)["run"], ensure_ascii=False)}'
+    if text.count(run) != 1:
+        raise ValueError(f"{rel} does not name its run once")
+    target.write_text(text.replace(run, f'"run": {json.dumps(Path(rel).parent.as_posix())}'), encoding="utf-8")
+
+
 def package(dest, *, fixture=False):
     from itibar.site.__main__ import build
     out = paths.OUT_DIR
@@ -421,6 +435,8 @@ def package(dest, *, fixture=False):
                 "sha256": raw_hash, "checkout_commit": git("rev-parse", "HEAD") if committed else source_head})
             if rel in publish_keys:
                 stage_keyed(src, target, publish_keys[rel], raw_hash, packing)
+            elif rel.startswith(("wording/", "wording2/")) and src.name == "scores.json":
+                stage_scores(src, target, rel, raw_hash)
             else:
                 shutil.copyfile(src, target)
                 if raw_hash != sha256(target):

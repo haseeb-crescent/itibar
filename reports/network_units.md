@@ -2,6 +2,8 @@
 
 **Post hoc robustness study**
 
+*The scored tables were rerun on 18 December 2026 with the eight chains corrected in D269. No outcome changed. The numbers from before are in [the report at 4ab188b](https://github.com/haseeb-crescent/itibar/blob/4ab188b/reports/network_units.md). The counts in the critics’ screen moved for another reason: they read the ʿilal links as rebuilt on 16 December (D260).*
+
 ## 1. In plain words
 
 We set aside a chain if the recorded dates leave no year for a hearing from age five and al-Mizzī does not list the assigned pair. A class gap alone never removes a chain. The dates screen flags 24,081 links in 22,851 chains. Counting all narrators, clusters lose 2.4% of their independent lines and named reports lose 2.7%. Section 6 compares the rule fixed before the run.

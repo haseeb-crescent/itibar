@@ -16,7 +16,7 @@ recorded grades are that project's work, and their origin cannot be traced. itib
 ## Chains, sayings and themes
 
 A chain is one path of narrators from the Prophet to a book. For each saying, itibar draws all its chains as one tree,
-with each narrator appearing once, wherever chains meet.
+with each narrator appearing once.
 
 A saying is one wording: versions close enough to be the same text, grouped by a fixed rule that looks only at the
 words. A theme is a group of sayings with one meaning, as the source database groups them: 43,243 sayings in 20,745
@@ -43,7 +43,7 @@ they are the source's editors' own verdicts. Narrators who hid gaps in their cha
 The grade follows the classical rules. A chain is as strong as its weakest narrator, and a missing link caps it. A
 light weakness can be made up by another chain that avoids the weak point; a severe one cannot. Where the scholars
 read a rule in two ways, both are computed. Every step is on the saying page, beside the source's own grade, and
-[the residue](../reports/residue.md) sorts every difference by its cause.
+[the residue](../reports/residue.md) sorts every difference by cause.
 
 ## How the claims were tested
 
@@ -85,7 +85,8 @@ The source database does not say how its themes were formed.
 
 AI coding assistants (Claude Code and Codex) wrote most of the code, working from my briefs, which remain in the
 repository history. The ideas behind itibar, including its questions, its methods and the design of each study, are my
-own. Every number comes from that code and can be rebuilt from the source.
+own. Every number comes from that code and can be rebuilt from the source, the saved labels and the
+[published grouping into sayings](METHODS.md#rebuilding-the-saying-layer).
 
 ## What itibar cannot tell you
 
@@ -100,7 +101,6 @@ own. Every number comes from that code and can be rebuilt from the source.
 
 - On a saying page, **For specialists** gives each count's steps and the chains to download.
 - The [dataset on Hugging Face](https://huggingface.co/datasets/HacCH/itibar) lists every file with its row count and
-  checksum, and the [code](https://github.com/haseeb-crescent/itibar) rebuilds the outputs from the pinned
-  source database.
+  checksum, and the [code](https://github.com/haseeb-crescent/itibar) shows how each was built.
 - The data are under CC BY 4.0, crediting the Hadith Knowledge Graph, and the code under MIT. To cite itibar, use the
   [citation file](../CITATION.cff) with the dataset revision.
