@@ -1,0 +1,112 @@
+# Juynboll on the alms at the end of Ramadan, the worked example of his article on Nāfiʿ. The article itself is not on
+# the shelf and no free copy was found (2026-12-17). Its claims are taken from the sentences H. Motzki quotes from it
+# (Analysing Muslim Traditions, Brill 2010, pp. 75-88), and from Juynboll's own later summary in his Encyclopedia
+# (2007, pp. 322-323, 435), read in the publisher's preview. `from` says which. No claim rests on Motzki's opinion of it.
+# `page` is the printed page of the article or, where `from` is Encyclopedia, of the Encyclopedia; itibar.cases.pages
+# skips the file because there is no PDF. Written before any common link was computed under his rule. The page
+# reports/cases/fitr.md (Akpınar and Wahid on the same report) was already published, with our rule's hub on it.
+study: nafi
+kind: catalogue
+citation: G.H.A. Juynboll, Nāfiʿ, the mawlā of Ibn ʿUmar, and his position in Muslim ḥadīth literature. Der Islam 70.2
+  (1993), 207–244, as quoted by H. Motzki, Analysing Muslim Traditions (Brill, 2010), 75–88; with Juynboll's summary in
+  Encyclopedia of Canonical Ḥadīth (Brill, 2007), 322–323 and 435.
+file: null
+access: quotations, and publisher's preview
+pages: printed
+hadith:
+  matn: The Prophet prescribed the end-of-Ramadan alms
+  search_ar:
+  - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
+corpus: The Six Books through al-Mizzī's Tuḥfa (vol. VI, no. 8321), Mālik's Muwaṭṭaʾ and Ibn Abī Shayba's Muṣannaf
+  (article, p. 229).
+depth: Draws the whole bundle and one diagram for each disputed pupil of Nāfiʿ, and argues that the routes past Mālik are
+  dives onto his teacher (article, pp. 228–236).
+bundle: true
+dives: true
+texts: false
+cases:
+- groups:
+  - 44
+  match: The example is the prescription of the alms with its measure, from Ibn ʿUmar through Nāfiʿ (Encyclopedia p. 322,
+    Tuḥfa no. 8321). The same boundary as the other studies of this report.
+  patterns:
+  - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
+  claims:
+  - type: hub
+    page: 322
+    page_label: Enc. 322
+    from: Encyclopedia
+    name: مالك بن أنس
+    grade: CL
+    claim: Mālik, not his teacher Nāfiʿ, is the undeniable common link of this wording.
+  - type: context
+    page: 435
+    page_label: Enc. 435
+    from: Encyclopedia
+    name: نافع مولى ابن عمر
+    grade: SCL
+    claim: Nāfiʿ is only a seeming common link, the target of many dives in bundles whose real common link is in the
+      first instance Mālik.
+  - type: partial
+    page: 235
+    from: Motzki p. 86
+    name: القعنبي
+    via: مالك بن أنس
+    grade: PCL
+    claim: Al-Qaʿnabī is a partial common link through two or three strands straight to the collectors.
+  - type: partial
+    page: 235
+    from: Motzki p. 86
+    name: قتيبة بن سعيد
+    via: مالك بن أنس
+    grade: PCL
+    claim: Qutayba is a partial common link through two or three strands straight to the collectors.
+  - type: partial
+    page: 235
+    from: Motzki p. 86
+    name: عبد الرحمن بن القاسم
+    via: مالك بن أنس
+    grade: PCL
+    claim: Ibn al-Qāsim is a partial common link through two or three strands straight to the collectors.
+  - type: borrowed
+    page: 230
+    from: Motzki p. 78
+    name: أيوب السختياني
+    source: مالك بن أنس
+    grade: SS
+    claim: The strand through Ayyūb is probably Ḥammād b. Zayd's dive. Ayyūb is not a partial common link here, because
+      his other lines are single strands.
+  - type: borrowed
+    page: 232
+    from: Motzki p. 80
+    name: عبيد الله بن عمر
+    source: مالك بن أنس
+    grade: SCL
+    claim: ʿUbayd Allāh b. ʿUmar is among the most spectacular seeming common links. The lines through him are single
+      strands made by the collectors or their teachers.
+  - type: borrowed
+    page: 323
+    page_label: Enc. 323
+    from: Encyclopedia
+    name: الليث بن سعد
+    source: مالك بن أنس
+    claim: Al-Layth b. Saʿd is one of the pupils said to have copied Mālik and dived past him to Nāfiʿ.
+  - type: borrowed
+    page: 323
+    page_label: Enc. 323
+    from: Encyclopedia
+    name: موسى بن عقبة
+    source: مالك بن أنس
+    claim: The strand through Mūsā b. ʿUqba is Abū Khaythama Zuhayr b. Muʿāwiya's dive.
+  - type: borrowed
+    page: 235
+    from: Motzki p. 77
+    name: الضحاك بن عثمان
+    source: مالك بن أنس
+    grade: SS
+    claim: The strand through al-Ḍaḥḥāk b. ʿUthmān is a single strand due to Muslim or his teacher.
+  slug: fitr
+  title: The Prophet prescribed the end-of-Ramadan alms
+  examples:
+    44: 17697
+  companion: 4967

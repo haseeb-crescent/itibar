@@ -1,0 +1,140 @@
+# Juynboll on "Deeds are to be appraised on the basis of their intentions", in his own words. Read page by page in the
+# publisher's preview on Google Books (id W_yvCQAAQBAJ), 2026-12-17, because no copy is on the shelf: there is no PDF
+# to check page numbers against, so `access` says so and itibar.cases.pages skips the file. Pages are the printed ones;
+# `page_label` gives the roman numerals of the introduction. Written before any common link was computed under his rule.
+# `grade` is his own: CL, (S)CL "seeming", SCL, PCL, SPCL, SS (single strand).
+study: enc
+kind: catalogue
+citation: G.H.A. Juynboll, Encyclopedia of Canonical Ḥadīth. Leiden, Brill, 2007. General introduction, pp. xvii–xxxiii;
+  entry on Yaḥyā b. Saʿīd al-Anṣārī, pp. 676–677, on no. 10612 in al-Mizzī's Tuḥfa.
+file: null
+access: publisher's preview
+pages: printed
+hadith:
+  matn: Actions are judged by intentions, and each man has what he intended
+  search_ar:
+  - (?:الاعمال|العمل) بالني
+corpus: The routes in al-Mizzī's Tuḥfa al-ashrāf (vol. VIII, no. 10612) with the Muwaṭṭaʾ (al-Shaybānī's version), Ibn
+  al-Mubārak, al-Ṭayālisī, al-Ḥumaydī, Ibn Abī Shayba and Ibn Ḥanbal (diagram 4, p. xxi; p. 676).
+depth: Draws the bundle, names the common link and each partial common link, grades the single strands, and treats two
+  routes that pass the common link by as dives (pp. xx–xxii, 676–677).
+bundle: true
+dives: true
+texts: false
+cases:
+- groups:
+  - 319
+  match: Pages xx–xxii and 676–677 treat ʿUmar's report of the saying. Routes through other companions, which he
+    counts as late single strands (p. 676), are outside the bundle he draws.
+  patterns:
+  - (?:الاعمال|العمل) بالني
+  claims:
+  - type: hub
+    page: 20
+    page_label: xx
+    name: يحيى بن سعيد الأنصاري
+    grade: CL
+    claim: Yaḥyā is the clearest common link he found in the whole canonical literature, with six plausible partial
+      common links.
+  - type: context
+    page: 677
+    name: يحيى بن سعيد الأنصاري
+    claim: Yaḥyā is the only transmitter with whom the tradition may be identified, and may have brought it into
+      circulation.
+  - type: partial
+    page: 20
+    page_label: xx
+    name: مالك بن أنس
+    via: يحيى بن سعيد الأنصاري
+    grade: PCL
+    claim: Mālik is a partial common link.
+  - type: partial
+    page: 20
+    page_label: xx
+    name: عبد الله بن المبارك
+    via: يحيى بن سعيد الأنصاري
+    grade: PCL
+    claim: Ibn al-Mubārak is a partial common link.
+  - type: partial
+    page: 20
+    page_label: xx
+    name: سفيان بن عيينة
+    via: يحيى بن سعيد الأنصاري
+    grade: PCL
+    claim: Ibn ʿUyayna is a partial common link.
+  - type: partial
+    page: 20
+    page_label: xx
+    name: يزيد بن هارون
+    via: يحيى بن سعيد الأنصاري
+    grade: PCL
+    claim: Yazīd b. Hārūn is a partial common link.
+  - type: partial
+    page: 20
+    page_label: xx
+    name: حماد بن زيد
+    via: يحيى بن سعيد الأنصاري
+    grade: PCL
+    claim: Ḥammād b. Zayd is a partial common link.
+  - type: partial
+    page: 20
+    page_label: xx
+    name: زهير بن محمد
+    via: يحيى بن سعيد الأنصاري
+    grade: PCL
+    claim: Zuhayr b. Muḥammad is a partial common link.
+  - type: partial
+    page: 20
+    page_label: xx
+    name: يحيى بن قزعة
+    via: مالك بن أنس
+    grade: PCL
+    claim: Yaḥyā b. Qazaʿa is a partial common link below Mālik.
+  - type: partial
+    page: 20
+    page_label: xx
+    name: القعنبي
+    via: مالك بن أنس
+    grade: PCL
+    claim: Al-Qaʿnabī is a partial common link below Mālik.
+  - type: context
+    page: 22
+    page_label: xxii
+    name: عبد الوهاب بن عبد المجيد
+    grade: SPCL
+    claim: ʿAbd al-Wahhāb is only a seeming partial common link.
+  - type: context
+    page: 22
+    page_label: xxii
+    name: سفيان الثوري
+    grade: SS
+    claim: Al-Thawrī's line is a single strand.
+  - type: context
+    page: 22
+    page_label: xxii
+    name: حفص بن غياث
+    grade: SS
+    claim: Ḥafṣ b. Ghiyāth's line is a single strand.
+  - type: context
+    page: 22
+    page_label: xxii
+    name: الليث بن سعد
+    grade: SS
+    claim: Al-Layth b. Saʿd's line is a single strand.
+  - type: context
+    page: 676
+    claim: Most of the long list of men said to have heard the saying from Yaḥyā is apocryphal (n. 8).
+  - type: borrowed
+    page: 676
+    name: محمد بن عمرو بن علقمة
+    source: يحيى بن سعيد الأنصاري
+    claim: The route from al-Rabīʿ b. Ziyād through Muḥammad b. ʿAmr b. ʿAlqama to Muḥammad b. Ibrāhīm passes Yaḥyā
+      by and is a dive (n. 9, with Ibn Ḥajar's remark that al-Rabīʿ heard it from Yaḥyā himself).
+  - type: context
+    page: 676
+    claim: A route through Mālik, Zayd b. Aslam and Abū Saʿīd al-Khudrī in the Ḥilya is fabricated (nn. 4 and 9).
+  slug: intentions
+  title: Actions are judged by intentions
+  examples:
+    319: 1
+  companion: 5913
