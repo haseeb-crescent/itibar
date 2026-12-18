@@ -115,6 +115,7 @@ def structure_receipt(B: bundle_mod.Bundle, S: structure.Structure, rec: dict, s
              "data": {"minimum_ordinal": ordinal}, "result": S.cut_vertices_by[name]},
         ]
     cfg = config.load("structure")["number_class"]
+    his = structure.link_rule(structure.juynboll_rule())
     evidence["structure"] = [
         {"check": "Number class", "rule": "Apply the configured number ladder to the selected basis. For κ = 1, "
          "the topmost cut vertex distinguishes the two gharīb classes.",
@@ -126,6 +127,10 @@ def structure_receipt(B: bundle_mod.Bundle, S: structure.Structure, rec: dict, s
          "data": {"required_branches": config.load("structure")["structure"]["common_link_k"],
                   "qualifying_branches": S.common_link_branches, "cycle_tie": S.cl_in_cycle},
          "result": S.common_links},
+        {"check": "Common links, Juynboll’s rule", "rule": "Keep the narrators with enough students who are branching "
+         "points themselves, where no other such narrator stands above them.",
+         "data": {"students": his.students, "students_of_each": his.pupils, "branching_students": S.juynboll_branches},
+         "result": S.common_links_juynboll},
         {"check": "Terminus", "rule": "Read the dates of the cut vertices and common links from rawis. "
          "Keep the original date strings alongside parsed years.",
          "data": {"cut_vertices": S.cut_vertices, "common_links": S.common_links},
@@ -328,6 +333,8 @@ def analyse_group(gid: int, chains: list[load.Chain], corpus: load.Corpus, mg: d
         "common_links": S.common_links,
         "n_common_links": len(S.common_links),
         "cl_in_cycle": S.cl_in_cycle,
+        "common_links_juynboll": S.common_links_juynboll,
+        "n_common_links_juynboll": len(S.common_links_juynboll),
         "cut_vertices": S.cut_vertices,
         "n_cut_vertices": len(S.cut_vertices),
         "cut_vertices_above_matruk": S.cut_vertices_by["above_matruk"],
@@ -341,6 +348,8 @@ def analyse_group(gid: int, chains: list[load.Chain], corpus: load.Corpus, mg: d
         "paths_on_acyclic_reduction": S.paths_approx,
         "cl_death_year": [death(v)[0] for v in S.common_links],
         "cl_death_year_raw": [death(v)[1] for v in S.common_links],
+        "cl_juynboll_death_year": [death(v)[0] for v in S.common_links_juynboll],
+        "cl_juynboll_death_year_raw": [death(v)[1] for v in S.common_links_juynboll],
         "cut_death_year": [death(v)[0] for v in S.cut_vertices],
         "cut_death_year_raw": [death(v)[1] for v in S.cut_vertices],
         "n_mursal_chains": sum(1 for c in B.chains if not c.ends_companion),
@@ -395,6 +404,7 @@ def analyse_group(gid: int, chains: list[load.Chain], corpus: load.Corpus, mg: d
     nodes_rows = []
     css = set(S.cut_vertices)
     cls = set(S.common_links)
+    his = set(S.common_links_juynboll)
     for v, k in B.kind.items():
         nodes_rows.append({
             "group_id": gid, "node": v, "kind": k,
@@ -403,7 +413,7 @@ def analyse_group(gid: int, chains: list[load.Chain], corpus: load.Corpus, mg: d
             "ordinal": structure.ordinal_of(B, corpus, v) if k in structure.NARRATOR_KINDS else None,
             "on_path": v in on, "single_strand": v in S.single_strand,
             "pcl_k2": v in S.pcl.get(2, ()), "pcl_k3": v in S.pcl.get(3, ()),
-            "common_link": v in cls, "cut_vertex": v in css, "in_bypass": v in S.bypass_nodes,
+            "common_link": v in cls, "common_link_juynboll": v in his, "cut_vertex": v in css, "in_bypass": v in S.bypass_nodes,
             "compiler_role": v in B.exempt, "book_transmitter_role": v in B.transmitter_nodes,
             "narrator_role": v in S.narrator_role,
         })
@@ -648,10 +658,11 @@ _ORDER = [
     "cut_set_all", "cut_set_thiqa_up", "disjoint_routes_all",
     "companions", "companions_on_path", "companions_chain_end", "companions_upstream_def", "sahaba_qty", "repeat_qty",
     "n_single_strand", "single_strand", "n_pcl_k2", "pcl_k2", "n_pcl_k3", "pcl_k3",
-    "n_common_links", "common_links", "cl_in_cycle", "n_cut_vertices", "cut_vertices",
+    "n_common_links", "common_links", "cl_in_cycle", "n_common_links_juynboll", "common_links_juynboll", "n_cut_vertices", "cut_vertices",
     "cut_vertices_above_matruk", "cut_vertices_saduq_up", "cut_vertices_thiqa_up",
     "bypass_paths", "bypass_paths_capped", "bypass_chains", "paths_total", "paths_capped",
-    "paths_on_acyclic_reduction", "cl_death_year", "cl_death_year_raw", "cut_death_year", "cut_death_year_raw",
+    "paths_on_acyclic_reduction", "cl_death_year", "cl_death_year_raw", "cl_juynboll_death_year",
+    "cl_juynboll_death_year_raw", "cut_death_year", "cut_death_year_raw",
     "n_mursal_chains", "n_irsal_marker_chains", "n_inqita_marker_chains", "n_taliq_marker_chains",
     "n_mubham_chains", "n_stub_chains", "n_chains_companion_end", "n_chains_broken", "n_chains_connected",
     "n_edges_compatible", "n_edges_incompatible", "n_edges_incompatible_years", "n_edges_incompatible_tabaka",

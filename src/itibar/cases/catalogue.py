@@ -365,7 +365,7 @@ class Episode(K.Case):
                 results.append(
                     [
                         d["study"],
-                        a["page"],
+                        a.get("page_label", a["page"]),
                         a["type"],
                         (subject + " · " if subject else "") + a["claim"],
                         state,
@@ -711,7 +711,7 @@ def render(row, studies):
         K.table(["Group", "Candidates", "Kept", "Chains", "Leading branch", "Example", "Kept?"], r["groups"]),
         "### Claims side by side",
         K.table(
-            ["Study", "PDF p.", "Claim type", "Scholar’s account", "Comparison", "Measure", "Filtered"],
+            ["Study", "Page", "Claim type", "Scholar’s account", "Comparison", "Measure", "Filtered"],
             [
                 a + [f"{state} {detail}".strip()]
                 for a, (state, detail) in zip(r["claims"], r["filtered"], strict=True)
@@ -750,7 +750,7 @@ def render(row, studies):
     return "\n\n".join(x.rstrip() for x in lines if x) + "\n"
 
 
-EXISTING = {"age": "aisha_marital_age", "lie": "man_kadhaba"}
+EXISTING = {"age": "aisha_marital_age", "lie": "man_kadhaba", "intentions": "innama_al_amal"}
 
 
 def episode_index(slug, title, case, claims):
@@ -804,7 +804,7 @@ def run(study, dest):
                 "post hoc versions",
             ],
         ).to_csv(data_dir / "compiler_witnesses.csv", index=False)
-        catalogue.sort(key=lambda item: {"aisha_marital_age": "age", "man_kadhaba": "lie"}.get(item["slug"], item["slug"]))
+        catalogue.sort(key=lambda item: {v: k for k, v in EXISTING.items()}.get(item["slug"], item["slug"]))
         for page in ("aisha_marital_age", "man_kadhaba", "innama_al_amal"):
             case = K.Case(json.loads((K.REPORTS / "data" / (page + ".json")).read_text())["study"])
             catalogue.append(episode_index(page, case.st["case"]["title"], case, []))

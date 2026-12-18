@@ -1,0 +1,42 @@
+# Which rule names the common link (docs/METHODS.md, "Partial common link (k), common link"; DECISIONS D266, D267).
+#
+# These settings sit in their own file because config/structure.yaml is one of the files the ʿilal held-out run froze
+# (reports/ilal/tests/frozen.json), and nothing here may change what that run was computed with.
+
+# The rule behind `common_links` everywhere: itibar | juynboll | juynboll_strict. The committed predictions
+# (reports/network_predictions.md) were registered against `itibar`, so the default stays there.
+common_link_rule: itibar
+
+# The setting DECISIONS D266 names as Juynboll's own. The per-theme records carry its common links in their own
+# columns beside ours, and the site shows them beside ours.
+juynboll_rule: juynboll
+
+rules:
+  # Ours: the uppermost narrator with k qualifying branches (k: structure.common_link_k in config/structure.yaml).
+  itibar: {kind: branches}
+  # Juynboll, Encyclopedia of Canonical Ḥadīth (2007), pp. xx-xxii: a common link has at least three partial common
+  # links among his own students, and a partial common link has at least two students.
+  juynboll: {kind: students, students: 3, pupils: 2}
+  # The reading Motzki (2010, p. 57 and p. 80 n. 110) and others report: three students at each of the two steps.
+  juynboll_strict: {kind: students, students: 3, pupils: 3}
+
+# Books by id. A set named here can be given to a network variant (`books`).
+book_sets:
+  # The Six Books, with al-Nasāʾī by both his collections (17 al-Sunan al-Kubrā, 5 al-Mujtabā); Mālik's Muwaṭṭaʾ in
+  # the version of Yaḥyā b. Yaḥyā; Ibn Abī Shayba's Muṣannaf (D267).
+  juynboll_sources: [1, 2, 3, 4, 5, 6, 17, 8, 62]
+  # A wider set, for sensitivity only: those nine and the earlier collections he lists as further references
+  # (Encyclopedia, pp. xxxii-xxxiii), as far as the source has them. Ibn al-Mubārak's Zuhd 323 and Jihād 204,
+  # al-Ṭayālisī 29, ʿAbd al-Razzāq 61, Ibn Saʿd 274, al-Ḥumaydī 31, Ibn al-Jaʿd 32, Aḥmad 9, ʿAbd b. Ḥumayd 52,
+  # Saʿīd b. Manṣūr 18, al-Dārimī 7, Abū Yaʿlā 37.
+  juynboll_references: [1, 2, 3, 4, 5, 6, 17, 8, 62, 323, 204, 29, 61, 274, 31, 32, 9, 52, 18, 7, 37]
+
+# Whole-run network variants, beside network.variants in config/structure.yaml: written to out/network/variants/<name>
+# by `python -m itibar.network --variant <name>`. They are post hoc and are not scored against the registered
+# predictions; reports/common_link_rules.md reads them.
+network_variants:
+  juynboll: {rule: juynboll}
+  juynboll_strict: {rule: juynboll_strict}
+  juynboll_sources: {rule: juynboll, books: juynboll_sources}
+  # Our rule on his books: it tells what the books change from what the rule changes.
+  itibar_sources: {rule: itibar, books: juynboll_sources}

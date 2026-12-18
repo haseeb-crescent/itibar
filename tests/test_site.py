@@ -32,9 +32,12 @@ def test_structure_receipts_certify_threshold_values_and_book_edges():
                                "sanads": [attested.sanad_id] * 5}]
     assert len(data["cut"]) == receipts["saduq_up"][0]["result"] == record["kappa_saduq_up"]
     assert receipts["thiqa_up"][0]["result"] == record["kappa_thiqa_up"] == 0
-    for threshold, (flow, lower, cuts) in receipts.items():
+    for threshold, checks in receipts.items():
         if threshold == "structure":
+            his = next(c for c in checks if c["check"] == "Common links, Juynboll’s rule")
+            assert his["data"]["students"] == 3 and his["result"] == record["common_links_juynboll"] == []
             continue
+        flow, lower, cuts = checks
         assert flow["result"] == len(flow["data"]["routes"]) == len(flow["data"]["cut"])
         assert lower["result"] == min(lower["data"][key] for key in ("unmerged", "merged", "nocompat"))
         assert cuts["result"] == record["cut_vertices" if threshold == "all" else f"cut_vertices_{threshold}"]
