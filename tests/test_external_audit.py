@@ -1,8 +1,9 @@
+import json
 from pathlib import Path
 
 import numpy as np
 
-from itibar import conditional, config, lists, mudallisin
+from itibar import audit_external, conditional, config, lists, mudallisin, paths
 from itibar.audit_external import Identities
 from itibar.chain_decode import Decoder, NarratorIndex, extract, name_key
 from itibar.chains_extra import comparison, holdout
@@ -45,6 +46,24 @@ def test_mizzi_rejected_route_stays_out_of_primary_comparison():
     assert rejected.opening.startswith("ومن الأوهام")
     assert all(occ.scope == "reported_error" and not occ.complete for occ in rejected.occurrences)
     assert 1247 in rejected.references
+
+
+def test_the_audit_reads_the_chains_as_the_source_has_them(tmp_path, monkeypatch):
+    # D269 corrects 320050-320055. The receipts for them quote the source's chains and stop the audit on any other.
+    receipts = [row for line in (paths.ROOT / "audit" / "mizzi_confirmed.jsonl").read_text(encoding="utf-8").splitlines()
+                if (row := json.loads(line))["sanad_id"] in range(320050, 320056)]
+    assert len(receipts) == 6
+    path, pages = tmp_path / "receipts.jsonl", tmp_path / "pages.jsonl"
+    path.write_text("".join(json.dumps(row) + "\n" for row in receipts), encoding="utf-8")
+    pages.write_text("".join(json.dumps({"page_id": page, "text": " ".join(r["quote"] for r in receipts if r["page"] == page)})
+                             + "\n" for page in {r["page"] for r in receipts}), encoding="utf-8")
+    impact = audit_external.impact
+    monkeypatch.setattr(paths, "PARQUET_DIR", paths.FIXTURE_DIR / "parquet")
+    monkeypatch.setattr(audit_external, "impact",
+                        lambda con, comparisons, source: impact(con, comparisons, path=path, source=pages))
+    audit_external.run(source=paths.FIXTURE_DIR / "audit" / "mizzi_pages.jsonl", out=tmp_path / "out")
+    changes = [json.loads(line) for line in (tmp_path / "out" / "impact.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [(c["group_id"], c["corrected_sanads"]) for c in changes] == [(319, list(range(320050, 320056)))]
 
 
 def test_mcp_page_traversal_rejects_missing_navigation():

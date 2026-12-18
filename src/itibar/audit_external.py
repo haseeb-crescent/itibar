@@ -434,7 +434,8 @@ def impact(con, comparisons, path=paths.ROOT / "audit" / "mizzi_confirmed.jsonl"
 def run(source=SOURCE, out=OUT, identity_dir=None, previous=None):
     out.mkdir(parents=True, exist_ok=True)
     cfg = config.load("audit_external")["external"]
-    con = data.views()
+    # The audit is of the source, and its receipts quote the source's chains, so D269's corrections stay off.
+    con = data.views(correct=False)
     reader = Reader(con)
     entry_rows, matched, map_rows = [], [], []
     coverage = defaultdict(Counter)
