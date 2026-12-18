@@ -2,7 +2,7 @@
 
 Of 26 candidate versions, 24 carry the selected report. Their 36 distinct chains give **يزيد بن قيس الأزدي (r8366)** as the leading branching narrator (36 chains). The unfiltered pool gives يزيد بن قيس الأزدي (r8366).
 
-By our rule the common link of these chains is **يزيد بن قيس الأزدي (r8366)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have one first split, **يزيد بن قيس الأزدي (r8366)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 1 distinct chains (dates 1, critic 0, borrowed 0, overlaps counted once). The remaining 35 give **يزيد بن قيس الأزدي (r8366)**.
 

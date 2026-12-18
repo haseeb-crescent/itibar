@@ -2,7 +2,7 @@
 
 Of 212 candidate versions, 152 carry the selected report. Their 214 distinct chains give **قزعة بن يحيى البصري (r6488)** as the leading branching narrator (79 chains). The unfiltered pool gives قزعة بن يحيى البصري (r6488).
 
-By our rule these chains have 5 common links, among them **جميل بن بصرة الغفاري (r2561)**, **أبو سعيد الخدري (r3260)**, **سلمة بن كهيل الحضرمي (r3518)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 2 common links: **أبو سلمة بن عبد الرحمن الزهري (r4903)**, **قزعة بن يحيى البصري (r6488)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have 2 common links: **أبو سلمة بن عبد الرحمن الزهري (r4903)**, **قزعة بن يحيى البصري (r6488)**. By this project’s looser measure they have 5 first splits, among them **جميل بن بصرة الغفاري (r2561)**, **أبو سعيد الخدري (r3260)**, **سلمة بن كهيل الحضرمي (r3518)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 21 distinct chains (dates 6, critic 15, borrowed 0, overlaps counted once). The remaining 193 give **قزعة بن يحيى البصري (r6488)**.
 

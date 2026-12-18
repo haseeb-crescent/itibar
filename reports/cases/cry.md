@@ -2,7 +2,7 @@
 
 Of 277 candidate versions, 174 carry the selected report. Their 241 distinct chains give **عبد الله بن أبي مليكة القرشي (r4932)** as the leading branching narrator (63 chains). The unfiltered pool gives عبد الله بن أبي مليكة القرشي (r4932).
 
-By our rule these chains have 3 common links: **عائشة بنت أبي بكر الصديق (r4049)**, **أبو هريرة الدوسي (r4396)**, **عمران بن حصين الأزدي (r6036)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **عائشة بنت أبي بكر الصديق (r4049)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **عائشة بنت أبي بكر الصديق (r4049)**. By this project’s looser measure they have 3 first splits: **عائشة بنت أبي بكر الصديق (r4049)**, **أبو هريرة الدوسي (r4396)**, **عمران بن حصين الأزدي (r6036)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 5 distinct chains (dates 5, critic 0, borrowed 0, overlaps counted once). The remaining 236 give **عبد الله بن أبي مليكة القرشي (r4932)**.
 

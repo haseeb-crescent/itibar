@@ -4,7 +4,7 @@ Of 322 candidate versions, 56 carry the selected report. Their 72 distinct chain
 
 Of 120 chains selected by wording, keep only those starting at حذيفة بن أسيد الغفاري (r2323).
 
-By our rule the common link of these chains is **حذيفة بن أسيد الغفاري (r2323)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **عامر بن واثلة الليثي (r4118)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **عامر بن واثلة الليثي (r4118)**. By this project’s looser measure they have one first split, **حذيفة بن أسيد الغفاري (r2323)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 8 distinct chains (dates 8, critic 0, borrowed 0, overlaps counted once). The remaining 64 give **عامر بن واثلة الليثي (r4118)**.
 

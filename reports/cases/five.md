@@ -4,7 +4,7 @@ Of 169 candidate versions, 80 carry the selected report. Their 114 distinct chai
 
 Of 115 chains selected by wording, keep only those starting at أبو هريرة الدوسي (r4396).
 
-By our rule the common link of these chains is **أبو هريرة الدوسي (r4396)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **محمد بن شهاب الزهري (r7272)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **محمد بن شهاب الزهري (r7272)**. By this project’s looser measure they have one first split, **أبو هريرة الدوسي (r4396)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 5 distinct chains (dates 2, critic 3, borrowed 0, overlaps counted once). The remaining 109 give **محمد بن شهاب الزهري (r7272)**.
 

@@ -458,6 +458,9 @@ qualifying branches. Structure version 3 made a compiler's whole node terminal (
 
 This is the project's own rule. It is not Juynboll's, and neither is `PCL_3`.
 
+The site calls this one the **first split** and Juynboll's the **common link** (D271). This file, the reports and the
+stored columns keep the names they had: `common_links` is ours, `common_links_juynboll` his.
+
 **Juynboll's rule** (`config/common_link.yaml`, D266) asks for more. It is defined beside ours in
 `structure.branching`:
 
@@ -1677,7 +1680,7 @@ transmission, progressively recorded* (R) met 4 of 12. *The critics' own account
 not be scored: 89 reports are matched, and the floor is 100.
 
 - **Law** (Schacht): law reports' common links are no later than the rest's (+0.2 points dying in or after 100 AH
-  [−1.6, 1.9]), and are less often Iraqi (−4.7 points [−6.9, −2.5]).
+  [−1.6, 2.1]), and are less often Iraqi (−4.7 points [−6.8, −2.6]).
 - **Where later chains join**: 91% of those in classes a–e hand on an earlier book or add a student at or below a common
   link. Routes that join above one or bring a new companion are 13% of the new oral routes, and that share falls in
   later books. Left out one class at a time, though, new companions account for 85% of the κ lost. A
@@ -1701,8 +1704,8 @@ not be scored: 89 reports are matched, and the floor is 100.
   This shows coherence, not independence: the critics graded men by looking at much the same routes.
 - **Robustness**: 2 of the 39 scores change under any of the six variants.
 
-**Gold error rate.** In the four gold entries inspected chain by chain, 14 of 843 in-scope chains
-(1.66%) carry a documented misresolution or dropped link (audit §10).
+**Gold error rate.** In the four gold entries inspected chain by chain, 12 of 749 in-scope chains
+(1.60%) carry a documented misresolution or dropped link (audit §10).
 
 ## Layout
 

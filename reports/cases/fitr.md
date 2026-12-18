@@ -4,7 +4,7 @@ Of 573 candidate versions, 178 carry the selected report. Their 250 distinct cha
 
 Of 327 chains selected by wording, keep only those starting at عبد الله بن عمر العدوي (r4967).
 
-By our rule the common link of these chains is **عبد الله بن عمر العدوي (r4967)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **نافع مولى ابن عمر (r7863)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **نافع مولى ابن عمر (r7863)**. By this project’s looser measure they have one first split, **عبد الله بن عمر العدوي (r4967)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 10 distinct chains (dates 10, critic 0, borrowed 0, overlaps counted once). The remaining 240 give **نافع مولى ابن عمر (r7863)**.
 

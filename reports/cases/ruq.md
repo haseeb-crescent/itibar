@@ -2,7 +2,7 @@
 
 Of 32 candidate versions, 28 carry the selected report. Their 34 distinct chains give **أبو بكر بن سليمان العدوي (r117)** as the leading branching narrator (28 chains). The unfiltered pool gives أبو بكر بن سليمان العدوي (r117).
 
-By our rule the common link of these chains is **الشفاء بنت عبد الله القرشية (r1464)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 2 common links: **سفيان الثوري (r3436)**, **عبد العزيز بن عمر القرشي (r4586)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have 2 common links: **سفيان الثوري (r3436)**, **عبد العزيز بن عمر القرشي (r4586)**. By this project’s looser measure they have one first split, **الشفاء بنت عبد الله القرشية (r1464)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 0 distinct chains (dates 0, critic 0, borrowed 0, overlaps counted once). The remaining 34 give **أبو بكر بن سليمان العدوي (r117)**.
 

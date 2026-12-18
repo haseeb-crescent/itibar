@@ -33,8 +33,8 @@ view is reported through others. The passages are quoted below.
   agrees with him on 4 of 6 common links, 5 of
   6 partial common links and 7 of 8 figures he
   calls no common source.
-- **Where they part.** Our network makes Hishām a partial common link, not the common link. For ʿĀʾisha's report its
-  common link is ʿĀʾisha herself, because routes that bypass Hishām reach her on lines of their own. Little reads
+- **Where they part.** Our network makes Hishām a partial common link, not the first split. For ʿĀʾisha's report the
+  first split is ʿĀʾisha herself, because routes that bypass Hishām reach her on lines of their own. Little reads
   those routes as dives; the network counts them as lines.
 - **The borrowing measure.** It asks whether a route's words lean toward Hishām's versions more than toward the
   report's other lines. Of the 13 routes Little calls secondary:
@@ -81,13 +81,13 @@ T7 reads each group whole. A group can hold other hadiths, so the case's own mea
 | not a common source | جابر بن زيد | جابر بن زيد الأزدي: neither | agree |  |
 | not a common source | عروة بن الزبير | عروة بن الزبير الأسدي: partial common link | agree |  |
 | not a common source | الأسود بن يزيد | الأسود بن يزيد النخعي: partial common link | agree |  |
-| not a common source | عائشة | عائشة بنت أبي بكر الصديق: common link | part |  |
+| not a common source | عائشة | عائشة بنت أبي بكر الصديق: first split | part |  |
 
 Agreement (T7's rule): hub 0/1; cl 4/6; pcl 5/6; not_cl 7/8.
 
 The network's committed structure on each whole group (unit G for the group, unit K for each companion's report; the full lists are in the case data).
 
-| group | common links of the group | common links by companion (the six largest reports) | partial common links | independent lines: all / above matrūk / ṣadūq up / thiqa up |
+| group | first splits of the group | first splits by companion (the six largest reports) | partial common links | independent lines: all / above matrūk / ṣadūq up / thiqa up |
 |---|---|---|---|---|
 | 333 | عائشة بنت أبي بكر الصديق, محمد بن مسلم القرشي, أم سلمة زوج النبي | جابر بن عبد الله الأنصاري: محمد بن مسلم القرشي; عائشة بنت أبي بكر الصديق: عائشة بنت أبي بكر الصديق; أم سلمى بنت أبي أمية: عبد الرزاق بن أحمد الخطيب | أبو يعلى الموصلي, إسماعيل بن الخليل الخزاز, إبراهيم بن إسحاق الحربي, الأسود بن يزيد النخعي, الحسن بن سفيان الشيباني, الفضل بن دكين الملائي, القاسم بن محمد التيمي, زكريا بن يحيى الساجي (+83) | 5 / 4 / 1 / 1 |
 | 2431 | عائشة بنت أبي بكر الصديق | عائشة بنت أبي بكر الصديق: عائشة بنت أبي بكر الصديق | أبو يعلى الموصلي, ابن جوصا الدمشقي, الحسين بن محمد الحراني, عبد الله بن محمد الأصبهاني, ابن أبي الدنيا القرشي, محمد بن سعد الهاشمي, زهير بن حرب الحرشي, محمد بن موسى بن شاذان (+23) | 1 / 1 / 1 / 1 |
@@ -163,8 +163,8 @@ flowchart TD
   r3629 -->|28| r6936
   r8055 -->|20| r3443
   r7633 -->|19| r4533
-  r7272 -->|17| r7633
   r8055 -->|17| r2484
+  r7272 -->|17| r7633
   r8055 -->|16| r2492
   r5594 -->|14| r7272
   r8290 -->|13| r7225
@@ -177,9 +177,9 @@ flowchart TD
   r33333 -->|9| r23743
   r23743 -->|9| r23051
   r23051 -->|9| r20576
-  r7225 -->|8| r6881
-  r4049 -->|8| r8290
   r8055 -->|8| r5816
+  r4049 -->|8| r8290
+  r7225 -->|8| r6881
   r3443 -->|8| r6805
   r6805 -->|8| r1410
   r20576 -->|8| r46288
@@ -189,10 +189,10 @@ flowchart TD
   r6936 -->|5| r5049
   r6936 -->|5| r927
   r4049 -->|5| r4110
-  r4533 -->|4| r7011
   r4049 -->|4| r4932
   r130 -->|4| r8192
   r31063 -->|4| r29795
+  r4533 -->|4| r7011
   r2484 -->|3| r6852
   r4049 -->|3| r4903
   r4049 -->|3| r4867
@@ -215,7 +215,7 @@ flowchart TD
   class r989,r1146,r2063,r3792,r4903,r5594,r6155,r6458,r7225,r7272,r7530 dive
 ```
 
-Each box: a narrator and the number of the report's chains through him; each arrow: the chains from teacher to student. Yellow: the study's hub. Green: our common links (by companion or group). Pale green: our partial common links. Red: the figures of the routes the study calls dives. Only narrators with 7 chains or more are drawn, with the hub and the dives' figures always and our common links (the 1 with the most chains of 1); the full edge list is in the case data.
+Each box: a narrator and the number of the report's chains through him; each arrow: the chains from teacher to student. Yellow: the study's hub. Green: the first splits (by companion or group). Pale green: our partial common links. Red: the figures of the routes the study calls dives. Only narrators with 7 chains or more are drawn, with the hub and the dives' figures always and the first splits (the 1 with the most chains of 1); the full edge list is in the case data.
 
 ## The measures
 
@@ -302,14 +302,14 @@ The first-written date of each line: the earliest year a book holding one of its
 | هشام بن عروة الأسدي → عبد الرحمن بن أبي الزناد القرشي | 6 | 197 | موطأ عبد الله بن وهب |
 | هشام بن عروة الأسدي → معمر بن أبي عمرو الأزدي | 6 | 211 | مصنف عبد الرزاق |
 | هشام بن عروة الأسدي → محمد بن خازم الأعمى | 5 | 238 | مسند إسحاق بن راهويه |
-| هشام بن عروة الأسدي → يونس بن بكير الشيباني | 4 | 395 | معرفة الصحابة |
 | هشام بن عروة الأسدي → جعفر بن سليمان الضبعي | 4 | 230 | الطبقات الكبرى لابن سعد |
+| هشام بن عروة الأسدي → يونس بن بكير الشيباني | 4 | 395 | معرفة الصحابة |
+| هشام بن عروة الأسدي → وهيب بن خالد الباهلي | 3 | 230 | الطبقات الكبرى لابن سعد |
 | هشام بن عروة الأسدي → وكيع بن الجراح الرؤاسي | 3 | 230 | الطبقات الكبرى لابن سعد |
 | هشام بن عروة الأسدي → جرير بن عبد الحميد الضبي | 3 | 281 | العيال |
-| هشام بن عروة الأسدي → وهيب بن خالد الباهلي | 3 | 230 | الطبقات الكبرى لابن سعد |
-| هشام بن عروة الأسدي → محمد بن شهاب الزهري | 2 | 395 | معرفة الصحابة |
 | هشام بن عروة الأسدي → سعيد بن عبد الرحمن القرشي | 2 | 197 | موطأ عبد الله بن وهب |
 | هشام بن عروة الأسدي → أبان بن يزيد العطار | 2 | 310 | تاريخ الطبري |
+| هشام بن عروة الأسدي → محمد بن شهاب الزهري | 2 | 395 | معرفة الصحابة |
 | شريك بن عبد الله (not through the hub) | 2 | 360 | المعجم الكبير للطبراني |
 | أبو إسحاق السبيعي (not through the hub) | 12 | 230 | الطبقات الكبرى لابن سعد |
 | ابن شهاب الزهري (not through the hub) | 16 | 211 | مصنف عبد الرزاق |
@@ -346,14 +346,14 @@ The hub's 23 students on the report's chains (129 chains), by the residence and 
 | عبد الرحمن بن أبي الزناد القرشي (4264) | 6 | المدينة ، بغداد | القرشي،المدني | hijaz, iraq | Madinan; moved to Baghdad |
 | معمر بن أبي عمرو الأزدي (7633) | 6 | اليمن ، البصرة | الأزدي،الحداني،المهلبي،البصري | iraq, yemen | itinerant Basran; met Hišām in Madina |
 | محمد بن خازم الأعمى (6936) | 5 | بغداد ، الكوفة | التميمي،السعدي،الكوفي | iraq |  |
-| يونس بن بكير الشيباني (8606) | 4 | الكوفة ، الجزيرة | الشيباني،الكوفي،الجزري | iraq, sham |  |
 | جعفر بن سليمان الضبعي (2151) | 4 | البصرة | الضبعي،الحرشي،البصري | iraq |  |
+| يونس بن بكير الشيباني (8606) | 4 | الكوفة ، الجزيرة | الشيباني،الكوفي،الجزري | iraq, sham |  |
+| وهيب بن خالد الباهلي (8186) | 3 | البصرة | الباهلي،البصري | iraq |  |
 | وكيع بن الجراح الرؤاسي (8160) | 3 | الكوفة | الرؤاسي،الكوفي | iraq |  |
 | جرير بن عبد الحميد الضبي (2122) | 3 | الكوفة ، الري | الضبي،الرازي،الكوفي | east, iraq |  |
-| وهيب بن خالد الباهلي (8186) | 3 | البصرة | الباهلي،البصري | iraq |  |
-| محمد بن شهاب الزهري (7272) | 2 | الشام ، المدينة | القرشي،الزهري،المدني | hijaz, sham | Madino-Levantine |
 | سعيد بن عبد الرحمن القرشي (3358) | 2 | المدينة ، البصرة | القرشي،الجمحي،المدني | hijaz, iraq | Madinan; moved to Iraq; born after Hišām died |
 | أبان بن يزيد العطار (18) | 2 | البصرة | البصري | iraq |  |
+| محمد بن شهاب الزهري (7272) | 2 | الشام ، المدينة | القرشي،الزهري،المدني | hijaz, sham | Madino-Levantine |
 | عبد الله بن محمد الزبيري (23166) | 1 | – | القرشي،الأسدي،المدني | hijaz | Madinan |
 
 The routes the study calls dives: the figure and the students who carry his version here.
@@ -430,9 +430,9 @@ The chains decoded for records the corpus left unparsed count here only at posit
 | figure | corpus chains through him | his students on them | supplemental chains (settled at him) | his students with them | students they add |
 |---|---|---|---|---|---|
 | هشام بن عروة الأسدي (the hub) | 129 | 23 | 9 | 24 | إسماعيل بن عياش العنسي |
-| شريك بن عبد الله (route) | 2 | 2 | 8 | 8 | الأسود بن عامر الشامي, آدم بن أبي إياس, حماد بن أسامة القرشي, عبد الله بن عامر الحضرمي, الوليد بن صالح الضبي, محمد بن الحسن الأسدي |
+| شريك بن عبد الله (route) | 2 | 2 | 8 | 8 | الأسود بن عامر الشامي, آدم بن أبي إياس, الوليد بن صالح الضبي, حماد بن أسامة القرشي, عبد الله بن عامر الحضرمي, محمد بن الحسن الأسدي |
 | أبو إسحاق السبيعي (route) | 12 | 4 | 12 | 7 | الحجاج بن أرطاة النخعي, زكريا بن أبي زائدة الوادعي, سفيان بن عيينة الهلالي |
-| ابن شهاب الزهري (route) | 18 | 2 | 16 | 11 | موسى بن عقبة القرشي, عقيل بن خالد الأيلي, عبد الله بن أويس الأصبحي, محمد بن أبي ذئب العامري, مالك بن أنس الأصبحي, محمد بن الوليد الزبيدي (+3) |
+| ابن شهاب الزهري (route) | 18 | 2 | 16 | 11 | موسى بن عقبة القرشي, عقيل بن خالد الأيلي, عبد الله بن أويس الأصبحي, إبراهيم بن سعد الزهري, مالك بن أنس الأصبحي, ابن إسحاق القرشي (+3) |
 | أبو سلمة (route) | 7 | 2 | 1 | 3 | سلمة بن أبي سلمة الزهري |
 | محمد بن عمرو (route) | 19 | 7 | 0 | 7 | – |
 | جابر بن زيد (route) | 2 | 1 | 0 | 1 | – |
@@ -441,11 +441,11 @@ The chains decoded for records the corpus left unparsed count here only at posit
 | عبد الملك بن عمير (route) | 0 | 0 | 0 | 0 | – |
 | إسماعيل بن أبي خالد (route) | 4 | 3 | 4 | 5 | عبد ربه بن نافع الكناني, مروان بن معاوية الفزاري |
 | مطرف بن طريف (route) | 3 | 1 | 0 | 1 | – |
-| قتادة (route) | 10 | 1 | 100 | 13 | معمر بن أبي عمرو الأزدي, حماد بن سلمة البصري, شعبة بن الحجاج العتكي, عبد الرحمن بن عبد الله المسعودي, هشام بن أبي عبد الله الدستوائي, إبراهيم بن طهمان الهروي (+6) |
+| قتادة (route) | 10 | 1 | 100 | 13 | معمر بن أبي عمرو الأزدي, حماد بن سلمة البصري, شعبة بن الحجاج العتكي, عبد الرحمن بن عبد الله المسعودي, إبراهيم بن طهمان الهروي, الحسن بن أبي جعفر الجفري (+6) |
 | عبد الله بن عباس (route) | 0 | 0 | 0 | 0 | – |
-| عائشة بنت أبي بكر الصديق (top of the chain) | 186 | 11 | 18 | 15 | مسروق بن الأجدع الهمداني, عبد الله بن الزبير الأسدي, عبد الملك بن عمير اللخمي, سمية البصرية |
-| سعيد بن المسيب القرشي (top of the chain) | 9 | 1 | 9 | 5 | سليمان بن طرخان التيمي, طارق بن عبد الرحمن البجلي, علي بن زيد القرشي, عبد الله بن دينار القرشي |
-| عبد الله بن مسعود (top of the chain) | 3 | 0 | 4 | 4 | طارق بن شهاب البجلي, عبد الرحمن بن يزيد النخعي, مجاهد بن جبر القرشي, زر بن حبيش الأسدي |
+| عائشة بنت أبي بكر الصديق (top of the chain) | 186 | 11 | 18 | 15 | عبد الله بن الزبير الأسدي, مسروق بن الأجدع الهمداني, سمية البصرية, عبد الملك بن عمير اللخمي |
+| سعيد بن المسيب القرشي (top of the chain) | 9 | 1 | 9 | 5 | سليمان بن طرخان التيمي, طارق بن عبد الرحمن البجلي, عبد الله بن دينار القرشي, علي بن زيد القرشي |
+| عبد الله بن مسعود (top of the chain) | 3 | 0 | 4 | 4 | زر بن حبيش الأسدي, طارق بن شهاب البجلي, عبد الرحمن بن يزيد النخعي, مجاهد بن جبر القرشي |
 | أبو عبيدة بن الجراح (top of the chain) | 2 | 0 | 0 | 0 | – |
 
 171 supplemental chains join the case in all.
@@ -465,7 +465,7 @@ The chains decoded for records the corpus left unparsed count here only at posit
 - **Where they part, and why.** The two methods agree on what the chains are and part on what the routes around
   Hishām mean. The network's rule counts a route as a separate line when its narrators do not pass through Hishām.
   Little's method also weighs whether a route's wording and timing make it secondary. The routes he reads as
-  secondary are, for the network, the lines that make ʿĀʾisha the common link.
+  secondary are, for the network, the lines that make ʿĀʾisha the first split.
 - **What the borrowing measure adds.** Little, case by case, names the version a route was taken from. The measure
   asks only whether the route's words lean toward Hishām's, and with low power: 5 of
   13 routes show no sign, which the committed rule reads as no evidence either way. The one route that
@@ -504,7 +504,7 @@ The chains decoded for records the corpus left unparsed count here only at posit
 
 Of 366 candidate versions, 162 carry the selected report. Their 200 distinct chains give **عروة بن الزبير الأسدي (r5594)** as the leading branching narrator (132 chains). The unfiltered pool gives عروة بن الزبير الأسدي (r5594).
 
-By our rule the common link of these chains is **عائشة بنت أبي بكر الصديق (r4049)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **عائشة بنت أبي بكر الصديق (r4049)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **عائشة بنت أبي بكر الصديق (r4049)**. By this project’s looser measure they have one first split, **عائشة بنت أبي بكر الصديق (r4049)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 4 distinct chains (dates 1, critic 3, borrowed 0, overlaps counted once). The remaining 196 give **عروة بن الزبير الأسدي (r5594)**.
 

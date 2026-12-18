@@ -2,7 +2,7 @@
 
 Of 206 candidate versions, 48 carry the selected report. Their 68 distinct chains give **سعيد بن جبير الأسدي (r3307)** as the leading branching narrator (35 chains). The unfiltered pool gives محمد بن مسلم القرشي (r7270).
 
-By our rule the common link of these chains is **عبد الله بن العباس القرشي (r4883)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **سفيان بن عيينة الهلالي (r3443)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **سفيان بن عيينة الهلالي (r3443)**. By this project’s looser measure they have one first split, **عبد الله بن العباس القرشي (r4883)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 2 distinct chains (dates 2, critic 0, borrowed 0, overlaps counted once). The remaining 66 give **سعيد بن جبير الأسدي (r3307)**.
 

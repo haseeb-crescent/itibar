@@ -13,8 +13,8 @@ The borrowing measure was committed, with its corpus distributions and its readi
 ([borrowing.md](borrowing.md), D220). A dive that looks borrowed supports the scholar; a dive that does not look
 borrowed does not refute him. On round 2's bench the instrument finds about a third of the planted dives.
 
-Every case gives the common link by our rule and by Juynboll's own. The two rules are compared across the whole corpus
-in [common_link_rules.md](../common_link_rules.md).
+Every case gives the common link, by Juynboll's rule, and the first split, our own looser measure. The two are
+compared across the whole corpus in [common_link_rules.md](../common_link_rules.md).
 
 ## The catalogue
 
@@ -32,8 +32,8 @@ The catalogue caches the measurements in the worktree’s `out/cases/`. PDFs sta
 
 | case | study | agree | part |
 |---|---|---|---|
-| [ʿĀʾisha's marital age](aisha_marital_age.md) | Little 2022 (from his summary) | Hishām b. ʿUrwa carries 53% of the report's chains, from students almost all placed in Iraq; T7 matches 4 of 6 common links, 5 of 6 partial ones and 7 of 8 "no common source" | the network makes Hishām a partial common link and ʿĀʾisha the common link, because the routes Little reads as secondary count as lines; of his 13 secondary routes, 1 reads as borrowed, 1 is split, 5 show no sign (no refutation) and 6 cannot be read |
-| [Actions are judged by intentions](innama_al_amal.md) | the classical account (Fatḥ al-Bārī, Ibn al-Ṣalāḥ, al-Kattānī) and Juynboll (2007) | the single line ʿUmar → ʿAlqama → al-Taymī → Yaḥyā b. Saʿīd carries nearly every chain, then spreads; one independent line at the thiqa threshold; the routes around Yaḥyā read as borrowed, as the critics prefer his form; by Juynboll's own rule the common link is Yaḥyā, as he says | by our rule the common link is ʿAlqama (one late chain names another student of his); 37 students below Yaḥyā against the classical 250–700 (Ibn Ḥajar's own count under 100) |
+| [ʿĀʾisha's marital age](aisha_marital_age.md) | Little 2022 (from his summary) | Hishām b. ʿUrwa carries 53% of the report's chains, from students almost all placed in Iraq; T7 matches 4 of 6 common links, 5 of 6 partial ones and 7 of 8 "no common source" | the network makes Hishām a partial common link and ʿĀʾisha the first split, because the routes Little reads as secondary count as lines; of his 13 secondary routes, 1 reads as borrowed, 1 is split, 5 show no sign (no refutation) and 6 cannot be read |
+| [Actions are judged by intentions](innama_al_amal.md) | the classical account (Fatḥ al-Bārī, Ibn al-Ṣalāḥ, al-Kattānī) and Juynboll (2007) | the single line ʿUmar → ʿAlqama → al-Taymī → Yaḥyā b. Saʿīd carries nearly every chain, then spreads; one independent line at the thiqa threshold; the routes around Yaḥyā read as borrowed, as the critics prefer his form; the common link, by Juynboll's rule, is Yaḥyā, as he says | the first split is ʿAlqama (one late chain names another student of his); 37 students below Yaḥyā against the classical 250–700 (Ibn Ḥajar's own count under 100) |
 | [Whoever lies about me deliberately](man_kadhaba.md) | the classical account (Ibn al-Ṣalāḥ, Fatḥ al-Bārī, al-Kattānī) | breadth from the first link: 68 named figures at the top, 63 independent lines in the main group, 22 with thiqa narrators only; every companion Ibn Ḥajar calls sound is on our chains | the classical counts and ours count different things; most companions have a dated chain only in books of the third and fourth centuries |
 
 ## Waiting for full text

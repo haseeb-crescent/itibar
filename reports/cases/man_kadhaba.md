@@ -140,22 +140,22 @@ Our chains of the report start from 68 named figures at the top (companions, and
 | عقبة بن عامر الجهني (5672) | 40 |
 | المغيرة بن شعبة الثقفي (1665) | 32 |
 | عمر بن الخطاب العدوي (5913) | 30 |
-| زيد بن أرقم الأنصاري (3121) | 29 |
 | الحارث بن ربعي السلمي (1190) | 29 |
+| زيد بن أرقم الأنصاري (3121) | 29 |
 | سعيد بن زيد القرشي (3331) | 27 |
 | عبد الله بن العباس القرشي (4883) | 26 |
 | خالد بن عرفطة القضاعي (2670) | 22 |
 | جابر بن عبد الله الأنصاري (2069) | 20 |
 | معاوية بن أبي سفيان الأموي (7570) | 20 |
-| رافع بن خديج الأنصاري (2865) | 17 |
-| أبو بكر الصديق (4945) | 17 |
 | طلحة بن عبيد الله القرشي (4018) | 17 |
+| أبو بكر الصديق (4945) | 17 |
+| رافع بن خديج الأنصاري (2865) | 17 |
 | مالك بن عبادة الغافقي (6679) | 15 |
 | صهيب الرومي (3964) | 13 |
 
 The network's committed structure on each whole group (unit G for the group, unit K for each companion's report; the full lists are in the case data).
 
-| group | common links of the group | common links by companion (the six largest reports) | partial common links | independent lines: all / above matrūk / ṣadūq up / thiqa up |
+| group | first splits of the group | first splits by companion (the six largest reports) | partial common links | independent lines: all / above matrūk / ṣadūq up / thiqa up |
 |---|---|---|---|---|
 | 1 | أنس بن مالك الأنصاري, البراء بن عازب الأنصاري, الحارث بن ربعي السلمي, الزبير بن العوام الأسدي, الصباح بن محارب التيمي, العرس بن عميرة الكندي, المغيرة بن شعبة الثقفي, بهز بن حكيم القشيري (+32) | أسامة بن زيد الكلبي: علي بن ثابت الجزري; أنس بن مالك الأنصاري: أنس بن مالك الأنصاري; أوس بن أوس الثقفي: إسماعيل بن عياش العنسي; البراء بن عازب الأنصاري: البراء بن عازب الأنصاري; الحارث بن ربعي السلمي: الحارث بن ربعي السلمي; الزبير بن العوام الأسدي: الزبير بن العوام الأسدي | أبو يعلى الموصلي, إسماعيل بن علية الأسدي, أحمد بن علي المعري, الخطيب البغدادي, أحمد بن عمرو الشيباني, أحمد بن أبي جعفر القطيعي, أبو طاهر السلفي, أحمد بن محمد البراثي (+588) | 63 / 54 / 25 / 16 |
 | 1081 | أبو هريرة الدوسي, عبد الله بن عمرو السهمي, الربيع بن سعد الجعفي | جابر بن عبد الله الأنصاري: الربيع بن سعد الجعفي; أبو سعيد الخدري: زيد بن أسلم القرشي; أبو هريرة الدوسي: أبو هريرة الدوسي; عبد الله بن عمرو السهمي: عبد الله بن عمرو السهمي | إبراهيم بن عبد الله الكجي, الربيع بن سليمان المرادي, الضحاك بن مخلد النبيل, الربيع بن سعد الجعفي, الوليد بن مسلم القرشي, سليمان بن أحمد الطبراني, بشر بن بكر البجلي, عبد الرحمن بن أبي حاتم الرازي (+35) | 7 / 7 / 4 / 3 |
@@ -261,8 +261,8 @@ flowchart TD
   P -->|46| r3513
   r3513 -->|46| r8376
   r5421 -->|45| r7148
-  r5079 -->|44| r2996
   r5079 -->|44| r4428
+  r5079 -->|44| r2996
   r2996 -->|43| r4059
   r22058 -->|43| r9927
   P -->|42| r5543
@@ -270,18 +270,18 @@ flowchart TD
   r7148 -->|38| r420
   r7272 -->|36| r6641
   r3601 -->|35| r7103
-  r5640 -->|32| r3122
   P -->|32| r1665
+  r5640 -->|32| r3122
   r7103 -->|31| r11603
   r1665 -->|30| r5768
   P -->|30| r5913
+  P -->|29| r1190
   P -->|29| r3121
   r4023 -->|29| r3629
-  P -->|29| r1190
   P -->|27| r3331
   P -->|26| r4883
-  r3260 -->|25| r5640
   r5768 -->|25| r3367
+  r3260 -->|25| r5640
   r4883 -->|24| r3307
   r3307 -->|24| r4206
   r4457 -->|23| r1494
@@ -291,13 +291,13 @@ flowchart TD
   r5135 -->|13| r5033
   r1548 -->|12| r24433
   r3367 -->|11| r1548
+  P -->|10| r6525
   P -->|10| r1841
   r1841 -->|10| r4740
   r4740 -->|10| r3865
   r3865 -->|10| r5816
-  P -->|10| r6525
-  r5816 -->|7| r8287
   r8287 -->|7| r29740
+  r5816 -->|7| r8287
   r6525 -->|1| g67048002
   g67048002 -->|1| r5135
   classDef hub fill:#f4d58d,stroke:#8a6d1d,stroke-width:2px
@@ -308,17 +308,17 @@ flowchart TD
   class r309,r1548,r2080,r2378,r2881,r2996,r3194,r3307,r3367,r3601,r3629,r3795,r4023,r4059,r4107,r4457,r4697,r5421,r5768,r6142,r6641,r7103,r7148,r7272,r7673,r8287,r9927,r11603,r14761,r22058,r24433,r29740 pcl
 ```
 
-Each box: a narrator and the number of the report's chains through him; each arrow: the chains from teacher to student. Yellow: the study's hub. Green: our common links (by companion or group). Pale green: our partial common links. Red: the figures of the routes the study calls dives. Only narrators with 51 chains or more are drawn, with the hub and the dives' figures always and our common links (the 23 with the most chains of 59); the full edge list is in the case data.
+Each box: a narrator and the number of the report's chains through him; each arrow: the chains from teacher to student. Yellow: the study's hub. Green: the first splits (by companion or group). Pale green: our partial common links. Red: the figures of the routes the study calls dives. Only narrators with 51 chains or more are drawn, with the hub and the dives' figures always and the first splits (the 23 with the most chains of 59); the full edge list is in the case data.
 
 ## The measures
 
 ### Where the chains converge
 
-Where each companion's chains of the report converge (companions with five chains or more), by the network's common links of his report (unit K, `base`, on its group). The companion is a common link of his own report when two or more of his students carry it on lines that do not meet below him; a common link below him is a narrator at whom his lines meet. The last column is the narrator below him who carries most of his chains.
+Where each companion's chains of the report converge (companions with five chains or more), by the network's first splits of his report (unit K, `base`, on its group). The companion is the first split of his own report when two or more of his students carry it on lines that do not meet below him; a first split below him is a narrator at whom his lines meet. The last column is the narrator below him who carries most of his chains.
 
-| companion | chains | he is a common link of his report | common links below him | his chains through them | the narrator below him with most of them |
+| companion | chains | he is the first split of his report | first splits below him | his chains through them | the narrator below him with most of them |
 |---|---|---|---|---|---|
-| أنس بن مالك الأنصاري (720) | 259 | yes | – | – | سليمان بن طرخان التيمي 70 (27%) |
+| أنس بن مالك الأنصاري (720) | 259 | yes | – | – | شعبة بن الحجاج العتكي 70 (27%) |
 | عبد الله بن مسعود (5079) | 124 | yes | عبد الرحمن بن عبد الله الهذلي | 44 (35%) | عاصم بن أبي النجود الأسدي 52 (42%) |
 | عبد الله بن عمرو السهمي (4980) | 108 | yes | – | – | حسان بن عطية المحاربي 81 (75%) |
 | علي بن أبي طالب الهاشمي (5722) | 101 | yes | – | – | ربعي بن حراش العبسي 59 (58%) |
@@ -331,39 +331,39 @@ Where each companion's chains of the report converge (companions with five chain
 | عقبة بن عامر الجهني (5672) | 40 | yes | – | – | هشام بن أبي رقية اللخمي 26 (65%) |
 | المغيرة بن شعبة الثقفي (1665) | 32 | yes | – | – | علي بن ربيعة الوالبي 30 (94%) |
 | عمر بن الخطاب العدوي (5913) | 30 | yes | – | – | أسلم العدوي 26 (87%) |
-| زيد بن أرقم الأنصاري (3121) | 29 | yes | – | – | يزيد بن حيان التيمي 26 (90%) |
 | الحارث بن ربعي السلمي (1190) | 29 | yes | – | – | محمد بن كعب الأنصاري 14 (48%) |
+| زيد بن أرقم الأنصاري (3121) | 29 | yes | – | – | يزيد بن حيان التيمي 26 (90%) |
 | سعيد بن زيد القرشي (3331) | 27 | yes | – | – | عبد الواحد بن زياد العبدي 25 (93%) |
 | عبد الله بن العباس القرشي (4883) | 26 | yes | عبد الأعلى بن عامر الثعلبي | 24 (92%) | سعيد بن جبير الأسدي 24 (92%) |
 | خالد بن عرفطة القضاعي (2670) | 22 | no | مسلم مولى خالد بن عرفطة | 22 (100%) | محمد بن بشر العبدي 22 (100%) |
-| جابر بن عبد الله الأنصاري (2069) | 20 | yes | الربيع بن سعد الجعفي | 0 (0%) | محمد بن مسلم القرشي 15 (75%) |
-| معاوية بن أبي سفيان الأموي (7570) | 20 | yes | – | – | موسى بن أيوب المهري 18 (90%) |
-| رافع بن خديج الأنصاري (2865) | 17 | no | عبد الله بن مدرك الأزدي | 15 (88%) | عباية بن رفاعة الزرقي 16 (94%) |
-| أبو بكر الصديق (4945) | 17 | yes | – | – | عبد الله بن بسر الحبراني 11 (65%) |
+| جابر بن عبد الله الأنصاري (2069) | 20 | yes | الربيع بن سعد الجعفي | 0 (0%) | هشيم بن بشير السلمي 15 (75%) |
+| معاوية بن أبي سفيان الأموي (7570) | 20 | yes | – | – | شعبة بن الحجاج العتكي 18 (90%) |
 | طلحة بن عبيد الله القرشي (4018) | 17 | yes | – | – | موسى بن طلحة القرشي 10 (59%) |
-| مالك بن عبادة الغافقي (6679) | 15 | yes | – | – | عمرو بن الحارث الأنصاري 15 (100%) |
+| أبو بكر الصديق (4945) | 17 | yes | – | – | عبد الله بن بسر الحبراني 11 (65%) |
+| رافع بن خديج الأنصاري (2865) | 17 | no | عبد الله بن مدرك الأزدي | 15 (88%) | عباية بن رفاعة الزرقي 16 (94%) |
+| مالك بن عبادة الغافقي (6679) | 15 | yes | – | – | يحيى بن ميمون القاضي 15 (100%) |
 | صهيب الرومي (3964) | 13 | yes | – | – | جعفر بن سليمان الضبعي 11 (85%) |
-| أبو عبيدة بن الجراح (4106) | 12 | no | ميسرة بن مسروق العبسي | 12 (100%) | ميسرة بن مسروق العبسي 12 (100%) |
 | البراء بن عازب الأنصاري (1157) | 12 | yes | – | – | عبد الرحمن بن عوسجة الهمداني 10 (83%) |
+| أبو عبيدة بن الجراح (4106) | 12 | no | ميسرة بن مسروق العبسي | 12 (100%) | ميسرة بن مسروق العبسي 12 (100%) |
 | عائشة بنت أبي بكر الصديق (4049) | 11 | yes | – | – | محمد بن يعقوب البلخي 7 (64%) |
-| عمار بن ياسر العنسي (5860) | 10 | yes | عمرو بن النعمان الباهلي | 0 (0%) | علي بن أبي فاطمة الغنوي 10 (100%) |
-| بريدة بن الحصيب الأسلمي (1841) | 10 | no | علي بن مسهر القرشي | 10 (100%) | عبد الله بن بريدة الأسلمي 10 (100%) |
 | قيس بن سعد الأنصاري (6525) | 10 | no | عبد الله بن لهيعة الحضرمي | 10 (100%) | عبد الله بن لهيعة الحضرمي 10 (100%) |
 | عمران بن حصين الأزدي (6036) | 10 | yes | – | – | محمد بن سيرين الأنصاري 8 (80%) |
-| واثلة بن الأسقع الليثي (8115) | 9 | yes | – | – | عبد الواحد بن عبد الله النصري 6 (67%) |
+| عمار بن ياسر العنسي (5860) | 10 | yes | عمرو بن النعمان الباهلي | 0 (0%) | علي بن أبي فاطمة الغنوي 10 (100%) |
+| بريدة بن الحصيب الأسلمي (1841) | 10 | no | علي بن مسهر القرشي | 10 (100%) | عبد الله بن بريدة الأسلمي 10 (100%) |
 | صدي بن عجلان الباهلي (3929) | 9 | yes | – | – | محمد بن الفضل العبسي 5 (56%) |
-| أوس بن أوس الثقفي (726) | 8 | no | إسماعيل بن عياش العنسي | 8 (100%) | عبد الرحمن بن عبد الله الجمحي 8 (100%) |
-| يعلى بن مرة الثقفي (8551) | 8 | no | الصباح بن محارب التيمي | 8 (100%) | عبد الله بن يعلى الثقفي 8 (100%) |
-| عبد الله بن قيس الأشعري (5021) | 8 | yes | – | – | عمرو بن الحارث الأنصاري 3 (38%) |
-| أسامة بن زيد الكلبي (532) | 7 | no | علي بن ثابت الجزري | 7 (100%) | أبو سلمة بن عبد الرحمن الزهري 7 (100%) |
+| واثلة بن الأسقع الليثي (8115) | 9 | yes | – | – | عبد الواحد بن عبد الله النصري 6 (67%) |
+| يعلى بن مرة الثقفي (8551) | 8 | no | الصباح بن محارب التيمي | 8 (100%) | الصباح بن محارب التيمي 8 (100%) |
+| أوس بن أوس الثقفي (726) | 8 | no | إسماعيل بن عياش العنسي | 8 (100%) | إسماعيل بن عياش العنسي 8 (100%) |
+| عبد الله بن قيس الأشعري (5021) | 8 | yes | – | – | خالد بن نافع الأشعري 3 (38%) |
 | معاذ بن جبل الأنصاري (7547) | 7 | no | سعيد بن الربيع الحرشي | 7 (100%) | عبد الله بن سلمة المرادي 7 (100%) |
-| العرس بن عميرة الكندي (1507) | 6 | yes | – | – | يحيى بن زهدم الغفاري 6 (100%) |
+| أسامة بن زيد الكلبي (532) | 7 | no | علي بن ثابت الجزري | 7 (100%) | أبو سلمة بن عبد الرحمن الزهري 7 (100%) |
 | طارق بن الأشيم الأشجعي (3988) | 6 | no | – | – | خلف بن خليفة الأشجعي 6 (100%) |
 | عمرو بن عبسة السلمي (6158) | 6 | no | يزيد بن أبي مريم الأنصاري | 6 (100%) | عدي بن أرطاة الفزاري 6 (100%) |
 | نبيط بن شريط الأشجعي (7870) | 6 | no | سعد بن طارق الأشجعي | 0 (0%) | إسحاق بن إبراهيم الأشجعي 6 (100%) |
 | جندرة بن خيشنة الكناني (14038) | 6 | no | أيوب بن علي الكناني | 6 (100%) | عزة بنت أبي قرصافة 6 (100%) |
-| عبد الله بن الزبير الأسدي (4697) | 5 | no | مالك بن سعير التميمي | 0 (0%) | جامع بن شداد المحاربي 4 (80%) |
+| العرس بن عميرة الكندي (1507) | 6 | yes | – | – | يحيى بن زهدم الغفاري 6 (100%) |
 | سلمان الفارسي (3476) | 5 | yes | – | – | إسحاق بن إبراهيم السلمي 3 (60%) |
+| عبد الله بن الزبير الأسدي (4697) | 5 | no | مالك بن سعير التميمي | 0 (0%) | جامع بن شداد المحاربي 4 (80%) |
 
 ### The first-written date of each line
 
@@ -384,8 +384,8 @@ The first-written date of each line: the earliest year a book holding one of its
 | عقبة بن عامر الجهني (top of the chain) | 42 | 241 | مسند أحمد بن حنبل |
 | المغيرة بن شعبة الثقفي (top of the chain) | 32 | 235 | مصنف ابن أبي شيبة |
 | عمر بن الخطاب العدوي (top of the chain) | 30 | 241 | مسند أحمد بن حنبل |
-| زيد بن أرقم الأنصاري (top of the chain) | 29 | 235 | مسند ابن أبي شيبة |
 | الحارث بن ربعي السلمي (top of the chain) | 29 | 219 | أحاديث عفان بن مسلم |
+| زيد بن أرقم الأنصاري (top of the chain) | 29 | 235 | مسند ابن أبي شيبة |
 | سعيد بن زيد القرشي (top of the chain) | 27 | 241 | فضائل الصحابة لأحمد بن حنبل |
 | عبد الله بن العباس القرشي (top of the chain) | 26 | 235 | مصنف ابن أبي شيبة |
 | خالد بن عرفطة القضاعي (top of the chain) | 22 | 235 | مسند ابن أبي شيبة |
@@ -441,21 +441,21 @@ The chains decoded for records the corpus left unparsed count here only at posit
 
 | figure | corpus chains through him | his students on them | supplemental chains (settled at him) | his students with them | students they add |
 |---|---|---|---|---|---|
-| علي بن أبي طالب (named) | 102 | 7 | 6 | 10 | يزيد بن شريك التيمي, زر بن حبيش الأسدي, الحسن البصري |
+| علي بن أبي طالب (named) | 102 | 7 | 6 | 10 | يزيد بن شريك التيمي, الحسن البصري, زر بن حبيش الأسدي |
 | الزبير بن العوام (named) | 88 | 3 | 2 | 5 | الحسن البصري, جون بن قتادة التميمي |
-| أنس بن مالك (named) | 259 | 26 | 19 | 32 | ثابت بن أسلم البناني, عباد بن عبد الصمد التميمي, إسحاق بن أبي طلحة الدمياطي, موضع تعليق, شعيب بن الحبحاب الأزدي, الحسن البصري |
+| أنس بن مالك (named) | 259 | 26 | 19 | 32 | ثابت بن أسلم البناني, إسحاق بن أبي طلحة الدمياطي, عباد بن عبد الصمد التميمي, الحسن البصري, شعيب بن الحبحاب الأزدي, موضع تعليق |
 | سلمة بن الأكوع (named) | 46 | 1 | 0 | 1 | – |
 | أبو هريرة (named) | 88 | 14 | 5 | 16 | قيس بن أبي حازم البجلي, مينا مولى ضباعة بنت الزبير |
 | المغيرة بن شعبة (named) | 32 | 2 | 1 | 2 | – |
-| أبو سعيد الخدري (named) | 81 | 9 | 4 | 11 | أبو قتادة السدوسي, حميد بن عبد الرحمن الزهري |
+| أبو سعيد الخدري (named) | 81 | 9 | 4 | 11 | حميد بن عبد الرحمن الزهري, أبو قتادة السدوسي |
 | عثمان بن عفان (named) | 42 | 4 | 3 | 5 | موسى بن طلحة القرشي |
-| عبد الله بن مسعود (named) | 124 | 7 | 16 | 12 | قيس بن السكن الأسدي, عبيد الله بن عبد الله الهذلي, أبو عبيدة بن عبد الله الهذلي, عامر الشعبي, وهب بن ربيعة الكوفي |
+| عبد الله بن مسعود (named) | 124 | 7 | 16 | 12 | عبيد الله بن عبد الله الهذلي, قيس بن السكن الأسدي, عامر الشعبي, أبو عبيدة بن عبد الله الهذلي, وهب بن ربيعة الكوفي |
 | عبد الله بن عمر (named) | 72 | 5 | 3 | 5 | – |
 | أبو قتادة (named) | 29 | 4 | 0 | 4 | – |
 | جابر بن عبد الله (named) | 25 | 6 | 4 | 8 | عقيل بن جابر الأنصاري, سالم بن أبي الجعد الأشجعي |
 | زيد بن أرقم (named) | 29 | 2 | 2 | 2 | – |
 | عبد الله بن عمرو السهمي (top of the chain) | 108 | 8 | 4 | 10 | موسى بن وردان القرشي, سعيد بن المسيب القرشي |
-| علي بن أبي طالب الهاشمي (top of the chain) | 101 | 7 | 6 | 10 | يزيد بن شريك التيمي, زر بن حبيش الأسدي, الحسن البصري |
+| علي بن أبي طالب الهاشمي (top of the chain) | 101 | 7 | 6 | 10 | يزيد بن شريك التيمي, الحسن البصري, زر بن حبيش الأسدي |
 
 69 supplemental chains join the case in all.
 
@@ -470,7 +470,7 @@ The chains decoded for records the corpus left unparsed count here only at posit
   weak and broken chains, and it misses companions whose versions survive only in books outside the corpus. So the
   numbers can be set side by side but do not measure the same thing.
 - **Where the chains converge.** For 31 of the 46 companions with
-  five chains or more, the companion is himself the common link of his report: two or more of his students carry it
+  five chains or more, the companion is himself the first split of his report: two or more of his students carry it
   on lines that do not meet below him. For the rest, his chains meet at a narrator below him. Salama b. al-Akwaʿ's
   meet at Yazīd b. Abī ʿUbayd, and Abū ʿUbayda b. al-Jarrāḥ's at Maysara b. Masrūq. The network does not ask whether
   a companion's lines are sound. It asks whether they are separate.
@@ -483,7 +483,8 @@ The chains decoded for records the corpus left unparsed count here only at posit
 - **A verdict.** The case sets the classical claim of mass transmission beside the network's count of separate
   lines. It does not judge the report or any companion's version of it.
 - **Juynboll’s reading.** The [catalogue comparison](#catalogue-comparison--whoever-deliberately-lies-about-me)
-  below adds the chapter from *Muslim Tradition*. The *Encyclopedia* still awaits a file.
+  below adds the chapter from *Muslim Tradition*. The *Encyclopedia*'s entries on this saying are not encoded: only
+  the part of that book that can be previewed was read.
 - **The counts' sources.** The classical counts draw on books and oral lists the corpus does not hold. A companion
   missing from our chains is missing from the corpus, not shown to be absent.
 - **The groups.** The report's meaning groups hold other hadiths: group 167 is the farewell sermon, 1081 «حدثوا عن
@@ -496,9 +497,9 @@ The chains decoded for records the corpus left unparsed count here only at posit
 
 Of 1210 candidate versions, 738 carry the selected report. Their 1007 distinct chains give **شعبة بن الحجاج العتكي (r3795)** as the leading branching narrator (137 chains). The unfiltered pool gives شعبة بن الحجاج العتكي (r3795).
 
-By our rule these chains have 37 common links, among them **البراء بن عازب الأنصاري (r1157)**, **الحارث بن ربعي السلمي (r1190)**, **الزبير بن العوام الأسدي (r1427)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 11 common links, among them **أبو سعيد الخدري (r3260)**, **سعيد بن عبيد الطائي (r3367)**, **سهل بن أبي سهل الرازي (r3666)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have 11 common links, among them **أبو سعيد الخدري (r3260)**, **سعيد بن عبيد الطائي (r3367)**, **سهل بن أبي سهل الرازي (r3666)**. By this project’s looser measure they have 37 first splits, among them **البراء بن عازب الأنصاري (r1157)**, **الحارث بن ربعي السلمي (r1190)**, **الزبير بن العوام الأسدي (r1427)** ([both rules](../common_link_rules.md)).
 
-Filtering removes 62 distinct chains (dates 61, critic 0, borrowed 1, overlaps counted once). The remaining 945 give **شعبة بن الحجاج العتكي (r3795)**.
+Filtering removes 102 distinct chains (dates 61, critic 41, borrowed 1, overlaps counted once). The remaining 905 give **شعبة بن الحجاج العتكي (r3795)**.
 
 Within the Six Books, 17 chains give شريك بن عبد الله القاضي (r3792). The wider search adds 990 chains from other books.
 

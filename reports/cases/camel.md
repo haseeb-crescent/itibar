@@ -2,7 +2,7 @@
 
 Of 253 candidate versions, 25 carry the selected report. Their 29 distinct chains give **زكريا بن أبي زائدة الوادعي (r3010)** as the leading branching narrator (17 chains). The unfiltered pool gives عامر الشعبي (r4099).
 
-By our rule the common link of these chains is **جابر بن عبد الله الأنصاري (r2069)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 2 common links: **زكريا بن أبي زائدة الوادعي (r3010)**, **عبد الوهاب بن عبد المجيد الثقفي (r5280)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have 2 common links: **زكريا بن أبي زائدة الوادعي (r3010)**, **عبد الوهاب بن عبد المجيد الثقفي (r5280)**. By this project’s looser measure they have one first split, **جابر بن عبد الله الأنصاري (r2069)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 1 distinct chains (dates 1, critic 0, borrowed 0, overlaps counted once). The remaining 28 give **زكريا بن أبي زائدة الوادعي (r3010)**.
 

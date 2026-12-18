@@ -2,7 +2,7 @@
 
 Of 70 candidate versions, 20 carry the selected report. Their 21 distinct chains give **عبد الله بن عون المزني (r4997)** as the leading branching narrator (9 chains). The unfiltered pool gives ثابت بن أسلم البناني (r2009).
 
-By our rule the common link of these chains is **أنس بن مالك الأنصاري (r720)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have one first split, **أنس بن مالك الأنصاري (r720)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 1 distinct chains (dates 1, critic 0, borrowed 0, overlaps counted once). The remaining 20 give **عبد الله بن عون المزني (r4997)**.
 

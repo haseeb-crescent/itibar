@@ -2,7 +2,7 @@
 
 Of 181 candidate versions, 64 carry the selected report. Their 73 distinct chains give **حميد بن أبي حميد الطويل (r2531)** as the leading branching narrator (39 chains). The unfiltered pool gives حميد بن أبي حميد الطويل (r2531).
 
-By our rule these chains have 3 common links: **سعيد بن المسيب القرشي (r3299)**, **عبد الله بن ذكوان القرشي (r4798)**, **أنس بن مالك الأنصاري (r720)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 2 common links: **حميد بن أبي حميد الطويل (r2531)**, **مالك بن أنس الأصبحي (r6659)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have 2 common links: **حميد بن أبي حميد الطويل (r2531)**, **مالك بن أنس الأصبحي (r6659)**. By this project’s looser measure they have 3 first splits: **سعيد بن المسيب القرشي (r3299)**, **عبد الله بن ذكوان القرشي (r4798)**, **أنس بن مالك الأنصاري (r720)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 2 distinct chains (dates 0, critic 0, borrowed 2, overlaps counted once). The remaining 71 give **حميد بن أبي حميد الطويل (r2531)**.
 

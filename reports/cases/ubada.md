@@ -2,7 +2,7 @@
 
 Of 142 candidate versions, 100 carry the selected report. Their 123 distinct chains give **الحسن البصري (r1239)** as the leading branching narrator (117 chains). The unfiltered pool gives الحسن البصري (r1239).
 
-By our rule the common link of these chains is **عبادة بن الصامت الأنصاري (r4153)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **عبادة بن الصامت الأنصاري (r4153)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **عبادة بن الصامت الأنصاري (r4153)**. By this project’s looser measure they have one first split, **عبادة بن الصامت الأنصاري (r4153)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 5 distinct chains (dates 2, critic 3, borrowed 0, overlaps counted once). The remaining 118 give **الحسن البصري (r1239)**.
 

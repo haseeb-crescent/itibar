@@ -2,7 +2,7 @@
 
 Of 234 candidate versions, 23 carry the selected report. Their 31 distinct chains give **لاحق بن حميد السدوسي (r6629)** as the leading branching narrator (23 chains). The unfiltered pool gives محمد بن مسلم القرشي (r7270).
 
-By our rule these chains have 3 common links: **بريدة بن الحصيب الأسلمي (r1841)**, **عبد الله بن بريدة الأسلمي (r4740)**, **لاحق بن حميد السدوسي (r6629)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have 3 first splits: **بريدة بن الحصيب الأسلمي (r1841)**, **عبد الله بن بريدة الأسلمي (r4740)**, **لاحق بن حميد السدوسي (r6629)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 2 distinct chains (dates 2, critic 0, borrowed 0, overlaps counted once). The remaining 29 give **لاحق بن حميد السدوسي (r6629)**.
 

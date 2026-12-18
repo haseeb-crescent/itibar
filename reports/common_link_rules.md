@@ -3,51 +3,54 @@
 ## In plain words
 
 A hadith comes down through chains of narrators. Draw all its chains together and they usually run through a few men at
-the top and then spread out. The narrator where they begin to spread is called the **common link**. Where he sits
-matters, because scholars read history from him. G. H. A. Juynboll held that the common link is the man who put the
-saying into circulation. Harald Motzki held that he is the first great collector of something older.
+the top and then spread out. Where they spread matters, because scholars read history from the narrator who stands
+there. G. H. A. Juynboll held that he is the man who put the saying into circulation. Harald Motzki held that he is the
+first great collector of something older. But where exactly do the chains "spread"? This report compares two answers.
 
-**The two rules.**
+**The two names.**
 
-- **Ours** asks for little. The common link is the earliest narrator with two branches below him that each reach a book
-  or branch again.
-- **Juynboll's** asks for much more. The common link is the earliest narrator with at least **three** students who each
-  passed the saying to at least **two** of their own. He set aside a thin line (one student, then one pupil, then one
-  book), because he thought such lines were often added later.
+- **The common link** is Juynboll's. It is the earliest narrator with at least **three** students who each passed the
+  saying to at least **two** of their own. He set aside a thin line (one student, then one pupil, then one book),
+  because he thought such lines were often added later.
+- **The first split** is this project's own measure, and it asks for much less. It is the earliest narrator at whom the
+  chains divide into two lines that both carry on into the books. So a single late or mistaken chain can move it.
 
-**Why this report exists.** This project used its own rule and at times credited the results to him. With every book, the
-common link is a companion of the Prophet in 51% of cases *by our rule*. By his it is
-19%, or 17% on the books he worked from. So it is
-wrong to say that on Juynboll's method half of the common links are companions.
+**Why this report exists.** The project first called its own measure the common link, and at times credited the results
+to Juynboll. With every book, the first split is a companion of the Prophet in 51% of
+cases. The common link is a companion in 19% of cases, and in
+17% on the books he worked from. So it is wrong to say that on Juynboll's method half
+of the common links are companions.
 
-**What changes under his rule.**
+**Where the two differ.**
 
-- **Fewer common links, and later ones.** 19% of the themes have one, against
-  58%. Their median death year is 141 AH, against
-  88. Where his rule finds one, it is the same man or men as ours in 439 of 3,896
-  themes. In 994 more the two rules share some of their common links. In the other 2,463 they
-  share none, and his are lower down.
-- **Chains that go around the common link look different.** Juynboll called them dives. By our rule they are
-  0.5% of all routes. Most have a distrusted
-  narrator, and they are no later than the other chains. By his rule they are
-  8.8%. Most do *not* have a distrusted narrator,
-  and they are recorded about 27 years later. He expected dives to be late, and only his rule
-  shows it. On his own nine books there is no clear difference.
-- **Law.** He and Joseph Schacht expected legal sayings to spread later than others. By our rule there is no difference.
-  By his, legal sayings have a common link from the second century or later somewhat *less* often than the rest.
+- **Common links are fewer, and later.** 19% of the themes have one;
+  58% have a first split. The median death year of the common links is
+  141 AH, and of the first splits 88. Of the 3,896 themes with a common
+  link, it is the same man or men as the first split in 439. In 994 more the two share some of their
+  narrators. In the other 2,463 they share none, and the common link is lower down.
+- **Chains that go around him look different.** Juynboll called them dives.
+  0.5% of all routes go around the first split. Most
+  of these have a distrusted narrator, and they are no later than the other chains.
+  8.8% go around the common link. Most of these do
+  *not* have a distrusted narrator, and they are recorded about 27 years later. He expected
+  dives to be late, and only the common link shows it. On his own nine books there is no clear difference.
+- **Law.** He and Joseph Schacht expected legal sayings to spread later than others. By first splits there is no clear
+  difference. By common links it goes the other way: those of legal sayings fall in the second century or later somewhat
+  *less* often than the rest.
 - **The critics.** When a medieval critic faults a report, he names the man at whom its chains divide. In the half of the
-  disputes tested here, that man is the common link 21% of the time by his rule and 8% by
-  ours.
+  disputes tested here, that man is the common link 21% of the time, and the first split
+  8%.
 
-**What does not change.**
+**Where they agree.**
 
-- Under both rules, about nine in ten later chains join the older ones at the common link or below him, or copy an older
-  book. Few go above him.
-- Under both, new meaning enters a saying at the common link about *half* as often as at the narrators below him. If he
-  had shaped the saying, as Juynboll held, we would expect more there, not less.
-- Under neither are the common links of legal sayings more often men of Iraq.
+- About nine in ten later chains join the older ones at the common link or below him, or copy an older book. Few go
+  above him. The same holds for the first split.
+- New meaning enters a saying at the common link about *half* as often as at the narrators below him, and the same holds
+  for the first split. If he had shaped the saying, as Juynboll held, we would expect more there, not less.
+- Neither measure finds men of Iraq more often in legal sayings than in the rest.
 
-**One warning.** We checked our version of his rule against 32 judgments that he printed himself. It did not name his men more often than our rule did. We looked for the cause before reading
+**One warning.** We checked our version of his rule against 32 judgments that he printed himself. The
+common link did not match the men he named more often than the first split did. We looked for the cause before reading
 anything else: he often called a man a common link who does not meet the line he had stated. [The check](#3-the-check-on-his-own-cases)
 gives the details. These results follow the rule as he wrote it down, not his judgment in each case.
 
@@ -63,6 +66,9 @@ a compiler who heard it from him. A compiler's own book is not his student.
 | his, stricter (`juynboll_strict`) | the same, with three students who each have three | robustness; Motzki and others report his rule this way |
 
 "Uppermost" means that no other narrator who qualifies stands above him.
+
+**How the names are used from here on.** The sections below follow the tests as they were registered, so they speak of
+*our* common link and *his*. Ours is the first split of the plain words above; his is the common link.
 
 **Where his numbers come from.** The introduction to his *Encyclopedia of Canonical Ḥadīth* (Brill, 2007) defines a
 partial common link as a pupil who "has himself two or more pupils" (p. xx). It says that one cannot be sure of a common
@@ -113,6 +119,7 @@ Seven of the eleven had a link that the continuity rule calls impossible: the si
 father's name, and the database left him out. That made al-Taymī hear from ʿUmar, who had died before he was born.
 
 All eight are corrected in the open, with the evidence ([chain_corrections.yaml](../config/chain_corrections.yaml), D269).
+They are the only chains corrected anywhere: the same kinds of error in other themes stay as the source has them.
 The source data is not touched.
 
 **Why ours says ʿAlqama.** Our rule needs only a second branch, and one chain is enough to make one. Three routes each lift
@@ -289,7 +296,7 @@ One level down, for single sayings, with the copying of books cut out:
 
 | rule | books | sayings with a common link | companions' reports of a saying |
 | --- | --- | --- | --- |
-| ours | all | 42.2% (18,238 of 43,243); companions 46.4% (11,451 of 24,653) | 33.7% (25,649 of 76,091); companions 43.8% (11,196 of 25,572) |
+| ours | all | 42.2% (18,238 of 43,243); companions 46.4% (11,450 of 24,653) | 33.7% (25,649 of 76,091); companions 43.8% (11,195 of 25,572) |
 | **his** | all | 10.9% (4,692 of 43,243); companions 13.7% (801 of 5,860) | 6.9% (5,238 of 76,091); companions 11.0% (609 of 5,520) |
 | his | his | 3.8% (467 of 12,155); companions 12.0% (61 of 510) | 2.2% (392 of 17,618); companions 12.4% (50 of 402) |
 

@@ -2,7 +2,7 @@
 
 Of 83 candidate versions, 77 carry the selected report. Their 112 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (48 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
-By our rule these chains have 2 common links: **محمد بن يونس الكديمي (r31106)**, **سفيان بن عبد الله الثقفي (r3439)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 3 common links: **شعبة بن الحجاج العتكي (r3795)**, **هشام بن عروة الأسدي (r8055)**, **إبراهيم بن سعد الزهري (r823)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have 3 common links: **شعبة بن الحجاج العتكي (r3795)**, **هشام بن عروة الأسدي (r8055)**, **إبراهيم بن سعد الزهري (r823)**. By this project’s looser measure they have 2 first splits: **محمد بن يونس الكديمي (r31106)**, **سفيان بن عبد الله الثقفي (r3439)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 30 distinct chains (dates 2, critic 28, borrowed 0, overlaps counted once). The remaining 82 give **عروة بن الزبير الأسدي (r5594)**. Removing critic rejections alone moves the lead from محمد بن شهاب الزهري (r7272) to عروة بن الزبير الأسدي (r5594).
 

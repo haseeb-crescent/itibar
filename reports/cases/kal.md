@@ -2,7 +2,7 @@
 
 Of 63 candidate versions, 48 carry the selected report. Their 57 distinct chains give **قتادة بن دعامة السدوسي (r6458)** as the leading branching narrator (26 chains). The unfiltered pool gives قتادة بن دعامة السدوسي (r6458).
 
-By our rule these chains have 2 common links: **عمر بن الخطاب العدوي (r5913)**, **أبو إسحاق السبيعي (r6155)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have 2 first splits: **عمر بن الخطاب العدوي (r5913)**, **أبو إسحاق السبيعي (r6155)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 9 distinct chains (dates 2, critic 7, borrowed 0, overlaps counted once). The remaining 48 give **قتادة بن دعامة السدوسي (r6458)**.
 

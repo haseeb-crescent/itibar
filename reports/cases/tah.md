@@ -2,7 +2,7 @@
 
 Of 644 candidate versions, 353 carry the selected report. Their 640 distinct chains give **شقيق بن سلمة الأسدي (r3825)** as the leading branching narrator (302 chains). The unfiltered pool gives شقيق بن سلمة الأسدي (r3825).
 
-By our rule these chains have 6 common links, among them **بشر بن عبيد الدراسي (r12823)**, **القاسم بن محمد التيمي (r1598)**, **عبد الله بن الزبير الأسدي (r4697)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 2 common links: **عبد الله بن مسعود (r5079)**, **أيمن بن نابل الحبشي (r743)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have 2 common links: **عبد الله بن مسعود (r5079)**, **أيمن بن نابل الحبشي (r743)**. By this project’s looser measure they have 6 first splits, among them **بشر بن عبيد الدراسي (r12823)**, **القاسم بن محمد التيمي (r1598)**, **عبد الله بن الزبير الأسدي (r4697)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 63 distinct chains (dates 11, critic 55, borrowed 0, overlaps counted once). The remaining 577 give **شقيق بن سلمة الأسدي (r3825)**.
 

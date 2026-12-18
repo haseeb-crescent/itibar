@@ -2,7 +2,7 @@
 
 Of 74 candidate versions, 53 carry the selected report. Their 68 distinct chains give **محمد بن عجلان القرشي (r7172)** as the leading branching narrator (18 chains). The unfiltered pool gives محمد بن أبي ذئب العامري (r7063).
 
-By our rule these chains have 3 common links: **أبو سعيد الخدري (r3260)**, **أبو هريرة الدوسي (r4396)**, **أنس بن مالك الأنصاري (r720)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **أبو هريرة الدوسي (r4396)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **أبو هريرة الدوسي (r4396)**. By this project’s looser measure they have 3 first splits: **أبو سعيد الخدري (r3260)**, **أبو هريرة الدوسي (r4396)**, **أنس بن مالك الأنصاري (r720)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 6 distinct chains (dates 2, critic 4, borrowed 0, overlaps counted once). The remaining 62 give **محمد بن عجلان القرشي (r7172)**.
 

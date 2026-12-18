@@ -2,7 +2,7 @@
 
 Of 735 candidate versions, 10 carry the selected report. Their 19 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (19 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
-By our rule the common link of these chains is **معمر بن أبي عمرو الأزدي (r7633)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have one first split, **معمر بن أبي عمرو الأزدي (r7633)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 0 distinct chains (dates 0, critic 0, borrowed 0, overlaps counted once). The remaining 19 give **محمد بن شهاب الزهري (r7272)**.
 

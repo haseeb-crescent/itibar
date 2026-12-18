@@ -2,7 +2,7 @@
 
 Of 36 candidate versions, 26 carry the selected report. Their 40 distinct chains give **عبد الرزاق بن همام الحميري (r4533)** as the leading branching narrator (15 chains). The unfiltered pool gives عوف بن أبي جميلة الأعرابي (r6256).
 
-By our rule the common link of these chains is **أبو هريرة الدوسي (r4396)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have one first split, **أبو هريرة الدوسي (r4396)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 4 distinct chains (dates 1, critic 3, borrowed 0, overlaps counted once). The remaining 36 give **عبد الرزاق بن همام الحميري (r4533)**.
 

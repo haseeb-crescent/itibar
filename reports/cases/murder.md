@@ -2,7 +2,7 @@
 
 Of 43 candidate versions, 24 carry the selected report. Their 29 distinct chains give **أبو إسحاق السبيعي (r6155)** as the leading branching narrator (18 chains). The unfiltered pool gives أبو إسحاق السبيعي (r6155).
 
-By our rule the common link of these chains is **أبو إسحاق السبيعي (r6155)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have one first split, **أبو إسحاق السبيعي (r6155)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 2 distinct chains (dates 1, critic 0, borrowed 1, overlaps counted once). The remaining 27 give **أبو إسحاق السبيعي (r6155)**.
 

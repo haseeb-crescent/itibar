@@ -2,7 +2,7 @@
 
 Of 187 candidate versions, 52 carry the selected report. Their 75 distinct chains give **هشام بن عروة الأسدي (r8055)** as the leading branching narrator (56 chains). The unfiltered pool gives محمد بن مسلم القرشي (r7270).
 
-By our rule these chains have 2 common links: **أبو هريرة الدوسي (r4396)**, **عروة بن الزبير الأسدي (r5594)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 2 common links: **محمد بن عمرو الليثي (r7225)**, **هشام بن عروة الأسدي (r8055)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have 2 common links: **محمد بن عمرو الليثي (r7225)**, **هشام بن عروة الأسدي (r8055)**. By this project’s looser measure they have 2 first splits: **أبو هريرة الدوسي (r4396)**, **عروة بن الزبير الأسدي (r5594)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 53 distinct chains (dates 7, critic 50, borrowed 0, overlaps counted once). The remaining 22 give **أبو سلمة بن عبد الرحمن الزهري (r4903)**. Removing critic rejections alone moves the lead from هشام بن عروة الأسدي (r8055) to أبو سلمة بن عبد الرحمن الزهري (r4903).
 

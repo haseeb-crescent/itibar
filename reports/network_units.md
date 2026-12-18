@@ -4,7 +4,7 @@
 
 ## 1. In plain words
 
-We set aside a chain if the recorded dates leave no year for a hearing from age five and al-Mizzī does not list the assigned pair. A class gap alone never removes a chain. The dates screen flags 24,089 links in 22,859 chains. Counting all narrators, clusters lose 2.4% of their independent lines and named reports lose 2.7%. Section 6 compares the rule fixed before the run.
+We set aside a chain if the recorded dates leave no year for a hearing from age five and al-Mizzī does not list the assigned pair. A class gap alone never removes a chain. The dates screen flags 24,081 links in 22,851 chains. Counting all narrators, clusters lose 2.4% of their independent lines and named reports lose 2.7%. Section 6 compares the rule fixed before the run.
 
 Group 167 puts the Farewell Sermon beside «من كذب علي متعمدا» (“Whoever lies about me deliberately”). When the network reads the whole group, it sees 458 dated chains, 37 companions on connected dated chains and κ = 27. The text layer places 340 versions in 9 clusters. The largest holds 86.5%. Below are the largest clusters and their own routes. 8 versions in the largest cluster contain the phrase «من كذب علي» itself. When the worked case's wording and reference rules select its own versions within group 167, 12 parsed chains remain in that cluster. A long sermon can incorporate another saying, so even the cluster can mix their chains.
 
@@ -94,40 +94,40 @@ These are sums across units. Splitting a group can increase a sum by counting sh
 | G | above_matruk | 1,954 | 12,342 | 22,792 | 29,969 | 30,121 |
 | G | saduq_up | 1,462 | 8,449 | 13,278 | 16,483 | 16,486 |
 | G | thiqa_up | 1,256 | 6,722 | 9,930 | 12,147 | 12,130 |
-| K | all | 2,798 | 20,368 | 42,545 | 60,187 | 60,868 |
-| K | above_matruk | 2,458 | 18,122 | 34,858 | 46,638 | 47,091 |
+| K | all | 2,798 | 20,368 | 42,545 | 60,186 | 60,867 |
+| K | above_matruk | 2,458 | 18,122 | 34,858 | 46,637 | 47,090 |
 | K | saduq_up | 1,791 | 11,998 | 18,839 | 23,190 | 23,365 |
 | K | thiqa_up | 1,524 | 9,268 | 13,370 | 15,922 | 16,064 |
 | C | all | 2,533 | 18,793 | 38,151 | 53,905 | 54,323 |
 | C | above_matruk | 2,230 | 16,891 | 32,053 | 43,187 | 43,404 |
 | C | saduq_up | 1,649 | 11,493 | 18,604 | 23,280 | 23,303 |
 | C | thiqa_up | 1,412 | 8,985 | 13,527 | 16,367 | 16,361 |
-| R | all | 2,930 | 24,211 | 51,410 | 73,682 | 74,344 |
-| R | above_matruk | 2,572 | 21,685 | 42,743 | 58,059 | 58,519 |
+| R | all | 2,930 | 24,211 | 51,410 | 73,681 | 74,343 |
+| R | above_matruk | 2,572 | 21,685 | 42,743 | 58,058 | 58,518 |
 | R | saduq_up | 1,871 | 14,450 | 23,553 | 29,287 | 29,492 |
 | R | thiqa_up | 1,598 | 11,133 | 16,583 | 19,739 | 19,891 |
 
 | Unit | k | Units with common link | Common links | Other partial common links |
 | --- | --- | --- | --- | --- |
-| G | 2 | 11,093 | 19,878 | 100,361 |
-| G | 3 | 6,856 | 11,498 | 37,316 |
-| K | 2 | 20,707 | 20,716 | 81,896 |
-| K | 3 | 11,404 | 11,692 | 26,227 |
-| C | 2 | 18,238 | 24,739 | 83,987 |
-| C | 3 | 10,049 | 13,083 | 26,304 |
-| R | 2 | 25,486 | 25,491 | 73,583 |
-| R | 3 | 12,667 | 12,969 | 20,873 |
+| G | 2 | 11,093 | 19,878 | 100,359 |
+| G | 3 | 6,856 | 11,498 | 37,315 |
+| K | 2 | 20,707 | 20,716 | 81,894 |
+| K | 3 | 11,404 | 11,692 | 26,226 |
+| C | 2 | 18,238 | 24,739 | 83,985 |
+| C | 3 | 10,049 | 13,083 | 26,303 |
+| R | 2 | 25,486 | 25,491 | 73,581 |
+| R | 3 | 12,667 | 12,969 | 20,872 |
 
 The new branching tables record common and partial links for both k values. `steps.parquet` gives common links by date and threshold. `routes.parquet` gives dated distinct oral routes in units with a common link. The old routes table uses k = 2.
 
 | Unit | k | Through | Dive | Independent |
 | --- | --- | --- | --- | --- |
-| G | 2 | 317,053 | 2,063 | 58,030 |
-| K | 2 | 351,131 | 3,406 | 0 |
-| C | 2 | 314,823 | 3,093 | 40,370 |
-| C | 3 | 261,874 | 13,155 | 42,638 |
-| R | 2 | 333,950 | 4,130 | 0 |
-| R | 3 | 267,718 | 13,153 | 0 |
+| G | 2 | 317,052 | 2,063 | 58,030 |
+| K | 2 | 351,130 | 3,406 | 0 |
+| C | 2 | 314,822 | 3,093 | 40,370 |
+| C | 3 | 261,869 | 13,159 | 42,638 |
+| R | 2 | 333,949 | 4,130 | 0 |
+| R | 3 | 267,713 | 13,157 | 0 |
 
 | Unit | a | b | c | d | e | n | s | u |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -171,10 +171,10 @@ Estimates appear with their 95% intervals. The last column compares the change i
 
 | Component | G | K | C | R | G→C / K→R |
 | --- | --- | --- | --- | --- | --- |
-| P1 Late common links in law, pp | +0.2 [-1.6, +1.9] | +0.8 [-0.9, +2.4] | +0.7 [-0.9, +2.3] | +1.3 [+0.0, +2.7] | within margin / within margin |
-| P2 Iraqi common links in law, pp | -4.7 [-6.9, -2.5] | -4.3 [-6.4, -2.3] | -4.9 [-6.6, -3.1] | -4.2 [-5.8, -2.4] | within margin / within margin |
+| P1 Late common links in law, pp | +0.2 [-1.6, +2.1] | +0.8 [-0.7, +2.5] | +0.7 [-0.7, +2.2] | +1.3 [-0.0, +2.6] | within margin / within margin |
+| P2 Iraqi common links in law, pp | -4.7 [-6.8, -2.6] | -4.3 [-6.3, -2.1] | -4.9 [-6.6, -3.3] | -4.2 [-5.8, -2.4] | within margin / within margin |
 | P3 Common-link movement by 261, pp | +3.6 [+2.6, +4.5] | +6.4 [+5.3, +7.5] | +4.4 [+3.5, +5.3] | +7.0 [+6.0, +8.1] | within margin / within margin |
-| P3 Trusted common-link movement by 261, pp | +1.5 [+0.1, +2.9] | +3.3 [+2.0, +4.7] | +2.9 [+1.6, +4.2] | +4.3 [+3.0, +5.6] | within margin / within margin |
+| P3 Trusted common-link movement by 261, pp | +1.4 [+0.1, +2.9] | +3.3 [+2.0, +4.7] | +2.9 [+1.6, +4.2] | +4.3 [+3.0, +5.6] | within margin / within margin |
 | P4 Independent lines by 261, everyone | 0.87 [0.86, 0.88] | 0.95 [0.95, 0.96] | 0.91 [0.90, 0.91] | 0.96 [0.96, 0.97] | within margin / within margin |
 | P4 Lines by 261, same generations | 0.88 [0.87, 0.89] | 0.95 [0.95, 0.96] | 0.91 [0.90, 0.91] | 0.96 [0.96, 0.97] | within margin / within margin |
 | P4 Trusted independent lines by 261 | 1.06 [1.05, 1.08] | 1.10 [1.09, 1.11] | 1.08 [1.07, 1.09] | 1.11 [1.10, 1.12] | within margin / within margin |
@@ -206,7 +206,7 @@ Estimates appear with their 95% intervals. The last column compares the change i
 
 The dates screen asks whether the teacher could have been alive in any year from the student's fifth birthday through death. Both lifetimes use AH years. Unknown bounds stay open. We skip placeholders, self-links and records with reversed dates. This is a floor. Only recorded years on both sides can rule out a hearing. Some lives overlap only before the student turns five.
 
-Of 24,801 date conflicts, al-Mizzī lists the assigned teacher and student in 712 occurrences. We clear those pairs at the existing high-confidence identity threshold. A missing citation can mean we could not check the names. The rule fixed before the run counted either a date conflict or a class gap, even for listed pairs. [Decisions D227 and D229](../DECISIONS.md).
+Of 24,793 date conflicts, al-Mizzī lists the assigned teacher and student in 712 occurrences. We clear those pairs at the existing high-confidence identity threshold. A missing citation can mean we could not check the names. The rule fixed before the run counted either a date conflict or a class gap, even for listed pairs. [Decisions D227 and D229](../DECISIONS.md).
 
 ### Class gaps for description
 
@@ -214,7 +214,7 @@ A gap of four or more Taqrīb classes cannot rule out a meeting because Ibn Ḥa
 
 | Student minus teacher | Occurrences | Listed by al-Mizzī | Also a date conflict |
 | --- | --- | --- | --- |
-| At least four classes | 285,803 | 79,950 | 12,401 |
+| At least four classes | 285,795 | 79,950 | 12,393 |
 
 | Endpoint | Written form | Assigned ID | Class-gap occurrences |
 | --- | --- | --- | --- |
@@ -233,25 +233,25 @@ Each cell gives occurrences / distinct chains. A chain can appear in both positi
 
 | Books | Compiler’s end (0) | Inside the oral chain (1+) | Either |
 | --- | --- | --- | --- |
-| All books | 7,952 / 7,952 | 16,137 / 15,583 | 24,089 / 22,859 |
-| Histories, biographies and late muʿjams or teachers’ registers | 5,081 / 5,081 | 6,871 / 6,618 | 11,952 / 11,212 |
-| Core (remaining books) | 2,871 / 2,871 | 9,266 / 8,965 | 12,137 / 11,647 |
-| All genres, compiler died after 400 AH | 6,272 / 6,272 | 14,016 / 13,493 | 20,288 / 19,107 |
+| All books | 7,952 / 7,952 | 16,129 / 15,575 | 24,081 / 22,851 |
+| Histories, biographies and late muʿjams or teachers’ registers | 5,081 / 5,081 | 6,865 / 6,612 | 11,946 / 11,206 |
+| Core (remaining books) | 2,871 / 2,871 | 9,264 / 8,963 | 12,135 / 11,645 |
+| All genres, compiler died after 400 AH | 6,272 / 6,272 | 14,008 / 13,485 | 20,280 / 19,099 |
 | All genres, through 400 AH | 1,680 / 1,680 | 2,121 / 2,090 | 3,801 / 3,752 |
 
 An early namesake assigned to a late compiler’s teacher can break the first link, but dates alone cannot establish that error. Most flags sit inside the chain, often still close to the book (9,448 at positions 1 and 2), so even the core oral count includes later transmission.
 
 ### Dates screen
 
-This rule flags 24,089 adjacent link occurrences in 22,859 parsed chains, including parsed records outside meaning groups. Position 0 is the book end. The written forms come from stable source offsets. A missing form is kept as missing, including the usual compiler position.
+This rule flags 24,081 adjacent link occurrences in 22,851 parsed chains, including parsed records outside meaning groups. Position 0 is the book end. The written forms come from stable source offsets. A missing form is kept as missing, including the usual compiler position.
 
 | Rule | Occurrences | Distinct chains | Assigned pair listed | Listed alternative |
 | --- | --- | --- | --- | --- |
 | Class gap alone | 0 | 0 | 0 | 0 |
 | Dates only | 11,699 | 11,331 | 0 | 484 |
-| Both | 12,390 | 12,045 | 0 | 337 |
+| Both | 12,382 | 12,037 | 0 | 337 |
 
-Both assigned IDs have a uniquely high-confidence al-Mizzī entry for 2,238 occurrences. A homonym candidate below shares the normalized written form, keeps the other endpoint fixed and has a positive list citation. The candidate can remain unresolved on the corpus side. Missing evidence can reflect coverage or an unresolved dictionary mention.
+Both assigned IDs have a uniquely high-confidence al-Mizzī entry for 2,232 occurrences. A homonym candidate below shares the normalized written form, keeps the other endpoint fixed and has a positive list citation. The candidate can remain unresolved on the corpus side. Missing evidence can reflect coverage or an unresolved dictionary mention.
 
 #### Most flagged books
 
@@ -267,7 +267,7 @@ Both assigned IDs have a uniquely high-confidence al-Mizzī entry for 2,238 occu
 | شعب الإيمان  للبيهقي | 577 | 577 | 0 |
 | نظم الآلي بالمائة العوالي | 543 | 543 | 0 |
 | دلائل النبوة للبيهقي | 468 | 468 | 0 |
-| معجم الشيوخ لتاج الدين السبكي | 367 | 367 | 0 |
+| معجم الشيوخ لتاج الدين السبكي | 361 | 361 | 0 |
 | المستدرك على الصحيحين | 352 | 352 | 0 |
 
 #### Position in the chain
@@ -282,9 +282,9 @@ Both assigned IDs have a uniquely high-confidence al-Mizzī entry for 2,238 occu
 | 5 | 1,027 | 1,027 |
 | 6 | 688 | 688 |
 | 7 | 532 | 532 |
-| 8 | 258 | 258 |
+| 8 | 252 | 252 |
 | 9 | 159 | 159 |
-| 10 | 89 | 89 |
+| 10 | 87 | 87 |
 | 11 | 15 | 15 |
 | 12 | 3 | 3 |
 | 13 | 3 | 3 |
@@ -327,15 +327,15 @@ All positions, books, names and ordered pairs are counted in `tightened_flags_by
 
 ### Rule fixed before the run
 
-This rule flags 298,203 adjacent link occurrences in 250,245 parsed chains, including parsed records outside meaning groups. Position 0 is the book end. The written forms come from stable source offsets. A missing form is kept as missing, including the usual compiler position.
+This rule flags 298,195 adjacent link occurrences in 250,243 parsed chains, including parsed records outside meaning groups. Position 0 is the book end. The written forms come from stable source offsets. A missing form is kept as missing, including the usual compiler position.
 
 | Rule | Occurrences | Distinct chains | Assigned pair listed | Listed alternative |
 | --- | --- | --- | --- | --- |
 | Class gap alone | 273,402 | 237,567 | 79,939 | 55,463 |
 | Dates only | 12,400 | 12,022 | 701 | 515 |
-| Both | 12,401 | 12,056 | 11 | 339 |
+| Both | 12,393 | 12,048 | 11 | 339 |
 
-Both assigned IDs have a uniquely high-confidence al-Mizzī entry for 109,512 occurrences. A homonym candidate below shares the normalized written form, keeps the other endpoint fixed and has a positive list citation. The candidate can remain unresolved on the corpus side. Missing evidence can reflect coverage or an unresolved dictionary mention.
+Both assigned IDs have a uniquely high-confidence al-Mizzī entry for 109,506 occurrences. A homonym candidate below shares the normalized written form, keeps the other endpoint fixed and has a positive list citation. The candidate can remain unresolved on the corpus side. Missing evidence can reflect coverage or an unresolved dictionary mention.
 
 #### Most flagged books
 
@@ -366,9 +366,9 @@ Both assigned IDs have a uniquely high-confidence al-Mizzī entry for 109,512 oc
 | 5 | 35,459 | 1,148 |
 | 6 | 23,039 | 810 |
 | 7 | 16,241 | 617 |
-| 8 | 7,463 | 314 |
+| 8 | 7,457 | 308 |
 | 9 | 2,739 | 191 |
-| 10 | 900 | 99 |
+| 10 | 898 | 97 |
 | 11 | 273 | 15 |
 | 12 | 96 | 3 |
 | 13 | 83 | 3 |
@@ -422,8 +422,8 @@ Each screen starts with the face-value unit. The chronology screens set aside wh
 | C | above_matruk | 43,187 | 28,494 | 42,193 | 34.0% / 2.3% |
 | C | saduq_up | 23,280 | 15,762 | 22,705 | 32.3% / 2.5% |
 | C | thiqa_up | 16,367 | 11,097 | 15,951 | 32.2% / 2.5% |
-| R | all | 73,682 | 45,721 | 71,669 | 37.9% / 2.7% |
-| R | above_matruk | 58,059 | 36,767 | 56,544 | 36.7% / 2.6% |
+| R | all | 73,681 | 45,721 | 71,669 | 37.9% / 2.7% |
+| R | above_matruk | 58,058 | 36,767 | 56,544 | 36.7% / 2.6% |
 | R | saduq_up | 29,287 | 19,279 | 28,468 | 34.2% / 2.8% |
 | R | thiqa_up | 19,739 | 13,106 | 19,194 | 33.6% / 2.8% |
 
@@ -434,21 +434,21 @@ With dates alone, the common links change in 2.7% of clusters and 2.0% of named 
 | Unit | k | Removal | Units with removals | Link sets changed (% of all units) | Lost | Gained | Downstream | Upstream | Other |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C | 2 | borrowed | 200 | 1 (0.0%) | 0 | 0 | 0 | 0 | 1 |
-| C | 2 | chronology | 8,464 | 1,177 (2.7%) | 500 | 2 | 438 | 3 | 234 |
-| C | 2 | combined | 9,163 | 1,805 (4.2%) | 736 | 2 | 638 | 3 | 426 |
-| C | 2 | critic | 1,672 | 674 (1.6%) | 229 | 0 | 223 | 1 | 221 |
+| C | 2 | chronology | 8,464 | 1,176 (2.7%) | 500 | 2 | 437 | 3 | 234 |
+| C | 2 | combined | 9,165 | 1,806 (4.2%) | 737 | 2 | 637 | 3 | 427 |
+| C | 2 | critic | 1,683 | 678 (1.6%) | 230 | 0 | 224 | 1 | 223 |
 | C | 3 | borrowed | 945 | 25 (0.1%) | 15 | 0 | 5 | 0 | 5 |
-| C | 3 | chronology | 8,464 | 747 (1.7%) | 358 | 3 | 251 | 0 | 135 |
-| C | 3 | combined | 9,402 | 1,266 (2.9%) | 590 | 3 | 395 | 0 | 278 |
-| C | 3 | critic | 1,672 | 522 (1.2%) | 220 | 0 | 149 | 0 | 153 |
+| C | 3 | chronology | 8,464 | 746 (1.7%) | 358 | 3 | 250 | 0 | 135 |
+| C | 3 | combined | 9,404 | 1,269 (2.9%) | 590 | 3 | 394 | 0 | 282 |
+| C | 3 | critic | 1,683 | 525 (1.2%) | 220 | 0 | 149 | 0 | 156 |
 | R | 2 | borrowed | 263 | 0 (0.0%) | 0 | 0 | 0 | 0 | 0 |
-| R | 2 | chronology | 9,639 | 1,231 (2.0%) | 806 | 1 | 421 | 2 | 1 |
-| R | 2 | combined | 11,062 | 2,068 (3.4%) | 1,454 | 1 | 611 | 1 | 1 |
-| R | 2 | critic | 2,091 | 859 (1.4%) | 646 | 0 | 213 | 0 | 0 |
+| R | 2 | chronology | 9,639 | 1,230 (2.0%) | 806 | 1 | 420 | 2 | 1 |
+| R | 2 | combined | 11,063 | 2,068 (3.4%) | 1,456 | 1 | 609 | 1 | 1 |
+| R | 2 | critic | 2,106 | 862 (1.4%) | 648 | 0 | 214 | 0 | 0 |
 | R | 3 | borrowed | 1,040 | 25 (0.0%) | 18 | 0 | 5 | 0 | 2 |
-| R | 3 | chronology | 9,639 | 751 (1.2%) | 487 | 3 | 242 | 0 | 19 |
-| R | 3 | combined | 11,392 | 1,334 (2.2%) | 931 | 3 | 366 | 0 | 34 |
-| R | 3 | critic | 2,091 | 589 (1.0%) | 440 | 0 | 133 | 0 | 16 |
+| R | 3 | chronology | 9,639 | 750 (1.2%) | 487 | 3 | 241 | 0 | 19 |
+| R | 3 | combined | 11,392 | 1,339 (2.2%) | 937 | 3 | 365 | 0 | 34 |
+| R | 3 | critic | 2,106 | 594 (1.0%) | 445 | 0 | 133 | 0 | 16 |
 
 #### Most frequent named transitions
 
@@ -470,39 +470,39 @@ Every unit's old and new common and partial links and removed chain IDs are in `
 
 #### «إنما الأعمال بالنيات»
 
-In c319-100 and its ʿUmar report, the dates screen sets aside 14 chains. At k = 2 the common link moves from ʿUmar to ʿAlqama. Chains 349231 and 349232 skip ʿAlqama and put Muḥammad b. Ibrāhīm al-Taymī (born 45 AH) directly after ʿUmar (died 23). Both still pass through ʿUmar, so the borrowing screen sees no dive around him.
+Eight chains of this saying were corrected before this run (D269). In six (320050–320055) the «يحيى بن سعيد» who hears from Muḥammad b. Ibrāhīm al-Taymī was stored as al-Qaṭṭān, who was born in 120, about when al-Taymī died. Al-Anṣārī is meant, and al-Mizzī lists him and al-Taymī in both directions. The other two (349231 and 349232) had lost ʿAlqama, whom their text names, and so put al-Taymī (born 45) directly after ʿUmar (died 23).
 
-At k = 3 the link moves from Muḥammad b. Ibrāhīm to Yaḥyā b. Saʿīd al-Anṣārī. Chains 320050–320055 assign «يحيى بن سعيد» to al-Qaṭṭān (born 120), a year after al-Taymī died. That reading creates an extra student. Al-Mizzī lists al-Anṣārī and al-Taymī in both directions. Those names remain unresolved in the identity layer, and the lists do not clear al-Qaṭṭān. [Al-Taymī’s entry](https://shamela.ws/book/3722/12815) · [Al-Anṣārī’s entry](https://shamela.ws/book/3722/16897).
+Before the correction these eight chains put the common link at ʿUmar for k = 2 and at al-Taymī for k = 3, and only the dates screen, which set them aside, moved it to ʿAlqama and to al-Anṣārī. The corrected chains give ʿAlqama and al-Anṣārī before any screen. In c319-100 and its ʿUmar report the dates screen now sets aside 6 chains, and no screen moves either link. [Al-Taymī’s entry](https://shamela.ws/book/3722/12815) · [Al-Anṣārī’s entry](https://shamela.ws/book/3722/16897).
 
 [Worked case](cases/innama_al_amal.md)
 
 | Unit | k | Removal | Chain memberships removed | Link sets changed / units |
 | --- | --- | --- | --- | --- |
 | C | 2 | borrowed | 0 | 0 / 4 |
-| C | 2 | chronology | 14 | 1 / 4 |
-| C | 2 | combined | 22 | 1 / 4 |
+| C | 2 | chronology | 6 | 0 / 4 |
+| C | 2 | combined | 14 | 0 / 4 |
 | C | 2 | critic | 8 | 0 / 4 |
-| C | 3 | borrowed | 1 | 0 / 4 |
-| C | 3 | chronology | 14 | 1 / 4 |
-| C | 3 | combined | 23 | 1 / 4 |
+| C | 3 | borrowed | 4 | 0 / 4 |
+| C | 3 | chronology | 6 | 0 / 4 |
+| C | 3 | combined | 17 | 0 / 4 |
 | C | 3 | critic | 8 | 0 / 4 |
 | R | 2 | borrowed | 0 | 0 / 6 |
-| R | 2 | chronology | 14 | 1 / 6 |
-| R | 2 | combined | 22 | 2 / 6 |
+| R | 2 | chronology | 6 | 0 / 6 |
+| R | 2 | combined | 14 | 1 / 6 |
 | R | 2 | critic | 8 | 1 / 6 |
-| R | 3 | borrowed | 1 | 0 / 6 |
-| R | 3 | chronology | 14 | 1 / 6 |
-| R | 3 | combined | 23 | 2 / 6 |
+| R | 3 | borrowed | 4 | 0 / 6 |
+| R | 3 | chronology | 6 | 0 / 6 |
+| R | 3 | combined | 17 | 1 / 6 |
 | R | 3 | critic | 8 | 1 / 6 |
 
 Largest C and named R in the case. κ is after the chronology screen. Brackets count removed chains.
 
 | Unit | k | Chains | κ all | κ trusted | Face value | Chronology | Borrowing | Critic | Combined |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| c319-100 | 2 | 303 | 4 | 2 | عمر بن الخطاب العدوي (r5913) | علقمة بن وقاص العتواري (r5719) [14] | عمر بن الخطاب العدوي (r5913) [0] | عمر بن الخطاب العدوي (r5913) [8] | علقمة بن وقاص العتواري (r5719) [22] |
-| c319-100 | 3 | 303 | 4 | 2 | محمد بن إبراهيم القرشي (r6796) | يحيى بن سعيد الأنصاري (r8272) [14] | محمد بن إبراهيم القرشي (r6796) [1] | محمد بن إبراهيم القرشي (r6796) [8] | يحيى بن سعيد الأنصاري (r8272) [23] |
-| c319-100-5913 | 2 | 285 | 1 | 1 | عمر بن الخطاب العدوي (r5913) | علقمة بن وقاص العتواري (r5719) [14] | عمر بن الخطاب العدوي (r5913) [0] | عمر بن الخطاب العدوي (r5913) [0] | علقمة بن وقاص العتواري (r5719) [14] |
-| c319-100-5913 | 3 | 285 | 1 | 1 | محمد بن إبراهيم القرشي (r6796) | يحيى بن سعيد الأنصاري (r8272) [14] | محمد بن إبراهيم القرشي (r6796) [1] | محمد بن إبراهيم القرشي (r6796) [0] | يحيى بن سعيد الأنصاري (r8272) [15] |
+| c319-100 | 2 | 303 | 4 | 2 | علقمة بن وقاص العتواري (r5719) | علقمة بن وقاص العتواري (r5719) [6] | علقمة بن وقاص العتواري (r5719) [0] | علقمة بن وقاص العتواري (r5719) [8] | علقمة بن وقاص العتواري (r5719) [14] |
+| c319-100 | 3 | 303 | 4 | 2 | يحيى بن سعيد الأنصاري (r8272) | يحيى بن سعيد الأنصاري (r8272) [6] | يحيى بن سعيد الأنصاري (r8272) [4] | يحيى بن سعيد الأنصاري (r8272) [8] | يحيى بن سعيد الأنصاري (r8272) [17] |
+| c319-100-5913 | 2 | 285 | 1 | 1 | علقمة بن وقاص العتواري (r5719) | علقمة بن وقاص العتواري (r5719) [6] | علقمة بن وقاص العتواري (r5719) [0] | علقمة بن وقاص العتواري (r5719) [0] | علقمة بن وقاص العتواري (r5719) [6] |
+| c319-100-5913 | 3 | 285 | 1 | 1 | يحيى بن سعيد الأنصاري (r8272) | يحيى بن سعيد الأنصاري (r8272) [6] | يحيى بن سعيد الأنصاري (r8272) [4] | يحيى بن سعيد الأنصاري (r8272) [0] | يحيى بن سعيد الأنصاري (r8272) [9] |
 
 #### «من كذب علي متعمدا»
 
@@ -514,29 +514,29 @@ Removing 60 chains from c1-10700 takes the k = 2 set from 36 to 35. It loses Yaz
 | --- | --- | --- | --- | --- |
 | C | 2 | borrowed | 1 | 0 / 25 |
 | C | 2 | chronology | 116 | 4 / 25 |
-| C | 2 | combined | 117 | 4 / 25 |
-| C | 2 | critic | 0 | 0 / 25 |
+| C | 2 | combined | 157 | 4 / 25 |
+| C | 2 | critic | 41 | 1 / 25 |
 | C | 3 | borrowed | 4 | 1 / 25 |
 | C | 3 | chronology | 116 | 3 / 25 |
-| C | 3 | combined | 120 | 4 / 25 |
-| C | 3 | critic | 0 | 0 / 25 |
+| C | 3 | combined | 160 | 4 / 25 |
+| C | 3 | critic | 41 | 0 / 25 |
 | R | 2 | borrowed | 1 | 0 / 125 |
 | R | 2 | chronology | 114 | 6 / 125 |
-| R | 2 | combined | 115 | 6 / 125 |
-| R | 2 | critic | 0 | 0 / 125 |
+| R | 2 | combined | 155 | 6 / 125 |
+| R | 2 | critic | 41 | 0 / 125 |
 | R | 3 | borrowed | 3 | 1 / 125 |
 | R | 3 | chronology | 114 | 3 / 125 |
-| R | 3 | combined | 117 | 4 / 125 |
-| R | 3 | critic | 0 | 0 / 125 |
+| R | 3 | combined | 157 | 5 / 125 |
+| R | 3 | critic | 41 | 1 / 125 |
 
 Largest C and named R in the case. κ is after the chronology screen. Brackets count removed chains.
 
 | Unit | k | Chains | κ all | κ trusted | Face value | Chronology | Borrowing | Critic | Combined |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| c1-10700 | 2 | 1,041 | 53 | 19 | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 31 more [60] | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more [0] | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more [0] | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 31 more [60] |
-| c1-10700 | 3 | 1,041 | 53 | 19 | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 15 more [60] | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more [2] | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more [0] | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 15 more [62] |
-| c1-10700-720 | 2 | 233 | 18 | 7 | أنس بن مالك الأنصاري (r720) | أنس بن مالك الأنصاري (r720) [32] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [32] |
-| c1-10700-720 | 3 | 233 | 18 | 7 | أنس بن مالك الأنصاري (r720) | أنس بن مالك الأنصاري (r720) [32] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [32] |
+| c1-10700 | 2 | 1,041 | 53 | 19 | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 31 more [60] | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more [0] | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more [41] | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 31 more [100] |
+| c1-10700 | 3 | 1,041 | 53 | 19 | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 15 more [60] | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more [2] | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more [41] | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 15 more [102] |
+| c1-10700-720 | 2 | 233 | 18 | 7 | أنس بن مالك الأنصاري (r720) | أنس بن مالك الأنصاري (r720) [32] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [4] | أنس بن مالك الأنصاري (r720) [36] |
+| c1-10700-720 | 3 | 233 | 18 | 7 | أنس بن مالك الأنصاري (r720) | أنس بن مالك الأنصاري (r720) [32] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [4] | أنس بن مالك الأنصاري (r720) [36] |
 
 #### ʿĀʾisha’s marital age
 
@@ -577,21 +577,21 @@ Largest C and named R in the case. κ is after the chronology screen. Brackets c
 | Unit | k | Removal | Units with removals | Link sets changed (% of all units) | Lost | Gained | Downstream | Upstream | Other |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C | 2 | borrowed | 200 | 1 (0.0%) | 0 | 0 | 0 | 0 | 1 |
-| C | 2 | chronology | 27,864 | 10,551 (24.4%) | 6,732 | 4 | 2,388 | 3 | 1,424 |
-| C | 2 | combined | 27,977 | 10,868 (25.1%) | 6,961 | 4 | 2,465 | 2 | 1,436 |
-| C | 2 | critic | 1,672 | 674 (1.6%) | 229 | 0 | 223 | 1 | 221 |
+| C | 2 | chronology | 27,864 | 10,550 (24.4%) | 6,732 | 4 | 2,387 | 3 | 1,424 |
+| C | 2 | combined | 27,977 | 10,867 (25.1%) | 6,962 | 4 | 2,465 | 2 | 1,434 |
+| C | 2 | critic | 1,683 | 678 (1.6%) | 230 | 0 | 224 | 1 | 223 |
 | C | 3 | borrowed | 945 | 25 (0.1%) | 15 | 0 | 5 | 0 | 5 |
-| C | 3 | chronology | 27,864 | 6,070 (14.0%) | 4,002 | 1 | 1,294 | 1 | 772 |
-| C | 3 | combined | 27,989 | 6,295 (14.6%) | 4,181 | 1 | 1,340 | 1 | 772 |
-| C | 3 | critic | 1,672 | 522 (1.2%) | 220 | 0 | 149 | 0 | 153 |
+| C | 3 | chronology | 27,864 | 6,069 (14.0%) | 4,002 | 1 | 1,293 | 1 | 772 |
+| C | 3 | combined | 27,989 | 6,295 (14.6%) | 4,183 | 1 | 1,337 | 1 | 773 |
+| C | 3 | critic | 1,683 | 525 (1.2%) | 220 | 0 | 149 | 0 | 156 |
 | R | 2 | borrowed | 263 | 0 (0.0%) | 0 | 0 | 0 | 0 | 0 |
-| R | 2 | chronology | 38,285 | 12,843 (21.1%) | 10,332 | 6 | 2,496 | 4 | 5 |
-| R | 2 | combined | 38,683 | 13,396 (22.0%) | 10,841 | 6 | 2,541 | 3 | 5 |
-| R | 2 | critic | 2,091 | 859 (1.4%) | 646 | 0 | 213 | 0 | 0 |
+| R | 2 | chronology | 38,285 | 12,842 (21.1%) | 10,332 | 6 | 2,495 | 4 | 5 |
+| R | 2 | combined | 38,685 | 13,397 (22.0%) | 10,841 | 6 | 2,542 | 3 | 5 |
+| R | 2 | critic | 2,106 | 862 (1.4%) | 648 | 0 | 214 | 0 | 0 |
 | R | 3 | borrowed | 1,040 | 25 (0.0%) | 18 | 0 | 5 | 0 | 2 |
-| R | 3 | chronology | 38,285 | 6,825 (11.2%) | 5,492 | 1 | 1,231 | 1 | 100 |
-| R | 3 | combined | 38,714 | 7,167 (11.8%) | 5,796 | 1 | 1,268 | 1 | 101 |
-| R | 3 | critic | 2,091 | 589 (1.0%) | 440 | 0 | 133 | 0 | 16 |
+| R | 3 | chronology | 38,285 | 6,824 (11.2%) | 5,492 | 1 | 1,230 | 1 | 100 |
+| R | 3 | combined | 38,716 | 7,171 (11.8%) | 5,801 | 1 | 1,267 | 1 | 101 |
+| R | 3 | critic | 2,106 | 594 (1.0%) | 445 | 0 | 133 | 0 | 16 |
 
 #### Most frequent named transitions
 
@@ -606,7 +606,7 @@ Largest C and named R in the case. κ is after the chronology screen. Brackets c
 | R | 2 | chronology | أنس بن مالك الأنصاري (r720) | قتادة بن دعامة السدوسي (r6458) | 27 |
 | R | 2 | critic | عبد الله بن عمر العدوي (r4967) | نافع مولى ابن عمر (r7863) | 6 |
 | R | 3 | borrowed | حماد بن سلمة البصري (r2492), حميد بن أبي حميد الطويل (r2531) | حميد بن أبي حميد الطويل (r2531) | 1 |
-| R | 3 | chronology | عبد الله بن عمر العدوي (r4967) | نافع مولى ابن عمر (r7863) | 14 |
+| R | 3 | chronology | نافع مولى ابن عمر (r7863) | عبيد الله بن عمر العدوي (r5421) | 14 |
 | R | 3 | critic | جبير بن مطعم القرشي (r2096) | محمد بن شهاب الزهري (r7272) | 3 |
 
 Every unit's old and new common and partial links and removed chain IDs are in `link_moves.parquet`. `chronology_units.parquet` stores recomputed units that had flagged chains, plus the worked cases. Other corpus units use their face-value κ. The dated cutoff and open κ columns follow `units.parquet`.
@@ -618,30 +618,30 @@ Every unit's old and new common and partial links and removed chain IDs are in `
 | Unit | k | Removal | Chain memberships removed | Link sets changed / units |
 | --- | --- | --- | --- | --- |
 | C | 2 | borrowed | 0 | 0 / 4 |
-| C | 2 | chronology | 95 | 2 / 4 |
-| C | 2 | combined | 95 | 2 / 4 |
+| C | 2 | chronology | 93 | 1 / 4 |
+| C | 2 | combined | 93 | 1 / 4 |
 | C | 2 | critic | 8 | 0 / 4 |
-| C | 3 | borrowed | 1 | 0 / 4 |
-| C | 3 | chronology | 95 | 1 / 4 |
-| C | 3 | combined | 96 | 1 / 4 |
+| C | 3 | borrowed | 4 | 0 / 4 |
+| C | 3 | chronology | 93 | 0 / 4 |
+| C | 3 | combined | 95 | 0 / 4 |
 | C | 3 | critic | 8 | 0 / 4 |
 | R | 2 | borrowed | 0 | 0 / 6 |
-| R | 2 | chronology | 93 | 2 / 6 |
-| R | 2 | combined | 93 | 2 / 6 |
+| R | 2 | chronology | 91 | 1 / 6 |
+| R | 2 | combined | 91 | 1 / 6 |
 | R | 2 | critic | 8 | 1 / 6 |
-| R | 3 | borrowed | 1 | 0 / 6 |
-| R | 3 | chronology | 93 | 2 / 6 |
-| R | 3 | combined | 94 | 2 / 6 |
+| R | 3 | borrowed | 4 | 0 / 6 |
+| R | 3 | chronology | 91 | 1 / 6 |
+| R | 3 | combined | 93 | 1 / 6 |
 | R | 3 | critic | 8 | 1 / 6 |
 
 Largest C and named R in the case. κ is after the chronology screen. Brackets count removed chains.
 
 | Unit | k | Chains | κ all | κ trusted | Face value | Chronology | Borrowing | Critic | Combined |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| c319-100 | 2 | 303 | 2 | 1 | عمر بن الخطاب العدوي (r5913) | علقمة بن وقاص العتواري (r5719) [93] | عمر بن الخطاب العدوي (r5913) [0] | عمر بن الخطاب العدوي (r5913) [8] | علقمة بن وقاص العتواري (r5719) [93] |
-| c319-100 | 3 | 303 | 2 | 1 | محمد بن إبراهيم القرشي (r6796) | يحيى بن سعيد الأنصاري (r8272) [93] | محمد بن إبراهيم القرشي (r6796) [1] | محمد بن إبراهيم القرشي (r6796) [8] | يحيى بن سعيد الأنصاري (r8272) [94] |
-| c319-100-5913 | 2 | 285 | 1 | 1 | عمر بن الخطاب العدوي (r5913) | علقمة بن وقاص العتواري (r5719) [79] | عمر بن الخطاب العدوي (r5913) [0] | عمر بن الخطاب العدوي (r5913) [0] | علقمة بن وقاص العتواري (r5719) [79] |
-| c319-100-5913 | 3 | 285 | 1 | 1 | محمد بن إبراهيم القرشي (r6796) | يحيى بن سعيد الأنصاري (r8272) [79] | محمد بن إبراهيم القرشي (r6796) [1] | محمد بن إبراهيم القرشي (r6796) [0] | يحيى بن سعيد الأنصاري (r8272) [80] |
+| c319-100 | 2 | 303 | 2 | 1 | علقمة بن وقاص العتواري (r5719) | علقمة بن وقاص العتواري (r5719) [91] | علقمة بن وقاص العتواري (r5719) [0] | علقمة بن وقاص العتواري (r5719) [8] | علقمة بن وقاص العتواري (r5719) [91] |
+| c319-100 | 3 | 303 | 2 | 1 | يحيى بن سعيد الأنصاري (r8272) | يحيى بن سعيد الأنصاري (r8272) [91] | يحيى بن سعيد الأنصاري (r8272) [4] | يحيى بن سعيد الأنصاري (r8272) [8] | يحيى بن سعيد الأنصاري (r8272) [93] |
+| c319-100-5913 | 2 | 285 | 1 | 1 | علقمة بن وقاص العتواري (r5719) | علقمة بن وقاص العتواري (r5719) [77] | علقمة بن وقاص العتواري (r5719) [0] | علقمة بن وقاص العتواري (r5719) [0] | علقمة بن وقاص العتواري (r5719) [77] |
+| c319-100-5913 | 3 | 285 | 1 | 1 | يحيى بن سعيد الأنصاري (r8272) | يحيى بن سعيد الأنصاري (r8272) [77] | يحيى بن سعيد الأنصاري (r8272) [4] | يحيى بن سعيد الأنصاري (r8272) [0] | يحيى بن سعيد الأنصاري (r8272) [79] |
 
 #### «من كذب علي متعمدا»
 
@@ -651,29 +651,29 @@ Largest C and named R in the case. κ is after the chronology screen. Brackets c
 | --- | --- | --- | --- | --- |
 | C | 2 | borrowed | 1 | 0 / 25 |
 | C | 2 | chronology | 774 | 11 / 25 |
-| C | 2 | combined | 775 | 11 / 25 |
-| C | 2 | critic | 0 | 0 / 25 |
+| C | 2 | combined | 789 | 11 / 25 |
+| C | 2 | critic | 41 | 1 / 25 |
 | C | 3 | borrowed | 4 | 1 / 25 |
 | C | 3 | chronology | 774 | 10 / 25 |
-| C | 3 | combined | 776 | 10 / 25 |
-| C | 3 | critic | 0 | 0 / 25 |
+| C | 3 | combined | 790 | 10 / 25 |
+| C | 3 | critic | 41 | 0 / 25 |
 | R | 2 | borrowed | 1 | 0 / 125 |
 | R | 2 | chronology | 766 | 36 / 125 |
-| R | 2 | combined | 767 | 36 / 125 |
-| R | 2 | critic | 0 | 0 / 125 |
+| R | 2 | combined | 781 | 36 / 125 |
+| R | 2 | critic | 41 | 0 / 125 |
 | R | 3 | borrowed | 3 | 1 / 125 |
 | R | 3 | chronology | 766 | 21 / 125 |
-| R | 3 | combined | 767 | 21 / 125 |
-| R | 3 | critic | 0 | 0 / 125 |
+| R | 3 | combined | 781 | 22 / 125 |
+| R | 3 | critic | 41 | 1 / 125 |
 
 Largest C and named R in the case. κ is after the chronology screen. Brackets count removed chains.
 
 | Unit | k | Chains | κ all | κ trusted | Face value | Chronology | Borrowing | Critic | Combined |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| c1-10700 | 2 | 1,041 | 34 | 12 | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more | الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507), جابر بن عبد الله الأنصاري (r2069) and 22 more [564] | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more [0] | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more [0] | الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507), جابر بن عبد الله الأنصاري (r2069) and 22 more [564] |
-| c1-10700 | 3 | 1,041 | 34 | 12 | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more | جابر بن عبد الله الأنصاري (r2069), مطر بن محمد السكري (r31725), أبو سعيد الخدري (r3260), سعيد بن عبيد الطائي (r3367) and 9 more [564] | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more [2] | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more [0] | جابر بن عبد الله الأنصاري (r2069), مطر بن محمد السكري (r31725), أبو سعيد الخدري (r3260), سعيد بن عبيد الطائي (r3367) and 9 more [565] |
-| c1-10700-720 | 2 | 233 | 7 | 4 | أنس بن مالك الأنصاري (r720) | أنس بن مالك الأنصاري (r720) [135] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [135] |
-| c1-10700-720 | 3 | 233 | 7 | 4 | أنس بن مالك الأنصاري (r720) | أنس بن مالك الأنصاري (r720) [135] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [135] |
+| c1-10700 | 2 | 1,041 | 34 | 12 | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more | الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507), جابر بن عبد الله الأنصاري (r2069) and 22 more [564] | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more [0] | البراء بن عازب الأنصاري (r1157), الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507) and 32 more [41] | الحارث بن ربعي السلمي (r1190), الصباح بن محارب التيمي (r1466), العرس بن عميرة الكندي (r1507), جابر بن عبد الله الأنصاري (r2069) and 22 more [578] |
+| c1-10700 | 3 | 1,041 | 34 | 12 | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more | جابر بن عبد الله الأنصاري (r2069), مطر بن محمد السكري (r31725), أبو سعيد الخدري (r3260), سعيد بن عبيد الطائي (r3367) and 9 more [564] | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more [2] | أحمد بن علي المعري (r10031), سليمان بن أيوب الطلحي (r18576), جابر بن عبد الله الأنصاري (r2069), ميسرة بن مسروق العبسي (r32515) and 16 more [41] | جابر بن عبد الله الأنصاري (r2069), مطر بن محمد السكري (r31725), أبو سعيد الخدري (r3260), سعيد بن عبيد الطائي (r3367) and 9 more [579] |
+| c1-10700-720 | 2 | 233 | 7 | 4 | أنس بن مالك الأنصاري (r720) | أنس بن مالك الأنصاري (r720) [135] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [4] | أنس بن مالك الأنصاري (r720) [135] |
+| c1-10700-720 | 3 | 233 | 7 | 4 | أنس بن مالك الأنصاري (r720) | أنس بن مالك الأنصاري (r720) [135] | أنس بن مالك الأنصاري (r720) [0] | أنس بن مالك الأنصاري (r720) [4] | أنس بن مالك الأنصاري (r720) [135] |
 
 #### ʿĀʾisha’s marital age
 

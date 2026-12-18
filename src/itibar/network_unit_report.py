@@ -435,14 +435,15 @@ def stray_tables(read, prefix):
 
     context = {
         "innama_al_amal": (
-            "In c319-100 and its ʿUmar report, the dates screen sets aside 14 chains. At k = 2 the common "
-            "link moves from ʿUmar to ʿAlqama. Chains 349231 and 349232 skip ʿAlqama and put Muḥammad b. "
-            "Ibrāhīm al-Taymī (born 45 AH) directly after ʿUmar (died 23). Both still pass through ʿUmar, "
-            "so the borrowing screen sees no dive around him.\n\n"
-            "At k = 3 the link moves from Muḥammad b. Ibrāhīm to Yaḥyā b. Saʿīd al-Anṣārī. Chains "
-            "320050–320055 assign «يحيى بن سعيد» to al-Qaṭṭān (born 120), a year after al-Taymī died. "
-            "That reading creates an extra student. Al-Mizzī lists al-Anṣārī and al-Taymī in both directions. "
-            "Those names remain unresolved in the identity layer, and the lists do not clear al-Qaṭṭān. "
+            "Eight chains of this saying were corrected before this run (D269). In six (320050–320055) the "
+            "«يحيى بن سعيد» who hears from Muḥammad b. Ibrāhīm al-Taymī was stored as al-Qaṭṭān, who was born "
+            "in 120, about when al-Taymī died. Al-Anṣārī is meant, and al-Mizzī lists him and al-Taymī in both "
+            "directions. The other two (349231 and 349232) had lost ʿAlqama, whom their text names, and so put "
+            "al-Taymī (born 45) directly after ʿUmar (died 23).\n\n"
+            "Before the correction these eight chains put the common link at ʿUmar for k = 2 and at al-Taymī "
+            "for k = 3, and only the dates screen, which set them aside, moved it to ʿAlqama and to al-Anṣārī. "
+            "The corrected chains give ʿAlqama and al-Anṣārī before any screen. In c319-100 and its ʿUmar "
+            "report the dates screen now sets aside 6 chains, and no screen moves either link. "
             "[Al-Taymī’s entry](https://shamela.ws/book/3722/12815) · "
             "[Al-Anṣārī’s entry](https://shamela.ws/book/3722/16897)."
         ),

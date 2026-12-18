@@ -2,7 +2,7 @@
 
 Of 495 candidate versions, 304 carry the selected report. Their 378 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (99 chains). The unfiltered pool gives سماك بن حرب الذهلي (r3638).
 
-By our rule these chains have 7 common links, among them **بريدة بن الحصيب الأسلمي (r1841)**, **جابر بن سمرة العامري (r2065)**, **جابر بن عبد الله الأنصاري (r2069)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have 4 common links, among them **داود بن أبي هند القشيري (r2772)**, **أبو هريرة الدوسي (r4396)**, **عكرمة مولى ابن عباس (r5703)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have 4 common links, among them **داود بن أبي هند القشيري (r2772)**, **أبو هريرة الدوسي (r4396)**, **عكرمة مولى ابن عباس (r5703)**. By this project’s looser measure they have 7 first splits, among them **بريدة بن الحصيب الأسلمي (r1841)**, **جابر بن سمرة العامري (r2065)**, **جابر بن عبد الله الأنصاري (r2069)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 3 distinct chains (dates 3, critic 0, borrowed 0, overlaps counted once). The remaining 375 give **محمد بن شهاب الزهري (r7272)**.
 

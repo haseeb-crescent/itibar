@@ -2,7 +2,7 @@
 
 Of 28 candidate versions, 4 carry the selected report. Their 5 distinct chains give **مسروق بن الأجدع الهمداني (r7430)** as the leading branching narrator (5 chains). The unfiltered pool gives يحيى بن أبي كثير الطائي (r8208).
 
-By our rule the common link of these chains is **مسروق بن الأجدع الهمداني (r7430)**. By Juynboll’s own rule, which asks for three students who each have two of their own, these chains have no common link ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have one first split, **مسروق بن الأجدع الهمداني (r7430)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 1 distinct chains (dates 1, critic 0, borrowed 0, overlaps counted once). The remaining 4 give **مسروق بن الأجدع الهمداني (r7430)**.
 

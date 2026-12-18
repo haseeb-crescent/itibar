@@ -24,7 +24,7 @@ Across **33 reports and 41 publications**, the leading branching narrator matche
 | Partial hub | 33 | 28/31 | 2 | 28/31 |
 | Named branch present | 30 | 26/26 | 4 | 25/26 |
 | Claimed independent route present | 8 | 5/5 | 3 | 5/5 |
-| Borrowing flag | 11 | 2/5 | 6 | 3/6 |
+| Borrowing flag | 11 | 2/5 | 6 | 2/5 |
 | Wording marker found | 42 | 18/24 | 18 | 18/24 |
 | Origin date | 9 | No equivalent test | 9 | No equivalent test |
 | Origin place | 3 | No equivalent test | 3 | No equivalent test |

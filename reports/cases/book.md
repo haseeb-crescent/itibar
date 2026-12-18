@@ -2,7 +2,7 @@
 
 Of 132 candidate versions, 15 carry the selected report. Their 26 distinct chains give **عبد الرحمن بن أبي عوف القاضي (r4282)** as the leading branching narrator (25 chains). The unfiltered pool gives عبيد الله بن أسلم المدني (r5364).
 
-By our rule the common link of these chains is **عبد الرحمن بن أبي عوف القاضي (r4282)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **حريز بن عثمان الرحبي (r2358)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **حريز بن عثمان الرحبي (r2358)**. By this project’s looser measure they have one first split, **عبد الرحمن بن أبي عوف القاضي (r4282)** ([both rules](../common_link_rules.md)).
 
 Filtering removes 4 distinct chains (dates 4, critic 0, borrowed 0, overlaps counted once). The remaining 22 give **عبد الرحمن بن أبي عوف القاضي (r4282)**.
 

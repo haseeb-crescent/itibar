@@ -144,10 +144,7 @@ def misresolution_rate(c) -> str:
         if not e.get("deviation_key") or e.get("scope_from"):
             continue
         gid = int(e["group_id"])
-        chains = load.chains_by_group(c, [gid]).get(gid, [])
-        sc = e.get("scope") or {}
-        if sc.get("companion") is not None:
-            chains = [x for x in chains if x.rawis[-1] == int(sc["companion"])]
+        chains = gold.scope_chains(e, c)                       # the saying the deviations are listed for, not its whole theme
         mis = sum(len(d["sanad_ids"]) for d in e.get("known_deviations") or [] if d.get("misresolution"))
         drop = sum(len(d["sanad_ids"]) for d in e.get("known_deviations") or []
                    if not d.get("misresolution") and "dropped link" in d.get("reason", ""))

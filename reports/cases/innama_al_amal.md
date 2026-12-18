@@ -22,8 +22,8 @@ mutawātir. Other routes are known: other students at each step (Ibn Manda), and
 and Abū Hurayra. The classical authors find them defective.
 
 **What itibar finds.** The corpus has the same shape:
-- **The single line.** Of the 328 chains from ʿUmar, 99% pass
-  through ʿAlqama, 100% through al-Taymī and 97% through
+- **The single line.** Of the 328 chains from ʿUmar, 100% pass
+  through ʿAlqama, 100% through al-Taymī and 98% through
   Yaḥyā.
 - **The spread.** Below Yaḥyā the chains branch to 37 students, 23
   of them with two chains or more. That is closer to Ibn Ḥajar's own count than to the larger ones.
@@ -31,7 +31,7 @@ and Abū Hurayra. The classical authors find them defective.
   1 independent line from the Prophet to the books. With every narrator allowed it finds
   4.
 - **The routes around Yaḥyā.** The few routes that bypass him mostly read as borrowed from his versions
-  (3 of 4). The critics point the same way: al-Dāraquṭnī prefers Yaḥyā's
+  (2 of 3). The critics point the same way: al-Dāraquṭnī prefers Yaḥyā's
   form to both the Abū Saʿīd and the Muḥammad b. ʿAmr forms, and Abū Ḥātim prefers it to the Abū Saʿīd form.
 
 ## The claims
@@ -40,7 +40,7 @@ T7 reads each group whole. A group can hold other hadiths, so the case's own mea
 
 | group | texts with the phrases | chains | versions | versions of the report | chains of the report | companions on them | largest |
 |---|---|---|---|---|---|---|---|
-| 319 | 132 | 356 | 184 | 178 | 349 | 10 | عمر بن الخطاب العدوي 328, أبو سعيد الخدري 8, أنس بن مالك الأنصاري 6, (unnamed) 1 |
+| 319 | 132 | 356 | 184 | 178 | 349 | 10 | عمر بن الخطاب العدوي 328, أبو سعيد الخدري 8, أنس بن مالك الأنصاري 6, عبد الله بن العباس القرشي 1 |
 
 > «وَقَالَ أَبُو جَعْفَرٍ الطَّبَرِيُّ: قَدْ يَكُونُ هَذَا الْحَدِيثُ عَلَى طَرِيقَةِ بَعْضِ النَّاسِ مَرْدُودًا لِكَوْنِهِ فَرْدًا ; لِأَنَّهُ لَا يُرْوَى عَنْ عُمَرَ إِلَّا مِنْ رِوَايَةِ عَلْقَمَةَ، وَلَا عَنْ عَلْقَمَةَ إِلَّا مِنْ رِوَايَةِ مُحَمَّدِ بْنِ إِبْرَاهِيمَ وَلَا عَنْ مُحَمَّدِ بْنِ إِبْرَاهِيمَ إِلَّا مِنْ رِوَايَةِ يَحْيَى بْنِ سَعِيدٍ، وَهُوَ كَمَا قَالَ، فَإِنَّهُ إِنَّمَا اشْتُهِرَ عَنْ يَحْيَى بْنِ سَعِيدٍ وَتَفَرَّدَ بِهِ مَنْ فَوْقَهُ»  
 > — فتح الباري بشرح البخاري (١/ ١١)
@@ -55,10 +55,10 @@ Our chains of the companion's report, step by step down the line the account nam
 
 | step | ids | chains through him | share of the report's chains | students | with two chains or more | largest |
 |---|---|---|---|---|---|---|
-| عمر بن الخطاب | 5913 | 328 | 100% | 2 | 2 | علقمة بن وقاص العتواري 326, محمد بن إبراهيم القرشي 2 |
-| علقمة بن وقاص | 5719 | 326 | 99% | 2 | 1 | محمد بن إبراهيم القرشي 325, محمد بن سليمان الأنصاري 1 |
-| محمد بن إبراهيم التيمي | 6796 | 327 | 100% | 3 | 3 | يحيى بن سعيد الأنصاري 316, يحيى بن سعيد القطان 6, محمد بن عمرو الليثي 5 |
-| يحيى بن سعيد الأنصاري | 8272 | 317 | 97% | 37 | 23 | يزيد بن هارون الواسطي 53, عبد الله بن المبارك الحنظلي 39, مالك بن أنس الأصبحي 31 |
+| عمر بن الخطاب | 5913 | 328 | 100% | 1 | 1 | علقمة بن وقاص العتواري 328 |
+| علقمة بن وقاص | 5719 | 328 | 100% | 2 | 1 | محمد بن إبراهيم القرشي 327, محمد بن سليمان الأنصاري 1 |
+| محمد بن إبراهيم التيمي | 6796 | 327 | 100% | 2 | 2 | يحيى بن سعيد الأنصاري 322, محمد بن عمرو الليثي 5 |
+| يحيى بن سعيد الأنصاري | 8272 | 323 | 98% | 37 | 23 | يزيد بن هارون الواسطي 53, عبد الله بن المبارك الحنظلي 39, مالك بن أنس الأصبحي 31 |
 
 > «نَعَمْ قَدْ تَوَاتَرَ عَنْ يَحْيَى بْنِ سَعِيدٍ: فَحَكَى مُحَمَّدُ بْنُ عَلِيِّ بْنِ سَعِيدٍ النَّقَّاشُ الْحَافِظُ أَنَّهُ رَوَاهُ عَنْ يَحْيَى مِائَتَانِ وَخَمْسُونَ نَفْسًا، وَسَرَدَ أَسْمَاءَهُمْ أَبُو الْقَاسِمِ بْنُ مَنْدَهْ فَجَاوَزَ الثَّلَاثَمِائَةِ، وَرَوَى أَبُو مُوسَى الْمَدِينِيُّ عَنْ بَعْضِ مَشَايِخِهِ مُذَاكَرَةً عَنِ الْحَافِظِ أَبِي إِسْمَاعِيلَ الْأَنْصَارِيِّ الْهَرَوِيِّ قَالَ: كَتَبْتُهُ مِنْ حَدِيثِ سَبْعِمِائَةٍ مِنْ أَصْحَابِ يَحْيَى.»  
 > — فتح الباري بشرح البخاري (١/ ١١)
@@ -72,7 +72,7 @@ Our chains of the companion's report, step by step down the line the account nam
 | Ibn Manda | more than 300 |
 | Abū Ismāʿīl al-Harawī, through Abū Mūsā al-Madīnī | 700 |
 | Ibn Ḥajar, his own search | fewer than 100 |
-| our chains of the report | 37 students, 23 with two chains or more, on 323 chains |
+| our chains of the report | 37 students, 23 with two chains or more, on 329 chains |
 
 > «أَحَدُهُمَا: الصِّحَّةُ لِأَنَّهُ وَرَدَ مِنْ طُرُقٍ مَعْلُولَةٍ ذَكَرَهَا الدَّارَقُطْنِيُّ، وَأَبُو الْقَاسِمِ بْنُ مَنْدَهْ وَغَيْرُهُمَا.»  
 > — فتح الباري بشرح البخاري (١/ ١١)
@@ -90,9 +90,9 @@ The students Ibn Manda names at each step, and whether our chains have them belo
 
 | step | our students at this step | the named students on our chains |
 |---|---|---|
-| عمر بن الخطاب | 2 | عبد الله بن عمر (–), جابر بن عبد الله (–), أبو جحيفة (–), عبد الله بن عامر بن ربيعة (–), ذو الكلاع (–), عطاء بن يسار (–), ناشرة بن سمي (–), واصل بن عمرو (–), محمد بن المنكدر (–) |
+| عمر بن الخطاب | 1 | عبد الله بن عمر (–), جابر بن عبد الله (–), أبو جحيفة (–), عبد الله بن عامر بن ربيعة (–), ذو الكلاع (–), عطاء بن يسار (–), ناشرة بن سمي (–), واصل بن عمرو (–), محمد بن المنكدر (–) |
 | علقمة بن وقاص | 2 | سعيد بن المسيب (–), نافع (–) |
-| محمد بن إبراهيم التيمي | 3 | عبد ربه بن سعيد (–), حجاج بن أرطاة (–), محمد بن إسحاق (–), داود بن أبي الفرات (–), محمد بن عمرو بن علقمة (5) |
+| محمد بن إبراهيم التيمي | 2 | عبد ربه بن سعيد (–), حجاج بن أرطاة (–), محمد بن إسحاق (–), داود بن أبي الفرات (–), محمد بن عمرو بن علقمة (5) |
 
 Our chains of the report start from 4 named figures at the top (companions, and any successor whose chain stops at him), on 343 chains.
 
@@ -117,21 +117,21 @@ Our chains of the report start from 4 named figures at the top (companions, and 
 | عمر بن الخطاب العدوي (5913) | 328 |
 | أبو سعيد الخدري (3260) | 8 |
 | أنس بن مالك الأنصاري (720) | 6 |
-| (unnamed) (-510749001) | 1 |
 | عبد الله بن العباس القرشي (4883) | 1 |
 | (unnamed) (-345441001) | 1 |
 | (unnamed) (-351164001) | 1 |
 | (unnamed) (-351165001) | 1 |
 | (unnamed) (-378587001) | 1 |
 | (unnamed) (-396315001) | 1 |
+| (unnamed) (-510749001) | 1 |
 
 The network's committed structure on each whole group (unit G for the group, unit K for each companion's report; the full lists are in the case data).
 
-| group | common links of the group | common links by companion (the six largest reports) | partial common links | independent lines: all / above matrūk / ṣadūq up / thiqa up |
+| group | first splits of the group | first splits by companion (the six largest reports) | partial common links | independent lines: all / above matrūk / ṣadūq up / thiqa up |
 |---|---|---|---|---|
-| 319 | عمر بن الخطاب العدوي | عمر بن الخطاب العدوي: عمر بن الخطاب العدوي | أبو طاهر السلفي, أحمد بن محمد الطحاوي, أحمد بن محمد الحداد, أحمد بن محمد الحضرمي, إبراهيم بن عبد الله السعدي, إبراهيم بن محمد المسمعي, الحارث بن مسكين الأموي, إسماعيل بن إسحاق القاضي (+92) | 4 / 3 / 1 / 1 |
+| 319 | علقمة بن وقاص العتواري | عمر بن الخطاب العدوي: علقمة بن وقاص العتواري | أبو طاهر السلفي, أحمد بن محمد الطحاوي, أحمد بن محمد الحداد, أحمد بن محمد الحضرمي, إبراهيم بن عبد الله السعدي, إبراهيم بن محمد المسمعي, الحارث بن مسكين الأموي, إسماعيل بن إسحاق القاضي (+90) | 4 / 3 / 1 / 1 |
 
-- **يحيى بن سعيد الأنصاري (8272)**: 326 of the report's 349 chains (93%) pass through him, from 37 students (23 with two chains or more); his teachers on them: محمد بن إبراهيم القرشي 323, محمد بن سليمان الأنصاري 1, (unnamed) 1, (unnamed) 1. Our network: partial common link in group 319.
+- **يحيى بن سعيد الأنصاري (8272)**: 332 of the report's 349 chains (95%) pass through him, from 37 students (23 with two chains or more); his teachers on them: محمد بن إبراهيم القرشي 329, (unnamed) 1, (unnamed) 1, محمد بن سليمان الأنصاري 1. Our network: partial common link in group 319.
 
 ## The tree
 
@@ -139,9 +139,9 @@ The network's committed structure on each whole group (unit G for the group, uni
 flowchart TD
   P["النبي<br/>349"]
   r6796["محمد بن إبراهيم القرشي<br/>334"]
+  r8272["يحيى بن سعيد الأنصاري<br/>332"]
+  r5719["علقمة بن وقاص العتواري<br/>329"]
   r5913["عمر بن الخطاب العدوي<br/>328"]
-  r5719["علقمة بن وقاص العتواري<br/>327"]
-  r8272["يحيى بن سعيد الأنصاري<br/>326"]
   r8488["يزيد بن هارون الواسطي<br/>55"]
   r4716["عبد الله بن المبارك الحنظلي<br/>39"]
   r6659["مالك بن أنس الأصبحي<br/>39"]
@@ -179,7 +179,6 @@ flowchart TD
   r66961["محمد بن أبي الفضل المرسي<br/>12"]
   r2234["حبان بن موسى المروزي<br/>11"]
   r6878["محمد بن الوليد الهاشمي<br/>11"]
-  r8271["يحيى بن سعيد القطان<br/>11"]
   r10533["أحمد بن محمد الحداد<br/>11"]
   r9656["أحمد بن الفضل الصائغ<br/>10"]
   r26813["قطن بن صالح الدمشقي<br/>10"]
@@ -192,20 +191,20 @@ flowchart TD
   r52135["المؤيد بن محمد الطوسي<br/>6"]
   r29704["محمد بن عبد الله الصفار<br/>5"]
   r788["إبراهيم بن أدهم الزاهد<br/>4"]
+  r6796 -->|329| r8272
   P -->|328| r5913
-  r5913 -->|326| r5719
-  r5719 -->|326| r6796
-  r6796 -->|323| r8272
+  r5913 -->|328| r5719
+  r5719 -->|328| r6796
   r8272 -->|55| r8488
   r8272 -->|39| r4716
   r8272 -->|31| r6659
   r8272 -->|29| r3443
   r8272 -->|28| r2491
-  r26123 -->|20| r46135
+  r8272 -->|25| r2158
   r8272 -->|20| r7408
   r10013 -->|20| r24800
+  r26123 -->|20| r46135
   r3443 -->|19| r4698
-  r8272 -->|19| r2158
   r8272 -->|18| r4457
   r29718 -->|18| r30523
   r14872 -->|18| r28230
@@ -229,34 +228,33 @@ flowchart TD
   r2234 -->|11| r14872
   r22222 -->|10| r29718
   r7408 -->|10| r9656
+  r9656 -->|9| r10013
   r26813 -->|9| r14885
   r14885 -->|9| r10533
   r8272 -->|9| r7401
   r7401 -->|9| r8287
-  r9656 -->|9| r10013
-  r5085 -->|6| r12383
   r2491 -->|6| r3583
-  r6796 -->|6| r8271
+  r5085 -->|6| r12383
   r26343 -->|6| r52135
   r52135 -->|6| r66961
   r4457 -->|6| r8394
   r8394 -->|6| r4209
   r4209 -->|6| r6878
-  r8272 -->|4| r788
-  r788 -->|4| r26813
+  r3583 -->|4| r34419
   r12383 -->|4| r29704
   r29704 -->|4| r29795
-  r3583 -->|4| r34419
+  r8272 -->|4| r788
+  r788 -->|4| r26813
   classDef hub fill:#f4d58d,stroke:#8a6d1d,stroke-width:2px
   classDef cl fill:#9fd3c7,stroke:#1f6f5c,stroke-width:2px
   classDef pcl fill:#d8eee8,stroke:#1f6f5c
   classDef dive fill:#f2b8b5,stroke:#8c2f2b
   class r8272 hub
-  class r5913 cl
-  class r2158,r2491,r3443,r3583,r4457,r4698,r4716,r5051,r5085,r5719,r6659,r6796,r6817,r6878,r7408,r8271,r8488,r10533,r12383,r14773,r14872,r22222,r24800,r26343,r26813,r28230,r29718,r30523,r31066,r46120,r46125,r46135,r48159 pcl
+  class r5719 cl
+  class r2158,r2491,r3443,r3583,r4457,r4698,r4716,r5051,r5085,r6659,r6796,r6817,r6878,r7408,r8488,r10533,r12383,r14773,r14872,r22222,r24800,r26343,r26813,r28230,r29718,r30523,r31066,r46120,r46125,r46135,r48159 pcl
 ```
 
-Each box: a narrator and the number of the report's chains through him; each arrow: the chains from teacher to student. Yellow: the study's hub. Green: our common links (by companion or group). Pale green: our partial common links. Red: the figures of the routes the study calls dives. Only narrators with 11 chains or more are drawn, with the hub and the dives' figures always and our common links (the 1 with the most chains of 1); the full edge list is in the case data.
+Each box: a narrator and the number of the report's chains through him; each arrow: the chains from teacher to student. Yellow: the study's hub. Green: the first splits (by companion or group). Pale green: our partial common links. Red: the figures of the routes the study calls dives. Only narrators with 11 chains or more are drawn, with the hub and the dives' figures always and the first splits (the 1 with the most chains of 1); the full edge list is in the case data.
 
 ## The measures
 
@@ -271,10 +269,9 @@ The reading is round 2's flag (D_hub ≥ m3 = 1.462) at the point where the rout
 
 | route | chains | versions | scored | versions read | route reads | delta (median) | delta's percentile in the corpus | nearest version through the study's source | the route's other versions: why unscored | nearest hub version's line | round 2's own flag |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| أبو سعيد الخدري from النبي | 5 | 5 | 5 | looks_borrowed 3, no_sign 2 | **looks borrowed** | +0.050 | non-dives p59 · dives p53 | – | – | حماد بن زيد الأزدي 2, سفيان الثوري 2, سفيان بن عيينة الهلالي 1 | 0 of 5 |
-| محمد بن عمرو الليثي from محمد بن إبراهيم القرشي | 4 | 4 | 4 | looks_borrowed 4 | **looks borrowed** | +0.073 | non-dives p63 · dives p55 | – | – | سفيان الثوري 2, سفيان بن عيينة الهلالي 1, عبد الوهاب بن عبد المجيد الثقفي 1 | 4 of 4 |
+| أبو سعيد الخدري from النبي | 5 | 5 | 5 | looks_borrowed 4, no_sign 1 | **looks borrowed** | +0.075 | non-dives p63 · dives p55 | – | – | حماد بن زيد الأزدي 2, سفيان الثوري 2, سفيان بن عيينة الهلالي 1 | 0 of 5 |
+| محمد بن عمرو الليثي from محمد بن إبراهيم القرشي | 4 | 4 | 4 | looks_borrowed 4 | **looks borrowed** | +0.105 | non-dives p69 · dives p58 | – | – | سفيان الثوري 2, سفيان بن عيينة الهلالي 1, عبد الوهاب بن عبد المجيد الثقفي 1 | 4 of 4 |
 | عبد الله بن العباس القرشي from النبي | 1 | 1 | 1 | no_sign 1 | **no sign** | -0.014 | non-dives p43 · dives p38 | – | – | (book) 1 | 0 of 1 |
-| يحيى بن سعيد القطان from محمد بن إبراهيم القرشي | 1 | 1 | 1 | looks_borrowed 1 | **looks borrowed** | +0.030 | non-dives p55 · dives p51 | – | – | حماد بن زيد الأزدي 1 | 1 of 1 |
 
 ### The first-written date of each line
 
@@ -287,21 +284,21 @@ The first-written date of each line: the earliest year a book holding one of its
 | يحيى بن سعيد الأنصاري → مالك بن أنس الأصبحي | 31 | 256 | صحيح البخاري |
 | يحيى بن سعيد الأنصاري → سفيان بن عيينة الهلالي | 29 | 219 | مسند الحميدي |
 | يحيى بن سعيد الأنصاري → حماد بن زيد الأزدي | 28 | 204 | مسند أبي داود الطيالسي |
+| يحيى بن سعيد الأنصاري → جعفر بن عون القرشي | 25 | 310 | تهذيب الآثار للطبري |
 | يحيى بن سعيد الأنصاري → مروان بن معاوية الفزاري | 20 | 463 | الجامع لأخلاق الراوي وآداب السامع للخطيب |
-| يحيى بن سعيد الأنصاري → جعفر بن عون القرشي | 19 | 310 | تهذيب الآثار للطبري |
 | يحيى بن سعيد الأنصاري → عبد الرحمن بن عمرو الأوزاعي | 18 | 360 | المعجم الأوسط للطبراني |
-| يحيى بن سعيد الأنصاري → عبد الوهاب بن عبد المجيد الثقفي | 10 | 256 | صحيح البخاري |
 | يحيى بن سعيد الأنصاري → سفيان الثوري | 10 | 197 | الزهد لوكيع بن الجراح |
+| يحيى بن سعيد الأنصاري → عبد الوهاب بن عبد المجيد الثقفي | 10 | 256 | صحيح البخاري |
 | يحيى بن سعيد الأنصاري → مروان الأصفر | 9 | 643 | ذيل تاريخ بغداد لابن النجار |
 | يحيى بن سعيد الأنصاري → سليمان بن حيان الجعفري | 6 | 261 | صحيح مسلم |
 | يحيى بن سعيد الأنصاري → يحيى بن سعيد القطان | 5 | 354 | صحيح ابن حبان |
-| يحيى بن سعيد الأنصاري → إبراهيم بن أدهم الزاهد | 4 | 571 | تاريخ دمشق لابن عساكر |
 | يحيى بن سعيد الأنصاري → الليث بن سعد الفهمي | 4 | 261 | صحيح مسلم |
 | يحيى بن سعيد الأنصاري → عبد الرحمن بن محمد المحاربي | 4 | 852 | نظم الآلي بالمائة العوالي |
-| يحيى بن سعيد الأنصاري → ابن جريج المكي | 3 | 571 | تاريخ دمشق لابن عساكر |
+| يحيى بن سعيد الأنصاري → إبراهيم بن أدهم الزاهد | 4 | 571 | تاريخ دمشق لابن عساكر |
 | يحيى بن سعيد الأنصاري → أبو حنيفة النعمان التيمي | 3 | 430 | مسند أبي حنيفة رواية أبي نعيم |
 | يحيى بن سعيد الأنصاري → يحيى بن أيوب الغافقي | 3 | 340 | معجم ابن الأعرابي |
 | يحيى بن سعيد الأنصاري → شعبة بن الحجاج العتكي | 3 | 431 | أمالي ابن بشران ( مجالس أخرى ) |
+| يحيى بن سعيد الأنصاري → ابن جريج المكي | 3 | 571 | تاريخ دمشق لابن عساكر |
 | يحيى بن سعيد الأنصاري → عيسى بن يونس السبيعي | 2 | 354 | صحيح ابن حبان |
 | يحيى بن سعيد الأنصاري → عمرو بن الحارث الأنصاري | 2 | 310 | تهذيب الآثار للطبري |
 | يحيى بن سعيد الأنصاري → زهير بن معاوية الجعفي | 2 | 430 | أخبار أصبهان لأبي نعيم |
@@ -328,34 +325,37 @@ The chains decoded for records the corpus left unparsed count here only at posit
 
 | figure | corpus chains through him | his students on them | supplemental chains (settled at him) | his students with them | students they add |
 |---|---|---|---|---|---|
-| يحيى بن سعيد الأنصاري (the hub) | 326 | 37 | 6 | 38 | حماد بن سلمة البصري |
-| عمر بن الخطاب (step) | 328 | 2 | 8 | 5 | عبد الله بن عمرو السهمي, المسور بن مخرمة القرشي, أسلم العدوي |
-| علقمة بن وقاص (step) | 327 | 2 | 4 | 3 | محمد بن إبراهيم التيمي |
-| محمد بن إبراهيم التيمي (step) | 334 | 3 | 3 | 3 | – |
+| يحيى بن سعيد الأنصاري (the hub) | 332 | 37 | 6 | 38 | حماد بن سلمة البصري |
+| عمر بن الخطاب (step) | 328 | 1 | 8 | 4 | عبد الله بن عمرو السهمي, أسلم العدوي, المسور بن مخرمة القرشي |
+| علقمة بن وقاص (step) | 329 | 2 | 4 | 3 | محمد بن إبراهيم التيمي |
+| محمد بن إبراهيم التيمي (step) | 334 | 2 | 3 | 2 | – |
 | أبو سعيد الخدري (named) | 8 | 1 | 0 | 1 | – |
 | أنس بن مالك (named) | 6 | 1 | 0 | 1 | – |
-| عبد الله بن العباس القرشي (top of the chain) | 1 | 1 | 4 | 3 | مجاهد بن جبر القرشي, عمرو بن دينار الجمحي |
+| عبد الله بن العباس القرشي (top of the chain) | 1 | 1 | 5 | 4 | عكرمة مولى ابن عباس, عمرو بن دينار الجمحي, مجاهد بن جبر القرشي |
 
-14 supplemental chains join the case in all.
+15 supplemental chains join the case in all.
 
 ## What the comparison shows
 
 - **The single line agrees.** At every step of the line the classical authors name, our chains are nearly all on it.
   The structure is what Ibn al-Ṣalāḥ describes: single at the start, wide at the end. The network says the same in
-  its own terms. ʿUmar is the common link of his report, Yaḥyā a partial common link, and only
+  its own terms. ʿAlqama is the first split of ʿUmar's report, Yaḥyā a partial common link, and only
   1 independent line remains when the threshold admits only thiqa narrators.
-- **Why the network puts the common link at ʿUmar, not at Yaḥyā.** The network's common link is the uppermost
-  narrator with two branches that each reach further branching (D14–D15). Two chains go from ʿUmar to al-Taymī
-  without ʿAlqama. That gives ʿUmar a second branch, and with it the common link. A few more chains reach al-Taymī
-  without Yaḥyā: Muḥammad b. ʿAmr's five, and six whose «يحيى بن سعيد» the corpus reads as al-Qaṭṭān (d. 198), who
-  cannot have heard al-Taymī. The network's rule counts every such route. The classical account weighs them and sets
-  them aside.
+- **Why the network puts the first split at ʿAlqama, not at Yaḥyā.** The first split is the uppermost
+  narrator with two branches that each reach a book or branch again (D14–D15). One chain, in a book of the sixth
+  century, names Muḥammad b. Sulaymān where the others name al-Taymī. That gives ʿAlqama a second branch, and with it
+  the first split. Five more chains reach al-Taymī through Muḥammad b. ʿAmr instead of Yaḥyā. The network's rule
+  counts every such route. The classical account weighs them and sets them aside. By Juynboll's own rule, which asks
+  for three students who each have two, the common link is Yaḥyā
+  ([both rules](../common_link_rules.md)).
+- **Two corrections.** Eight chains carried errors of the database, and the network named ʿUmar because of them. Six
+  had al-Qaṭṭān (born 120) hearing from al-Taymī (died about 120), where al-Anṣārī is meant. Two left out ʿAlqama,
+  whom their own text names. They are corrected in the open, with the evidence (`config/chain_corrections.yaml`, D269).
 - **The borrowing measure and the critics.** Abū Saʿīd's route and Muḥammad b. ʿAmr's route read as borrowed from
   Yaḥyā's versions. Al-Dāraquṭnī (dq:2269) and Abū Ḥātim (iah:0362) prefer Mālik's line through Yaḥyā to the Abū
   Saʿīd line through Mālik. Al-Dāraquṭnī (dq:0213) prefers Yaḥyā's form to the one Sahl b. Ṣuqayr gives through
   Muḥammad b. ʿAmr. The flag is weak support on its own (about twice as likely under a planted dive), so the measure
-  points the critics' way without settling the question. The route read as al-Qaṭṭān's also reads as borrowed, as a
-  misread «يحيى بن سعيد» would.
+  points the critics' way without settling the question.
 - **The counts of the spread.** Our 37 students below Yaḥyā are the students in the corpus's
   books, not every student the classical authors knew of. The gap to 250–700 is the gap between surviving written
   chains and the lists the counters compiled. Ibn Ḥajar's own count, under a hundred, is nearer ours.
@@ -366,17 +366,14 @@ The chains decoded for records the corpus left unparsed count here only at posit
 
 - **A verdict.** The case states what the classical account and the network each conclude about the structure. It
   does not judge the report.
-- **Juynboll's reading.** His entry on Yaḥyā b. Saʿīd in the Encyclopedia of Canonical Ḥadīth is listed as pending
-  in the encoding. It waits for the text and is not encoded from memory, so the comparison with a modern reading of
-  the same structure is not made yet.
-- **Identities.** Al-Qaṭṭān's six chains are a corpus reading the case can point to but not correct, and the
-  narrator table carries duplicate entries for some men: al-Taymī has a second id, under which a supplemental chain
-  adds him as a student of ʿAlqama.
-  The network's common link at ʿUmar rests on two chains that skip ʿAlqama, which a reader of the books might count
-  as a dropped name.
+- **All of Juynboll's entry.** His claims come from the entry on Yaḥyā b. Saʿīd in the *Encyclopedia of Canonical
+  Ḥadīth* and from the book's introduction, as far as its preview shows them. The
+  [catalogue comparison](#catalogue-comparison--actions-are-judged-by-intentions) below lists each one.
+- **Identities.** The narrator table carries duplicate entries for some men: al-Taymī has a second id, under which a
+  supplemental chain adds him as a student of ʿAlqama.
 - **Absence of borrowing.** The single route that shows no sign (Ibn ʿAbbās's, one version) is not cleared by it: the
   instrument misses about two planted dives in three.
-- **The supplemental chains.** Records the corpus left unparsed add 14 chains at settled positions.
+- **The supplemental chains.** Records the corpus left unparsed add 15 chains at settled positions.
   Every measure above is without them (D200).
 
 ## Catalogue comparison · Actions are judged by intentions
@@ -385,9 +382,9 @@ Of 184 candidate versions, 164 carry the selected report. Their 328 distinct cha
 
 Of 349 chains selected by wording, keep only those starting at عمر بن الخطاب العدوي (r5913).
 
-By our rule the common link of these chains is **علقمة بن وقاص العتواري (r5719)**. By Juynboll’s own rule, which asks for three students who each have two of their own, the common link of these chains is **يحيى بن سعيد الأنصاري (r8272)** ([both rules](../common_link_rules.md)).
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **يحيى بن سعيد الأنصاري (r8272)**. By this project’s looser measure they have one first split, **علقمة بن وقاص العتواري (r5719)** ([both rules](../common_link_rules.md)).
 
-Filtering removes 23 distinct chains (dates 22, critic 0, borrowed 1, overlaps counted once). The remaining 305 give **محمد بن إبراهيم القرشي (r6796)**. Removing borrowed routes alone moves the lead from علقمة بن وقاص العتواري (r5719) to محمد بن إبراهيم القرشي (r6796).
+Filtering removes 17 distinct chains (dates 14, critic 0, borrowed 4, overlaps counted once). The remaining 311 give **علقمة بن وقاص العتواري (r5719)**.
 
 Within the Six Books, 26 chains give يحيى بن سعيد الأنصاري (r8272). The wider search adds 302 chains from other books.
 
@@ -401,11 +398,11 @@ Earliest book bound **179 AH** · موطأ مالك برواية محمد بن �
 
 | Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
-| enc | xx | hub | يحيى بن سعيد الأنصاري · Yaḥyā is the clearest common link he found in the whole canonical literature, with six plausible partial common links. | different | r8272 · chains 323 · pupils 37 | different r8272 · chains 301 · pupils 37 |
+| enc | xx | hub | يحيى بن سعيد الأنصاري · Yaḥyā is the clearest common link he found in the whole canonical literature, with six plausible partial common links. | different | r8272 · chains 323 · pupils 37 | different r8272 · chains 310 · pupils 37 |
 | enc | 677 | context | يحيى بن سعيد الأنصاري · Yaḥyā is the only transmitter with whom the tradition may be identified, and may have brought it into circulation. | open | No equivalent test | — |
 | enc | xx | partial | يحيى بن سعيد الأنصاري → مالك بن أنس · Mālik is a partial common link. | agree | r6659 · chains 31 · pupils 6 | agree r6659 · chains 29 · pupils 5 |
 | enc | xx | partial | يحيى بن سعيد الأنصاري → عبد الله بن المبارك · Ibn al-Mubārak is a partial common link. | agree | r4716 · chains 39 · pupils 8 | agree r4716 · chains 35 · pupils 8 |
-| enc | xx | partial | يحيى بن سعيد الأنصاري → سفيان بن عيينة · Ibn ʿUyayna is a partial common link. | agree | r3443 · chains 29 · pupils 8 | agree r3443 · chains 27 · pupils 8 |
+| enc | xx | partial | يحيى بن سعيد الأنصاري → سفيان بن عيينة · Ibn ʿUyayna is a partial common link. | agree | r3443 · chains 29 · pupils 8 | agree r3443 · chains 29 · pupils 8 |
 | enc | xx | partial | يحيى بن سعيد الأنصاري → يزيد بن هارون · Yazīd b. Hārūn is a partial common link. | agree | r8488 · chains 53 · pupils 14 | agree r8488 · chains 53 · pupils 14 |
 | enc | xx | partial | يحيى بن سعيد الأنصاري → حماد بن زيد · Ḥammād b. Zayd is a partial common link. | agree | r2491 · chains 28 · pupils 9 | agree r2491 · chains 28 · pupils 9 |
 | enc | xx | partial | يحيى بن سعيد الأنصاري → زهير بن محمد · Zuhayr b. Muḥammad is a partial common link. | different | r3041 · chains 1 · pupils 0 | different r3041 · chains 1 · pupils 0 |
@@ -416,7 +413,7 @@ Earliest book bound **179 AH** · موطأ مالك برواية محمد بن �
 | enc | xxii | context | حفص بن غياث · Ḥafṣ b. Ghiyāth's line is a single strand. | open | No equivalent test | — |
 | enc | xxii | context | الليث بن سعد · Al-Layth b. Saʿd's line is a single strand. | open | No equivalent test | — |
 | enc | 676 | context | Most of the long list of men said to have heard the saying from Yaḥyā is apocryphal (n. 8). | open | No equivalent test | — |
-| enc | 676 | borrowed | محمد بن عمرو بن علقمة · The route from al-Rabīʿ b. Ziyād through Muḥammad b. ʿAmr b. ʿAlqama to Muḥammad b. Ibrāhīm passes Yaḥyā by and is a dive (n. 9, with Ibn Ḥajar's remark that al-Rabīʿ heard it from Yaḥyā himself). | looks_borrowed | r7225 · chains 5 · pupils 1 · 4 flags / 4 readable | looks_borrowed r7225 · chains 4 · pupils 1 · 3 flags / 3 readable |
+| enc | 676 | borrowed | محمد بن عمرو بن علقمة · The route from al-Rabīʿ b. Ziyād through Muḥammad b. ʿAmr b. ʿAlqama to Muḥammad b. Ibrāhīm passes Yaḥyā by and is a dive (n. 9, with Ibn Ḥajar's remark that al-Rabīʿ heard it from Yaḥyā himself). | looks_borrowed | r7225 · chains 5 · pupils 1 · 4 flags / 4 readable | no_reading r7225 · chains 1 · pupils 1 · 0 flags / 0 readable |
 | enc | 676 | context | A route through Mālik, Zayd b. Aslam and Abū Saʿīd al-Khudrī in the Ḥilya is fabricated (nn. 4 and 9). | open | No equivalent test | — |
 
 ### Compiler witnesses · post hoc
