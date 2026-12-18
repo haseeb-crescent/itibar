@@ -181,8 +181,9 @@ function narratorCard(doc) {
   const info = el("p", "", "meta");
   if (died) info.append(el("span", `d. ${died} AH`));
   info.append(el("span", `on a chain in ${routes.toLocaleString()} ${routes === 1 ? "saying" : "sayings"}`));
-  if (cl) info.append(el("span", `${cl.toLocaleString()} ${cl === 1 ? "saying spreads" : "sayings spread"} from him${
-    clj ? ` (${clj.toLocaleString()} by Juynboll’s rule)` : ""}`));
+  for (const [n, name] of [[clj, "common link"], [cl, "first split"]]) {
+    if (n) info.append(el("span", `${name} of ${n.toLocaleString()}`));
+  }
   item.append(info);
   return item;
 }

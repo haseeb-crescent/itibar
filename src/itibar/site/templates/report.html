@@ -198,9 +198,9 @@
     <dt>{{ t('number-class', 'Number class') }}</dt>
     <dd>{% if spec.number_class %}{{ t(spec.number_class.glossary, spec.number_class.term) }} {{ arab(spec.number_class.arabic) }} — {{ spec.number_class.gloss }}{% else %}<span class="quiet">not assigned (no line)</span>{% endif %}</dd>
     <dt>{{ t('common-link', 'Common link') }}</dt>
-    <dd>{% if spec.common %}{% for c in spec.common %}{{ c.html }}{% if c.died %} <span class="quiet">{{ c.died }}</span>{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}{% else %}<span class="quiet">none</span>{% endif %}</dd>
-    <dt>{{ t('common-link', 'Common link, Juynboll’s rule') }}</dt>
     <dd>{% if spec.common_juynboll %}{% for c in spec.common_juynboll %}{{ c.html }}{% if c.died %} <span class="quiet">{{ c.died }}</span>{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}{% else %}<span class="quiet">none</span>{% endif %}</dd>
+    <dt>{{ t('first-split', 'First split') }}</dt>
+    <dd>{% if spec.common %}{% for c in spec.common %}{{ c.html }}{% if c.died %} <span class="quiet">{{ c.died }}</span>{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}{% else %}<span class="quiet">none</span>{% endif %}</dd>
     <dt>{{ t('terminus', 'Dates of the bottlenecks') }}</dt>
     <dd>{% if spec.cuts %}{% for c in spec.cuts %}{{ c.html }} <span class="quiet">{{ c.died or 'date not recorded' }}</span>{% if not loop.last %}; {% endif %}{% endfor %}{% else %}<span class="quiet">no bottleneck with everyone counted</span>{% endif %}</dd>
   </dl>

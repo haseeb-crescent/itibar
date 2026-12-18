@@ -817,8 +817,8 @@ def plain_words() -> str:
         "We asked three questions of about 8,000 such cases.",
         "1. **Where is the disagreement?** The critic's pivot, the man whose students disagree (here, Ḥumayd), is "
         "almost never the point where the whole family of chains first branches, the network's common link. It "
-        "is usually lower down: a famous transmitter whose students split. Juynboll thought the two came "
-        "very close. By his own, stricter rule they are the same man more often, but still in a minority.",
+        "is usually lower down: a famous transmitter whose students split. Juynboll thought the pivot and his "
+        "common link came very close. By his own, stricter rule they are the same man more often, but still in a minority.",
         "2. **What did they weigh?** Mostly, the critics chose the version carried by better-graded students, by "
         "the student closest to the teacher, and by more independent lines. These are things they could count. "
         "But in more than a quarter of choices, none of those favoured the version they picked.",

@@ -20,7 +20,7 @@ import pandas as pd
 
 from itibar import config, data, paths
 
-RULES = {"common_links": "Common link", "common_links_juynboll": "Common link, Juynboll’s rule"}
+RULES = {"common_links_juynboll": "Common link", "common_links": "First split"}      # the site's names (D271)
 SANITY = {"al-Zuhri": 7272, "Qatada": 6458, "al-A'mash": 3629, "Shu'ba": 3795, "Malik": 6659}
 
 
@@ -220,8 +220,8 @@ def report(df: pd.DataFrame | None = None, con=None) -> str:
           "Counted over (group, common link) pairs; death years AH as recorded in `rawis.death_year`. The last column is "
           "Juynboll's rule over every group.", ""]
     by_class = {rule: {"Ṣaḥīḥayn": p[p["in_sahihayn"]], "ṣaḥīḥ class": p[p["in_sahih_class"]], "all": p}
-                for rule, p in zip(RULES.values(), (pairs, his))}
-    classes = {**by_class["Common link"], "all, Juynboll's rule": his}
+                for rule, p in zip(RULES.values(), (his, pairs))}
+    classes = {**by_class[RULES["common_links"]], "all, Juynboll's rule": his}
     bins = list(range(0, 401, 25))
     L += ["| death year AH | " + " | ".join(classes) + " |", "|---|" + "---|" * len(classes)]
     for lo in bins[:-1]:
@@ -261,7 +261,7 @@ def report(df: pd.DataFrame | None = None, con=None) -> str:
 
 
 def _fig4(by_class: dict[str, dict[str, pd.DataFrame]]) -> None:
-    """One panel per rule, on the same scales: rule -> collection class -> its pairs."""
+    """One panel per rule, under its name, on the same scales: name -> collection class -> its pairs."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -288,11 +288,11 @@ def _fig4(by_class: dict[str, dict[str, pd.DataFrame]]) -> None:
         ax.legend(frameon=False, fontsize=8)
     for ax in np.atleast_1d(axes):
         ax.text(150, ax.get_ylim()[1] * 0.97, "2nd century AH", ha="center", va="top", fontsize=8, color=F.INK2)
-    np.atleast_1d(axes)[0].set_ylabel("share of (group, common link) pairs")
-    fig.supxlabel("death year of the common link (AH, 10-year bins)", fontsize=10, y=0.09)
-    fig.suptitle("When common links died, by collection class")
-    fig.text(0.01, 0.01, "Common link: two branches that reach the books or branch again, and none above. Juynboll’s rule: "
-             "three students who each have two, and none above.\nCompanions included. Source: hadith-kg (CC-BY-4.0), "
+    np.atleast_1d(axes)[0].set_ylabel("share of (theme, narrator) pairs")
+    fig.supxlabel("death year (AH, 10-year bins)", fontsize=10, y=0.09)
+    fig.suptitle("When the common links and the first splits died, by collection class")
+    fig.text(0.01, 0.01, "Common link (Juynboll’s rule): three students who each have two, and none above. First split (itibar’s "
+             "measure): two branches that reach\nthe books or branch again, and none above. Companions included. Source: hadith-kg (CC-BY-4.0), "
              "itibar bundles.", fontsize=7, color=F.MUTED)
     fig.subplots_adjust(left=0.08, right=0.98, top=0.84, bottom=0.23, wspace=0.06)
     out = paths.FIGURES_DIR

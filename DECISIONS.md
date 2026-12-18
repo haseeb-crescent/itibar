@@ -3592,10 +3592,15 @@ Sulaymān in al-Taymī's place) and the route of al-Rabīʿ b. Ziyād from Muḥ
 540745), which the critics knew and judged a mistake. The gold case goes from 14 known exceptions to 6. Our rule now
 gives ʿAlqama for ʿUmar's report, not ʿUmar, and his gives Yaḥyā b. Saʿīd al-Anṣārī before and after.
 
-The other misidentifications confirmed in `reports/audit_upstream.md` are not applied here: that is its own piece of
+These eight are the only chains corrected anywhere: the same kinds of error in other themes stay as the source has them.
+That includes the other misidentifications confirmed in `reports/audit_upstream.md`. Correcting those is its own piece of
 work, with its own effect on every result. The wording and ʿilal runs registered before this decision keep the data they
 were run on. The fixture's text digest (`tests/fixture/text_digest.json`) is rewritten for one changed cell: with ʿAlqama
 restored, ʿIyāḍ's chain in version 34257200 matches al-Bukhārī's in full, not in part.
+
+The gold error rate (audit §10, D53) counts the eight and is now 12 of 749 chains (1.60%). It was 14 of 843. The gold
+cases have covered one saying each since sayings were built, but the audit still divided by the whole theme's chains; it
+now takes the case's own scope (`gold.scope_chains`).
 
 **D270 · 2026-12-17.** The check on his own cases failed, and the rule stays. The predictions say that on his books his
 rule should name his men more often than ours. It names 3 of 16, and ours 6. The cause was looked for before any other
@@ -3606,3 +3611,11 @@ than the nine; and in three cases he passes over a man above who also qualifies.
 men he calls common links from those he doubts. So `juynboll` follows the rule as he wrote it, and the report says that
 his practice was looser. A looser reading, (2, 2), was added after this result (`juynboll_loose`). It appears in the
 census only, marked as later, and nothing is scored with it.
+
+**D271 · 2026-12-18.** Two names for visitors. On the site Juynboll's rule is the "common link" and ours is the "first
+split": the earliest narrator at which a saying's chains divide into two lines that both carry on into the books. The
+term is his and Schacht's, so it should mean what he meant by it. Ours is looser, and one late or mistaken chain can move
+it, as in theme 319. Only what a visitor reads changes: the site, the glossary, the case pages, figure 4 and the
+plain-words section of `reports/common_link_rules.md`. Code, stored columns and receipts keep their names
+(`common_links` is ours, `common_links_juynboll` his), and so do the registered reports. Where a findings page quotes
+such a report, the site puts in the new name and says so (`itibar.site.plainmd.our_name`).

@@ -116,20 +116,38 @@ class Names:
 
 
 @pytest.mark.parametrize("ours, his, says", [
-    (["r1"], [], "No narrator here meets it."),
-    (["r1"], ["r1"], "It gives the same narrator."),
-    (["r1", "r2"], ["r2", "r1"], "It gives the same narrators."),
-    (["r1"], ["r2"], "By that rule the common link is <b>r2</b> (d. 143 AH"),
-    (["r1"], ["r2", "r3", "r4", "r5"], "By that rule there are 4 common links, among them"),
+    (["r1"], [], "It has no common link: no narrator here has three students who each passed it to at least two more."),
+    (["r1"], ["r1"], "That narrator is also its common link, with three students"),
+    (["r1", "r2"], ["r2", "r1"], "They are also its common links, each with three students"),
+    (["r1"], ["r2"], "Its common link is r2 (d. 143 AH (760–761 CE)), the first narrator with three students"),
+    (["r1"], ["r2", "r3"], "Its common links are r2 (d. 143 AH (760–761 CE)) and r3 (d. 143 AH (760–761 CE)), the first narrators"),
+    (["r1"], ["r2", "r3", "r4", "r5"], "It has 4 common links, the first narrators with three students"),
 ])
 def test_each_page_says_what_his_rule_gives(ours, his, says):
-    text = str(view.juynboll_sentence({"common_links": ours, "common_links_juynboll": his,
-                                       "cl_juynboll_death_year": [143] * len(his),
-                                       "cl_juynboll_death_year_raw": ["143"] * len(his)}, Names()))
-    assert text.startswith("Juynboll’s own rule asks for three students") and says in text
+    text = str(view.common_link_sentence({"common_links": ours, "common_links_juynboll": his,
+                                          "cl_juynboll_death_year": [143] * len(his),
+                                          "cl_juynboll_death_year_raw": ["143"] * len(his)}, Names()))
+    assert "glossary/#common-link" in text
+    assert re.sub("<[^>]+>", "", text).startswith(says)
 
 
-@pytest.mark.parametrize("counts, says", [({"common_juynboll": 3}, "from him , 3 by Juynboll’s rule."), ({}, "from him .")])
+@pytest.mark.parametrize("links, says", [
+    ([], None),
+    (["r1"], "Its chains first split at r1 (d. 143 AH (760–761 CE)): 2 students carry it on from him."),
+    (["r1", "r2"], "Its chains first split at 2 narrators: r1 and r2."),
+    (["r1", "r2", "r3", "r4"], "Its chains first split at 4 different narrators, among them r1, r2 and r3."),
+])
+def test_each_page_says_where_the_chains_first_split(links, says):
+    """Our own common link. The receipt and the columns keep their names (D271)."""
+    steps = {"structure": [{"check": "Common links", "data": {"qualifying_branches": {"r1": ["a", "b"]}}}]}
+    text = view.split_sentence({"common_links": links, "cl_death_year": [143] * len(links),
+                                "cl_death_year_raw": ["143"] * len(links)}, Names(), steps)
+    assert (text and re.sub("<[^>]+>", "", str(text))) == says
+    assert text is None or "glossary/#first-split" in text
+
+
+@pytest.mark.parametrize("counts, says", [({"common_juynboll": 3}, "the common link of 3 sayings and the first split of 1 saying."),
+                                         ({}, "He is the first split of 1 saying.")])
 def test_a_narrator_page_leaves_his_count_out_when_the_release_has_none(tmp_path, counts, says):
     """The live site is built from a pinned release. One made before D266 has no count by his rule."""
     from itibar.site.pages import Pages
@@ -137,11 +155,10 @@ def test_a_narrator_page_leaves_his_count_out_when_the_release_has_none(tmp_path
     page = Pages(tmp_path).page("narrators/5", "narrator.html", "x", lazy=True, declared={}, person=person, ar="x",
                                 role_counts={"common": 1, "cut": 2, "routes": 4, **counts})
     text = " ".join(re.sub(r"<[^>]+>", " ", (page / "index.html").read_text(encoding="utf-8")).split())
-    assert "1 saying spreads from him" in text and says in text
-    assert ("Juynboll" in text) == bool(counts)
+    assert says in text and ("common link" in text) == bool(counts)
 
 
-def test_a_theme_page_lists_the_common_link_by_both_rules(tmp_path):
+def test_a_theme_page_lists_the_common_link_and_the_first_split(tmp_path):
     from itibar.site.pages import Pages
     years = lambda n: {"death_year": [143] * n, "death_year_raw": ["143"] * n}  # noqa: E731
     theme = {"group_id": 7, "common_links": [f"r{i}" for i in range(1, 7)], "common_links_juynboll": ["r9"],
@@ -150,14 +167,14 @@ def test_a_theme_page_lists_the_common_link_by_both_rules(tmp_path):
     assert [len(ours), len(his)] == [6, 1] and "143 AH" in his[0]["died"]
     show = dict(theme=theme, rows=[], heads={}, companions={}, number_class=None, grade_code=None)
     pages = Pages(tmp_path)
-    for links, text in ((his, "Common link, Juynboll’s rule <b>r9</b>"), ([], "Common link, Juynboll’s rule none")):
+    for links, text in ((his, "Common link <b>r9</b>"), ([], "Common link none")):
         page = pages.page("reports/7", "theme.html", "A theme", common=ours, common_juynboll=links, **show) / "index.html"
         facts = re.search(r"<dl class=\"?facts\"?>(.*?)</dl>", page.read_text(encoding="utf-8"), re.S).group(1)
         plain = " ".join(re.sub(r"</?(?!b\b)[a-z][^>]*>", " ", facts).split())
         assert "<b>r4</b> d. 143 AH" in plain and "<b>r5</b>" not in plain and "and 2 more" in plain and text in plain
 
 
-def test_a_case_page_names_the_common_link_by_both_rules(con, corpus):
+def test_a_case_page_names_the_common_link_and_the_first_split(con, corpus):
     """The opening hadith: ours is ʿAlqama, because one late chain gives him a second student; his is Yaḥyā."""
     from types import SimpleNamespace
 
@@ -166,4 +183,23 @@ def test_a_case_page_names_the_common_link_by_both_rules(con, corpus):
     here = {c.sanad_id for c in load.chains_by_group(con, [319])[319] if c.rawis and c.rawis[-1] == 5913}
     case = SimpleNamespace(gs=[319], path=here, inputs=SimpleNamespace(con=con, corpus=corpus), label_for=lambda v: f"r{v}")
     note = Episode.link_note(case)
-    assert "is **r5719**. By Juynboll’s own rule" in note and "is **r8272** (" in note
+    assert "have one common link, **r8272**." in note and "have one first split, **r5719** (" in note
+
+
+def test_the_site_calls_our_measure_the_first_split():
+    """The reports on the findings pages were written before D271 and call ours the common link."""
+    from itibar.site import findings, plainmd
+    assert plainmd.our_name("Common links, a partial common link, the common link.") == (
+        "First splits, a partial common link, the first split.", True)
+    assert plainmd.our_name("Juynboll and his common link")[1] is False
+    assert plainmd.our_name("κ counts lines.") == ("κ counts lines.", False)
+    assert findings.FIRST_SPLIT <= {slug for _, slug, *_ in findings.FINDINGS}
+
+
+def test_the_figure_names_both():
+    import csv
+
+    from itibar.narrators import RULES
+    assert RULES == {"common_links_juynboll": "Common link", "common_links": "First split"}
+    with (paths.FIGURES_DIR / "fig4_cl_death_years.csv").open(encoding="utf-8") as f:
+        assert {r["rule"] for r in csv.DictReader(f)} == set(RULES.values())

@@ -50,13 +50,13 @@ FIGURES = [
      "Matches to the lists of al-Kattānī and al-Suyūṭī, binned by their narrator-threshold results.",
      ["fig3_lists_bins"]),
     ("fig4_cl_death_years", "When the common links died",
-     "Death-year distributions of common links by collection class, by our rule and by Juynboll’s.", ["fig4_cl_death_years"]),
+     "Death years of the common links (Juynboll’s rule) and of the first splits (itibar’s looser measure), by collection class.", ["fig4_cl_death_years"]),
     ("fig5_chapter_census", "Transmission across the topic tree",
      "Number class, single routes, and corroboration by chapter.", ["fig5_chapter_census"]),
     ("fig6_residue", "Where the derived and recorded grades differ",
      "The disagreements by mechanical cause and direction.", ["fig6_residue"]),
 ]
-ROUTE_LISTS = {"common": "Where it begins to spread", "common_juynboll": "Where it begins to spread, by Juynboll’s rule",
+ROUTE_LISTS = {"common_juynboll": "The common link", "common": "The first split",
                "cut": "A bottleneck", "routes": "On a line to the books"}
 ROUTE_TEASER = 3
 BROWSE_TEASER = 30
@@ -289,8 +289,8 @@ class Pages:
 
     def narrator(self, corpus, rid, membership, census, catalog, routes=None):
         person = corpus.people[rid]
-        role_lists = {"common": [r["group_id"] for r in membership if r["common_link"]],
-                      "common_juynboll": [r["group_id"] for r in membership if r["common_link_juynboll"]],
+        role_lists = {"common_juynboll": [r["group_id"] for r in membership if r["common_link_juynboll"]],
+                      "common": [r["group_id"] for r in membership if r["common_link"]],
                       "cut": [r["group_id"] for r in membership if r["cut_vertex"]],
                       "routes": [r["group_id"] for r in membership]}
         role_counts = {"common": census.get("groups_common_link", len(role_lists["common"])),
@@ -427,7 +427,8 @@ class Pages:
             members = [b for b in books if test(corpus.books[b["id"]]) and not any(b in g["books"] for g in groups)]
             if members:
                 groups.append({"label": label, "term": glossary_id, "books": members})
-        notable = sorted((r for r in census.values() if r.get("groups_common_link")), key=lambda r: (-r["groups_common_link"], r["rawi_id"]))[:60]
+        notable = sorted((r for r in census.values() if r.get("groups_common_link_juynboll")),
+                         key=lambda r: (-r["groups_common_link_juynboll"], r["rawi_id"]))[:60]
         names = view.Names(corpus, {r["rawi_id"]: True for r in notable})
         narrators = [{"html": names.html(f"r{r['rawi_id']}"), "cl": r["groups_common_link"], "clj": r["groups_common_link_juynboll"], "died": vocab.died(r["death_year"]),
                       "level": vocab.level(r["taqrib_level"])} for r in notable]

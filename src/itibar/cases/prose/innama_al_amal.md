@@ -79,12 +79,12 @@ the source the measure tests against.
 
 - **The single line agrees.** At every step of the line the classical authors name, our chains are nearly all on it.
   The structure is what Ibn al-Ṣalāḥ describes: single at the start, wide at the end. The network says the same in
-  its own terms. ʿAlqama is the common link of ʿUmar's report, Yaḥyā a partial common link, and only
+  its own terms. ʿAlqama is the first split of ʿUmar's report, Yaḥyā a partial common link, and only
   {{structure.319.kappa.thiqa_up}} independent line remains when the threshold admits only thiqa narrators.
-- **Why the network puts the common link at ʿAlqama, not at Yaḥyā.** The network's common link is the uppermost
+- **Why the network puts the first split at ʿAlqama, not at Yaḥyā.** The first split is the uppermost
   narrator with two branches that each reach a book or branch again (D14–D15). One chain, in a book of the sixth
   century, names Muḥammad b. Sulaymān where the others name al-Taymī. That gives ʿAlqama a second branch, and with it
-  the common link. Five more chains reach al-Taymī through Muḥammad b. ʿAmr instead of Yaḥyā. The network's rule
+  the first split. Five more chains reach al-Taymī through Muḥammad b. ʿAmr instead of Yaḥyā. The network's rule
   counts every such route. The classical account weighs them and sets them aside. By Juynboll's own rule, which asks
   for three students who each have two, the common link is Yaḥyā
   ([both rules](../common_link_rules.md)).

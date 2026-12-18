@@ -214,21 +214,21 @@ class Episode(K.Case):
         return note
 
     def link_note(self):
-        """The common link of the selected chains by our rule and by Juynboll's own (DECISIONS D266)."""
+        """The common link of the selected chains, which is Juynboll's, and their first split, ours (D266, D271)."""
         chains = {c.sanad_id: c for g in sorted(self.gs) for c in load.chains_by_group(self.inputs.con, [g]).get(g, [])
                   if c.sanad_id in self.path}
         links = rules.links_of([chains[s] for s in sorted(chains)], self.inputs.corpus, min(self.gs))
 
-        def found(rule):
+        def found(rule, name):
             who = [f"**{self.label_for(v)}**" if isinstance(v, int) else "an unnamed companion" for v in links[rule]["links"]]
             if not who:
-                return "these chains have no common link"
+                return f"have no {name}"
             if len(who) == 1:
-                return f"the common link of these chains is {who[0]}"
-            some = f", among them {', '.join(who[:3])}" if len(who) > 3 else f": {', '.join(who)}"
-            return f"these chains have {len(who)} common links{some}"
-        return (f"By our rule {found('itibar')}. By Juynboll’s own rule, which asks for three students who each have two of "
-                f"their own, {found('juynboll')} ([both rules](../common_link_rules.md)).")
+                return f"have one {name}, {who[0]}"
+            return f"have {len(who)} {name}s" + (f", among them {', '.join(who[:3])}" if len(who) > 3 else f": {', '.join(who)}")
+        return (f"By Juynboll’s rule, which asks for three students who each have two of their own, these chains "
+                f"{found('juynboll', 'common link')}. By this project’s looser measure they {found('itibar', 'first split')} "
+                "([both rules](../common_link_rules.md)).")
 
     def paths_for(self, texts):
         return {int(s): self.inputs.paths[s] for chains in texts.chains for s in chains if s in self.inputs.paths}

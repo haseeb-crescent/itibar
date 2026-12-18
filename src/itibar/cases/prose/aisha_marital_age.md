@@ -33,8 +33,8 @@ view is reported through others. The passages are quoted below.
   agrees with him on {{claims.agree.cl.0}} of {{claims.agree.cl.1}} common links, {{claims.agree.pcl.0}} of
   {{claims.agree.pcl.1}} partial common links and {{claims.agree.not_cl.0}} of {{claims.agree.not_cl.1}} figures he
   calls no common source.
-- **Where they part.** Our network makes Hishām a partial common link, not the common link. For ʿĀʾisha's report its
-  common link is ʿĀʾisha herself, because routes that bypass Hishām reach her on lines of their own. Little reads
+- **Where they part.** Our network makes Hishām a partial common link, not the first split. For ʿĀʾisha's report the
+  first split is ʿĀʾisha herself, because routes that bypass Hishām reach her on lines of their own. Little reads
   those routes as dives; the network counts them as lines.
 - **The borrowing measure.** It asks whether a route's words lean toward Hishām's versions more than toward the
   report's other lines. Of the {{dives.n_routes}} routes Little calls secondary:
@@ -105,7 +105,7 @@ view is reported through others. The passages are quoted below.
 - **Where they part, and why.** The two methods agree on what the chains are and part on what the routes around
   Hishām mean. The network's rule counts a route as a separate line when its narrators do not pass through Hishām.
   Little's method also weighs whether a route's wording and timing make it secondary. The routes he reads as
-  secondary are, for the network, the lines that make ʿĀʾisha the common link.
+  secondary are, for the network, the lines that make ʿĀʾisha the first split.
 - **What the borrowing measure adds.** Little, case by case, names the version a route was taken from. The measure
   asks only whether the route's words lean toward Hishām's, and with low power: {{dives.reads.no_sign}} of
   {{dives.n_routes}} routes show no sign, which the committed rule reads as no evidence either way. The one route that

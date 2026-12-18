@@ -171,7 +171,7 @@ function audit(target, [data], definition, key) {
   target.append(intro);
   if (impact.length) {
     const { before, after } = impact[0];
-    const fields = [["edges", "links"], ["kappa", "independent-line counts"], ["cut_vertices", "bottlenecks"], ["common_links", "common links"]];
+    const fields = [["edges", "links"], ["kappa", "independent-line counts"], ["cut_vertices", "bottlenecks"], ["common_links", "first splits"]];
     const changed = fields.filter(([key]) => JSON.stringify(before[key]) !== JSON.stringify(after[key])).map(([, label]) => label);
     const stayed = fields.filter(([, label]) => !changed.includes(label)).map(([, label]) => label);
     const line = el("p", "In the scratch comparison ");
@@ -238,9 +238,9 @@ const forms = {
   connected: "connected chain", disconnected: "broken chain", extra_narrator: "additional narrator", other: "other variation",
 };
 const positions = {
-  exact: "common link", partial: "partial common link", one_off_student: "near the common link, one student away",
-  one_off_teacher: "near the common link, one teacher away", above: "elsewhere, above the common link",
-  below: "elsewhere, below the common link", elsewhere: "elsewhere in the network", no_common_link: "no common link",
+  exact: "first split", partial: "partial common link", one_off_student: "near the first split, one student away",
+  one_off_teacher: "near the first split, one teacher away", above: "elsewhere, above the first split",
+  below: "elsewhere, below the first split", elsewhere: "elsewhere in the network", no_common_link: "no first split",
 };
 const decisions = {
   prefer: "preferred", both: "accepted both forms", reject: "rejected", none: "gave no preference",
@@ -316,7 +316,7 @@ function lists(target, [entries]) {
   }
 }
 const comparisons = {
-  aisha_marital_age: "Hishām carries most chains. Counting the chains Little treats as secondary as separate lines places the common link at ʿĀʾisha.",
+  aisha_marital_age: "Hishām carries most chains. Counting the chains Little treats as secondary as separate lines places the first split at ʿĀʾisha.",
   man_kadhaba: "All the companions Ibn Ḥajar calls sound appear on the chains. His companion count and the independent lines measure different things.",
   innama_al_amal: "The single early line dominates. The books here record fewer students below Yaḥyā than the classical estimates.",
 };

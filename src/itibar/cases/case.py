@@ -3,8 +3,8 @@
 The study's claims are its encoding (labels/ilal/replication/<study>.yaml, committed before the case ran). The case
 reads them beside our measures on the hadith's meaning groups (`itibar.ilal.replication.groups_of`):
 
-- the tree: our narrator graph on the groups, the study's hub and our common links marked (a Mermaid diagram);
-- structure: our common links (by companion and by group), partial common links, independent lines at each threshold;
+- the tree: our narrator graph on the groups, the study's hub and our first splits marked (a Mermaid diagram);
+- structure: our first splits (by companion and by group), partial common links, independent lines at each threshold;
 - the claims side by side: T7's (common links, independent branches, wording, dating) for a study, each classical
   claim with its quoted page for an account;
 - borrowing per dive (itibar.cases.borrow, committed before any case: reports/cases/borrowing.md), with the reading's
@@ -166,7 +166,7 @@ class Case:
         self.nasab = dict(zip(ids, rw["nasab"].fillna("")))
         con.register("case_groups", pd.DataFrame({"g": sorted(self.gs) or [-1]}))
         self.sanads = con.sql("""SELECT id AS sanad_id, hadith_id, group_id FROM sanads
-                                 WHERE group_id IN (SELECT g FROM case_groups)""").df()
+                                 WHERE group_id IN (SELECT g FROM case_groups) ORDER BY id""").df()
         self.on = {int(r) for (r,) in con.sql("""SELECT DISTINCT sr.rawi_id FROM sanads s JOIN sanad_rawis sr
                    ON sr.sanad_id = s.id WHERE s.group_id IN (SELECT g FROM case_groups)""").fetchall() if r == r}
         self.I = B.load()                  # the corpus inputs and the instrument (core's globals)
@@ -372,7 +372,7 @@ def sec_structure(K: Case) -> tuple[dict, str]:
                      " / ".join("–" if v is None else str(v) for v in kap.values())])
     md = ("The network's committed structure on each whole group (unit G for the group, unit K for each companion's "
           "report; the full lists are in the case data).\n\n"
-          + table(["group", "common links of the group", "common links by companion (the six largest reports)",
+          + table(["group", "first splits of the group", "first splits by companion (the six largest reports)",
                    "partial common links", "independent lines: all / above matrūk / ṣadūq up / thiqa up"], rows))
     return data, md
 
@@ -389,10 +389,10 @@ def sec_hub(K: Case) -> tuple[dict, str]:
         roles = []
         for (g, cp), v in K.cl_k.items():
             if h in v:
-                roles.append(f"common link of {K.nm(cp)}'s report in group {g}")
+                roles.append(f"first split of {K.nm(cp)}'s report in group {g}")
         for g, v in K.cl_g.items():
             if h in v:
-                roles.append(f"common link of group {g}")
+                roles.append(f"first split of group {g}")
         for g in K.rec.index:
             v = K.rec.at[g, "pcl_k2"]
             if v is not None and f"r{h}" in list(v):
@@ -403,7 +403,7 @@ def sec_hub(K: Case) -> tuple[dict, str]:
         lines.append(f"- **{K.label(h)}**: {len(through)} of the report's {tot} chains ({pct(data[h]['share'])}) pass "
                      f"through him, from {len(st)} students ({data[h]['students_with_two_chains']} with two chains "
                      f"or more); his teachers on them: " + ", ".join(f"{K.nm(t)} {n}" for t, n in teach.most_common(4))
-                     + ". Our network: " + ("; ".join(roles) if roles else "not a common link, not a partial one")
+                     + ". Our network: " + ("; ".join(roles) if roles else "not a first split, not a partial common link")
                      + ".")
     return data, "\n".join(lines)
 
@@ -455,9 +455,9 @@ def sec_tree(K: Case, dives: dict) -> tuple[dict, str]:
             lines.append(f"  class {','.join(nid(v) for v in sorted(vs))} {c}")
     lines.append("```")
     key = ("Each box: a narrator and the number of the report's chains through him; each arrow: the chains from "
-           "teacher to student. Yellow: the study's hub. Green: our common links (by companion or group). Pale "
+           "teacher to student. Yellow: the study's hub. Green: the first splits (by companion or group). Pale "
            "green: our partial common links. Red: the figures of the routes the study calls dives. Only narrators "
-           f"with {k} chains or more are drawn, with the hub and the dives' figures always and our common links "
+           f"with {k} chains or more are drawn, with the hub and the dives' figures always and the first splits "
            f"(the {len((ours & keep))} with the most chains of {len(ours & set(Nn))}); the full edge list is in the "
            "case data.")
     data = {"min_chains": k, "nodes": len(keep), "edges_drawn": len(shown), "edges_all": len(E),
@@ -484,13 +484,13 @@ def sec_claims(K: Case) -> tuple[dict, str]:
             ids = r["rawi_ids"]
             st = []
             for i in ids:
-                s = "common link" if i in ours else ("partial common link" if i in pcl else "neither")
+                s = "first split" if i in ours else ("partial common link" if i in pcl else "neither")
                 st.append(f"{K.nm(i)}: {s}")
             agree = {True: "agree", False: "part", None: "not found"}[r["agree"]]
             mine = K.ids(r["name"])
 
             def status(i):
-                return "common link" if i in ours else ("partial common link" if i in pcl else "neither")
+                return "first split" if i in ours else ("partial common link" if i in pcl else "neither")
             chk = "" if sorted(mine) == sorted(ids) else (
                 "the case reads " + ("; ".join(f"{K.label(i)}: {status(i)}" for i in mine) if mine
                                      else "no narrator on the chains"))
@@ -1114,7 +1114,7 @@ def sec_counts(K: Case) -> tuple[dict, str]:
 
 
 def sec_convergence(K: Case) -> tuple[dict, str]:
-    """Where each companion's chains of the report converge: the network's common links of his report (unit K) and
+    """Where each companion's chains of the report converge: the network's first splits of his report (unit K) and
     the share of his chains through them, and the narrator below him who carries most of them."""
     if not K.case.get("counts"):
         return {}, ""
@@ -1134,10 +1134,10 @@ def sec_convergence(K: Case) -> tuple[dict, str]:
         rows.append([K.label(cp), n, "yes" if cp in cls else "no", ", ".join(K.nm(x) for x in sorted(low)) or "–",
                      f"{thr} ({pct(thr / n)})" if low else "–", f"{K.nm(top)} {k} ({pct(k / n)})" if top else "–"])
     md = ("Where each companion's chains of the report converge (companions with five chains or more), by the network's "
-          "common links of his report (unit K, `base`, on its group). The companion is a common link of his own report "
-          "when two or more of his students carry it on lines that do not meet below him; a common link below him is a "
+          "first splits of his report (unit K, `base`, on its group). The companion is the first split of his own report "
+          "when two or more of his students carry it on lines that do not meet below him; a first split below him is a "
           "narrator at whom his lines meet. The last column is the narrator below him who carries most of his chains.\n\n"
-          + table(["companion", "chains", "he is a common link of his report", "common links below him",
+          + table(["companion", "chains", "he is the first split of his report", "first splits below him",
                    "his chains through them", "the narrator below him with most of them"], rows))
     at = sum(1 for d in data if d["at_companion"])
     return {"companions": data, "converge_at_companion": at, "converge_below_only": len(data) - at,
@@ -1247,7 +1247,7 @@ def sec_supplemental(K: Case, dives: dict) -> tuple[dict, str]:
                      "supplemental_chains": len(add), "supplemental_ids": add[:200],
                      "students_with": len(set(st) | set(new_st)), "students_added": sorted(int(x) for x in gained)})
         rows.append([label, len(th), len(st), len(add), len(set(st) | set(new_st)),
-                     ", ".join(K.nm(x) for x in sorted(gained, key=lambda x: -new_st[x])[:6]) + (
+                     ", ".join(K.nm(x) for x in sorted(gained, key=lambda x: (-new_st[x], x))[:6]) + (
                          f" (+{len(gained) - 6})" if len(gained) > 6 else "") or "–"])
     md = ("The chains decoded for records the corpus left unparsed count here only at positions decoded at high "
           f"confidence (D200, D212): the man settled on the chain, the record's words scoring {bar:g} or more against "

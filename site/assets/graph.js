@@ -211,8 +211,8 @@ export async function mountGraph(panel, dataPromise = readJson("graph.json.gz"))
     else if (id.startsWith("r")) details.push("Taqrīb level unrecorded");
     if (layer && !id.startsWith("b")) details.push(`Generation ${layer}`);
     if (cuts & (1 << threshold)) details.push("Cut vertex");
-    if (flags & 2) details.push("Common link with everyone retained");
-    if (flags & 32) details.push("Common link, Juynboll’s rule, with everyone retained");
+    if (flags & 2) details.push("First split with everyone retained");
+    if (flags & 32) details.push("Common link with everyone retained");
     if (ordinal != null && ordinal < thresholds[threshold]) details.push(flags & 4 ? "Below threshold · book role retained" : "Below threshold");
     if (details.length) info.append(el("span", details.join(" · "), "quiet"));
     if (label) {

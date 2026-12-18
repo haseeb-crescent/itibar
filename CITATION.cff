@@ -5,7 +5,7 @@ title: "Itibar, Hadith Transmission"
 authors:
   - family-names: Chaudhry
     given-names: Haseeb
-version: itibar-sayings-v2
-url: https://huggingface.co/datasets/HacCH/itibar/tree/itibar-sayings-v2
+version: itibar-sayings-v1
+url: https://huggingface.co/datasets/HacCH/itibar/tree/itibar-sayings-v1
 repository-code: https://github.com/haseeb-crescent/itibar
 license: CC-BY-4.0

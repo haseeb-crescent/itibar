@@ -16,7 +16,7 @@
 {% endif %}
 <section class="page-section made" id=made>
 <h2>How this was made</h2>
-<p>This page is the plain-words part of <a href="{{ anchor or full_report }}">{{ report_name }}</a>. The <a href="{{ full_report }}">full report</a> gives the method, every test and its limits.</p>
+<p>This page is the plain-words part of <a href="{{ anchor or full_report }}">{{ report_name }}</a>. The <a href="{{ full_report }}">full report</a> gives the method, every test and its limits.{% if renamed %} It calls the <a href="{{ root }}glossary/#first-split">first split</a> the common link, the name it had when the report was written.{% endif %}</p>
 <ul>
 {% if sources %}<li>Dataset files behind the figure: {% for source in sources %}<a href="{{ dataset_url }}/{{ source }}">{{ source }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</li>{% endif %}
 {% if decisions %}<li>Decisions recorded before or during the work: {{ decisions|join(', ') }}, in <a href="{{ decisions_url }}">the decision log</a></li>{% endif %}

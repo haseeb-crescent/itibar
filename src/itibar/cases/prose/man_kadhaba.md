@@ -77,7 +77,7 @@ names the companions whose versions are in the two Ṣaḥīḥs and those sound
   weak and broken chains, and it misses companions whose versions survive only in books outside the corpus. So the
   numbers can be set side by side but do not measure the same thing.
 - **Where the chains converge.** For {{convergence.converge_at_companion}} of the {{convergence.n}} companions with
-  five chains or more, the companion is himself the common link of his report: two or more of his students carry it
+  five chains or more, the companion is himself the first split of his report: two or more of his students carry it
   on lines that do not meet below him. For the rest, his chains meet at a narrator below him. Salama b. al-Akwaʿ's
   meet at Yazīd b. Abī ʿUbayd, and Abū ʿUbayda b. al-Jarrāḥ's at Maysara b. Masrūq. The network does not ask whether
   a companion's lines are sound. It asks whether they are separate.

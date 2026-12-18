@@ -279,10 +279,10 @@ def glance(record, names, story, cases, steps, why=None):
         more.append(Markup("No single narrator carries every line."))
 
     shell_sentences = list(s)
-    spread = spread_sentence(record, names, story, steps)
-    if spread:
-        more.append(_linked(spread, "specialists"))
-        more.append(_linked(juynboll_sentence(record, names), "specialists"))
+    split = split_sentence(record, names, steps)
+    if split:
+        more.append(_linked(split, "specialists"))
+        more.append(_linked(common_link_sentence(record, names), "specialists"))
 
     nc = vocab.number_class(record.get("number_class"))
     if nc:
@@ -326,27 +326,32 @@ def _dated(names, story, node):
     return names.html(node) + (Markup(' <span class=quiet>({y})</span>').format(y=year) if year else Markup(""))
 
 
-def juynboll_sentence(record, names):
-    """His rule's common links beside ours (DECISIONS D266): three students who each have two."""
-    ours, his = record.get("common_links") or [], list(record.get("common_links_juynboll") or [])
-    head = Markup("Juynboll’s own rule asks for three students who each passed it to at least two more.")
+def common_link_sentence(record, names):
+    """The common link is Juynboll's (DECISIONS D266, D271): three students who each have two."""
+    his = list(record.get("common_links_juynboll") or [])
+    head = term("common-link", "common link")
+    rule = "three students who each passed it to at least two more"
     if not his:
-        return head + " No narrator here meets it."
-    if set(his) == set(ours):
-        return head + (" It gives the same narrator." if len(his) == 1 else " It gives the same narrators.")
+        return Markup("It has no {cl}: no narrator here has {rule}.").format(cl=head, rule=rule)
+    if set(his) == set(record.get("common_links") or []):
+        said = "That narrator is also its {cl}, with {rule}." if len(his) == 1 else "They are also its {cl}s, each with {rule}."
+        return Markup(said).format(cl=head, rule=rule)
     died = dict(zip(his, zip(record.get("cl_juynboll_death_year") or [], record.get("cl_juynboll_death_year_raw") or [])))
 
     def who(n):
         when = vocab.died(*died.get(n, (None, None)))
         return names.html(n) + (Markup(" ({d})").format(d=when) if when else Markup(""))
+    if len(his) == 1:
+        return Markup("Its {cl} is {who}, the first narrator with {rule}.").format(cl=head, who=who(his[0]), rule=rule)
     if len(his) <= 3:
-        return head + Markup(" By that rule the common {w} {who}.").format(
-            w="link is" if len(his) == 1 else "links are", who=join([who(n) for n in his]))
-    return head + Markup(" By that rule there are {n} common links, among them {who}.").format(
-        n=len(his), who=join([who(n) for n in his[:3]]))
+        return Markup("Its {cl}s are {who}, the first narrators with {rule}.").format(
+            cl=head, who=join([who(n) for n in his]), rule=rule)
+    return Markup("It has {n} {cl}s, the first narrators with {rule}, among them {who}.").format(
+        n=len(his), cl=head, rule=rule, who=join([who(n) for n in his[:3]]))
 
 
-def spread_sentence(record, names, story, steps):
+def split_sentence(record, names, steps):
+    """The first split is our own common link (DECISIONS D271), and the stored columns keep its first name."""
     links = list(record.get("common_links") or [])
     if not links:
         return None
@@ -356,19 +361,19 @@ def spread_sentence(record, names, story, steps):
             branches = step["data"].get("qualifying_branches", {})
     years = dict(zip(record.get("common_links") or [], record.get("cl_death_year") or []))
     raws = dict(zip(record.get("common_links") or [], record.get("cl_death_year_raw") or []))
-    head = term("common-link", "common link")
+    head = term("first-split", "first split")
     if len(links) == 1:
         node = links[0]
         died = vocab.died(years.get(node), raws.get(node))
         n = len(branches.get(node, []))
-        return Markup("It first spreads at {who}{died}{students}. That narrator is its {cl}.").format(
+        return Markup("Its chains {cl} at {who}{died}{students}.").format(
             who=names.html(node), died=Markup(" ({d})").format(d=died) if died else Markup(""), cl=head,
             students=Markup(": {n} carry it on from him").format(n=_plural(n, "student")) if n else Markup(""))
     if len(links) <= 3:
-        return Markup("It first spreads at {n} narrators, each passing it to several students ({cl}s): {who}.").format(
+        return Markup("Its chains {cl} at {n} narrators: {who}.").format(
             n=len(links), cl=head, who=join([names.html(n) for n in links]))
     ordered = sorted(links, key=lambda n: -len(branches.get(n, [])))
-    return Markup("It spreads from {n} different narrators, each passing it to several students ({cl}s), among them {who}.").format(
+    return Markup("Its chains {cl} at {n} different narrators, among them {who}.").format(
         n=len(links), cl=head, who=join([names.html(n) for n in ordered[:3]]))
 
 
