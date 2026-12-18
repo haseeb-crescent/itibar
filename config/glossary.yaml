@@ -168,17 +168,17 @@ terms:
 
   - id: common-link
     term: common link
-    arabic: مدار الإسناد
-    translit: madār al-isnād
     short: The earliest narrator at which the chains begin to spread to several students who carry it on.
     body: >-
-      Above the common link the saying runs through few people; from him on it spreads. Western
-      scholars (Joseph Schacht, G. H. A. Juynboll) named this point the common link and read his
-      death year as the latest date by which the saying was in circulation. The classical
-      critics speak of the pivot of the chains (madār). itibar marks a narrator as a common link
-      when at least two of his students carry the saying on into the books, and no earlier
-      narrator does the same.
-    source: Schacht (1950) and Juynboll (2007) for the term; the classical madār.
+      Above the common link the saying runs through few people; from him on it spreads. Joseph Schacht
+      named this point the common link, and G. H. A. Juynboll read his death year as the latest date by
+      which the saying was in circulation. itibar marks a narrator as a common link when at least two of
+      his students carry the saying on into the books, and no earlier narrator does. Juynboll's own rule
+      was stricter: at least three students, each of whom passed it on to several more. On his rule the
+      common link usually falls later. He also took the common link to be what the classical critics call
+      the madār, the narrator a report turns on. itibar's test of the critics' rulings finds that their
+      madār usually sits lower.
+    source: Schacht (1950) and Juynboll (2007) for the term; Özkan (2004) on the madār.
     see: [bottleneck, terminus]
 
   - id: reliability-filter
