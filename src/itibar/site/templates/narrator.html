@@ -51,11 +51,13 @@
 <section class="page-section" id="role">
   <h2>His place in transmission</h2>
   {% if lazy %}
-  <p><b>{{ number(role_counts.common) }}</b> <a href="{{ root }}glossary/#common-link">sayings spread from him</a>.
+  {% macro sayings(n) %}<b>{{ number(n) }}</b> {{ 'saying' if n == 1 else 'sayings' }}{% endmacro %}
+  <p>He is {% if role_counts.common_juynboll is defined %}the <a href="{{ root }}glossary/#common-link">common link</a> of {{ sayings(role_counts.common_juynboll) }} and {% endif %}the <a href="{{ root }}glossary/#first-split">first split</a> of {{ sayings(role_counts.common) }}.
   <b>{{ number(role_counts.cut) }}</b> <a href="{{ root }}glossary/#bottleneck">pass only through him</a>.
   He carries <b>{{ number(role_counts.routes) }}</b> sayings on a line.</p>
   {% else %}<dl class="role-counts">
-    <div><dt><a href="{{ root }}glossary/#common-link">sayings spread from him</a></dt><dd>{{ number(role_counts.common) }}</dd></div>
+    {% if role_counts.common_juynboll is defined %}<div><dt>sayings with him as the <a href="{{ root }}glossary/#common-link">common link</a></dt><dd>{{ number(role_counts.common_juynboll) }}</dd></div>{% endif %}
+    <div><dt>sayings with him as the <a href="{{ root }}glossary/#first-split">first split</a></dt><dd>{{ number(role_counts.common) }}</dd></div>
     <div><dt><a href="{{ root }}glossary/#bottleneck">sayings pass only through him</a></dt><dd>{{ number(role_counts.cut) }}</dd></div>
     <div><dt>sayings he carries on a line</dt><dd>{{ number(role_counts.routes) }}</dd></div>
   </dl>{% endif %}

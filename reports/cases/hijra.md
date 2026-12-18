@@ -2,6 +2,8 @@
 
 Of 299 candidate versions, 30 carry the selected report. Their 35 distinct chains give **عروة بن الزبير الأسدي (r5594)** as the leading branching narrator (33 chains). The unfiltered pool gives ثابت بن أسلم البناني (r2009).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **عبد الرزاق بن همام الحميري (r4533)**. By this project’s looser measure they have one first split, **عائشة بنت أبي بكر الصديق (r4049)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 0 distinct chains (dates 0, critic 0, borrowed 0, overlaps counted once). The remaining 35 give **عروة بن الزبير الأسدي (r5594)**.
 
 Within the Six Books, 5 chains give عروة بن الزبير الأسدي (r5594). The wider search adds 30 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **238 AH** · مسند إسحاق بن راهويه.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | corpus | 1 | context | عروة بن الزبير · The migration material is treated within the ʿUrwa corpus and compared across its transmitted accounts. | open | No equivalent test | — |
 | debate | 22 | context | عائشة بنت أبي بكر → عروة بن الزبير · The authors defend the ʿUrwa migration narrative as comparatively restrained in its legendary content and distinguish it from a later mythological version attributed to Wahb. | open | No equivalent test | — |

@@ -2,6 +2,8 @@
 
 Of 234 candidate versions, 23 carry the selected report. Their 31 distinct chains give **لاحق بن حميد السدوسي (r6629)** as the leading branching narrator (23 chains). The unfiltered pool gives محمد بن مسلم القرشي (r7270).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have 3 first splits: **بريدة بن الحصيب الأسلمي (r1841)**, **عبد الله بن بريدة الأسلمي (r4740)**, **لاحق بن حميد السدوسي (r6629)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 2 distinct chains (dates 2, critic 0, borrowed 0, overlaps counted once). The remaining 29 give **لاحق بن حميد السدوسي (r6629)**.
 
 Within the Six Books, 2 chains give يحيى بن إسحاق البجلي (r8215). The wider search adds 29 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **275 AH** · سنن ابن ماجه.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | flag | 1 | hub | حيان بن عبيد الله · The authors identify al-Ḥayyān as the real common link in the flag-report transmission. | different | r16050 · chains 20 · pupils 3 | different r16050 · chains 19 · pupils 3 |
 | flag | 25 | partial | حيان بن عبيد الله → عبد الغفار بن داود · The authors describe ʿAbd al-Ghaffār as a partial common link, with the inscription variant in his route. | different | r4598 · chains 1 · pupils 1 | different r4598 · chains 1 · pupils 1 |

@@ -8,7 +8,7 @@ the column after it names the first hypothesis attaining it.
 
 | entry | saying | class | pass | scope chains (kept) | κ all | κ ≥matruk | κ saduq+ | κ thiqa+ | κ_lower all | attained by | companions | cut vertices (all) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| innama-al-amal | c319-100 | gharib | yes | 289 (275) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عمر بن الخطاب العدوي, علقمة بن وقاص العتواري, محمد بن إبراهيم القرشي, يحيى بن سعيد الأنصاري |
+| innama-al-amal | c319-100 | gharib | yes | 289 (283) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عمر بن الخطاب العدوي, علقمة بن وقاص العتواري, محمد بن إبراهيم القرشي, يحيى بن سعيد الأنصاري |
 | bay-al-wala | c276-236200 | gharib | yes | 272 (237) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عبد الله بن عمر العدوي, عبد الله بن دينار القرشي |
 | al-din-al-nasiha | c397-711600 | gharib | yes | 155 (154) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | تميم بن أوس الدارى, عطاء بن يزيد الجندعي |
 | kalimatan-khafifatan | c2852-595400 | gharib | yes | 33 (29) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | أبو هريرة الدوسي, أبو زرعة بن عمرو البجلي, عمارة بن القعقاع الضبي, محمد بن الفضيل الضبي |
@@ -34,11 +34,11 @@ the column after it names the first hypothesis attaining it.
 | sandals-asim-b-ubaydallah | c2031-1342500 | hasan-li-ghayrihi-witnesses-outside-the-group | yes | 47 (47) | 1 | 1 | 0 | 0 | 1 | unmerged | 1 | عامر بن ربيعة العنزي, عبد الله بن عامر العنزي, عاصم بن عبيد الله القرشي |
 | maqbul-repaired | c3487-1352400 | maqbul-with-mutabaa | yes | 28 (28) | 3 | 1 | 1 | 0 | 2 | nocompat | 4 |  |
 | fatal-not-repaired | c7688-18161700 | fatal-weakness | yes | 4 (4) | 1 | 0 | 0 | 0 | 1 | unmerged | 1 | أبو سعيد الخدري, أبو صالح السمان, سهيل بن أبي صالح السمان |
-| innama-number-class | c319-100 | gharib | yes | 289 (275) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عمر بن الخطاب العدوي, علقمة بن وقاص العتواري, محمد بن إبراهيم القرشي, يحيى بن سعيد الأنصاري |
+| innama-number-class | c319-100 | gharib | yes | 289 (283) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عمر بن الخطاب العدوي, علقمة بن وقاص العتواري, محمد بن إبراهيم القرشي, يحيى بن سعيد الأنصاري |
 | la-yuminu-number-class | c1581-1300 | aziz | yes | 66 (66) | 2 | 2 | 2 | 2 | 2 | unmerged | 2 |  |
 | man-kadhaba-number-class | D257 · K2 (11 sayings) | mutawatir | yes | 1342 (1342) | 59 | 50 | 21 | 13 | 56 | nocompat | 63 |  |
 | mashhur-al-muslim | D257 · K10 (4 sayings) | mashhur | yes | 358 (358) | 18 | 16 | 7 | 5 | 18 | unmerged | 19 |  |
-| innama-qarain | c319-100 | qarain | yes | 289 (275) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عمر بن الخطاب العدوي, علقمة بن وقاص العتواري, محمد بن إبراهيم القرشي, يحيى بن سعيد الأنصاري |
+| innama-qarain | c319-100 | qarain | yes | 289 (283) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | عمر بن الخطاب العدوي, علقمة بن وقاص العتواري, محمد بن إبراهيم القرشي, يحيى بن سعيد الأنصاري |
 | gharib-not-in-sahihayn | c3487-1352400 | qarain | yes | 11 (11) | 1 | 1 | 1 | 0 | 1 | unmerged | 1 | أبو سعيد الخدري, الحسن البصري, سفيان الثوري |
 | muanan-tier-2-in-muslim | c3-19800 | tadlis-tier-2 | yes | 179 (179) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | جرير بن عبد الله البجلي |
 | muanan-tier-3-covered-by-tasrih | c7-12600 | tadlis-tier-3-tasrih | yes | 217 (217) | 1 | 1 | 1 | 1 | 1 | unmerged | 1 | معاذ بن جبل الأنصاري |

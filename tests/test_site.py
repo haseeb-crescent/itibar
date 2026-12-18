@@ -32,9 +32,12 @@ def test_structure_receipts_certify_threshold_values_and_book_edges():
                                "sanads": [attested.sanad_id] * 5}]
     assert len(data["cut"]) == receipts["saduq_up"][0]["result"] == record["kappa_saduq_up"]
     assert receipts["thiqa_up"][0]["result"] == record["kappa_thiqa_up"] == 0
-    for threshold, (flow, lower, cuts) in receipts.items():
+    for threshold, checks in receipts.items():
         if threshold == "structure":
+            his = next(c for c in checks if c["check"] == "Common links, Juynboll’s rule")
+            assert his["data"]["students"] == 3 and his["result"] == record["common_links_juynboll"] == []
             continue
+        flow, lower, cuts = checks
         assert flow["result"] == len(flow["data"]["routes"]) == len(flow["data"]["cut"])
         assert lower["result"] == min(lower["data"][key] for key in ("unmerged", "merged", "nocompat"))
         assert cuts["result"] == record["cut_vertices" if threshold == "all" else f"cut_vertices_{threshold}"]
@@ -122,7 +125,7 @@ def test_report_and_narrator_page_builders(tmp_path):
     assert "قال الناقد &lt;mark&gt;" in html and "Unlinked quote" not in html
 
     catalog = {42: {**row, "title_en": "The opening", "n_chains": 1}}
-    pages.narrator(corpus, 10, [{"group_id": 42, "common_link": False, "cut_vertex": True}], {}, catalog, {10: [], 20: []})
+    pages.narrator(corpus, 10, [{"group_id": 42, "common_link": False, "common_link_juynboll": False, "cut_vertex": True}], {}, catalog, {10: [], 20: []})
     html = (tmp_path / "narrators/10/index.html").read_text()
     assert "50 AH" in html and "tier 2" in html and "قول الناقد" in html and "Ibn Maʿīn" in html
     assert "https://shamela.ws/book/8609/549" in html and "../../reports/42/" in html and "The opening" in html

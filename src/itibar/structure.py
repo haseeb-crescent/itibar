@@ -399,6 +399,9 @@ class Structure:
     routes_by: dict[str, list[list[str]]] = field(default_factory=dict)
     lower_values: dict[str, dict[str, int]] = field(default_factory=dict)
     common_link_branches: dict[str, list[str]] = field(default_factory=dict)
+    # Juynboll's common links beside ours (D266), and each one's students who are branching points themselves
+    common_links_juynboll: list[str] = field(default_factory=list)
+    juynboll_branches: dict[str, list[str]] = field(default_factory=dict)
     # attested (D123): per threshold, each edge of its graph with the smallest passing sanad id recording it
     edge_sanads: dict[str, dict[tuple[str, str], int]] = field(default_factory=dict)
     # kappa at each trust threshold under the node rule of structure version 5 (D123), the audit's "before"
@@ -647,17 +650,82 @@ class Branching:
     narr_on: set[str]
     narrator_role: set[str]
     single_strand: set[str]
-    pcl: dict[int, set[str]]
+    pcl: dict[int, set[str]]              # k -> our partial common links (k qualifying branches), under any rule
     common_links: list[str]
     cl_in_cycle: bool
-    qualifying: dict[str, list[str]]      # common link -> its qualifying branches
+    qualifying: dict[str, list[str]]      # common link -> its qualifying branches (or students, Juynboll's rule)
+    qualified: set[str]                   # every narrator the rule qualifies; the common links are the uppermost
+    points: set[str] = field(default_factory=set)   # the rule's partial common links (his: `pupils` students or more)
+    rule: str = "itibar"
+
+
+@dataclass(frozen=True)
+class LinkRule:
+    """One rule for the common link (config/common_link.yaml). `branches`: ours, k qualifying branches. `students`:
+    Juynboll's, at least `students` students who each have at least `pupils` students (D266)."""
+    name: str
+    kind: str
+    students: int = 0
+    pupils: int = 0
+
+
+def link_rule(name: str | None = None) -> LinkRule:
+    """The named rule, or the configured one (`common_link_rule`)."""
+    cfg = config.load("common_link")
+    name = name or cfg["common_link_rule"]
+    if name not in cfg["rules"]:
+        raise ValueError(f"unknown common-link rule {name!r}; config/common_link.yaml has {sorted(cfg['rules'])}")
+    return LinkRule(name, **cfg["rules"][name])
+
+
+def juynboll_rule() -> str:
+    """The setting DECISIONS D266 names as his."""
+    return config.load("common_link")["juynboll_rule"]
+
+
+def same_compiler(B: Bundle) -> dict[str, str]:
+    """Synthetic compiler node -> the narrator node of the same man, where one of the bundle's books names him as its
+    compiler: so a student who compiled two books, one of them quoting, is counted once."""
+    out = {}
+    for c in B.chains:
+        if c.compiler_pos is not None:
+            for comp in B.pred.get(f"b{c.book_id}", ()):
+                out[comp] = c.nodes[c.compiler_pos]
+    return out
+
+
+def students(B: Bundle, on: set[str], sub: dict[str, set[str]]) -> dict[str, set[str]]:
+    """Narrator -> his students on path (D266): whoever has him as direct teacher in a chain where he is an ordinary
+    narrator, named or unnamed, or a compiler who heard from him. His edge into his own book is no student."""
+    man = same_compiler(B)
+    out = {}
+    for v in on:
+        if B.kind.get(v) in NARRATOR_KINDS:
+            out[v] = {man.get(w, w) for w in B.nr_out.get(v, ())
+                      if w in sub.get(v, ()) and (B.kind[w] in NARRATOR_KINDS or B.kind[w] == "compiler")} - {v}
+    return out
+
+
+def uppermost(P: set[str], C, order: list, member: dict[str, int]) -> tuple[list[str], bool]:
+    """The nodes of `P` that no other node of `P` can reach, and whether a cycle holds two of them (both kept).
+    `C`, `order`, `member`: condensation_order's condensation of the narrators on path."""
+    held = Counter(member[v] for v in P)
+    above: dict[int, bool] = {}
+    for c in order:
+        above[c] = any(held[d] or above[d] for d in C.predecessors(c))
+    top = [v for v in P if not above[member[v]]]
+    return top, any(held[member[v]] > 1 for v in top)
 
 
 def branching(B: Bundle, on: set[str], sub: dict[str, set[str]], layer: dict[str, int] | None = None,
-              link_k: int | None = None) -> Branching:
+              link_k: int | None = None, rule: str | None = None) -> Branching:
     """The branching structure of the on-path graph (`on`, `sub`): the one definition of single strand, partial
-    common link (k) and common link (docs/METHODS.md). `layer` only orders the common links; `link_k` is the k of the
-    common links (config: structure.common_link_k)."""
+    common link (k) and common link (docs/METHODS.md). `layer` only orders the common links. `rule` names the rule for
+    the common links (config/common_link.yaml; the configured one by default). `link_k` is our rule's k (config:
+    structure.common_link_k), and asking for one asks for our rule."""
+    if link_k is not None and rule not in (None, "itibar"):
+        raise ValueError("link_k belongs to our own rule")
+    R = link_rule("itibar" if link_k is not None else rule)
     cfg = config.load("structure")["structure"]
     link_k = int(cfg["common_link_k"]) if link_k is None else link_k
     ks = sorted({*cfg["pcl_k"], link_k})
@@ -711,34 +779,26 @@ def branching(B: Bundle, on: set[str], sub: dict[str, set[str]], layer: dict[str
     nq = {v: sum(1 for w in sub.get(v, ()) if qualifies(v, w)) for v in narr_on}
     for k in ks:
         pcl[k] = {v for v, q in nq.items() if q >= k}
-    # common links: PCL(k) with no PCL ancestor
-    kcl = link_k
-    P = pcl.get(kcl, set())
-    common_links: list[str] = []
-    cl_in_cycle = False
-    if P:
-        up_c: dict[int, bool] = {}
-        pcl_in = defaultdict(int)
-        for v in P:
-            pcl_in[member2[v]] += 1
-        for c in order2:
-            val = False
-            for d in C2.predecessors(c):
-                if pcl_in[d] or up_c[d]:
-                    val = True
-                    break
-            up_c[c] = val
-        for v in P:
-            c = member2[v]
-            if not up_c[c]:
-                if pcl_in[c] > 1:
-                    cl_in_cycle = True
-                common_links.append(v)
-        common_links.sort(key=lambda v: (layer.get(v, 0), v))
+    # common links: the qualified narrators with no qualified narrator above them
+    if R.kind == "branches":
+        P = points = pcl[link_k]
+
+        def branches(v: str) -> list[str]:
+            return sorted(w for w in sub.get(v, ()) if qualifies(v, w))
+    else:
+        # under `compiler_terminal: node` a compiler ends the graph, so he is in no condensation and no candidate
+        st = {v: ws for v, ws in students(B, on, sub).items() if v in narr_on}
+        points = {v for v, ws in st.items() if len(ws) >= R.pupils}
+        P = {v for v, ws in st.items() if len(ws & points) >= R.students}
+
+        def branches(v: str) -> list[str]:
+            return sorted(st[v] & points)
+    common_links, cl_in_cycle = uppermost(P, C2, order2, member2)
+    common_links.sort(key=lambda v: (layer.get(v, 0), v))
     return Branching(
         narr_on=narr_on, narrator_role=has_nr, single_strand=ss, pcl=pcl, common_links=common_links,
-        cl_in_cycle=cl_in_cycle,
-        qualifying={v: sorted(w for w in sub.get(v, ()) if qualifies(v, w)) for v in common_links})
+        cl_in_cycle=cl_in_cycle, qualifying={v: branches(v) for v in common_links}, qualified=P, points=points,
+        rule=R.name)
 
 
 def analyse(B: Bundle, corpus: Corpus) -> Structure:
@@ -808,6 +868,7 @@ def analyse(B: Bundle, corpus: Corpus) -> Structure:
     # cut vertices: cuttable dominators of SINK in the on-path graph
     cut_vertices, has_cycle = dominator_cut_vertices(sub, unc)
     br = branching(B, on, sub, layer)
+    his = branching(B, on, sub, layer, rule=juynboll_rule())
     ss, pcl, common_links, cl_in_cycle, has_nr = (br.single_strand, br.pcl, br.common_links, br.cl_in_cycle,
                                                   br.narrator_role)
     per_edge = per_edge_roles()
@@ -831,7 +892,7 @@ def analyse(B: Bundle, corpus: Corpus) -> Structure:
         kappa_nocompat_years=kappa_nocompat_years, kappa_lower_splice=lower_splice, cut_set=cut_set,
         routes_all=routes_by["all"], routes_by=routes_by, lower_values=lower_values,
         edge_thresholds=dict(edge_thresholds), edge_sanads=edge_sanads, kappa_rules=kappa_rules,
-        common_link_branches=br.qualifying,
+        common_link_branches=br.qualifying, common_links_juynboll=his.common_links, juynboll_branches=his.qualifying,
         cut_vertices=cut_vertices, cut_vertices_by=cut_by, single_strand=ss, pcl=pcl, common_links=common_links,
         cl_in_cycle=cl_in_cycle, bypass_paths=bypass, bypass_capped=bcapped,
         paths_total=paths_total, paths_capped=paths_capped, paths_approx=approx,

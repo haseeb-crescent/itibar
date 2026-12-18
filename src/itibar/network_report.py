@@ -287,7 +287,7 @@ class Report:
         for t in self.run.thresholds[1:]:
             x = self.est("P1", "law − rest, share dying ≥ 100", "G", t)
             rows.append([TH_LABEL[t], pts(x), f"{x.n:,}"])
-        for v, label in (("k3", "k = 3 (Juynboll's criterion)"), ("same_link", "unambiguous passages"),
+        for v, label in (("k3", "k = 3 (three branches; not Juynboll's rule)"), ("same_link", "unambiguous passages"),
                          ("compiler", "any compiler passage"), ("none", "no book cut"),
                          ("merged", "same-name narrators merged"), ("no_unnamed", "without the unnamed companion"),
                          ("no_quoting", "without the quoting books")):
@@ -615,6 +615,9 @@ class Report:
                  "In reports with an oral-only common link, each distinct oral route either passes through a common "
                  "link, is a **dive** (it misses them all but reaches someone above one) or is independent: "
                  + ", ".join(f"{v:,} {k}" for k, v in kinds.items()) + ".", "",
+                 "The word is Juynboll's, but the common link here is found by this project's rule. His own rule is "
+                 "stricter, and under it dives are more common and later: "
+                 "[common_link_rules.md](common_link_rules.md), result 4.", "",
                  md(rows, ["first written", "dives", "distrusted", "through", "distrusted", "dives that are single strands"]))
         top = g[g["kind"] == "dive"].groupby("book_id").size()
         tot = g.groupby("book_id").size()

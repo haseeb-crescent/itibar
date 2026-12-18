@@ -27,6 +27,9 @@ def verify(shelf, study):
         for d, episode in entries:
             if study not in ("catalogue", d["study"]):
                 continue
+            if d["file"] is None:
+                print(f"{d['study']}: skipped, read from {d['access']}, so there is no PDF to check")
+                continue
             checked.add(d["study"])
             for claim in episode["claims"]:
                 source = claim.get("file", episode.get("file", d["file"]))

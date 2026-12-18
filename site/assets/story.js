@@ -106,9 +106,15 @@ function treeKey(data, root) {
   }
   if (roles.has("cl")) {
     const text = document.createDocumentFragment();
-    text.append("The first narrator who passed it to several students who each carried it on: the ",
+    text.append("The first narrator where the chains divide into two lines that both carry on: the ",
+      link(`${root}glossary/#first-split`, "first split"), ".");
+    add(el("span", "first split", "role"), text);
+  }
+  if (roles.has("clj")) {
+    const text = document.createDocumentFragment();
+    text.append("The first narrator with three students who each passed it to at least two more: the ",
       link(`${root}glossary/#common-link`, "common link"), ".");
-    add(el("span", "spreads here", "role"), text);
+    add(el("span", "common link", "role"), text);
   }
   if (roles.has("cut0")) add(el("span", "bottleneck", "role cut"), "Every chain passes through this narrator.");
   if (roles.has("scut")) {
@@ -163,7 +169,8 @@ export async function mountStory(section, root, dataPromise = readJson("./story.
         chip.append(name);
         if (person.level) chip.append(el("span", "", `dot lv${person.level}`));
         for (const role of person.roles || []) {
-          if (role === "cl") chip.append(el("span", "spreads here", "role"));
+          if (role === "cl") chip.append(el("span", "first split", "role"));
+          if (role === "clj") chip.append(el("span", "common link", "role"));
           if (role === "cut0") chip.append(el("span", "bottleneck", "role cut"));
           if (role === "scut" && !(person.roles || []).includes("cut0")) {
             const mark = el("span", "single line", "role cut");
@@ -313,7 +320,8 @@ export async function mountStory(section, root, dataPromise = readJson("./story.
     if (person.chains) roles.push(`${person.chains.toLocaleString()} ${person.chains === 1 ? "chain passes" : "chains pass"} through ${node.startsWith("u") ? "this companion" : "this narrator"}`);
     if (person.students) roles.push(`passes it to ${person.students.toLocaleString()} ${person.students === 1 ? "student" : "students"}`);
     for (const role of person.roles || []) {
-      if (role === "cl") roles.push("the point where it begins to spread (common link)");
+      if (role === "cl") roles.push("the first split: its chains divide here into lines that carry on");
+      if (role === "clj") roles.push("the common link: three students who each passed it to at least two more");
       if (role === "scut") roles.push(`in the classical account (the chains through ${person.scope}), every chain passes through ${node.startsWith("u") ? "this companion" : "him"}`);
       const cut = /^cut(\d)$/.exec(role);
       if (cut) roles.push(`a bottleneck — every line passes through ${node.startsWith("u") ? "this companion" : "him"} — ${["with everyone counted", "excluding abandoned narrators", "with truthful narrators and above", "with trustworthy narrators only"][Number(cut[1])]}`);

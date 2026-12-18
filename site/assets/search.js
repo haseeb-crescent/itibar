@@ -165,7 +165,7 @@ function reportCard(hit, doc) {
 }
 
 function narratorCard(doc) {
-  const [rid, en, ar, died, cl, routes] = doc;
+  const [rid, en, ar, died, cl, routes, clj] = doc;
   const item = el("li", "", "result");
   const heading = el("h3");
   const anchor = link(`${root}narrators/${rid}/`, en || ar);
@@ -181,7 +181,9 @@ function narratorCard(doc) {
   const info = el("p", "", "meta");
   if (died) info.append(el("span", `d. ${died} AH`));
   info.append(el("span", `on a chain in ${routes.toLocaleString()} ${routes === 1 ? "saying" : "sayings"}`));
-  if (cl) info.append(el("span", `${cl.toLocaleString()} ${cl === 1 ? "saying spreads" : "sayings spread"} from him`));
+  for (const [n, name] of [[clj, "common link"], [cl, "first split"]]) {
+    if (n) info.append(el("span", `${name} of ${n.toLocaleString()}`));
+  }
   item.append(info);
   return item;
 }

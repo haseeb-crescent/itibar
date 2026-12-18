@@ -303,7 +303,7 @@ td.n { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; 
   background: currentColor; border-radius: 2px; }
 .scale-ends { margin: 0 0 1rem; }
 .scale-ends { display: flex; justify-content: space-between; max-width: 36rem; font: .75rem var(--sans); color: var(--muted); }
-.role-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1rem 0; }
+.role-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1rem 0; }
 .role-counts div { background: var(--bg); padding: .8rem .9rem; }
 .role-counts dd { margin: 0; font: 600 1.8rem/1.1 var(--serif); }
 .role-counts dt { font: .85rem/1.3 var(--sans); color: var(--muted); }
@@ -381,7 +381,7 @@ td.n { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; 
   .facts { grid-template-columns: 1fr; gap: .1rem; }
   .facts dd { margin-bottom: .6rem; }
   .people-cols { grid-template-columns: 1fr; }
-  .role-counts { grid-template-columns: 1fr 1fr 1fr; }
+  .role-counts { grid-template-columns: 1fr 1fr; }
   .role-counts dd { font-size: 1.4rem; }
   .graph-viewport { height: 380px; }
   table.kappa th, table.kappa td { padding: .45rem .35rem; }

@@ -250,7 +250,9 @@ function specialists(target, spec) {
   const classification = el("dd", cls ? `${cls.term} — ${cls.gloss} ` : "Unassigned");
   if (cls) classification.append(arabic(cls.arabic));
   facts.append(el("dt", "Number class"), classification);
-  for (const [title, entries] of [["Common links", spec.common], ["Dates of bottlenecks", spec.cuts]]) {
+  for (const [title, entries] of [["Common link", spec.common_juynboll], ["First split", spec.common],
+    ["Dates of bottlenecks", spec.cuts]]) {
+    if (!entries) continue;      // a release made before D266 has no common link
     const row = el("dd", entries.length ? "" : "None");
     entries.forEach((item, index) => row.append(index ? "; " : "", inline(item.html), item.died ? ` (${item.died})` : ""));
     facts.append(el("dt", title), row);

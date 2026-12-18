@@ -2,6 +2,8 @@
 
 Of 206 candidate versions, 48 carry the selected report. Their 68 distinct chains give **سعيد بن جبير الأسدي (r3307)** as the leading branching narrator (35 chains). The unfiltered pool gives محمد بن مسلم القرشي (r7270).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **سفيان بن عيينة الهلالي (r3443)**. By this project’s looser measure they have one first split, **عبد الله بن العباس القرشي (r4883)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 2 distinct chains (dates 2, critic 0, borrowed 0, overlaps counted once). The remaining 66 give **سعيد بن جبير الأسدي (r3307)**.
 
 Within the Six Books, 15 chains give سعيد بن جبير الأسدي (r3307). The wider search adds 53 chains from other books.
@@ -15,7 +17,7 @@ Earliest book bound **211 AH** · مصنف عبد الرزاق.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | unw | 21 | branch | هشام بن سعد · The women motif occurs in both of his traditions from ʿUmar and is traced to him; his version is treated as secondary in relation to the Ibn ʿAbbās and Abū l-Zubayr versions. | open | No unique route match | open No unique route match |
 | unw | 21 | date | هشام بن سعد · The women motif in his traditions is dated to the second quarter or middle of the second Islamic century, consistent with his death in 160 AH. | bound | Earliest book bound 211 AH vs 125–160 AH | — |

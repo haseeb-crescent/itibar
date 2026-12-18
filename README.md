@@ -31,7 +31,7 @@ explains how it works, how it was tested and what it cannot show.
   by theme, the figures are 11,224 of 20,282 (55.3%), 511 and 49.
 - **It matches the classical accounts it was checked against.** Ibn Ḥajar records that "Actions are only by
   intentions" passed through one person in each of four generations, from ʿUmar to Yaḥyā b. Saʿīd al-Anṣārī. On its
-  chains through ʿUmar, itibar finds the same four narrators on every line; the 14 chains that break the pattern are
+  chains through ʿUmar, itibar finds the same four narrators on every line; the 6 chains that break the pattern are
   each listed with the reason. A [set of such cases](reports/gold.md) is checked on every build.
 - **The words often follow the chains.** Where chains branch at a companion, the wordings down each branch share
   differences of their own at 51.4% of the branch points that could be tested, against the 5% that unrelated wording

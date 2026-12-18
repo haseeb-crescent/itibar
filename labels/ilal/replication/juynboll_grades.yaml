@@ -1,0 +1,117 @@
+# The grades Juynboll himself gives other key figures, to check that our version of his rule does what he did.
+# Not one of the studies the cases README lists: an extra check, encoded with them and before any common link was
+# computed under his rule (2026-12-17). `kind: grades` is read only by itibar.common_link_rules.
+#
+# source: preview  — read from the page images in the publisher's preview of the Encyclopedia of Canonical Ḥadīth
+#                    (Brill, 2007; Google Books id W_yvCQAAQBAJ). Every tradition that has its own entry and
+#                    grade on the pages shown (1, 12-13, 322-323, 435, 676-681, 684-685, 688) is here, not a selection.
+#                    Grades he gives in passing to other numbers are left out. Pages 675, 682-683 and 686-687 were not
+#                    shown.
+#         silfiani — reported second-hand by Silfiani, Wahid and Kalsum, Al Irsyad 5(1) (2026), 311-320. They find that
+#                    only four of these seven fit his own criteria.
+# mizzi: the number in al-Mizzī's Tuḥfa al-ashrāf that he gives. A number is one companion and (for the prolific ones)
+#   one follower, so `companion` and `follower` (narrator ids) rebuild his unit. Where the page with his line was not
+#   shown, follower is null and the unit is the whole companion report.
+# groups: our themes, found by the words of the tradition and the companion. No graph was looked at.
+# grade: CL, (S)CL "seeming", or SCL. He calls a man (S)CL when he has "no more than two believable PCLs", and SCL when
+#   he has "only one PCL" (pp. xxi-xxii).
+#
+# How it is scored, fixed here: on his books, on the uncut chains of the unit, a CL is met when the rule's common links
+# include the man; an (S)CL or SCL is met when they do not. `skip` gives the reason an entry cannot be scored.
+kind: grades
+study: juynboll_grades
+citation: G.H.A. Juynboll, Encyclopedia of Canonical Ḥadīth. Leiden, Brill, 2007.
+entries:
+- {source: preview, page: 1, mizzi: "5865", tradition: "Ibn ʿAbbās brings the washing water; teach him religion",
+   name: "Abū 'n-Naḍr Hāshim b. al-Qāsim", rawi: 7996, grade: "(S)CL", groups: [681], companion: 4883, follower: 5367}
+- {source: preview, page: 12, mizzi: "2377", tradition: "One bed for the man, one for his wife",
+   name: "Ibn Wahb", rawi: 5147, grade: "(S)CL", groups: [4707], companion: 2069, follower: 5155}
+- {source: preview, page: 12, mizzi: "2485", tradition: "Garlic or onions, and the mosque",
+   name: "Ibn Wahb", rawi: 5147, grade: "(S)CL", groups: [123], companion: 2069, follower: 5625}
+- {source: preview, page: 12, mizzi: "2785", tradition: "There is a medicine for each illness",
+   name: "Ibn Wahb", rawi: 5147, grade: "(S)CL", groups: [341], companion: 2069, follower: 7270}
+- {source: preview, page: 12, mizzi: "2807", tradition: "Abū Quḥāfa's white hair",
+   name: "Ibn Wahb", rawi: 5147, grade: "SCL", groups: [378], companion: 2069, follower: 7270}
+- {source: preview, page: 12, mizzi: "2895", tradition: "The tithe on land watered by rivers (Jābir)",
+   name: "Ibn Wahb", rawi: 5147, grade: "CL", words: "CL in both bundles", groups: [519], companion: 2069, follower: 7270}
+- {source: preview, page: 12, mizzi: "6977", tradition: "The tithe on land watered by rivers (Ibn ʿUmar)",
+   name: "Ibn Wahb", rawi: 5147, grade: "CL", words: "CL in both bundles", groups: [519], companion: 4967, follower: 3194}
+- {source: preview, page: 13, mizzi: "4655", tradition: "Sincerely asking God for a martyr's death",
+   name: "Ibn Wahb", rawi: 5147, grade: "(S)CL", groups: [1829], companion: 3671, follower: 543}
+- {source: preview, page: 13, mizzi: "5837", tradition: "Circling the Kaʿba on a camel with a crooked staff",
+   name: "Ibn Wahb", rawi: 5147, grade: "(S)CL", groups: [65], companion: 4883, follower: 5409}
+- {source: preview, page: 13, mizzi: "6980", tradition: "The labbayka at Dhū 'l-Ḥulayfa",
+   name: "Ibn Wahb", rawi: 5147, grade: "(S)CL", groups: [113], companion: 4967, follower: 3194}
+- {source: preview, page: 322, mizzi: "7351", tradition: "Playing with pebbles during the prayer",
+   name: "Mālik", rawi: 6659, grade: "CL", groups: [288], companion: 4967, follower: 5789}
+- {source: preview, page: 322, mizzi: "8321", tradition: "The alms at the end of Ramadan",
+   name: "Mālik", rawi: 6659, grade: "CL", words: "undeniable CL of this wording", groups: [44], companion: 4967, follower: 7863}
+- {source: preview, page: 323, mizzi: "8322", tradition: "The husband who denies his wife's child",
+   name: "Mālik", rawi: 6659, grade: "CL", words: "undeniable CL of the wording", groups: [75], companion: 4967, follower: 7863}
+- {source: preview, page: 435, mizzi: "5323", tradition: "Moderate and leisurely manners, a part of prophethood",
+   name: "Naṣr b. ʿAlī al-Jahḍamī", rawi: 7901, grade: "SCL", words: "no more than a SCL", groups: [2377], companion: 4827, follower: 4064}
+- {source: preview, page: 676, mizzi: "10612", tradition: "Actions are judged by intentions",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", words: "the clearest", groups: [319], companion: 5913, follower: 5719}
+- {source: preview, page: 677, mizzi: "12098", tradition: "Dying for God effaces sins, except debt",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "(S)CL", groups: [593], companion: 1190, follower: 4649}
+- {source: preview, page: 677, mizzi: "12135", tradition: "A good dream is from God, a bad one from the devil",
+   name: "Abū Salama b. ʿAbd al-Raḥmān", rawi: 4903, grade: "SCL", words: "unmistakable SCL", groups: [540], companion: 1190, follower: 4903}
+- {source: preview, page: 677, mizzi: "12135", tradition: "A good dream is from God, a bad one from the devil",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", words: "by no means the only one", groups: [540], companion: 1190, follower: 4903}
+- {source: preview, page: 678, mizzi: "14861", tradition: "Finding one's goods with a bankrupt",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", words: "unmistakable CL of this concise version", groups: [396], companion: 4396, follower: 118}
+- {source: preview, page: 678, mizzi: "16176", tradition: "The man who broke the fast (ʿĀʾisha)",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", groups: [454], companion: 4049, follower: 4142}
+- {source: preview, page: 678, mizzi: "17777", tradition: "Making up missed fasts in Shaʿbān",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", words: "undeniable CL", groups: [4540], companion: 4049, follower: 4903}
+- {source: preview, page: 678, mizzi: "17913", tradition: "Two short rakʿas before the dawn prayer",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", words: "clear CL", groups: [103], companion: 4049, follower: 6058}
+- {source: preview, page: 679, mizzi: "17930", tradition: "Retreat in the mosque, and the wives' tents",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", words: "convincing CL", groups: [1765], companion: 4049, follower: 6058}
+- {source: preview, page: 679, mizzi: "17932", tradition: "The women weeping for Jaʿfar",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", words: "clear CL", groups: [2943], companion: 4049, follower: 6058}
+- {source: preview, page: 679, mizzi: "17933", tradition: "Setting out five days before the end of Dhū 'l-Qaʿda",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", words: "four firm PCLs", groups: [9], companion: 4049, follower: 6058}
+- {source: preview, page: 680, mizzi: "17934", tradition: "Had the Prophet seen what women do now",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", words: "unmistakable CL", groups: [8226], companion: 4049, follower: 6058,
+   skip: "it is ʿĀʾisha's own saying, and only Abū Dāwūd's text of it was given a theme"}
+- {source: preview, page: 680, mizzi: "17936", tradition: "The Jewish woman, the grave and the eclipse",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "CL", words: "clear CL", groups: [59, 363], companion: 4049, follower: 6058}
+- {source: preview, page: 681, mizzi: "17939", tradition: "A related eclipse tradition",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "(S)CL", groups: [], companion: 4049, follower: null,
+   skip: "the page does not give the words that set it apart from no. 17936"}
+- {source: preview, page: 684, mizzi: "18307", tradition: "Umm Ḥarām and the dream of the sea",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "(S)CL", words: "two firm PCLs and an SS", groups: [891], companion: 619, follower: null}
+- {source: preview, page: 684, mizzi: "18750", tradition: "The man of Aslam (no companion named)",
+   name: "Yaḥyā b. Saʿīd al-Anṣārī", rawi: 8272, grade: "(S)CL", groups: [], companion: null, follower: null,
+   skip: "a report without a companion, so it has no companion report here"}
+- {source: preview, page: 684, mizzi: "7298", tradition: "I am your second line of battle",
+   name: "Yazīd b. Abī Ziyād", rawi: 8368, grade: "held responsible", words: "held responsible", groups: [2070], companion: 4967, follower: 4287,
+   skip: "he is held responsible for it, but is given no grade"}
+- {source: preview, page: 685, mizzi: "1269", tradition: "The Antichrist will find angels guarding Medina",
+   name: "Yazīd b. Hārūn", rawi: 8488, grade: "CL", groups: [526], companion: 720, follower: 6458}
+- {source: preview, page: 685, mizzi: "2291", tradition: "Vinegar is the best condiment",
+   name: "Yazīd b. Hārūn", rawi: 8488, grade: "(S)CL", groups: [351], companion: 2069, follower: 4024}
+- {source: preview, page: 685, mizzi: "8773", tradition: "Eat and give alms without extravagance",
+   name: "Yazīd b. Hārūn", rawi: 8488, grade: "(S)CL", groups: [3646], companion: 4980, follower: 3815}
+- {source: preview, page: 685, mizzi: "11780", tradition: "Knees before hands in prostration",
+   name: "Yazīd b. Hārūn", rawi: 8488, grade: "(S)CL", groups: [2177], companion: 8111, follower: 6613}
+- {source: preview, page: 688, mizzi: "13540", tradition: "Riding an animal given as security",
+   name: "Zakariyyāʾ b. Abī Zāʾida", rawi: 3010, grade: "(S)CL", groups: [1868], companion: 4396, follower: 4099}
+- {source: silfiani, page: null, mizzi: null, tradition: "Ḥudhayfa comes to ʿUthmān about the Qurʾān",
+   name: "Ibrāhīm b. Saʿd", rawi: 823, grade: "(S)CL", groups: [], companion: null, follower: null,
+   skip: "the texts were not given a theme"}
+- {source: silfiani, page: null, mizzi: null, tradition: "The Prophet's hair reached halfway down his ears",
+   name: "Ibn ʿUlayya", rawi: 1003, grade: "CL", groups: [216], companion: 720, follower: null}
+- {source: silfiani, page: null, mizzi: null, tradition: "The best of people are my generation",
+   name: "Ibrāhīm al-Nakhaʿī", rawi: 902, grade: "CL", groups: [159], companion: 5079, follower: null}
+- {source: silfiani, page: null, mizzi: null, tradition: "Vomiting while fasting",
+   name: "ʿĪsā b. Yūnus", rawi: 6343, grade: "CL", groups: [2774], companion: 4396, follower: null}
+- {source: silfiani, page: null, mizzi: null, tradition: "Where the Prophet prayed on the day of Tarwiya",
+   name: "Isḥāq b. Yūsuf al-Azraq", rawi: 979, grade: "CL", groups: [3802], companion: 720, follower: null}
+- {source: silfiani, page: null, mizzi: null, tradition: "Satan urinates in the sleeper's ear",
+   name: "Jarīr b. ʿAbd al-Ḥamīd", rawi: 2122, grade: "CL", groups: [2453], companion: 5079, follower: null}
+- {source: silfiani, page: null, mizzi: null, tradition: "Satan urinates in the sleeper's ear",
+   name: "Manṣūr b. al-Muʿtamir", rawi: 7673, grade: "SCL", groups: [2453], companion: 5079, follower: null}
+- {source: silfiani, page: null, mizzi: null, tradition: "Plastering graves",
+   name: "Ibn Jurayj", rawi: 5223, grade: "SCL", groups: [7877], companion: 2069, follower: null}

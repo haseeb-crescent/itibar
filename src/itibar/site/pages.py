@@ -50,13 +50,14 @@ FIGURES = [
      "Matches to the lists of al-Kattānī and al-Suyūṭī, binned by their narrator-threshold results.",
      ["fig3_lists_bins"]),
     ("fig4_cl_death_years", "When the common links died",
-     "Death-year distributions of common links by collection class.", ["fig4_cl_death_years"]),
+     "Death years of the common links (Juynboll’s rule) and of the first splits (itibar’s looser measure), by collection class.", ["fig4_cl_death_years"]),
     ("fig5_chapter_census", "Transmission across the topic tree",
      "Number class, single routes, and corroboration by chapter.", ["fig5_chapter_census"]),
     ("fig6_residue", "Where the derived and recorded grades differ",
      "The disagreements by mechanical cause and direction.", ["fig6_residue"]),
 ]
-ROUTE_LISTS = {"common": "Where it begins to spread", "cut": "A bottleneck", "routes": "On a line to the books"}
+ROUTE_LISTS = {"common_juynboll": "The common link", "common": "The first split",
+               "cut": "A bottleneck", "routes": "On a line to the books"}
 ROUTE_TEASER = 3
 BROWSE_TEASER = 30
 NAMED_PEOPLE = 5
@@ -166,7 +167,7 @@ class Pages:
         (folder / "index.html").write_text(minify(TAG_INDENT.sub("", page).replace(view.ROOT, root)), encoding="utf-8")
         return folder
 
-    def themes(self, corpus, catalog):
+    def themes(self, corpus, catalog, route_narrators):
         from itibar.numbering import standard_ref
         for key, hid, n in corpus.con.sql("""
             SELECT group_id, id, no_inbook FROM members ORDER BY group_id, book_id, no_inbook, id
@@ -189,7 +190,9 @@ class Pages:
             # an editor's note from the Arabic source, which the site must not state in its own words.
             heads = {r["group_id"]: short_title(r.get("title_en")) for r in rows}
             lead = split_title(rows[0].get("title_en"))[0] if rows else None
+            ours, his = view.common_links(theme, view.Names(corpus, route_narrators))
             self.page(f"reports/{gid}", "theme.html", lead or f"Theme {gid}", theme=theme, rows=rows, heads=heads,
+                      common=ours, common_juynboll=his,
                       companions=corpus.companions, number_class=vocab.number_class(theme.get("number_class")),
                       grade_code=vocab.grade_code(theme["matn_no_group"]) if theme.get("matn_no_group") is not None else None)
 
@@ -286,10 +289,12 @@ class Pages:
 
     def narrator(self, corpus, rid, membership, census, catalog, routes=None):
         person = corpus.people[rid]
-        role_lists = {"common": [r["group_id"] for r in membership if r["common_link"]],
+        role_lists = {"common_juynboll": [r["group_id"] for r in membership if r["common_link_juynboll"]],
+                      "common": [r["group_id"] for r in membership if r["common_link"]],
                       "cut": [r["group_id"] for r in membership if r["cut_vertex"]],
                       "routes": [r["group_id"] for r in membership]}
         role_counts = {"common": census.get("groups_common_link", len(role_lists["common"])),
+                       "common_juynboll": census.get("groups_common_link_juynboll", len(role_lists["common_juynboll"])),
                        "cut": census.get("groups_cut_all_roles", len(role_lists["cut"])),
                        "routes": census.get("groups_on_route", len(role_lists["routes"]))}
         if role_counts != {key: len(gids) for key, gids in role_lists.items()}:
@@ -422,9 +427,10 @@ class Pages:
             members = [b for b in books if test(corpus.books[b["id"]]) and not any(b in g["books"] for g in groups)]
             if members:
                 groups.append({"label": label, "term": glossary_id, "books": members})
-        notable = sorted((r for r in census.values() if r.get("groups_common_link")), key=lambda r: (-r["groups_common_link"], r["rawi_id"]))[:60]
+        notable = sorted((r for r in census.values() if r.get("groups_common_link_juynboll")),
+                         key=lambda r: (-r["groups_common_link_juynboll"], r["rawi_id"]))[:60]
         names = view.Names(corpus, {r["rawi_id"]: True for r in notable})
-        narrators = [{"html": names.html(f"r{r['rawi_id']}"), "cl": r["groups_common_link"], "died": vocab.died(r["death_year"]),
+        narrators = [{"html": names.html(f"r{r['rawi_id']}"), "cl": r["groups_common_link"], "clj": r["groups_common_link_juynboll"], "died": vocab.died(r["death_year"]),
                       "level": vocab.level(r["taqrib_level"])} for r in notable]
         famous_ids = list(dict.fromkeys([c["group_id"] for c in corpus.cases if c["group_id"] in catalog]))
         widest = sorted((g for g in catalog if catalog[g]["companions"]), key=lambda g: (-catalog[g]["companions"], g))[:24]

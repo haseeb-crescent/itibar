@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-from itibar import bench, paths
+from itibar import bench, data, paths
 from itibar.wording import core, stats
 
 SEED = 20261207
@@ -87,8 +87,9 @@ def params() -> dict:
     con.execute(f"CREATE VIEW cov AS SELECT * FROM read_parquet('{od / 'coverage.parquet'}')")
     con.execute(f"""CREATE VIEW texts AS SELECT version_id, book_id, kind, raw, tok_seg, chains, tok_start, tok_end,
                     seg_start FROM read_parquet('{od / 'texts.parquet'}')""")
-    for t in ("sanad_rawis", "rawis", "books", "book_compilers"):
+    for t in ("rawis", "books", "book_compilers"):
         con.execute(f"CREATE VIEW {t} AS SELECT * FROM read_parquet('{pqd / (t + '.parquet')}')")
+    data.chain_table(con, "sanad_rawis", pqd)
     con.execute("CREATE TEMP TABLE want(report_id VARCHAR)")
     con.executemany("INSERT INTO want VALUES (?)", [(r,) for r in reps])
     mem = defaultdict(list)

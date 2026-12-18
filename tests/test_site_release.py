@@ -84,7 +84,7 @@ def test_all_finding_sentences_are_sourced_and_every_case_is_reachable(tmp_path)
     assert "<h2>In plain words</h2>" in (tmp_path / "cases/fly/index.html").read_text()
     with (cases / "data/compiler_witnesses.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if "(r6659)" in r["compiler"]]
-    assert sum(r["post hoc"] == "cannot flag" for r in rows) == 29
+    assert sum(r["post hoc"] == "cannot flag" for r in rows) == 56         # 27 of them in Juynboll's study (enc)
     assert all(r["post hoc"] in ("cannot flag", "no_reading") for r in rows)
 
 

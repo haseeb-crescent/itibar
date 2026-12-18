@@ -400,6 +400,7 @@ def t1_section(H: dict) -> str:
         f"- **Juynboll** (the common link is the classical madār): the pivot is the common link in "
         f"{est(sh['exact'])} of disputes: a minority, so **not met**. Counting partial common links as well, "
         f"{est(b['exact_or_partial'])} (the variant is met).",
+        juynboll_rule(),
         f"- **Özkan** (they differ, systematically): the pivot is rarely the common link, and where it sits on a "
         f"chain near one, it is below it (or its student) in {est(b['below_among_near'])}: **met**.",
         f"- With the whole bundle's common links (`full`): the common link {pct(full['exact']['point'])}, a partial "
@@ -409,9 +410,20 @@ def t1_section(H: dict) -> str:
         f"{pct(pp.get('below', 0) / tot)} sit below the nearest common link and {pct(pp.get('one_off_student', 0) / tot)} "
         f"are its students; {pct(pp.get('above', 0) / tot)} sit above it. The madār is where the versions part, and "
         "that is usually a man some generations after the common link: a disagreement among a well-known "
-        "transmitter's students, about a report that had already branched above him. Juynboll's common link is "
+        "transmitter's students, about a report that had already branched above him. The network's common link is "
         "where the whole bundle first branches. The critics' pivot is where the dispute is.", "",
         f"![T1]({fig22(H)})"])
+
+
+def juynboll_rule() -> str:
+    """T1 under his own common-link rule (D266), from the committed table. Development half only: nothing new was run on
+    the held-out half."""
+    from itibar import common_link_report as C
+    his, ours = C.pivot("juynboll", "exact"), C.pivot("default", "exact")
+    return (f"- **The common link here is this project's, not his** (added later, D266). His own rule is stricter. On the "
+            f"development half the pivot is his common link in {C.pct(his.point)} of disputes, against "
+            f"{C.pct(ours.point)} for ours: more often, and still a minority "
+            "([common_link_rules.md](common_link_rules.md), result 6).")
 
 
 def t2_section(H: dict) -> str:
@@ -805,8 +817,8 @@ def plain_words() -> str:
         "We asked three questions of about 8,000 such cases.",
         "1. **Where is the disagreement?** The critic's pivot, the man whose students disagree (here, Ḥumayd), is "
         "almost never the point where the whole family of chains first branches, the network's common link. It "
-        "is usually lower down: a famous transmitter whose students split. Juynboll took the two to be the same; "
-        "they are not.",
+        "is usually lower down: a famous transmitter whose students split. Juynboll thought the pivot and his "
+        "common link came very close. By his own, stricter rule they are the same man more often, but still in a minority.",
         "2. **What did they weigh?** Mostly, the critics chose the version carried by better-graded students, by "
         "the student closest to the teacher, and by more independent lines. These are things they could count. "
         "But in more than a quarter of choices, none of those favoured the version they picked.",

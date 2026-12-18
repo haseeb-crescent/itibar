@@ -43,6 +43,17 @@ def tidy(text):
     return text, decisions, files
 
 
+COMMON_LINK = re.compile(r"(?<!partial )(?<!his )\b(c)ommon link(?=s?\b)", re.I)
+
+
+def our_name(text):
+    """(a findings passage with our measure under its site name, whether it was there). The reports were written before
+    Juynboll's rule stood beside ours and call ours the common link; the site calls it the first split (D271). Where they
+    write "his common link", it is Juynboll's and stays."""
+    text, n = COMMON_LINK.subn(lambda m: "First split" if m[1] == "C" else "first split", text)
+    return text, bool(n)
+
+
 COMMAND = re.compile(r"\bmake [a-z][\w-]*|python -m ")
 
 

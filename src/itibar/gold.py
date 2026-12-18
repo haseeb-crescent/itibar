@@ -57,27 +57,31 @@ def _rid(node: str) -> int:
     return int(node[1:])
 
 
-def evaluate(entry: dict, con=None, corpus: load.Corpus | None = None) -> Result:
-    con = con or data.views()
-    corpus = corpus or load.corpus(con)
-    gid = int(entry["group_id"])
-    res = Result(entry["id"], gid)
-    scope = entry.get("scope") or {}
-    chains = load.chains_by_group(con, [gid]).get(gid, [])
-    cid = entry["cluster_id"]
+def scope_chains(entry: dict, con) -> list:
+    """The chains a gold entry is about: those of its pinned saying (or sayings), from the companion(s) it names."""
+    gid, scope = int(entry["group_id"]), entry.get("scope") or {}
     membership = (paths.FIXTURE_DIR / "gold_membership.parquet" if paths.PARQUET_DIR == paths.FIXTURE_DIR / "parquet"
                   else paths.OUT_DIR / "sayings/chains.parquet")
     placed = con.execute("""SELECT sanad_id, companion FROM read_parquet(?)
         WHERE cluster_id IN (SELECT unnest(?)) AND group_id=? AND unit='R'""",
-        [str(membership), entry.get("carriers", [cid]), gid]).fetchall()
+        [str(membership), entry.get("carriers", [entry["cluster_id"]]), gid]).fetchall()
     companion = entry.get("report_companion", scope.get("companion"))
     sids = {sid for sid, cp in placed if companion is None or cp == companion}
-    chains = [ch for ch in chains if ch.sanad_id in sids]
+    chains = [ch for ch in load.chains_by_group(con, [gid]).get(gid, []) if ch.sanad_id in sids]
     if scope.get("companion") is not None:
         chains = [c for c in chains if c.rawis[-1] == int(scope["companion"])]
     if scope.get("companions") is not None:
         keep_c = {int(x) for x in scope["companions"]}
         chains = [c for c in chains if c.rawis[-1] in keep_c]
+    return chains
+
+
+def evaluate(entry: dict, con=None, corpus: load.Corpus | None = None) -> Result:
+    con = con or data.views()
+    corpus = corpus or load.corpus(con)
+    gid, cid = int(entry["group_id"]), entry["cluster_id"]
+    res = Result(entry["id"], gid)
+    chains = scope_chains(entry, con)
     # deviations: exactly the in-scope chains that miss a deviation_key narrator
     listed: set[int] = set()
     for d in entry.get("known_deviations") or []:

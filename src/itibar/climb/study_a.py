@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 import json
 import numpy as np
-from itibar import paths
+from itibar import data, network_units, paths
 from itibar.climb.bakeoff import OUT, SAVE
 from itibar.climb.blind import DEST, read, write
 from itibar.climb.carriers_v2 import interval
@@ -113,10 +113,11 @@ def selections(rows):
     return dict(groups)
 
 
-def a4(c, rows, by_v):
+def a4(c, rows, by_v, variant=None):
+    """`variant`: the common links of a network_units run under another rule (it has `base` only)."""
     links = defaultdict(set)
     for cluster, kind, node in c.sql(
-        f"select cluster_id,variant,node from '{paths.OUT_DIR}/network_units/links.parquet' where unit='C' and variant in ('base','k3')"
+        f"select cluster_id,variant,node from '{network_units.out_dir(variant)}/links.parquet' where unit='C' and variant in ('base','k3')"
     ).fetchall():
         if node.startswith("r") and node[1:].isdigit():
             links[cluster, kind].add(int(node[1:]))
@@ -126,7 +127,7 @@ def a4(c, rows, by_v):
     }
     vids = {v for r in rows for v in r["raised"]}
     chains = defaultdict(set)
-    c.read_parquet(str(paths.PARQUET_DIR / "sanad_rawis.parquet")).create_view("sr")
+    data.chain_table(c, "sr")
     for v, p in c.execute(
         "with t as (select version_id,unnest(chains) sanad_id from texts where version_id in (select unnest(?))) select version_id,rawi_id from t join sr using(sanad_id) where rawi_id is not null",
         [sorted(vids)],

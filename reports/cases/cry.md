@@ -2,6 +2,8 @@
 
 Of 277 candidate versions, 174 carry the selected report. Their 241 distinct chains give **عبد الله بن أبي مليكة القرشي (r4932)** as the leading branching narrator (63 chains). The unfiltered pool gives عبد الله بن أبي مليكة القرشي (r4932).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **عائشة بنت أبي بكر الصديق (r4049)**. By this project’s looser measure they have 3 first splits: **عائشة بنت أبي بكر الصديق (r4049)**, **أبو هريرة الدوسي (r4396)**, **عمران بن حصين الأزدي (r6036)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 5 distinct chains (dates 5, critic 0, borrowed 0, overlaps counted once). The remaining 236 give **عبد الله بن أبي مليكة القرشي (r4932)**.
 
 Within the Six Books, 49 chains give عبد الله بن أبي مليكة القرشي (r4932). The wider search adds 192 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **179 AH** · موطأ مالك رواية يحيى اللي
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | lie | 2 | wording | The maxim circulates alone and with narrative frames, with both weeping and lamentation terms. | observed | 155/169 texts contain the marker | observed 151/165 texts contain the marker |
 | lie | 12 | context | Juynboll distinguishes Medinan weeping reports from predominantly Iraqi lamentation material. | open | No equivalent test | — |

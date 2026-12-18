@@ -98,7 +98,8 @@ def build(record, node_rows, edge_rows, steps, thresholds):
         for key in table:
             table[key].sort(key=lambda x: (-x[0], x[1]))
 
-    marked = set(record.get("common_links") or [])
+    links = {*(record.get("common_links") or []), *(record.get("common_links_juynboll") or [])}
+    marked = set(links)
     for name in thresholds:
         marked |= set(record["cut_vertices" if name == "all" else f"cut_vertices_{name}"] or [])
     by_layer = defaultdict(list)
@@ -126,7 +127,7 @@ def build(record, node_rows, edge_rows, steps, thresholds):
         if len(row) <= NAMED_ROW:
             named, rest = list(row), []
         else:
-            cuts = {k for k in row if k in marked and k not in (record.get("common_links") or ())}
+            cuts = {k for k in row if k in marked and k not in links}
             named = [k for k in row if k in marked or weight[k] / total >= SHARE]
             named = sorted(named, key=lambda k: (k not in cuts, -weight[k], k))[:MAX_ITEMS - 1]
             rest = [k for k in row if k not in named]

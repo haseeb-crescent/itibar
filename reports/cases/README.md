@@ -13,11 +13,16 @@ The borrowing measure was committed, with its corpus distributions and its readi
 ([borrowing.md](borrowing.md), D220). A dive that looks borrowed supports the scholar; a dive that does not look
 borrowed does not refute him. On round 2's bench the instrument finds about a third of the planted dives.
 
+Every case gives the common link, by Juynboll's rule, and the first split, our own looser measure. The two are
+compared across the whole corpus in [common_link_rules.md](../common_link_rules.md).
+
 ## The catalogue
 
 [Read the comparison and case index](replication.md). The December shelf contains 34 complete Tier A studies,
-counting the English edition of the ʿUrwa volume, plus five related papers. Each case groups all the readings of
-the same report. The original worked examples below retain their own definitions and denominators.
+counting the English edition of the ʿUrwa volume, plus five related papers. Two of Juynboll's own studies were added
+without a complete file: his *Encyclopedia* on "Actions are judged by intentions" (`enc`), read in the publisher's
+preview, and his 1993 article on Nāfiʿ (`nafi`), read in the sentences that others quote from it. Each case groups all
+the readings of the same report. The original worked examples below retain their own definitions and denominators.
 
 Run `make case STUDY=catalogue` for the full set or `make case STUDY=wahid` for the entire shared alms case.
 Use the main checkout’s completed pipeline and identity outputs via `ITIBAR_OUT_DIR` and `ITIBAR_PARQUET_DIR`.
@@ -27,13 +32,13 @@ The catalogue caches the measurements in the worktree’s `out/cases/`. PDFs sta
 
 | case | study | agree | part |
 |---|---|---|---|
-| [ʿĀʾisha's marital age](aisha_marital_age.md) | Little 2022 (from his summary) | Hishām b. ʿUrwa carries 53% of the report's chains, from students almost all placed in Iraq; T7 matches 4 of 6 common links, 5 of 6 partial ones and 7 of 8 "no common source" | the network makes Hishām a partial common link and ʿĀʾisha the common link, because the routes Little reads as secondary count as lines; of his 13 secondary routes, 1 reads as borrowed, 1 is split, 5 show no sign (no refutation) and 6 cannot be read |
-| [Actions are judged by intentions](innama_al_amal.md) | the classical account (Fatḥ al-Bārī, Ibn al-Ṣalāḥ, al-Kattānī) | the single line ʿUmar → ʿAlqama → al-Taymī → Yaḥyā b. Saʿīd carries nearly every chain, then spreads; one independent line at the thiqa threshold; the routes around Yaḥyā read as borrowed, as the critics prefer his form | the network's common link is ʿUmar (two chains skip ʿAlqama); 37 students below Yaḥyā against the classical 250–700 (Ibn Ḥajar's own count under 100) |
+| [ʿĀʾisha's marital age](aisha_marital_age.md) | Little 2022 (from his summary) | Hishām b. ʿUrwa carries 53% of the report's chains, from students almost all placed in Iraq; T7 matches 4 of 6 common links, 5 of 6 partial ones and 7 of 8 "no common source" | the network makes Hishām a partial common link and ʿĀʾisha the first split, because the routes Little reads as secondary count as lines; of his 13 secondary routes, 1 reads as borrowed, 1 is split, 5 show no sign (no refutation) and 6 cannot be read |
+| [Actions are judged by intentions](innama_al_amal.md) | the classical account (Fatḥ al-Bārī, Ibn al-Ṣalāḥ, al-Kattānī) and Juynboll (2007) | the single line ʿUmar → ʿAlqama → al-Taymī → Yaḥyā b. Saʿīd carries nearly every chain, then spreads; one independent line at the thiqa threshold; the routes around Yaḥyā read as borrowed, as the critics prefer his form; the common link, by Juynboll's rule, is Yaḥyā, as he says | the first split is ʿAlqama (one late chain names another student of his); 37 students below Yaḥyā against the classical 250–700 (Ibn Ḥajar's own count under 100) |
 | [Whoever lies about me deliberately](man_kadhaba.md) | the classical account (Ibn al-Ṣalāḥ, Fatḥ al-Bārī, al-Kattānī) | breadth from the first link: 68 named figures at the top, 63 independent lines in the main group, 22 with thiqa narrators only; every companion Ibn Ḥajar calls sound is on our chains | the classical counts and ours count different things; most companions have a dated chain only in books of the third and fourth centuries |
 
 ## Waiting for full text
 
-These 28 of the 62 Tier A catalogue records have no complete file on the shelf. A partial Turkish translation
+These 26 of the 62 Tier A catalogue records have no complete file on the shelf and are not encoded. A partial Turkish translation
 is available for Mitter. The separate 2008 volume is represented by its English edition. Its chapters do
 not substitute for the earlier standalone studies. After a file arrives, check the report and pages, add
 and commit its encoding, then use the command below. A catalogue ID alone cannot run an unencoded study.
@@ -45,8 +50,6 @@ and commit its encoding, then use the command below. A catalogue ID alone cannot
 | `make case STUDY=hud` | Andreas Görke, The Historical Tradition about al-Ḥudaybiya. A Study of ʿUrwa b. al-Zubayr’s Account. In H. Motzki, ed., The Biography of Muhammad. The Issue of the Sources, Brill, 2000, 240–275. | 113 176 8340 | DOI / UConn |
 | `make case STUDY=p18` | Ayşe Mutlu Özgür, Using Isnād-cum-Matn Analysis to Verify the Authenticity of the Transmission Process of Single Strands. Comparative Islamic Studies (2026). | 557 639 | DOI / UConn |
 | `make case STUDY=p12` | Faisal Haitomi, Muhammad Syachrofi, APLIKASI TEORI ISNAD CUM MATN HARALD MOTZKI DALAM HADIS MISOGINIS PENCIPTAAN PEREMPUAN. Al-Bukhari Jurnal Ilmu Hadis 3 (1), 29–55 (2020). | 1106 | DOI / UConn |
-| `make case STUDY=enc` | G.H.A. Juynboll, Encyclopedia of Canonical Ḥadīth. Brill, 2007. Selected entries only. | 319 | DOI / UConn |
-| `make case STUDY=nafi` | G.H.A. Juynboll, Nāfiʿ, the mawlā of Ibn ʿUmar, and his position in Muslim ḥadīth literature. Der Islam 70.2 (1993), 207–244. | 44 | DOI / UConn |
 | `make case STUDY=women` | G.H.A. Juynboll, Some isnād-analytical methods illustrated on the basis of several woman-demeaning sayings from ḥadīth literature. Al-Qanṭara 10 (1989), 343–384. Repr. Studies on the Origins and Uses of Islamic Hadith, Variorum, 1996, VI. | Unlocated | DOI / UConn |
 | `make case STUDY=ifk` | Gregor Schoeler, The issue of authenticity. The tradition of the slander against ʿĀʾišah. In The Biography of Muhammad. Nature and Authenticity, Routledge, 2011, 96–132. | 203 | DOI / UConn |
 | `make case STUDY=iqra` | Gregor Schoeler, The text in the transmission process. Muḥammad’s first revelation (the iqraʾ narration). In The Biography of Muhammad. Nature and Authenticity, Routledge, 2011, 54–95. | 1752 784 | DOI / UConn |
@@ -79,5 +82,6 @@ Schacht’s *Origins*, Motzki’s *Origins* and Juynboll’s *Muslim Tradition*.
 of *Origins* were available online. Their complete inventories and edition concordances
 remain open. In particular, the record numbers in Motzki’s notes 471 and 473 on p. 184
 lead to different routes in the corpus edition. The catalogued extract of Motzki’s
-1991 JNES article supplies only the opening page. The complete article and Juynboll’s
-*Encyclopedia* remain on the waiting list. No source files are distributed.
+1991 JNES article supplies only the opening page. The complete article remains on the
+waiting list. Juynboll’s *Encyclopedia* could be read only in the publisher’s preview, so
+only the entries seen there are encoded. No source files are distributed.

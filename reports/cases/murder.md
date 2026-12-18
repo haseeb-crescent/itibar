@@ -2,6 +2,8 @@
 
 Of 43 candidate versions, 24 carry the selected report. Their 29 distinct chains give **أبو إسحاق السبيعي (r6155)** as the leading branching narrator (18 chains). The unfiltered pool gives أبو إسحاق السبيعي (r6155).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have one first split, **أبو إسحاق السبيعي (r6155)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 2 distinct chains (dates 1, critic 0, borrowed 1, overlaps counted once). The remaining 27 give **أبو إسحاق السبيعي (r6155)**.
 
 Within the Six Books, 5 chains give أبو إسحاق السبيعي (r6155). The wider search adds 24 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **224 AH** · الأموال للقاسم بن سلام.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | debate | 46 | hub | ابن شهاب الزهري · The authors accept al-Zuhrī as the common link and common source of one murder narrative, while treating the underlying source question separately. | different | r7272 · chains 5 · pupils 3 | different r7272 · chains 5 · pupils 3 |
 | debate | 51 | hub | أبو إسحاق السبيعي · The authors argue that combining isnād and matn variants supports treating Abū Isḥāq as a real common link for a distinct murder version. | agree | r6155 · chains 18 · pupils 4 | agree r6155 · chains 16 · pupils 4 |

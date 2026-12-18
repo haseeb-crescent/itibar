@@ -33,7 +33,7 @@ function chainAnchor(id, gid = group) {
 // The specialists' tools: receipts and the full graph, built here because both need the script.
 const RECEIPTS = [["all", "Independent lines and bottlenecks — everyone"], ["above_matruk", "Independent lines and bottlenecks — excluding abandoned narrators"],
   ["saduq_up", "Independent lines and bottlenecks — truthful and above"], ["thiqa_up", "Independent lines and bottlenecks — trustworthy only"],
-  ["structure", "Number class, common links and dates"], ["grade-v1", "Best single chain (no corroboration)"],
+  ["structure", "Number class, common link, first split and dates"], ["grade-v1", "Best single chain (no corroboration)"],
   ["ibn_hajar", "Grade with corroboration — Ibn Ḥajar’s reading"], ["ibn_al_salah", "Grade with corroboration — Ibn al-Ṣalāḥ’s reading"]];
 export function mountSpecialists() {
 const tools = document.querySelector("[data-specialist-tools]");
@@ -54,7 +54,7 @@ if (tools) {
   <label><input type="checkbox" data-off-route> Include narrators off every route</label>
   <button type="button" data-expand hidden>Show all narrators</button>
   <output class="kappa-display" aria-live="polite">κ <strong>${kappas[0] ?? ""}</strong></output><span class="graph-count quiet"></span></div>
-  <p id="graph-instructions" class="quiet">Drag to pan; zoom with the buttons, a wheel or a pinch; select a node for details; arrow keys pan and [ ] step through nodes. Ringed: bottleneck. Square: common link.</p></details>`;
+  <p id="graph-instructions" class="quiet">Drag to pan; zoom with the buttons, a wheel or a pinch; select a node for details; arrow keys pan and [ ] step through nodes. Coloured outlines mark bottlenecks and first splits<span data-key-juynboll hidden>; a dashed ring marks the common link</span>. Squares are books.</p></details>`;
 }
 
 // The full graph (specialists): loaded when opened.
@@ -81,11 +81,15 @@ function nodeName(id, names) {
   return el("code", id);
 }
 
+// The stored receipts keep the first names: our common link is the first split here, and Juynboll's is the common link.
+const CHECKS = { "Common links": "First split", "Common links, Juynboll’s rule": "Common link" };
+
 function stepsElement(steps) {
   const list = el("ol", "", "steps");
   for (const step of steps || []) {
     const item = el("li");
-    item.append(el("strong", step.check), el("p", step.rule, "quiet"));
+    item.append(el("strong", CHECKS[step.check] || step.check),
+      el("p", step.check === "Terminus" ? step.rule.replace("common links", "first splits") : step.rule, "quiet"));
     const result = el("p");
     result.append(el("span", "Result: ", "quiet"));
     if (Array.isArray(step.result)) result.append(step.result.length ? step.result.join(", ") : "none");

@@ -10,7 +10,8 @@ from functools import cached_property
 import pandas as pd
 import yaml
 
-from itibar import data, paths
+from itibar import common_link_rules as rules
+from itibar import data, load, paths
 from itibar.cases import borrow as B
 from itibar.cases import case as K
 from itibar.ilal import replication as R
@@ -99,6 +100,10 @@ class Inputs:
     @cached_property
     def instrument(self):
         return B.load()
+
+    @cached_property
+    def corpus(self):
+        return load.corpus()
 
 
 def hub(paths_by_id):
@@ -207,6 +212,23 @@ class Episode(K.Case):
                     note += f" Removing {cause} alone moves the lead from {self.label_for(self.top)} to {self.label_for(top)}."
                     break
         return note
+
+    def link_note(self):
+        """The common link of the selected chains, which is Juynboll's, and their first split, ours (D266, D271)."""
+        chains = {c.sanad_id: c for g in sorted(self.gs) for c in load.chains_by_group(self.inputs.con, [g]).get(g, [])
+                  if c.sanad_id in self.path}
+        links = rules.links_of([chains[s] for s in sorted(chains)], self.inputs.corpus, min(self.gs))
+
+        def found(rule, name):
+            who = [f"**{self.label_for(v)}**" if isinstance(v, int) else "an unnamed companion" for v in links[rule]["links"]]
+            if not who:
+                return f"have no {name}"
+            if len(who) == 1:
+                return f"have one {name}, {who[0]}"
+            return f"have {len(who)} {name}s" + (f", among them {', '.join(who[:3])}" if len(who) > 3 else f": {', '.join(who)}")
+        return (f"By Juynboll’s rule, which asks for three students who each have two of their own, these chains "
+                f"{found('juynboll', 'common link')}. By this project’s looser measure they {found('itibar', 'first split')} "
+                "([both rules](../common_link_rules.md)).")
 
     def paths_for(self, texts):
         return {int(s): self.inputs.paths[s] for chains in texts.chains for s in chains if s in self.inputs.paths}
@@ -365,7 +387,7 @@ class Episode(K.Case):
                 results.append(
                     [
                         d["study"],
-                        a["page"],
+                        a.get("page_label", a["page"]),
                         a["type"],
                         (subject + " · " if subject else "") + a["claim"],
                         state,
@@ -420,6 +442,7 @@ class Episode(K.Case):
             "groups": groups,
             "claims": results,
             "filtered": filtered,
+            "link_note": self.link_note(),
             "filter_note": self.filter_note(),
             "filtered_top": self.label_for(hub(self.kept)),
             "extension": self.extension(),
@@ -695,6 +718,7 @@ def render(row, studies):
             f"({r['through']} chains). The unfiltered pool gives {r['raw_top']}."
         ),
         r["scope"],
+        r["link_note"],
         r["filter_note"],
         (
             (
@@ -711,7 +735,7 @@ def render(row, studies):
         K.table(["Group", "Candidates", "Kept", "Chains", "Leading branch", "Example", "Kept?"], r["groups"]),
         "### Claims side by side",
         K.table(
-            ["Study", "PDF p.", "Claim type", "Scholar’s account", "Comparison", "Measure", "Filtered"],
+            ["Study", "Page", "Claim type", "Scholar’s account", "Comparison", "Measure", "Filtered"],
             [
                 a + [f"{state} {detail}".strip()]
                 for a, (state, detail) in zip(r["claims"], r["filtered"], strict=True)
@@ -750,7 +774,7 @@ def render(row, studies):
     return "\n\n".join(x.rstrip() for x in lines if x) + "\n"
 
 
-EXISTING = {"age": "aisha_marital_age", "lie": "man_kadhaba"}
+EXISTING = {"age": "aisha_marital_age", "lie": "man_kadhaba", "intentions": "innama_al_amal"}
 
 
 def episode_index(slug, title, case, claims):
@@ -804,7 +828,7 @@ def run(study, dest):
                 "post hoc versions",
             ],
         ).to_csv(data_dir / "compiler_witnesses.csv", index=False)
-        catalogue.sort(key=lambda item: {"aisha_marital_age": "age", "man_kadhaba": "lie"}.get(item["slug"], item["slug"]))
+        catalogue.sort(key=lambda item: {v: k for k, v in EXISTING.items()}.get(item["slug"], item["slug"]))
         for page in ("aisha_marital_age", "man_kadhaba", "innama_al_amal"):
             case = K.Case(json.loads((K.REPORTS / "data" / (page + ".json")).read_text())["study"])
             catalogue.append(episode_index(page, case.st["case"]["title"], case, []))

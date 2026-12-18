@@ -4,6 +4,8 @@ Of 169 candidate versions, 80 carry the selected report. Their 114 distinct chai
 
 Of 115 chains selected by wording, keep only those starting at أبو هريرة الدوسي (r4396).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **محمد بن شهاب الزهري (r7272)**. By this project’s looser measure they have one first split, **أبو هريرة الدوسي (r4396)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 5 distinct chains (dates 2, critic 3, borrowed 0, overlaps counted once). The remaining 109 give **محمد بن شهاب الزهري (r7272)**.
 
 Within the Six Books, 17 chains give محمد بن شهاب الزهري (r7272). The wider search adds 97 chains from other books.
@@ -16,7 +18,7 @@ Earliest book bound **154 AH** · الجامع لمعمر بن راشد.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | p50 | 2 | hub | ابن شهاب الزهري · The abstract describes a single-transmitter bottleneck in the first three layers up to al-Zuhri, followed by an increase in transmitters. | agree | r7272 · chains 94 · pupils 8 | agree r7272 · chains 92 · pupils 7 |
 | p50 | 23 | wording | أبو هريرة الدوسي · The study distinguishes two formulations of the five-practices report, including a version that names the toothstick instead of the moustache trimming. | observed | 5/80 texts contain the marker | observed 5/76 texts contain the marker |

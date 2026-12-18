@@ -139,13 +139,14 @@ def incompatible(ch: Chain, corpus: Corpus, rule: ContinuityRule) -> bool:
 
 
 def common_links(gid: int, chains: list[Chain], corpus: Corpus, ordinal: int = 0, k: int | None = None,
-                 trust: str = "node") -> list[str]:
+                 trust: str = "node", link_rule: str | None = None) -> list[str]:
+    """`link_rule`: a rule of config/common_link.yaml (the configured one by default); `k`: our rule with that k."""
     if trust == "attested":
         chains, ordinal = [c for c in chains if chain_passes(c, corpus, ordinal)], 0
     if not chains:
         return []
     g = graph(gid, chains, corpus, ordinal)
-    return branching(g.B, g.on, g.sub, link_k=k).common_links
+    return branching(g.B, g.on, g.sub, link_k=k, rule=link_rule).common_links
 
 
 def open_succ(B: Bundle, corpus: Corpus, min_ordinal: int, source: str) -> dict[str, set[str]]:
@@ -345,9 +346,9 @@ class Earlier:
     above: set[str]                          # everything strictly above a common link
 
 
-def earlier_bundle(gid: int, recs: list[Rec], corpus: Corpus, oral: Corpus) -> Earlier:
+def earlier_bundle(gid: int, recs: list[Rec], corpus: Corpus, oral: Corpus, link_rule: str | None = None) -> Earlier:
     g = graph(gid, [r.ch for r in recs], corpus)
-    links = [v for v in common_links(gid, [r.oral for r in recs], oral) if v in g.on]
+    links = [v for v in common_links(gid, [r.oral for r in recs], oral, link_rule=link_rule) if v in g.on]
     below: set[str] = set()
     for v in links:
         below |= reach(g.sub, v)
@@ -482,10 +483,12 @@ class World:
     trust: str = "node"                      # what a threshold drops: narrators (docs/METHODS.md) or whole chains
     drop_incompatible: bool = False          # leave out chains with a continuity-incompatible link
     rule: ContinuityRule | None = None
+    link_rule: str = "itibar"                # which rule names the common link (config/common_link.yaml)
+    books: frozenset[int] | None = None      # only these books' chains (None = every book)
 
     def links(self, gid: int, chains: list[Chain], ordinal: int = 0, k: int | None = None) -> list[str]:
-        """Common links of oral chains, under this world's reading of a threshold."""
-        return common_links(gid, chains, self.oral, ordinal, k, self.trust)
+        """Common links of oral chains, under this world's rule and its reading of a threshold."""
+        return common_links(gid, chains, self.oral, ordinal, k, self.trust, None if k is not None else self.link_rule)
 
 
 def cutoffs() -> list[int]:
@@ -504,17 +507,20 @@ def link_rows(base: dict, gid: int, recs: list[Rec], chains: list[Chain], W: Wor
     oral = [r.oral for r in dated]
     for t, o in th.items():
         add("base" if t == "all" else t, W.links(gid, oral, o))
-    add("k3", W.links(gid, oral, k=3))
+    if W.link_rule == "itibar":
+        add("k3", W.links(gid, oral, k=3))
+    if full or W.link_rule != "itibar" or W.books is not None:     # nothing cut, the catalogue's roles
+        add("full", common_links(gid, [r.ch for r in dated], W.oral, link_rule=W.link_rule))
     if full:
         links = T.report_links(chains, W.tl)
         for rule in T.cfg()["passage_variants"]:
             alt = [T.oral_chain(r.ch, W.tl.passage(r.ch, links, rule, r.year)) for r in dated]
-            add(rule, common_links(gid, alt, W.corpus if rule == "none" else W.oral))
-        add("full", common_links(gid, [r.ch for r in dated], W.oral))     # nothing cut, the catalogue's roles
+            add(rule, common_links(gid, alt, W.corpus if rule == "none" else W.oral, link_rule=W.link_rule))
         mc, canon = merged_corpus(W.oral)
-        add("merged", common_links(gid, [merge_ids(c, canon) for c in oral], mc))
-        add("no_unnamed", common_links(gid, [r.oral for r in dated if not r.info.unnamed_companion], W.oral))
-        add("no_quoting", common_links(gid, [r.oral for r in dated if r.ch.book_id not in W.tl.quoting], W.oral))
+        for name, chs, c in (("merged", [merge_ids(c, canon) for c in oral], mc),
+                             ("no_unnamed", [r.oral for r in dated if not r.info.unnamed_companion], W.oral),
+                             ("no_quoting", [r.oral for r in dated if r.ch.book_id not in W.tl.quoting], W.oral)):
+            add(name, common_links(gid, chs, c, link_rule=W.link_rule))
     return rows
 
 
@@ -536,16 +542,16 @@ def exception_rows(gid: int, chains: list[Chain], W: World) -> list[dict]:
         if not any(r.passage for r in dated):
             continue                                     # nothing was cut: the two graphs are one
         o = graph(gid, [r.oral for r in dated], W.oral)
-        bo = branching(o.B, o.on, o.sub)
+        bo = branching(o.B, o.on, o.sub, rule=W.link_rule)
         f = graph(gid, [r.ch for r in dated], W.oral)
-        bf = branching(f.B, f.on, f.sub)
+        bf = branching(f.B, f.on, f.sub, rule=W.link_rule)
         pred = reverse(f.sub)
         for x in bo.common_links:
             if x in bf.common_links:
                 continue
             up = reach(pred, x) - {x}
-            lost = any(a in up and a not in bo.pcl[2] for a in bf.common_links)
-            reason = "made_by_cut" if x not in bf.pcl[2] else "successor" if lost else "cut_off"
+            lost = any(a in up and a not in bo.qualified for a in bf.common_links)
+            reason = "made_by_cut" if x not in bf.qualified else "successor" if lost else "cut_off"
             out.append({"group_id": gid, "rule": rule, "node": x, "reason": reason})
     return out
 
@@ -563,7 +569,7 @@ def joins(base: dict, gid: int, recs: list[Rec], W: World) -> list[dict]:
         if not any(r.info.connected for r in now):
             e = None
         else:
-            e = earlier_bundle(gid, [r for r in dated if r.year < y], W.corpus, W.oral)
+            e = earlier_bundle(gid, [r for r in dated if r.year < y], W.corpus, W.oral, W.link_rule)
         for r in now:
             c = classify(r, e, base["unit"]) if e is not None else {"cls": "u", "cls_departure": "u", "join": None, "new": [],
                                                       "detour": False}
@@ -716,7 +722,7 @@ def route_rows(base: dict, gid: int, recs: list[Rec], W: World, k: int | None = 
     if not dated:
         return []
     g = graph(gid, [r.oral for r in dated], W.oral)
-    br = branching(g.B, g.on, g.sub, link_k=k)
+    br = branching(g.B, g.on, g.sub, link_k=k, rule=None if k is not None else W.link_rule)
     links = set(br.common_links)
     if not links:
         return []
@@ -772,7 +778,7 @@ def tabarani_rows(gid: int, recs: list[Rec], W: World) -> list[dict]:
         return []
     by = {r.ch.sanad_id: r for r in recs}
     early = [r for r in recs if r.year is not None and r.year <= 360]
-    e = earlier_bundle(gid, early, W.corpus, W.oral) if early else None
+    e = earlier_bundle(gid, early, W.corpus, W.oral, W.link_rule) if early else None
     rows = []
     for claim, sid in want:
         r = by.get(sid)
@@ -805,6 +811,10 @@ def chain_row(gid: int, r: Rec) -> dict:
 def analyse_group(gid: int, chains: list[Chain], W: World, robust: bool = True) -> dict[str, list[dict]]:
     """Every table's rows for one group. `robust` adds the common-link and κ_lower variants (the default run)."""
     out: dict[str, list[dict]] = defaultdict(list)
+    if W.books is not None:
+        chains = [c for c in chains if c.book_id in W.books]
+        if not chains:
+            return out
     if W.drop_incompatible:
         chains = [c for c in chains if not incompatible(c, W.corpus, W.rule)]
         if not chains:
@@ -865,13 +875,28 @@ def breaking_chains() -> dict[int, list[tuple[int, int]]]:
     return dict(out)
 
 
+def common_link_variants() -> dict[str, dict]:
+    """The whole-run variants that change the common-link rule or the books (config/common_link.yaml, D268)."""
+    return config.load("common_link")["network_variants"]
+
+
+def variants() -> dict[str, dict]:
+    """Every whole-run variant: the registered ones (config/structure.yaml, D110) and the common-link ones."""
+    return {**T.cfg()["variants"], **common_link_variants()}
+
+
+def book_set(name: str | None) -> frozenset[int] | None:
+    """The books of a named set (config/common_link.yaml, `book_sets`); None means every book."""
+    return None if name is None else frozenset(config.load("common_link")["book_sets"][name])
+
+
 def settings(variant: str | None) -> dict:
-    """The default run's settings, or a registered variant's (config: network.variants, DECISIONS D110)."""
+    """The default run's settings, or a variant's."""
     c = T.cfg()
     s = {"passage": c["passage"], "trust": c["trust"], "drop_incompatible": c["drop_incompatible"],
-         "dating": c["dating"]}
+         "dating": c["dating"], "rule": config.load("common_link")["common_link_rule"], "books": None}
     if variant is not None:
-        over = c["variants"][variant]
+        over = variants()[variant]
         unknown = set(over) - set(s)
         if unknown:
             raise ValueError(f"network.variants.{variant}: unknown setting {sorted(unknown)}")
@@ -889,7 +914,8 @@ def world(con=None, by_group: dict[int, list[Chain]] | None = None, first_seen: 
         by_group = by_group if by_group is not None else load.chains_by_group(con)
         first_seen = first_seen_of(by_group, tl, len(corpus.narrators.death))
     return World(corpus, T.oral_corpus(corpus, tl), tl, first_seen, breaking_chains(), passage=s["passage"],
-                 trust=s["trust"], drop_incompatible=bool(s["drop_incompatible"]), rule=ContinuityRule.load())
+                 trust=s["trust"], drop_incompatible=bool(s["drop_incompatible"]), rule=ContinuityRule.load(),
+                 link_rule=s["rule"], books=book_set(s["books"]))
 
 
 def _init(first_seen_path: str, variant: str | None) -> None:
@@ -1032,11 +1058,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     ap.add_argument("--groups", type=int, nargs="*")
     ap.add_argument("--workers", type=int)
-    ap.add_argument("--variant", choices=[*T.cfg()["variants"], "all"],
-                    help="run a registered variant (or all of them) instead of the default")
+    ap.add_argument("--variant", choices=[*variants(), "all", "common_link"],
+                    help="run a variant instead of the default: one by name, `all` the registered ones, or "
+                         "`common_link` the ones that change the common-link rule or the books")
     a = ap.parse_args()
     if a.variant is not None:
-        for v in (T.cfg()["variants"] if a.variant == "all" else [a.variant]):
+        for v in {"all": T.cfg()["variants"], "common_link": common_link_variants()}.get(a.variant, [a.variant]):
             run(a.groups, a.workers, v)
         return
     T.write()

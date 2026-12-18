@@ -24,7 +24,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import yaml
 
-from itibar import paths
+from itibar import data, paths
 
 CONFIG = paths.ROOT / "config" / "wording.yaml"
 GAP_IDS = frozenset((30000, 30001, 30002, 1131))
@@ -104,7 +104,7 @@ def _paths(parquet_dir: Path, out_dir: Path) -> dict[int, tuple]:
     """Chains as paths from the companion down, the compiler dropped where he is at position 0 (chains.parquet's
     `compiler_at_pos0` where the pipeline ran, else the book's compiler at position 0); a gap or an unnamed narrator
     is unique to its chain (a negative id), so no two chains meet at one."""
-    sr = pq.read_table(parquet_dir / "sanad_rawis.parquet", columns=["sanad_id", "pos", "rawi_id"]).to_pandas()
+    sr = data.views(parquet_dir=parquet_dir).sql("SELECT sanad_id, pos, rawi_id FROM sanad_rawis").df()
     sr = sr.sort_values(["sanad_id", "pos"], kind="stable")
     at0 = None
     cp = out_dir / "chains.parquet"

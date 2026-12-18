@@ -7,7 +7,7 @@ from itertools import combinations
 import duckdb
 import pyarrow as pa
 
-from itibar import paths
+from itibar import data, paths
 from itibar.climb.census import development
 from itibar.ilal.mapping import lines
 
@@ -231,8 +231,9 @@ def run():
     }
     for key, path in sources.items():
         con.read_parquet(str(paths.OUT_DIR / f"{path}.parquet")).create_view(key)
-    for key, path in (("sr", "sanad_rawis"), ("rawis", "rawis"), ("topics", "topics")):
-        con.read_parquet(str(paths.PARQUET_DIR / f"{path}.parquet")).create_view(key)
+    for key in ("rawis", "topics"):
+        con.read_parquet(str(paths.PARQUET_DIR / f"{key}.parquet")).create_view(key)
+    data.chain_table(con, "sr")
     theta = selection["threshold"]
     for threshold in (theta, round(theta + 0.05, 2)):
         if threshold > 1:

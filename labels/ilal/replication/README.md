@@ -16,7 +16,12 @@ Claims are paraphrases. Arabic patterns are search keys. No source documents are
 Record a hub or partial link by name. A branch can specify its immediate teacher in `via`. A borrowed
 route needs its proposed `source`. Optional `require` and `exclude` restrict a claim to a recension.
 A wording marker is a regex, dates use AH intervals, and places use a city or region. Context rows
-preserve qualifications and cited arguments without scoring them. Review the new pages and commit
+preserve qualifications and cited arguments without scoring them.
+A study read without a PDF (`enc`, `nafi`) sets `file: null` and says in `access` how it was read. Its pages are the
+printed ones, with `page_label` where the book uses roman numerals or the claim comes from a second work. `grade` keeps
+the author's own term (CL, (S)CL, SCL, PCL, SPCL, SS). The page check skips it.
+`juynboll_grades.yaml` (`kind: grades`) is not a study of one report. It lists the grades Juynboll gives other key
+figures in his Encyclopedia, and only the comparison of common-link rules reads it. Review the new pages and commit
 before running `make case STUDY=<id>`. With the private shelf mounted, run
 `uv run python -m itibar.cases.pages ~/Documents/itibar-pdfs <id>` to check its page locators,
 or omit the ID to check every study. This extracts each cited physical page in memory and checks
@@ -33,8 +38,8 @@ typed.
 
 | encoding | hadith | sources | status |
 |---|---|---|---|
-| `classical_innama.yaml` | «إنما الأعمال بالنيات» | Ibn Ḥajar, *Fatḥ al-Bārī* 1/11; Ibn al-Ṣalāḥ pp. 268-271; al-Kattānī pp. 25-27 | **encoded**; Juynboll's claims wait for his *Encyclopedia* |
-| `classical_man_kadhaba.yaml` | «من كذب علي متعمدا» | Ibn al-Ṣalāḥ pp. 268-269; *Fatḥ al-Bārī* 1/202-204; al-Kattānī pp. 28-30 | **encoded**; Juynboll's claims wait for *Muslim Tradition* and the *Encyclopedia* |
+| `classical_innama.yaml` | «إنما الأعمال بالنيات» | Ibn Ḥajar, *Fatḥ al-Bārī* 1/11; Ibn al-Ṣalāḥ pp. 268-271; al-Kattānī pp. 25-27 | **encoded**; Juynboll's claims are in `enc.yaml` |
+| `classical_man_kadhaba.yaml` | «من كذب علي متعمدا» | Ibn al-Ṣalāḥ pp. 268-269; *Fatḥ al-Bārī* 1/202-204; al-Kattānī pp. 28-30 | **encoded**; Juynboll's claims in *Muslim Tradition* are in `lie.yaml`; his *Encyclopedia* entries are not encoded |
 
 `source/fath_1673.jsonl` and `source/salah_22870.jsonl` are the Shamela pages the encodings quote, fetched once through
 the public read-only endpoint (https://mcp.shamela.ws), one JSON line per page (book, page id, printed citation, text,

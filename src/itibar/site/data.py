@@ -218,7 +218,7 @@ class Corpus:
     def routes(self):
         """Index existing on-path flags for narrator navigation, including book-role occurrences."""
         rows = query(self.con, """
-            SELECT rawi_id, n.group_id, common_link, cut_vertex
+            SELECT rawi_id, n.group_id, common_link, common_link_juynboll, cut_vertex
             FROM nodes n JOIN selection USING (group_id)
             WHERE on_path AND kind = 'narrator'
             ORDER BY rawi_id, n.group_id

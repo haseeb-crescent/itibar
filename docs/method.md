@@ -49,7 +49,7 @@ read a rule in two ways, both are computed. Every step is on the saying page, be
 
 - **Known cases.** Every build checks itibar against [cases the classical works describe](../reports/gold.md), with
   each difference explained.
-- **Predictions first.** Each study of transmission published its predictions, and how they would be scored, before
+- **Predictions first.** Each study of transmission committed its predictions, and how they would be scored, before
   the test ran.
 - **Half the data held back.** For the second wording study and the critics' case files, the method was built on one
   half of the data and run once on the other, and only that run is scored. For the critics' case files, a fix to the

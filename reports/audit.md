@@ -1,6 +1,6 @@
 # itibar — source audit
 
-Generated 2026-12-04 02:55 by `make audit` (`itibar.audit`) from the Parquet copy of `hadith-kg.db` (Hugging Face `emadjumaah/hadith-kg` @ `8ae7e3d5be28`, sha256 `d528084321e71500…`). Upstream comparison values are from `DATA_REPORT.md` at `emadjumaah/hadith@b5a0cf2`.
+Generated 2026-12-18 01:59 by `make audit` (`itibar.audit`) from the Parquet copy of `hadith-kg.db` (Hugging Face `emadjumaah/hadith-kg` @ `8ae7e3d5be28`, sha256 `d528084321e71500…`). Upstream comparison values are from `DATA_REPORT.md` at `emadjumaah/hadith@b5a0cf2`.
 
 Every number below is recomputed. Where itibar's definition differs from upstream's, both are shown.
 
@@ -239,7 +239,7 @@ So `tabaka` is the source's generation scale anchored on Taqrib, not a copy of T
 | 12 | 2,923 | 947 | 28 | 1,948 | 91 | 0 | 2,832 |
 | 13+ | 16,135 | 8,832 | 15 | 7,288 | 4,319 | 0 | 11,816 |
 
-Raw-only values are ranges or approximations the build declined to parse, e.g. `130 - 121` (16), `290 - 281` (14), `300 - 291` (11), `23 - 13` (7), `40 - 20` (6), `158 - 136` (6), `35 - 23` (5), `530 - 540` (4). itibar keeps them beside the parsed value (terminus columns) and never parses them itself. Where both the teacher's death and the student's birth are known the continuity check uses years; otherwise it falls back to tabaka (§8.5).
+Raw-only values are ranges or approximations the build declined to parse, e.g. `130 - 121` (16), `290 - 281` (14), `300 - 291` (11), `23 - 13` (7), `40 - 20` (6), `158 - 136` (6), `35 - 23` (5), `60 - 41` (4). itibar keeps them beside the parsed value (terminus columns) and never parses them itself. Where both the teacher's death and the student's birth are known the continuity check uses years; otherwise it falls back to tabaka (§8.5).
 
 ## 5. Inline mentions and transmission words
 
@@ -250,9 +250,9 @@ itibar's alignment (`itibar.words`) restricts mentions to the sanad part (before
 | method | chains | links |
 |---|---|---|
 | exact | 237,315 | 1,411,817 |
-| subseq | 260,594 | 1,837,809 |
+| subseq | 260,594 | 1,837,811 |
 
-Words are recovered for 3,249,626 of 3,786,705 narrator links (85.8%); chains of 79,115 sanads are unaligned and get `unknown word`.
+Words are recovered for 3,249,628 of 3,786,705 narrator links (85.8%); chains of 79,115 sanads are unaligned and get `unknown word`.
 
 | class | links | top_forms |
 |---|---|---|
@@ -261,7 +261,7 @@ Words are recovered for 3,249,626 of 3,786,705 narrator links (85.8%); chains of
 | akhbarana | 392,784 | أخبرنا |
 | anbaana | 87,856 | أنبأنا |
 | (no token) | 72,744 |  |
-| samitu | 58,009 | سمعت |
+| samitu | 58,011 | سمعت |
 | qala | 46,296 | قال |
 | anna | 38,203 | أن |
 | other | 17,119 | إلى |
@@ -288,39 +288,39 @@ Words are recovered for 3,249,626 of 3,786,705 narrator links (85.8%); chains of
 | عبد الرحمن بن عبد الله السلمي | 2 | 2 | 140 |
 | شهاب بن عباد العبدي | 2 | 2 | 106 |
 | محمد بن سعد الأنصاري | 3 | 3 | 97 |
-| مسلم بن سالم الجهني | 2 | 2 | 95 |
+| سعيد بن عثمان التنوخي | 2 | 2 | 95 |
 
-A cluster can only change kappa inside a group where two of its members both occur: that happens 63 times (group × cluster). `kappa_lower` merges every cluster into one node. Misresolution across *different* full names is not caught by these clusters: e.g. `يحيى بن سعيد` resolved to al-Qattan (r8271, nickname `يحيى بن سعيد القطان`) where the student of al-Taymi is al-Ansari (r8272, `يحيى بن سعيد الأنصاري`) in six chains of *innama al-a'mal* (tests/gold/gold.yaml). Same-name clusters by `nickname` alone would be 2,545.
+A cluster can only change kappa inside a group where two of its members both occur: that happens 63 times (group × cluster). `kappa_lower` merges every cluster into one node. Misresolution across *different* full names is not caught by these clusters: e.g. `يحيى بن سعيد` resolved to al-Qattan (r8271, nickname `يحيى بن سعيد القطان`) where the student of al-Taymi is al-Ansari (r8272, `يحيى بن سعيد الأنصاري`) in six chains of *innama al-a'mal* (corrected since, D269). Same-name clusters by `nickname` alone would be 2,545.
 
 ### 6.2 The 25 stubs
 
 | id | name | chain_links | min_pos | max_pos |
 |---|---|---|---|---|
-| 40,137 | عَبْدُ اللَّهِ بْنُ عُبَيْدَةَ | 6 | 1 | 6 |
 | 47,654 | كُرَيْبٍ السَّحُولِيِّ | 6 | 6 | 10 |
-| 51,756 | بِنْتِ كُرْزٍ | 5 | 5 | 7 |
+| 40,137 | عَبْدُ اللَّهِ بْنُ عُبَيْدَةَ | 6 | 1 | 6 |
 | 44,306 | مُحَمَّدِ بْنِ عَبْدِ الصَّمَدِ | 5 | 4 | 9 |
+| 51,756 | بِنْتِ كُرْزٍ | 5 | 5 | 7 |
 | 50,119 | أَبِي | 4 | 8 | 10 |
 | 44,304 | عَبْدُ الْمُؤْمِنِ | 4 | 2 | 7 |
-| 47,655 | عَبْدِ اللَّهِ بْنِ حُذَيْمٍ | 2 | 5 | 5 |
-| 9,481 | غير معرف | 2 | 7 | 7 |
-| 50,437 | السُّمَيْطِ الْبَجَلِيِّ | 2 | 6 | 6 |
-| 47,653 | النُّعْمَانِ بْنِ نُعَيْمٍ | 2 | 5 | 7 |
 | 60,137 | مَخْرَمَةَ الْعَبْدِيِّ | 2 | 5 | 5 |
-| 40,741 | وَأَبُو مُسْلِمٍ | 2 | 2 | 2 |
-| 50,436 | أَبِيهِ | 2 | 6 | 7 |
-| 26,043 | عِيسَى بْنُ الأَشْعَثِ | 2 | 4 | 8 |
 | 40,138 | مُحَمَّدُ بْنُ عَمْرٍو | 2 | 1 | 3 |
+| 50,436 | أَبِيهِ | 2 | 6 | 7 |
+| 9,481 | غير معرف | 2 | 7 | 7 |
 | 40,740 | وَمُحَمَّدُ بْنُ الْحُسَيْنِ | 2 | 2 | 2 |
+| 50,437 | السُّمَيْطِ الْبَجَلِيِّ | 2 | 6 | 6 |
+| 26,043 | عِيسَى بْنُ الأَشْعَثِ | 2 | 4 | 8 |
+| 47,655 | عَبْدِ اللَّهِ بْنِ حُذَيْمٍ | 2 | 5 | 5 |
+| 40,741 | وَأَبُو مُسْلِمٍ | 2 | 2 | 2 |
 | 44,305 | أَبَاهُ | 2 | 4 | 4 |
-| 40,260 | قَيْسٌ السَّعِيدِيُّ | 1 | 4 | 4 |
-| 45,025 | جَعْفَر بْنِ الْفُرَافِصَةِ الْحَنَفِيِّ | 1 | 4 | 4 |
-| 60,677 | سَنْجَوَيْهِ النَّاهِكِيُّ | 1 | 3 | 3 |
-| 40,142 | مُحَمَّدِ بْنِ مَطَرٍ | 1 | 2 | 2 |
-| 40,139 | سَعْدِ بْنِ عُثْمَانَ | 1 | 4 | 4 |
+| 47,653 | النُّعْمَانِ بْنِ نُعَيْمٍ | 2 | 5 | 7 |
 | 60,136 | مَنْدُوسٍ | 1 | 6 | 6 |
-| 61,758 | الأَخْنَسِ بْنِ زُهَيْرٍ | 1 | 7 | 7 |
+| 40,142 | مُحَمَّدِ بْنِ مَطَرٍ | 1 | 2 | 2 |
+| 40,260 | قَيْسٌ السَّعِيدِيُّ | 1 | 4 | 4 |
 | 45,024 | سَعِيدِ بْنِ عَوْسَجَةَ | 1 | 3 | 3 |
+| 45,025 | جَعْفَر بْنِ الْفُرَافِصَةِ الْحَنَفِيِّ | 1 | 4 | 4 |
+| 40,139 | سَعْدِ بْنِ عُثْمَانَ | 1 | 4 | 4 |
+| 61,758 | الأَخْنَسِ بْنِ زُهَيْرٍ | 1 | 7 | 7 |
+| 60,677 | سَنْجَوَيْهِ النَّاهِكِيُّ | 1 | 3 | 3 |
 
 Stubs touch 60 chain links. They get ordinal 0 (below every threshold but `all`) and are dropped in `kappa_lower`. Several names are relational (`أبي`, `أبيه`, `أباه`).
 
@@ -349,8 +349,8 @@ Stubs touch 60 chain links. They get ordinal 0 (below every threshold but `all`)
 | companion: لها رؤية | 7 | 7 |
 | companion: مختلف في صحبتها | 4 | 4 |
 | other narrator, rank_no 5 | 2 | 2 |
-| other narrator, rank_no 10 | 1 | 1 |
 | break marker (30000) | 1 | 0 |
+| other narrator, rank_no 10 | 1 | 1 |
 
 Upstream's 17,811 counts chain ends whose label is not exactly `صحابي`: it **includes** 10,646 chains ending at female companions and 3,879 at `صحابي صغير`, and **excludes** every chain ending at a NULL-rank placeholder (37,538, mostly `موضع إرسال`, the source's own irsal marker). By itibar's companion rule (rank_no 1, minus `لم تثبت له صحبة` / `له إدراك` / `لها إدراك`, plus the young-companion labels at any rank_no) **39,350** marfu'/qudsi chains do not end in a companion; these are kept in their bundles, flagged mursal, and get no PROPHET edge.
 
@@ -453,36 +453,22 @@ Groups with a cycle in the on-path bundle: 322.
 
 ### 8.4 Homonym misresolution across different full names
 
-Not mergeable without a name-resolution model (out of scope, §6.1). The continuity rule (§8.5) is the visible symptom: a wrongly resolved narrator often sits in the wrong generation for his teacher. For every cross-name misresolution documented in `tests/gold/gold.yaml` (and the one candidate), the links into and out of the wrong narrator are checked against the corrected rule. *Caught* means at least one of them is incompatible, so the `nocompat` graph of `kappa_lower` removes that route.
+Not mergeable without a name-resolution model (out of scope, §6.1). The continuity rule (§8.5) is the visible symptom: a wrongly resolved narrator often sits in the wrong generation for his teacher. For every cross-name misresolution documented in `tests/gold/gold.yaml` or corrected in `config/chain_corrections.yaml` (and the one candidate), the links into and out of the wrong narrator are checked against the corrected rule. *Caught* means at least one of them is incompatible, so the `nocompat` graph of `kappa_lower` removes that route.
 
 | gold entry | group | sanad | resolved (in the data) | intended | link above: teacher → resolved | link below: resolved → student | verdict | PR 1 rule |
 |---|---|---|---|---|---|---|---|---|
-| innama-al-amal | 319 | 320050 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-al-amal | 319 | 320051 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-al-amal | 319 | 320052 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-al-amal | 319 | 320053 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-al-amal | 319 | 320054 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-al-amal | 319 | 320055 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| bay-al-wala | 276 | 494475 | عبد الله بن دينار البهراني (r4796) | عبد الله بن دينار القرشي (r4797) | عبد الله بن عمر العدوي: incompatible (tabaka 1 → 6, gap +5) | compatible (tabaka 6 → 8, gap +2) | **caught** | caught |
-| bay-al-wala | 276 | 494476 | عبد الله بن دينار البهراني (r4796) | عبد الله بن دينار القرشي (r4797) | عبد الله بن عمر العدوي: incompatible (tabaka 1 → 6, gap +5) | compatible (tabaka 6 → 8, gap +2) | **caught** | caught |
+| subki-yahya (corrected, D269) | 319 | 320050 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
+| subki-yahya (corrected, D269) | 319 | 320051 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
+| subki-yahya (corrected, D269) | 319 | 320052 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
+| subki-yahya (corrected, D269) | 319 | 320053 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
+| subki-yahya (corrected, D269) | 319 | 320054 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
+| subki-yahya (corrected, D269) | 319 | 320055 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
 | kalimatan-khafifatan | 2852 | 145572 | عمارة بن عمير التيمي (r5885) | عمارة بن القعقاع الضبي (r5866) | أبو زرعة بن عمرو البجلي: compatible (tabaka 3 → 4, gap +1) | incompatible (tabaka 4 → 9, gap +5) | **caught** | caught |
 | kalimatan-khafifatan | 2852 | 145573 | عمارة بن عمير التيمي (r5885) | عمارة بن القعقاع الضبي (r5866) | أبو زرعة بن عمرو البجلي: compatible (tabaka 3 → 4, gap +1) | incompatible (tabaka 4 → 9, gap +5) | **caught** | caught |
 | la-yuminu-ahadukum (candidate) | 1581 | 238022 | سعيد بن بشير الأزدي (r3306) | سعيد بن أبي عروبة العدوي (r3281) | قتادة بن دعامة السدوسي: compatible (tabaka 4 → 8, gap +4) | compatible (years: d. 168 − b. 132 = 36) | **not caught** | not caught |
 | la-yuminu-ahadukum (candidate) | 1581 | 280018 | سعيد بن بشير الأزدي (r3306) | سعيد بن أبي عروبة العدوي (r3281) | قتادة بن دعامة السدوسي: compatible (tabaka 4 → 8, gap +4) | compatible (years: d. 168 − b. 132 = 36) | **not caught** | not caught |
-| innama-number-class | 319 | 320050 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-number-class | 319 | 320051 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-number-class | 319 | 320052 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-number-class | 319 | 320053 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-number-class | 319 | 320054 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-number-class | 319 | 320055 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-qarain | 319 | 320050 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-qarain | 319 | 320051 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-qarain | 319 | 320052 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-qarain | 319 | 320053 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-qarain | 319 | 320054 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
-| innama-qarain | 319 | 320055 | يحيى بن سعيد القطان (r8271) | يحيى بن سعيد الأنصاري (r8272) | محمد بن إبراهيم القرشي: incompatible (years: d. 119 − b. 120 = -1) | compatible (years: d. 198 − b. 110 = 88) | **caught** | caught |
 
-**22 of 24** chains caught. The al-Qattan chains are caught by years: the data gives al-Taymi d. 119 (Taqrib: 120) and al-Qattan b. 120, so the student was born after the teacher died; PR 1's rule (death ≥ birth) already flagged them because of the 119, and the corrected rule (death − birth ≥ 5) would also catch the Taqrib date. Every documented case was already flagged under PR 1's rule (last column); what changes is that the flags now lower `kappa_lower` through the `nocompat` graph (§8.7). The candidate (Sa'id b. Bashir for Ibn Abi 'Aruba) sits in a plausible generation and is not caught. Cross-name misresolution the rule does not catch remains an unquantified upward bias on κ.
+**8 of 10** chains caught. The al-Qattan chains are caught by years: the data gives al-Taymi d. 119 (Taqrib: 120) and al-Qattan b. 120, so the student was born after the teacher died; PR 1's rule (death ≥ birth) already flagged them because of the 119, and the corrected rule (death − birth ≥ 5) would also catch the Taqrib date. Every documented case was already flagged under PR 1's rule (last column); what changes is that the flags now lower `kappa_lower` through the `nocompat` graph (§8.7). The candidate (Sa'id b. Bashir for Ibn Abi 'Aruba) sits in a plausible generation and is not caught. Cross-name misresolution the rule does not catch remains an unquantified upward bias on κ.
 
 ### 8.5 Continuity: layer gaps and the years rule
 
@@ -656,16 +642,16 @@ It is a lower bound under those hypotheses, not a guarantee: cross-name misresol
 | κ ≥ 1 | 5,981 | 4,550 | 2,233 | 2,036 | 1,568 | 1,040 |
 ## 10. Indicative chain-level error rate from the gold set
 
-Every gold entry whose chains were inspected one by one (`deviation_key` and `known_deviations` in `tests/gold/gold.yaml`): chains documented as a cross-name misresolution (`misresolution`) or a dropped link, over the chains in the entry's scope. Other documented deviations (alternative routes the classical sources do not count) are listed but are not errors of the data. The four entries are hand-picked famous reports, so this is an indicative rate for the limitations section, not an estimate for the corpus.
+Every gold entry whose chains were inspected one by one (`deviation_key` and `known_deviations` in `tests/gold/gold.yaml`, with the chains `config/chain_corrections.yaml` corrects): chains documented as a cross-name misresolution (`misresolution`) or a dropped link, over the chains in the entry's scope. Other documented deviations (alternative routes the classical sources do not count) are listed but are not errors of the data. The four entries are hand-picked famous reports, so this is an indicative rate for the limitations section, not an estimate for the corpus.
 
 | entry | group | in_scope_chains | misresolution | dropped_link | error_chains | other_documented_routes | error_rate |
 |---|---|---|---|---|---|---|---|
-| innama-al-amal | 319 | 335 | 6 | 2 | 8 | 6 | 0.024 |
-| bay-al-wala | 276 | 318 | 2 | 1 | 3 | 40 | 0.009 |
-| al-din-al-nasiha | 397 | 157 | 0 | 1 | 1 | 0 | 0.006 |
+| innama-al-amal | 319 | 289 | 6 | 2 | 8 | 6 | 0.028 |
+| bay-al-wala | 276 | 272 | 0 | 1 | 1 | 34 | 0.004 |
+| al-din-al-nasiha | 397 | 155 | 0 | 1 | 1 | 0 | 0.006 |
 | kalimatan-khafifatan | 2,852 | 33 | 2 | 0 | 2 | 2 | 0.061 |
 
-Pooled: **14 of 843 in-scope chains (1.66%)** carry a documented misresolution or dropped link; misresolution alone 10 (1.19%).
+Pooled: **12 of 749 in-scope chains (1.60%)** carry a documented misresolution or dropped link; misresolution alone 8 (1.07%).
 
 
 **From the critics' claims (PR 7, reports/verdicts.md §4).** Of 29,132 chains that break a tafarrud claim (up to 12 listed per failure, 5,408 failures), 614 (2.11%) carry, right below the critic's X, a namesake of the narrator the critic names (same ism and father, or the same name cluster), and 459 (1.58%) join X by a link the continuity rule marks incompatible: misresolution candidates in the sense of the table above. In 239 failures every breaking chain is one; these are where a homonym resolved wrongly may manufacture a second route.
@@ -3243,4 +3229,4 @@ Every designation of an unnamed person at a chain top (normalized, `lists.normal
 | وناسا من اصحاب رسول الله يقولون | companion | 1 |
 
 
-_Audit computed in 23.5s._
+_Audit computed in 30.0s._

@@ -164,22 +164,34 @@ terms:
       A saying has a bottleneck only when it has a single independent line. Specialists call a
       bottleneck a cut vertex.
     source: Ibn Ḥajar, Nuzhat al-Naẓar pp. 42–57 (the gharīb); graph theory for "cut vertex".
-    see: [independent-lines, gharib, common-link]
+    see: [independent-lines, gharib, common-link, first-split]
 
   - id: common-link
     term: common link
-    short: The earliest narrator at which the chains begin to spread to several students who carry it on.
+    short: The earliest narrator with at least three students who each passed the saying on to at least two more.
     body: >-
-      Above the common link the saying runs through few people; from him on it spreads. Joseph Schacht
-      named this point the common link, and G. H. A. Juynboll read his death year as the latest date by
-      which the saying was in circulation. itibar marks a narrator as a common link when at least two of
-      his students carry the saying on into the books, and no earlier narrator does. Juynboll's own rule
-      was stricter: at least three students, each of whom passed it on to several more. On his rule the
-      common link usually falls later. He also took the common link to be what the classical critics call
-      the madār, the narrator a report turns on. itibar's test of the critics' rulings finds that their
-      madār usually sits lower.
-    source: Schacht (1950) and Juynboll (2007) for the term; Özkan (2004) on the madār.
-    see: [bottleneck, terminus]
+      This is G. H. A. Juynboll's rule. Above the common link the saying runs through few people; from him on it
+      spreads. A thin line (one student, then one pupil, then one book) does not count, because Juynboll thought
+      such lines were often added later. Joseph Schacht gave the common link its name. Juynboll claimed more for
+      him: the common link put the saying into circulation, and was probably its author. Specialists call a
+      narrator lower down whose chains split again a partial common link. The rule finds a common link in 3,896 of
+      the 20,282 themes. itibar's own, looser measure, the first split, finds a narrator in 11,842. In 439 of the
+      3,896 the two are the same, and in 994 they share some of their narrators. In the other 2,463 the common
+      link is only someone later in the chains. This site shows both. Juynboll also held that the classical
+      critics' word madār, the narrator a report turns on, comes very close to his common link. itibar's test of
+      the critics' rulings finds that their madār usually sits lower than the first split.
+    source: >-
+      Schacht (1950) for the term; Juynboll, Encyclopedia of Canonical Ḥadīth (2007), pp. xx–xxv, for his
+      rule and his claim; Özkan (2004) on the madār.
+    see: [first-split, bottleneck, terminus]
+
+  - id: first-split
+    term: first split
+    short: The earliest narrator at which a saying's chains divide into two lines that both carry on into the books.
+    body: >-
+      itibar's own measure; looser than the common link, so a single late or mistaken chain can move it.
+    source: itibar's measure. The reports and the data files call it the common link by itibar's rule.
+    see: [common-link, independent-lines, terminus]
 
   - id: reliability-filter
     term: reliability filter
@@ -476,12 +488,14 @@ terms:
   - id: terminus
     term: date of spread
     arabic: الوفاة
-    short: The death year of the common link — the latest date by which, on the chains' own evidence, the saying was in circulation.
+    short: The death year of the narrator from whom the chains spread — the latest date by which, on their own evidence, the saying was in circulation.
     body: >-
-      Years are given in the Islamic calendar (AH) with the Common Era equivalent. Where the
-      sources give a range or several dates, the original wording is kept.
-    source: Juynboll's reading of the common link; the dates are the dataset's.
-    see: [common-link]
+      The site gives it for the common link and for the first split. Years are in the Islamic calendar (AH) with
+      the Common Era equivalent. Where the sources give a range or several dates, the original wording is kept.
+    source: >-
+      The common link read as a date, after Schacht. Juynboll claimed more: that the common link put the
+      saying into circulation. The dates are the dataset's.
+    see: [common-link, first-split]
 
   - id: sahihayn
     term: the Ṣaḥīḥayn

@@ -2,6 +2,8 @@
 
 Of 201 candidate versions, 49 carry the selected report. Their 70 distinct chains give **محمد بن شهاب الزهري (r7272)** as the leading branching narrator (70 chains). The unfiltered pool gives محمد بن شهاب الزهري (r7272).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **معمر بن أبي عمرو الأزدي (r7633)**. By this project’s looser measure they have one first split, **عائشة بنت أبي بكر الصديق (r4049)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 3 distinct chains (dates 3, critic 0, borrowed 0, overlaps counted once). The remaining 67 give **محمد بن شهاب الزهري (r7272)**.
 
 Within the Six Books, 8 chains give محمد بن شهاب الزهري (r7272). The wider search adds 62 chains from other books.
@@ -15,7 +17,7 @@ Earliest book bound **211 AH** · مصنف عبد الرزاق.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | corpus | 4 | hub | ابن شهاب الزهري · The chapter identifies al-Zuhrī as the source of the best attested and most detailed recension, transmitted in multiple versions. | agree | r7272 · chains 70 · pupils 7 | agree r7272 · chains 67 · pupils 7 |
 | corpus | 6 | independent | عروة بن الزبير → هشام بن عروة · Hishām’s short fragments have distinct content and an isnād ending at ʿUrwa, which the authors take as evidence of an independent transmission. | open | No unique route match | open No unique route match |

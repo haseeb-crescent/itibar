@@ -256,7 +256,8 @@ def test_impossible_links_are_found(world):
 
 
 def test_every_registered_variant_is_valid():
-    assert N.settings(None) == {"passage": "report", "trust": "node", "drop_incompatible": False, "dating": "cited"}
+    assert N.settings(None) == {"passage": "report", "trust": "node", "drop_incompatible": False, "dating": "cited",
+                                "rule": "itibar", "books": None}
     for v in T.cfg()["variants"]:
         s = N.settings(v)
         assert s["passage"] in T.PASSAGE_RULES and s["dating"] in T.DATINGS and s["trust"] in ("node", "attested")

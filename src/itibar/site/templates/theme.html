@@ -12,6 +12,11 @@
 {% if lead.title_en %}<p class="opening" lang="ar" dir="rtl">{{ lead.opening|truncate(180) }}</p>{% if lead.title_mt %}<div class="provenance">{{ mt_label() }}</div>{% endif %}{% endif %}
 <p class="lede">A saying is one wording, with its own {{ t('chain', 'chains') }} of narrators. A theme gathers the sayings that say the same thing in different words. The title above is the English of the most widely recorded wording; each wording is listed below.</p>
 <p>{% if rows|length > 1 %}Counting the chains of all {{ rows|length }} sayings together{% else %}Counting all its chains{% endif %}, the theme has {{ k }} {{ t('independent-lines', 'independent line' if k == 1 else 'independent lines') }} (separate paths that share no narrator), {{ kt }} with trustworthy narrators only.{% if unplaced %} {{ number(unplaced) }} of its {{ 'chain' if unplaced == 1 else 'chains' }} could not be matched to one wording, so {{ 'it is' if unplaced == 1 else 'they are' }} counted here but not under any saying.{% endif %}</p>
+{% macro people(links) %}{% for c in links[:4] %}{{ c.html }}{% if c.died %} <span class="quiet">{{ c.died }}</span>{% endif %}{% if not loop.last %}; {% endif %}{% else %}<span class="quiet">none</span>{% endfor %}{% if links|length > 4 %} <span class="quiet">and {{ links|length - 4 }} more</span>{% endif %}{% endmacro %}
+<dl class="facts">
+<dt>{{ t('common-link', 'Common link') }}</dt><dd>{{ people(common_juynboll) }}</dd>
+<dt>{{ t('first-split', 'First split') }}</dt><dd>{{ people(common) }}</dd>
+</dl>
 </header>
 <ol class="report-list theme-sayings">
 {% for row in rows %}

@@ -2,6 +2,8 @@
 
 Of 36 candidate versions, 26 carry the selected report. Their 40 distinct chains give **عبد الرزاق بن همام الحميري (r4533)** as the leading branching narrator (15 chains). The unfiltered pool gives عوف بن أبي جميلة الأعرابي (r6256).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have no common link. By this project’s looser measure they have one first split, **أبو هريرة الدوسي (r4396)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 4 distinct chains (dates 1, critic 3, borrowed 0, overlaps counted once). The remaining 36 give **عبد الرزاق بن همام الحميري (r4533)**.
 
 Within the Six Books, 9 chains give روح بن عبادة القيسي (r2969). The wider search adds 31 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **135 AH** · صحيفة همام بن منبه.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | p87 | 4 | hub | أبو هريرة · The chains converge principally on Abū Hurayra, whom the authors identify as the primary common link and earliest identifiable source. | open | r4396 · chains 39 · pupils 6 · Companion position | open r4396 · chains 35 · pupils 5 · Companion position |
 | p87 | 4 | branch | عوف بن أبي جميلة · The authors describe ʿAwf as pivotal in onward transmission through al-Hasan, Khallas, and Ibn Sirin. | present | r6256 · chains 11 · pupils 2 | present r6256 · chains 8 · pupils 2 |

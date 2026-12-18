@@ -2,6 +2,8 @@
 
 Of 181 candidate versions, 64 carry the selected report. Their 73 distinct chains give **حميد بن أبي حميد الطويل (r2531)** as the leading branching narrator (39 chains). The unfiltered pool gives حميد بن أبي حميد الطويل (r2531).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have 2 common links: **حميد بن أبي حميد الطويل (r2531)**, **مالك بن أنس الأصبحي (r6659)**. By this project’s looser measure they have 3 first splits: **سعيد بن المسيب القرشي (r3299)**, **عبد الله بن ذكوان القرشي (r4798)**, **أنس بن مالك الأنصاري (r720)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 2 distinct chains (dates 0, critic 0, borrowed 2, overlaps counted once). The remaining 71 give **حميد بن أبي حميد الطويل (r2531)**.
 
 Within the Six Books, 6 chains give حميد بن أبي حميد الطويل (r2531). The wider search adds 67 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **179 AH** · موطأ مالك رواية يحيى اللي
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | p48 | 9 | wording | The article compares variants of the instruction to straighten rows and the statement that the Prophet sees worshippers behind his back. | observed | 64/64 texts contain the marker | observed 63/63 texts contain the marker |
 | p48 | 8 | context | Corpus scope · The study limits its transmission analysis to five works predating the six canonical collections. | open | No equivalent test | — |

@@ -4,6 +4,8 @@ Of 322 candidate versions, 56 carry the selected report. Their 72 distinct chain
 
 Of 120 chains selected by wording, keep only those starting at حذيفة بن أسيد الغفاري (r2323).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **عامر بن واثلة الليثي (r4118)**. By this project’s looser measure they have one first split, **حذيفة بن أسيد الغفاري (r2323)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 8 distinct chains (dates 8, critic 0, borrowed 0, overlaps counted once). The remaining 64 give **عامر بن واثلة الليثي (r4118)**.
 
 Within the Six Books, 6 chains give عامر بن واثلة الليثي (r4118). The wider search adds 66 chains from other books.
@@ -16,7 +18,7 @@ Earliest book bound **219 AH** · مسند الحميدي.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | eich | 19 | branch | محمد بن مسلم الطائفي · Eich questions the three late non-Kufan strands through al-Ṭāʾifī and the strength of his partial-link position. | present | r7271 · chains 10 · pupils 4 | present r7271 · chains 9 · pupils 4 |
 | eich | 21 | branch | عبد الله بن وهب · Analyzes the Ibn Wahb cluster and identifies limits of its matn and transmission evidence. | present | r5147 · chains 7 · pupils 4 | present r5147 · chains 7 · pupils 4 |

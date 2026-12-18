@@ -279,9 +279,10 @@ def glance(record, names, story, cases, steps, why=None):
         more.append(Markup("No single narrator carries every line."))
 
     shell_sentences = list(s)
-    spread = spread_sentence(record, names, story, steps)
-    if spread:
-        more.append(_linked(spread, "specialists"))
+    split = split_sentence(record, names, steps)
+    if split:
+        more.append(_linked(split, "specialists"))
+        more.append(_linked(common_link_sentence(record, names), "specialists"))
 
     nc = vocab.number_class(record.get("number_class"))
     if nc:
@@ -325,7 +326,32 @@ def _dated(names, story, node):
     return names.html(node) + (Markup(' <span class=quiet>({y})</span>').format(y=year) if year else Markup(""))
 
 
-def spread_sentence(record, names, story, steps):
+def common_link_sentence(record, names):
+    """The common link is Juynboll's (DECISIONS D266, D271): three students who each have two."""
+    his = list(record.get("common_links_juynboll") or [])
+    head = term("common-link", "common link")
+    rule = "three students who each passed it to at least two more"
+    if not his:
+        return Markup("It has no {cl}: no narrator here has {rule}.").format(cl=head, rule=rule)
+    if set(his) == set(record.get("common_links") or []):
+        said = "That narrator is also its {cl}, with {rule}." if len(his) == 1 else "They are also its {cl}s, each with {rule}."
+        return Markup(said).format(cl=head, rule=rule)
+    died = dict(zip(his, zip(record.get("cl_juynboll_death_year") or [], record.get("cl_juynboll_death_year_raw") or [])))
+
+    def who(n):
+        when = vocab.died(*died.get(n, (None, None)))
+        return names.html(n) + (Markup(" ({d})").format(d=when) if when else Markup(""))
+    if len(his) == 1:
+        return Markup("Its {cl} is {who}, the first narrator with {rule}.").format(cl=head, who=who(his[0]), rule=rule)
+    if len(his) <= 3:
+        return Markup("Its {cl}s are {who}, the first narrators with {rule}.").format(
+            cl=head, who=join([who(n) for n in his]), rule=rule)
+    return Markup("It has {n} {cl}s, the first narrators with {rule}, among them {who}.").format(
+        n=len(his), cl=head, rule=rule, who=join([who(n) for n in his[:3]]))
+
+
+def split_sentence(record, names, steps):
+    """The first split is our own common link (DECISIONS D271), and the stored columns keep its first name."""
     links = list(record.get("common_links") or [])
     if not links:
         return None
@@ -335,19 +361,19 @@ def spread_sentence(record, names, story, steps):
             branches = step["data"].get("qualifying_branches", {})
     years = dict(zip(record.get("common_links") or [], record.get("cl_death_year") or []))
     raws = dict(zip(record.get("common_links") or [], record.get("cl_death_year_raw") or []))
-    head = term("common-link", "common link")
+    head = term("first-split", "first split")
     if len(links) == 1:
         node = links[0]
         died = vocab.died(years.get(node), raws.get(node))
         n = len(branches.get(node, []))
-        return Markup("It first spreads at {who}{died}{students}. That narrator is its {cl}.").format(
+        return Markup("Its chains {cl} at {who}{died}{students}.").format(
             who=names.html(node), died=Markup(" ({d})").format(d=died) if died else Markup(""), cl=head,
             students=Markup(": {n} carry it on from him").format(n=_plural(n, "student")) if n else Markup(""))
     if len(links) <= 3:
-        return Markup("It first spreads at {n} narrators, each passing it to several students ({cl}s): {who}.").format(
+        return Markup("Its chains {cl} at {n} narrators: {who}.").format(
             n=len(links), cl=head, who=join([names.html(n) for n in links]))
     ordered = sorted(links, key=lambda n: -len(branches.get(n, [])))
-    return Markup("It spreads from {n} different narrators, each passing it to several students ({cl}s), among them {who}.").format(
+    return Markup("Its chains {cl} at {n} different narrators, among them {who}.").format(
         n=len(links), cl=head, who=join([names.html(n) for n in ordered[:3]]))
 
 
@@ -664,6 +690,8 @@ def story_payload(story, names, corpus, record, steps, cases=()):
                 roles = []
                 if node in (record.get("common_links") or []):
                     roles.append("cl")
+                if node in (record.get("common_links_juynboll") or []):
+                    roles.append("clj")
                 for i, th in enumerate(THRESHOLDS):
                     key = "cut_vertices" if th == "all" else f"cut_vertices_{th}"
                     if node in (record.get(key) or []):
@@ -921,6 +949,16 @@ def failing_example(story, companions, th, people):
     return (node, level), sum(count.values()) == total
 
 
+LINK_COLUMNS = (("common_links", "cl_death_year", "cl_death_year_raw"),
+                ("common_links_juynboll", "cl_juynboll_death_year", "cl_juynboll_death_year_raw"))
+
+
+def common_links(record, names):
+    """The common links by our rule and by Juynboll's (D266), each with the death date."""
+    return [[{"html": names.html(n), "died": vocab.died(y, r)} for n, y, r in zip(*(record.get(c) or [] for c in columns))]
+            for columns in LINK_COLUMNS]
+
+
 def specialist(record, steps, names, cases):
     rows = []
     for th in THRESHOLDS:
@@ -929,8 +967,7 @@ def specialist(record, steps, names, cases):
                      "k": record.get(f"kappa_{th}"), "lower": record.get(f"kappa_lower_{th}"),
                      "cut": [names.html(c) for c in (record.get(cut_key) or [])]})
     nc = vocab.number_class(record.get("number_class"))
-    years = zip(record.get("common_links") or [], record.get("cl_death_year") or [], record.get("cl_death_year_raw") or [])
-    links = [{"html": names.html(n), "died": vocab.died(y, r)} for n, y, r in years]
+    links, his = common_links(record, names)
     cut_years = zip(record.get("cut_vertices") or [], record.get("cut_death_year") or [], record.get("cut_death_year_raw") or [])
     cuts = [{"html": names.html(n), "died": vocab.died(y, r)} for n, y, r in cut_years]
     scoped = []
@@ -941,7 +978,7 @@ def specialist(record, steps, names, cases):
             scoped.append({"who": names.html(f"r{companion}"), "total": total, "kept": kept.rstrip(")") or total,
                            "k": case["scoped"]["κ all"], "k_thiqa": case["scoped"].get("κ thiqa+")})
             break
-    return {"rows": rows, "number_class": nc, "common": links, "cuts": cuts, "scoped": scoped,
+    return {"rows": rows, "number_class": nc, "common": links, "common_juynboll": his, "cuts": cuts, "scoped": scoped,
             "zero": ZERO_REASONS.get(record.get("kappa_zero_reason"))}
 
 

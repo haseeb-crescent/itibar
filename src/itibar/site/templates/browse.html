@@ -38,10 +38,10 @@
 </section>
 
 <section class="page-section" id="narrators">
-  <h2>Narrators where the most sayings spread</h2>
-  <p class="lede">A {{ t('common-link', 'common link') }} is the narrator at whom a saying’s chains first spread out to several students. These narrators are the common link of the most sayings.</p>
-  <ol class="people-list">{% for n in narrators[:10] %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">{{ number(n.cl) }} sayings</span></li>{% endfor %}</ol>
+  <h2>The common links of the most sayings</h2>
+  <p class="lede">A {{ t('common-link', 'common link') }} is the earliest narrator with at least three students who each passed the saying on to at least two more. A {{ t('first-split', 'first split') }} is the earliest narrator at which the chains divide into two lines. It asks for less, so there are more of them.</p>
+  <ol class="people-list">{% for n in narrators[:10] %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">common link of {{ number(n.clj) }}; first split of {{ number(n.cl) }}</span></li>{% endfor %}</ol>
   {% if narrators|length > 10 %}<details class="more-details"><summary>The next {{ narrators|length - 10 }}</summary>
-  <ol class="people-list" start="11">{% for n in narrators[10:] %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">{{ number(n.cl) }} sayings</span></li>{% endfor %}</ol></details>{% endif %}
+  <ol class="people-list" start="11">{% for n in narrators[10:] %}<li><span>{{ n.html }} {% if n.died %}<span class="quiet">{{ n.died }}</span>{% endif %}</span><span class="quiet">common link of {{ number(n.clj) }}; first split of {{ number(n.cl) }}</span></li>{% endfor %}</ol></details>{% endif %}
 </section>
 {% endblock %}

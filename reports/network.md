@@ -116,13 +116,13 @@ al-Ṭabarānī (d. 360) is ranked 4 below the companions in the full bundle (14
 
 ## 3. Where reports begin to spread
 
-Oral chains only. A report can have several common links, and each (report, link) pair counts once. 2,906 of 19,774 links have no known death year. *These dates come from the chains themselves, so they are reported and not scored (predictions, §4): a reader who thinks the early branches were added later can say the same about these dates.*
+Oral chains only. A report can have several common links, and each (report, link) pair counts once. 2,907 of 19,774 links have no known death year. *These dates come from the chains themselves, so they are reported and not scored (predictions, §4): a reader who thinks the early branches were added later can say the same about these dates.*
 
 ### 3.1 By collection class
 
 | common link's death year (AH) | Ṣaḥīḥayn | ṣaḥīḥ class | all |
 |---|---|---|---|
-| 0–24 | 264 (3.7%) | 449 (3.7%) | 575 (3.4%) |
+| 0–24 | 263 (3.7%) | 448 (3.7%) | 574 (3.4%) |
 | 25–49 | 841 (11.8%) | 1,368 (11.4%) | 1,777 (10.5%) |
 | 50–74 | 2,967 (41.5%) | 4,453 (37.1%) | 5,543 (32.9%) |
 | 75–99 | 1,150 (16.1%) | 1,783 (14.8%) | 2,348 (13.9%) |
@@ -140,20 +140,20 @@ Oral chains only. A report can have several common links, and each (report, link
 | 375–399 | 4 (0.1%) | 16 (0.1%) | 52 (0.3%) |
 | before 100 | 73.1% | 67.0% | 60.7% |
 | median | 68 | 73 | 80 |
-| links with a known year | 7,143 | 12,012 | 16,868 |
+| links with a known year | 7,142 | 12,011 | 16,867 |
 
 ### 3.2 By chapter (Schacht)
 
 | chapter | links | died ≥ 100 AH | median death year |
 |---|---|---|---|
 | العبادات (law) | 6,846 | 34.3% | 73 |
-| الإيمان | 5,746 | 32.1% | 73 |
-| المجتمع والأسرة (law) | 4,232 | 33.1% | 73 |
-| السيرة النبوية | 3,440 | 33.7% | 74 |
+| الإيمان | 5,745 | 32.1% | 73 |
+| المجتمع والأسرة (law) | 4,231 | 33.1% | 73 |
+| السيرة النبوية | 3,439 | 33.7% | 74 |
 | الفضائل والمناقب | 2,362 | 35.9% | 74 |
 | الأخلاق والآداب | 2,248 | 32.6% | 73 |
 | القرآن الكريم | 1,611 | 29.7% | 73 |
-| المعاملات (law) | 1,490 | 30.6% | 73 |
+| المعاملات (law) | 1,489 | 30.6% | 73 |
 | الأقضية والأحكام (law) | 1,335 | 30.7% | 71 |
 | خلق الكون بما فيه | 966 | 29.3% | 68 |
 | الفتن والملاحم | 592 | 31.6% | 73 |
@@ -170,26 +170,26 @@ Oral chains only. A report can have several common links, and each (report, link
 >
 > **C:** none. The critics' own words give no expectation here.
 
-**Result.** Law minus the rest, in points of the share of links who died in or after 100 AH (reports: 9,795):
+**Result.** Law minus the rest, in points of the share of links who died in or after 100 AH (reports: 9,794):
 
 | definition | difference in points [95%] | reports |
 |---|---|---|
-| **scored: all, k = 2** | +0.2 [-1.6, +1.9] | 9,795 |
-| above matrūk | +0.2 [-1.7, +2.1] | 8,276 |
+| **scored: all, k = 2** | +0.2 [-1.6, +2.1] | 9,794 |
+| above matrūk | +0.2 [-1.7, +2.1] | 8,275 |
 | ṣadūq and above | -0.8 [-3.1, +1.6] | 5,265 |
 | thiqa and above | +0.1 [-2.6, +2.8] | 4,107 |
-| k = 3 (Juynboll's criterion) | -0.6 [-2.9, +1.8] | 6,225 |
-| unambiguous passages | +0.1 [-1.7, +1.9] | 9,901 |
-| any compiler passage | +0.6 [-1.1, +2.6] | 9,482 |
-| no book cut | +0.3 [-1.4, +2.1] | 10,516 |
-| same-name narrators merged | +0.2 [-1.6, +1.9] | 9,794 |
-| without the unnamed companion | +0.3 [-1.4, +2.0] | 9,767 |
-| without the quoting books | +0.3 [-1.4, +2.1] | 8,683 |
-| reports with ≥ 3 dated chains | -0.0 [-1.8, +1.9] | 9,424 |
-| reports with ≥ 5 dated chains | -0.2 [-2.1, +1.5] | 8,540 |
-| reports with ≥ 10 dated chains | -0.0 [-1.9, +1.7] | 6,629 |
-| law narrowly (transactions, judgments) | +2.5 [-0.7, +6.3] | 9,795 |
-| companion reports (K) | +0.8 [-0.9, +2.4] | 9,513 |
+| k = 3 (three branches; not Juynboll's rule) | -0.6 [-2.9, +1.8] | 6,225 |
+| unambiguous passages | +0.1 [-1.6, +1.9] | 9,900 |
+| any compiler passage | +0.6 [-1.1, +2.4] | 9,481 |
+| no book cut | +0.3 [-1.4, +2.1] | 10,515 |
+| same-name narrators merged | +0.2 [-1.6, +2.0] | 9,793 |
+| without the unnamed companion | +0.2 [-1.5, +2.1] | 9,766 |
+| without the quoting books | +0.3 [-1.5, +2.1] | 8,683 |
+| reports with ≥ 3 dated chains | -0.0 [-1.8, +1.6] | 9,423 |
+| reports with ≥ 5 dated chains | -0.2 [-2.0, +1.6] | 8,539 |
+| reports with ≥ 10 dated chains | -0.0 [-1.9, +2.0] | 6,628 |
+| law narrowly (transactions, judgments) | +2.5 [-1.1, +6.4] | 9,794 |
+| companion reports (K) | +0.8 [-0.7, +2.5] | 9,512 |
 
 **Scored:**
 
@@ -201,11 +201,11 @@ Oral chains only. A report can have several common links, and each (report, link
 
 ### 3.3 By residence, per generation
 
-Common links below the companions with a residence in `rawis.iqama`: 8,453 of 9,205 (91.8%; D113). The shares are of the links with a known region:
+Common links below the companions with a residence in `rawis.iqama`: 8,454 of 9,206 (91.8%; D113). The shares are of the links with a known region:
 
 | generation (tabaka) | links | residence known | Iraq | Ḥijāz | Syria | Egypt | Yemen | the east |
 |---|---|---|---|---|---|---|---|---|
-| 2–3 | 2,536 | 93% | 45% | 40% | 9% | 3% | 1% | 1% |
+| 2–3 | 2,537 | 93% | 45% | 40% | 9% | 3% | 1% | 1% |
 | 4–6 | 2,928 | 95% | 54% | 27% | 13% | 4% | 1% | 0% |
 | 7–9 | 2,314 | 96% | 61% | 13% | 9% | 9% | 2% | 6% |
 | 10+ | 1,244 | 88% | 68% | 5% | 13% | 4% | 0% | 10% |
@@ -219,7 +219,7 @@ Common links below the companions with a residence in `rawis.iqama`: 8,453 of 9,
 >
 > **R:** no material difference. **Against R:** materially higher for law. **C:** none.
 
-**Result.** In Iraq: 52.0% of law reports' links and 57.3% of the rest's. Over the same mix of generations the difference is -4.7 [-6.9, -2.5] points.
+**Result.** In Iraq: 52.0% of law reports' links and 57.3% of the rest's. Over the same mix of generations the difference is -4.7 [-6.8, -2.6] points.
 
 **Scored:**
 
@@ -235,7 +235,7 @@ Common links below the companions with a residence in `rawis.iqama`: 8,453 of 9,
 
 | books | reports with a common link (everyone) | unchanged in all books | reports with one (thiqa and above) | unchanged in all books |
 |---|---|---|---|---|
-| by 200 | 294 | 15% | 178 | 16% |
+| by 200 | 294 | 15% | 178 | 17% |
 | by 261 | 4,001 | 31% | 2,455 | 42% |
 | by 303 | 5,296 | 40% | 2,988 | 52% |
 | by 360 | 7,216 | 57% | 3,574 | 68% |
@@ -259,11 +259,11 @@ Common links below the companions with a residence in `rawis.iqama`: 8,453 of 9,
 | meaning group | everyone | +3.6 [+2.6, +4.5] | +4.8 [+3.9, +5.7] |
 | meaning group | above matrūk | +4.1 [+3.2, +5.2] | +4.2 [+3.2, +5.2] |
 | meaning group | ṣadūq and above | +3.1 [+1.8, +4.3] | +3.9 [+2.8, +5.1] |
-| meaning group | thiqa and above | +1.5 [+0.1, +2.9] | +2.0 [+0.7, +3.2] |
+| meaning group | thiqa and above | +1.4 [+0.1, +2.9] | +1.9 [+0.7, +3.2] |
 | companion report | everyone | +6.4 [+5.3, +7.5] | +2.6 [+1.9, +3.3] |
 | companion report | above matrūk | +6.7 [+5.7, +7.8] | +3.1 [+2.5, +3.8] |
 | companion report | ṣadūq and above | +4.7 [+3.4, +5.9] | +1.9 [+1.1, +2.7] |
-| companion report | thiqa and above | +3.3 [+2.0, +4.7] | +1.0 [+0.1, +1.8] |
+| companion report | thiqa and above | +3.3 [+2.0, +4.7] | +1.0 [+0.0, +1.8] |
 
 **Scored:**
 
@@ -304,11 +304,11 @@ Figure 8 plots these curves, and `figures/fig8_kappa_growth.csv` has them by col
 
 | unit | threshold | early | κ (scored) | `open` κ | same horizon (D117) |
 |---|---|---|---|---|---|
-| meaning group | everyone | by 261 | 0.870 [0.862, 0.878] | 0.879 [0.871, 0.886] | 0.878 [0.870, 0.885] |
+| meaning group | everyone | by 261 | 0.870 [0.862, 0.877] | 0.879 [0.871, 0.886] | 0.878 [0.870, 0.885] |
 | meaning group | everyone | by 360 | 0.960 [0.955, 0.964] | 0.970 [0.965, 0.975] | 0.970 [0.965, 0.975] |
 | meaning group | above matrūk | by 261 | 0.896 [0.888, 0.905] | 0.909 [0.901, 0.917] | 0.893 [0.887, 0.901] |
 | meaning group | above matrūk | by 360 | 0.971 [0.966, 0.976] | 0.976 [0.971, 0.981] | 0.971 [0.966, 0.976] |
-| meaning group | ṣadūq and above | by 261 | 0.996 [0.986, 1.006] | 1.004 [0.994, 1.014] | 0.944 [0.935, 0.954] |
+| meaning group | ṣadūq and above | by 261 | 0.996 [0.986, 1.006] | 1.004 [0.994, 1.014] | 0.944 [0.935, 0.953] |
 | meaning group | ṣadūq and above | by 360 | 0.992 [0.986, 0.998] | 0.993 [0.986, 0.999] | 0.974 [0.967, 0.980] |
 | meaning group | thiqa and above | by 261 | 1.064 [1.052, 1.076] | 1.063 [1.051, 1.075] | 0.965 [0.954, 0.976] |
 | meaning group | thiqa and above | by 360 | 1.001 [0.994, 1.008] | 1.001 [0.994, 1.008] | 0.974 [0.967, 0.981] |
@@ -514,7 +514,9 @@ PR 7 lists 1,639 breaking chains for the 824 of his claims that only later books
 
 ## 7. Dives (Juynboll)
 
-In reports with an oral-only common link, each distinct oral route either passes through a common link, is a **dive** (it misses them all but reaches someone above one) or is independent: 317,053 through, 58,030 independent, 2,063 dive.
+In reports with an oral-only common link, each distinct oral route either passes through a common link, is a **dive** (it misses them all but reaches someone above one) or is independent: 317,052 through, 58,030 independent, 2,063 dive.
+
+The word is Juynboll's, but the common link here is found by this project's rule. His own rule is stricter, and under it dives are more common and later: [common_link_rules.md](common_link_rules.md), result 4.
 
 | first written | dives | distrusted | through | distrusted | dives that are single strands |
 |---|---|---|---|---|---|
@@ -524,7 +526,7 @@ In reports with an oral-only common link, each distinct oral route either passes
 | 304–360 | 616 | 59.3% | 83,952 | 26.2% | 100.0% |
 | 361–405 | 211 | 61.6% | 22,838 | 33.4% | 98.6% |
 | 406–458 | 273 | 65.2% | 46,823 | 30.4% | 100.0% |
-| >458 | 425 | 63.9% | 62,850 | 44.2% | 100.0% |
+| >458 | 425 | 63.9% | 62,849 | 44.2% | 100.0% |
 
 Books with at least 300 distinct routes: the ten highest dive rates, and the collections Ibn Rajab named, of which none are among the ten:
 
@@ -822,9 +824,9 @@ What each account predicted is quoted under each test above. Here, per account: 
 
 | test | S | R | C | observed |
 |---|---|---|---|---|
-| P1 law | not met | met | none | law − rest +0.2 [-1.6, +1.9] pts |
-| P2 iraq | not met | unclear | none | law − rest -4.7 [-6.9, -2.5] pts in Iraq |
-| P3 benchmark | not met | mixed | not met | excess movement, everyone +3.6 [+2.6, +4.5] pts by 261; thiqa +1.5 [+0.1, +2.9] |
+| P1 law | not met | met | none | law − rest +0.2 [-1.6, +2.1] pts |
+| P2 iraq | not met | unclear | none | law − rest -4.7 [-6.8, -2.6] pts in Iraq |
+| P3 benchmark | not met | mixed | not met | excess movement, everyone +3.6 [+2.6, +4.5] pts by 261; thiqa +1.4 [+0.1, +2.9] |
 | P4 benchmark | not met | mixed | not met | early ÷ draws by 261: everyone 0.87, thiqa 1.06 (same horizon: 0.88, 0.97) |
 | P5 joins | not met | met | not met | c+d+e 13.3% of b–e; a+b 90.8% of a–e; late − early -9.5 [-10.4, -8.6] pts |
 | P6 gain | not met | not met | not met | c+d+e give 42.7% of the gain (everyone) and 27.5% (thiqa); G ratio 1.11 |

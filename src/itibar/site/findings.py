@@ -15,6 +15,9 @@ from itibar.site.questions import QUESTIONS, PLAIN, LINKS
 from itibar.site.case_graph import case_content
 from itibar.site.repack import index, repack
 
+# Reports whose "common link" is our measure, which the site calls the first split (D271).
+FIRST_SPLIT = {"network", "wording", "wording_round2", "ilal"}
+
 # A stable key lets the reader open exactly the rows drawn in each figure.
 FINDINGS = (
     (1, "network", "The network over time", r"\d+\. In plain words", "Independent lines by meaning and wording",
@@ -144,6 +147,7 @@ def pages(renderer, reports_dir, table_file, source_commit, repo_url, report_url
         else:
             passage = plain_words(text, heading)
         passage, decisions, files = plainmd.tidy(passage)
+        passage, renamed = plainmd.our_name(passage) if slug in FIRST_SPLIT else (passage, False)
         content = markdown(passage, PurePosixPath(path).parent, "../../")
         full = f"{REPOSITORY}/blob/{source_commit}/{path}"
         anchor = next((line.strip("# ") for line in text.splitlines()
@@ -154,7 +158,7 @@ def pages(renderer, reports_dir, table_file, source_commit, repo_url, report_url
             dataset_url=repo_url, full_report=full, decisions=plainmd.unique(decisions), files=plainmd.unique(files),
             decisions_url=f"{REPOSITORY}/blob/{source_commit}/DECISIONS.md",
             question=next((q for q in QUESTIONS if slug in q[2]), None), report_name=path,
-            anchor=full + ("#" + re.sub(r"[^\w -]", "", anchor.lower()).replace(" ", "-") if anchor else ""))
+            renamed=renamed, anchor=full + ("#" + re.sub(r"[^\w -]", "", anchor.lower()).replace(" ", "-") if anchor else ""))
         if data:
             (folder / "figure.svg").write_text(svg(figure_title, data), encoding="utf-8")
     for answer in PLAIN.values():

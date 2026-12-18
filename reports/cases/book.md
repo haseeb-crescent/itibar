@@ -2,6 +2,8 @@
 
 Of 132 candidate versions, 15 carry the selected report. Their 26 distinct chains give **عبد الرحمن بن أبي عوف القاضي (r4282)** as the leading branching narrator (25 chains). The unfiltered pool gives عبيد الله بن أسلم المدني (r5364).
 
+By Juynboll’s rule, which asks for three students who each have two of their own, these chains have one common link, **حريز بن عثمان الرحبي (r2358)**. By this project’s looser measure they have one first split, **عبد الرحمن بن أبي عوف القاضي (r4282)** ([both rules](../common_link_rules.md)).
+
 Filtering removes 4 distinct chains (dates 4, critic 0, borrowed 0, overlaps counted once). The remaining 22 give **عبد الرحمن بن أبي عوف القاضي (r4282)**.
 
 One chain in the Six Books gives no branching hub. The wider search adds 25 chains from other books.
@@ -14,7 +16,7 @@ Earliest book bound **241 AH** · مسند أحمد بن حنبل.
 
 ### Claims side by side
 
-| Study | PDF p. | Claim type | Scholar’s account | Comparison | Measure | Filtered |
+| Study | Page | Claim type | Scholar’s account | Comparison | Measure | Filtered |
 |---|---|---|---|---|---|---|
 | p92 | 12 | hub | المقدام بن معدي كرب · The article identifies al-Miqdam as the common transmitter of the report and traces the early transmission through him. | open | r1686 · chains 24 · pupils 1 · Companion position | open r1686 · chains 21 · pupils 1 · Companion position |
 | p92 | 17 | wording | المقدام بن معدي كرب · The article compares witnesses that say ومثله معه with forms that add explanatory wording about the Quran and its equivalent. | observed | 13/15 texts contain the marker | observed 10/12 texts contain the marker |
