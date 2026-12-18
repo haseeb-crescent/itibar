@@ -91,8 +91,9 @@ make test   # unit tests, the gold set and the corpus checks
 make ci     # the whole pipeline and every test on a small committed sample, with no download
 ```
 
-A rerun gives the same numbers. The studies have their own targets, and
-[docs/METHODS.md](docs/METHODS.md#reproduce-from-scratch) lists each step and what it writes.
+A rerun gives the same numbers, except where
+[sayings group differently](docs/METHODS.md#rebuilding-the-saying-layer). The studies have their own targets, and
+[docs/METHODS.md](docs/METHODS.md#reproduce-from-scratch) lists each step.
 [DECISIONS.md](DECISIONS.md) records every choice, with its date and reason.
 
 ## Cite it
