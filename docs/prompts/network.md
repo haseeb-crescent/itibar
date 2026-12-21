@@ -163,7 +163,7 @@ No sentence in the report says a hadith is or isn't authentic.
 * `structure.version` and `derive.version` bump only if their outputs change; state which. DECISIONS D106 onwards, each with the alternative.
 * README: a "Time and the network" section (first written dates, oral against book, the join classes), with the classical and Western sources quoted and verified. A subagent on a cheaper model checks the quotes against the page text, as in PRs 4–7.
 * Regenerate audit, census, chapter census, figures, fixture (add the gold groups) and README numbers. CI green; the site still builds within its budget.
-* Open a PR against `main`; commits authored as the repository owner (`Haseeb Chaudhry <haseeb@crescentintel.com>`), no agent attribution trailers of any kind (no Co-Authored-By, no session links).
+* Open a PR against `main`; commits authored as the repository owner (`Haseeb Chaudhry <haseeb@alkindus.co>`), no agent attribution trailers of any kind (no Co-Authored-By, no session links).
 
 ## What's on the shelf
 

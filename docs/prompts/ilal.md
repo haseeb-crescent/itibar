@@ -131,7 +131,7 @@ First, inventory:
    12. one held-out run;
    13. results;
    14. anything after, labelled post hoc.
-6. Commits are authored as Haseeb Chaudhry <haseeb@crescentintel.com>, with no Co-Authored-By or session trailers. Open a PR.
+6. Commits are authored as Haseeb Chaudhry <haseeb@alkindus.co>, with no Co-Authored-By or session trailers. Open a PR.
 
 ## Step 1: segment the cases
 

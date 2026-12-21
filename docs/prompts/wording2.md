@@ -104,7 +104,7 @@ Round 2 builds the instrument those three traditions describe.
    7. the one held-out run;
    8. results;
    9. anything after, labelled post hoc.
-6. Neutral words. Commits are authored as Haseeb Chaudhry <haseeb@crescentintel.com>, with no Co-Authored-By or
+6. Neutral words. Commits are authored as Haseeb Chaudhry <haseeb@alkindus.co>, with no Co-Authored-By or
    session trailers. Open a PR.
 7. Compute. Round 1 ran 1,650 worlds (600 main, 50 for the predictive check, 5 × 200 variants) in about 15 hours. It
    ran the variants even after the main check had failed, and those were most of the time. Round 2's world budget,

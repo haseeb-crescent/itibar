@@ -90,7 +90,7 @@ agreement and κ in your reply.
 
 **7. Commit and open a pull request.** Commit only `labels/ilal/codex/*.jsonl` and
 `reports/ilal/agreement_claude_codex.json`, not `labels/pending/`. Author the commit as
-`Haseeb Chaudhry <haseeb@crescentintel.com>`, with no co-author or session trailers. Title the pull request
+`Haseeb Chaudhry <haseeb@alkindus.co>`, with no co-author or session trailers. Title the pull request
 "ʿIlal labels: the Codex pass". In its description, list the kinds of case where the contract gave no rule and
 the reading you chose for each, with a few case ids; the adjudication reads these notes. Do not edit
 `labels/ilal/claude/` or the contract.
