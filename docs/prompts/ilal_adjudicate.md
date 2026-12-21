@@ -57,4 +57,4 @@ Any further gap you meet: choose one reading, apply it to every such case, and l
 - `labels/ilal/gold_haseeb.md` written.
 - Nothing else is checked. No re-reading of copied cases, no second pass, no review prompts.
 
-Commit `labels/ilal/final/`, `labels/ilal/gold_haseeb.md`, `reports/ilal/agreement.md` and the agreement JSONs; not `labels/pending/`. Replace `docs/prompts/ilal_adjudicate.md` with this brief. Number any DECISIONS entries after the last on main. Author commits as Haseeb Chaudhry <haseeb@crescentintel.com>, with no co-author or session trailers. Open the PR titled "ʿIlal labels: the final labels".
+Commit `labels/ilal/final/`, `labels/ilal/gold_haseeb.md`, `reports/ilal/agreement.md` and the agreement JSONs; not `labels/pending/`. Replace `docs/prompts/ilal_adjudicate.md` with this brief. Number any DECISIONS entries after the last on main. Author commits as Haseeb Chaudhry <haseeb@alkindus.co>, with no co-author or session trailers. Open the PR titled "ʿIlal labels: the final labels".

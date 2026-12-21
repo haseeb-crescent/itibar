@@ -138,4 +138,4 @@ The last one is undetectable by design. It is there to prove the methods do not 
 - The gold set and the bench pass at levels you report and justify.
 - `make ci` passes, with tests for attribution, references, normalisation, coverage, shared readings, and a bench round trip.
 - Nothing on real data compares wording with chains.
-- Open a PR. Commits are authored as Haseeb Chaudhry haseeb@crescentintel.com, with no Co-Authored-By or session trailers.
+- Open a PR. Commits are authored as Haseeb Chaudhry haseeb@alkindus.co, with no Co-Authored-By or session trailers.

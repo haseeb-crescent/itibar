@@ -23,7 +23,7 @@ Translate every missing item in the corpus into the existing `translations/` fil
 * Work in chunks and import each chunk as soon as it is done, so the job survives a usage limit or a full context: a new session continues from `make translate-pending`, which lists only what is still missing.
 * The second pass: `make translate-sample` (200 items at random from the full corpus), checked against the Arabic by a separate subagent that did not produce them, recorded with `make translate-checks`; fix what it finds; state the counts (correct / minor / wrong) in the PR.
 * `make ci` and `make site-check` green; the full site still within the Pages budget (D105) — report the measured size.
-* Open a PR against `main`; commits authored as the repository owner (`Haseeb Chaudhry <haseeb@crescentintel.com>`), no agent attribution trailers of any kind.
+* Open a PR against `main`; commits authored as the repository owner (`Haseeb Chaudhry <haseeb@alkindus.co>`), no agent attribution trailers of any kind.
 
 ## What's on the shelf
 

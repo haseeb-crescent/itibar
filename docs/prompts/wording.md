@@ -127,7 +127,7 @@ Count the textually independent companion lines per saying. Report the count for
 2. No peeking. Until step 4, compute nothing on real data that sets wording against chains, not even exploratory checks or a "quick look". Chain-blind descriptions of the texts are fine: drift rates, distance distributions, family sizes.
 3. One primary analysis per question, named in the plan. Secondary analyses and every robustness variant are also named in the plan.
 4. Neutral words everywhere. "The wording of this version sits with another branch", not "forged". "The words confirm separate transmission back to X", not "authentic".
-5. Commits are authored as Haseeb Chaudhry <haseeb@crescentintel.com>, with no Co-Authored-By or session trailers. Open a PR; it will be merged with a merge commit, so the commit order survives.
+5. Commits are authored as Haseeb Chaudhry <haseeb@alkindus.co>, with no Co-Authored-By or session trailers. Open a PR; it will be merged with a merge commit, so the commit order survives.
 
 ## Step 0: a reproducible rebuild
 A fresh `make text` on another machine did not reproduce 4 of the 2,997 sampled keys (PR 16). Before anything else:
