@@ -9,12 +9,12 @@ import sys
 from pathlib import Path
 
 from itibar import paths
-from itibar.answer_key import base, odds, score
+from itibar.answer_key import base, odds, reach, score
 
 PAGE = Path(__file__).with_name("page.md")
 OUT = paths.REPORTS_DIR / "answer_key.md"
 DATA = paths.REPORTS_DIR / "answer_key"
-FILES = ("citations", "words", "dating", "borrowing", "booklet")
+FILES = ("citations", "words", "dating", "borrowing", "booklet", "reach", "marks", "strands")
 NAMES = {"malik": "Mālik (179)", "ismail_b_jafar": "Ismāʿīl b. Jaʿfar (180)", "shafii": "al-Shāfiʿī (204)",
          "tayalisi": "al-Ṭayālisī (204)", "abd_al_razzaq": "ʿAbd al-Razzāq (211)", "humaydi": "al-Ḥumaydī (219)",
          "ibn_abi_shayba": "Ibn Abī Shayba (235)", "ahmad": "Aḥmad b. Ḥanbal (241)", "ibn_wahb": "Ibn Wahb (197)",
@@ -80,24 +80,42 @@ def tables(r: dict) -> dict[str, str]:
         rows.append([x["id"], x["what"], fig(x["figure"]) + f" ({fig(x['low'])} to {fig(x['high'])})", fig(a["figure"]),
                      *(x.get(k, "") for k in ("S", "R", "C"))])
     rows[-1][-3:] = [f"measure: {score.score(r['B'])[-1]['measure']}", "", ""]
+    x, a = (score.score(r[h], [score.MATCHED])[0] for h in "BA")
+    rows.insert(1, [f"*{x['id']}*", f"*{x['what']} (added later, not scored)*",
+                    fig(x["figure"]) + f" ({fig(x['low'])} to {fig(x['high'])})", fig(a["figure"]),
+                    *(f"*{x[k]}*" for k in ("S", "R", "C"))])
     out["scores"] = table(["", "what", "half B, scored", "half A", "S", "R", "C"], rows, 2)
 
-    fp = c["fellow_pupils"]
+    rows = [[x["id"], x["what"], fig(x["figure"]) + f" ({fig(x['low'])} to {fig(x['high'])})", fig(a["figure"]), x["S"], x["R"]]
+            for x, a in zip(*(score.score(r[h], score.LINES_2) for h in "BA"))]
+    out["scores_2"] = table(["", "what", "half B, scored", "half A", "S", "R"], rows, 2)
+
+    fp, marks = c["fellow_pupils"], r["both"]["marks"]
+    full = lambda a: pct(marks[a]["as_cited"]["rate"]) if marks[a]["full"] else "–"  # noqa: E731
     rows = []
     for a in base.authors("whole"):
         x = c["authors"][a]
         s = x["sayings_by_students"]
-        rows.append([NAMES[a], f"{x['all']['n']:,}", pct(x["all"]["rate"]), pct(x["theme"]["rate"]),
+        rows.append([NAMES[a], f"{x['all']['n']:,}", pct(x["all"]["rate"]), full(a), pct(x["theme"]["rate"]),
                      pct(x["without_transmitters"]["rate"]), pct(fp["matched_without_transmitters"][a]),
                      *(pct(s[k]["rate"]) for k in ("1", "2", "3+"))])
     x = c
-    rows.append(["**all eight**", f"{x['pooled']['n']:,}", share(x["pooled"]), pct(x["theme_same_teacher"]["rate"]),
+    rows.append(["**all eight**", f"{x['pooled']['n']:,}", share(x["pooled"]), "", pct(x["theme_same_teacher"]["rate"]),
                  share(x["without_transmitters"]), pct(fp["matched_without_transmitters"]["pooled"]), "", "", ""])
-    out["authors"] = table(["author (death, AH)", "citations", "check out", "theme and teacher", "without his transmitters",
+    out["authors"] = table(["author (death, AH)", "citations", "check out", "full marks", "theme and teacher",
+                            "without his transmitters",
                             "fellow pupils of the same teachers", "sayings with 1 student", "2", "3 or more"], rows)
-    out["partial"] = table(["author (death, AH)", "citations", "check out", "theme and teacher"],
-                           [[NAMES[a], f"{x['all']['n']:,}", share(x["all"]), pct(x["theme"]["rate"])]
+    out["partial"] = table(["author (death, AH)", "citations", "check out", "full marks", "theme and teacher"],
+                           [[NAMES[a], f"{x['all']['n']:,}", share(x["all"]), full(a), pct(x["theme"]["rate"])]
                             for a in base.authors("partial") for x in [c["authors"][a]]])
+    rows = []
+    for a, x in marks.items():
+        note = ("one book, so it cannot be done" if not x["full"] else
+                "versions of one book" if a == "malik" else "different works, so no ceiling")
+        rows.append([NAMES[a], x["books"], pct(x["score"]["rate"]), full(a), pct(x["score_by_saying"]["rate"]),
+                     pct(x["full"]["rate"]) if x["full"] else "–", note])
+    out["full_marks"] = table(["author (death, AH)", "his books here", "score, by chain", "full marks, by chain",
+                               "score, by saying", "full marks, by saying", ""], rows)
 
     h, by = c["held_fixed"]["all"], c["by"]
     rows = []
@@ -159,6 +177,32 @@ def tables(r: dict) -> dict[str, str]:
     out["silence"] = table(["chains in his books", "sayings from early books", "Juynboll silent: in an early book", "in none",
                             "the earlier link silent: in an early book", "in none"], rows)
 
+    rows = []
+    for k, label in (("juynboll_sources", "the books Juynboll used"), ("all", "every later book")):
+        x = r["both"]["strands"][k]
+        rows.append([label, *(share(x[y]) for y in ("in_the_book", "not_in_the_book")),
+                     *(pct(x[y]["rate"]) for y in ("checks_if_lone", "checks_if_not"))])
+    out["strands"] = table(["books opened", "saying in the early book: lone strands", "not in it: lone strands",
+                            "lone strands that check out", "other lines that do"], rows)
+
+    rows = []
+    for t, name in odds.TAUGHT.items():
+        x = r["both"]["reach"][t]
+        rows.append([f"**From {name}**", *(f"{x[k]:,} {k.split('_')[-1]}" for k in ("sayings", "baseline_sayings", "themes",
+                                                                                 "baseline_themes"))])
+        for scope in reach.SCOPES[t]:
+            y = x[scope]
+            rows.append([odds.WHERE[scope], *(z for lv in ("saying", "theme")
+                                              for z in (share(y[lv]["his"]), pct(y[lv]["baseline"]["rate"])))])
+    out["reach"] = table(["who else has it from him", "Mālik's sayings from him", "his other sayings",
+                          "Mālik's themes from him", "his other themes"], rows)
+
+    x = r["both"]["reach"]["informant"]["by_companion"]["any_book"]
+    out["informant"] = table(["", "comparisons", "sayings", "they name the same man", "by chance"],
+                             [[label, x[k]["same"]["n"], x[k]["same"]["sayings"], share(x[k]["same"]), share(x[k]["chance"])]
+                              for k, label in (("all", "every shared saying"),
+                                               ("open", "only companions for whom al-Zuhrī had several sources"))])
+
     v, rows = b["by_hub_versions"], []
     for k, label in (("1-2", "1 or 2"), ("3-9", "3 to 9"), ("10+", "10 or more")):
         rows.append([label, share(v[k]["real_borrowings"], 1), share(v[k]["fellow_pupils"], 1)])
@@ -166,7 +210,7 @@ def tables(r: dict) -> dict[str, str]:
     out["borrowing"] = table(["other versions told from the man", "did come through him: flagged",
                               "fellow pupil's own book: flagged"], rows)
 
-    keep = ("cite.all", "cite.no_transmitters", "cite.band.trusted", "cite.band.weak", "cite.band.abandoned",
+    keep = ("cite.all", "cite.all_by_saying", "cite.no_transmitters", "cite.band.trusted", "cite.band.weak", "cite.band.abandoned",
             "cite.students.1", "cite.students.3+", "cite.students.1.abandoned", "cite.students.3+.abandoned",
             "lone.malik.all", "lone.malik.trusted_only", "lone.the_other_seven.all", "lone.the_other_seven.trusted_only",
             "cite.common_link.through", "cite.common_link.around", "cite.age.to_261", "cite.age.after_360",
@@ -176,7 +220,8 @@ def tables(r: dict) -> dict[str, str]:
             "dating.juynboll.all.silent", "dating.juynboll.all.right", "dating.juynboll_strict.juynboll_sources.silent",
             "dating.juynboll_strict.juynboll_sources.right", "dating.itibar.all.right_below", "dating.strands.juynboll_sources.silent",
             "dating.strands.juynboll_sources.right", "dating.strands.juynboll_sources.right_below",
-            "silence.juynboll", "silence.juynboll.10-19", "silence.strands", "silence.strands.3-4", "borrow.flag",
+            "silence.juynboll", "silence.juynboll.10-19", "silence.strands", "silence.strands.3-4",
+            "strands.juynboll_sources.lone", "strands.all.lone", "borrow.flag",
             "borrow.flag.10+")
     o = {x["id"]: x for x in odds.rows(r)}
     rows, last = [], None

@@ -108,20 +108,51 @@ def _work(batch):
     return [r for q, t in batch for r in score(q, t)]
 
 
-def run(w: World, sep: pd.DataFrame, workers: int = 2) -> pd.DataFrame:
+def prepare(w: World) -> None:
     rows = w.con.execute("SELECT version_id, book_id, copy_of FROM read_parquet(?)",
                          [str(paths.OUT_DIR / "texts.parquet")]).fetchall()
     CTX.update(items={}, compiler_of={int(v): w.compiler[int(b)] for v, b, _ in rows if int(b) in w.compiler},
                copy_of={int(v): int(c) for v, _, c in rows if c is not None},
                handed={r: transmitters(n) for n, r in authors("whole").items()})
-    ts = sorted(tasks(w, sep).items(), key=lambda x: (-len(w.by_saying[x[0]]), x[0]))
-    batches = [ts[i::40] for i in range(40) if ts[i::40]]
+
+
+def _spread(work, batches: list, workers: int) -> list:
     if workers > 1:
         with mp.get_context("fork").Pool(workers) as p:
-            parts = p.map(_work, batches, chunksize=1)
+            parts = p.map(work, batches, chunksize=1)
     else:
-        parts = [_work(b) for b in batches]
-    d = pd.DataFrame([r for p in parts for r in p], columns=COLS)
+        parts = [work(b) for b in batches]
+    return [r for p in parts for r in p]
+
+
+def _routes(batch) -> list[tuple]:
+    rows = []
+    for q, hub, teacher, name, pupils in batch:
+        items = items_for(q, hub)
+        tg = [i for i, it in enumerate(items) if hub not in it.path and teacher in it.path[:-1]
+              and (pupils is None or it.path[it.path.index(teacher) + 1] in pupils)]
+        if len(items) > 1 and tg and any(hub in it.path for it in items):
+            for r in borrow.Cluster(q, items).score(tg, frozenset([hub])):
+                path = items[r["item"]].path
+                rows.append((name, q, path[path.index(teacher) + 1], r["version_id"], r["D_hub"], r["n_hub"], path))
+    return rows
+
+
+def routes(w: World, jobs: list[tuple], workers: int = 2) -> pd.DataFrame:
+    """The measure for the versions told from `teacher` by other students of his, as if they might have been taken from
+    `hub`. A job: (saying, hub, teacher, name, the students or None for all)."""
+    prepare(w)
+    out = _spread(_routes, [jobs[i::40] for i in range(40) if jobs[i::40]], workers)
+    d = pd.DataFrame(out, columns=["of", "saying", "pupil", "version_id", "D_hub", "n_hub", "path"])
+    return d.sort_values(["of", "saying", "pupil", "version_id"], kind="stable").drop_duplicates(
+        ["of", "saying", "version_id"]).reset_index(drop=True)
+
+
+def run(w: World, sep: pd.DataFrame, workers: int = 2) -> pd.DataFrame:
+    prepare(w)
+    ts = sorted(tasks(w, sep).items(), key=lambda x: (-len(w.by_saying[x[0]]), x[0]))
+    batches = [ts[i::40] for i in range(40) if ts[i::40]]
+    d = pd.DataFrame(_spread(_work, batches, workers), columns=COLS)
     return d.sort_values(COLS[:6], kind="stable").drop_duplicates(COLS[:6]).reset_index(drop=True)
 
 

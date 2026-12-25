@@ -83,9 +83,43 @@ LINES = [
 ]
 
 
-def score(r: dict) -> list[dict]:
+# Part 2 (reports/answer_key_predictions_2.md). The baseline: Mālik's sayings on themes he does not have from that teacher.
+LINES_2 = [
+    ("6a", "Ibn Jurayj has it from al-Zuhrī too: points above the baseline", "reach>zuhri>ibn_jurayj>saying>above",
+     {"S": (-INF, .05), "R": (.10, INF)}),
+    ("6b", "both Maʿmar and Ibn Jurayj have it from him: points above the baseline", "reach>zuhri>both>saying>above",
+     {"S": (-INF, .05), "R": (.10, INF)}),
+    ("6c", "they name the same man before al-Zuhrī as Mālik does", "reach>informant>all",
+     {"S": (-INF, .50), "R": (.85, INF)}),
+    ("6d", "another student of Nāfiʿ has it from him: points above the baseline", "reach>nafi>any_pupil>saying>above",
+     {"S": (-INF, .10), "R": (.30, INF)}),
+    ("6e", "their words and Mālik's differ more than two versions of one book", "reach>words>against_one_book>with_malik",
+     {"S": (-INF, .55), "R": (.60, INF)}),
+    ("6f", "the shared sayings also reach us around ʿAbd al-Razzāq", "reach>elsewhere>by_saying",
+     {"S": (-INF, .40), "R": (.70, INF)}),
+    ("6g", "the same, against what Mālik lacks", "reach>elsewhere>above_what_malik_lacks",
+     {"S": (-INF, -.10), "R": (-.10, INF)}),
+    ("6h", "ʿAbd al-Razzāq's version is nearer to Mālik's than others' are", "reach>leaning>nearer",
+     {"S": (.05, INF), "R": (-.05, .05)}),
+    ("6i", "his version is flagged as taken from Mālik", "reach>reads_like_malik>collector",
+     {"S": (.07, INF), "R": (-INF, .03)}),
+    ("6j", "the same for Nāfiʿ's other students in early books", "reach>reads_like_malik>nafi_early_books",
+     {"S": (.07, INF), "R": (-INF, .03)}),
+    ("7a", "lone strands among lines whose saying is in the early book, his books", "strands>juynboll_sources>in_the_book",
+     {"S": (-INF, 1 / 3), "R": (.50, INF)}),
+    ("7b", "lone strands that are crossed once every later book is opened", "strands>crossed_when_every_book_is_opened",
+     {"S": (-INF, .25), "R": (.50, INF)}),
+    ("7c", "lone strands where the book lacks the saying, over where it has it", "strands>juynboll_sources>ratio",
+     {"S": (1.5, INF), "R": "same"}),
+]
+# 1a with the fellow pupils weighed teacher by teacher, on the lines of 1a. Added after half B was known (D286); 1a stands.
+MATCHED = ("1a, matched", "the same, against pupils of the same teachers in the same proportions",
+           "citations>above_matched_fellow_pupils", LINES[0][3])
+
+
+def score(r: dict, lines_of=LINES) -> list[dict]:
     out = []
-    for pid, what, path, lines in LINES:
+    for pid, what, path, lines in lines_of:
         x = get(r, path)
         v, lo, hi = figure(x)
         row = {"id": pid, "what": what, "figure": v, "low": None if lo == -INF else lo, "high": None if hi == INF else hi}

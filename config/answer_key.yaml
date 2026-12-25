@@ -55,3 +55,20 @@ fellow_books_to: 241
 early_cutoffs: [180, 211, 241]
 # The Six Books, al-Nasāʾī by both his collections.
 six_books: [1, 2, 3, 4, 5, 6, 17]
+
+# Question 6, how far back the key reaches (reports/answer_key_predictions_2.md; DECISIONS D284-). Two teachers who left no
+# book here, read through the books of their students.
+reach:
+  # Whose reports are looked up. The other students are looked for in books finished by this year.
+  asked: malik
+  books_to: 211
+  teachers: {zuhri: 7272, nafi: 7863}
+  # Al-Zuhrī's two students as ʿAbd al-Razzāq's books keep them: the Muṣannaf, the Amālī, the Tafsīr, and Maʿmar's Jāmiʿ,
+  # which survives inside the Muṣannaf.
+  pupils: {mamar: 7633, ibn_jurayj: 5223}
+  collector: 4533
+  collector_books: [61, 132, 247, 63]
+  # Motzki counted reports in Yaḥyā's edition of the Muwaṭṭaʾ against the Muṣannaf. `alike`: two texts count as parallel when
+  # the rarer words they share reach this share of both (settled on half A, where 1 in 10 of Mālik's reports from other
+  # men reach it too).
+  motzki: {book: 8, against: [61, 63], alike: 0.35}
