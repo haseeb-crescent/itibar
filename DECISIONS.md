@@ -3629,3 +3629,34 @@ would move pages and orphan translations to change 105 themes.
   quote the chains the source has. With D269's corrections on, the run without the identity evidence stopped at 320050.
 - *The wording runs' scores name their run by its place in the dataset*, not by the folder on the machine that ran them.
   The stored runs are registered and `wording/analysis.py` is frozen, so the publisher changes the name in its copy.
+
+**D273 · 2026-12-24.** The answer key: later chains checked against surviving books (`itibar.answer_key`,
+`reports/answer_key.md`). Predictions were committed first (`reports/answer_key_predictions.md`, b237f74), after the pilot
+was reproduced and before anything past it was computed. Sayings are split by a keyed hash of the id. What follows was
+settled on half A, and half B was run once afterwards with the code frozen.
+
+- *A chain's saying* is its smallest cluster id, so a chain in several sayings always falls in one.
+- *The author's book* holds only his own chains. 57 chains in the three *Muwaṭṭaʾ*s do not pass through Mālik and are left
+  out. The pilot had counted them. It gives 79.7% where the pilot gave 80.1%.
+- *Checks out*: his dated books have the same saying from the same teacher. Beside it stand the looser figures: the
+  saying from any teacher, and the theme from the same teacher.
+- *Right*, for a date: the earliest man a rule names died no later than the author of the earliest book, up to the year
+  that is hidden, that has the saying from the same companion. A man without a death year is counted apart.
+- *Likeness* of two texts is twice their shared words over all their words. The rebuilt wording gives each student one
+  vote.
+
+**D274 · 2026-12-24.** Tests added on half A, not in the predictions, and so exploratory. They were fixed before half B
+was run and are reported with it, but they are not scored.
+
+- *The well-worn chain, by who tells it.* The registered line 1f compares Mālik's lone sayings that fail with those that
+  check out, and only 15 of the latter exist on half A. So the lone failures are also compared by the weakest man: do weak
+  and abandoned men's sit on his three best-known routes more often than trusted men's? The control is the same comparison
+  where the saying is in his book.
+- *Silence with the number of chains held.* How often each rule names nobody for sayings in a book of 180 AH, and for
+  sayings of the Six Books that no book so early has, at the same number of chains.
+- *Students counted without the men who handed down the book*, because a saying in a famous book has many students for
+  that reason alone.
+- *The borrowing measure keeps later copies of the hub's own book.* The measure drops copies of a surviving book (D148),
+  which would remove nearly every known borrowing. The hub is treated as a man whose book is lost, which is how the case
+  studies meet him. Copies of other books stay out. The first run on half A missed this and had almost no known
+  borrowings to score (647 against 15,245); no prediction was scored on it.

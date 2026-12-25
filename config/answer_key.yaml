@@ -13,3 +13,45 @@ authors:
   partial: {ibn_wahb: 5147, mamar: 7633, ishaq_b_rahawayh: 927, said_b_mansur: 3401, ibn_al_mubarak: 4716}
   # Question 5, on its own.
   hammam: {hammam: 8095}
+
+# The men known to have handed down each author's book. A later chain through one of them may be the book itself being
+# copied, so every rate is given with and without these chains (`by_transmitter`).
+transmitters:
+  malik:
+    # The twelve recensions al-Jawharī al-Ghāfiqī (d. 381) worked from in his Musnad al-Muwaṭṭaʾ (book 46), as Ibn
+    # ʿĀshūr lists them from his introduction (Kashf al-mughaṭṭā, p. 55, https://shamela.ws/book/150963/48), with the two
+    # more through whom he reaches the Muwaṭṭaʾ there (Qutayba, Ismāʿīl b. Abī Uways), al-Shaybānī (book 25) and Suwayd
+    # b. Saʿīd, whose recension is in print. Sulaymān b. Burd, one of the twelve, is not among the source's narrators.
+    men: {ibn_wahb: 5147, ibn_al_qasim: 4311, qanabi: 5085, tinnisi: 5175, man_b_isa: 7643, ibn_ufayr: 3391,
+          ibn_bukayr: 8297, abu_musab: 402, musab_al_zubayri: 7520, suri: 6859, yahya_al_laythi: 33887, qutayba: 6460,
+          ibn_abi_uways: 1040, shaybani: 27627, suwayd: 3711}
+  ismail_b_jafar: {men: {ali_b_hujr: 5757}}
+  shafii: {men: {rabi_al_muradi: 1410, muzani: 12565, harmala: 2346, zafarani: 1296, buwayti: 8595}}
+  tayalisi: {men: {yunus_b_habib: 34440}}
+  abd_al_razzaq: {men: {dabari: 918, muhammad_b_ali_al_najjar: 40403, ramadi: 493, salama_b_shabib: 3505}}
+  humaydi: {men: {bishr_b_musa: 12862}}
+  ibn_abi_shayba: {men: {baqi_b_makhlad: 12934, ibn_waddah: 30939, abd_allah_b_ghannam: 22778}}
+  ahmad: {men: {abd_allah_b_ahmad: 4657}}
+  mamar: {men: {abd_al_razzaq: 4533}}
+  hammam: {men: {mamar: 7633}}
+
+# Books whose subject is another recension, and books that collect odd or faulty reports of one author or many. They
+# explain failures (question 1) and are left out of the well-worn-chain test's stricter form.
+other_recensions: {malik: [46]}
+# Lists of odd reports by title: Ibn al-Muẓaffar's Gharāʾib Mālik and al-Mihrawānī's selection.
+oddity_lists: [103, 112]
+# With them, the collections Ibn Rajab calls gatherings of oddities: al-Bazzār's Musnad and al-Ṭabarānī's three
+# dictionaries (Sharḥ ʿIlal al-Tirmidhī 2/624, quoted in docs/METHODS.md, "Oral transmission and the copying of books").
+oddity_books: [103, 112, 35, 36, 65, 66, 67]
+# How many of an author's own routes count as the ones he is best known for.
+well_worn_routes: 3
+# A fellow pupil died within this many years of the author.
+fellow_pupil_years: 25
+# Question 2. Texts shorter than this many words are left out.
+min_words: 4
+# Fellow pupils' own books, up to this year.
+fellow_books_to: 241
+# Question 3. Books up to each of these years are hidden in turn; the first is the one the predictions score.
+early_cutoffs: [180, 211, 241]
+# The Six Books, al-Nasāʾī by both his collections.
+six_books: [1, 2, 3, 4, 5, 6, 17]
