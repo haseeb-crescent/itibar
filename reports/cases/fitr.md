@@ -26,16 +26,21 @@ Earliest book bound **179 AH** · موطأ مالك رواية يحيى اللي
 | akpinar | 16 | partial | نافع مولى ابن عمر → أيوب السختياني · Table 3 lists multiple pupils transmitting the report from Ayyūb. | agree | r746 · chains 23 · pupils 6 | agree r746 · chains 23 · pupils 6 |
 | akpinar | 17 | context | نافع مولى ابن عمر → موسى بن عقبة · Table 4 lists multiple pupils transmitting from Mūsā; Akpınar notes these versions chiefly concern payment before prayer, so they are adjacent variants rather than the target wording. | open | No equivalent test | — |
 | akpinar | 11 | wording | نافع مولى ابن عمر · Akpınar reports that the pupils’ wordings differ while their contents overlap; he cautions that the original wording cannot be established definitively. | open | No equivalent test | open No equivalent test |
-| nafi | Enc. 322 | hub | مالك بن أنس · Mālik, not his teacher Nāfiʿ, is the undeniable common link of this wording. | different | r6659 · chains 84 · pupils 17 | different r6659 · chains 81 · pupils 16 |
-| nafi | Enc. 435 | context | نافع مولى ابن عمر · Nāfiʿ is only a seeming common link, the target of many dives in bundles whose real common link is in the first instance Mālik. | open | No equivalent test | — |
-| nafi | 235 | partial | مالك بن أنس → القعنبي · Al-Qaʿnabī is a partial common link through two or three strands straight to the collectors. | agree | r5085 · chains 11 · pupils 7 | agree r5085 · chains 11 · pupils 7 |
-| nafi | 235 | partial | مالك بن أنس → قتيبة بن سعيد · Qutayba is a partial common link through two or three strands straight to the collectors. | agree | r6460 · chains 6 · pupils 2 | agree r6460 · chains 6 · pupils 2 |
-| nafi | 235 | partial | مالك بن أنس → عبد الرحمن بن القاسم · Ibn al-Qāsim is a partial common link through two or three strands straight to the collectors. | agree | r4311 · chains 5 · pupils 2 | agree r4311 · chains 5 · pupils 2 |
-| nafi | 230 | borrowed | أيوب السختياني · The strand through Ayyūb is probably Ḥammād b. Zayd's dive. Ayyūb is not a partial common link here, because his other lines are single strands. | no_reading | r746 · chains 23 · pupils 6 · 0 flags / 0 readable | no_reading r746 · chains 23 · pupils 6 · 0 flags / 0 readable |
-| nafi | 232 | borrowed | عبيد الله بن عمر · ʿUbayd Allāh b. ʿUmar is among the most spectacular seeming common links. The lines through him are single strands made by the collectors or their teachers. | no_reading | r5421 · chains 60 · pupils 14 · 0 flags / 0 readable | no_reading r5421 · chains 59 · pupils 14 · 0 flags / 0 readable |
-| nafi | Enc. 323 | borrowed | الليث بن سعد · Al-Layth b. Saʿd is one of the pupils said to have copied Mālik and dived past him to Nāfiʿ. | no_reading | r6641 · chains 13 · pupils 6 · 0 flags / 0 readable | no_reading r6641 · chains 13 · pupils 6 · 0 flags / 0 readable |
-| nafi | Enc. 323 | borrowed | موسى بن عقبة · The strand through Mūsā b. ʿUqba is Abū Khaythama Zuhayr b. Muʿāwiya's dive. | open | No unique route match | open No unique route match |
-| nafi | 235 | borrowed | الضحاك بن عثمان · The strand through al-Ḍaḥḥāk b. ʿUthmān is a single strand due to Muslim or his teacher. | no_reading | r1490 · chains 11 · pupils 2 · 0 flags / 0 readable | no_reading r1490 · chains 8 · pupils 2 · 0 flags / 0 readable |
+| nafi | 237 | hub | مالك بن أنس · Mālik, not his teacher Nāfiʿ, put this wording into circulation and is its common link. | different | r6659 · chains 84 · pupils 17 | different r6659 · chains 81 · pupils 16 |
+| nafi | 229 | context | نافع مولى ابن عمر · Nāfiʿ is only a seeming common link. The lines that reach him past Mālik are read upwards, as later additions. | open | No equivalent test | — |
+| nafi | 227–228 | context | نافع مولى ابن عمر · If two or more of Nāfiʿ's pupils besides Mālik were believable partial common links, Nāfiʿ would be the common link. He says that he found this in none of the 1,088 Nāfiʿ–Ibn ʿUmar chains and texts in al-Mizzī. | open | No equivalent test | — |
+| nafi | 235–236 | partial | مالك بن أنس → القعنبي · Al-Qaʿnabī is a partial common link of Mālik's through two or three lines of his own. | agree | r5085 · chains 11 · pupils 7 | agree r5085 · chains 11 · pupils 7 |
+| nafi | 235–236 | partial | مالك بن أنس → قتيبة بن سعيد · Qutayba is a partial common link of Mālik's through two or three lines of his own. | agree | r6460 · chains 6 · pupils 2 | agree r6460 · chains 6 · pupils 2 |
+| nafi | 235–236 | partial | مالك بن أنس → عبد الرحمن بن القاسم · Ibn al-Qāsim is a partial common link of Mālik's through two or three lines of his own. | agree | r4311 · chains 5 · pupils 2 | agree r4311 · chains 5 · pupils 2 |
+| nafi | 236 | partial | مالك بن أنس → عبد الرحمن بن مهدي · Ibn Mahdī is counted as well, once Ibn Ḥanbal's line from him is added. | different | r4493 · chains 2 · pupils 1 | different r4493 · chains 2 · pupils 1 |
+| nafi | 236 | context | مالك بن أنس · ʿAbd Allāh b. Yūsuf, Yaḥyā b. Yaḥyā and Maʿn b. ʿĪsā have single lines from Mālik here. They are drawn as solid because they are partial common links in many other bundles. No pupil of another pupil of Nāfiʿ is given this allowance. | open | No equivalent test | — |
+| nafi | 230–231 | borrowed | أيوب السختياني · The line through Ayyūb is probably Ḥammād b. Zayd's work, as elsewhere. Had Ayyūb's other lines not been single, he might have counted as a partial common link. | no_reading | r746 · chains 23 · pupils 6 · 0 flags / 0 readable | no_reading r746 · chains 23 · pupils 6 · 0 flags / 0 readable |
+| nafi | 231–234 | borrowed | عبيد الله بن عمر · ʿUbayd Allāh b. ʿUmar is a seeming common link. His 435 lines from Nāfiʿ, against Mālik's 81, are single lines made by the collectors or their teachers. | no_reading | r5421 · chains 60 · pupils 14 · 0 flags / 0 readable | no_reading r5421 · chains 59 · pupils 14 · 0 flags / 0 readable |
+| nafi | 229–230 | borrowed | الليث بن سعد · Either al-Layth fixed this line to a tradition he had heard from Mālik, or Qutayba put it in his mouth. | no_reading | r6641 · chains 13 · pupils 6 · 0 flags / 0 readable | no_reading r6641 · chains 13 · pupils 6 · 0 flags / 0 readable |
+| nafi | 234–235 | borrowed | موسى بن عقبة · The lines through Mūsā b. ʿUqba show almost the same features as ʿUbayd Allāh's. No one is named here. The Encyclopedia (2007, p. 323) later calls the line Zuhayr b. Muʿāwiya's dive. | open | No unique route match | open No unique route match |
+| nafi | 235 | borrowed | الضحاك بن عثمان · The line through al-Ḍaḥḥāk is a single strand due to Muslim or his teacher. | no_reading | r1490 · chains 11 · pupils 2 · 0 flags / 0 readable | no_reading r1490 · chains 8 · pupils 2 · 0 flags / 0 readable |
+| nafi | 235 | borrowed | عمر بن نافع · The line through ʿUmar b. Nāfiʿ is due to Yaḥyā b. Muḥammad b. al-Sakan, the teacher of two collectors. | no_reading | r6013 · chains 14 · pupils 1 · 0 flags / 0 readable | no_reading r6013 · chains 14 · pupils 1 · 0 flags / 0 readable |
+| nafi | 235 | borrowed | عبد العزيز بن أبي رواد · The line through Ibn Abī Rawwād is a single strand due to Abū Dāwūd. | open | No unique route match | open No unique route match |
 | p20 | 10 | wording | Qureshi disputes the inference that extra detail makes Mālik’s formulation later than Ayyūb’s. Neither dependence nor direction follows from length alone. | open | No equivalent test | open No equivalent test |
 | p20 | 15 | context | عبد العزيز بن أبي رواد · He contests Motzki’s explanation of Ibn Abī Rawwād’s mixed version and the selection of biographical evidence. | open | No equivalent test | — |
 | wahid | 3 | hub | نافع مولى ابن عمر · The author argues that Nāfiʿ qualifies as a common link in the alms bundle under the study’s modified test. | agree | r7863 · chains 246 · pupils 21 | agree r7863 · chains 236 · pupils 21 |
@@ -43,6 +48,23 @@ Earliest book bound **179 AH** · موطأ مالك رواية يحيى اللي
 | wahid | 4 | partial | نافع مولى ابن عمر → عبيد الله بن عمر · The author argues this route includes multiple pupils who meet the study’s partial-common-link criterion. | agree | r5421 · chains 58 · pupils 14 | agree r5421 · chains 57 · pupils 14 |
 | wahid | 4 | partial | نافع مولى ابن عمر → أيوب السختياني · The author argues that Ayyub’s route meets the partial-common-link criterion. | agree | r746 · chains 23 · pupils 6 | agree r746 · chains 23 · pupils 6 |
 | wahid | 4 | independent | الليث بن سعد → محمد بن رمح · Different delivery formulas support distinct hearings by Qutayba and Ibn Rumḥ from al-Layth. | present | r6968 · chains 2 · pupils 0 | present r6968 · chains 2 · pupils 0 |
+| whither | 122 | hub | نافع مولى ابن عمر · Nāfiʿ is the real common link. The tradition goes back to him and was not first circulated by Mālik. | agree | r7863 · chains 246 · pupils 21 | agree r7863 · chains 236 · pupils 21 |
+| whither | 122 | context | نافع مولى ابن عمر · One hadith cannot settle whether Juynboll is still right about most of Nāfiʿ's traditions. To rule it out would repeat his mistake of generalising from a few cases. | open | No equivalent test | — |
+| whither | 88 | context | نافع مولى ابن عمر · ʿAbd al-Razzāq alone has the tradition from six pupils of Nāfiʿ, so the lines are older than the men Juynboll blames. | open | No equivalent test | — |
+| whither | 86–88 | context | مالك بن أنس · Juynboll gives Mālik's pupils an allowance that he refuses to the others, and counts partial common links from chains without checking that a text came with them. | open | No equivalent test | — |
+| whither | 91–98 | partial | نافع مولى ابن عمر → مالك بن أنس · Mālik's version is his own. It has "imposed", "of Ramadan", "upon the people", male and female, "of the Muslims". | agree | r6659 · chains 84 · pupils 17 | agree r6659 · chains 81 · pupils 16 |
+| whither | 98–101 | independent | نافع مولى ابن عمر → موسى بن عقبة · Mūsā's version is almost another hadith. It orders payment before people go out to the prayer. | open | No unique route match | open No unique route match |
+| whither | 101–104 | independent | نافع مولى ابن عمر → عبيد الله بن عمر · ʿUbayd Allāh's version has young and old for Mālik's male and female, and lacks three of Mālik's phrases. | present | r5421 · chains 58 · pupils 14 | present r5421 · chains 57 · pupils 14 |
+| whither | 105–107 | independent | نافع مولى ابن عمر → أيوب السختياني · Ayyūb's version has "alms" of Ramadan and Ibn ʿUmar's remark that people later made half a ṣāʿ of wheat equal to it. | present | r746 · chains 23 · pupils 6 | present r746 · chains 23 · pupils 6 |
+| whither | 107–108 | independent | نافع مولى ابن عمر → الليث بن سعد · Al-Layth's version has "ordered", no list of persons, and the remark on two mudds of wheat. | present | r6641 · chains 13 · pupils 6 | present r6641 · chains 13 · pupils 6 |
+| whither | 109–110 | independent | نافع مولى ابن عمر → أيوب بن موسى · Ayyūb b. Mūsā's version is close to al-Layth's and is genuine. | present | r774 · chains 3 · pupils 1 | present r774 · chains 3 · pupils 1 |
+| whither | 110–111 | independent | نافع مولى ابن عمر → ابن أبي ليلى · Ibn Abī Laylā's version is genuine. It has "ordered", young and old, and the remark on two mudds of wheat. | open | No unique route match | open No unique route match |
+| whither | 111–113 | context | نافع مولى ابن عمر → عبد الله بن عمر العمري · ʿAbd Allāh al-ʿUmarī's version is probably a composite. It has "upon every Muslim" and lists all six kinds of person. | open | No equivalent test | — |
+| whither | 113–114 | independent | نافع مولى ابن عمر → الضحاك بن عثمان · The short version of al-Ḍaḥḥāk, in Ibn Abī Shayba, goes back to him. | present | r1490 · chains 3 · pupils 2 | present r1490 · chains 3 · pupils 2 |
+| whither | 113–114 | borrowed | الضحاك بن عثمان · The long version of al-Ḍaḥḥāk, in Muslim, is secondary. | no_reading | r1490 · chains 8 · pupils 1 · 0 flags / 0 readable | no_reading r1490 · chains 5 · pupils 1 · 0 flags / 0 readable |
+| whither | 114–115 | borrowed | عمر بن نافع · The version of ʿUmar b. Nāfiʿ is almost Mālik's text with Mūsā's clause added. Muḥammad b. Jahḍam is suspected. | no_reading | r6013 · chains 14 · pupils 1 · 0 flags / 0 readable | no_reading r6013 · chains 14 · pupils 1 · 0 flags / 0 readable |
+| whither | 115–117 | context | نافع مولى ابن عمر → عبد العزيز بن أبي رواد · Ibn Abī Rawwād's version takes its wording from Abū Saʿīd's hadith. It is a mistake or a forgery, perhaps his own. | open | No equivalent test | — |
+| whither | 119 | wording | نافع مولى ابن عمر · Only part of Nāfiʿ's wording can be rebuilt. It has the measure of one ṣāʿ, and the later remark on wheat. | observed | 164/167 texts contain the marker | observed 159/162 texts contain the marker |
 
 | Form | Chains | Mālik | ʿUbayd Allāh | Ayyūb | al-Layth |
 |---|---|---|---|---|---|
@@ -82,6 +104,8 @@ The post hoc column puts the two Muwaṭṭaʾ recensions (3497000 and 14783100)
 | يونس بن عبيد العبدي (r8616) | 1 | no_reading | 0 flags / 0 readable | cannot flag | 0 flags / 1 readable |
 
 Mālik’s 84 chains all use فرض and none use أمر. Ten of al-Layth’s 13 use أمر. That verb contrast distinguishes the lines. Separately, D220 with the compiler witnesses flags none of six readable al-Layth versions or of 89 readable pupil versions overall. Sixteen lines cannot flag and four remain unreadable. Neither observation proves independent transmission.
+
+**What came later.** [The Nāfiʿ file](nafi_file.md) asks the same question with a measure that takes the *Muwaṭṭaʾ* itself as Mālik’s wording. It was tuned on this report, where Motzki had sorted eleven pupils by hand, and then run on all 51 traditions of Juynboll’s list.
 
 ### Compiler witnesses · post hoc
 
@@ -126,10 +150,13 @@ Direct pupils of the leading narrator, up to fifteen by chain count. Locations a
 | ID | Display name | Residence | Death AH | Dictionary entries |
 |---|---|---|---|---|
 | r746 | أيوب السختياني | البصرة | 131 | No high-confidence link |
+| r774 | أيوب بن موسى القرشي | مكة | 132 | [تهذيب الكمال في أسماء الرجال (٣/ ٤٩٤)](https://shamela.ws/book/3722/1509) |
 | r1490 | الضحاك بن عثمان الحزامي | المدينة | 153 | No high-confidence link |
 | r4311 | عبد الرحمن بن القاسم العتقي | مصر | 191 | [تهذيب الكمال في أسماء الرجال (١٧/ ٣٤٤)](https://shamela.ws/book/3722/8895) |
+| r4493 | عبد الرحمن بن مهدي العنبري | البصرة | 198 | [تهذيب الكمال في أسماء الرجال (١٧/ ٤٣٠)](https://shamela.ws/book/3722/8981) |
 | r5085 | عبد الله بن مسلمة الحارثي | البصرة ، المدينة | 221 | [تهذيب الكمال في أسماء الرجال (١٦/ ١٣٦)](https://shamela.ws/book/3722/8130) |
 | r5421 | عبيد الله بن عمر العدوي | المدينة | 143 | No high-confidence link |
+| r6013 | عمر بن نافع القرشي |  | – | No high-confidence link |
 | r6460 | قتيبة بن سعيد الثقفي | بغلان | 240 | [تهذيب الكمال في أسماء الرجال (٢٣/ ٥٢٣)](https://shamela.ws/book/3722/12411) |
 | r6641 | الليث بن سعد الفهمي | مصر | 175 | [الجرح والتعديل - ابن أبي حاتم (٧/ ١٧٩)](https://shamela.ws/book/2170/3097) · [تهذيب الكمال في أسماء الرجال (٢٤/ ٢٥٥)](https://shamela.ws/book/3722/12767) |
 | r6659 | مالك بن أنس الأصبحي | المدينة | 179 | [تهذيب الكمال في أسماء الرجال (٢٧/ ٩١)](https://shamela.ws/book/3722/14481) |
@@ -156,13 +183,13 @@ Discussion compares Juynboll and Motzki on the zakāt al-fiṭr report from Nāf
 
 The target is the Ibn ʿUmar/Nāfiʿ report about the prescribed amount of zakāt al-fiṭr. Akpınar’s analysis and tables concern this report; he explicitly distinguishes related payment-before-prayer variants (PDF pp. 12, 17–19) and other Companion reports (PDF pp. 14–15, 20). Include both obligation and command verbs with a quantity. Compare the narrower obligation-only search separately.
 
-**nafi** · G.H.A. Juynboll, Nāfiʿ, the mawlā of Ibn ʿUmar, and his position in Muslim ḥadīth literature. Der Islam 70.2 (1993), 207–244, as quoted by H. Motzki, Analysing Muslim Traditions (Brill, 2010), 75–88; with Juynboll's summary in Encyclopedia of Canonical Ḥadīth (Brill, 2007), 322–323 and 435.
+**nafi** · G.H.A. Juynboll, Nāfiʿ, the mawlā of Ibn ʿUmar, and his position in Muslim ḥadīth literature. Der Islam 70.2 (1993), 207–244.
 
-The Six Books through al-Mizzī's Tuḥfa (vol. VI, no. 8321), Mālik's Muwaṭṭaʾ and Ibn Abī Shayba's Muṣannaf (article, p. 229).
+The Six Books through al-Mizzī's Tuḥfa (vol. VI, no. 8321), Mālik's Muwaṭṭaʾ and Ibn Abī Shayba's Muṣannaf (PDF p. 25). He says that every line outside the canonical books was studied as well (PDF p. 32 n. 44).
 
-**Bundle and dives.** Draws the whole bundle and one diagram for each disputed pupil of Nāfiʿ, and argues that the routes past Mālik are dives onto his teacher (article, pp. 228–236).
+**Bundle and dives.** Draws the whole bundle and one diagram for each disputed pupil of Nāfiʿ, and argues that the routes past Mālik are dives onto his teacher (PDF pp. 25–32). The claim is then extended to the traditions of the appendix (PDF pp. 33, 38–40), which are encoded in nafi_list.yaml.
 
-The example is the prescription of the alms with its measure, from Ibn ʿUmar through Nāfiʿ (Encyclopedia p. 322, Tuḥfa no. 8321). The same boundary as the other studies of this report.
+The example is the prescription of the alms with its measure, from Ibn ʿUmar through Nāfiʿ (PDF p. 25, Tuḥfa no. 8321). The same boundary as the other studies of this report.
 
 **p20** · Bilal Ahmad Qureshi, Isnād cum Matn Analysis of Zakāt al-Fiṭr Traditions: An Analysis of Harald Motzki’s Method. Hamdard Islamicus 44.4 (2021), 59–76.
 
@@ -179,5 +206,13 @@ Six-book alms diagram, distinct from the 66 of 188 reports sampled in Bukhārī 
 **Bundle and dives.** Builds isnad bundles for the sample, applying a modified common-link test requiring two pupils who themselves have multiple pupils. Discusses the alms bundle and routes through al-Layth, ʿUbayd Allah b. ʿUmar and Ayyub; PDF pp. 3–4.
 
 The six-book diagram on PDF p. 3 identifies the prescription via Nāfiʿ. Exclude the separate prayer example on p. 5. Include both obligation and command verbs with a quantity. Compare the narrower obligation-only search separately.
+
+**whither** · Harald Motzki, “Whither Ḥadīth Studies?” In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth (Brill, 2010), 47–124. German original in Der Islam 73 (1996), 40–80 and 193–231.
+
+Adds to Juynboll's sources the Muṣannaf of ʿAbd al-Razzāq, al-Ḥumaydī, Ibn Abī Shayba, Ibn Ḥanbal, al-Dārimī and the second recension of the Muwaṭṭaʾ. He leaves the later collections open (PDF pp. 137–138).
+
+**Bundle and dives.** Rechecks every strand of Juynboll's bundle in the older books, then compares the wording of eleven pupils of Nāfiʿ one by one (PDF pp. 92–103 and 115–134).
+
+The same tradition as Juynboll's example. Motzki compares all versions from Ibn ʿUmar through Nāfiʿ. The same boundary as the other studies of this report.
 
 [Scoring rules and cross-case results](replication.md)

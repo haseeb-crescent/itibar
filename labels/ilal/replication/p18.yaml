@@ -1,0 +1,102 @@
+# The file on the shelf has no .pdf extension. Its name is kept as it arrived. PDF page = printed page + 2.
+study: p18
+kind: catalogue
+citation: Ayşe Mutlu Özgür, “Using Isnād-cum-Matn Analysis to Verify the Authenticity of the Transmission Process of Single
+  Strands. A Case Study of G. H. A. Juynboll.” Comparative Islamic Studies 16.1 (2020; published online 2025–2026), 1–34.
+file: Using Isnād-cum-Matn Analysis to Verify the Authenticity A Case Study of Juynboll
+hadith:
+  matn: The Prophet is asked about the women and children struck in a night raid
+  search_ar:
+  - هم منهم|من اباءهم|مع اباءهم
+corpus: Eighteen collections from ʿAbd al-Razzāq to al-Bayhaqī. She adds 43 chains to Juynboll's 17 and draws 60 (PDF pp.
+  13–14).
+chain_count: 60
+depth: Lists the texts of each pupil of al-Zuhrī in tables and compares their wording (PDF pp. 17–30).
+bundle: true
+dives: true
+texts: true
+cases:
+- groups:
+  - 639
+  - 557
+  match: The group 639 mixes this report with the question about the fate of children who die as unbelievers. The pattern
+    keeps the texts about a raid or a killing in which the answer is "they are of them" or "of their fathers". One text of
+    the same report stands in group 557, among the bans on killing women and children.
+  patterns:
+  - (?:يبيت|بيات|اغار|غاره|خيل|ليلا|انقتلهم|اقتلهم|نصيب).*(?:(?:هم|هو|اولادهم) منهم|(?:هم|يعني) من اباءهم|مع اباءهم|مع الاباء)
+  claims:
+  - type: hub
+    page: 32
+    page_label: '30'
+    name: ابن شهاب الزهري
+    grade: CL
+    claim: By Juynboll's own method the common link is al-Zuhrī. The report spread through his pupils.
+  - type: context
+    page: 15
+    page_label: '13'
+    name: سفيان بن عيينة
+    claim: Juynboll (Encyclopedia, 2007, pp. 584–586) makes Ibn ʿUyayna the common link, on 17 chains from eight sources.
+      Özgür counts eighteen pupils of his but reads him as one transmitter among several.
+  - type: partial
+    page: 20
+    page_label: '18'
+    name: سفيان بن عيينة
+    via: ابن شهاب الزهري
+    claim: Ibn ʿUyayna's many pupils share one phrasing, which points to him as their source.
+  - type: partial
+    page: 23
+    page_label: '21'
+    name: عمرو بن دينار
+    claim: ʿAmr b. Dīnār's lines branch after him, so the line that passes round al-Zuhrī is not a dive.
+  - type: branch
+    page: 25
+    page_label: '23'
+    name: محمد بن إسحاق
+    via: ابن شهاب الزهري
+    claim: Ibn Isḥāq's two texts resemble each other and differ from those of the others.
+  - type: branch
+    page: 26
+    page_label: '24'
+    name: محمد بن عمرو
+    via: ابن شهاب الزهري
+    claim: Muḥammad b. ʿAmr's two texts share the later ban and are separate hearings.
+  - type: branch
+    page: 26
+    page_label: 24–25
+    name: مسلم بن خالد الزنجي
+    via: ابن شهاب الزهري
+    claim: Muslim b. Khālid's texts fall into two versions, one with "they are with their fathers".
+  - type: branch
+    page: 27
+    page_label: 25–26
+    name: أسامة بن زيد
+    via: ابن شهاب الزهري
+    claim: Usāma b. Zayd's two texts differ so much that neither copies the other.
+  - type: branch
+    page: 28
+    page_label: 26–27
+    name: معمر بن راشد
+    via: ابن شهاب الزهري
+    claim: The texts of ʿAbd al-Razzāq from Maʿmar are identical, because they come from his book.
+  - type: independent
+    page: 24
+    page_label: '22'
+    name: عبد الرحمن بن الحارث
+    claim: ʿAbd al-Raḥmān b. al-Ḥārith's line from ʿUbayd Allāh, past al-Zuhrī, has a text of its own and is independent.
+  - type: wording
+    page: 21
+    page_label: 19–20
+    name: عمرو بن دينار
+    pattern: من اباءهم
+    claim: ʿAmr b. Dīnār's version answers "they are of their fathers".
+  - type: wording
+    page: 17
+    page_label: 15–18
+    name: سفيان بن عيينة
+    pattern: هم منهم
+    claim: Ibn ʿUyayna's version answers "they are of them", in a form unique to him.
+  slug: night
+  title: Women and children struck in a night raid
+  examples:
+    639: 10318
+    557: 18623

@@ -1,5 +1,48 @@
 # The catalogue and the scoreboard
 
+## The question now: which rules hold?
+
+The first pass of case studies asked how often our leading narrator is the scholar's. It was 9 of 20. That number teaches little. The scholar's answer is itself a guess, so agreeing does not make us right, and disagreeing does not make them wrong.
+
+This pass asks something else. Every study rests on a general rule. The author had one hadith and could only assert the rule. We have the corpus and can test it. So each case below is a rule on trial, with the hadith as its example. For the list and the corpus, what would count for and against the rule was committed before the test was run. Where a count was added later, the report says so.
+
+| The rule | Who leans on it | What the record shows | How far it holds |
+|---|---|---|---|
+| If only Mālik's line from Nāfiʿ branches, Mālik made the tradition and the other pupils' lines are later inventions | Juynboll, against Motzki | On his nine books, two other pupils branch in 28 of his 51 traditions. Their versions are typically 0.24 like his *Muwaṭṭaʾ*, on a scale from 0 to 1. Versions known to come from him are 0.84 like it | Not vindicated. By the test set beforehand it is a split, because only two of the four signs against him are clear. The comparison of wording was made after the run and does not change that. It speaks against copying his text, and cannot rule out a free retelling. [The Nāfiʿ file](nafi_file.md) |
+| A line around the common link can be dated by whose wording and whose city it shares | Su | Pupils of one city are more alike, by an eighth of what one more shared man adds. Five of her eight lines hold a quarter or more of the wording special to their supposed model, but none is the line most like his | Region is real, and too weak to date a single line. [The best three, and the ten](su_dives.md) |
+| Wording that stays the same below one student shows that he transmitted it | Özgür | True of ʿAmr b. Dīnār in all 12 chains, and found in 5,492 of 27,949 cases against 535 by chance | It shows that the lines below him belong together. It does not show where he had it from. [The night raid](ozgur_night_raid.md) |
+| The lines are too few to reach ʿUrwa | Shoemaker, against Görke, Schoeler and Motzki | Both of ʿUrwa's pupils branch in two of the five episodes | The count is given. How many are enough we cannot say, because no test reaches back to ʿUrwa's time. [ʿUrwa's stories](shoemaker_urwa.md) |
+| Two separate tellings point to an older story | Boekhoff-van der Voort | Al-Zuhrī and Ibn Isḥāq share the outline and hardly any wording | It fits. The older source itself is not visible. [The raid of Hudhayl](raid_and_urayna.md) |
+| The ʿUrayna story goes back to Anas | Anthony, and Juynboll allows it | Several pupils branch and the lines are old. The wording does not sort cleanly by pupil | Two of three expectations hold, so even an accepted report can fail one. [The men of ʿUrayna](raid_and_urayna.md#the-men-of-ʿurayna) |
+| The routes to ʿĀʾisha around Hishām are borrowed, or are independent | Little, and al-Idlibī | Neither comparison of wording can tell them apart. The routes are about as like Hishām's versions as those are like each other | The data cannot separate the two. [ʿĀʾisha's age](aisha_marital_age.md) |
+
+**The odds**, meaning how often such a line checks out, come from the [answer key](../answer_key.md). It took later chains that cite eight authors who died between 179 and 241 AH, and looked in the books those authors left. The author's book bears out 69% of the chains. With one student it is 60%, with two 64%, and with three or more 77%. Around Juynboll's common link it is 61%, and through it 80%. Nāfiʿ, al-Zuhrī and ʿUrwa are earlier than all eight, so their own periods are untested. A separate piece of work is taking the key back to al-Zuhrī (d. 124).
+
+None of this says whether a hadith is authentic.
+
+## The scoreboard with the new studies
+
+Nine encodings were added or redone for this pass, which makes 49 publications on 39 reports.
+
+| Measure | Claims | Face value | Unscored | Filtered |
+|---|---|---|---|---|
+| Leading hub | 35 | 16/29 | 6 | 15/29 |
+| Partial hub | 51 | 44/49 | 2 | 44/49 |
+| Named branch present | 40 | 36/36 | 4 | 35/36 |
+| Claimed independent route present | 19 | 12/12 | 7 | 12/12 |
+| Borrowing flag | 23 | 3/13 | 10 | 2/13 |
+| Wording marker found | 54 | 30/36 | 18 | 30/36 |
+| Origin date | 12 | No equivalent test | 12 | No equivalent test |
+| Origin place | 5 | No equivalent test | 5 | No equivalent test |
+
+The leading narrator now matches in 16 of 29 hub claims. The rise says little about method. Seven of the nine new hub claims agree, and in most of those nobody disputes the man. On the alms of Ramadan our count agrees with Motzki and not with Juynboll, because it counts lines. Whether the lines were invented is the question it cannot answer, and the reason for the pass above.
+
+Expanding beyond the Six Books changes the leader in 11 of 34 cases with a six-book hub. In 5 more, the smaller sample has no branching hub.
+
+---
+
+*Everything from here to the case index is the first pass, with the numbers it was published with: 41 publications on 33 reports.*
+
 ## Start with the alms at the end of Ramadan
 
 Suppose a report comes down from Ibn ʿUmar through Nāfiʿ and then Mālik. Other books name a different pupil in Mālik’s place. Did those pupils hear it too, or did someone retell Mālik’s version under another name? Counting books alone cannot answer that question. Start by checking which words each route carries.
@@ -12,7 +55,7 @@ That branching fits Wahid’s test and the patterns in Akpınar’s tables. Is t
 
 In a separate **post hoc** comparison we put Mālik’s own two Muwaṭṭaʾ recensions at his node and still count no copies. Sixteen pupil lines become readable. All 89 readable versions **cannot flag** under D220. **Both recensions have the same compiler.** D220 needs two distinct compilers on the source line for a feature to count in its favour, so these scores cannot cross the positive threshold. The verb split tells us that the lines differ in one word. The instrument asks whether a version shares diagnostic readings with Mālik more than with its own line. Neither test proves independence. D220’s calibration predates this change in eligibility. [Group 44](fitr.md) gives the power figures and both readings for every pupil.
 
-Qureshi objects to dating the more detailed version later on length alone. The confession case below shows why that matters. Juynboll’s 1993 article could not be obtained. The claims counted as his come from sentences that Motzki quotes word for word and from Juynboll’s own later summary. Motzki’s reply is [still to be encoded](README.md#waiting-for-full-text). A summary of a scholar’s position in someone else’s paper receives no vote in that scholar’s name.
+Qureshi objects to dating the more detailed version later on length alone. The confession case below shows why that matters. At the time Juynboll’s 1993 article could not be obtained, and his claims came from sentences that Motzki quotes. The article and Motzki’s reply have since been read and encoded, and [the Nāfiʿ file](nafi_file.md) takes up the question. A summary of a scholar’s position in someone else’s paper receives no vote in that scholar’s name.
 
 ## What agrees
 
@@ -80,15 +123,17 @@ The 116-entry census contains 62 Tier A records. These tables cover the 34 avail
 | Groups | Report | Study IDs | Chains | Leading narrator | Outside six | Hub vs six |
 |---|---|---|---|---|---|---|
 | 1 | [Whoever deliberately lies about me](man_kadhaba.md) | lie | 1007 | شعبة بن الحجاج العتكي (r3795) | 990 | Changed |
-| 44 | [The Prophet prescribed the end-of-Ramadan alms](fitr.md) | akpinar, nafi, p20, wahid | 250 | نافع مولى ابن عمر (r7863) | 222 | Same |
+| 44 | [The Prophet prescribed the end-of-Ramadan alms](fitr.md) | akpinar, nafi, p20, wahid, whither | 250 | نافع مولى ابن عمر (r7863) | 222 | Same |
 | 50 | [The prayer salutation](tah.md) | p72 | 640 | شقيق بن سلمة الأسدي (r3825) | 566 | Same |
 | 73 | [A man confesses adultery](adul.md) | adul, brevity | 378 | محمد بن شهاب الزهري (r7272) | 333 | Same |
-| 113, 176, 8340 | [The expedition and negotiations at Ḥudaybiya](hud.md) | corpus, debate | 19 | محمد بن شهاب الزهري (r7272) | 15 | Changed |
+| 113, 176, 8340 | [The expedition and negotiations at Ḥudaybiya](hud.md) | corpus, debate, shoe | 19 | محمد بن شهاب الزهري (r7272) | 15 | Changed |
 | 135 | [No contagion and added omen clauses](contagion.md) | kesgin | 434 | محمد بن شهاب الزهري (r7272) | 380 | Same |
+| 151 | [The men of ʿUkl and ʿUrayna](urayna.md) | crime | 475 | عبد الله بن زيد الجرمي (r4820) | 395 | Same |
 | 162 | [The seven modes of revelation](seven.md) | seven | 102 | محمد بن شهاب الزهري (r7272) | 84 | Same |
 | 187 | [Ḥudhayfa b. Asīd on prenatal destiny](unborn.md) | eich | 72 | عامر بن واثلة الليثي (r4118) | 66 | Same |
-| 203 | [The slander against ʿĀʾisha](ifk.md) | corpus, debate, nagel | 453 | محمد بن شهاب الزهري (r7272) | 371 | Same |
-| 215 | [ʿĀʾisha on the emigration to Medina](hijra.md) | corpus, debate, kaya | 35 | عروة بن الزبير الأسدي (r5594) | 30 | Same |
+| 195, 419 | [The ten promised Paradise, and the mountain that shook](ten.md) | dives | 496 | هلال بن يساف الأشجعي (r8090) | 479 | Changed |
+| 203 | [The slander against ʿĀʾisha](ifk.md) | corpus, debate, nagel, shoe | 453 | محمد بن شهاب الزهري (r7272) | 371 | Same |
+| 215 | [ʿĀʾisha on the emigration to Medina](hijra.md) | corpus, debate, kaya, shoe | 35 | عروة بن الزبير الأسدي (r5594) | 30 | Same |
 | 217 | [The dead suffer from the living’s weeping](cry.md) | lie, p47 | 241 | عبد الله بن أبي مليكة القرشي (r4932) | 192 | Same |
 | 300 | [Journeys to three mosques](trip.md) | k3, k4, p100 | 214 | قزعة بن يحيى البصري (r6488) | 200 | Changed |
 | 307 | [Jābir’s exhausted camel](camel.md) | p46 | 29 | زكريا بن أبي زائدة الوادعي (r3010) | 22 | Same |
@@ -98,20 +143,24 @@ The 116-entry census contains 62 Tier A records. These tables cover the 34 avail
 | 378 | [Change grey hair and avoid imitating the Jews](dye.md) | dye | 75 | هشام بن عروة الأسدي (r8055) | 72 | Changed |
 | 455 | [Black standard and white banner, with or without inscription](flag.md) | flag | 31 | لاحق بن حميد السدوسي (r6629) | 29 | Changed |
 | 516 | [Five practices of natural disposition](five.md) | p50 | 114 | محمد بن شهاب الزهري (r7272) | 97 | Same |
+| 557, 639 | [Women and children struck in a night raid](night.md) | p18 | 96 | عبد الله بن العباس القرشي (r4883) | 88 | Changed |
 | 715 | [I received the Book and its like](book.md) | p92 | 26 | عبد الرحمن بن أبي عوف القاضي (r4282) | 25 | — |
+| 728 | [The best three after the Prophet](best3.md) | dives | 110 | سالم بن عبد الله العدوي (r3194) | 105 | Changed |
 | 730 | [Take this ruling from me, a way has been made for them](ubada.md) | ubada | 123 | الحسن البصري (r1239) | 110 | Same |
 | 747, 1686 | [Bring writing materials for a final document](unw.md) | unw | 68 | سعيد بن جبير الأسدي (r3307) | 53 | Same |
-| 784, 1752 | [The beginning of revelation](iqra.md) | corpus, debate, kaya | 70 | محمد بن شهاب الزهري (r7272) | 62 | Same |
+| 784, 1752 | [The beginning of revelation](iqra.md) | corpus, debate, kaya, shoe | 70 | محمد بن شهاب الزهري (r7272) | 62 | Same |
 | 1133 | [Profess faith and stand firm](straight.md) | p49 | 112 | محمد بن شهاب الزهري (r7272) | 110 | Same |
 | 1341 | [If a fly falls into a drink](fly.md) | fly | 68 | محمد بن عجلان القرشي (r7172) | 64 | Changed |
+| 1685 | [The raid of the Hudhayl and the killing of Khubayb](raji.md) | raid | 77 | محمد بن شهاب الزهري (r7272) | 69 | Same |
 | 1847 | [Usury has many degrees](riba.md) | p15 | 5 | مسروق بن الأجدع الهمداني (r7430) | 4 | — |
-| 1927 | [The mission against Abū Rāfiʿ, Ibn Abī l-Ḥuqayq](murder.md) | debate, p38 | 29 | أبو إسحاق السبيعي (r6155) | 24 | Same |
+| 1927 | [The mission against Abū Rāfiʿ, Ibn Abī l-Ḥuqayq](murder.md) | debate, p38, shoe | 29 | أبو إسحاق السبيعي (r6155) | 24 | Same |
 | 1998, 4754, 15856 | [Umm Sulaym and Abū Ṭalḥa lose a son](child.md) | p51 | 21 | عبد الله بن عون المزني (r4997) | 14 | Same |
 | 2131 | [Moses calls to the stone for his garment](stone.md) | p87 | 40 | عبد الرزاق بن همام الحميري (r4533) | 31 | Changed |
 | 2444, 9135 | [Does the summer verse suffice for kalāla?](kal.md) | k12, scheiner | 57 | قتادة بن دعامة السدوسي (r6458) | 48 | Same |
 | 2627 | [A people appointing a woman to rule](rule.md) | p93 | 23 | الحسن البصري (r1239) | 19 | Same |
 | 3287 | [Teach her the namla incantation](ruq.md) | ruq | 34 | أبو بكر بن سليمان العدوي (r117) | 33 | — |
 | 3535 | [Compiling scripture and praising Syria](syria.md) | p89 | 36 | يزيد بن قيس الأزدي (r8366) | 35 | — |
+| 4150 | [The debtor Surraq is sold and set free](surraq.md) | debt, radd | 26 | زيد بن أسلم القرشي (r3122) | 26 | — |
 
 With the full `make network-units` outputs in place, run `make case STUDY=catalogue` to rebuild all cases and tables. An individual study ID rebuilds its shared cases. The prose describes this snapshot and needs review when the shelf or pipeline changes. See the [waiting list](README.md#waiting-for-full-text) and [schema](../../labels/ilal/replication/README.md).
 

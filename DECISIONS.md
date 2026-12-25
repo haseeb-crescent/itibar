@@ -3542,10 +3542,10 @@ stipulated by Juynboll)" (p. 57; also p. 80 n. 110, pp. 133, 151 and 153), and G
 and Little (2022, p. 57) say the same. The primary text decides, so (3, 3) is kept as `juynboll_strict`, for robustness
 only. Motzki also quotes him with "two or three different strands straight to the collectors" (p. 86, from the 1993
 article, p. 235), and Kara (2014, n. 395) quotes the 1989 article with "two or more of their pupils"; both fit (3, 2).
-The 1989 and 1993 articles themselves could not be obtained.
+The 1989 article could not be obtained, nor at the time could that of 1993. (It arrived later: see D276.)
 
 The ideal of branching points with three students all the way down is not built. Juynboll conceded that it is not met:
-"one of the admitted limitations to the diagram" (*Nāfiʿ*, p. 211, quoted by Motzki, p. 57). "Somewhat excessive" is
+"one of the admitted limitations of the diagram" (*Nāfiʿ*, p. 211; Motzki, p. 57, quotes it with "to"). "Somewhat excessive" is
 Motzki's paraphrase, not a quotation.
 
 What he claimed for the common link is more than a date. The bundle serves "to identify the person who may be held to be
@@ -3677,3 +3677,81 @@ half B was not run again.
   is an error.
 - *The committed page is generated.* `page.md` holds the words and `report.py` fills in the figures from
   `reports/answer_key/results.json`. A test compares the two.
+
+**D276 · 2026-12-24.** Case studies, part 3: a study's rule goes on trial, not its hadith. Counting how often our leading
+narrator is the scholar's (9 of 20) teaches little, because the scholar's answer is a guess too. Each new report states
+the general rule an author leans on, says beforehand what would count for and against it, and tests it wherever it
+applies. The first pass stays in `reports/cases/replication.md` with its published numbers, under the new question. Nine
+encodings were added or redone from files that arrived on 24 December, and committed before anything ran on them.
+`nafi.yaml` is redone from Juynboll's article of 1993, which D266 could not obtain.
+
+**D277 · 2026-12-24.** How Mālik's own wording is measured (`itibar.cases.nafi_file`). Word-for-word likeness is too blunt,
+and round 2's site readings could not sort the eleven pupils Motzki sorted by hand. The measure now used:
+
+- A *reading* is the stem of a content word, or a small word joined to the content word beside it ("upon the people").
+  Rare stems weigh more.
+- A man's *own* readings stand in at least half of his versions and in at most a quarter of the other pupils'. With fewer
+  than three he cannot be read.
+- A version *holds* his wording when it has a quarter or more of it by weight.
+- Mālik's wording is taken from the *Muwaṭṭaʾ* itself, in all its transmissions, and his pupils' copies are not set aside.
+
+*Corrected by D283: this measure cannot tell copying from separate hearing, and the controls named here did not show it.*
+
+It was tuned on Motzki's one hadith (al-Mizzī no. 8321) before the other traditions were touched, so its fit there is not
+evidence for it. We took the controls on the whole list for evidence, wrongly. On that hadith the pupils he traces to the man named hold 0 to 17% of Mālik's wording, and his two composites 35 and 44%. It cannot single out Ibn Abī
+Rawwād. *Alternative:* say that the wording question cannot be answered at scale. The check did not call for that.
+
+**D278 · 2026-12-24.** Juynboll's list, matched and run once under rules set first. His 51 traditions are matched to our
+sayings one by one (`nafi_match.yaml`). `nafi_file_expectations.md` was committed before the run and says what would
+vindicate him and what would refute him. The result is a split: neither test for him is met, and two of the four against
+him clearly are. We do not call him refuted.
+
+**D279 · 2026-12-24.** Two faults were found after the first run of the list, and mended. Remarks by al-Shaybānī and al-Jawharī had
+been read as Mālik's words, and every line had counted as accepted by the critics because a lookup skipped men. The
+report gives the figures from before the repair. The verdict is the same before and after.
+
+**D280 · 2026-12-24.** Su's rule on the whole corpus: is wording regional? Pupils of one teacher are compared two by two,
+within one saying, in different books, with no later meeting of their chains. Pupils of the same city share 0.443 of
+their wording and others 0.427. The difference, 0.015 (0.012 to 0.019), is an eighth of what one more shared man adds.
+The rule fixed beforehand asked for a quarter. So region is real and too weak to date a single line.
+
+**D281 · 2026-12-24.** Özgür's rule on the whole corpus: how often does a pupil's wording sort cleanly? In 5,492 of 27,949
+cases, against 535 with the lines dealt out at random. Clean sorting shows that the lines below a man belong together,
+and not where he had the report from. Only teachers who died by 200 are counted, which the expectations did not say for
+this test. Her 60 chains are matched to ours one by one, and 59 are found. They fall into seven of our sayings, so our
+grouping splits this report.
+
+**D282 · 2026-12-24.** The other disputes. For ʿUrwa, pupils who branch are counted twice: by the story's phrase, as
+committed, and by every text from him in the same groups. The second count was added after the first was seen, because
+the phrase misses men who tell the story in other words, and it is applied to al-Zuhrī and Hishām alike. For the ʿUrayna story one of three
+expectations failed: the wording does not sort cleanly by pupil. The odds were marked as pending until the answer
+key was on main, and are now filled in from `reports/answer_key/odds.csv`. Each report says what they were measured on:
+later chains citing eight authors who died between 179 and 241 AH. No "number of lines needed" is given for ʿUrwa, who
+died around 94, because the key does not test his period. *Alternative:* estimate the odds here. Two sets of odds from two
+methods would then stand side by side.
+
+**D283 · 2026-12-25.** The wording evidence in the Nāfiʿ file was wrong, and is replaced (`itibar.cases.nafi_copies`). A
+review of the report found it.
+
+- *The fault.* A reading counted as Mālik's own (D277) only if the other pupils had it at most a quarter of the time. If
+  they had all copied him, the copied words would have stopped counting as his. In a world where everyone did copy him,
+  made from the versions known to come through him, 15 of 79 hold a quarter of his own wording (19%). Among the real
+  pupils it is 76 of 445 (17%). The figure cannot tell the two apart. The 81% it was set against had never been under that
+  limit.
+- *The new comparison.* Each man's oldest version against the nearest text of the *Muwaṭṭaʾ*: shared readings over all
+  readings in the two, by weight. The other pupils' median is 0.24 and the known copies' 0.84. The pupils are further from
+  the book in 50 of 51 traditions, with one tie. It was repeated by length, by period, without loose matches, without men
+  known to have handed down the book, within one later book, and against pairs of fellow pupils who each left a book
+  (0.59). It holds in all of them, and the gap is smallest with every filter at once (0.39 against 0.83).
+- *What it cannot rule out.* A forger who reworded on purpose, and a free retelling from memory. Two students of another
+  of Nāfiʿ's pupils are only 0.30 alike themselves.
+- *The verdict stays a split.* The third sign of the committed rule used the old measure and could not have worked. The
+  new comparison was chosen after the run, so it does not take that sign's place. The fourth sign's control was also
+  wrong: it left out the texts where Mālik opens the chain. With them his book ranks 0.48 and not 0.42, and the
+  control still fails.
+- *The same limit elsewhere.* "None of the other lines holds a quarter" for Yūsuf b. al-Mājishūn was low by design and is
+  gone. As whole texts, none of Su's eight lines is the one nearest to its supposed model. For the raid the finding
+  stands on whole texts too. For ʿĀʾisha's age neither comparison can separate the two readings.
+
+*Alternative:* put the new comparison in the third sign's place and call Juynboll refuted. A rule changed after the result
+is no longer a rule set beforehand.

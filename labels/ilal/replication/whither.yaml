@@ -1,0 +1,168 @@
+# Motzki's answer to Juynboll on the alms of Ramadan. Physical PDF page = printed page + 17.
+# `traced` is his verdict on each pupil's version: `named` (it goes back to the man named), `secondary` (a later
+# composite or a version made on another), `wrong` (a mistake or a forgery). `marks` are the telling details he sorts by.
+# Both were committed before any of our measures was run on the eleven pupils (reports/cases/nafi_file.md). One mark was
+# corrected afterwards: `ordered` had also matched the word for woman, which put it on al-Ḍaḥḥāk's long version.
+study: whither
+kind: catalogue
+citation: Harald Motzki, “Whither Ḥadīth Studies?” In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony,
+  Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth (Brill, 2010), 47–124. German original
+  in Der Islam 73 (1996), 40–80 and 193–231.
+file: Motzki, H - Analysing Muslim Traditions.pdf
+hadith:
+  matn: The Prophet prescribed the end-of-Ramadan alms
+  search_ar:
+  - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
+corpus: Adds to Juynboll's sources the Muṣannaf of ʿAbd al-Razzāq, al-Ḥumaydī, Ibn Abī Shayba, Ibn Ḥanbal, al-Dārimī and
+  the second recension of the Muwaṭṭaʾ. He leaves the later collections open (PDF pp. 137–138).
+depth: Rechecks every strand of Juynboll's bundle in the older books, then compares the wording of eleven pupils of Nāfiʿ
+  one by one (PDF pp. 92–103 and 115–134).
+bundle: true
+dives: true
+texts: true
+cases:
+- groups:
+  - 44
+  match: The same tradition as Juynboll's example. Motzki compares all versions from Ibn ʿUmar through Nāfiʿ. The same
+    boundary as the other studies of this report.
+  patterns:
+  - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
+  claims:
+  - type: hub
+    page: 139
+    page_label: '122'
+    name: نافع مولى ابن عمر
+    grade: CL
+    claim: Nāfiʿ is the real common link. The tradition goes back to him and was not first circulated by Mālik.
+  - type: context
+    page: 139
+    page_label: '122'
+    name: نافع مولى ابن عمر
+    claim: One hadith cannot settle whether Juynboll is still right about most of Nāfiʿ's traditions. To rule it out would
+      repeat his mistake of generalising from a few cases.
+  - type: context
+    page: 105
+    page_label: '88'
+    name: نافع مولى ابن عمر
+    claim: ʿAbd al-Razzāq alone has the tradition from six pupils of Nāfiʿ, so the lines are older than the men Juynboll
+      blames.
+  - type: context
+    page: 104
+    page_label: 86–88
+    name: مالك بن أنس
+    claim: Juynboll gives Mālik's pupils an allowance that he refuses to the others, and counts partial common links from
+      chains without checking that a text came with them.
+  - type: partial
+    page: 110
+    page_label: 91–98
+    name: مالك بن أنس
+    via: نافع مولى ابن عمر
+    traced: named
+    claim: Mālik's version is his own. It has "imposed", "of Ramadan", "upon the people", male and female, "of the Muslims".
+  - type: independent
+    page: 116
+    page_label: 98–101
+    name: موسى بن عقبة
+    via: نافع مولى ابن عمر
+    traced: named
+    claim: Mūsā's version is almost another hadith. It orders payment before people go out to the prayer.
+  - type: independent
+    page: 119
+    page_label: 101–104
+    name: عبيد الله بن عمر
+    via: نافع مولى ابن عمر
+    traced: named
+    claim: ʿUbayd Allāh's version has young and old for Mālik's male and female, and lacks three of Mālik's phrases.
+  - type: independent
+    page: 123
+    page_label: 105–107
+    name: أيوب السختياني
+    via: نافع مولى ابن عمر
+    traced: named
+    claim: Ayyūb's version has "alms" of Ramadan and Ibn ʿUmar's remark that people later made half a ṣāʿ of wheat equal to it.
+  - type: independent
+    page: 124
+    page_label: 107–108
+    name: الليث بن سعد
+    via: نافع مولى ابن عمر
+    traced: named
+    claim: Al-Layth's version has "ordered", no list of persons, and the remark on two mudds of wheat.
+  - type: independent
+    page: 126
+    page_label: 109–110
+    name: أيوب بن موسى
+    via: نافع مولى ابن عمر
+    traced: named
+    claim: Ayyūb b. Mūsā's version is close to al-Layth's and is genuine.
+  - type: independent
+    page: 127
+    page_label: 110–111
+    name: ابن أبي ليلى
+    via: نافع مولى ابن عمر
+    traced: named
+    claim: Ibn Abī Laylā's version is genuine. It has "ordered", young and old, and the remark on two mudds of wheat.
+  - type: context
+    page: 129
+    page_label: 111–113
+    name: عبد الله بن عمر العمري
+    via: نافع مولى ابن عمر
+    traced: secondary
+    claim: ʿAbd Allāh al-ʿUmarī's version is probably a composite. It has "upon every Muslim" and lists all six kinds of person.
+  - type: independent
+    page: 130
+    page_label: 113–114
+    name: الضحاك بن عثمان
+    via: نافع مولى ابن عمر
+    traced: named
+    exclude: رجل او امراه
+    claim: The short version of al-Ḍaḥḥāk, in Ibn Abī Shayba, goes back to him.
+  - type: borrowed
+    page: 131
+    page_label: 113–114
+    name: الضحاك بن عثمان
+    source: مالك بن أنس
+    traced: secondary
+    require: رجل او امراه
+    claim: The long version of al-Ḍaḥḥāk, in Muslim, is secondary.
+  - type: borrowed
+    page: 132
+    page_label: 114–115
+    name: عمر بن نافع
+    source: مالك بن أنس
+    traced: secondary
+    claim: The version of ʿUmar b. Nāfiʿ is almost Mālik's text with Mūsā's clause added. Muḥammad b. Jahḍam is suspected.
+  - type: context
+    page: 133
+    page_label: 115–117
+    name: عبد العزيز بن أبي رواد
+    via: نافع مولى ابن عمر
+    traced: wrong
+    claim: Ibn Abī Rawwād's version takes its wording from Abū Saʿīd's hadith. It is a mistake or a forgery, perhaps his own.
+  - type: wording
+    page: 136
+    page_label: '119'
+    name: نافع مولى ابن عمر
+    pattern: صاع
+    claim: Only part of Nāfiʿ's wording can be rebuilt. It has the measure of one ṣāʿ, and the later remark on wheat.
+  marks:
+    imposed: فرض
+    ordered: امر(?!اه)
+    zakat: زكاه (?:الفطر|رمضان)
+    sadaqa: صدقه (?:الفطر|رمضان)
+    of_ramadan: من رمضان|(?:صدقه|زكاه) رمضان
+    upon_people: علي الناس
+    of_muslims: من المسلمين
+    every_muslim: كل مسلم
+    male_female: ذكر.{0,8}انثي
+    man_woman: رجل.{0,6}امراه
+    young_old: صغير.{0,8}كبير
+    free_slave: حر.{0,20}(?:عبد|مملوك)|(?:عبد|مملوك).{0,12}حر
+    wheat_remark: عدل.{0,25}(?:حنطه|بر|قمح|صاع|مدين)|(?:نصف صاع|مدين) من (?:بر|حنطه|قمح)
+    before_prayer: قبل (?:خروج|ان يخرج|الخروج|ان تخرج|ان نخرج|صلاه|الصلاه)
+    other_foods: سلت|زبيب|اقط
+    people_used_to: كان الناس يخرج
+  slug: fitr
+  title: The Prophet prescribed the end-of-Ramadan alms
+  examples:
+    44: 17697
+  companion: 4967

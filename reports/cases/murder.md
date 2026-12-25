@@ -27,6 +27,9 @@ Earliest book bound **224 AH** · الأموال للقاسم بن سلام.
 | p38 | 26 | context | الخلاصة التاريخية · Ahmad reports Motzki’s minimal historical kernel: a mission under Ibn ʿAtīk to kill Abū Rāfiʿ, with an injury during descent and confirmation of the victim’s death. | open | No equivalent test | — |
 | p38 | 24 | context | Ahmad objects to the weight given to al-Wāqidī without a fuller treatment of earlier criticism. | open | No equivalent test | — |
 | p38 | 27 | context | He questions the treatment of transmission before the common link. | open | No equivalent test | — |
+| shoe | 332–333 | partial | ابن شهاب الزهري · Al-Zuhrī very likely circulated his version, and probably composed it. Nothing earlier can be shown. | agree | r7272 · chains 5 · pupils 3 | agree r7272 · chains 5 · pupils 3 |
+| shoe | 333–334 | context | أبو إسحاق السبيعي · Four books carry the version of an unspecified Abū Isḥāq. Following Juynboll he sets it aside as dubious. | open | No equivalent test | — |
+| shoe | 334–335 | context | The two versions from ʿAbd Allāh b. Unays are separate accounts and share no common link. | open | No equivalent test | — |
 
 The Kufan Abū Isḥāq and Medinan al-Zuhrī bundles are distinct. Sīra-only material may be missing.
 
@@ -74,5 +77,13 @@ The paper surveys Motzki’s source collection and chain groupings for the Abū 
 **Bundle.** Explains Motzki’s chain grouping and common links, then compares report wording within and across bundles and assesses the resulting historical kernel. Sustained discussion PDF pp. 3–27; later evaluation and conclusion PDF pp. 27–29.
 
 PDF p. 1 matched text is the al-Barāʾ report beginning with the Prophet sending Anṣār to Abū Rāfiʿ; the paper explicitly discusses the detailed al-Barāʾ versions and Abū Isḥāq bundle (PDF pp. 3–5). Search phrase distinguishes this report; variants with عبد الله بن عتيك versus the database placeholder فلان may not match.
+
+**shoe** · Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in the Life of Muḥammad.” Der Islam 85 (2011), 257–344.
+
+Re-examines the chains and texts assembled by Schoeler, Görke and Motzki. He adds no survey of his own.
+
+**Bundle.** Asks of each episode whether the lines are dense enough by Juynboll's standard, and what a comparison of the texts adds (PDF pp. 11–90).
+
+The killing of Ibn Abī l-Ḥuqayq, in the same boundary as the other studies (PDF pp. 77–85).
 
 [Scoring rules and cross-case results](replication.md)

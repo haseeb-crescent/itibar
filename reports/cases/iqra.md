@@ -25,6 +25,9 @@ Earliest book bound **211 AH** · مصنف عبد الرزاق.
 | debate | 26 | hub | عروة بن الزبير · The authors argue that Hishām transmissions preserve several elements also found in the comprehensive al-Zuhrī account, supporting attribution of substantial revelation material to ʿUrwa. | different | r5594 · chains 69 · pupils 1 | different r5594 · chains 66 · pupils 1 |
 | debate | 24 | wording | اختصار رواية الزهري · The authors argue that Ibn Isḥāq and Ibn Saʿd abridged the long version in distinct ways, rather than independently transmitting identical short originals. | observed | 14/46 texts contain the marker | observed 14/42 texts contain the marker |
 | kaya | 11 | wording | The authors report Shoemaker’s concern that abbreviated forms should not be plotted alongside fuller versions as equivalent textual witnesses; they reject this methodological objection. | open | No equivalent test | open No equivalent test |
+| shoe | 304 | hub | ابن شهاب الزهري · Enough paths lead back to al-Zuhrī to make him the likely source of a story of the first revelation. | agree | r7272 · chains 70 · pupils 7 | agree r7272 · chains 67 · pupils 7 |
+| shoe | 306–307 | context | عروة بن الزبير · To reach ʿUrwa, independent lines that pass round al-Zuhrī are needed. The only one of weight is a short report from Hishām in Ibn Saʿd. | open | No equivalent test | — |
+| shoe | 320–321 | context | عروة بن الزبير · A simple account of lights and voices may go back to ʿUrwa. The story with "Recite" cannot be shown to. | open | No equivalent test | — |
 
 | Selected route | Chains |
 |---|---|
@@ -85,5 +88,13 @@ Study treats seven reports in Shoemaker; relevant discussion of ʿĀʾisha migra
 **Focused comparison.** Secondary critique of Shoemaker, summarizing his comparison of versions and transmission paths, then arguing against his source-critical conclusions; pp. 304–310.
 
 Discussion of the beginning of revelation report; the authors distinguish the full ʿĀʾisha version transmitted through Maʿmar, Yūnus, and ʿUqayl from shortened versions attributed via al-Wāqidī, and summarize Shoemaker’s criticism of comparing them (pp. 304–306).
+
+**shoe** · Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in the Life of Muḥammad.” Der Islam 85 (2011), 257–344.
+
+Re-examines the chains and texts assembled by Schoeler, Görke and Motzki. He adds no survey of his own.
+
+**Bundle.** Asks of each episode whether the lines are dense enough by Juynboll's standard, and what a comparison of the texts adds (PDF pp. 11–90).
+
+The beginning of revelation, in the same boundary as the other studies (PDF pp. 49–67).
 
 [Scoring rules and cross-case results](replication.md)

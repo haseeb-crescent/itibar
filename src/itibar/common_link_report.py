@@ -420,7 +420,8 @@ common link of the study's own chains:
 
 {link("published")} One more man, in the study of Syria's merits, could not be matched to a narrator on our chains. His own
 studies are the encyclopedia's entry on Yaḥyā b. Saʿīd and the 1993 article on Nāfiʿ. The
-article could not be obtained, so its claims are read through Motzki's quotations and the encyclopedia. His 1989 article
+article could not be obtained when this table was made, so its claims were read through Motzki's quotations and the
+encyclopedia. It has since been read and encoded ([the Nāfiʿ file](cases/nafi_file.md)). His 1989 article
 on sayings about women is still waiting for its text."""
 
 

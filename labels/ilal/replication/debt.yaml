@@ -1,0 +1,79 @@
+study: debt
+kind: catalogue
+citation: Harald Motzki, “The Prophet and the Debtors. A Ḥadīth Analysis under Scrutiny.” In H. Motzki with N. Boekhoff-van
+  der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth (Brill, 2010),
+  125–208. German original in Der Islam 77 (2000), 1–83.
+file: Motzki, H - Analysing Muslim Traditions.pdf
+hadith:
+  matn: The Prophet has the fraudulent debtor Surraq sold, and the creditors free him
+  search_ar:
+  - سرق|باعني منه
+corpus: The versions collected by I. Schneider, with further ones from al-Ṭabarānī and al-Ṭaḥāwī (PDF pp. 163–176).
+depth: Rebuilds each version from its chains and texts, then compares the two oldest common links to reach behind them
+  (PDF pp. 163–182).
+bundle: true
+dives: true
+texts: true
+cases:
+- groups:
+  - 4150
+  match: Every version of the group tells the sale of Surraq, or of the unnamed debtor in the version of Zayd's sons, which
+    Motzki counts as the same report (PDF pp. 164–176). The other hadith ascribed to Surraq, on one witness and an oath, is
+    left out.
+  patterns:
+  - سرق|باعني منه
+  claims:
+  - type: hub
+    page: 168
+    page_label: '151'
+    name: زيد بن أسلم
+    grade: CL
+    claim: Zayd b. Aslam of Medina spread the story in the first third of the second century. He is a genuine common link
+      although he does not meet Juynboll's requirement of three partial common links.
+  - type: partial
+    page: 165
+    page_label: 148–149
+    name: مسلم بن خالد الزنجي
+    via: زيد بن أسلم
+    grade: PCL
+    claim: Muslim b. Khālid al-Zanjī of Mecca is a partial common link, through single lines to the collections.
+  - type: partial
+    page: 167
+    page_label: '150'
+    name: عبد الصمد بن عبد الوارث
+    grade: PCL
+    claim: ʿAbd al-Ṣamad of Basra is a partial common link of the shorter wording, one step below Zayd.
+  - type: independent
+    page: 171
+    page_label: 154, 162–164
+    name: ابن لهيعة
+    claim: Ibn Lahīʿa's Egyptian version passes round Zayd and is independent of him. The shared structure points to a common
+      source or to the event itself.
+  - type: wording
+    page: 171
+    page_label: 153–154
+    name: ابن لهيعة
+    pattern: سوره البقره|بزا
+    claim: Only the Egyptian version has the seller who knew the sura of the Cow, and textiles instead of camels.
+  - type: date
+    page: 168
+    page_label: '151'
+    name: زيد بن أسلم
+    ah:
+    - 100
+    - 136
+    claim: The oldest datable version belongs to the first third of the second century. Zayd died in 136.
+  - type: context
+    page: 181
+    page_label: '164'
+    claim: The two oldest versions probably go back to two people involved, so the story has a historical core. Motzki calls
+      this step hypothetical.
+  - type: place
+    page: 178
+    page_label: 160–161
+    place: Medina
+    claim: The story comes from Medina, not from Egypt as Schneider held.
+  slug: surraq
+  title: The debtor Surraq is sold and set free
+  examples:
+    4150: 75956

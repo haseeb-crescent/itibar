@@ -1330,6 +1330,8 @@ def render(data: dict, md: dict, prose: str | None) -> str:
         fmt = m.group(2)
         if fmt == "pct":
             return pct(v)
+        if fmt == "f2":
+            return f"{v:.2f}"
         if fmt == "f3":
             return f3(v)
         return str(v)

@@ -48,6 +48,8 @@ cases:
       the evidence for each step.
   fitr:
     facts:
+      - "G.H.A. Juynboll, Nāfiʿ, the mawlā of Ibn ʿUmar, and his position in Muslim ḥadīth literature. Der Islam 70.2 (1993)"
+      - "Harald Motzki, “Whither Ḥadīth Studies?” In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth (Brill, 2010)"
       - "Ömer Faruk Akpınar, G.H.A. Juynboll’ün Nâfi’ Hakkındaki İddialarına H. Motzki’nin Verdiği Yanıtın Değerlendirilmesi, Marife 13.3 (2013)"
       - "Bilal Ahmad Qureshi, Isnād cum Matn Analysis of Zakāt al-Fiṭr Traditions: An Analysis of Harald Motzki’s Method. Hamdard Islamicus 44.4 (2021)"
       - "Abdul Hakim Wahid, The Authenticity of Hadith Narrated by Nafi’ the Mawla of Ibn ‘Umar. ICQHS 2017, ASSEHR 137 (2018)"
@@ -59,23 +61,24 @@ cases:
       - "r6641 · chains 13 · pupils 6"
       - "Earliest book bound **179 AH** · موطأ مالك رواية يحيى الليثي"
     text: |
-      Ibn ʿUmar reports that the Prophet made the alms at the end of Ramadan a duty and set the amount to
-      give.
+      Ibn ʿUmar reports that the Prophet made the alms at the end of Ramadan a duty and set the amount to give.
 
-      **What the studies argue.** Three studies look at the saying as told by Nāfiʿ, the freed slave of Ibn
-      ʿUmar. Ömer Faruk Akpınar (2013) weighs Harald Motzki's reply to G.H.A. Juynboll's claims about Nāfiʿ
-      and follows Motzki: several of Nāfiʿ's students give different wordings with overlapping content, which
-      supports crediting the saying to Nāfiʿ. Abdul Hakim Wahid (2018) also finds it spreading from Nāfiʿ.
-      Bilal Ahmad Qureshi (2021) questions parts of Motzki's method, such as the idea that a more detailed
-      wording must be later.
+      **What the studies argue.** Five studies look at the saying as told by Nāfiʿ, the freed slave of Ibn
+      ʿUmar. G.H.A. Juynboll (1993) held that Mālik, not Nāfiʿ, put this wording into circulation, and that the
+      lines through Nāfiʿ's other students were added later. Harald Motzki (2010) answers him student by student
+      and credits the saying to Nāfiʿ. Ömer Faruk Akpınar (2013) follows Motzki: several of Nāfiʿ's students
+      give different wordings with overlapping content, which supports crediting the saying to Nāfiʿ. Abdul
+      Hakim Wahid (2018) also finds it spreading from Nāfiʿ. Bilal Ahmad Qureshi (2021) questions parts of
+      Motzki's method, such as the idea that a more detailed wording must be later.
 
       **What the chains show.** itibar finds 250 chains, and Nāfiʿ is on 246 of them with 21 students. His
       students Mālik (84 chains, 17 students), ʿUbayd Allāh b. ʿUmar (58, 14), Ayyūb (23, 6) and al-Layth b.
-      Saʿd (13, 6) each passed it on widely. On every narrator it can test, itibar agrees with the studies.
+      Saʿd (13, 6) each passed it on widely. This agrees with Motzki, Akpınar and Wahid, and not with Juynboll.
 
-      **What this cannot settle.** The original wording, which Akpınar says cannot be fixed, and whether a
-      longer wording is a later one: itibar has no test for either. The oldest book that has the saying is
-      Mālik's *Muwaṭṭaʾ* (179 AH).
+      **What this cannot settle.** Whether the lines beside Mālik's were added later: counting chains cannot
+      show it. [The Nāfiʿ file](nafi_file.md) takes up that question for all the sayings Juynboll listed. Nor
+      can it settle the original wording, which Akpınar says cannot be fixed, or whether a longer wording is a
+      later one. The oldest book that has the saying is Mālik's *Muwaṭṭaʾ* (179 AH).
   tah:
     facts:
       - "Mustafa Aydın, Tahiyyat Duası ile İlgili Rivâyetlerin İsnad ve Metin Tahlili. Turkish Academic Research Review - Türk Akademik Araştırmalar Dergisi 8 (1), 207–230 (2023)"
@@ -471,6 +474,7 @@ cases:
       saying is al-Ḥumaydī's *Musnad* (219 AH).
   iqra:
     facts:
+      - "Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in the Life of Muḥammad.” Der Islam 85 (2011)"
       - "Andreas Görke and Gregor Schoeler, The Earliest Writings on the Life of Muḥammad: The ʿUrwa Corpus and the Non-Muslim Sources (Gerlach Press, 2024 English edition)"
       - "Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad? A Debate,” Der Islam 89 (2012)"
       - "Mustafa Kaya and Mohammad Zuhair Al-Mohammad, “Oryantalistlerin Hz. Muhammed’in Hayatıyla İlgili Hadislere Yaklaşımı. Stephen Shoemaker Örneği,” Akif 53.2 (2023)"
@@ -487,20 +491,23 @@ cases:
       **What the studies argue.** Andreas Görke and Gregor Schoeler (2024) name al-Zuhrī as the source of the
       best-attested and most detailed version, and take short fragments passed on by Hishām b. ʿUrwa as a
       separate line from ʿUrwa b. al-Zubayr. With Harald Motzki (2012) they argue that this supports crediting
-      much of the story to ʿUrwa, and that Ibn Isḥāq and Ibn Saʿd shortened the long version rather than
-      passing on short originals. Mustafa Kaya and Mohammad Zuhair Al-Mohammad (2023) reject Stephen
-      Shoemaker's objection to comparing the short forms with the long ones.
+      much of the story to ʿUrwa, and that Ibn Isḥāq and Ibn Saʿd shortened the long version rather than passing
+      on short originals. Stephen J. Shoemaker (2011) accepts al-Zuhrī as the likely source, but asks for more
+      lines around him before going back to ʿUrwa. Mustafa Kaya and Mohammad Zuhair Al-Mohammad (2023) reject
+      Stephen Shoemaker's objection to comparing the short forms with the long ones.
 
       **What the chains show.** All 70 chains itibar finds go through al-Zuhrī, who passed the story to 7
       students; 37 chains go on through Maʿmar b. Rāshid. This agrees with the first study. 69 chains run from
       ʿUrwa to al-Zuhrī and none to Hishām, so here ʿUrwa has a single student and the story cannot be seen
       spreading from him.
 
-      **What this cannot settle.** With no chain through Hishām, his fragments cannot be checked here, so
-      whether the story goes back to ʿUrwa stays open. The oldest book that has it is ʿAbd al-Razzāq's
-      *Muṣannaf* (211 AH).
+      **What this cannot settle.** None of these chains runs through Hishām, so his fragments cannot be checked
+      here, and whether the story goes back to ʿUrwa stays open. A short report from him does stand elsewhere in
+      the data: [a longer report](shoemaker_urwa.md) counts the lines to ʿUrwa. The oldest book that has the story is
+      ʿAbd al-Razzāq's *Muṣannaf* (211 AH).
   hijra:
     facts:
+      - "Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in the Life of Muḥammad.” Der Islam 85 (2011)"
       - "Andreas Görke and Gregor Schoeler, The Earliest Writings on the Life of Muḥammad: The ʿUrwa Corpus and the Non-Muslim Sources (Gerlach Press, 2024 English edition)"
       - "Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad? A Debate,” Der Islam 89 (2012)"
       - "Mustafa Kaya and Mohammad Zuhair Al-Mohammad, “Oryantalistlerin Hz. Muhammed’in Hayatıyla İlgili Hadislere Yaklaşımı. Stephen Shoemaker Örneği,” Akif 53.2 (2023)"
@@ -513,21 +520,23 @@ cases:
     text: |
       This is ʿĀʾisha's account of her parents and of the emigration to Medina.
 
-      **What the studies argue.** Andreas Görke and Gregor Schoeler (2024) treat it as part of the material
-      that goes back to ʿUrwa b. al-Zubayr. With Harald Motzki (2012) they argue that ʿUrwa's account of the
-      emigration is restrained in its legendary content, unlike a later, more mythical version credited to
-      Wahb. Mustafa Kaya and Mohammad Zuhair Al-Mohammad (2023) dispute what Stephen Shoemaker concluded from
-      the differences between its versions.
+      **What the studies argue.** Andreas Görke and Gregor Schoeler (2024) treat it as part of the material that
+      goes back to ʿUrwa b. al-Zubayr. With Harald Motzki (2012) they argue that ʿUrwa's account of the
+      emigration is restrained in its legendary content, unlike a later, more mythical version credited to Wahb.
+      Stephen J. Shoemaker (2011) finds the lines from both al-Zuhrī and Hishām too thin to reach ʿUrwa with any
+      confidence. Mustafa Kaya and Mohammad Zuhair Al-Mohammad (2023) dispute what Stephen Shoemaker concluded
+      from the differences between its versions.
 
       **What the chains show.** itibar finds 35 chains, and 33 go through ʿUrwa. He passed the account to
       al-Zuhrī (28 chains), Hishām b. ʿUrwa (4) and Ibn Isḥāq (1), so it spreads from him. That is consistent
       with the studies' view of it as ʿUrwa's material, but does not test it.
 
-      **What this cannot settle.** Every claim the studies make here is about the text: how legendary it is,
-      and what its differences mean. Counting chains tests none of them. The oldest book that has it is Isḥāq
-      b. Rāhawayh's *Musnad* (238 AH).
+      **What this cannot settle.** Every claim the studies make here is about the text: how legendary it is, and
+      what its differences mean. Counting chains tests none of them. The oldest book that has it is Isḥāq b.
+      Rāhawayh's *Musnad* (238 AH).
   hud:
     facts:
+      - "Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in the Life of Muḥammad.” Der Islam 85 (2011)"
       - "Andreas Görke and Gregor Schoeler, The Earliest Writings on the Life of Muḥammad: The ʿUrwa Corpus and the Non-Muslim Sources (Gerlach Press, 2024 English edition)"
       - "Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad? A Debate,” Der Islam 89 (2012)"
       - "r7272 · chains 19 · pupils 2"
@@ -539,21 +548,23 @@ cases:
       This is the account of the Prophet's expedition to al-Ḥudaybiya and the treaty agreed there.
 
       **What the studies argue.** Andreas Görke and Gregor Schoeler (2024), and the two with Harald Motzki
-      (2012), trace the account to ʿUrwa b. al-Zubayr through two of his students. Al-Zuhrī's versions differ
-      in detail but are closer to each other than to the version of ʿUrwa's son Hishām, which they find at
-      least partly independent of al-Zuhrī. They also argue that some of the treaty's own wording can be
-      recovered.
+      (2012), trace the account to ʿUrwa b. al-Zubayr through two of his students. Al-Zuhrī's versions differ in
+      detail but are closer to each other than to the version of ʿUrwa's son Hishām, which they find at least
+      partly independent of al-Zuhrī. They also argue that some of the treaty's own wording can be recovered.
+      Stephen J. Shoemaker (2011) accepts al-Zuhrī as the source and finds too few lines to go back to ʿUrwa.
 
-      **What the chains show.** All 19 chains itibar finds run from ʿUrwa to al-Zuhrī, who passed the account
-      to 2 students, so itibar agrees that it spreads from al-Zuhrī. Of those chains, 17 go on through Maʿmar
-      b. Rāshid. No chain runs through Hishām, so his version cannot be compared here. itibar's search found
-      the treaty phrases in none of the 10 texts it read, but a search for set words misses the same phrase in
-      other words.
+      **What the chains show.** All 19 chains itibar finds run from ʿUrwa to al-Zuhrī, who passed the account to
+      2 students, so itibar agrees that it spreads from al-Zuhrī. Of those chains, 17 go on through Maʿmar b.
+      Rāshid. No chain runs through Hishām, so his version cannot be compared here. itibar's search found the
+      treaty phrases in none of the 10 texts it read, but a search for set words misses the same phrase in other
+      words.
 
       **What this cannot settle.** Whether Hishām's version is independent of al-Zuhrī's, and how much of the
-      wording goes back to ʿUrwa. The oldest book that has the account is al-Bukhārī's *Ṣaḥīḥ* (256 AH).
+      wording goes back to ʿUrwa. [A longer report](shoemaker_urwa.md) looks past this one saying and finds 3
+      single lines from Hishām. The oldest book that has the account is al-Bukhārī's *Ṣaḥīḥ* (256 AH).
   ifk:
     facts:
+      - "Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in the Life of Muḥammad.” Der Islam 85 (2011)"
       - "Andreas Görke and Gregor Schoeler, The Earliest Writings on the Life of Muḥammad: The ʿUrwa Corpus and the Non-Muslim Sources (Gerlach Press, 2024 English edition)"
       - "Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad? A Debate,” Der Islam 89 (2012)"
       - "Andreas Görke and Harald Motzki, “Tilman Nagels Kritik an der Isnad-cum-matn-Analyse. Eine Replik,” Asiatische Studien 68.2 (2014)"
@@ -569,18 +580,20 @@ cases:
       **What the studies argue.** Andreas Görke and Gregor Schoeler (2024), and the two with Harald Motzki
       (2012), trace the story to ʿUrwa b. al-Zubayr through two students who tell it differently: al-Zuhrī's
       fuller account, and a shorter one from ʿUrwa's son Hishām. They argue that the differences show two
-      separate lines of transmission from one shared source, ʿUrwa.
+      separate lines of transmission from one shared source, ʿUrwa. Stephen J. Shoemaker (2011), who doubts most
+      such attempts, calls this the most successful of them.
 
-      **What the chains show.** itibar finds 453 chains. Al-Zuhrī is on 405 of them, and the story spreads
-      most from him. 108 chains run from ʿUrwa to al-Zuhrī and 17 from ʿUrwa to Hishām, who passed it to 3
-      students, so Hishām's separate line is there, as the studies say. ʿUrwa himself is on 126 chains with 3
-      students; itibar puts the widest spread one step later, at al-Zuhrī.
+      **What the chains show.** itibar finds 453 chains. Al-Zuhrī is on 405 of them, and the story spreads most
+      from him. 108 chains run from ʿUrwa to al-Zuhrī and 17 from ʿUrwa to Hishām, who passed it to 3 students,
+      so Hishām's separate line is there, as the studies say. ʿUrwa himself is on 126 chains with 3 students;
+      itibar puts the widest spread one step later, at al-Zuhrī.
 
-      **What this cannot settle.** Even if the story goes back to ʿUrwa, that does not show the events
-      happened as told, a line Andreas Görke and Harald Motzki (2014) draw themselves. The oldest book that
-      has the story is ʿAbd al-Razzāq's *Muṣannaf* (211 AH).
+      **What this cannot settle.** Even if the story goes back to ʿUrwa, that does not show the events happened
+      as told, a line Andreas Görke and Harald Motzki (2014) draw themselves. The oldest book that has the story
+      is ʿAbd al-Razzāq's *Muṣannaf* (211 AH).
   murder:
     facts:
+      - "Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in the Life of Muḥammad.” Der Islam 85 (2011)"
       - "Andreas Görke, Harald Motzki, and Gregor Schoeler, “First Century Sources for the Life of Muḥammad? A Debate,” Der Islam 89 (2012)"
       - "Bilal Ahmad, “Traditions about the Murder of Ibn Abī al-Ḥuqayq: Harald Motzki’s Isnād cum Matan Analysis Revisited,” Al-‘Ulūm Journal of Islamic Studies 4 (2) (2023)"
       - "Their 29 distinct chains give"
@@ -592,16 +605,16 @@ cases:
     text: |
       This is al-Barāʾ's account of the mission sent to kill Abū Rāfiʿ Ibn Abī l-Ḥuqayq.
 
-      **What the studies argue.** Andreas Görke, Harald Motzki and Gregor Schoeler (2012) find several
-      separate accounts of the killing. They accept al-Zuhrī as the source of one, and argue that Abū Isḥāq
-      al-Sabīʿī is the real source of another, al-Barāʾ's detailed version. Bilal Ahmad (2023) revisits
-      Motzki's analysis. He reports Isrāʾīl as a further point of spread among the detailed versions, and
-      questions the weight Motzki gave to al-Wāqidī and his handling of the transmission before Abū Isḥāq.
+      **What the studies argue.** Andreas Görke, Harald Motzki and Gregor Schoeler (2012) find several separate
+      accounts of the killing. They accept al-Zuhrī as the source of one, and argue that Abū Isḥāq al-Sabīʿī is
+      the real source of another, al-Barāʾ's detailed version. Bilal Ahmad (2023) revisits Motzki's analysis. He
+      reports Isrāʾīl as a further point of spread among the detailed versions, and questions the weight Motzki
+      gave to al-Wāqidī and his handling of the transmission before Abū Isḥāq. Stephen J. Shoemaker (2011)
+      accepts that al-Zuhrī spread his version and sets Abū Isḥāq's aside as doubtful.
 
-      **What the chains show.** For al-Barāʾ's account itibar finds 29 chains. Abū Isḥāq is on 18 and passed
-      it to 4 students, which agrees with the study; the largest of his student lines is Isrāʾīl's, with 10
-      chains. Al-Zuhrī's account is a separate one, from Medina rather than Kufa, and he is on only 5 of these
-      chains.
+      **What the chains show.** For al-Barāʾ's account itibar finds 29 chains. Abū Isḥāq is on 18 and passed it
+      to 4 students, which agrees with the study; the largest of his student lines is Isrāʾīl's, with 10 chains.
+      Al-Zuhrī's account is a separate one, from Medina rather than Kufa, and he is on only 5 of these chains.
 
       **What this cannot settle.** What happened on the mission, and who told Abū Isḥāq: Ahmad's objections
       concern the texts and the sources, which itibar has no test for. The oldest book that has the account is
@@ -822,3 +835,172 @@ cases:
 
       **What this cannot settle.** How the story came to be tied to the verse: itibar has no test for that.
       The oldest book that has the story is the collection of Hammām b. Munabbih (135 AH).
+  night:
+    facts:
+      - "Ayşe Mutlu Özgür, “Using Isnād-cum-Matn Analysis to Verify the Authenticity of the Transmission Process of Single Strands. A Case Study of G. H. A. Juynboll.” Comparative Islamic Studies 16.1 (2020; published online 2025–2026)"
+      - "on 17 chains from eight sources"
+      - "Their 96 distinct chains give"
+      - "as the leading branching narrator (91 chains)"
+      - "r7272 · chains 88 · pupils 12"
+      - "r3443 · chains 49 · pupils 17"
+      - "r6123 · chains 16 · pupils 5"
+      - "one common link, **محمد بن شهاب الزهري (r7272)**"
+      - "Earliest book bound **204 AH** · الأم للشافعي"
+    text: |
+      The Prophet was asked about women and children struck in a raid at night, and answered that "they are of
+      them".
+
+      **What the studies argue.** G.H.A. Juynboll held, on 17 chains, that Ibn ʿUyayna put this report into
+      circulation. Ayşe Mutlu Özgür (2020) gathers more chains and finds it spreading from al-Zuhrī through
+      several students. One of them, ʿAmr b. Dīnār, has "of their fathers" where the others have "of them". She
+      takes such differences as a sign that each student really passed the report on.
+
+      **What the chains show.** itibar finds 96 chains. Al-Zuhrī is on 88 of them and passed the report to 12
+      students, among them Ibn ʿUyayna (49 chains, 17 students). By Juynboll's own rule the common link is
+      al-Zuhrī, as Özgür says. The narrator on the most chains is Ibn ʿAbbās, on 91, who comes before al-Zuhrī.
+      ʿAmr is on 16 chains with 5 students.
+
+      **What this cannot settle.** Whom ʿAmr had his wording from. That his students agree shows only that it is
+      his. [A longer report](ozgur_night_raid.md) tests this rule on the whole corpus. The oldest book that has
+      the report is al-Shāfiʿī's *al-Umm* (204 AH).
+  best3:
+    facts:
+      - "I-Wen Su, “The Merits and Limits of Isnād-Cum-Matn Analysis in Dating Deep Dives. An Evaluation Based on Two Faḍāʾil Hadith.” Comparative Islamic Studies 16.1 (2020; published online 2025–2026)"
+      - "Their 110 distinct chains give"
+      - "as the leading branching narrator (47 chains)"
+      - "r7863 · chains 36 · pupils 8"
+      - "these chains have 3 common links"
+      - "**نافع مولى ابن عمر (r7863)**"
+      - "r3687 · chains 13 · pupils 2"
+      - "r6936 · chains 11 · pupils 8"
+      - "looks_borrowed | r8599 · chains 1 · pupils 1 · 1 flags / 1 readable"
+      - "no_sign | r15145 · chains 1 · pupils 1 · 0 flags / 1 readable"
+      - "Earliest book bound **241 AH** · مسند أحمد بن حنبل"
+      - "| محمد بن شهاب الزهري (r7272) | 42 |"
+    text: |
+      Ibn ʿUmar says that in the Prophet's time people used to name Abū Bakr, ʿUmar and ʿUthmān, in that order,
+      as the best after him.
+
+      **What the studies argue.** I-Wen Su (2020) finds the main version spreading from Nāfiʿ, and others from
+      Suhayl b. Abī Ṣāliḥ and al-Zuhrī. In Iraq the wording only counts the three, and elsewhere it calls them
+      the best. Two lone lines, she holds, were modelled on better-known versions, because they share their
+      wording.
+
+      **What the chains show.** itibar finds 110 chains. The narrator on the most is Ibn ʿUmar's son Sālim, with
+      47, and 42 of those go on through al-Zuhrī. Here itibar differs from her. Nāfiʿ is on 36 with 8 students,
+      and is one of 3 common links by Juynboll's rule. Suhayl is on 13, and 11 of those go on through Abū
+      Muʿāwiya. Of the two lone lines, the test for borrowed wording marks Yūsuf b. al-Mājishūn's and finds no
+      sign on al-Ḥasan b. Dīnār's.
+
+      **What this cannot settle.** Who took the wording from whom: each lone line rests on one text. [A longer
+      report](su_dives.md) tests on the whole corpus whether wording goes by city. The oldest book that has the
+      saying is Aḥmad's *Musnad* (241 AH).
+  ten:
+    facts:
+      - "I-Wen Su, “The Merits and Limits of Isnād-Cum-Matn Analysis in Dating Deep Dives. An Evaluation Based on Two Faḍāʾil Hadith.” Comparative Islamic Studies 16.1 (2020; published online 2025–2026)"
+      - "Their 496 distinct chains give"
+      - "r8090 · chains 103 · pupils 4"
+      - "r2327 · chains 86 · pupils 8"
+      - "r4348 · chains 64 · pupils 3"
+      - "r3921 · chains 46 · pupils 8"
+      - "no_sign | r3897 ·"
+      - "no_sign | r7877 ·"
+      - "no_sign | r5451 ·"
+      - "no_sign | r6845 ·"
+      - "no_sign | r1719 ·"
+      - "no_sign | r3687 ·"
+      - "Earliest book bound **163 AH** · مشيخة ابن طهمان"
+    text: |
+      The Prophet names companions who are promised Paradise. In one version he speaks on Mount Ḥirāʾ, when it
+      shook under them.
+
+      **What the studies argue.** I-Wen Su (2020) finds four versions, each spreading from a narrator of its
+      own: Hilāl b. Yasāf, whose version has the mountain, al-Ḥurr b. al-Ṣayyāḥ and Ṣadaqa b. al-Muthannā in
+      Kufa, and ʿAbd al-Raḥmān b. Ḥumayd in Medina. Six other lines, she holds, borrow their wording from Hilāl
+      or ʿAbd al-Raḥmān.
+
+      **What the chains show.** itibar finds 496 chains, and all four narrators passed it on widely: Hilāl (103
+      chains, 4 students), al-Ḥurr (86, 8), ʿAbd al-Raḥmān (64, 3) and Ṣadaqa (46, 8). This agrees with her. The
+      test for borrowed wording finds no sign on any of the six other lines. It misses many real cases, so this
+      does not clear them.
+
+      **What this cannot settle.** Whether those six lines are borrowed. [A longer report](su_dives.md) looks at
+      each of them. The oldest book that has the saying is Ibn Ṭahmān's *Mashyakha* (163 AH).
+  raji:
+    facts:
+      - "Nicolet Boekhoff-van der Voort, “The Raid of the Hudhayl. Ibn Shihāb al-Zuhrī’s Version of the Event.” In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth (Brill, 2010)"
+      - "Their 77 distinct chains give"
+      - "r7272 · chains 51 · pupils 5"
+      - "r823 · chains 20 · pupils 10"
+      - "r7633 · chains 12 · pupils 2"
+      - "r6811 · chains 11 · pupils 7"
+      - "Al-Zuhrī's pupils all give a party of ten and name three of them. Ibn Isḥāq has six."
+      - "Earliest book bound 204 AH vs 75–110 AH"
+      - "Earliest book bound **204 AH** · مسند أبي داود الطيالسي"
+      - "r3801 · chains 12 · pupils 1"
+    text: |
+      This is the story of a small party of the Prophet's men, among them ʿĀṣim b. Thābit and Khubayb, attacked
+      by the tribe of Hudhayl at al-Rajīʿ.
+
+      **What the studies argue.** Nicolet Boekhoff-van der Voort (2010) finds one version spreading from
+      al-Zuhrī, who has a party of ten, and a separate one from Ibn Isḥāq, who has six. The two share almost no
+      sentence, so she takes both to rest on an older story, from between about 75 and 110 AH.
+
+      **What the chains show.** itibar finds 77 chains. Al-Zuhrī is on 51 and passed the story to 5 students,
+      which agrees with her. The largest of his student lines are Ibrāhīm b. Saʿd's (20 chains), Maʿmar's and
+      Shuʿayb's (12 each). Ibn Isḥāq is on 11 chains of his own, with 7 students.
+
+      **What this cannot settle.** What the older story was, and its date: the oldest book that has it is
+      al-Ṭayālisī's *Musnad* (204 AH). [A longer report](raid_and_urayna.md) compares the wording of the two
+      versions.
+  urayna:
+    facts:
+      - "Sean W. Anthony, “Crime and Punishment in Early Medina. The Origins of a Maghāzī-Tradition.” In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth (Brill, 2010)"
+      - "Their 475 distinct chains give"
+      - "r720 · chains 408 · pupils 24"
+      - "r4820 · chains 90 · pupils 3"
+      - "r6458 · chains 85 · pupils 14"
+      - "r2531 · chains 77 · pupils 17"
+      - "one common link, **أنس بن مالك الأنصاري (r720)**"
+      - "Earliest book bound 180 AH vs 67–100 AH"
+      - "Earliest book bound **180 AH** · حديث إسماعيل بن جعفر"
+    text: |
+      Men of the tribes of ʿUkl or ʿUrayna fall ill in Medina and are sent out to the camels. They kill the
+      herdsman, drive the camels off, and are caught and punished.
+
+      **What the studies argue.** Sean W. Anthony (2010) traces the story to the companion Anas b. Mālik
+      himself, through three students who each passed it on widely: Abū Qilāba, Ḥumayd and Qatāda. He places it
+      in Basra, in the last part of the first century.
+
+      **What the chains show.** itibar finds 475 chains, and Anas is on 408 of them with 24 students. The three
+      Anthony names are all there, each with several students: Abū Qilāba (90 chains, 3 students), Qatāda (85,
+      14) and Ḥumayd (77, 17). By Juynboll's rule the common link is Anas, as Anthony says.
+
+      **What this cannot settle.** Whether the events happened as told, and the date: the oldest book that has
+      the story is that of Ismāʿīl b. Jaʿfar (180 AH). [A longer report](raid_and_urayna.md) uses it to test
+      what a report that both sides accept looks like.
+  surraq:
+    facts:
+      - "Harald Motzki, “The Prophet and the Debtors. A Ḥadīth Analysis under Scrutiny.” In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth (Brill, 2010)"
+      - "Harald Motzki, “Al-Radd ʿAlā l-Radd. Concerning the Method of Ḥadīth Analysis.” In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth (Brill, 2010)"
+      - "Their 26 distinct chains give"
+      - "r3122 · chains 22 · pupils 5"
+      - "r7465 · chains 10 · pupils 4"
+      - "r4548 · chains 9 · pupils 3"
+      - "open | No unique route match"
+      - "Motzki calls this step hypothetical"
+      - "Earliest book bound **230 AH** · الطبقات الكبرى لابن سعد"
+    text: |
+      A man called Surraq buys goods and does not pay. The Prophet has him sold for the debt, and his creditors
+      set him free.
+
+      **What the studies argue.** Harald Motzki (2010) gives the story two chapters, against Irene Schneider. He
+      finds it spreading from Zayd b. Aslam of Medina, with a separate version from Ibn Lahīʿa in Egypt. By
+      comparing the two he argues for a source older than both, a step he himself calls hypothetical.
+
+      **What the chains show.** itibar finds 26 chains. Zayd is on 22 and passed the story to 5 students, which
+      agrees with Motzki. Muslim b. Khālid (10 chains, 4 students) and ʿAbd al-Ṣamad (9, 3) passed it on in
+      turn, as he says. Ibn Lahīʿa's line could not be matched, so the two versions cannot be compared here.
+
+      **What this cannot settle.** Whether there was an older source behind both versions. The oldest book that
+      has the story is Ibn Saʿd's *Ṭabaqāt* (230 AH).

@@ -17,11 +17,15 @@ Record a hub or partial link by name. A branch can specify its immediate teacher
 route needs its proposed `source`. Optional `require` and `exclude` restrict a claim to a recension.
 A wording marker is a regex, dates use AH intervals, and places use a city or region. Context rows
 preserve qualifications and cited arguments without scoring them.
-A study read without a PDF (`enc`, `nafi`) sets `file: null` and says in `access` how it was read. Its pages are the
+A study read without a PDF (`enc`) sets `file: null` and says in `access` how it was read. Its pages are the
 printed ones, with `page_label` where the book uses roman numerals or the claim comes from a second work. `grade` keeps
 the author's own term (CL, (S)CL, SCL, PCL, SPCL, SS). The page check skips it.
 `juynboll_grades.yaml` (`kind: grades`) is not a study of one report. It lists the grades Juynboll gives other key
-figures in his Encyclopedia, and only the comparison of common-link rules reads it. Review the new pages and commit
+figures in his Encyclopedia, and only the comparison of common-link rules reads it.
+`nafi_list.yaml` (`kind: list`) is the appendix of his 1993 article, one entry per tradition, and only the Nāfiʿ file
+(`reports/cases/nafi_file.md`) reads it. In a claim, `blames` names the men a scholar makes responsible for a line,
+`traced` gives his verdict on a pupil's version (`named`, `secondary` or `wrong`), and `region` the city he ties a wording
+to. None of these is scored in the catalogue. Review the new pages and commit
 before running `make case STUDY=<id>`. With the private shelf mounted, run
 `uv run python -m itibar.cases.pages ~/Documents/itibar-pdfs <id>` to check its page locators,
 or omit the ID to check every study. This extracts each cited physical page in memory and checks

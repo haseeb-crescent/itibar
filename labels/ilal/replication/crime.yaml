@@ -1,0 +1,85 @@
+study: crime
+kind: catalogue
+citation: Sean W. Anthony, “Crime and Punishment in Early Medina. The Origins of a Maghāzī-Tradition.” In H. Motzki with N.
+  Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth
+  (Brill, 2010), 385–465.
+file: Motzki, H - Analysing Muslim Traditions.pdf
+hadith:
+  matn: The men of ʿUkl or ʿUrayna who killed the Prophet's herdsman, and their punishment
+  search_ar:
+  - عكل|عرينه|العرني|اجتوو|استوخم|استوب|سمر|سمل|يحسم
+corpus: The versions from Anas in the hadith collections with al-Ṭabarī and others, then the versions through ʿUrwa,
+  Saʿīd b. al-Musayyab and other Companions, then the histories (PDF pp. 409–434 and 456–479).
+depth: Sorts the lines from Anas into the clusters of Abū Qilāba, Ḥumayd and Qatāda and compares the wording of each
+  (PDF pp. 409–463).
+bundle: true
+dives: true
+texts: true
+cases:
+- groups:
+  - 151
+  match: The group also holds sayings on the use of camels' milk and urine as medicine. The pattern keeps the story of the
+    men, by the names of the tribes, the illness or the punishment.
+  patterns:
+  - عكل|عرينه|العرني|اجتوو|استوخم|استوب|سمر|سمل|يحسم
+  claims:
+  - type: hub
+    page: 480
+    page_label: '463'
+    name: أنس بن مالك
+    grade: CL
+    claim: Anas b. Mālik himself is the common link. The story goes back to Basra near the last quarter of the first century.
+  - type: partial
+    page: 412
+    page_label: '395'
+    name: أبو قلابة
+    via: أنس بن مالك
+    grade: PCL
+    claim: Abū Qilāba is a genuine partial common link with three streams of his own.
+  - type: partial
+    page: 420
+    page_label: 403–404
+    name: حميد الطويل
+    via: أنس بن مالك
+    grade: PCL
+    claim: Ḥumayd is a partial common link. Much of his cluster has the shape of a spider, yet its text is his.
+  - type: partial
+    page: 423
+    page_label: 406–407
+    name: قتادة بن دعامة
+    via: أنس بن مالك
+    grade: PCL
+    claim: Qatāda is a partial common link with five pupils in Basra.
+  - type: context
+    page: 429
+    page_label: 412–415
+    name: عروة بن الزبير
+    claim: The versions through ʿUrwa and ʿĀʾisha stand mostly in Egyptian lines and belong to a second stage.
+  - type: wording
+    page: 454
+    page_label: '437'
+    name: قتادة بن دعامة
+    pattern: اهل ضرع|اهل ريف
+    claim: Qatāda's version has its own details, such as the men's life as herders and not farmers.
+  - type: wording
+    page: 441
+    page_label: '424'
+    name: يحيى بن أبي كثير
+    pattern: يحسمهم
+    claim: The Syrian stream of Abū Qilāba's version is marked by "he did not cauterise them".
+  - type: date
+    page: 480
+    page_label: '463'
+    ah:
+    - 67
+    - 100
+    claim: The earliest literary form belongs to the last quarter of the first century.
+  - type: place
+    page: 480
+    page_label: '463'
+    place: Basra
+    claim: The story in this form comes from Basra.
+  slug: urayna
+  title: The men of ʿUkl and ʿUrayna
+  examples:
+    151: 6335

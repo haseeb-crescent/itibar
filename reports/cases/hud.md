@@ -25,6 +25,10 @@ Earliest book bound **256 AH** · صحيح البخاري.
 | corpus | 27 | wording | عروة بن الزبير · Distinctive treaty expressions recur across versions and are used to argue that wording as well as narrative content can be reconstructed. | unseen | 0/10 texts contain the marker | unseen 0/10 texts contain the marker |
 | debate | 40 | independent | عروة بن الزبير → هشام بن عروة · The authors argue that the Hishām recension is structurally and verbally distinct from al-Zuhrī’s recensions, including a briefer delegate sequence and distinctive details. | open | No unique route match | open No unique route match |
 | debate | 40 | hub | ابن شهاب الزهري · The authors compare several al-Zuhrī recensions, noting their shared structure and wording despite differences in detail. | agree | r7272 · chains 19 · pupils 2 | agree r7272 · chains 19 · pupils 2 |
+| shoe | 329 | hub | ابن شهاب الزهري · Al-Zuhrī is well established, by two clear partial common links. | agree | r7272 · chains 19 · pupils 2 | agree r7272 · chains 19 · pupils 2 |
+| shoe | 329 | partial | ابن شهاب الزهري → محمد بن إسحاق · Ibn Isḥāq is a partial common link of al-Zuhrī's. | different | r6811 · chains 2 · pupils 1 | different r6811 · chains 2 · pupils 1 |
+| shoe | 329 | partial | ابن شهاب الزهري → معمر بن راشد · Maʿmar is a partial common link of al-Zuhrī's. | agree | r7633 · chains 17 · pupils 3 | agree r7633 · chains 17 · pupils 3 |
+| shoe | 327 | context | عروة بن الزبير → هشام بن عروة · The version through Hishām stands in two early books only. There are not enough lines to reach ʿUrwa. | open | No equivalent test | — |
 
 | Selected route | Chains |
 |---|---|
@@ -45,7 +49,9 @@ Direct pupils of the leading narrator, up to fifteen by chain count. Locations a
 | ID | Display name | Residence | Death AH | Dictionary entries |
 |---|---|---|---|---|
 | r5594 | عروة بن الزبير الأسدي |  | 94 | No high-confidence link |
+| r6811 | ابن إسحاق القرشي | الكوفة ، الجزيرة ، الري ، بغداد ، المدينة | 150 | [تهذيب الكمال في أسماء الرجال (٢٤/ ٤٠٥)](https://shamela.ws/book/3722/12916) |
 | r7272 | محمد بن شهاب الزهري | الشام ، المدينة | 124 | [تهذيب الكمال في أسماء الرجال (٢٦/ ٤١٩)](https://shamela.ws/book/3722/14168) |
+| r7633 | معمر بن أبي عمرو الأزدي | اليمن ، البصرة | 154 | [الجرح والتعديل - ابن أبي حاتم (٨/ ٢٥٥)](https://shamela.ws/book/2170/3502) · [تهذيب الكمال في أسماء الرجال (٢٨/ ٣٠٣)](https://shamela.ws/book/3722/15279) |
 
 On 0 selected links the recorded teacher death precedes the pupil’s birth.
 
@@ -71,5 +77,13 @@ Debate synthesizes earlier corpus studies rather than presenting a new corpus co
 **Bundle and dives.** Compares isnāds and matns, including bundle reconstruction, recension comparison, structural and wording comparison, and transmission-history arguments. First revelation pp. 23–33; scandal pp. 33–36; migration and Ḥudaybiya pp. 37–42; murder pp. 46–56.
 
 These IDs are Ḥudaybiya reports with distinct narrative coverage: the treaty expedition and delegates, ʿUrwa b. Masʿūd, and al-Mughīra episode. Discussed as differing Hishām and al-Zuhrī recensions, not a single identical matn.
+
+**shoe** · Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in the Life of Muḥammad.” Der Islam 85 (2011), 257–344.
+
+Re-examines the chains and texts assembled by Schoeler, Görke and Motzki. He adds no survey of his own.
+
+**Bundle.** Asks of each episode whether the lines are dense enough by Juynboll's standard, and what a comparison of the texts adds (PDF pp. 11–90).
+
+The treaty of Ḥudaybiya, in the same boundary as the other studies (PDF pp. 72–77).
 
 [Scoring rules and cross-case results](replication.md)

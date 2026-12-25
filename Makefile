@@ -16,7 +16,7 @@ CI_OUT  ?= .ci-out
 .PHONY: wording wording-bench wording-bench-params wording-notes wording-worlds wording-report
 .PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree ilal-check-frozen ilal-held-out
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
-.PHONY: cases-borrow case cases
+.PHONY: cases-borrow case cases case-nafi case-disputes
 
 all: data conditional bundles text sayings saying-english stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
 
@@ -581,6 +581,15 @@ cases-borrow:
 ##   ilal); the prose of a written case is src/itibar/cases/prose/<slug>.md
 case:
 	$(PY) -m itibar.cases $(STUDY)
+
+## make case-nafi: Juynboll's list of 51 traditions from Nāfiʿ -> reports/cases/nafi_file.md and data/nafi_* (D276-D279, D283)
+case-nafi:
+	$(PY) -m itibar.cases.nafi_file run
+
+## make case-disputes: two rules on the whole corpus, then the dispute reports -> reports/cases/ (D280-D283)
+case-disputes:
+	$(PY) -m itibar.cases.disputes corpus
+	$(PY) -m itibar.cases.disputes cases
 
 ## make cases: every encoded case
 cases:
