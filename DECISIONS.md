@@ -3542,10 +3542,10 @@ stipulated by Juynboll)" (p. 57; also p. 80 n. 110, pp. 133, 151 and 153), and G
 and Little (2022, p. 57) say the same. The primary text decides, so (3, 3) is kept as `juynboll_strict`, for robustness
 only. Motzki also quotes him with "two or three different strands straight to the collectors" (p. 86, from the 1993
 article, p. 235), and Kara (2014, n. 395) quotes the 1989 article with "two or more of their pupils"; both fit (3, 2).
-The 1989 and 1993 articles themselves could not be obtained.
+The 1989 article could not be obtained, nor at the time could that of 1993. (It arrived later: see D273.)
 
 The ideal of branching points with three students all the way down is not built. Juynboll conceded that it is not met:
-"one of the admitted limitations to the diagram" (*Nāfiʿ*, p. 211, quoted by Motzki, p. 57). "Somewhat excessive" is
+"one of the admitted limitations of the diagram" (*Nāfiʿ*, p. 211; Motzki, p. 57, quotes it with "to"). "Somewhat excessive" is
 Motzki's paraphrase, not a quotation.
 
 What he claimed for the common link is more than a date. The bundle serves "to identify the person who may be held to be
@@ -3629,3 +3629,51 @@ would move pages and orphan translations to change 105 themes.
   quote the chains the source has. With D269's corrections on, the run without the identity evidence stopped at 320050.
 - *The wording runs' scores name their run by its place in the dataset*, not by the folder on the machine that ran them.
   The stored runs are registered and `wording/analysis.py` is frozen, so the publisher changes the name in its copy.
+
+**D273 · 2026-12-24.** Case studies, part 3: a study's rule goes on trial, not its hadith. Counting how often our leading
+narrator is the scholar's (9 of 20) teaches little, because the scholar's answer is a guess too. Each new report states
+the general rule an author leans on, says beforehand what would count for and against it, and tests it wherever it
+applies. The first pass stays in `reports/cases/replication.md` with its published numbers, under the new question. Nine
+encodings were added or redone from files that arrived on 24 December, and committed before anything ran on them.
+`nafi.yaml` is redone from Juynboll's article of 1993, which D266 could not obtain.
+
+**D274 · 2026-12-24.** How Mālik's own wording is measured (`itibar.cases.nafi_file`). Word-for-word likeness is too blunt,
+and round 2's site readings could not sort the eleven pupils Motzki sorted by hand. The measure now used:
+
+- A *reading* is the stem of a content word, or a small word joined to the content word beside it ("upon the people").
+  Rare stems weigh more.
+- A man's *own* readings stand in at least half of his versions and in at most a quarter of the other pupils'. With fewer
+  than three he cannot be read.
+- A version *holds* his wording when it has a quarter or more of it by weight.
+- Mālik's wording is taken from the *Muwaṭṭaʾ* itself, in all its transmissions, and his pupils' copies are not set aside.
+
+It was tuned on Motzki's one hadith (al-Mizzī no. 8321) before the other traditions were touched, so its fit there is not
+evidence for it. The controls on the whole list are. On that hadith the pupils he traces to the man named hold 0 to 17% of Mālik's wording, and his two composites 35 and 44%. It cannot single out Ibn Abī
+Rawwād. *Alternative:* say that the wording question cannot be answered at scale. The check did not call for that.
+
+**D275 · 2026-12-24.** Juynboll's list, matched and run once under rules set first. His 51 traditions are matched to our
+sayings one by one (`nafi_match.yaml`). `nafi_file_expectations.md` was committed before the run and says what would
+vindicate him and what would refute him. The result is a split: neither test for him is met, and two of the four against
+him clearly are. We do not call him refuted.
+
+**D276 · 2026-12-24.** Two faults were found after the first run of the list, and mended. Remarks by al-Shaybānī and al-Jawharī had
+been read as Mālik's words, and every line had counted as accepted by the critics because a lookup skipped men. The
+report gives the figures from before the repair. The verdict is the same before and after.
+
+**D277 · 2026-12-24.** Su's rule on the whole corpus: is wording regional? Pupils of one teacher are compared two by two,
+within one saying, in different books, with no later meeting of their chains. Pupils of the same city share 0.443 of
+their wording and others 0.427. The difference, 0.015 (0.012 to 0.019), is an eighth of what one more shared man adds.
+The rule fixed beforehand asked for a quarter. So region is real and too weak to date a single line.
+
+**D278 · 2026-12-24.** Özgür's rule on the whole corpus: how often does a pupil's wording sort cleanly? In 5,492 of 27,949
+cases, against 535 with the lines dealt out at random. Clean sorting shows that the lines below a man belong together,
+and not where he had the report from. Only teachers who died by 200 are counted, which the expectations did not say for
+this test. Her 60 chains are matched to ours one by one, and 59 are found. They fall into seven of our sayings, so our
+grouping splits this report.
+
+**D279 · 2026-12-24.** The other disputes. For ʿUrwa, pupils who branch are counted twice: by the story's phrase, as
+committed, and by every text from him in the same groups. The second count was added after the first was seen, because
+the phrase misses men who tell the story in other words, and it is applied to al-Zuhrī and Hishām alike. For the ʿUrayna story one of three
+expectations failed: the wording does not sort cleanly by pupil. The odds, and the number of lines needed, are marked as pending until
+`reports/answer_key.md` is on main. *Alternative:* estimate them here. Two sets of odds from two methods would then
+stand side by side.

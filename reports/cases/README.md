@@ -16,6 +16,19 @@ borrowed does not refute him. On round 2's bench the instrument finds about a th
 Every case gives the common link, by Juynboll's rule, and the first split, our own looser measure. The two are
 compared across the whole corpus in [common_link_rules.md](../common_link_rules.md).
 
+## The rules on trial
+
+Each of these takes the general rule a scholar leans on and tests it wherever it applies. What would count for and
+against the rule was committed first ([Nāfiʿ](nafi_file_expectations.md), [the disputes](disputes_expectations.md)).
+The table at the top of [the scoreboard](replication.md) gives the results together.
+
+- [The Nāfiʿ file](nafi_file.md): did Mālik stand behind the 51 traditions on Juynboll's list?
+- [Su](su_dives.md): can a line around the common link be dated by its wording and its city?
+- [Özgür](ozgur_night_raid.md): does each student keep his own wording?
+- [Shoemaker](shoemaker_urwa.md): how many lines reach ʿUrwa?
+- [The raid of Hudhayl, and the men of ʿUrayna](raid_and_urayna.md): two more stories from Motzki's volume.
+- [ʿĀʾisha's marital age](aisha_marital_age.md): brought up to date with what these tests found.
+
 ## The catalogue
 
 [Read the comparison and case index](replication.md). The shelf contains 41 complete Tier A studies, counting the English

@@ -144,7 +144,7 @@ in `data/disputes_corpus.json` and `data/disputes_cases.json`).
   which helps Little.
 
 **What stays open.** Whether those routes are borrowed. The data cannot separate the two readings. How often routes
-around a common link prove genuine comes from the answer key (`reports/answer_key.md`), which is not on main yet.
+around a common link turn out to be real lines comes from the answer key (`reports/answer_key.md`), which is not on main yet.
 **Odds: pending.**
 
 ## What the case cannot show

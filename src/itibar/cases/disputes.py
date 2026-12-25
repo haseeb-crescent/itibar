@@ -4,7 +4,7 @@ common teacher explains, and that each pupil keeps a wording of his own.
 
     python -m itibar.cases.disputes corpus     # the two corpus tests -> reports/cases/data/disputes_corpus.json
     python -m itibar.cases.disputes cases      # the counts for each dispute -> reports/cases/data/disputes_cases.json
-    python -m itibar.cases.disputes report     # the reports, from the stored results and prose/
+    python -m itibar.cases.disputes report     # the reports, from the stored results and prose/trial/
 """
 from __future__ import annotations
 
@@ -481,9 +481,10 @@ REPORTS = ("su_dives", "ozgur_night_raid", "shoemaker_urwa", "raid_and_urayna")
 def dispute_tables(d: dict) -> dict[str, str]:
     md = {}
     md["dives"] = table(["Line around the common link", "Modelled on, by her account", "versions", "share of that man's own wording it holds",
-                         "other lines that hold a quarter or more"],
+                         "other lines that hold a quarter or more", "the earlier borrowing measure (D220)"],
                         [[LATIN[r["man"]], LATIN[r["source"]], r["versions"], "–" if r["holds"] is None else pct(r["holds"]),
-                          f"{r['others_hold']} of {r['others']}"] for r in d["su"]["dives"]])
+                          f"{r['others_hold']} of {r['others']}", {"looks_borrowed": "looks borrowed", "no_sign": "no sign"}[b]]
+                         for r, b in zip(d["su"]["dives"], d["borrowed"], strict=True)])
     kinds = ["of them", "of them, and quotes the other", "of their fathers", "with their fathers"]
     said = {"of them": 0, "of them / of their fathers": 1, "of them / with their fathers": 1, "of their fathers": 2, "with their fathers": 3}
     rows = []
@@ -521,11 +522,14 @@ def reports() -> dict[str, str]:
     """The reports from the stored results alone."""
     d = json.loads((DATA / "disputes_cases.json").read_text(encoding="utf-8"))
     d["corpus"] = json.loads((DATA / "disputes_corpus.json").read_text(encoding="utf-8"))
+    index = [json.loads(x) for x in (DATA / "catalogue.jsonl").read_text(encoding="utf-8").splitlines()]
+    d["borrowed"] = [c["outcome"] for s in ("best3", "ten") for e in index if e["slug"] == s
+                     for c in e["claims"] if c["kind"] == "borrowed"]        # in the encoding's order, as in `su`
     md = dispute_tables(d)
     c = d["corpus"]["sort"]
     d["n"] = {"clean": f"{c['clean_cases']:,}", "cases": f"{c['cases']:,}", "chance": f"{c['chance_cases']:.0f}",
               "sayings": f"{c['clean']['sayings']:,}", "city": f"{d['corpus']['city']['difference']['sayings']:,}"}
-    return {n: render(d, md, (paths.ROOT / f"src/itibar/cases/prose/{n}.md").read_text(encoding="utf-8")) for n in REPORTS}
+    return {n: render(d, md, (paths.ROOT / f"src/itibar/cases/prose/trial/{n}.md").read_text(encoding="utf-8")) for n in REPORTS}
 
 
 if __name__ == "__main__":

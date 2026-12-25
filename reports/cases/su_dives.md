@@ -31,18 +31,20 @@ The first two rows are worth noticing by themselves. Two pupils of the same teac
 
 ## Her eight borrowed lines
 
-| Line around the common link | Modelled on, by her account | versions | share of that man's own wording it holds | other lines that hold a quarter or more |
-|---|---|---|---|---|
-| al-Ḥasan b. Dīnār | Abū Muʿāwiya | 1 | 0% | 2 of 11 |
-| Yūsuf b. al-Mājishūn | ʿAbd al-ʿAzīz al-Mājishūn | 1 | 40% | 0 of 11 |
-| Ṣāliḥ b. Mūsā al-Ṭalḥī | Hilāl b. Yasāf | 3 | 22% | 11 of 34 |
-| Abū Maʿshar Najīḥ | Hilāl b. Yasāf | 1 | 17% | 11 of 34 |
-| ʿUbayda b. Muʿattib | Hilāl b. Yasāf | 2 | 53% | 10 of 34 |
-| al-Kalbī | ʿAbd al-Raḥmān b. Ḥumayd | 2 | 35% | 10 of 34 |
-| al-Naḍr al-Khazzāz | Hilāl b. Yasāf | 13 | 52% | 10 of 34 |
-| Suhayl b. Abī Ṣāliḥ | Hilāl b. Yasāf | 27 | 29% | 11 of 34 |
+| Line around the common link | Modelled on, by her account | versions | share of that man's own wording it holds | other lines that hold a quarter or more | the earlier borrowing measure (D220) |
+|---|---|---|---|---|---|
+| al-Ḥasan b. Dīnār | Abū Muʿāwiya | 1 | 0% | 2 of 11 | no sign |
+| Yūsuf b. al-Mājishūn | ʿAbd al-ʿAzīz al-Mājishūn | 1 | 40% | 0 of 11 | looks borrowed |
+| Ṣāliḥ b. Mūsā al-Ṭalḥī | Hilāl b. Yasāf | 3 | 22% | 11 of 34 | no sign |
+| Abū Maʿshar Najīḥ | Hilāl b. Yasāf | 1 | 17% | 11 of 34 | no sign |
+| ʿUbayda b. Muʿattib | Hilāl b. Yasāf | 2 | 53% | 10 of 34 | no sign |
+| al-Kalbī | ʿAbd al-Raḥmān b. Ḥumayd | 2 | 35% | 10 of 34 | no sign |
+| al-Naḍr al-Khazzāz | Hilāl b. Yasāf | 13 | 52% | 10 of 34 | no sign |
+| Suhayl b. Abī Ṣāliḥ | Hilāl b. Yasāf | 27 | 29% | 11 of 34 | no sign |
 
-- **Yūsuf b. al-Mājishūn** is her strongest case. His line holds two fifths of his cousin's own wording, and none of the other lines holds a quarter. The two chains share nobody but the Companion, so one teacher's wording does not explain it. That fits her reading, a text kept in the family. Who took it from whom is not visible, and there is one version to go by.
+The last column is the borrowing measure of the first case studies ([borrowing.md](borrowing.md)). It misses about two planted dives in three, so "no sign" clears nobody. Both measures single out the same line.
+
+- **Yūsuf b. al-Mājishūn** is the clearest case. His line holds two fifths of his cousin's own wording, and none of the other lines holds a quarter. The two chains share nobody but the Companion, so one teacher's wording does not explain it. That fits her reading, a text kept in the family. Who took it from whom is not visible, and there is one version to go by.
 - **Al-Ḥasan b. Dīnār** shares only the idea of counting with Abū Muʿāwiya, and in another form of the verb. Our measure finds nothing else in common.
 - **The lines on the mountain.** ʿUbayda and al-Naḍr hold about half of Hilāl's own wording, and Suhayl more than a quarter. But Hilāl has only four readings of his own: "on Ḥirāʾ", "stand firm", "the tenth" and "I testify". Some of the other lines have the mountain too, and some have the other two. Ṣāliḥ and Najīḥ do not reach a quarter.
 - **Two of these can be separated a little.** Al-Naḍr's chain (from Ibn ʿAbbās) and Suhayl's (from Abū Hurayra) share no narrator at all with Hilāl's. A common teacher is not on record for them. What is left is borrowing, or a wording that was simply well known.

@@ -1,13 +1,13 @@
 """The Nāfiʿ file: Juynboll's list of 1993 on trial (reports/cases/nafi_file.md; DECISIONS D273-D276).
 
-Juynboll says Mālik put these traditions into circulation, and that the lines of Nāfiʿ's other pupils were invented
-later. Four questions are asked of every tradition he lists (labels/ilal/replication/nafi_list.yaml, matched to our data
+Juynboll says Mālik put these traditions into circulation, and that the lines of Nāfiʿ's other pupils are later
+additions. Four questions are asked of every tradition he lists (labels/ilal/replication/nafi_list.yaml, matched to our data
 in nafi_match.yaml): is his own condition met, does the answer survive even-handed treatment, who had it first, and whose
 words are they. The wording measure was built on one tradition only, where Motzki had sorted eleven pupils by hand.
 
     python -m itibar.cases.nafi_file eleven    # the check on Motzki's eleven pupils
     python -m itibar.cases.nafi_file run       # the whole list -> reports/cases/data/nafi_*.{csv,json}
-    python -m itibar.cases.nafi_file report    # the report, from the stored results and prose/nafi_file.md
+    python -m itibar.cases.nafi_file report    # the report, from the stored results and prose/trial/nafi_file.md
 """
 from __future__ import annotations
 
@@ -520,7 +520,7 @@ def report() -> str:
     rows = pd.read_csv(DATA / "nafi_entries.csv", dtype={"key": str})
     people = pd.read_csv(DATA / "nafi_pupils.csv", dtype={"key": str})
     s = json.loads((DATA / "nafi_file.json").read_text(encoding="utf-8"))
-    prose = (paths.ROOT / "src/itibar/cases/prose/nafi_file.md").read_text(encoding="utf-8")
+    prose = (paths.ROOT / "src/itibar/cases/prose/trial/nafi_file.md").read_text(encoding="utf-8")
     return render(s, tables(rows, people, s), prose)
 
 
