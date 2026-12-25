@@ -1,0 +1,282 @@
+# The traditions Juynboll lists at the end of his article on Nāfiʿ (Der Islam 70, 1993, pp. 242-244; PDF pp. 38-40). He says
+# there that Mālik stands behind them all. `mizzi` is the number in vol. VI of al-Mizzī's Tuḥfa. `muwatta` is the volume and
+# page of ʿAbd al-Bāqī's edition (Cairo, 1951). `books` are the canonical collections he gives by al-Mizzī's letters: kh
+# al-Bukhārī, m Muslim, d Abū Dāwūd, t al-Tirmidhī, s al-Nasāʾī, q Ibn Māja. `gist` is our paraphrase of his label.
+# One of the 51, no. 8364, is not in the Muwaṭṭaʾ, as he notes. From no. 8372 on he counts fewer than three canonical books
+# and lists nothing. `extra` are three more that he adds from other Companions.
+# `kind: list` keeps the file out of T7 and of the catalogue. The match to our groups was added in a later commit, before
+# any measure was run on the list.
+study: nafi_list
+kind: list
+citation: G.H.A. Juynboll, Nāfiʿ, the mawlā of Ibn ʿUmar, and his position in Muslim ḥadīth literature. Der Islam 70.2
+  (1993), 242–244.
+file: Nāfiʿ, the mawlā of Ibn ʿUmar, and his position in Muslim Ḥadīth Literature.pdf
+entries:
+- mizzi: 8321
+  label: fiṭr
+  muwatta: I 284
+  gist: the alms at the end of Ramadan
+  books: [kh, m, d, t, s, q]
+- mizzi: 8322
+  label: liʿān
+  muwatta: II 567
+  gist: the oath between spouses, and the child given to the mother
+  books: [kh, m, d, t, s, q]
+- mizzi: 8323
+  label: shighār
+  muwatta: II 535
+  gist: the ban on exchanging brides without a dower
+  books: [kh, m, d, t, s, q]
+- mizzi: 8324
+  label: stoning
+  muwatta: II 819
+  gist: the stoning of the Jewish couple
+  books: [kh, m, d, t, s]
+- mizzi: 8325
+  label: iḥrām clothes
+  muwatta: I 324f
+  gist: what a pilgrim may wear
+  books: [kh, m, d, s, q]
+- mizzi: 8326
+  label: ihlāl places
+  muwatta: I 330
+  gist: the places where pilgrims enter iḥrām
+  books: [kh, m, d, s, q]
+- mizzi: 8327
+  label: food before possession
+  muwatta: II 640
+  gist: not to sell food before taking possession
+  books: [kh, m, d, s, q]
+- mizzi: 8328
+  label: share of a slave
+  muwatta: II 772
+  gist: freeing one's share of a slave
+  books: [kh, m, d, s, q]
+- mizzi: 8329
+  label: sale over a sale
+  muwatta: II 683
+  gist: not to sell over another's sale
+  books: [kh, m, d, s, q]
+- mizzi: 8330
+  label: pollinated palms
+  muwatta: II 617
+  gist: the fruit of pollinated palms belongs to the seller
+  books: [kh, m, d, s, q]
+- mizzi: 8331
+  label: prayer in the Kaʿba
+  muwatta: I 398
+  gist: where the Prophet stood in the Kaʿba
+  books: [kh, m, d, s]
+- mizzi: 8332
+  label: returning
+  muwatta: I 421
+  gist: the words on returning from a raid or pilgrimage
+  books: [kh, m, d, s]
+- mizzi: 8333
+  label: theft of a shield
+  muwatta: II 831
+  gist: the hand cut off for a shield worth three dirhams
+  books: [kh, m, d, s]
+- mizzi: 8334
+  label: ʿĀʾisha and the slave girl
+  muwatta: II 781
+  gist: patronage belongs to the one who frees
+  books: [kh, m, d, s]
+- mizzi: 8335
+  label: silk garment
+  muwatta: II 917
+  gist: ʿUmar and the striped silk garment
+  books: [kh, m, d, s]
+- mizzi: 8336
+  label: divorce in menses
+  muwatta: II 576
+  gist: Ibn ʿUmar divorces his wife during her period
+  books: [kh, m, d, s]
+- mizzi: 8337
+  label: upper hand
+  muwatta: II 998
+  gist: the upper hand is better than the lower
+  books: [kh, m, d, s]
+- mizzi: 8338
+  label: Dhū l-Ḥulayfa
+  muwatta: I 405
+  gist: the Prophet halts and prays at Dhū l-Ḥulayfa
+  books: [kh, m, d, s]
+- mizzi: 8339
+  label: banquet
+  muwatta: II 546
+  gist: to accept an invitation to a wedding meal
+  books: [kh, m, d, s]
+- mizzi: 8340
+  label: horse races
+  muwatta: II 467
+  gist: the races of the trained and the untrained horses
+  books: [kh, m, d, s]
+- mizzi: 8341
+  label: option
+  muwatta: II 671
+  gist: buyer and seller may choose until they part
+  books: [kh, m, d, s]
+- mizzi: 8342
+  label: prayer at home
+  muwatta: I 73
+  gist: to pray at home on a cold or rainy night
+  books: [kh, m, d, s]
+- mizzi: 8343
+  label: extra rakʿas
+  muwatta: I 166
+  gist: the voluntary prayers before and after noon
+  books: [kh, m, d, s]
+- mizzi: 8344
+  label: talbiya
+  muwatta: I 331
+  gist: the words of the talbiya
+  books: [kh, m, d, s]
+- mizzi: 8345
+  label: missed ʿaṣr
+  muwatta: I 11f
+  gist: who misses the afternoon prayer
+  books: [kh, m, d, s]
+- mizzi: 8346
+  label: night prayer
+  muwatta: I 123
+  gist: the night prayer is two by two
+  books: [kh, m, d, s]
+- mizzi: 8347
+  label: Qurʾan on a journey
+  muwatta: II 446
+  gist: not to take the Qurʾan into enemy land
+  books: [kh, m, d, q]
+- mizzi: 8348
+  label: najash
+  muwatta: II 684
+  gist: the ban on false bidding
+  books: [kh, m, s, q]
+- mizzi: 8349
+  label: killing dogs
+  muwatta: II 969
+  gist: the order to kill dogs
+  books: [kh, m, s, q]
+- mizzi: 8350
+  label: ablution together
+  muwatta: I 24
+  gist: men and women performed ablution together
+  books: [kh, d, s, q]
+- mizzi: 8351
+  label: ʿUmar's horse
+  muwatta: I 282
+  gist: not to buy back a horse given in charity
+  books: [kh, m, d]
+- mizzi: 8352
+  label: slave's double reward
+  muwatta: II 981
+  gist: the slave who serves God and his master
+  books: [kh, m, d]
+- mizzi: 8353
+  label: wiṣāl
+  muwatta: I 300
+  gist: the ban on fasting day and night
+  books: [kh, m, d]
+- mizzi: 8354
+  label: shaving
+  muwatta: I 395
+  gist: the prayer for those who shave their heads
+  books: [kh, m, d]
+- mizzi: 8355
+  label: unripe fruit
+  muwatta: II 618
+  gist: the ban on selling fruit before it ripens
+  books: [kh, m, d]
+- mizzi: 8356
+  label: milking
+  muwatta: II 971
+  gist: not to milk another's animal without leave
+  books: [kh, m, d]
+- mizzi: 8357
+  label: raid to Najd
+  muwatta: II 450
+  gist: the share of the raiders to Najd
+  books: [kh, m, d]
+- mizzi: 8358
+  label: trailing garment
+  muwatta: II 914
+  gist: who trails his garment in pride
+  books: [kh, m, t]
+- mizzi: 8359
+  label: wine
+  muwatta: II 846
+  gist: who drinks wine in this world
+  books: [kh, m, s]
+- mizzi: 8360
+  label: muzābana
+  muwatta: II 624
+  gist: the ban on selling fresh dates for dried
+  books: [kh, m, s]
+- mizzi: 8361
+  label: the dead shown their seat
+  muwatta: I 239
+  gist: the dead are shown their place morning and evening
+  books: [kh, m, s]
+- mizzi: 8362
+  label: new moon
+  muwatta: I 286
+  gist: to fast and break the fast by the new moon
+  books: [kh, m, s]
+- mizzi: 8363
+  label: laylat al-qadr
+  muwatta: I 321
+  gist: the night of power in the last seven nights
+  books: [kh, m, s]
+- mizzi: 8364
+  label: carrying arms
+  muwatta: null
+  gist: who carries arms against us is not one of us
+  books: [kh, m, s]
+- mizzi: 8365
+  label: five animals
+  muwatta: I 356
+  gist: five animals a pilgrim may kill
+  books: [kh, m, s]
+- mizzi: 8366
+  label: phlegm
+  muwatta: I 194
+  gist: phlegm on the wall of the mosque
+  books: [kh, m, s]
+- mizzi: 8367
+  label: prayer in company
+  muwatta: I 129
+  gist: prayer in company is better by 27 degrees
+  books: [kh, m, s]
+- mizzi: 8368
+  label: hobbled camels
+  muwatta: I 202
+  gist: who knows the Qurʾan is like the owner of hobbled camels
+  books: [kh, m, s]
+- mizzi: 8369
+  label: fever
+  muwatta: II 945
+  gist: fever is from the heat of Hell
+  books: [kh, m, s]
+- mizzi: 8370
+  label: ḥabal al-ḥabala
+  muwatta: II 653
+  gist: the ban on selling the offspring of the unborn
+  books: [kh, d, s]
+- mizzi: 8371
+  label: moving food
+  muwatta: II 641
+  gist: to move food before selling it on
+  books: [m, d, s]
+extra:
+- mizzi: XI 15800
+  label: Ḥafṣa, why not left iḥrām
+  muwatta: I 394
+  gist: Ḥafṣa asks why the Prophet has not left iḥrām
+- mizzi: III 4385
+  label: gold for gold
+  muwatta: II 632
+  gist: gold for gold, like for like
+- mizzi: VII 9776
+  label: muḥrim's marriage
+  muwatta: null
+  gist: a pilgrim may not marry or be married

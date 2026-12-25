@@ -18,11 +18,12 @@ compared across the whole corpus in [common_link_rules.md](../common_link_rules.
 
 ## The catalogue
 
-[Read the comparison and case index](replication.md). The December shelf contains 34 complete Tier A studies,
-counting the English edition of the ʿUrwa volume, plus five related papers. Two of Juynboll's own studies were added
-without a complete file: his *Encyclopedia* on "Actions are judged by intentions" (`enc`), read in the publisher's
-preview, and his 1993 article on Nāfiʿ (`nafi`), read in the sentences that others quote from it. Each case groups all
-the readings of the same report. The original worked examples below retain their own definitions and denominators.
+[Read the comparison and case index](replication.md). The shelf contains 41 complete Tier A studies, counting the English
+edition of the ʿUrwa volume, plus six related papers and Juynboll's 1993 article on Nāfiʿ (`nafi`). That article was first
+encoded from the sentences others quote, and was redone from the article itself when it arrived. One study was added
+without a complete file, Juynboll's *Encyclopedia* on "Actions are judged by intentions" (`enc`), read in the publisher's
+preview. Each case groups all the readings of the same report. The original worked examples below retain their own
+definitions and denominators.
 
 Run `make case STUDY=catalogue` for the full set or `make case STUDY=wahid` for the entire shared alms case.
 Use the main checkout’s completed pipeline and identity outputs via `ITIBAR_OUT_DIR` and `ITIBAR_PARQUET_DIR`.
@@ -38,7 +39,7 @@ The catalogue caches the measurements in the worktree’s `out/cases/`. PDFs sta
 
 ## Waiting for full text
 
-These 26 of the 62 Tier A catalogue records have no complete file on the shelf and are not encoded. A partial Turkish translation
+These 19 of the 62 Tier A catalogue records have no complete file on the shelf and are not encoded. A partial Turkish translation
 is available for Mitter. The separate 2008 volume is represented by its English edition. Its chapters do
 not substitute for the earlier standalone studies. After a file arrives, check the report and pages, add
 and commit its encoding, then use the command below. A catalogue ID alone cannot run an unencoded study.
@@ -48,32 +49,27 @@ and commit its encoding, then use the command below. A catalogue ID alone cannot
 | `make case STUDY=p27` | Abdul Mufid, Dating Hadits Tentang Persaksian Melihat Hilal: Telaah atas Isnad Cum Matn Analysis Harald Motzki. Millati Journal of Islamic Studies and Humanities 2 (1), 85–104 (2017). | 1805 | Repository or journal record |
 | `make case STUDY=hijra` | Andreas Görke and Gregor Schoeler, Reconstructing the Earliest sīra Texts. The Hiǧra in the Corpus of ʿUrwa b. al-Zubayr. Der Islam 82 (2005), 209–220. | 215 | DOI / UConn |
 | `make case STUDY=hud` | Andreas Görke, The Historical Tradition about al-Ḥudaybiya. A Study of ʿUrwa b. al-Zubayr’s Account. In H. Motzki, ed., The Biography of Muhammad. The Issue of the Sources, Brill, 2000, 240–275. | 113 176 8340 | DOI / UConn |
-| `make case STUDY=p18` | Ayşe Mutlu Özgür, Using Isnād-cum-Matn Analysis to Verify the Authenticity of the Transmission Process of Single Strands. Comparative Islamic Studies (2026). | 557 639 | DOI / UConn |
 | `make case STUDY=p12` | Faisal Haitomi, Muhammad Syachrofi, APLIKASI TEORI ISNAD CUM MATN HARALD MOTZKI DALAM HADIS MISOGINIS PENCIPTAAN PEREMPUAN. Al-Bukhari Jurnal Ilmu Hadis 3 (1), 29–55 (2020). | 1106 | DOI / UConn |
 | `make case STUDY=women` | G.H.A. Juynboll, Some isnād-analytical methods illustrated on the basis of several woman-demeaning sayings from ḥadīth literature. Al-Qanṭara 10 (1989), 343–384. Repr. Studies on the Origins and Uses of Islamic Hadith, Variorum, 1996, VI. | Unlocated | DOI / UConn |
 | `make case STUDY=ifk` | Gregor Schoeler, The issue of authenticity. The tradition of the slander against ʿĀʾišah. In The Biography of Muhammad. Nature and Authenticity, Routledge, 2011, 96–132. | 203 | DOI / UConn |
 | `make case STUDY=iqra` | Gregor Schoeler, The text in the transmission process. Muḥammad’s first revelation (the iqraʾ narration). In The Biography of Muhammad. Nature and Authenticity, Routledge, 2011, 54–95. | 1752 784 | DOI / UConn |
-| `make case STUDY=radd` | Harald Motzki, Al-Radd ʿAlā l-Radd. Concerning the Method of Ḥadīth Analysis. In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth, Brill, 2010, 209–229. | 4150 | DOI / UConn |
 | `make case STUDY=murder` | Harald Motzki, The Murder of Ibn Abī l-Ḥuqayq. On the Origin and Reliability of Some Maghāzī-Reports. In H. Motzki, ed., The Biography of Muhammad. The Issue of the Sources, Brill, 2000, 170–239. | 1927 | DOI / UConn |
 | `make case STUDY=cat` | Harald Motzki, The Prophet and the Cat. On Dating Mālik’s Muwaṭṭaʾ and Legal Traditions. Jerusalem Studies in Arabic and Islam 22 (1998), 18–83. | 1285 | UConn search / ILL |
-| `make case STUDY=debt` | Harald Motzki, The Prophet and the Debtors. A Ḥadīth Analysis under Scrutiny. In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth, Brill, 2010, 125–208. German original Der Islam 77 (2000), 1–83, doi 10.1515/islm.2000.77.1.1. | 4150 | DOI / UConn |
-| `make case STUDY=whither` | Harald Motzki, Whither Ḥadīth Studies? In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth, Brill, 2010, 47–124. | 44 | DOI / UConn |
-| `make case STUDY=dives` | I-Wen Su, The Merits and Limits of Isnād-Cum-Matn Analysis in Dating Deep Dives. An Evaluation Based on Two Faḍāʾil Hadith. Comparative Islamic Studies (online 2026). | 728 419 | DOI / UConn |
 | `make case STUDY=p23` | I‐Wen Su, The Ten promised paradise: a study of the origin and formation of a sunni doctrine through isnād-cum-matn analysis. Journal of Islamic Studies 35.1 (2024), 1–45. | 419 | DOI / UConn |
-| `make case STUDY=raid` | Nicolet Boekhoff-van der Voort, The Raid of the Hudhayl. Ibn Shihāb al-Zuhrī’s Version of the Event. In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth, Brill, 2010, 305–383. | 1685 | DOI / UConn |
 | `make case STUDY=third` | Pavel Pavlovitch and David S. Powers, “A Bequest May Not Exceed One-Third”. An Isnād-cum-Matn Analysis and Beyond. In B. Sadeghi et al., eds., Islamic Cultures, Islamic Contexts, Brill, 2015, 133–172. | 303 | DOI / UConn |
 | `make case STUDY=kalala` | Pavel Pavlovitch, The Formation of the Islamic Understanding of Kalāla in the Second Century AH (718–816 CE). Brill, 2016. | 2444 9135 | DOI / UConn |
 | `make case STUDY=p4` | Rona Rasyidaturrabi’Ah, HADIS TENTANG NIKAH MUT‘AH(STUDI APLIKATIF ISNAD CUM MATN). UIN Sunan Kalijaga Yogyakarta, thesis (2016). | 194 | Repository or journal record |
 | `make case STUDY=peters` | Rudolph Peters, Murder in Khaybar. Some Thoughts on the Origins of the Qasāma Procedure in Islamic Law. ILS 9.2 (2002), 132–167. | 296 | DOI / UConn |
-| `make case STUDY=crime` | Sean W. Anthony, Crime and Punishment in Early Medina. The Origins of a Maghāzī-Tradition. In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth, Brill, 2010, 385–465. | 151 | DOI / UConn |
 | `make case STUDY=p39` | Sherina Wijayanti, Siska Sukmawati, Implementasi Teori Isnad Cum Matan dalam Hadis Seseorang yang Mempercepat Salat Karena Mendengar Tangisan Bayi. Islamic Insights Journal 6 (2) (2024). | 657 | Repository or journal record |
 | `make case STUDY=p3` | Ulfiya Nur Faiqoh, Telaah Hadis Perpecahan Umat (Aplikasi Metode Isnad Cum Matn). An-Nawa Jurnal Studi Islam 2 (1), 51–62 (2020). | 409 | DOI / UConn |
 | `make case STUDY=mitter` | Ulrike Mitter, “The Majority of the Dwellers of Hell-Fire Are Women”. A Short Analysis of a Much Discussed Ḥadīth. In N. Boekhoff-van der Voort et al., eds., The Transmission and Dynamics of the Textual Sources of Islam, Brill, 2011, 443–473. First part trans. Fatma Kızıl, Hadis Tetkikleri Dergisi 9.2 (2011), 99–116. | 492 360 | Open partial translation |
 | `make case STUDY=p5` | Wildan Syihabuddin, Skrghnm Alim, R.A.S Qur'aniyah, Ahmad Alamul Huda, Ahmad Ashimulloh, RECONSTRUCTING THE PROPHETIC CONCEPT OF JUSTICE: An Isnād-cum-Matn Analysis of the Hadith. Riwayah Jurnal Studi Hadis 12 (1), 175 ff. (2026). | 998 | DOI / UConn |
 | `make case STUDY=p26` | Yazeed Ghinan Abdullah, Yusuf Rahman, A Critical Study of Disparities in Charity Hadith: An Isnād-cum-Matn Analysis of Sahih al-Bukhari and Sahih Muslim. Profetika Jurnal Studi Islam 27 (03), 861–872 (2026). | 904 | DOI / UConn |
 
-Shoemaker’s critique (`shoe`, Tier C) also awaits a file. The 2012 reply and the later critiques cannot
-supply his own claim rows. The Mawarda excerpt contains only the abstract and contents.
+Five files arrived on 24 December 2026. They hold Juynboll's article on Nāfiʿ, Shoemaker's critique, Su's study of dives,
+Özgür's study of the night raid and the volume *Analysing Muslim Traditions*, with five studies of single hadith. All are
+encoded. Chapter 5 of that volume does not study one hadith and is left out. The Mawarda excerpt contains only the abstract
+and contents.
 
 ## Cross-level comparisons awaiting completion
 

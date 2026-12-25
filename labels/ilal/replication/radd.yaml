@@ -1,0 +1,47 @@
+study: radd
+kind: catalogue
+citation: Harald Motzki, “Al-Radd ʿAlā l-Radd. Concerning the Method of Ḥadīth Analysis.” In H. Motzki with N. Boekhoff-van
+  der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and Maghāzī Ḥadīth (Brill, 2010),
+  209–229.
+file: Motzki, H - Analysing Muslim Traditions.pdf
+hadith:
+  matn: The Prophet has the fraudulent debtor Surraq sold, and the creditors free him
+  search_ar:
+  - سرق|باعني منه
+corpus: The versions of the earlier article on the debtors (`debt`). No new version is added.
+depth: A reply to Schneider on method. It restates the reading of the common link as a collector, and the argument for
+  dating behind him (PDF pp. 227–245).
+bundle: false
+dives: true
+texts: true
+cases:
+- groups:
+  - 4150
+  match: The same report and boundary as `debt`.
+  patterns:
+  - سرق|باعني منه
+  claims:
+  - type: hub
+    page: 236
+    page_label: '219'
+    name: زيد بن أسلم
+    grade: CL
+    claim: Zayd b. Aslam is an earlier common link than Ibn Lahīʿa, so his camels are probably the original debt.
+  - type: independent
+    page: 244
+    page_label: '227'
+    name: ابن لهيعة
+    claim: Ibn Lahīʿa's version is the common link of the Egyptian tradition, one generation younger than Zayd's.
+  - type: context
+    page: 228
+    page_label: '211'
+    claim: Dating need not stop at the common link. In single cases it can be shown that he had his text from the man he names.
+  - type: context
+    page: 231
+    page_label: '214'
+    claim: The single line above a common link comes from the first collectors, who gave one chain for what they taught. Lines
+      that dive past the common link may be older routes found by later collectors, or may be invented.
+  slug: surraq
+  title: The debtor Surraq is sold and set free
+  examples:
+    4150: 75956

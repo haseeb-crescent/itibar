@@ -1,0 +1,155 @@
+study: shoe
+kind: catalogue
+citation: Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in
+  the Life of Muḥammad.” Der Islam 85 (2011), 257–344.
+file: "In Search of \x01Urwa’s Sı¯ra- Some Methodological Issues in the Quest for “Authenticity” in the Life of Muhammad.pdf"  # the name on the shelf holds a control character
+hadith:
+  matn: Five episodes of the Prophet's life that Schoeler, Görke and Motzki trace behind al-Zuhrī
+  search_ar:
+  - اول ما بد.*الوحي
+  - اهل الافك
+  - لم اعقل ابوي|اذن لي في الخروج
+  - خرج.*زمن الحديبيه.*(القصواء|سهيل بن عمرو|عروه بن مسعود)
+  - (?:ابي رافع|ابا رافع|ابن ابي الحقيق).*(?:يهود|قتل|حصن)
+corpus: Re-examines the chains and texts assembled by Schoeler, Görke and Motzki. He adds no survey of his own.
+depth: Asks of each episode whether the lines are dense enough by Juynboll's standard, and what a comparison of the texts
+  adds (PDF pp. 11–90).
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 1752
+  - 784
+  match: The beginning of revelation, in the same boundary as the other studies (PDF pp. 49–67).
+  patterns:
+  - اول ما بد.*الوحي
+  claims:
+  - type: hub
+    page: 50
+    page_label: '304'
+    name: ابن شهاب الزهري
+    claim: Enough paths lead back to al-Zuhrī to make him the likely source of a story of the first revelation.
+  - type: context
+    page: 53
+    page_label: 306–307
+    name: عروة بن الزبير
+    claim: To reach ʿUrwa, independent lines that pass round al-Zuhrī are needed. The only one of weight is a short report from
+      Hishām in Ibn Saʿd.
+  - type: context
+    page: 67
+    page_label: 320–321
+    name: عروة بن الزبير
+    claim: A simple account of lights and voices may go back to ʿUrwa. The story with "Recite" cannot be shown to.
+  slug: iqra
+  title: The beginning of revelation
+  examples:
+    1752: 7266
+    784: 355285
+- groups:
+  - 203
+  match: The slander against ʿĀʾisha, in the same boundary as the other studies (PDF pp. 67–72).
+  patterns:
+  - اهل الافك
+  claims:
+  - type: hub
+    page: 67
+    page_label: 321–322
+    name: ابن شهاب الزهري
+    claim: Al-Zuhrī made the long account out of several reports.
+  - type: branch
+    page: 68
+    page_label: '322'
+    name: هشام بن عروة
+    via: عروة بن الزبير
+    claim: Lines through Hishām support a core from ʿUrwa. This is the most successful of the cases, though the awkward content
+      proves as much without the chains.
+  slug: ifk
+  title: The slander against ʿĀʾisha
+  examples:
+    203: 608139
+- groups:
+  - 215
+  match: The emigration with Abū Bakr, in the same boundary as the other studies (PDF pp. 39–48).
+  patterns:
+  - لم اعقل ابوي|اذن لي في الخروج
+  claims:
+  - type: context
+    page: 39
+    page_label: '293'
+    name: ابن شهاب الزهري
+    claim: The lines from al-Zuhrī are in essence two single strands, ʿUqayl through al-Layth and Maʿmar through ʿAbd al-Razzāq.
+      The attribution to him is very tentative.
+  - type: context
+    page: 39
+    page_label: '293'
+    name: هشام بن عروة
+    via: عروة بن الزبير
+    claim: The line through Hishām is weak and thinly attested. Only a slim core might go back to ʿUrwa.
+  slug: hijra
+  title: ʿĀʾisha on the emigration to Medina
+  examples:
+    215: 355593
+- groups:
+  - 113
+  - 176
+  - 8340
+  match: The treaty of Ḥudaybiya, in the same boundary as the other studies (PDF pp. 72–77).
+  patterns:
+  - خرج.*زمن الحديبيه.*(القصواء|سهيل بن عمرو|عروه بن مسعود)
+  claims:
+  - type: hub
+    page: 75
+    page_label: '329'
+    name: ابن شهاب الزهري
+    claim: Al-Zuhrī is well established, by two clear partial common links.
+  - type: partial
+    page: 75
+    page_label: '329'
+    name: محمد بن إسحاق
+    via: ابن شهاب الزهري
+    grade: PCL
+    claim: Ibn Isḥāq is a partial common link of al-Zuhrī's.
+  - type: partial
+    page: 75
+    page_label: '329'
+    name: معمر بن راشد
+    via: ابن شهاب الزهري
+    grade: PCL
+    claim: Maʿmar is a partial common link of al-Zuhrī's.
+  - type: context
+    page: 73
+    page_label: '327'
+    name: هشام بن عروة
+    via: عروة بن الزبير
+    claim: The version through Hishām stands in two early books only. There are not enough lines to reach ʿUrwa.
+  slug: hud
+  title: The expedition and negotiations at Ḥudaybiya
+  examples:
+    113: 168279
+    176: 20360
+    8340: 129734
+- groups:
+  - 1927
+  match: The killing of Ibn Abī l-Ḥuqayq, in the same boundary as the other studies (PDF pp. 77–85).
+  patterns:
+  - (?:ابي رافع|ابا رافع|ابن ابي الحقيق).*(?:يهود|قتل|حصن)
+  claims:
+  - type: partial
+    page: 78
+    page_label: 332–333
+    name: ابن شهاب الزهري
+    claim: Al-Zuhrī very likely circulated his version, and probably composed it. Nothing earlier can be shown.
+  - type: context
+    page: 79
+    page_label: 333–334
+    name: أبو إسحاق السبيعي
+    claim: Four books carry the version of an unspecified Abū Isḥāq. Following Juynboll he sets it aside as dubious.
+  - type: context
+    page: 80
+    page_label: 334–335
+    claim: The two versions from ʿAbd Allāh b. Unays are separate accounts and share no common link.
+  slug: murder
+  title: The mission against Abū Rāfiʿ, Ibn Abī l-Ḥuqayq
+  examples:
+    1927: 137048
