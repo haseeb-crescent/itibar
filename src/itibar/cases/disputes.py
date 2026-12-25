@@ -548,7 +548,8 @@ def dispute_tables(d: dict) -> dict[str, str]:
 def odds() -> dict:
     """The answer key's table (reports/answer_key/odds.csv), one entry per row, under names a template can use."""
     d = pd.read_csv(paths.REPORTS_DIR / "answer_key" / "odds.csv")
-    return {r.id.replace(".", "_").replace("+", "plus").replace("-", "_"): {"rate": r.rate, "against": r.against, "ratio": r.ratio}
+    return {r.id.replace(".", "_").replace("+", "plus").replace("-", "_"): {"rate": r.rate, "against": r.against, "ratio": r.ratio,
+                                                                           "half_a": r.half_a, "half_b": r.half_b}
             for r in d.itertuples()}
 
 
