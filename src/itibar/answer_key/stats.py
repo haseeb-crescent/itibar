@@ -15,8 +15,9 @@ def weights(codes: np.ndarray, n: int, draws: int, seed: int = 1) -> np.ndarray:
     return rng.multinomial(n, np.full(n, 1 / n), size=draws).astype(np.float64)
 
 
-def rate(x: pd.DataFrame, col: str = "checks", by: str = "saying", draws: int = DRAWS) -> dict:
-    """The mean of a yes/no (or any) column with a 95% interval that resamples sayings."""
+def rate(x: pd.DataFrame, col: str = "checks", by: str = "saying", draws: int = DRAWS, edge: bool = False) -> dict:
+    """The mean of a yes/no (or any) column with a 95% interval that resamples sayings. Where the answer is always the
+    same, resampling gives no range at all; with `edge` the exact bound for that many sayings is used there."""
     if not len(x):
         return {"n": 0, "sayings": 0, "rate": None, "low": None, "high": None}
     g = x.groupby(by)[col].agg(["sum", "count"]).to_numpy(float)
@@ -24,6 +25,9 @@ def rate(x: pd.DataFrame, col: str = "checks", by: str = "saying", draws: int = 
     out = {"n": int(len(x)), "sayings": int(len(g)), "rate": round(float(m), 4)}
     if len(g) < 5:
         return {**out, "low": None, "high": None}
+    if edge and m in (0, 1):
+        far = 1 - 0.025 ** (1 / len(g))
+        return {**out, "low": 0.0 if m == 0 else round(1 - far, 4), "high": 1.0 if m == 1 else round(far, 4)}
     W = weights(g, len(g), draws)
     r = (W @ g[:, 0]) / np.maximum(W @ g[:, 1], 1e-9)
     return {**out, "low": round(float(np.quantile(r, .025)), 4), "high": round(float(np.quantile(r, .975)), 4)}

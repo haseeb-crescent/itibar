@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 
+import numpy as np
 import pandas as pd
 
 from itibar import paths
@@ -74,6 +75,31 @@ def matched_baseline(d: pd.DataFrame, b: pd.DataFrame) -> dict:
     num, den = sum(a for a, _ in out.values()), sum(c for _, c in out.values())
     return {"pooled": round(num / den, 4) if den else None,
             **{k: round(a / c, 4) if c else None for k, (a, c) in out.items()}}
+
+
+def above_matched(d: pd.DataFrame, b: pd.DataFrame, draws: int = 1000) -> dict:
+    """The citations' rate less that matched baseline, with an interval that resamples the sayings of both together."""
+    say = pd.Index(sorted(set(d["saying"]) | set(b["saying"])))
+    cells = pd.MultiIndex.from_frame(pd.concat([x[["author", "teacher"]] for x in (d, b)]).drop_duplicates())
+
+    def table(x):
+        g = x.groupby(["author", "teacher", "saying"])["checks"].agg(["sum", "count"]).reset_index()
+        return cells.get_indexer(pd.MultiIndex.from_frame(g[["author", "teacher"]])), say.get_indexer(g["saying"]), \
+            g["sum"].to_numpy(float), g["count"].to_numpy(float)
+    (c, s, k, n), (cb, sb, kb, nb) = table(d), table(b)
+
+    def gap(w):
+        N, M = np.bincount(c, n * w[s], len(cells)), np.bincount(cb, nb * w[sb], len(cells))
+        both = (N > 0) & (M > 0)
+        rate = np.bincount(cb, kb * w[sb], len(cells))[both] / M[both]
+        return (k * w[s]).sum() / N.sum() - (N[both] * rate).sum() / N[both].sum() if both.any() else np.nan
+    rng = np.random.default_rng(8)
+    r = [gap(rng.multinomial(len(say), np.full(len(say), 1 / len(say))).astype(float)) for _ in range(draws)]
+    v = gap(np.ones(len(say)))
+    if np.isnan(v):
+        return {"value": None, "low": None, "high": None}
+    return {"value": round(float(v), 4), "low": round(float(np.nanquantile(r, .025)), 4),
+            "high": round(float(np.nanquantile(r, .975)), 4)}
 
 
 def reasons(w: World, d: pd.DataFrame, fixture: bool = False) -> pd.DataFrame:
@@ -188,6 +214,7 @@ def results(w: World, d: pd.DataFrame, b: pd.DataFrame, why: pd.DataFrame) -> di
     out["fellow_pupils"] = {"authors": fp, "pooled": T.rate(b), "matched": matched_baseline(whole, b),
                             "matched_without_transmitters": matched_baseline(free, b)}
     out["above_fellow_pupils"] = T.difference(free, b)
+    out["above_matched_fellow_pupils"] = above_matched(free, b)
     for col, lv in (("band", (*BANDS, "none")), ("students", ("0", *STUDENTS)), ("age", COLS["age"]),
                     ("place", COLS["place"]), ("place_first_split", COLS["place"]),
                     ("place_his_books", COLS["place"]), ("place_first_split_his_books", COLS["place"])):
