@@ -1434,6 +1434,36 @@ A case states what each method concludes and why they part. It gives no verdict 
     hadiths.
   - The studies still waiting for their PDFs are listed in the cases README.
 
+## The answer key: later chains against surviving books
+
+`src/itibar/answer_key/`, `config/answer_key.yaml`, [reports/answer_key.md](../reports/answer_key.md), D273–D275. Predictions:
+[reports/answer_key_predictions.md](../reports/answer_key_predictions.md), committed before anything past the pilot.
+
+- **Unit.** A chain's saying is its smallest C cluster id in `out/network_units/chains.parquet`. Sayings are split into halves A
+  and B by a keyed blake2b hash of the id. Definitions were settled on A; B was run once with the code frozen (9555088).
+- **Citation.** A chain in another compiler's book, dated after the author's earliest, that passes through him with a teacher
+  above. *Direct*: nobody between him and the later compiler has a dated book of his own. *Without transmitters*: no man listed
+  under `transmitters` in the config stands below him.
+- **Checks out** (`checks`): his dated books hold the saying, in a chain of his own, from the same teacher. Looser figures:
+  `saying_held` (any teacher), `theme_checks` (same theme, same teacher).
+- **Baseline.** Later chains that miss the author and pass through a man who died within 25 years of him and heard from one of
+  his teachers, tested against the author's book. The matched rate weights each teacher by his share of the author's own citations.
+- **Held fixed.** A logistic model on categories (author, students, weakest man, place of the common link, age of the later
+  book). An effect is the average change in points when every citation is moved from one level to another. Intervals resample sayings.
+- **Common link for a citation** is computed with the author's own books left out.
+- **Wording.** Likeness is Dice on the words of `tok_cmp` (frame and quoted segments, at least four words). A rebuilt text is a
+  vote over versions, one vote per student. *Same book*: two later versions that both came down through the author's transmitters.
+  *Separate*: the surviving books of two fellow pupils from one teacher.
+- **Dating.** Books up to 180, 211 or 241 AH are hidden. Each rule runs on the later books (Juynboll's set, or all). The earliest
+  man it names is *right* if he died no later than the author of the earliest hidden book with that saying from that companion.
+- **Borrowing.** The D220 measure, with copies of the hub's own book kept (D274). Known borrowings are versions that came through
+  the hub, with the hub cut out of the chain. The innocent are fellow pupils' own books.
+- **Scoring.** `score.py`: met, not met or unclear, on half B only.
+- **For the case studies:** `reports/answer_key/odds.csv`, one row per rule and condition. `rate` is how often `meaning` holds,
+  `against` the same in the comparison named, `ratio` how many times likelier the sign is where the claim is true.
+
+`make answer-key` takes about 7 minutes with two workers. `make ci-answer-key` runs it on the fixture.
+
 ## Outputs
 
 | file | content |
@@ -1487,6 +1517,8 @@ A case states what each method concludes and why they part. It gives no verdict 
 | `lists/q7.yaml`, `lists/source/q7_attributions.jsonl`, `q7_sources.md` | Q7's two lists from the sources, every attribution with its quote and page |
 | `tests/gold/network_routes.csv` | the first-written year and join class of every route pinned by the network gold cases |
 | `lists/source/critics_definitions.jsonl` | the classical definitions the claims are scored against, from Shamela with page and URL, checked byte for byte |
+| `out/answer_key/{A,B,both}/` | the answer key by half and combined: `citations`, `fellow_pupils`, `failures`, `rebuilt`, the wording pairs, `dating`, `borrowing` (Parquet), and each question's results (JSON) |
+| `reports/answer_key.md`, `reports/answer_key/odds.csv`, `results.json` | the report; one row per rule and condition, with how often it is right; every figure behind the page (D273–D275) |
 | `figures/` | fig1 (κ by threshold), fig2 (width by Taqrib layer 1–12), fig3 (list bins), fig4 (common-link death years), fig5 (chapter census), fig6 (the residue by layer, primary tag and direction), fig7 (the critics: tafarrud holds/fails per critic by the breaking route's book date; al-Tirmidhī's verdict classes by κ), fig8 (κ growth by threshold), fig9 (join classes by period), fig10 (oral-only common links: death years by class, law against the rest, and the book boundary), fig11 (dives against through routes, and by book), fig12 (ratings against solitude, tadlīs tiers against «عن»), fig13 (early books against random recording order), fig14–17 (3b: the node test, depth, worlds, fidelity), fig18–21 (3b round 2: the chain-blind check, the node test in both rounds, Q7, the slot map), each with a CSV |
 
 ## Gates and gold set

@@ -76,11 +76,12 @@ def matched_baseline(d: pd.DataFrame, b: pd.DataFrame) -> dict:
             **{k: round(a / c, 4) if c else None for k, (a, c) in out.items()}}
 
 
-def reasons(w: World, d: pd.DataFrame) -> pd.DataFrame:
+def reasons(w: World, d: pd.DataFrame, fixture: bool = False) -> pd.DataFrame:
     """Why a citation may fail: the first of these that holds, read on every citation so that failures can be set
     against citations that check out. `critic` and `oddity_book` are flags of their own too."""
-    rej = pd.read_parquet(paths.OUT_DIR / "network_units" / "critic_rejections.parquet", columns=["sanad_id"])
-    rejected = frozenset(int(x) for x in rej["sanad_id"])
+    # the CI fixture's network has no critics' list; anywhere else a missing list is an error
+    rejected = frozenset() if fixture else frozenset(int(x) for x in pd.read_parquet(
+        paths.OUT_DIR / "network_units" / "critic_rejections.parquet", columns=["sanad_id"])["sanad_id"])
     odd = frozenset(int(b) for b in cfg()["oddity_lists"])
     other = {a: w_other(w, rid, cfg()["other_recensions"].get(a, ())) for a, rid in authors("whole").items()}
     crit = [s in rejected for s in d["sanad_id"]]
@@ -108,6 +109,13 @@ def w_other(w: World, author: int, books) -> dict[str, set[int]]:
             if b in books and author in v and v.index(author) + 1 < len(v):
                 out[w.saying[s]].add(v[v.index(author) + 1])
     return out
+
+
+def per_book(d: pd.DataFrame, author: str, books) -> dict:
+    """Of the different sayings a later book tells straight from the author, how many his books have."""
+    x = d[d["author"].eq(author) & d["direct"] & d["book_id"].isin([int(b) for b in books])]
+    g = x.groupby(["book_id", "saying"])[["checks", "saying_held", "theme_held"]].max().reset_index()
+    return {str(b): {c: T.rate(y, c) for c in ("checks", "saying_held", "theme_held")} for b, y in g.groupby("book_id")}
 
 
 # ---------------------------------------------------------------- the well-worn chain

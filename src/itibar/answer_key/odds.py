@@ -1,8 +1,10 @@
 """The odds table: for each rule scholars use on single hadith, how often it is right, and under what conditions.
 
-One row per rule and condition. `rate` is the share of cases where the rule's sign and the truth agree as `meaning`
-says; `against` is the same share where the opposite is known to be true, or the chance level; `ratio` is how many
-times likelier the sign is in the first than in the second. Both halves are printed beside the whole."""
+One row per rule and condition. `rate` is how often `meaning` holds; `against` is how often it holds in the comparison
+that `against_meaning` names. `ratio` is what a single case needs: how many times likelier the sign is where the claim is
+true than where it is not. For the rows with a comparison it is rate over against. For a citation's own signs it is the
+sign's share among citations that check out over its share among those that do not. Both halves are printed beside the
+whole."""
 
 from __future__ import annotations
 
@@ -22,46 +24,57 @@ def rows(r: dict[str, dict]) -> list[dict]:
     """`r`: {"A"|"B"|"both": {"citations": ..., "words": ..., ...}}."""
     out = []
 
-    def add(pid, question, rule, condition, meaning, f, g=None, against_meaning=""):
+    def add(pid, question, rule, condition, meaning, f, g=None, against_meaning="", sign=False):
         x, y = f(r["both"]), g(r["both"]) if g else None
         if x is None or not x.get("n"):
             return
         ratio = round(x["rate"] / y["rate"], 2) if y and y.get("rate") else None
+        if sign and 0 < x["rate"] < 1:
+            p = r["both"]["citations"]["pooled"]["rate"]
+            ratio = round(x["rate"] / (1 - x["rate"]) * (1 - p) / p, 2)
         out.append({"id": pid, "question": question, "rule": rule, "condition": condition, "meaning": meaning,
                     "n": x["n"], "sayings": x.get("sayings"), "rate": x["rate"], "low": x["low"], "high": x["high"],
                     "half_a": f(r["A"]).get("rate"), "half_b": f(r["B"]).get("rate"),
                     "against": y and y.get("rate"), "against_low": y and y.get("low"), "against_high": y and y.get("high"),
                     "against_meaning": against_meaning if y else "", "ratio": ratio})
-    ok, fp = "the author's book has the saying from the same teacher", "a fellow pupil's chain, against the same book"
-    pupils = lambda x: x["citations"]["fellow_pupils"]["pooled"]  # noqa: E731
+    ok, fp = "the author's book has the saying from the same teacher", "chains of fellow pupils of the same teachers"
+
+    def pupils(x, which="matched"):
+        return {"rate": x["citations"]["fellow_pupils"][which]["pooled"], "low": None, "high": None}
     cite = "a later chain can be trusted when it names an earlier author"
     add("cite.all", 1, cite, "all", ok, lambda x: x["citations"]["pooled"], pupils, fp)
     add("cite.theme", 1, cite, "same theme and teacher is enough", "the book has the theme from the same teacher",
         lambda x: x["citations"]["theme_same_teacher"])
     add("cite.no_transmitters", 1, cite, "not through a man who handed down the book", ok,
-        lambda x: x["citations"]["without_transmitters"], pupils, fp)
+        lambda x: x["citations"]["without_transmitters"], lambda x: pupils(x, "matched_without_transmitters"), fp)
     for k, v in BANDS.items():
         add(f"cite.band.{k}", 1, "a chain is as good as its weakest man", v, ok,
-            lambda x, k=k: x["citations"]["by"]["band"][k], pupils, fp)
+            lambda x, k=k: x["citations"]["by"]["band"][k], sign=True)
     for k in ("1", "2", "3+"):
         add(f"cite.students.{k}", 1, "a saying told by several students is safer than a lone report",
-            f"{k} student{'s' if k != '1' else ''} of the author have it", ok,
-            lambda x, k=k: x["citations"]["by"]["students"][k], pupils, fp)
+            f"{k} student{'s' if k != '1' else ''} of the author {'have' if k != '1' else 'has'} it", ok,
+            lambda x, k=k: x["citations"]["by"]["students"][k], sign=True)
         for b, v in BANDS.items():
             add(f"cite.students.{k}.{b}", 1, "several students make up for a weak chain",
                 f"{k} student{'s' if k != '1' else ''}; {v}", ok,
-                lambda x, k=k, b=b: x["citations"]["by_students_and_band"][f"{k}|{b}"])
+                lambda x, k=k, b=b: x["citations"]["by_students_and_band"][f"{k}|{b}"], sign=True)
     for k in ("through", "around"):
         add(f"cite.common_link.{k}", 1, "a chain that goes around the common link was made up later",
-            f"{k} Juynboll's common link", ok, lambda x, k=k: x["citations"]["by"]["place"][k], pupils, fp)
+            f"{k} Juynboll's common link", ok, lambda x, k=k: x["citations"]["by"]["place"][k], sign=True)
         add(f"cite.first_split.{k}", 1, "a chain that goes around the common link was made up later",
-            f"{k} our first split", ok, lambda x, k=k: x["citations"]["by"]["place_first_split"][k], pupils, fp)
+            f"{k} our first split", ok, lambda x, k=k: x["citations"]["by"]["place_first_split"][k], sign=True)
     for k in ("to 261", "262-360", "after 360"):
         add(f"cite.age.{k.replace(' ', '_')}", 1, "chains in later books are less to be trusted", f"later book, {k} AH", ok,
-            lambda x, k=k: x["citations"]["by"]["age"][k], pupils, fp)
+            lambda x, k=k: x["citations"]["by"]["age"][k], sign=True)
     for k, v in (("checks_if_rejected", "a critic rejected this chain"), ("checks_if_not", "no critic is known to have")):
         add(f"cite.critic.{k}", 1, "a chain a critic rejected is not from the man it names", v, ok,
-            lambda x, k=k: x["citations"]["failures"][k])
+            lambda x, k=k: x["citations"]["failures"][k], sign=True)
+    alone = "a report that only one student tells from an author is his"
+    for who, name in (("malik", "Mālik"), ("the_other_seven", "the other seven authors")):
+        for k, v in (("all", ""), ("trusted_only", "; only trusted men between"),
+                     ("weak_or_abandoned", "; a weak or abandoned man between")):
+            add(f"lone.{who}.{k}", 1, alone, name + v + "; by saying", "the author's book has the saying from the same teacher",
+                lambda x, who=who, k=k: x["citations"]["lone_sayings"][who][k])
     famous = lambda x: x["citations"]["well_worn"]["without_oddity_books"]["top_by_band_fail"]  # noqa: E731
     checked = lambda x: x["citations"]["well_worn"]["where_it_checks_out"]  # noqa: E731
     for k in ("trusted", "weak", "abandoned"):
@@ -89,8 +102,7 @@ def rows(r: dict[str, dict]) -> list[dict]:
             d = lambda x, key=key: x["dating"]["180"][key]  # noqa: E731
             base = f"dating.{rule}.{books}"
             add(f"{base}.silent", 3, name, BOOKS[books], "names nobody for a saying already in a book of 180 AH",
-                lambda x, d=d: d(x)["silent"], (lambda x, rule=rule: x["dating"]["silence_as_evidence"][rule]["in_none"])
-                if books == "juynboll_sources" else None, "names nobody for a saying in no book up to 180 AH")
+                lambda x, d=d: d(x)["silent"])
             add(f"{base}.right", 3, name, BOOKS[books] + "; where it names a man",
                 "he died no later than the author of a book that has the saying", lambda x, d=d: d(x)["right_where_named"])
             add(f"{base}.right_below", 3, name, BOOKS[books] + "; where it names a man below the companion",
@@ -100,6 +112,17 @@ def rows(r: dict[str, dict]) -> list[dict]:
                 add(f"{base}.silent.{size}", 3, name, f"{BOOKS[books]}; {size} chain{'s' if size != '1' else ''}",
                     "names nobody for a saying already in a book of 180 AH",
                     lambda x, d=d, size=size: d(x)["by_chains"].get(size, {}).get("silent", {}))
+    for rule, name in RULES.items():
+        s = lambda x, rule=rule: x["dating"]["silence_as_evidence"][rule]  # noqa: E731
+        add(f"silence.{rule}", 3, "where the rule names nobody, the saying is late", f"{name}, from his books",
+            "names nobody for a saying in no book up to 180 AH", lambda x, s=s: s(x)["in_none"],
+            lambda x, s=s: s(x)["in_an_early_book"], "names nobody for a saying already in a book of 180 AH")
+        for size in ("3-4", "5-9", "10-19", "20+"):
+            add(f"silence.{rule}.{size}", 3, "where the rule names nobody, the saying is late",
+                f"{name}, from his books; {size} chains", "names nobody for a saying in no book up to 180 AH",
+                lambda x, s=s, size=size: s(x)["by_chains"][size]["in_none"],
+                lambda x, s=s, size=size: s(x)["by_chains"][size]["in_an_early_book"],
+                "names nobody for a saying already in a book of 180 AH")
     add("borrow.flag", 4, "a version that reads like another man's was taken from him", "all",
         "the measure flags a version that did come through him", lambda x: x["borrowing"]["flagged"]["real_borrowings"],
         lambda x: x["borrowing"]["flagged"]["fellow_pupils"], "it flags a fellow pupil's own book")

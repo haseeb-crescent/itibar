@@ -25,7 +25,7 @@ def write(half: str, name: str, r: dict) -> None:
     (d / f"{name}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1, sort_keys=False) + "\n", encoding="utf-8")
 
 
-def run(half: str, only=PARTS, workers: int = 2) -> None:
+def run(half: str, only=PARTS, workers: int = 2, fixture: bool = False) -> None:
     t = time.time()
 
     def say(x):
@@ -38,7 +38,7 @@ def run(half: str, only=PARTS, workers: int = 2) -> None:
     say("loaded")
     if "cite" in only:
         d = citations.table(w, chains, dating.his_books())
-        b, why = citations.baseline(w), citations.reasons(w, d)
+        b, why = citations.baseline(w), citations.reasons(w, d, fixture)
         save(half, "citations", d)
         save(half, "fellow_pupils", b)
         save(half, "failures", why)
@@ -74,6 +74,7 @@ def combine() -> None:
     w = base.world()
     d, b, why = both("citations"), both("fellow_pupils"), both("failures")
     write("both", "citations", citations.results(w, d, b, why))
+    write("both", "per_book", {a: citations.per_book(d, a, base.cfg()["six_books"]) for a in base.authors("whole")})
     write("both", "booklet", booklet.run(w, d, words.versions(w, base.authors("hammam")))[0])
     write("both", "words", words.results(both("rebuilt"), both("same_author_pairs"), both("fellow_pupil_pairs")))
     x = both("dating")
@@ -88,12 +89,13 @@ def main(argv=None) -> None:
     p.add_argument("--half", choices=("A", "B"), required=True)
     p.add_argument("--only", nargs="+", choices=PARTS, default=list(PARTS))
     p.add_argument("--workers", type=int, default=2)
+    p.add_argument("--fixture", action="store_true", help="the CI fixture: go without the critics' list")
     sub.add_parser("combine")
     q = sub.add_parser("report")
     q.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "run":
-        run(a.half, tuple(a.only), a.workers)
+        run(a.half, tuple(a.only), a.workers, a.fixture)
     elif a.cmd == "combine":
         combine()
     else:

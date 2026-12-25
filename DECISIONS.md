@@ -3660,3 +3660,20 @@ was run and are reported with it, but they are not scored.
   which would remove nearly every known borrowing. The hub is treated as a man whose book is lost, which is how the case
   studies meet him. Copies of other books stay out. The first run on half A missed this and had almost no known
   borrowings to score (647 against 15,245); no prediction was scored on it.
+
+**D275 · 2026-12-24.** Added to the answer key after half B was run. None of it changes a definition or a scored figure, and
+half B was not run again.
+
+- *A count by hand from outside.* Üzeyir Durmuş (2018) counted the reports of al-Bukhārī and Muslim from Mālik that no
+  printed *Muwaṭṭaʾ* has: 29 of 416 and 19 of 352. `citations.per_book` gives our rates for the same books, by saying. Ours
+  are 4 to 8 points lower, which is what "every rate is a floor" amounts to here.
+- *The fellow pupils' rate with each teacher at his weight among the author's own citations.* It was stored from the start,
+  but prediction 1a was scored on the plain rate, as written. The page shows the matched rate first, because the plain one
+  flatters the citations: 31% against 14%. With it the gap would be about 30 points, on the line that 1a had to pass.
+- *What a case study should read.* `odds.csv` has a `ratio` column: how many times likelier a sign is where the claim is true
+  than where it is not. For a citation's own signs it is the sign's share among citations that check out over its share among
+  those that do not. The signs overlap, so their ratios are not to be multiplied together.
+- *`--fixture`* lets the CI fixture go without the critics' rejections, which it does not have. Without the flag their absence
+  is an error.
+- *The committed page is generated.* `page.md` holds the words and `report.py` fills in the figures from
+  `reports/answer_key/results.json`. A test compares the two.
