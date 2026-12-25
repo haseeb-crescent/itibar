@@ -1,0 +1,15 @@
+# The answer key: later chains checked against surviving books (reports/answer_key.md; DECISIONS D273-).
+# The split and the authors are committed with the predictions, before anything past the pilot was computed.
+
+# Every saying goes to half A or half B by the parity of a keyed hash of its id (itibar.answer_key.base.half_of).
+# Definitions are settled on half A. Half B is run once.
+split: {seed: 20261224, prefix: "answer_key:"}
+
+# The eight authors whose books survive largely whole (narrator ids; his books are out/books.parquet `compiler_rawi`).
+authors:
+  whole: {malik: 6659, ismail_b_jafar: 1012, shafii: 6805, tayalisi: 3585, abd_al_razzaq: 4533, humaydi: 4698,
+          ibn_abi_shayba: 5049, ahmad: 488}
+  # Books that survive only in part. A low score measures the missing pages, so they are never pooled with the eight.
+  partial: {ibn_wahb: 5147, mamar: 7633, ishaq_b_rahawayh: 927, said_b_mansur: 3401, ibn_al_mubarak: 4716}
+  # Question 5, on its own.
+  hammam: {hammam: 8095}
