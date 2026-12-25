@@ -138,11 +138,11 @@ class Wording:
     """The wording of one saying, pupil by pupil. Each pupil counts once, and inside a pupil each of his students
     counts once, so a version repeated in many late books weighs no more than one in a single early book."""
 
-    def __init__(self, d: pd.DataFrame, vocab: dict[str, int]):
+    def __init__(self, d: pd.DataFrame, vocab: dict[str, int], centre: int | None = MALIK):
         self.vocab = vocab
         d = d[d.own & d.pupil.notna()].copy()
-        with_malik = set(d.version_id[d.pupil.eq(MALIK)])
-        joint = d.pupil.ne(MALIK) & d.version_id.isin(with_malik)     # one text given for Mālik and another together
+        with_him = set(d.version_id[d.pupil.eq(centre)])
+        joint = d.pupil.ne(centre) & d.version_id.isin(with_him)      # one text given for Mālik and another together
         d = d[~joint].drop_duplicates(["version_id", "pupil"])
         d["f"] = d.txt.map(readings)
         self.d = d
@@ -272,8 +272,9 @@ class Elsewhere:
         return len(by.get(man, set()) - set(groups)) >= OTHER_TRADITIONS
 
 
-def branching_pupils(T: Texts, corpus, d: pd.DataFrame, books: str, groups, elsewhere: Elsewhere) -> dict[int, dict]:
-    """Nāfiʿ's pupils on these books: how many students each has, and whether he counts under each reading.
+def branching_pupils(T: Texts, corpus, d: pd.DataFrame, books: str, groups, elsewhere: Elsewhere | None,
+                     top: int = NAFI) -> dict[int, dict]:
+    """Nāfiʿ's pupils (or those of `top`) on these books: how many students each has, and whether he counts under each reading.
     `two`: two students. `strict`: two students who have two themselves. `elsewhere`: two students who have two here or
     in at least three other traditions, which is the allowance Juynboll gives Mālik's pupils (1993, p. 236)."""
     chains = [T.chains[s] for s in d.sanad_id.unique()]
@@ -282,10 +283,10 @@ def branching_pupils(T: Texts, corpus, d: pd.DataFrame, books: str, groups, else
     g = NW.graph(int(d.group_id.iloc[0]), chains, corpus)
     st = students(g.B, g.on, g.sub)
     out = {}
-    for w in st.get(f"r{NAFI}", ()):
+    for w in sorted(st.get(f"r{top}", ())):
         mine = st.get(w, set())
         here = [x for x in mine if len(st.get(x, ())) >= 2]
-        known = [x for x in mine if x in here or elsewhere.solid(x, books, groups)]
+        known = [x for x in mine if x in here or (elsewhere and elsewhere.solid(x, books, groups))]
         out[rules.ident(w)] = {"students": len(mine), "two": len(mine) >= 2, "strict": len(here) >= 2,
                                "elsewhere": len(known) >= 2}
     return out
