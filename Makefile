@@ -17,7 +17,6 @@ CI_OUT  ?= .ci-out
 .PHONY: ilal ilal-fetch ilal-pending ilal-check ilal-import ilal-agree ilal-check-frozen ilal-held-out
 .PHONY: wording2 wording2-measure wording2-bench wording2-worlds wording2-dev wording2-report
 .PHONY: cases-borrow case cases
-.PHONY: answer-key ci-answer-key
 
 all: data conditional bundles text sayings saying-english stages source-template verdicts audit narrators lists chapters pools residue network network-variants network-report gold figures
 
@@ -147,6 +146,7 @@ common-link-rules:
 ## make answer-key: later chains checked against surviving books (D273) -> out/answer_key/, reports/answer_key/ and
 ##   reports/answer_key.md (~7 min). Reads books, chains, network_units, texts, units and the wording inputs; writes none
 ##   of them. ITIBAR_ANSWER_KEY_DIR sends its own output elsewhere. Half B was run once, on 2026-12-24.
+.PHONY: answer-key ci-answer-key
 ANSWER_KEY_WORKERS ?= 2
 answer-key:
 	$(PY) -m itibar.answer_key run --half A --workers $(ANSWER_KEY_WORKERS)
