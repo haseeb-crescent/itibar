@@ -120,6 +120,22 @@ def same_teacher(w: World) -> pd.DataFrame:
                         columns=["saying", "theme", "teacher", "by_saying", "by_theme"])
 
 
+def sources(w: World) -> pd.DataFrame:
+    """Whom al-Zuhrī names for each companion: one row per saying, companion and man, in Mālik's book (`malik`), in ʿAbd
+    al-Razzāq's without Mālik (`collector`) and in every book. Added after half B (D287). Reports that name no companion are
+    a group of their own, 0. Unnamed men and breaks are nobody's name."""
+    st = settings()
+    t, asked = st["teachers"]["zuhri"], st["asked"]
+    his, coll = w.author_index(asked).books, frozenset(st["collector_books"])
+    rows = set()
+    for pool, books, without in (("malik", his, ()), ("collector", coll, (asked,)), ("any_book", frozenset(w.book.values()), ())):
+        for s, (p, man) in told_by(w, t, books, without).items():
+            if man and man not in NOBODY and w.inside(w.saying[s]) and (pool != "malik" or p == asked):
+                last = w.rawis[s][-1]
+                rows.add((pool, w.saying[s], 0 if last in NOBODY else last, man))
+    return pd.DataFrame(sorted(rows), columns=["pool", "saying", "companion", "man"])
+
+
 # ---------------------------------------------------------------- the words
 
 def versions_from(w: World, V: dict[int, Version], teacher: int, books, without=(), single: bool = True) -> dict:
@@ -303,12 +319,12 @@ def by_report(w: World) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- results
 
-FRAMES = ("parallels", "same_teacher", "shared_words", "elsewhere", "leaning", "readings", "by_word", "by_report")
+FRAMES = ("parallels", "same_teacher", "sources", "shared_words", "elsewhere", "leaning", "readings", "by_word", "by_report")
 
 
 def frames(w: World, V: dict[int, Version], workers: int = 2, fixture: bool = False) -> dict[str, pd.DataFrame]:
-    return {"parallels": parallels(w), "same_teacher": same_teacher(w), "shared_words": wording(w, V),
-            "elsewhere": elsewhere(w), "leaning": leaning(w, V), "readings": readings(w, workers),
+    return {"parallels": parallels(w), "same_teacher": same_teacher(w), "sources": sources(w),
+            "shared_words": wording(w, V), "elsewhere": elsewhere(w), "leaning": leaning(w, V), "readings": readings(w, workers),
             "by_word": by_word(w, fixture), "by_report": by_report(w)}
 
 
@@ -343,17 +359,47 @@ def _overlap(d: pd.DataFrame, scopes) -> dict:
     return out
 
 
-def _informants(d: pd.DataFrame) -> dict:
-    """Where a student shares the saying: does he name the same man before the teacher? `by_chance`: how often two sayings
-    drawn at random from Mālik's would name the same man."""
+def by_companion(x: pd.DataFrame, s: pd.DataFrame, pool: str) -> pd.DataFrame:
+    """What would two men agree on who each made the report up? The companion nearly settles whom al-Zuhrī would be made to
+    quote. So `chance` is how often his other sayings from the same companion, in this pool, name a man that Mālik names
+    here. A saying is never set against itself, and one without another to compare has no chance figure. `open`: al-Zuhrī
+    has three or more men for that companion, and none of them in half of the sayings."""
+    mine, held = defaultdict(lambda: defaultdict(set)), defaultdict(lambda: defaultdict(set))
+    for p, q, c, man in s.itertuples(index=False):
+        if p == "malik":
+            mine[q][c].add(man)
+        if p == pool:
+            held[c][q].add(man)
+    wide = {}
+    for c, z in held.items():
+        n = Counter(m for men in z.values() for m in men)
+        wide[c] = len(n) >= 3 and max(n.values()) < len(z) / 2
+    chance = {}
+    for q in set(x["saying"]):
+        each = [np.mean([bool(men & z) for r, z in held[c].items() if r != q]) for c, men in mine[q].items()
+                if set(held.get(c, ())) - {q}]
+        chance[q] = float(np.mean(each)) if each else None
+    d = x.assign(chance=x["saying"].map(chance).astype(float))
+    d["open"] = [bool(mine[q]) and all(wide.get(c, False) for c in mine[q]) for q in d["saying"]]
+    d["companion_named"] = [0 not in mine[q] for q in d["saying"]]
+    d["above"] = d["same"] - d["chance"]
+    return d.dropna(subset=["chance"])
+
+
+def _informants(d: pd.DataFrame, s: pd.DataFrame) -> dict:
+    """Where a student shares the saying: does he name the same man before the teacher? And how often would he by chance,
+    given the companion (`by_companion`)?"""
     x = d[d["teacher"].eq("zuhri") & d["his"]]
     long = pd.concat([x[["saying", f"names_{k}"]].rename(columns={f"names_{k}": "same"}).assign(pupil=k)
                       for k in ("mamar", "ibn_jurayj")]).dropna(subset=["same"])
     long["same"] = long["same"].astype(bool)
-    n = Counter(m for ms in x["named"] for m in ms)
-    total = sum(n.values())
-    return {"all": rate(long, "same"), **{k: rate(y, "same") for k, y in long.groupby("pupil")},
-            "by_chance": round(sum((c / total) ** 2 for c in n.values()), 4) if total else None}
+    out = {"all": rate(long, "same"), **{k: rate(y, "same") for k, y in long.groupby("pupil")}, "by_companion": {}}
+    for pool in ("malik", "collector", "any_book"):
+        z = by_companion(long, s, pool)
+        out["by_companion"][pool] = {
+            k: {c: rate(y, c) for c in ("same", "chance", "above")}
+            for k, y in (("all", z), ("open", z[z["open"]]), ("open_and_named", z[z["open"] & z["companion_named"]]))}
+    return out
 
 
 def _distance(d: pd.DataFrame) -> dict:
@@ -370,7 +416,7 @@ def results(f: dict[str, pd.DataFrame], one: pd.DataFrame, sep: pd.DataFrame, cu
     z = settings()["teachers"]["zuhri"]
     s = s[s["teacher"].ne(z)]
     out["same_other_teacher"] = {"saying": rate(s, "by_saying"), "theme": rate(s, "by_theme")}
-    out["informant"] = _informants(p)
+    out["informant"] = _informants(p, f["sources"])
     x, near = f["shared_words"], one[one["kind"].eq("book")]
     close = sep[sep["gap"].le(int(cfg()["fellow_pupil_years"]))]
     with_malik = x[x["kind"].isin(["mamar", "ibn_jurayj"])]

@@ -21,6 +21,9 @@ students.
   author's book, so they may only be copies. Without those men it is 62%. As a
   comparison, take chains from other pupils of the same teachers and test them against the same books. They match
   31% of the time.
+- **Count sayings instead of chains, and 53% check out.** This is lower because a
+  famous saying has many chains, and famous sayings are the likeliest to be in the author's book. Both figures are right:
+  one is about chains, the other about how many of the different sayings we find.
 - **A report is safer when several students tell it.** This matters more than anything else we measured. With everything
   else held equal, a saying told by one student checks out 21 points less
   often than one told by three or more.
@@ -56,8 +59,11 @@ was put on them more than once.
   of Mecca. For the sayings Mālik has from other men it is 13%. For Nāfiʿ,
   counting all his other students in books finished by 211, it is 54% against
   3%.
-- **They name the same source behind him** 80% of the time. By chance it would be
-  7%. That speaks against each having made the report up alone.
+- **They usually name the same source behind him**: 80% of the
+  time. Part of that is to be expected. Most of what al-Zuhrī tells from the Prophet's wife ʿĀʾisha he has from one man, her
+  nephew ʿUrwa, so anyone making up such a chain would probably name ʿUrwa. Two *different* reports from one companion
+  already name the same source 43% of the time. So the students
+  agree about twice as often as that explains. It still speaks against each having made the report up alone.
 - **They do not read like copies.** In half of the shared sayings we can compare, at least
   50% of the words differ. Between two versions of one book it is
   14%.
@@ -120,6 +126,7 @@ third as common in chains that check out as in chains that do not.
 | rule | condition | what is counted | how often | compared with | times likelier |
 | --- | --- | --- | ---: | ---: | ---: |
 | A later chain can be trusted when it names an earlier author | all | the author's book has the saying from the same teacher | 69% (67–70) | 31%: chains of fellow pupils of the same teachers | 2.2 |
+|  | all; each saying counted once, not each chain | the author's book has the saying from the same teacher | 53% (53–54) |  |  |
 |  | not through a man who handed down the book | the author's book has the saying from the same teacher | 62% (60–63) | 31%: chains of fellow pupils of the same teachers | 2.0 |
 | A chain is as good as its weakest man | weakest man between: trusted | the author's book has the saying from the same teacher | 75% (74–76) |  | 1.4 |
 |  | weakest man between: weak or unknown | the author's book has the saying from the same teacher | 61% (59–64) |  | 0.72 |
@@ -191,6 +198,11 @@ The last three columns count sayings, not chains: of the sayings that this many 
 his book has. *Full marks* is explained just below. *Fellow pupils* gives each teacher the weight he has among the
 author's own citations. Without that weighting the figure for all eight is
 14%.
+
+**By saying, all eight together have 53% (53–54)**, not
+69%. That counts each of the 18,198 sayings told from them once,
+however many chains it has. Both figures are right, and they answer different questions: how often a chain checks out, and
+how many of the different sayings do. [Below](#what-would-full-marks-be) both are given for each author.
 
 **Look at al-Ḥumaydī.** Fellow pupils match his book nearly as often as his own citations do. About four in five of them
 are from one teacher, Sufyān b. ʿUyayna, whose sayings were widely known. For him the check says little. For Mālik,
@@ -587,12 +599,41 @@ added on half A.
 ### Was his name put on them more than once?
 
 A report from al-Zuhrī also says who told *him*. Two people who each invented a report, and did not know of each other,
-would have no reason to put the same man there. Yet where Maʿmar or Ibn Jurayj shares a saying with Mālik, he names the
-same man in 80% (72–88) of cases. Two of these sayings drawn at random would agree
-7% of the time.
+might still put the same man there, because the companion nearly settles it. From ʿĀʾisha, al-Zuhrī's source is usually
+ʿUrwa. From Abū Hurayra it is usually Ibn al-Musayyab or Abū Salama. So the fair question is whether the students agree more
+often than two *different* reports from the same companion do:
 
-So these reports were not, as a rule, made up separately. This does not tell teaching from copying: someone who copies a
-report copies the name as well.
+|  | comparisons | sayings | they name the same man | by chance |
+| --- | ---: | ---: | ---: | ---: |
+| every shared saying | 102 | 80 | 80% (72–88) | 43% (36–50) |
+| only companions for whom al-Zuhrī had several sources | 36 | 29 | 83% (72–94) | 19% (13–24) |
+
+*Each version by Maʿmar or Ibn Jurayj of a saying that Mālik has from al-Zuhrī is one comparison. Chance is how often
+another of al-Zuhrī's reports from the same companion, in any book, names the man that Mālik names. Reports that name no
+companion are treated as one group.*
+
+- **They agree about twice as often as the companion explains.** So these reports were not, as a rule, made up separately.
+- **The second row is the better evidence**, because there the name was hard to guess. For those companions al-Zuhrī had
+  three or more sources, and none of them gave him half of the reports. But it rests on only
+  29 sayings, and more than half of these name no companion.
+  Without those it is 87% against
+  26%, on
+  13 sayings.
+- **It matters little where chance is drawn from.** We used the hardest of three. From Mālik's own reports, the first row is
+  79% against
+  36% and the second
+  76% against
+  23%. From ʿAbd al-Razzāq's books they are
+  81% against
+  41%, and
+  74% against
+  24%. A few reports drop out there, because nothing else
+  comes from their companion.
+
+This comparison was added after half B had been run, so it is exploratory. The scored prediction (6c, below) does not use
+it: its line was fixed beforehand.
+
+None of this tells teaching from copying: someone who copies a report copies the name as well.
 
 ### Did they copy from each other?
 
@@ -664,8 +705,9 @@ His figure holds up, for the question he asked.
 
 ### What this shows, and what it does not
 
-For much of what Mālik has from al-Zuhrī and Nāfiʿ, the simplest account is that they taught it. The students agree far
-beyond luck, name the same source, do not read like copies, and mostly do not hang on one later collector.
+For much of what Mālik has from al-Zuhrī and Nāfiʿ, the simplest account is that they taught it. The students share these
+reports far more often than luck gives, and their versions do not read like copies. Al-Zuhrī's students usually name the same
+source behind him, and most of what they share does not hang on one later collector.
 
 - **What a skeptic can still hold.** A report could have been given al-Zuhrī's name early, before about 150, and then
   passed among his students, each telling it as his own. Motzki answered that the wordings would then be closer. They
@@ -822,9 +864,10 @@ to measure how often the scholars' rules are right. A search can miss things, so
 - **After the pilot.** Four things were added on half A, before half B was run, and are exploratory: the well-worn chain
   by rating, silence by number of chains, students counted without the transmitters, and keeping copies of the author's
   book in the borrowing test. The hand count was found after half B. In section 8, the counts without ʿAbd al-Razzāq,
-  the search by rare words and the allowance for shortened texts were added on half A. Two figures were added after half
-  B, from tables already stored: the matched row under 1a, and the count of roads around ʿAbd al-Razzāq.
-  [DECISIONS.md](../DECISIONS.md) D273 to D275 and D284 to D286 have the details.
+  the search by rare words and the allowance for shortened texts were added on half A. Four figures were added after half
+  B: the matched row under 1a, the count of roads around ʿAbd al-Razzāq, the score by saying for all eight authors, and
+  the chance of naming the same source, companion by companion. The last needed one new table. The others come from tables
+  already stored. [DECISIONS.md](../DECISIONS.md) D273 to D275 and D284 to D287 have the details.
 
 ## Files
 

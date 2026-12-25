@@ -1446,7 +1446,7 @@ A case states what each method concludes and why they part. It gives no verdict 
 
 ## The answer key: later chains against surviving books
 
-`src/itibar/answer_key/`, `config/answer_key.yaml`, [reports/answer_key.md](../reports/answer_key.md), D273–D275. Predictions:
+`src/itibar/answer_key/`, `config/answer_key.yaml`, [reports/answer_key.md](../reports/answer_key.md), D273–D275, D287. Predictions:
 [reports/answer_key_predictions.md](../reports/answer_key_predictions.md), committed before anything past the pilot.
 
 - **Unit.** A chain's saying is its smallest C cluster id in `out/network_units/chains.parquet`. Sayings are split into halves A
@@ -1474,7 +1474,7 @@ A case states what each method concludes and why they part. It gives no verdict 
 
 ### Part 2: how far back it reaches
 
-`reach.py`, `marks.py` and `strands.py`, the `reach:` block of the config, D284–D286. Predictions:
+`reach.py`, `marks.py` and `strands.py`, the `reach:` block of the config, D284–D287. Predictions:
 [reports/answer_key_predictions_2.md](../reports/answer_key_predictions_2.md). The same halves; half B was run once with the code
 frozen (3f1f5cf).
 
@@ -1484,8 +1484,8 @@ frozen (3f1f5cf).
   him too. Maʿmar and Ibn Jurayj are read in ʿAbd al-Razzāq's books (61, 132, 247, and Maʿmar's *Jāmiʿ*, 63, inside 61). `any_pupil` and `two_pupils` use every
   book up to 211 AH. `other_early` and `other_books` drop ʿAbd al-Razzāq's books and every chain that names him.
 - **Baseline.** Mālik's sayings on themes he does not have from that teacher: how often do the same students have those from him?
-- **Informant.** Where a saying is shared, does the student name one of the men Mālik names before al-Zuhrī? Chance is the
-  probability that two of Mālik's sayings from al-Zuhrī, drawn at random, name the same man.
+- **Informant.** Where a saying is shared, does the student name one of the men Mālik names before al-Zuhrī? Chance is how
+  often another of al-Zuhrī's sayings from the same companion, in any book, names one of them (`reach.by_companion`, D287).
 - **Words.** Pairs of whole texts of one saying, from one companion, set beside part 1's two versions of one book and its fellow
   pupils' books. Each saying weighs one.
 - **ʿAbd al-Razzāq.** `elsewhere`: the saying also reaches us from the same man through somebody else. `leaning`: whose text of
@@ -1554,7 +1554,7 @@ frozen (3f1f5cf).
 | `tests/gold/network_routes.csv` | the first-written year and join class of every route pinned by the network gold cases |
 | `lists/source/critics_definitions.jsonl` | the classical definitions the claims are scored against, from Shamela with page and URL, checked byte for byte |
 | `out/answer_key/{A,B,both}/` | the answer key by half and combined: `citations`, `fellow_pupils`, `failures`, `rebuilt`, the wording pairs, `dating`, `borrowing`, `marks`, `strands`, `reach_*` (Parquet), and each question's results (JSON) |
-| `reports/answer_key.md`, `reports/answer_key/odds.csv`, `results.json` | the report; one row per rule and condition, with how often it is right; every figure behind the page (D273–D275, D284–D286) |
+| `reports/answer_key.md`, `reports/answer_key/odds.csv`, `results.json` | the report; one row per rule and condition, with how often it is right; every figure behind the page (D273–D275, D284–D287) |
 | `figures/` | fig1 (κ by threshold), fig2 (width by Taqrib layer 1–12), fig3 (list bins), fig4 (common-link death years), fig5 (chapter census), fig6 (the residue by layer, primary tag and direction), fig7 (the critics: tafarrud holds/fails per critic by the breaking route's book date; al-Tirmidhī's verdict classes by κ), fig8 (κ growth by threshold), fig9 (join classes by period), fig10 (oral-only common links: death years by class, law against the rest, and the book boundary), fig11 (dives against through routes, and by book), fig12 (ratings against solitude, tadlīs tiers against «عن»), fig13 (early books against random recording order), fig14–17 (3b: the node test, depth, worlds, fidelity), fig18–21 (3b round 2: the chain-blind check, the node test in both rounds, Q7, the slot map), each with a CSV |
 
 ## Gates and gold set

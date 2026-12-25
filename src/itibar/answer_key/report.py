@@ -197,6 +197,12 @@ def tables(r: dict) -> dict[str, str]:
     out["reach"] = table(["who else has it from him", "Mālik's sayings from him", "his other sayings",
                           "Mālik's themes from him", "his other themes"], rows)
 
+    x = r["both"]["reach"]["informant"]["by_companion"]["any_book"]
+    out["informant"] = table(["", "comparisons", "sayings", "they name the same man", "by chance"],
+                             [[label, x[k]["same"]["n"], x[k]["same"]["sayings"], share(x[k]["same"]), share(x[k]["chance"])]
+                              for k, label in (("all", "every shared saying"),
+                                               ("open", "only companions for whom al-Zuhrī had several sources"))])
+
     v, rows = b["by_hub_versions"], []
     for k, label in (("1-2", "1 or 2"), ("3-9", "3 to 9"), ("10+", "10 or more")):
         rows.append([label, share(v[k]["real_borrowings"], 1), share(v[k]["fellow_pupils"], 1)])
@@ -204,7 +210,7 @@ def tables(r: dict) -> dict[str, str]:
     out["borrowing"] = table(["other versions told from the man", "did come through him: flagged",
                               "fellow pupil's own book: flagged"], rows)
 
-    keep = ("cite.all", "cite.no_transmitters", "cite.band.trusted", "cite.band.weak", "cite.band.abandoned",
+    keep = ("cite.all", "cite.all_by_saying", "cite.no_transmitters", "cite.band.trusted", "cite.band.weak", "cite.band.abandoned",
             "cite.students.1", "cite.students.3+", "cite.students.1.abandoned", "cite.students.3+.abandoned",
             "lone.malik.all", "lone.malik.trusted_only", "lone.the_other_seven.all", "lone.the_other_seven.trusted_only",
             "cite.common_link.through", "cite.common_link.around", "cite.age.to_261", "cite.age.after_360",

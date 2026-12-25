@@ -3790,3 +3790,23 @@ stored tables were read.
   scoreboard which rows do not test them (1a, 1d, 2a, 2b) and which do (silence, 1e, 3b, 6a–6j, 7a–7c).
 - *Any road around ʿAbd al-Razzāq.* The share of the sayings that Mālik shares with Maʿmar or Ibn Jurayj that also come through
   another student of either man, or in a book up to 211 from another student of al-Zuhrī without him: 77% of 86.
+
+**D287 · 2026-12-25.** Two changes after a review of the pull request. Both came after half B was known. No scored figure and
+no stored table changed, and half B was not run again. One new table was added for each half, `reach_sources`.
+
+- *Chance for the same source, companion by companion.* The page set the 80% of 6c beside the chance that two sayings drawn at
+  random name the same man, 7%. That was too easy to beat, because the companion nearly settles whom al-Zuhrī would be made
+  to quote. Chance is now how often another of his reports from the same companion names the man Mālik names. A saying is
+  never set against itself, since that would always agree. Reports that name no companion form one group.
+- *Where chance is drawn from.* His reports in every book give 43%, ʿAbd al-Razzāq's books 41%, and Mālik's own 36%. The page
+  leads with the first. It is the hardest to beat and the only one that covers all 102 comparisons. It is somewhat too
+  hard: a saying with many chains can name several men there, which makes a match easier.
+- *Where the name was hard to guess.* For companions for whom al-Zuhrī had three or more sources and none in half of the
+  sayings, it is 83% against 19%, on 29 sayings. From the other two pools it is 74% against 24% and 76% against 23%.
+- *Against the review.* It counted by saying and had 84% against 37%, and 77% against 18% on 48 sayings. By saying we also get
+  84%. Its exact pool is not known to us, and none of the readings we tried gives its other figures exactly.
+- *What moves in `odds.csv`.* `reach.informant` goes from 12.1 to 1.9 times likelier. Three rows are added beside it. Half B
+  has 43 comparisons there and not the 44 of the scored row, because one has no other report to be set against.
+- *6c stays as scored.* Its line was fixed beforehand and does not use chance.
+- *The score by saying for all eight authors* is 53%, beside 69% by chain (`cite.all_by_saying`). A saying told from an author
+  with a teacher counts once, as in the full marks (D284).

@@ -198,7 +198,10 @@ def results(w: World, d: pd.DataFrame, b: pd.DataFrame, why: pd.DataFrame) -> di
     free = whole[~whole["by_transmitter"]]
     names = list(authors("whole"))
     cols = {**COLS, "author": names}
-    out: dict = {"pooled": T.rate(whole), "pooled_not_direct_too": T.rate(d[d["group"].eq("whole")]),
+    # each saying of an author counted once: a famous saying has many chains (added after half B, D287)
+    each = whole.groupby(["author", "saying", "teacher"])["checks"].max().reset_index()
+    out: dict = {"pooled": T.rate(whole), "pooled_by_saying": T.rate(each),
+                 "pooled_not_direct_too": T.rate(d[d["group"].eq("whole")]),
                  "without_transmitters": T.rate(free), "by_transmitters": T.rate(whole[whole["by_transmitter"]]),
                  "saying_from_any_teacher": T.rate(whole, "saying_held"), "theme_same_teacher": T.rate(whole, "theme_checks"),
                  "possible_links_only": T.rate(whole[~whole["impossible"]])}

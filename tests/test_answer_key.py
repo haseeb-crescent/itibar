@@ -146,6 +146,40 @@ def test_who_else_has_it_from_him(two_cities):
     assert (d.loc["c1", "names_mamar"], d.loc["c1", "names_ibn_jurayj"]) == (True, False)
 
 
+def test_chance_is_drawn_from_other_sayings_of_the_same_companion():
+    """c1: ʿĀʾisha's, two men there, ʿUrwa in one of the two other sayings. c4: the only one from its companion."""
+    aisha, anas, urwa, amra = 1, 2, 11, 12
+    s = pd.DataFrame([(pool, q, c, m) for pool in ("malik", "any_book") for q, c, m in (
+        ("c1", aisha, urwa), ("c2", aisha, urwa), ("c3", aisha, amra), ("c4", anas, anas))],
+        columns=["pool", "saying", "companion", "man"])
+    x = pd.DataFrame({"saying": ["c1", "c3", "c4"], "same": [True, True, True], "pupil": "mamar"})
+    d = reach.by_companion(x, s, "any_book").set_index("saying")
+    assert d["chance"].to_dict() == {"c1": 0.5, "c3": 0}                # c4 has nothing to be set against
+    assert not d["open"].any()                                          # two men, and one of them has most
+    more = pd.DataFrame([("any_book", f"d{m}", aisha, m) for m in (13, 14, 15)], columns=s.columns)
+    d = reach.by_companion(x, pd.concat([s, more]), "any_book").set_index("saying")
+    assert d.loc["c1", "chance"] == pytest.approx(0.2) and d["open"].all()
+
+
+def test_whom_al_zuhri_names_for_each_companion(two_cities):
+    d = reach.sources(two_cities)
+    assert set(d.loc[d["pool"].eq("malik"), ["saying", "man"]].itertuples(index=False, name=None)) == {("c1", SOURCE), ("c2", SOURCE)}
+    # not what ʿAbd al-Razzāq has through Mālik (chain 7)
+    assert set(d.loc[d["pool"].eq("collector"), ["saying", "man"]].itertuples(index=False, name=None)) == {
+        ("c1", SOURCE), ("c1", SECOND)}
+
+
+def test_the_page_sets_the_same_source_against_the_same_companion():
+    r = report.stored()["both"]["reach"]["informant"]
+    assert "by_chance" not in r
+    x = r["by_companion"]
+    assert x["any_book"]["all"]["same"] == r["all"]                     # every comparison has a chance figure
+    assert x["any_book"]["all"]["chance"]["rate"] == max(x[p]["all"]["chance"]["rate"] for p in x)     # the hardest
+    assert 1.7 < r["all"]["rate"] / x["any_book"]["all"]["chance"]["rate"] < 2.3                     # "about twice"
+    z = x["any_book"]
+    assert z["open_and_named"]["same"]["sayings"] < z["open"]["same"]["sayings"] / 2    # "more than half name no companion"
+
+
 def test_full_marks_hide_one_book_at_a_time(world, monkeypatch):
     monkeypatch.setattr(marks, "authors", lambda group: {"him": AUTHOR} if group == "whole" else {})
     assert marks.table(world).empty                        # one book: it cannot be done

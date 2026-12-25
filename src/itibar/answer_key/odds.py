@@ -45,6 +45,8 @@ def rows(r: dict[str, dict]) -> list[dict]:
         return {"rate": x["citations"]["fellow_pupils"][which]["pooled"], "low": None, "high": None}
     cite = "a later chain can be trusted when it names an earlier author"
     add("cite.all", 1, cite, "all", ok, lambda x: x["citations"]["pooled"], pupils, fp)
+    add("cite.all_by_saying", 1, cite, "all; each saying counted once, not each chain", ok,
+        lambda x: x["citations"]["pooled_by_saying"])
     add("cite.theme", 1, cite, "same theme and teacher is enough", "the book has the theme from the same teacher",
         lambda x: x["citations"]["theme_same_teacher"])
     add("cite.no_transmitters", 1, cite, "not through a man who handed down the book", ok,
@@ -156,9 +158,17 @@ def _part_2(r: dict, add) -> None:
                 add(f"reach.{t}.{scope}.{level}", 6, f"what Mālik tells from {name}, his other students have from him too",
                     WHERE[scope], f"a {level} Mālik has from {name} is there from him",
                     lambda r, x=x: x(r)["his"], lambda r, x=x: x(r)["baseline"], base)
-    add("reach.informant", 6, "students who share a report name the same source for it", "Maʿmar and Ibn Jurayj, with Mālik",
-        "they name the same man before al-Zuhrī", lambda r: r["reach"]["informant"]["all"],
-        lambda r: {"rate": r["reach"]["informant"]["by_chance"], "low": None, "high": None}, "two of the sayings drawn at random")
+    # two men who each made it up would often agree too, since the companion nearly settles the name (D287)
+    another = "another of al-Zuhrī's reports from the same companion, in "
+    two, several = "Maʿmar and Ibn Jurayj, with Mālik", "only companions for whom al-Zuhrī had three or more, none in half"
+    for pid, c, pool, k, where in (("", two, "any_book", "all", "any book"),
+                                   (".several_sources", f"{two}; {several}", "any_book", "open", "any book"),
+                                   (".chance_from_malik", two, "malik", "all", "Mālik's book"),
+                                   (".chance_from_abd_al_razzaq", two, "collector", "all", "ʿAbd al-Razzāq's books")):
+        x = lambda r, pool=pool, k=k: r["reach"]["informant"]["by_companion"][pool][k]  # noqa: E731
+        add(f"reach.informant{pid}", 6, "students who share a report name the same source for it", c,
+            "they name the same man before al-Zuhrī", lambda r, x=x: x(r)["same"], lambda r, x=x: x(r)["chance"],
+            another + where)
     alone = "ʿAbd al-Razzāq wrote the parallels himself"
     add("reach.elsewhere.saying", 6, alone, "sayings Mālik shares with Maʿmar or Ibn Jurayj",
         "the saying also reaches us from one of the two through somebody else", lambda r: r["reach"]["elsewhere"]["by_saying"])
