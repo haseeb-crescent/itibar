@@ -1,110 +1,172 @@
-# Juynboll on the alms at the end of Ramadan, the worked example of his article on Nāfiʿ. The article itself is not on
-# the shelf and no free copy was found (2026-12-17). Its claims are taken from the sentences H. Motzki quotes from it
-# (Analysing Muslim Traditions, Brill 2010, pp. 75-88), and from Juynboll's own later summary in his Encyclopedia
-# (2007, pp. 322-323, 435), read in the publisher's preview. `from` says which. No claim rests on Motzki's opinion of it.
-# `page` is the printed page of the article or, where `from` is Encyclopedia, of the Encyclopedia; itibar.cases.pages
-# skips the file because there is no PDF. Written before any common link was computed under his rule. The page
-# reports/cases/fitr.md (Akpınar and Wahid on the same report) was already published, with our rule's hub on it.
+# Juynboll on the alms at the end of Ramadan, the worked example of his article on Nāfiʿ. The article reached the shelf on
+# 24 December 2026, and the claims below are read from it. Until then this file rested on the sentences H. Motzki quotes
+# (Analysing Muslim Traditions, 2010, pp. 75-88) and on Juynboll's later Encyclopedia (2007, pp. 322-323, 435).
+# `page` is the page of the PDF and `page_label` the printed page (printed = PDF + 204). `blames` names the men he makes
+# responsible for a line. `verdict` in his own terms is kept in `grade`.
+#
+# What the second-hand version got wrong or left out:
+# - al-Layth's line. The article gives an either/or (pp. 229-230): al-Layth fixed the line to a tradition he had heard
+#   from Mālik, or Qutayba b. Saʿīd put it in his mouth. The old file had only the Encyclopedia's "copied Mālik".
+# - Mūsā b. ʿUqba's line. The article (pp. 234-235) blames no single man. "Zuhayr b. Muʿāwiya's dive" is the
+#   Encyclopedia's reading of 2007 and is now marked as such.
+# - Ibn Mahdī is a fourth pupil of Mālik with several lines of his own (p. 236). The old file named three.
+# - The allowance (p. 236): three more pupils of Mālik, single lines here, are drawn as solid because they are partial
+#   common links in many other bundles. The old file did not have it, though it decides the comparison.
+# - The lines of ʿUmar b. Nāfiʿ and Ibn Abī Rawwād, with the men he suspects (p. 235), were missing.
+# - His own test (pp. 227-228): two or more pupils besides Mālik, each with several pupils, would make Nāfiʿ the common
+#   link. He reports finding none in 1,088 chains with their texts.
+# - DECISIONS D266 quotes "one of the admitted limitations to the diagram". The article has "of the diagram" (p. 211).
 study: nafi
 kind: catalogue
 citation: G.H.A. Juynboll, Nāfiʿ, the mawlā of Ibn ʿUmar, and his position in Muslim ḥadīth literature. Der Islam 70.2
-  (1993), 207–244, as quoted by H. Motzki, Analysing Muslim Traditions (Brill, 2010), 75–88; with Juynboll's summary in
-  Encyclopedia of Canonical Ḥadīth (Brill, 2007), 322–323 and 435.
-file: null
-access: quotations, and publisher's preview
-pages: printed
+  (1993), 207–244.
+file: Nāfiʿ, the mawlā of Ibn ʿUmar, and his position in Muslim Ḥadīth Literature.pdf
 hadith:
   matn: The Prophet prescribed the end-of-Ramadan alms
   search_ar:
   - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
 corpus: The Six Books through al-Mizzī's Tuḥfa (vol. VI, no. 8321), Mālik's Muwaṭṭaʾ and Ibn Abī Shayba's Muṣannaf
-  (article, p. 229).
+  (PDF p. 25). He says that every line outside the canonical books was studied as well (PDF p. 32 n. 44).
 depth: Draws the whole bundle and one diagram for each disputed pupil of Nāfiʿ, and argues that the routes past Mālik are
-  dives onto his teacher (article, pp. 228–236).
+  dives onto his teacher (PDF pp. 25–32). The claim is then extended to the traditions of the appendix (PDF pp. 33, 38–40),
+  which are encoded in nafi_list.yaml.
 bundle: true
 dives: true
 texts: false
 cases:
 - groups:
   - 44
-  match: The example is the prescription of the alms with its measure, from Ibn ʿUmar through Nāfiʿ (Encyclopedia p. 322,
-    Tuḥfa no. 8321). The same boundary as the other studies of this report.
+  match: The example is the prescription of the alms with its measure, from Ibn ʿUmar through Nāfiʿ (PDF p. 25, Tuḥfa no.
+    8321). The same boundary as the other studies of this report.
   patterns:
   - (?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر.*?صاع
   claims:
   - type: hub
-    page: 322
-    page_label: Enc. 322
-    from: Encyclopedia
+    page: 33
+    page_label: '237'
     name: مالك بن أنس
     grade: CL
-    claim: Mālik, not his teacher Nāfiʿ, is the undeniable common link of this wording.
+    claim: Mālik, not his teacher Nāfiʿ, put this wording into circulation and is its common link.
   - type: context
-    page: 435
-    page_label: Enc. 435
-    from: Encyclopedia
+    page: 25
+    page_label: '229'
     name: نافع مولى ابن عمر
     grade: SCL
-    claim: Nāfiʿ is only a seeming common link, the target of many dives in bundles whose real common link is in the
-      first instance Mālik.
+    claim: Nāfiʿ is only a seeming common link. The lines that reach him past Mālik are read upwards, as later additions.
+  - type: context
+    page: 24
+    page_label: 227–228
+    name: نافع مولى ابن عمر
+    claim: If two or more of Nāfiʿ's pupils besides Mālik were believable partial common links, Nāfiʿ would be the common
+      link. He says that he found this in none of the 1,088 Nāfiʿ–Ibn ʿUmar chains and texts in al-Mizzī.
   - type: partial
-    page: 235
-    from: Motzki p. 86
+    page: 32
+    page_label: 235–236
     name: القعنبي
     via: مالك بن أنس
     grade: PCL
-    claim: Al-Qaʿnabī is a partial common link through two or three strands straight to the collectors.
+    claim: Al-Qaʿnabī is a partial common link of Mālik's through two or three lines of his own.
   - type: partial
-    page: 235
-    from: Motzki p. 86
+    page: 32
+    page_label: 235–236
     name: قتيبة بن سعيد
     via: مالك بن أنس
     grade: PCL
-    claim: Qutayba is a partial common link through two or three strands straight to the collectors.
+    claim: Qutayba is a partial common link of Mālik's through two or three lines of his own.
   - type: partial
-    page: 235
-    from: Motzki p. 86
+    page: 32
+    page_label: 235–236
     name: عبد الرحمن بن القاسم
     via: مالك بن أنس
     grade: PCL
-    claim: Ibn al-Qāsim is a partial common link through two or three strands straight to the collectors.
+    claim: Ibn al-Qāsim is a partial common link of Mālik's through two or three lines of his own.
+  - type: partial
+    page: 32
+    page_label: '236'
+    name: عبد الرحمن بن مهدي
+    via: مالك بن أنس
+    grade: PCL
+    claim: Ibn Mahdī is counted as well, once Ibn Ḥanbal's line from him is added.
+  - type: context
+    page: 32
+    page_label: '236'
+    name: مالك بن أنس
+    allowance:
+    - عبد الله بن يوسف
+    - يحيى بن يحيى النيسابوري
+    - معن بن عيسى
+    claim: ʿAbd Allāh b. Yūsuf, Yaḥyā b. Yaḥyā and Maʿn b. ʿĪsā have single lines from Mālik here. They are drawn as solid
+      because they are partial common links in many other bundles. No pupil of another pupil of Nāfiʿ is given this
+      allowance.
   - type: borrowed
-    page: 230
-    from: Motzki p. 78
+    page: 26
+    page_label: 230–231
     name: أيوب السختياني
     source: مالك بن أنس
     grade: SS
-    claim: The strand through Ayyūb is probably Ḥammād b. Zayd's dive. Ayyūb is not a partial common link here, because
-      his other lines are single strands.
+    blames:
+    - حماد بن زيد
+    claim: The line through Ayyūb is probably Ḥammād b. Zayd's work, as elsewhere. Had Ayyūb's other lines not been single,
+      he might have counted as a partial common link.
   - type: borrowed
-    page: 232
-    from: Motzki p. 80
+    page: 27
+    page_label: 231–234
     name: عبيد الله بن عمر
     source: مالك بن أنس
     grade: SCL
-    claim: ʿUbayd Allāh b. ʿUmar is among the most spectacular seeming common links. The lines through him are single
-      strands made by the collectors or their teachers.
+    blames:
+    - مسدد
+    - أبو داود السجستاني
+    - أبو بكر بن أبي شيبة
+    - النسائي
+    - إسحاق بن راهويه
+    claim: ʿUbayd Allāh b. ʿUmar is a seeming common link. His 435 lines from Nāfiʿ, against Mālik's 81, are single lines
+      made by the collectors or their teachers.
   - type: borrowed
-    page: 323
-    page_label: Enc. 323
-    from: Encyclopedia
+    page: 25
+    page_label: 229–230
     name: الليث بن سعد
     source: مالك بن أنس
-    claim: Al-Layth b. Saʿd is one of the pupils said to have copied Mālik and dived past him to Nāfiʿ.
+    blames:
+    - قتيبة بن سعيد
+    - الليث بن سعد
+    claim: Either al-Layth fixed this line to a tradition he had heard from Mālik, or Qutayba put it in his mouth.
   - type: borrowed
-    page: 323
-    page_label: Enc. 323
-    from: Encyclopedia
+    page: 30
+    page_label: 234–235
     name: موسى بن عقبة
     source: مالك بن أنس
-    claim: The strand through Mūsā b. ʿUqba is Abū Khaythama Zuhayr b. Muʿāwiya's dive.
+    grade: SCL
+    claim: The lines through Mūsā b. ʿUqba show almost the same features as ʿUbayd Allāh's. No one is named here. The
+      Encyclopedia (2007, p. 323) later calls the line Zuhayr b. Muʿāwiya's dive.
   - type: borrowed
-    page: 235
-    from: Motzki p. 77
+    page: 31
+    page_label: '235'
     name: الضحاك بن عثمان
     source: مالك بن أنس
     grade: SS
-    claim: The strand through al-Ḍaḥḥāk b. ʿUthmān is a single strand due to Muslim or his teacher.
+    blames:
+    - مسلم بن الحجاج
+    - محمد بن رافع
+    claim: The line through al-Ḍaḥḥāk is a single strand due to Muslim or his teacher.
+  - type: borrowed
+    page: 31
+    page_label: '235'
+    name: عمر بن نافع
+    source: مالك بن أنس
+    grade: SS
+    blames:
+    - يحيى بن محمد بن السكن
+    claim: The line through ʿUmar b. Nāfiʿ is due to Yaḥyā b. Muḥammad b. al-Sakan, the teacher of two collectors.
+  - type: borrowed
+    page: 31
+    page_label: '235'
+    name: عبد العزيز بن أبي رواد
+    source: مالك بن أنس
+    grade: SS
+    blames:
+    - أبو داود السجستاني
+    claim: The line through Ibn Abī Rawwād is a single strand due to Abū Dāwūd.
   slug: fitr
   title: The Prophet prescribed the end-of-Ramadan alms
   examples:

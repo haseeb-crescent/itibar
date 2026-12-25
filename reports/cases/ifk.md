@@ -22,6 +22,8 @@ Earliest book bound **211 AH** · مصنف عبد الرزاق.
 | debate | 35 | hub | عروة بن الزبير · The authors argue that the al-Zuhrī and Hishām complexes share ʿUrwa as a source, with matn differences indicating distinct transmission histories. | different | r5594 · chains 126 · pupils 3 | different r5594 · chains 124 · pupils 3 |
 | debate | 35 | independent | عروة بن الزبير → هشام بن عروة · Hishām transmits the shorter recension and the short letter concerning the scandal; its distinctive contents are used to distinguish it from al-Zuhrī’s fuller account. | present | r8055 · chains 17 · pupils 3 | present r8055 · chains 15 · pupils 3 |
 | nagel | 6 | context | عروة بن الزبير · The authors distinguish whether a report can be traced to ʿUrwa from whether its account of the event is historically accurate. | open | No equivalent test | — |
+| shoe | 321–322 | hub | ابن شهاب الزهري · Al-Zuhrī made the long account out of several reports. | agree | r7272 · chains 405 · pupils 20 | agree r7272 · chains 405 · pupils 20 |
+| shoe | 322 | branch | عروة بن الزبير → هشام بن عروة · Lines through Hishām support a core from ʿUrwa. This is the most successful of the cases, though the awkward content proves as much without the chains. | present | r8055 · chains 17 · pupils 3 | present r8055 · chains 15 · pupils 3 |
 
 | Selected route | Chains |
 |---|---|
@@ -99,5 +101,13 @@ No new report corpus or chain count. The authors discuss earlier studies of the 
 **Focused comparison.** Methodological reply distinguishing transmission history and attribution from event historicity; brief reference to ʿĀʾisha’s slander narrative, PDF pp. 5–6. Wider method discussion and Ḥudaybiya example, PDF pp. 8–14.
 
 The article explicitly cites the claim that ʿĀʾisha had told the story of her slander in a sense similar to the version later transmitted by her nephew ʿUrwa (PDF p. 6). The paper uses this as an illustration of a report attributed to ʿĀʾisha and ʿUrwa; it does not analyze the report’s individual transmission routes.
+
+**shoe** · Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in the Life of Muḥammad.” Der Islam 85 (2011), 257–344.
+
+Re-examines the chains and texts assembled by Schoeler, Görke and Motzki. He adds no survey of his own.
+
+**Bundle.** Asks of each episode whether the lines are dense enough by Juynboll's standard, and what a comparison of the texts adds (PDF pp. 11–90).
+
+The slander against ʿĀʾisha, in the same boundary as the other studies (PDF pp. 67–72).
 
 [Scoring rules and cross-case results](replication.md)

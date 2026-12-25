@@ -1,5 +1,39 @@
 # The catalogue and the scoreboard
 
+## The question now: which rules hold?
+
+The first pass of case studies asked how often our leading narrator is the scholar's. It was 9 of 20. That number teaches little. The scholar's answer is itself a guess, so agreeing does not make us right, and disagreeing does not make them wrong.
+
+This pass asks something else. Every study rests on a general rule. The author had one hadith and could only assert the rule. We have the corpus and can test it. So each case below is a rule on trial, with the hadith as its example. For the list and the corpus, what would count for and against the rule was committed before the test was run. Where a count was added later, the report says so.
+
+| The rule | Who leans on it | What the record shows | How far it holds |
+|---|---|---|---|
+| If only Mālik's line from Nāfiʿ branches, Mālik made the tradition and the other pupils' lines are later inventions | Juynboll, against Motzki | On his nine books, two other pupils branch in 28 of his 51 traditions. Their versions are typically 0.24 like his *Muwaṭṭaʾ*, on a scale from 0 to 1. Versions known to come from him are 0.84 like it | Not vindicated. By the test set beforehand it is a split, because only two of the four signs against him are clear. The comparison of wording was made after the run and does not change that. It speaks against copying his text, and cannot rule out a free retelling. [The Nāfiʿ file](nafi_file.md) |
+| A line around the common link can be dated by whose wording and whose city it shares | Su | Pupils of one city are more alike, by an eighth of what one more shared man adds. Five of her eight lines hold a quarter or more of the wording special to their supposed model, but none is the line most like his | Region is real, and too weak to date a single line. [The best three, and the ten](su_dives.md) |
+| Wording that stays the same below one student shows that he transmitted it | Özgür | True of ʿAmr b. Dīnār in all 12 chains, and found in 5,492 of 27,949 cases against 535 by chance | It shows that the lines below him belong together. It does not show where he had it from. [The night raid](ozgur_night_raid.md) |
+| The lines are too few to reach ʿUrwa | Shoemaker, against Görke, Schoeler and Motzki | Both of ʿUrwa's pupils branch in two of the five episodes | The count is given. How many are enough we cannot say, because no test reaches back to ʿUrwa's time. [ʿUrwa's stories](shoemaker_urwa.md) |
+| Two separate tellings point to an older story | Boekhoff-van der Voort | Al-Zuhrī and Ibn Isḥāq share the outline and hardly any wording | It fits. The older source itself is not visible. [The raid of Hudhayl](raid_and_urayna.md) |
+| The ʿUrayna story goes back to Anas | Anthony, and Juynboll allows it | Several pupils branch and the lines are old. The wording does not sort cleanly by pupil | Two of three expectations hold, so even an accepted report can fail one. [The men of ʿUrayna](raid_and_urayna.md#the-men-of-ʿurayna) |
+| The routes to ʿĀʾisha around Hishām are borrowed, or are independent | Little, and al-Idlibī | Neither comparison of wording can tell them apart. The routes are about as like Hishām's versions as those are like each other | The data cannot separate the two. [ʿĀʾisha's age](aisha_marital_age.md) |
+
+**The odds**, meaning how often such a line checks out, come from the [answer key](../answer_key.md). It took later chains that cite eight authors who died between 179 and 241 AH, and looked in the books those authors left. The author's book bears out 69% of the chains. With one student it is 60%, with two 64%, and with three or more 77%. Around Juynboll's common link it is 61%, and through it 80%. Nāfiʿ, al-Zuhrī and ʿUrwa are earlier than all eight, so their own periods are untested. A separate piece of work is taking the key back to al-Zuhrī (d. 124).
+
+None of this says whether a hadith is authentic.
+
+## The scoreboard with the new studies
+
+Nine encodings were added or redone for this pass, which makes 49 publications on 39 reports.
+
+{{totals}}
+
+The leading narrator now matches in 16 of 29 hub claims. The rise says little about method. Seven of the nine new hub claims agree, and in most of those nobody disputes the man. On the alms of Ramadan our count agrees with Motzki and not with Juynboll, because it counts lines. Whether the lines were invented is the question it cannot answer, and the reason for the pass above.
+
+{{six}}
+
+---
+
+*Everything from here to the case index is the first pass, with the numbers it was published with: 41 publications on 33 reports.*
+
 ## Start with the alms at the end of Ramadan
 
 Suppose a report comes down from Ibn ʿUmar through Nāfiʿ and then Mālik. Other books name a different pupil in Mālik’s place. Did those pupils hear it too, or did someone retell Mālik’s version under another name? Counting books alone cannot answer that question. Start by checking which words each route carries.
@@ -12,13 +46,22 @@ That branching fits Wahid’s test and the patterns in Akpınar’s tables. Is t
 
 In a separate **post hoc** comparison we put Mālik’s own two Muwaṭṭaʾ recensions at his node and still count no copies. Sixteen pupil lines become readable. All 89 readable versions **cannot flag** under D220. **Both recensions have the same compiler.** D220 needs two distinct compilers on the source line for a feature to count in its favour, so these scores cannot cross the positive threshold. The verb split tells us that the lines differ in one word. The instrument asks whether a version shares diagnostic readings with Mālik more than with its own line. Neither test proves independence. D220’s calibration predates this change in eligibility. [Group 44](fitr.md) gives the power figures and both readings for every pupil.
 
-Qureshi objects to dating the more detailed version later on length alone. The confession case below shows why that matters. Juynboll’s 1993 article could not be obtained. The claims counted as his come from sentences that Motzki quotes word for word and from Juynboll’s own later summary. Motzki’s reply is [still to be encoded](README.md#waiting-for-full-text). A summary of a scholar’s position in someone else’s paper receives no vote in that scholar’s name.
+Qureshi objects to dating the more detailed version later on length alone. The confession case below shows why that matters. At the time Juynboll’s 1993 article could not be obtained, and his claims came from sentences that Motzki quotes. The article and Motzki’s reply have since been read and encoded, and [the Nāfiʿ file](nafi_file.md) takes up the question. A summary of a scholar’s position in someone else’s paper receives no vote in that scholar’s name.
 
 ## What agrees
 
 Across **33 reports and 41 publications**, the leading branching narrator matches **9 of 20** comparable hub claims. A proposed partial hub has at least two observed pupils in **28 of 31** comparable claims. The two tests ask different questions. Several narrators can branch in one report, but only one can lead the count. **Filtering costs one hub agreement (8 of 20) and leaves partial hubs at 28 of 31.** This test counts pupils and chains. It is not Juynboll’s rule: [the two rules are compared here](../common_link_rules.md#3-the-check-on-his-own-cases).
 
-{{totals}}
+| Measure | Claims | Face value | Unscored | Filtered |
+|---|---|---|---|---|
+| Leading hub | 25 | 9/20 | 5 | 8/20 |
+| Partial hub | 33 | 28/31 | 2 | 28/31 |
+| Named branch present | 30 | 26/26 | 4 | 25/26 |
+| Claimed independent route present | 8 | 5/5 | 3 | 5/5 |
+| Borrowing flag | 11 | 2/5 | 6 | 2/5 |
+| Wording marker found | 42 | 18/24 | 18 | 18/24 |
+| Origin date | 9 | No equivalent test | 9 | No equivalent test |
+| Origin place | 3 | No equivalent test | 3 | No equivalent test |
 
 Each row counts claims, including separate scholarly readings of one report. The 43 contextual observations carry no score. Four hub proposals are at the Companion level and one has a name conflict. Two proposed partial links lack a unique match. A match on a branch means the named path is present. Names are resolved among people on the selected chains, so the branch rows measure coverage conditional on resolution. They are unsuitable as accuracy rates. The five observed paths claimed as independent remain **unresolved as to independence**. The borrowing row counts a flag among decisive instrument readings. Three show no sign and one further route splits. Four cannot be read and one has no unique match. A negative reading cannot establish that a route was independent. See the [instrument and its limited sensitivity](borrowing.md).
 
@@ -32,7 +75,11 @@ Critic rejections alone move two leaders. In [standing firm](straight.md), ʿUrw
 
 ## How much work went into the comparison
 
-{{levels}}
+| Scope | Studies | Hub | Partial | Study IDs |
+|---|---|---|---|---|
+| Bundle and dives | 7 | 5/11 | 15/17 | corpus, debate, eich, enc, little, nafi, wahid |
+| Bundle | 27 | 4/9 | 13/14 | adul, akpinar, brevity, dye, flag, fly, k12, kesgin, lie, p100, p15, p38, p46, p47, p48, p49, p50, p51, p72, p87, p89, p92, p93, ruq, seven, ubada, unw |
+| Focused comparison | 7 | — | — | idlibi, k3, k4, kaya, nagel, p20, scheiner |
 
 The first group maps a bundle and discusses whether apparent alternative routes can bear independent weight. Little tests borrowing in particular recensions. Wahid reopens excluded pupil lines. The ʿUrwa studies contrast recensions and Eich weighs late single strands. The middle group maps or compares route families without an encoded dive test. It ranges from the five-chain selection here for the seventy-three doors of usury to much larger investigations. The last group addresses a narrower question or critiques another reconstruction without supplying a comparable bundle. No score means no comparable claim. Each case gives the source list or scope, available counts and reason for the classification. These categories describe recorded procedures, not scholarly quality.
 
@@ -42,7 +89,7 @@ The first group maps a bundle and discusses whether apparent alternative routes 
 * **One pupil left.** In [first revelation](iqra.md), 69 chains pass through ʿUrwa but all lead to the same next pupil. The report-wide test selects al-Zuhrī. In [the flag case](flag.md), only one pupil remains below ʿAbd al-Ghaffār on the specified line. Two more partial hubs do not match: in [the intentions case](innama_al_amal.md), Zuhayr b. Muḥammad and Yaḥyā b. Qazaʿa have one chain each.
 * **Report boundaries.** The leading narrator changes in 13 of 33 cases when moving from the entire candidate pool to report-specific words and, where specified, a Companion. This is sensitivity to selection. It does not prove that every excluded fragment belongs to a different report. In [group 162](seven.md), hadith 162219 gives the saying without the dispute. The retained encounter has al-Zuhrī on 101 of 102 chains, with branching through Mālik and al-Layth.
 * **Identity and chronology.** Two named examples needed a raw-chain check. In [1341](fly.md), 30109 supports the name ʿUtba b. Muslim despite a conflicting nickname. In [3535](syria.md), both raw witnesses name Yazīd b. Abī Ḥabīb, but r8366 has a different name and nickname. That claim stays open. Across 18 reports, 54 distinct ordered pairs have a recorded teacher death before the pupil’s birth. Bad dates or a merged identity could cause this. We have no verified count of homonyms and attribute no disagreement to these flags alone.
-* **Coverage.** {{six}} In [the fly report](fly.md) four chains in the Six Books put ʿUtba first. Adding 64 from other books moves Ibn ʿAjlān ahead. In [the contagion report](contagion.md), adding 380 leaves al-Zuhrī first. Kesgin counts 29 routes against 54 chain records here in the Six Books. Hacıoğlu counts 18 paths against [21 records](child.md). Neither subtraction identifies unseen routes without a witness-by-witness concordance. The index counts additional chain records outside the Six Books, not extra independent lines or a reconstruction of every author’s library.
+* **Coverage.** Expanding beyond the Six Books changes the leader in 8 of 29 cases with a six-book hub. In 4 more, the smaller sample has no branching hub. In [the fly report](fly.md) four chains in the Six Books put ʿUtba first. Adding 64 from other books moves Ibn ʿAjlān ahead. In [the contagion report](contagion.md), adding 380 leaves al-Zuhrī first. Kesgin counts 29 routes against 54 chain records here in the Six Books. Hacıoğlu counts 18 paths against [21 records](child.md). Neither subtraction identifies unseen routes without a witness-by-witness concordance. The index counts additional chain records outside the Six Books, not extra independent lines or a reconstruction of every author’s library.
 
 ## When readings compete
 

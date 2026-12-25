@@ -1,0 +1,319 @@
+{
+ "checks": [
+  {
+   "what": "every version",
+   "pupils": {
+    "n": 582,
+    "median": 0.24,
+    "half": 116,
+    "share": 0.199
+   },
+   "copies": {
+    "n": 587,
+    "median": 0.84,
+    "half": 488,
+    "share": 0.831
+   },
+   "traditions": 51,
+   "further": 50,
+   "equal": 1
+  },
+  {
+   "what": "about as long as the book's text",
+   "pupils": {
+    "n": 261,
+    "median": 0.36,
+    "half": 87,
+    "share": 0.333
+   },
+   "copies": {
+    "n": 499,
+    "median": 0.88,
+    "half": 454,
+    "share": 0.91
+   },
+   "traditions": 46,
+   "further": 43,
+   "equal": 1
+  },
+  {
+   "what": "in books finished by 241",
+   "pupils": {
+    "n": 225,
+    "median": 0.23,
+    "half": 41,
+    "share": 0.182
+   },
+   "copies": {
+    "n": 104,
+    "median": 0.76,
+    "half": 79,
+    "share": 0.76
+   },
+   "traditions": 45,
+   "further": 43,
+   "equal": 0
+  },
+  {
+   "what": "in books of 242 to 360",
+   "pupils": {
+    "n": 271,
+    "median": 0.26,
+    "half": 56,
+    "share": 0.207
+   },
+   "copies": {
+    "n": 356,
+    "median": 0.84,
+    "half": 304,
+    "share": 0.854
+   },
+   "traditions": 49,
+   "further": 47,
+   "equal": 1
+  },
+  {
+   "what": "in books after 360",
+   "pupils": {
+    "n": 86,
+    "median": 0.21,
+    "half": 19,
+    "share": 0.221
+   },
+   "copies": {
+    "n": 127,
+    "median": 0.86,
+    "half": 105,
+    "share": 0.827
+   },
+   "traditions": 33,
+   "further": 30,
+   "equal": 2
+  },
+  {
+   "what": "copies through men known to have handed down his book left out",
+   "pupils": {
+    "n": 582,
+    "median": 0.24,
+    "half": 116,
+    "share": 0.199
+   },
+   "copies": {
+    "n": 282,
+    "median": 0.78,
+    "half": 219,
+    "share": 0.777
+   },
+   "traditions": 50,
+   "further": 48,
+   "equal": 1
+  },
+  {
+   "what": "loose matches left out",
+   "pupils": {
+    "n": 402,
+    "median": 0.32,
+    "half": 106,
+    "share": 0.264
+   },
+   "copies": {
+    "n": 444,
+    "median": 0.84,
+    "half": 387,
+    "share": 0.872
+   },
+   "traditions": 40,
+   "further": 38,
+   "equal": 2
+  },
+  {
+   "what": "only what our data puts in one saying with the book's text",
+   "pupils": {
+    "n": 439,
+    "median": 0.3,
+    "half": 113,
+    "share": 0.257
+   },
+   "copies": {
+    "n": 566,
+    "median": 0.84,
+    "half": 486,
+    "share": 0.859
+   },
+   "traditions": 49,
+   "further": 48,
+   "equal": 1
+  },
+  {
+   "what": "all of these together, in books finished by 261",
+   "pupils": {
+    "n": 81,
+    "median": 0.39,
+    "half": 30,
+    "share": 0.37
+   },
+   "copies": {
+    "n": 110,
+    "median": 0.83,
+    "half": 100,
+    "share": 0.909
+   },
+   "traditions": 26,
+   "further": 22,
+   "equal": 1
+  }
+ ],
+ "inside": {
+  "pupils": {
+   "n": 582,
+   "median": 0.52,
+   "half": 301,
+   "share": 0.517
+  },
+  "copies": {
+   "n": 587,
+   "median": 1.0,
+   "half": 561,
+   "share": 0.956
+  },
+  "traditions": 51,
+  "further": 46,
+  "equal": 5
+ },
+ "same_book": {
+  "n": 108,
+  "pupils": 0.29,
+  "copies": 0.81,
+  "further": 96
+ },
+ "early_free": {
+  "n": 103,
+  "median": 0.76,
+  "half": 78,
+  "share": 0.757
+ },
+ "same_saying": {
+  "n": 439,
+  "median": 0.3,
+  "half": 113,
+  "share": 0.257
+ },
+ "fellows": {
+  "all": {
+   "sayings": 2419,
+   "median": 0.59,
+   "share": 0.629
+  },
+  "malik": {
+   "sayings": 75,
+   "median": 0.5,
+   "share": 0.507
+  }
+ },
+ "lines": {
+  "others": {
+   "traditions": 238,
+   "alike": 0.3,
+   "to_book": 0.22,
+   "nearer": 143
+  },
+  "malik": {
+   "traditions": 51,
+   "alike": 0.62,
+   "to_book": 0.71,
+   "nearer": 8
+  },
+  "malik_free": {
+   "traditions": 48,
+   "alike": 0.55,
+   "to_book": 0.69,
+   "nearer": 9
+  }
+ },
+ "men": {
+  "ʿUbayd Allāh b. ʿUmar": {
+   "n": 48,
+   "median": 0.32,
+   "half": 10,
+   "share": 0.208,
+   "lines": {
+    "traditions": 46,
+    "alike": 0.23,
+    "to_book": 0.25,
+    "nearer": 23
+   }
+  },
+  "Ayyūb al-Sakhtiyānī": {
+   "n": 44,
+   "median": 0.21,
+   "half": 9,
+   "share": 0.205,
+   "lines": {
+    "traditions": 36,
+    "alike": 0.23,
+    "to_book": 0.22,
+    "nearer": 20
+   }
+  },
+  "al-Layth b. Saʿd": {
+   "n": 29,
+   "median": 0.4,
+   "half": 9,
+   "share": 0.31,
+   "lines": {
+    "traditions": 22,
+    "alike": 0.63,
+    "to_book": 0.29,
+    "nearer": 19
+   }
+  },
+  "Juwayriya b. Asmāʾ": {
+   "n": 25,
+   "median": 0.31,
+   "half": 5,
+   "share": 0.2,
+   "lines": {
+    "traditions": 16,
+    "alike": 0.45,
+    "to_book": 0.25,
+    "nearer": 8
+   }
+  },
+  "Mūsā b. ʿUqba": {
+   "n": 27,
+   "median": 0.32,
+   "half": 9,
+   "share": 0.333,
+   "lines": {
+    "traditions": 20,
+    "alike": 0.33,
+    "to_book": 0.19,
+    "nearer": 11
+   }
+  },
+  "ʿAbd Allāh al-ʿUmarī": {
+   "n": 30,
+   "median": 0.17,
+   "half": 4,
+   "share": 0.133,
+   "lines": {
+    "traditions": 8,
+    "alike": 0.18,
+    "to_book": 0.15,
+    "nearer": 3
+   }
+  }
+ },
+ "eleven": {
+  "4968": 0.44,
+  "6013": 0.44,
+  "7756": 0.36,
+  "6641": 0.32,
+  "746": 0.19,
+  "5421": 0.19,
+  "7057": 0.19,
+  "774": 0.18,
+  "4555": 0.16,
+  "1490": 0.16
+ }
+}

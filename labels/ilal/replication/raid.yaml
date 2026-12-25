@@ -1,0 +1,84 @@
+study: raid
+kind: catalogue
+citation: Nicolet Boekhoff-van der Voort, “The Raid of the Hudhayl. Ibn Shihāb al-Zuhrī’s Version of the Event.” In H.
+  Motzki with N. Boekhoff-van der Voort and S. W. Anthony, Analysing Muslim Traditions. Studies in Legal, Exegetical and
+  Maghāzī Ḥadīth (Brill, 2010), 305–383.
+file: Motzki, H - Analysing Muslim Traditions.pdf
+hadith:
+  matn: The raid of the Hudhayl on the party of ʿĀṣim b. Thābit, and the killing of Khubayb
+  search_ar:
+  - خبيب|الرجيع|عاصم بن ثابت|لحيان
+corpus: The versions ascribed to al-Zuhrī in the hadith collections, the histories and the biographical works, with those
+  of Ibn Isḥāq, Ibn Saʿd and Mūsā b. ʿUqba beside them (PDF pp. 325–329 and 385–398).
+depth: Compares four pupils of al-Zuhrī sentence by sentence, then compares his version with the versions of others
+  (PDF pp. 330–398).
+bundle: true
+dives: false
+texts: true
+cases:
+- groups:
+  - 1685
+  match: The group holds the story of the raid in full and in parts, from al-Zuhrī and from Ibn Isḥāq. Both are discussed
+    (PDF pp. 325 and 385).
+  patterns:
+  - خبيب|الرجيع|عاصم بن ثابت|لحيان
+  claims:
+  - type: hub
+    page: 398
+    page_label: '381'
+    name: ابن شهاب الزهري
+    grade: CL
+    claim: Al-Zuhrī taught the story to several pupils and is its common link.
+  - type: branch
+    page: 398
+    page_label: '381'
+    name: إبراهيم بن إسماعيل بن مجمع
+    via: ابن شهاب الزهري
+    claim: Ibrāhīm b. Ismāʿīl's version survives and is independent of the other three.
+  - type: branch
+    page: 398
+    page_label: '381'
+    name: إبراهيم بن سعد
+    via: ابن شهاب الزهري
+    claim: Ibrāhīm b. Saʿd's version survives and is independent of the other three.
+  - type: branch
+    page: 398
+    page_label: '381'
+    name: معمر بن راشد
+    via: ابن شهاب الزهري
+    claim: Maʿmar's version survives and is independent of the other three. It lacks some details of the later ones.
+  - type: branch
+    page: 398
+    page_label: '381'
+    name: شعيب بن أبي حمزة
+    via: ابن شهاب الزهري
+    claim: Shuʿayb's version survives and is independent of the other three.
+  - type: independent
+    page: 393
+    page_label: '376'
+    name: محمد بن إسحاق
+    claim: Ibn Isḥāq did not have the story from al-Zuhrī but from another man, who may well be ʿĀṣim b. ʿUmar b. Qatāda.
+  - type: wording
+    page: 392
+    page_label: '375'
+    name: محمد بن إسحاق
+    pattern: احصهم عددا
+    claim: The two versions share almost no sentence word for word. The prayer of Khubayb is one of the two exceptions.
+  - type: wording
+    page: 393
+    page_label: '376'
+    name: ابن شهاب الزهري
+    pattern: عشره
+    claim: Al-Zuhrī's pupils all give a party of ten and name three of them. Ibn Isḥāq has six.
+  - type: date
+    page: 399
+    page_label: '382'
+    ah:
+    - 75
+    - 110
+    claim: An older story lies behind both versions. It belongs to the turn of the century, or even the last quarter of the
+      first century. Al-Zuhrī's own version is from the first quarter of the second.
+  slug: raji
+  title: The raid of the Hudhayl and the killing of Khubayb
+  examples:
+    1685: 2834

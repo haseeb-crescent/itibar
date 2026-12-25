@@ -1,0 +1,305 @@
+{
+ "traditions": 51,
+ "versions": 4371,
+ "counts": {
+  "nine_chains": {
+   "two": {
+    "met": 28,
+    "any": 45,
+    "malik": 51
+   },
+   "strict": {
+    "met": 5,
+    "any": 20,
+    "malik": 5
+   },
+   "elsewhere": {
+    "met": 28,
+    "any": 44,
+    "malik": 51
+   }
+  },
+  "nine_texts": {
+   "two": {
+    "met": 22,
+    "any": 42,
+    "malik": 51
+   },
+   "strict": {
+    "met": 2,
+    "any": 10,
+    "malik": 4
+   },
+   "elsewhere": {
+    "met": 21,
+    "any": 41,
+    "malik": 51
+   }
+  },
+  "y241_chains": {
+   "two": {
+    "met": 32,
+    "any": 46,
+    "malik": 37
+   },
+   "strict": {
+    "met": 0,
+    "any": 1,
+    "malik": 0
+   },
+   "elsewhere": {
+    "met": 32,
+    "any": 46,
+    "malik": 37
+   }
+  },
+  "y241_texts": {
+   "two": {
+    "met": 27,
+    "any": 46,
+    "malik": 35
+   },
+   "strict": {
+    "met": 0,
+    "any": 1,
+    "malik": 0
+   },
+   "elsewhere": {
+    "met": 27,
+    "any": 46,
+    "malik": 35
+   }
+  },
+  "y261_chains": {
+   "two": {
+    "met": 39,
+    "any": 49,
+    "malik": 50
+   },
+   "strict": {
+    "met": 7,
+    "any": 23,
+    "malik": 0
+   },
+   "elsewhere": {
+    "met": 39,
+    "any": 49,
+    "malik": 50
+   }
+  },
+  "y261_texts": {
+   "two": {
+    "met": 33,
+    "any": 49,
+    "malik": 50
+   },
+   "strict": {
+    "met": 2,
+    "any": 15,
+    "malik": 0
+   },
+   "elsewhere": {
+    "met": 33,
+    "any": 49,
+    "malik": 50
+   }
+  },
+  "all_chains": {
+   "two": {
+    "met": 49,
+    "any": 51,
+    "malik": 51
+   },
+   "strict": {
+    "met": 38,
+    "any": 49,
+    "malik": 50
+   },
+   "elsewhere": {
+    "met": 49,
+    "any": 51,
+    "malik": 51
+   }
+  },
+  "all_texts": {
+   "two": {
+    "met": 48,
+    "any": 50,
+    "malik": 51
+   },
+   "strict": {
+    "met": 35,
+    "any": 46,
+    "malik": 49
+   },
+   "elsewhere": {
+    "met": 48,
+    "any": 50,
+    "malik": 51
+   }
+  }
+ },
+ "first": {
+  "lines": 646,
+  "by_211": 115,
+  "any_211": 42,
+  "reliable_211": 39,
+  "two_reliable_211": 21,
+  "reliable_241": 50,
+  "ayyub": {
+   "traditions": 45,
+   "other_carrier": 42,
+   "other_211": 28
+  },
+  "layth": {
+   "traditions": 31,
+   "other_carrier": 30,
+   "other_211": 3
+  },
+  "ubayd_allah": {
+   "traditions": 49,
+   "other_carrier": 48,
+   "other_211": 12
+  }
+ },
+ "words": {
+  "readable": 37,
+  "held": 76,
+  "scored": 445,
+  "not_held": 369,
+  "share": 0.1707865168539326,
+  "half": 3,
+  "none": 9,
+  "others_held": 721,
+  "others_scored": 6034,
+  "others_share": 0.11948955916473318,
+  "malik_each": {
+   "mean": 0.2,
+   "low": 0.14,
+   "high": 0.27,
+   "n": 37
+  },
+  "others_each": {
+   "mean": 0.18,
+   "low": 0.13,
+   "high": 0.23,
+   "n": 48
+  },
+  "difference": {
+   "mean": 0.01,
+   "low": -0.09,
+   "high": 0.1,
+   "n": 37
+  },
+  "line_held": 671,
+  "line_scored": 832,
+  "line_share": 0.8064903846153846,
+  "away_held": 234,
+  "away_scored": 5287,
+  "away_share": 0.04425950444486476,
+  "rank": {
+   "mean": 0.37,
+   "low": 0.29,
+   "high": 0.46,
+   "n": 48
+  },
+  "book_rank": {
+   "mean": 0.48,
+   "low": 0.41,
+   "high": 0.54,
+   "n": 51
+  },
+  "unread": 14
+ },
+ "copied": {
+  "readable": 10,
+  "held": 15,
+  "scored": 79,
+  "share": 0.189873417721519,
+  "half": 3,
+  "others_share": 0.10460069444444445
+ },
+ "only_malik_nine": 23,
+ "men": {
+  "ʿUbayd Allāh b. ʿUmar": {
+   "own_share": 0.26804123711340205,
+   "rank": {
+    "mean": 0.55,
+    "low": 0.47,
+    "high": 0.62,
+    "n": 48
+   },
+   "holds_malik": 5,
+   "readable": 35
+  },
+  "Ayyūb al-Sakhtiyānī": {
+   "own_share": 0.1970260223048327,
+   "rank": {
+    "mean": 0.47,
+    "low": 0.4,
+    "high": 0.54,
+    "n": 43
+   },
+   "holds_malik": 3,
+   "readable": 31
+  },
+  "al-Layth b. Saʿd": {
+   "own_share": 0.16558441558441558,
+   "rank": {
+    "mean": 0.29,
+    "low": 0.2,
+    "high": 0.38,
+    "n": 29
+   },
+   "holds_malik": 8,
+   "readable": 21
+  },
+  "Juwayriya b. Asmāʾ": {
+   "own_share": 0.17316017316017315,
+   "rank": {
+    "mean": 0.3,
+    "low": 0.21,
+    "high": 0.41,
+    "n": 25
+   },
+   "holds_malik": 4,
+   "readable": 18
+  },
+  "Mūsā b. ʿUqba": {
+   "own_share": 0.125,
+   "rank": {
+    "mean": 0.37,
+    "low": 0.27,
+    "high": 0.48,
+    "n": 26
+   },
+   "holds_malik": 4,
+   "readable": 22
+  },
+  "ʿAbd Allāh al-ʿUmarī": {
+   "own_share": 0.11149825783972125,
+   "rank": {
+    "mean": 0.51,
+    "low": 0.4,
+    "high": 0.63,
+    "n": 30
+   },
+   "holds_malik": 6,
+   "readable": 22
+  }
+ },
+ "against": {
+  "malik": {
+   "traditions": 51,
+   "some": 36
+  },
+  "ubayd_allah": {
+   "traditions": 48,
+   "some": 38
+  },
+  "ayyub": {
+   "traditions": 44,
+   "some": 38
+  }
+ }
+}

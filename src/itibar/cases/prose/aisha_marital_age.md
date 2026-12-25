@@ -121,6 +121,41 @@ view is reported through others. The passages are quoted below.
   Hishām. Both critics prefer the form in which Abū ʿUbayda does not name his father, Ibn Masʿūd, as his source. The
   other linked cases are about other hadiths in the same meaning groups.
 
+## Update: the two rules on trial (December 2026)
+
+Little and Ṣalāḥ al-Dīn al-Idlibī (`labels/ilal/replication/idlibi.yaml`) read the same routes around Hishām in
+opposite ways. Little reads them as borrowed from his version. Al-Idlibī reads them as independent witnesses. Since
+this case was written, the rules behind both readings have been tested on the whole corpus (DECISIONS D280–D283, data
+in `data/disputes_corpus.json` and `data/disputes_cases.json`).
+
+- **Likeness does not show borrowing by itself.** Two pupils of one teacher have about two fifths of their wording in
+  common without either copying the other ([Su's rule](su_dives.md)). A route that resembles Hishām's version has to
+  rise above that.
+- **A wording of one's own does not show independence by itself.** One pupil in five sorts cleanly from his teacher's
+  other pupils ([Özgür's rule](ozgur_night_raid.md)). It shows that the lines below him belong together, and not where
+  he had the report from.
+- **Hishām's own wording cannot be read here, and that is no sign for either side.** The measure asks how much of his
+  own wording a route holds. He has two readings of his own where it needs three. Partly this is because the report is
+  short. Partly it is the measure itself: a reading counts as his only when few others have it, so routes that resembled
+  him would leave him with little. [The Nāfiʿ file](nafi_file.md#what-was-wrong-with-our-first-reading) explains this
+  fault. The earlier borrowing measure, above, could read seven of the 13 routes.
+- **Comparing whole texts does not separate them either.** On a scale from 0 to 1, two of Hishām's own versions are
+  typically 0.08 alike. The routes around him are typically 0.06 to 0.20 like his. So they are about as like him as his
+  own versions are like each other.
+- **The count of lines.** 14 of Hishām's 23 pupils have two students or more. Around him, so do 4 of the 8 people who
+  carry the report from ʿĀʾisha: ʿUrwa (by pupils other than Hishām), al-Aswad, Abū ʿUbayda and Ibn Abī Mulayka. In
+  books finished by 241 it is 3 for Hishām and 1 around him, Ibn Abī Mulayka. So the routes around
+  Hishām are more than single lines in the corpus as a whole, which helps al-Idlibī. The early books hold few of them,
+  which helps Little.
+
+**The odds.** The [answer key](../answer_key.md) checked later chains that cite eight authors, who died between 179 and
+241 AH, against the books those authors left. A chain checks out when the book has the saying from the same teacher.
+Around Juynboll's common link 61% of the chains do, and through it 80%. So lines around the link are borne out less
+often there, and still more often than not. Hishām died in 146 or 147, before all of these authors, so the odds for the
+routes around him are untested.
+
+**What stays open.** Whether those routes are borrowed. The data cannot separate the two readings.
+
 ## What the case cannot show
 
 - **A verdict.** Whether the report goes back beyond Hishām is not a question this machinery answers. The case says

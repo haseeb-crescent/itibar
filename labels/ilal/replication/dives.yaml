@@ -1,0 +1,180 @@
+study: dives
+kind: catalogue
+citation: I-Wen Su, “The Merits and Limits of Isnād-Cum-Matn Analysis in Dating Deep Dives. An Evaluation Based on Two
+  Faḍāʾil Hadith.” Comparative Islamic Studies 16.1 (2020; published online 2025–2026), 1–39.
+file: The Merits and Limits of Isnād-Cum-Matn Analysis in Dating Deep Dives- An Evaluation Based on Two Faḍāʾil Hadith.pdf
+hadith:
+  matn: The best three after the Prophet, and the ten promised Paradise
+  search_ar:
+  - (?:كنا|قلنا).*(?:ابو|ابي|ابا) بكر.*عمر.*عثمان
+  - (?:طلحه|الزبير).*(?:صديق|شهيد|الجنه)|(?:صديق|شهيد|الجنه).*(?:طلحه|الزبير)
+corpus: Collections and works on the Companions to about 300 AH, with the texts in an appendix (PDF pp. 7 and 31–41). The
+  common links rest on her earlier articles of 2022 and 2023.
+depth: Takes each line that passes round the common links and asks whose wording and whose city it shares (PDF pp. 9–26).
+bundle: true
+dives: true
+texts: true
+cases:
+- groups:
+  - 728
+  match: The group also holds ʿAlī's and ʿĀʾisha's sayings on the best of the Companions. The pattern keeps "we used to
+    say" with the three names, from Ibn ʿUmar and in a few chains from Abū Hurayra, as she does (PDF p. 9).
+  patterns:
+  - (?:كنا|قلنا).*(?:ابو|ابي|ابا) بكر.*عمر.*عثمان
+  claims:
+  - type: hub
+    page: 9
+    page_label: '7'
+    name: نافع مولى ابن عمر
+    grade: CL
+    claim: Nāfiʿ is the common link of the main version.
+  - type: partial
+    page: 10
+    page_label: '8'
+    name: سهيل بن أبي صالح
+    grade: CL
+    claim: Suhayl is the common link of his own version. He may have heard it from Nāfiʿ or al-Zuhrī.
+  - type: partial
+    page: 10
+    page_label: '8'
+    name: أبو معاوية الضرير
+    via: سهيل بن أبي صالح
+    grade: PCL
+    claim: Abū Muʿāwiya of Kufa is a partial common link. His version speaks only of counting the three.
+  - type: context
+    page: 10
+    page_label: 7–8
+    name: ابن شهاب الزهري
+    grade: CL
+    claim: Al-Zuhrī is a common link of single strands with a coherent text. He might have heard it from Nāfiʿ.
+  - type: wording
+    page: 11
+    page_label: '9'
+    pattern: كنا نعد|عددنا|نقول.*ابو بكر
+    region: Iraq
+    claim: The Iraqi wording counts or names the three without calling them the best.
+  - type: wording
+    page: 11
+    page_label: '9'
+    pattern: نفضل|نفاضل|نخير|خير|افضل
+    region: Medina
+    claim: The wording outside Iraq calls the three the best, or says "we preferred".
+  - type: borrowed
+    page: 12
+    page_label: '10'
+    name: الحسن بن دينار
+    source: أبو معاوية الضرير
+    blames:
+    - شيبان بن أبي شيبة
+    claim: The line through Ibn Sīrīn shares the verb "count" with Abū Muʿāwiya. It came up after his time, probably through
+      Shaybān b. Abī Shayba.
+  - type: borrowed
+    page: 11
+    page_label: 9–10
+    name: يوسف بن الماجشون
+    source: عبد العزيز بن أبي سلمة الماجشون
+    blames:
+    - يوسف بن الماجشون
+    claim: The line through Yaʿqūb al-Mājishūn shares its verbs with the version of the cousin, ʿAbd al-ʿAzīz. The son Yūsuf
+      probably put it into circulation.
+  - type: context
+    page: 12
+    page_label: '10'
+    claim: Both dives probably came up at the turn of the ninth century.
+  slug: best3
+  title: The best three after the Prophet
+  examples:
+    728: 3405
+- groups:
+  - 419
+  - 195
+  match: Her report has two forms, the Prophet naming men as promised Paradise and the mountain Ḥirāʾ that shook (PDF pp.
+    14–18). The first stands in group 419. The second, to which nearly all her dives belong, stands in group 195 beside the
+    hadith of Mount Uḥud from Anas. The pattern keeps texts that name Ṭalḥa or al-Zubayr, which the Uḥud hadith does not.
+  patterns:
+  - (?:طلحه|الزبير).*(?:صديق|شهيد|الجنه)|(?:صديق|شهيد|الجنه).*(?:طلحه|الزبير)
+  claims:
+  - type: context
+    page: 14
+    page_label: '12'
+    name: سعيد بن زيد
+    claim: The four versions are too different for Saʿīd b. Zayd to be their common link.
+  - type: partial
+    page: 14
+    page_label: 12–13
+    name: هلال بن يساف
+    grade: CL
+    claim: Hilāl b. Yasāf of Kufa is the common link of the version with the mountain Ḥirāʾ, the earliest.
+  - type: partial
+    page: 15
+    page_label: '13'
+    name: الحر بن الصياح
+    grade: CL
+    claim: Al-Ḥurr b. al-Ṣayyāḥ of Kufa is the common link of a version without the mountain.
+  - type: partial
+    page: 16
+    page_label: '14'
+    name: صدقة بن المثنى
+    grade: CL
+    claim: Ṣadaqa b. al-Muthannā of Kufa is the common link of the longest version.
+  - type: partial
+    page: 17
+    page_label: '15'
+    name: عبد الرحمن بن حميد
+    grade: CL
+    claim: ʿAbd al-Raḥmān b. Ḥumayd of Medina is the common link of the version that counts Abū ʿUbayda among the ten.
+  - type: wording
+    page: 17
+    page_label: '15'
+    name: عبد الرحمن بن حميد
+    pattern: ابو عبيده|ابي عبيده
+    region: Medina
+    claim: Abū ʿUbayda among the ten marks the Medinan version.
+  - type: wording
+    page: 17
+    page_label: '15'
+    name: هلال بن يساف
+    pattern: حراء
+    region: Kufa
+    claim: The mountain Ḥirāʾ, with "a prophet, a saint or a martyr", marks Hilāl's version.
+  - type: borrowed
+    page: 18
+    page_label: '16'
+    name: صالح بن موسى الطلحي
+    source: هلال بن يساف
+    claim: The line through Zirr has Hilāl's wording and came up after him, through ʿĀṣim or Ṣāliḥ b. Mūsā.
+  - type: borrowed
+    page: 18
+    page_label: 16–17
+    name: أبو معشر نجيح
+    source: هلال بن يساف
+    claim: The line with Mount Uḥud belongs to Hilāl's version. Najīḥ may have learnt it in Iraq, which is conjecture.
+  - type: borrowed
+    page: 19
+    page_label: '17'
+    name: عبيدة بن معتب
+    source: هلال بن يساف
+    claim: The line through Sālim b. Abī l-Jaʿd has Hilāl's wording. ʿUbayda b. Muʿattib probably attached it to an older man.
+  - type: borrowed
+    page: 19
+    page_label: '17'
+    name: محمد بن السائب الكلبي
+    source: عبد الرحمن بن حميد
+    claim: Al-Kalbī's line counts Abū ʿUbayda, so it descends from the version of ʿAbd al-Raḥmān b. Ḥumayd.
+  - type: borrowed
+    page: 21
+    page_label: '19'
+    name: النضر بن عبد الرحمن
+    source: هلال بن يساف
+    claim: The line from Ibn ʿAbbās has Hilāl's wording and is due to al-Naḍr al-Khazzāz, who had a poor name.
+  - type: borrowed
+    page: 23
+    page_label: '21'
+    name: سهيل بن أبي صالح
+    source: هلال بن يساف
+    claim: The line from Abū Hurayra through Suhayl is modelled on Hilāl's version. She calls the dating speculative.
+  slug: ten
+  title: The ten promised Paradise, and the mountain that shook
+  examples:
+    419: 16107
+    195: 11476

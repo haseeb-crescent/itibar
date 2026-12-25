@@ -1,0 +1,59 @@
+{
+ "city": {
+  "same": {
+   "mean": 0.4427,
+   "low": 0.4379,
+   "high": 0.4476,
+   "sayings": 7535,
+   "cases": 20185
+  },
+  "different": {
+   "mean": 0.4273,
+   "low": 0.4228,
+   "high": 0.4318,
+   "sayings": 7535,
+   "cases": 20185
+  },
+  "difference": {
+   "mean": 0.0154,
+   "low": 0.0121,
+   "high": 0.0188,
+   "sayings": 7535,
+   "cases": 20185
+  },
+  "dealt": {
+   "mean": 0.0,
+   "low": -0.0002,
+   "high": 0.0003,
+   "sayings": 7535,
+   "cases": 20185
+  },
+  "yardstick": {
+   "mean": 0.1231,
+   "low": 0.1189,
+   "high": 0.1274,
+   "sayings": 6475,
+   "cases": 15549
+  },
+  "share_of_yardstick": 0.125
+ },
+ "sort": {
+  "clean": {
+   "mean": 0.2164,
+   "low": 0.2086,
+   "high": 0.2242,
+   "sayings": 6419,
+   "cases": 27949
+  },
+  "chance": {
+   "mean": 0.0275,
+   "low": 0.0263,
+   "high": 0.0287,
+   "sayings": 6419,
+   "cases": 27949
+  },
+  "cases": 27949,
+  "clean_cases": 5492,
+  "chance_cases": 534.6
+ }
+}

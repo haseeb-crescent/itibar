@@ -21,6 +21,8 @@ Earliest book bound **238 AH** · مسند إسحاق بن راهويه.
 | corpus | 1 | context | عروة بن الزبير · The migration material is treated within the ʿUrwa corpus and compared across its transmitted accounts. | open | No equivalent test | — |
 | debate | 22 | context | عائشة بنت أبي بكر → عروة بن الزبير · The authors defend the ʿUrwa migration narrative as comparatively restrained in its legendary content and distinguish it from a later mythological version attributed to Wahb. | open | No equivalent test | — |
 | kaya | 11 | wording | Kaya and Al-Mohammad summarize Shoemaker’s comparison of the report forms and dispute the inference drawn from their differences. | open | No equivalent test | open No equivalent test |
+| shoe | 293 | context | ابن شهاب الزهري · The lines from al-Zuhrī are in essence two single strands, ʿUqayl through al-Layth and Maʿmar through ʿAbd al-Razzāq. The attribution to him is very tentative. | open | No equivalent test | — |
+| shoe | 293 | context | عروة بن الزبير → هشام بن عروة · The line through Hishām is weak and thinly attested. Only a slim core might go back to ʿUrwa. | open | No equivalent test | — |
 
 | Selected route | Chains |
 |---|---|
@@ -89,5 +91,13 @@ Study treats seven reports in Shoemaker; relevant discussion of ʿĀʾisha migra
 **Focused comparison.** Secondary critique of Shoemaker, summarizing his comparison of versions and transmission paths, then arguing against his source-critical conclusions; pp. 304–310.
 
 The study discusses ʿĀʾisha’s migration report and Shoemaker’s concern about its chronology and variant versions; distinguishes the report about the emigration from the adjacent account of Abū Bakr’s attempted emigration to Abyssinia (pp. 303–304).
+
+**shoe** · Stephen J. Shoemaker, “In Search of ʿUrwa’s Sīra. Some Methodological Issues in the Quest for ‘Authenticity’ in the Life of Muḥammad.” Der Islam 85 (2011), 257–344.
+
+Re-examines the chains and texts assembled by Schoeler, Görke and Motzki. He adds no survey of his own.
+
+**Bundle.** Asks of each episode whether the lines are dense enough by Juynboll's standard, and what a comparison of the texts adds (PDF pp. 11–90).
+
+The emigration with Abū Bakr, in the same boundary as the other studies (PDF pp. 39–48).
 
 [Scoring rules and cross-case results](replication.md)

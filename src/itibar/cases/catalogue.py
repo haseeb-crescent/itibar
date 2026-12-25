@@ -2,6 +2,7 @@
 
 import itertools
 import json
+import os
 import re
 from collections import Counter, defaultdict
 from dataclasses import replace
@@ -18,6 +19,9 @@ from itibar.ilal import replication as R
 from itibar.text.normalize import normalize_text
 
 
+THREADS = int(os.environ.get("ITIBAR_CASES_THREADS", 4))
+
+
 def episodes():
     cases = defaultdict(list)
     for f in sorted(R.DIR.glob("*.yaml")):
@@ -31,7 +35,7 @@ def episodes():
 class Inputs:
     def __init__(self, groups):
         self.con = con = data.views()
-        con.execute("SET threads=4")
+        con.execute(f"SET threads={THREADS}")
         condition = "group_id in (" + ",".join(map(str, sorted(groups))) + ")"
 
         def read(file, columns, where=condition):
@@ -618,6 +622,9 @@ class Episode(K.Case):
                 + "That verb contrast distinguishes the lines. Separately, D220 with the compiler witnesses "
                 + "flags none of six readable al-Layth versions or of 89 readable pupil versions overall. "
                 + "Sixteen lines cannot flag and four remain unreadable. Neither observation proves independent transmission."
+                + "\n\n**What came later.** [The Nāfiʿ file](nafi_file.md) asks the same question with a measure that "
+                + "takes the *Muwaṭṭaʾ* itself as Mālik’s wording. It was tuned on this report, where Motzki had "
+                + "sorted eleven pupils by hand, and then run on all 51 traditions of Juynboll’s list."
             )
         if self.slug == "trip":
             return K.table(

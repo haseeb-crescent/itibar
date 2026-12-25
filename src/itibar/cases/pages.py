@@ -7,6 +7,12 @@ from pathlib import Path
 from itibar.cases.catalogue import episodes
 
 
+def is_pdf(path):
+    """By the file's own first bytes: one file on the shelf arrived without an extension (`p18`)."""
+    with path.open("rb") as f:
+        return f.read(5) == b"%PDF-"
+
+
 def check_claim(text, claim):
     if not text.strip():
         raise ValueError("no searchable text on this page")
@@ -34,7 +40,7 @@ def verify(shelf, study):
             for claim in episode["claims"]:
                 source = claim.get("file", episode.get("file", d["file"]))
                 path = (shelf / source).resolve(strict=True)
-                if not path.is_relative_to(shelf.resolve()) or path.suffix.lower() != ".pdf":
+                if not path.is_relative_to(shelf.resolve()) or not is_pdf(path):
                     raise ValueError(f"Invalid shelf path for {d['study']}")
                 page = str(claim["page"])
                 result = subprocess.run(

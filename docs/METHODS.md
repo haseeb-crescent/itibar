@@ -1431,11 +1431,18 @@ A case states what each method concludes and why they part. It gives no verdict 
   - [«إنما الأعمال بالنيات»](../reports/cases/innama_al_amal.md) and [«من كذب علي متعمدا»](../reports/cases/man_kadhaba.md):
     the classical accounts.
   - Juynboll's own studies: his *Encyclopedia* on "Actions are only by intentions", read in the publisher's preview,
-    and his 1993 article on Nāfiʿ, read through Motzki's quotations. His 1989 article on sayings about women still
-    waits for its text.
+    and his 1993 article on Nāfiʿ. His 1989 article on sayings about women still waits for its text.
   - A case's own measures read only the versions that carry the report, because T7's meaning groups also hold other
     hadiths.
   - The studies still waiting for their PDFs are listed in the cases README.
+- **The rules on trial** (D276–D283). A study's general rule is stated, its test is committed, and it is run wherever it
+  applies. [The Nāfiʿ file](../reports/cases/nafi_file.md) (`make case-nafi`) takes Juynboll's list of 51 traditions.
+  Whether the other pupils copied Mālik is asked by likeness to the *Muwaṭṭaʾ*, beside versions known to come from him
+  (`itibar.cases.nafi_copies`, D283). The odds in these reports come from the answer key, below.
+  `make case-disputes` tests Su's and Özgür's rules on the corpus and makes the reports on
+  [the best three and the ten](../reports/cases/su_dives.md), [the night raid](../reports/cases/ozgur_night_raid.md),
+  [ʿUrwa's stories](../reports/cases/shoemaker_urwa.md) and
+  [the raid of Hudhayl and the men of ʿUrayna](../reports/cases/raid_and_urayna.md).
 
 ## The answer key: later chains against surviving books
 
