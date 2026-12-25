@@ -121,6 +121,32 @@ view is reported through others. The passages are quoted below.
   Hishām. Both critics prefer the form in which Abū ʿUbayda does not name his father, Ibn Masʿūd, as his source. The
   other linked cases are about other hadiths in the same meaning groups.
 
+## Update: the two rules on trial (December 2026)
+
+Little and Ṣalāḥ al-Dīn al-Idlibī (`labels/ilal/replication/idlibi.yaml`) read the same routes around Hishām in
+opposite ways. Little reads them as borrowed from his version. Al-Idlibī reads them as independent witnesses. Since
+this case was written, the rules behind both readings have been tested on the whole corpus (DECISIONS D277–D279, data
+in `data/disputes_corpus.json` and `data/disputes_cases.json`).
+
+- **Likeness does not show borrowing by itself.** Two pupils of one teacher have about two fifths of their wording in
+  common without either copying the other ([Su's rule](su_dives.md)). A route that resembles Hishām's version has to
+  rise above that.
+- **A wording of one's own does not show independence by itself.** One pupil in five sorts cleanly from his teacher's
+  other pupils ([Özgür's rule](ozgur_night_raid.md)). It shows that the lines below him belong together, and not where
+  he had the report from.
+- **The new wording measure cannot read this report.** It asks how much of Hishām's own wording a route holds. The
+  report is short, and Hishām has two readings of his own here where the measure needs three. So it says nothing for
+  either side. The earlier borrowing measure, above, could read seven of the 13 routes.
+- **The count of lines.** 14 of Hishām's 23 pupils have two students or more. Around him, so do 4 of the 8 people who
+  carry the report from ʿĀʾisha: ʿUrwa (by pupils other than Hishām), al-Aswad, Abū ʿUbayda and Ibn Abī Mulayka. In
+  books finished by 241 it is 3 for Hishām and 1 around him, Ibn Abī Mulayka. So the routes around
+  Hishām are more than single lines in the corpus as a whole, which helps al-Idlibī. The early books hold few of them,
+  which helps Little.
+
+**What stays open.** Whether those routes are borrowed. The data cannot separate the two readings. How often routes
+around a common link prove genuine comes from the answer key (`reports/answer_key.md`), which is not on main yet.
+**Odds: pending.**
+
 ## What the case cannot show
 
 - **A verdict.** Whether the report goes back beyond Hishām is not a question this machinery answers. The case says

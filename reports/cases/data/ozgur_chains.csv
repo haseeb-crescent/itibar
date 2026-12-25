@@ -1,0 +1,61 @@
+n,student_of_zuhri,book,path,matches,version,chain,saying,answer
+1,Mālik,al-Nasāʾī,Ibn al-ʿAlāʾ < ʿAbd Allāh b. Idrīs,2,10440900.0,140288.0,c1194-280600,of them
+2,Maʿmar,ʿAbd al-Razzāq,his own book,1,21859800.0,257069.0,c639-130000,of them
+3,Maʿmar,Ibn Ḥanbal,ʿAbd al-Razzāq,1,5225700.0,68145.0,c639-130000,of them
+4,Maʿmar,Ibn Ḥanbal,Isḥāq b. Manṣūr < ʿAbd al-Razzāq,1,5250000.0,68418.0,c639-130000,of them
+5,Maʿmar,al-Ṭabarānī,Isḥāq b. Ibrāhīm < ʿAbd al-Razzāq,1,28602800.0,289143.0,c639-130000,of them
+6,Maʿmar,Muslim,ʿAbd b. Ḥumayd < ʿAbd al-Razzāq,1,1031900.0,16682.0,c639-130000,of them
+7,Ibn ʿUyayna,Saʿīd b. Manṣūr,his own book,1,11269200.0,147399.0,c639-1031800,of them
+8,Ibn ʿUyayna,Muslim,Saʿīd b. Manṣūr,1,1031800.0,16680.0,c639-1031800,of them
+9,Ibn ʿUyayna,Muslim,ʿAmr al-Nāqid,1,1031800.0,16679.0,c639-1031800,of them
+10,Ibn ʿUyayna,Muslim,Yaḥyā al-Naysābūrī,1,1031800.0,16681.0,c639-1031800,of them
+11,Ibn ʿUyayna,Ibn al-Jārūd,ʿAbd Allāh b. Hāshim,1,11406600.0,148837.0,c639-1031800,of them
+12,Ibn ʿUyayna,al-Ṭaḥāwī,Yūnus b. ʿAbd al-Aʿlā,1,40685600.0,400967.0,c639-1031800,of them
+13,Ibn ʿUyayna,al-Ṭabarānī,Yūsuf b. Yazīd < Ibn ʿAbd al-Ḥakam,1,28602900.0,289144.0,c639-130000,of them
+14,Ibn ʿUyayna,al-Nasāʾī,al-Ḥārith b. Miskīn,1,10713600.0,143439.0,c639-1031800,of them
+15,Ibn ʿUyayna,al-Nasāʾī,ʿAbd Allāh b. Muḥammad,1,10713600.0,143440.0,c639-1031800,of them
+16,Ibn ʿUyayna,Abū Dāwūd,Aḥmad b. ʿAmr,1,1862300.0,30754.0,c557-1862300,of them / of their fathers
+17,Ibn ʿUyayna,al-Bayhaqī,Abū Zakariyyāʾ < Muḥammad b. Yaʿqūb < al-Rabīʿ < al-Shāfiʿī,1,13703800.0,176387.0,c639-1031800,of them
+18,Ibn ʿUyayna,al-Bayhaqī,al-Ḥākim < Muḥammad b. Yaʿqūb < al-Rabīʿ < al-Shāfiʿī,1,13703800.0,176385.0,c639-1031800,of them
+19,Ibn ʿUyayna,al-Bayhaqī,Aḥmad b. al-Ḥasan < Muḥammad b. Yaʿqūb < al-Rabīʿ < al-Shāfiʿī,1,13703800.0,176386.0,c639-1031800,of them
+20,Ibn ʿUyayna,al-Bayhaqī,Abū ʿAmr al-Bisṭāmī < al-Ismāʿīlī < al-Firyābī < ʿAlī b. al-Madīnī,1,13704000.0,176391.0,c325-241800,of them
+21,Ibn ʿUyayna,Ibn Ḥanbal,direct,1,5225300.0,68141.0,c639-1031800,of them
+22,Ibn ʿUyayna,al-Bukhārī,ʿAlī b. al-Madīnī,1,280600.0,3518.0,c1194-280600,of them
+23,Ibn ʿUyayna,al-Tirmidhī,Naṣr b. ʿAlī,1,1389100.0,24370.0,c639-1031800,of their fathers
+24,Ibn ʿUyayna,Ibn Ḥanbal,Abū Khaythama,1,5248800.0,68406.0,c639-1031800,of them
+25,Ibn ʿUyayna,al-Ḥumaydī,his own book,1,15570200.0,195595.0,c639-1031800,of them / of their fathers
+26,Ibn ʿUyayna,Ibn Ḥanbal,Isḥāq b. Manṣūr < al-Ḥumaydī,2,5251200.0,68429.0,c639-1031800,of them
+27,Ibn ʿUyayna,Ibn Ḥanbal,Isḥāq b. Manṣūr,1,5249900.0,68417.0,c639-1031800,of them
+28,Ibn ʿUyayna,Ibn Abī Shayba,his own book,1,26065200.0,266316.0,c639-1031800,of them
+29,Ibn ʿUyayna,Ibn Māja,Ibn Abī Shayba,1,2943800.0,44107.0,c639-1031800,of them
+30,Ibn ʿUyayna,Ibn Ḥibbān,al-Ḥasan b. Sufyān < Ibn Abī Shayba,1,7092700.0,91734.0,c639-1031800,of them
+31,Ibn ʿUyayna,Ibn Ḥibbān,ʿUmar b. Muḥammad < ʿAbd al-Jabbār b. al-ʿAlāʾ,1,6617400.0,86442.0,c325-241800,of them
+32,ʿAmr b. Dīnār,Muslim,Muḥammad b. Rāfiʿ < ʿAbd al-Razzāq < Ibn Jurayj,1,1032000.0,16683.0,c639-1031800,of their fathers
+33,ʿAmr b. Dīnār,Ibn Ḥanbal,ʿAbd al-Razzāq < Ibn Jurayj,1,5225500.0,68143.0,c639-1031800,of their fathers
+34,ʿAmr b. Dīnār,al-Ḥākim,Ismāʿīl b. Muḥammad < Muḥammad b. al-Faraj < Ḥajjāj < Ibn Jurayj,1,8034200.0,100820.0,c639-1031800,of their fathers
+35,ʿAmr b. Dīnār,al-Nasāʾī,Ibrāhīm b. al-Ḥasan < Ḥajjāj < Ibn Jurayj,1,10713700.0,143442.0,c639-1031800,of their fathers
+36,ʿAmr b. Dīnār,al-Nasāʾī,Yūsuf b. Saʿīd < Ḥajjāj < Ibn Jurayj,1,10713700.0,143441.0,c639-1031800,of their fathers
+37,ʿAmr b. Dīnār,al-Ṭabarānī,ʿAlī b. ʿAbd al-ʿAzīz < Abū ʿUbayd < Ḥajjāj < Ibn Jurayj,1,28603000.0,289145.0,c639-1031800,of their fathers
+38,ʿAmr b. Dīnār (past al-Zuhrī),al-Ṭaḥāwī,Ibrāhīm < Bishr < Ḥammād b. Zayd,1,40685700.0,400968.0,c639-1031800,of their fathers
+39,ʿAmr b. Dīnār (past al-Zuhrī),al-Ṭabarānī,ʿAlī b. ʿAbd al-ʿAzīz < Ḥajjāj < Ḥammād b. Zayd,1,28603200.0,289147.0,c639-1031800,of their fathers
+40,ʿAmr b. Dīnār (past al-Zuhrī),al-Ṭabarānī,ʿAlī b. ʿAbd al-ʿAzīz < Muḥammad b. al-Faḍl < Ḥammād b. Zayd,1,28603200.0,289148.0,c639-1031800,of their fathers
+41,ʿAmr b. Dīnār (past al-Zuhrī),al-Ṭabarānī,ʿAbdān < Yaḥyā b. Durust < Ḥammād b. Zayd,0,,,,
+42,ʿAmr b. Dīnār (past al-Zuhrī),Ibn Ḥanbal,Muḥammad b. Abī Bakr < Ḥammād b. Zayd,1,5249400.0,68412.0,c639-1031800,of their fathers
+43,ʿAmr b. Dīnār,al-Ṭabarānī,ʿAbdān < Yaḥyā b. Durust < Muḥammad b. Thābit,1,28603100.0,289146.0,c639-1031800,of their fathers
+44,ʿAmr b. Dīnār,Ibn Ḥanbal,Muḥammad b. Abī Bakr < Muḥammad b. Thābit,1,5248400.0,68402.0,c639-1031800,of their fathers
+45,Muḥammad b. ʿAmr,Ibn Ḥibbān,Jaʿfar b. Sinān < ʿAbbās b. Muḥammad < Muḥammad b. ʿUbayd,1,6617600.0,86444.0,c1194-280600,of them
+46,Muḥammad b. ʿAmr,Ibn Ḥibbān,Muḥammad b. Aḥmad < al-Ḥusayn b. Ḥurayth < al-Faḍl b. Mūsā,1,7092800.0,91735.0,c1194-280600,of them
+47,Ibn Isḥāq,Ibn Ḥanbal,Abū Ḥumayd < ʿAbd al-Wahhāb b. Najda < Ismāʿīl b. ʿAyyāsh < Jaʿfar b. al-Ḥārith,1,5249800.0,68416.0,c639-5249800,of them
+48,Ibn Isḥāq,al-Ṭabarānī,al-Ḥusayn b. Isḥāq < ʿUthmān b. Abī Shayba < Jarīr,1,28603900.0,289158.0,c639-5249800,of them
+49,Ibn Isḥāq,al-Ṭabarānī,al-Ḥusayn b. Jaʿfar < Minjāb < ʿAlī b. Mushir,1,28603900.0,289156.0,c639-5249800,of them
+50,Ibn Isḥāq,al-Ṭabarānī,Abū Zurʿa al-Dimashqī < Aḥmad b. Khālid,1,28603900.0,289155.0,c639-5249800,of them
+51,Ibn Isḥāq,al-Ṭabarānī,Aḥmad b. ʿAbd al-Wahhāb < Aḥmad b. Khālid,1,28603900.0,289157.0,c639-5249800,of them
+52,Isḥāq b. Rāshid,al-Ṭabarānī,al-Tustarī < ʿAlī b. Shuʿayb < Hāshim b. al-Qāsim < ʿAbd Allāh b. ʿUtba,1,28603300.0,289149.0,c639-1031800,of them
+53,Usāma b. Zayd,al-Ṭabarānī,Ismāʿīl b. al-Ḥasan < Aḥmad b. Ṣāliḥ < Ibn Wahb,1,28603600.0,289152.0,c639-1031800,of them / with their fathers
+54,Usāma b. Zayd,al-Ṭabarānī,Sahl b. Mūsā < Ibn Abī Ṣafwān < Abū Bakr al-Ḥanafī,1,28603700.0,289153.0,c639-1031800,of them
+55,Muslim b. Khālid,Ibn al-Jaʿd,his own book,1,15878800.0,197461.0,c639-130000,with their fathers
+56,Muslim b. Khālid,al-Ṭabarānī,Muḥammad b. ʿAbd al-Ṣamad < Ibn al-Jaʿd,1,28603500.0,289151.0,c639-130000,with their fathers
+57,Muslim b. Khālid,Ibn Ḥanbal,al-Ḥakam b. Mūsā,1,5250700.0,68425.0,c639-130000,of them
+58,ʿAbd al-Raḥmān b. al-Ḥārith,al-Ṭaḥāwī,Muḥammad b. Ibrāhīm < Surayj b. al-Nuʿmān < Ibn Abī l-Zinād,1,40685800.0,400969.0,c639-5249800,of them
+59,ʿAbd al-Raḥmān b. al-Ḥārith (past al-Zuhrī),al-Ṭabarānī,ʿAbd Allāh b. Aḥmad < Dāwūd b. ʿAmr < Ibn Abī l-Zinād,1,28604100.0,289160.0,c639-5249800,of them
+60,ʿAbd al-Raḥmān b. Amīn (past al-Zuhrī),al-Ṭabarānī,Ibrāhīm b. Mattūya < Yaḥyā b. ʿUthmān < Muḥammad b. Ḥimyar < Sulaymān,1,28604000.0,289159.0,c639-28604000,of them

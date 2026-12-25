@@ -1,0 +1,1443 @@
+{
+ "su": {
+  "dives": [
+   {
+    "slug": "best3",
+    "man": 15145,
+    "source": 6936,
+    "versions": 1,
+    "own_readings": 7,
+    "holds": 0.0,
+    "others": 11,
+    "others_hold": 2,
+    "shared_above": [
+     "عبد الله بن عمر بن الخطاب بن نفيل"
+    ]
+   },
+   {
+    "slug": "best3",
+    "man": 8599,
+    "source": 4577,
+    "versions": 1,
+    "own_readings": 13,
+    "holds": 0.4,
+    "others": 11,
+    "others_hold": 0,
+    "shared_above": [
+     "عبد الله بن عمر بن الخطاب بن نفيل"
+    ]
+   },
+   {
+    "slug": "ten",
+    "man": 3897,
+    "source": 8090,
+    "versions": 3,
+    "own_readings": 4,
+    "holds": 0.22,
+    "others": 34,
+    "others_hold": 11,
+    "shared_above": [
+     "سعيد بن زيد بن عمرو بن نفيل"
+    ]
+   },
+   {
+    "slug": "ten",
+    "man": 7877,
+    "source": 8090,
+    "versions": 1,
+    "own_readings": 4,
+    "holds": 0.17,
+    "others": 34,
+    "others_hold": 11,
+    "shared_above": [
+     "سعيد بن زيد بن عمرو بن نفيل"
+    ]
+   },
+   {
+    "slug": "ten",
+    "man": 5451,
+    "source": 8090,
+    "versions": 2,
+    "own_readings": 4,
+    "holds": 0.53,
+    "others": 34,
+    "others_hold": 10,
+    "shared_above": [
+     "سعيد بن زيد بن عمرو بن نفيل"
+    ]
+   },
+   {
+    "slug": "ten",
+    "man": 6845,
+    "source": 4348,
+    "versions": 2,
+    "own_readings": 6,
+    "holds": 0.35,
+    "others": 34,
+    "others_hold": 10,
+    "shared_above": [
+     "سعيد بن زيد بن عمرو بن نفيل",
+     "موضع انقطاع"
+    ]
+   },
+   {
+    "slug": "ten",
+    "man": 1719,
+    "source": 8090,
+    "versions": 13,
+    "own_readings": 4,
+    "holds": 0.52,
+    "others": 34,
+    "others_hold": 10,
+    "shared_above": []
+   },
+   {
+    "slug": "ten",
+    "man": 3687,
+    "source": 8090,
+    "versions": 27,
+    "own_readings": 4,
+    "holds": 0.29,
+    "others": 34,
+    "others_hold": 11,
+    "shared_above": []
+   }
+  ],
+  "best3": {
+   "versions": 84,
+   "iraq": 7,
+   "iraq_best": 2,
+   "elsewhere": 21,
+   "elsewhere_best": 16
+  }
+ },
+ "ozgur": {
+  "hers": 60,
+  "matched": 59,
+  "one_to_one": true,
+  "missing": [
+   41
+  ],
+  "in_largest": 35,
+  "sayings": 7,
+  "ours": 105,
+  "not_hers": 44,
+  "zuhri": {
+   "nine": {
+    "chains": 17,
+    "pupils": 4,
+    "two": 2,
+    "ids": [
+     3443,
+     6123
+    ]
+   },
+   "y241": {
+    "chains": 13,
+    "pupils": 5,
+    "two": 2,
+    "ids": [
+     3443,
+     6123
+    ]
+   },
+   "all": {
+    "chains": 98,
+    "pupils": 12,
+    "two": 6,
+    "ids": [
+     3443,
+     6811,
+     6123,
+     7465,
+     7225,
+     530
+    ]
+   }
+  },
+  "amr": 12,
+  "amr_fathers": 12,
+  "others": 47,
+  "others_them": 44,
+  "not_hers_her_books": 3,
+  "answers": {
+   "Mālik": {
+    "of them": 1
+   },
+   "Maʿmar": {
+    "of them": 5
+   },
+   "Ibn ʿUyayna": {
+    "of them": 22,
+    "of them / of their fathers": 2,
+    "of their fathers": 1
+   },
+   "ʿAmr b. Dīnār": {
+    "of their fathers": 8
+   },
+   "ʿAmr b. Dīnār (past al-Zuhrī)": {
+    "of their fathers": 4
+   },
+   "Muḥammad b. ʿAmr": {
+    "of them": 2
+   },
+   "Ibn Isḥāq": {
+    "of them": 5
+   },
+   "Isḥāq b. Rāshid": {
+    "of them": 1
+   },
+   "Usāma b. Zayd": {
+    "of them / with their fathers": 1,
+    "of them": 1
+   },
+   "Muslim b. Khālid": {
+    "with their fathers": 2,
+    "of them": 1
+   },
+   "ʿAbd al-Raḥmān b. al-Ḥārith": {
+    "of them": 1
+   },
+   "ʿAbd al-Raḥmān b. al-Ḥārith (past al-Zuhrī)": {
+    "of them": 1
+   },
+   "ʿAbd al-Raḥmān b. Amīn (past al-Zuhrī)": {
+    "of them": 1
+   }
+  }
+ },
+ "urwa": {
+  "iqra": {
+   "versions": 49,
+   "urwa": {
+    "nine": {
+     "chains": 7,
+     "pupils": 1,
+     "two": 1,
+     "ids": [
+      7272
+     ]
+    },
+    "y241": {
+     "chains": 7,
+     "pupils": 1,
+     "two": 1,
+     "ids": [
+      7272
+     ]
+    },
+    "all": {
+     "chains": 66,
+     "pupils": 1,
+     "two": 1,
+     "ids": [
+      7272
+     ]
+    }
+   },
+   "phrase": {
+    "zuhri": {
+     "nine": {
+      "chains": 7,
+      "pupils": 3,
+      "two": 1,
+      "ids": [
+       8621
+      ]
+     },
+     "y241": {
+      "chains": 7,
+      "pupils": 3,
+      "two": 1,
+      "ids": [
+       7633
+      ]
+     },
+     "all": {
+      "chains": 66,
+      "pupils": 8,
+      "two": 2,
+      "ids": [
+       7633,
+       8621
+      ]
+     }
+    },
+    "hisham": {
+     "nine": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     }
+    }
+   },
+   "wide": {
+    "zuhri": {
+     "nine": {
+      "chains": 19,
+      "pupils": 4,
+      "two": 2,
+      "ids": [
+       8621,
+       7633
+      ]
+     },
+     "y241": {
+      "chains": 10,
+      "pupils": 5,
+      "two": 1,
+      "ids": [
+       7633
+      ]
+     },
+     "all": {
+      "chains": 99,
+      "pupils": 9,
+      "two": 3,
+      "ids": [
+       7633,
+       8621,
+       6811
+      ]
+     }
+    },
+    "hisham": {
+     "nine": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     }
+    }
+   },
+   "zuhri_any": {
+    "nine": {
+     "chains": 7,
+     "pupils": 3,
+     "two": 1,
+     "ids": [
+      8621
+     ]
+    },
+    "y241": {
+     "chains": 7,
+     "pupils": 3,
+     "two": 1,
+     "ids": [
+      7633
+     ]
+    },
+    "all": {
+     "chains": 67,
+     "pupils": 8,
+     "two": 2,
+     "ids": [
+      7633,
+      8621
+     ]
+    }
+   },
+   "abu_ishaq": {
+    "nine": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "y241": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    }
+   }
+  },
+  "ifk": {
+   "versions": 90,
+   "urwa": {
+    "nine": {
+     "chains": 22,
+     "pupils": 2,
+     "two": 1,
+     "ids": [
+      7272
+     ]
+    },
+    "y241": {
+     "chains": 5,
+     "pupils": 1,
+     "two": 1,
+     "ids": [
+      7272
+     ]
+    },
+    "all": {
+     "chains": 120,
+     "pupils": 3,
+     "two": 2,
+     "ids": [
+      7272,
+      8055
+     ]
+    }
+   },
+   "phrase": {
+    "zuhri": {
+     "nine": {
+      "chains": 21,
+      "pupils": 4,
+      "two": 2,
+      "ids": [
+       8621,
+       7633
+      ]
+     },
+     "y241": {
+      "chains": 5,
+      "pupils": 2,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 108,
+      "pupils": 20,
+      "two": 5,
+      "ids": [
+       8621,
+       6437,
+       7633,
+       5627,
+       6811
+      ]
+     }
+    },
+    "hisham": {
+     "nine": {
+      "chains": 1,
+      "pupils": 1,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 12,
+      "pupils": 3,
+      "two": 1,
+      "ids": [
+       6437
+      ]
+     }
+    }
+   },
+   "wide": {
+    "zuhri": {
+     "nine": {
+      "chains": 36,
+      "pupils": 5,
+      "two": 2,
+      "ids": [
+       8621,
+       7633
+      ]
+     },
+     "y241": {
+      "chains": 13,
+      "pupils": 5,
+      "two": 1,
+      "ids": [
+       7633
+      ]
+     },
+     "all": {
+      "chains": 171,
+      "pupils": 28,
+      "two": 6,
+      "ids": [
+       7633,
+       8621,
+       6811,
+       6437,
+       1941,
+       5627
+      ]
+     }
+    },
+    "hisham": {
+     "nine": {
+      "chains": 8,
+      "pupils": 4,
+      "two": 1,
+      "ids": [
+       2484
+      ]
+     },
+     "y241": {
+      "chains": 3,
+      "pupils": 2,
+      "two": 1,
+      "ids": [
+       2484
+      ]
+     },
+     "all": {
+      "chains": 50,
+      "pupils": 8,
+      "two": 3,
+      "ids": [
+       2484,
+       6437,
+       2492
+      ]
+     }
+    }
+   },
+   "zuhri_any": {
+    "nine": {
+     "chains": 81,
+     "pupils": 4,
+     "two": 2,
+     "ids": [
+      8621,
+      7633
+     ]
+    },
+    "y241": {
+     "chains": 20,
+     "pupils": 2,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 403,
+     "pupils": 20,
+     "two": 5,
+     "ids": [
+      8621,
+      6437,
+      7633,
+      5627,
+      6811
+     ]
+    }
+   },
+   "abu_ishaq": {
+    "nine": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "y241": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    }
+   }
+  },
+  "hijra": {
+   "versions": 39,
+   "urwa": {
+    "nine": {
+     "chains": 5,
+     "pupils": 2,
+     "two": 1,
+     "ids": [
+      7272
+     ]
+    },
+    "y241": {
+     "chains": 4,
+     "pupils": 2,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 33,
+     "pupils": 3,
+     "two": 2,
+     "ids": [
+      7272,
+      8055
+     ]
+    }
+   },
+   "phrase": {
+    "zuhri": {
+     "nine": {
+      "chains": 4,
+      "pupils": 2,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 3,
+      "pupils": 1,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 28,
+      "pupils": 4,
+      "two": 1,
+      "ids": [
+       7633
+      ]
+     }
+    },
+    "hisham": {
+     "nine": {
+      "chains": 1,
+      "pupils": 1,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 4,
+      "pupils": 2,
+      "two": 1,
+      "ids": [
+       2484
+      ]
+     }
+    }
+   },
+   "wide": {
+    "zuhri": {
+     "nine": {
+      "chains": 7,
+      "pupils": 2,
+      "two": 1,
+      "ids": [
+       7633
+      ]
+     },
+     "y241": {
+      "chains": 6,
+      "pupils": 2,
+      "two": 1,
+      "ids": [
+       7633
+      ]
+     },
+     "all": {
+      "chains": 57,
+      "pupils": 6,
+      "two": 3,
+      "ids": [
+       7633,
+       8621,
+       3443
+      ]
+     }
+    },
+    "hisham": {
+     "nine": {
+      "chains": 4,
+      "pupils": 3,
+      "two": 1,
+      "ids": [
+       2484
+      ]
+     },
+     "y241": {
+      "chains": 3,
+      "pupils": 2,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 18,
+      "pupils": 5,
+      "two": 2,
+      "ids": [
+       2484,
+       8606
+      ]
+     }
+    }
+   },
+   "zuhri_any": {
+    "nine": {
+     "chains": 4,
+     "pupils": 2,
+     "two": 0,
+     "ids": []
+    },
+    "y241": {
+     "chains": 3,
+     "pupils": 1,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 28,
+     "pupils": 4,
+     "two": 1,
+     "ids": [
+      7633
+     ]
+    }
+   },
+   "abu_ishaq": {
+    "nine": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "y241": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 3,
+     "pupils": 1,
+     "two": 1,
+     "ids": [
+      982
+     ]
+    }
+   }
+  },
+  "hud": {
+   "versions": 25,
+   "urwa": {
+    "nine": {
+     "chains": 4,
+     "pupils": 1,
+     "two": 0,
+     "ids": []
+    },
+    "y241": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 18,
+     "pupils": 1,
+     "two": 0,
+     "ids": []
+    }
+   },
+   "phrase": {
+    "zuhri": {
+     "nine": {
+      "chains": 4,
+      "pupils": 1,
+      "two": 1,
+      "ids": [
+       7633
+      ]
+     },
+     "y241": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 18,
+      "pupils": 1,
+      "two": 1,
+      "ids": [
+       7633
+      ]
+     }
+    },
+    "hisham": {
+     "nine": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     }
+    }
+   },
+   "wide": {
+    "zuhri": {
+     "nine": {
+      "chains": 32,
+      "pupils": 5,
+      "two": 2,
+      "ids": [
+       7633,
+       3443
+      ]
+     },
+     "y241": {
+      "chains": 27,
+      "pupils": 5,
+      "two": 3,
+      "ids": [
+       6811,
+       3443,
+       7633
+      ]
+     },
+     "all": {
+      "chains": 173,
+      "pupils": 7,
+      "two": 4,
+      "ids": [
+       3443,
+       6811,
+       7633,
+       7133
+      ]
+     }
+    },
+    "hisham": {
+     "nine": {
+      "chains": 1,
+      "pupils": 1,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 2,
+      "pupils": 2,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 3,
+      "pupils": 3,
+      "two": 0,
+      "ids": []
+     }
+    }
+   },
+   "zuhri_any": {
+    "nine": {
+     "chains": 5,
+     "pupils": 1,
+     "two": 1,
+     "ids": [
+      7633
+     ]
+    },
+    "y241": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 19,
+     "pupils": 1,
+     "two": 1,
+     "ids": [
+      7633
+     ]
+    }
+   },
+   "abu_ishaq": {
+    "nine": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "y241": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 1,
+     "pupils": 1,
+     "two": 0,
+     "ids": []
+    }
+   }
+  },
+  "murder": {
+   "versions": 24,
+   "urwa": {
+    "nine": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "y241": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 1,
+     "pupils": 1,
+     "two": 0,
+     "ids": []
+    }
+   },
+   "phrase": {
+    "zuhri": {
+     "nine": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     }
+    },
+    "hisham": {
+     "nine": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     }
+    }
+   },
+   "wide": {
+    "zuhri": {
+     "nine": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     }
+    },
+    "hisham": {
+     "nine": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "y241": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     },
+     "all": {
+      "chains": 0,
+      "pupils": 0,
+      "two": 0,
+      "ids": []
+     }
+    }
+   },
+   "zuhri_any": {
+    "nine": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "y241": {
+     "chains": 1,
+     "pupils": 1,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 5,
+     "pupils": 3,
+     "two": 1,
+     "ids": [
+      823
+     ]
+    }
+   },
+   "abu_ishaq": {
+    "nine": {
+     "chains": 5,
+     "pupils": 3,
+     "two": 0,
+     "ids": []
+    },
+    "y241": {
+     "chains": 0,
+     "pupils": 0,
+     "two": 0,
+     "ids": []
+    },
+    "all": {
+     "chains": 18,
+     "pupils": 4,
+     "two": 1,
+     "ids": [
+      982
+     ]
+    }
+   }
+  }
+ },
+ "raid": {
+  "versions": 58,
+  "zuhri": {
+   "nine": {
+    "chains": 10,
+    "pupils": 4,
+    "two": 0,
+    "ids": []
+   },
+   "y241": {
+    "chains": 7,
+    "pupils": 3,
+    "two": 1,
+    "ids": [
+     823
+    ]
+   },
+   "all": {
+    "chains": 49,
+    "pupils": 5,
+    "two": 3,
+    "ids": [
+     823,
+     7633,
+     796
+    ]
+   }
+  },
+  "ibn_ishaq": {
+   "nine": {
+    "chains": 0,
+    "pupils": 0,
+    "two": 0,
+    "ids": []
+   },
+   "y241": {
+    "chains": 3,
+    "pupils": 3,
+    "two": 0,
+    "ids": []
+   },
+   "all": {
+    "chains": 11,
+    "pupils": 7,
+    "two": 1,
+    "ids": [
+     8606
+    ]
+   }
+  },
+  "long": {
+   "zuhri": 24,
+   "ibn_ishaq": 6
+  },
+  "details": {
+   "ten men": {
+    "zuhri": 15,
+    "ibn_ishaq": 1
+   },
+   "six men": {
+    "zuhri": 0,
+    "ibn_ishaq": 5
+   },
+   "ʿĀṣim b. Thābit": {
+    "zuhri": 22,
+    "ibn_ishaq": 6
+   },
+   "Khubayb": {
+    "zuhri": 23,
+    "ibn_ishaq": 5
+   },
+   "Zayd b. al-Dathina": {
+    "zuhri": 15,
+    "ibn_ishaq": 5
+   },
+   "the hill or the well where they were caught": {
+    "zuhri": 15,
+    "ibn_ishaq": 6
+   },
+   "Liḥyān": {
+    "zuhri": 21,
+    "ibn_ishaq": 1
+   },
+   "the bees": {
+    "zuhri": 15,
+    "ibn_ishaq": 4
+   },
+   "the razor": {
+    "zuhri": 22,
+    "ibn_ishaq": 0
+   },
+   "the grapes": {
+    "zuhri": 18,
+    "ibn_ishaq": 0
+   },
+   "his last prayer": {
+    "zuhri": 20,
+    "ibn_ishaq": 2
+   },
+   "the words of that prayer": {
+    "zuhri": 18,
+    "ibn_ishaq": 0
+   },
+   "the verses at his death": {
+    "zuhri": 20,
+    "ibn_ishaq": 0
+   }
+  },
+  "ishaq_holds_zuhri": {
+   "own_readings": 66,
+   "versions": 6,
+   "hold": 0,
+   "median": 0.07
+  },
+  "zuhri_holds_ishaq": {
+   "own_readings": 100,
+   "versions": 24,
+   "hold": 1,
+   "median": 0.02
+  },
+  "others": 12
+ },
+ "urayna": {
+  "versions": 276,
+  "chains": 390,
+  "pupils": 25,
+  "spread": {
+   "nine": {
+    "chains": 89,
+    "pupils": 8,
+    "two": 5,
+    "strict": 3,
+    "who": [
+     "ثابت بن أسلم",
+     "حميد بن تيرويه",
+     "عبد العزيز بن صهيب",
+     "عبد الله بن زيد بن عمرو بن ناتل بن مالك بن عبيد",
+     "قتادة بن دعامة بن قتادة بن عزيز بن عمرو بن ربيعة"
+    ]
+   },
+   "nine_texts": {
+    "chains": 76,
+    "pupils": 8,
+    "two": 4,
+    "strict": 3,
+    "who": [
+     "حميد بن تيرويه",
+     "عبد العزيز بن صهيب",
+     "عبد الله بن زيد بن عمرو بن ناتل بن مالك بن عبيد",
+     "قتادة بن دعامة بن قتادة بن عزيز بن عمرو بن ربيعة"
+    ]
+   },
+   "y241": {
+    "chains": 30,
+    "pupils": 6,
+    "two": 4,
+    "strict": 1,
+    "who": [
+     "حميد بن تيرويه",
+     "عبد العزيز بن صهيب",
+     "عبد الله بن زيد بن عمرو بن ناتل بن مالك بن عبيد",
+     "قتادة بن دعامة بن قتادة بن عزيز بن عمرو بن ربيعة"
+    ]
+   },
+   "y241_texts": {
+    "chains": 23,
+    "pupils": 5,
+    "two": 4,
+    "strict": 1,
+    "who": [
+     "حميد بن تيرويه",
+     "عبد العزيز بن صهيب",
+     "عبد الله بن زيد بن عمرو بن ناتل بن مالك بن عبيد",
+     "قتادة بن دعامة بن قتادة بن عزيز بن عمرو بن ربيعة"
+    ]
+   },
+   "all": {
+    "chains": 390,
+    "pupils": 24,
+    "two": 8,
+    "strict": 5,
+    "who": [
+     "ثابت بن أسلم",
+     "حسن بن يسار",
+     "حميد بن تيرويه",
+     "سعيد بن المرزبان",
+     "عبد العزيز بن صهيب",
+     "عبد الله بن زيد بن عمرو بن ناتل بن مالك بن عبيد",
+     "قتادة بن دعامة بن قتادة بن عزيز بن عمرو بن ربيعة",
+     "يونس بن عبيد بن دينار"
+    ]
+   },
+   "all_texts": {
+    "chains": 339,
+    "pupils": 23,
+    "two": 6,
+    "strict": 3,
+    "who": [
+     "ثابت بن أسلم",
+     "حسن بن يسار",
+     "حميد بن تيرويه",
+     "عبد العزيز بن صهيب",
+     "عبد الله بن زيد بن عمرو بن ناتل بن مالك بن عبيد",
+     "قتادة بن دعامة بن قتادة بن عزيز بن عمرو بن ربيعة"
+    ]
+   }
+  },
+  "marks": {
+   "herders, not farmers (Qatāda's)": {
+    "qatada": 24,
+    "abu_qilaba": 0,
+    "rest": 0
+   },
+   "he did not cauterise them (Abū Qilāba's)": {
+    "qatada": 3,
+    "abu_qilaba": 20,
+    "rest": 1
+   }
+  },
+  "marks_of": {
+   "qatada": 59,
+   "abu_qilaba": 63,
+   "rest": 146
+  },
+  "by_211": 3,
+  "nafi_two": {
+   "nine": 3.0,
+   "y241": 3.0,
+   "all": 7.0
+  },
+  "nafi_two_fewer": {
+   "nine": 40,
+   "y241": 35,
+   "all": 30
+  },
+  "sort": [
+   {
+    "pupil": "عبد الله بن زيد بن عمرو بن ناتل بن مالك بن عبيد",
+    "lines": 3,
+    "clean": false,
+    "chance": 0.1
+   },
+   {
+    "pupil": "قتادة بن دعامة بن قتادة بن عزيز بن عمرو بن ربيعة",
+    "lines": 13,
+    "clean": false,
+    "chance": 0.0
+   },
+   {
+    "pupil": "عبد العزيز بن صهيب",
+    "lines": 4,
+    "clean": false,
+    "chance": 0.0
+   },
+   {
+    "pupil": "حميد بن تيرويه",
+    "lines": 16,
+    "clean": false,
+    "chance": 0.0
+   },
+   {
+    "pupil": "ثابت بن أسلم",
+    "lines": 3,
+    "clean": false,
+    "chance": 0.0
+   }
+  ],
+  "own_wording": {
+   "حميد بن تيرويه": {
+    "held": 3,
+    "of": 23
+   },
+   "حميد بن هلال بن هبيرة": {
+    "held": 0,
+    "of": 23
+   },
+   "عبد الله بن زيد بن عمرو بن ناتل بن مالك بن عبيد": {
+    "held": 4,
+    "of": 23
+   },
+   "قتادة بن دعامة بن قتادة بن عزيز بن عمرو بن ربيعة": {
+    "held": 9,
+    "of": 23
+   }
+  }
+ },
+ "aisha": {
+  "versions": 135,
+  "own": [
+   "انا نت",
+   "ني بي"
+  ],
+  "routes": [],
+  "readable": 0,
+  "hold": 0,
+  "hisham": {
+   "nine": {
+    "chains": 22,
+    "pupils": 10,
+    "two": 5,
+    "ids": [
+     2484,
+     5288,
+     5816,
+     6936,
+     2491
+    ]
+   },
+   "y241": {
+    "chains": 19,
+    "pupils": 11,
+    "two": 3,
+    "ids": [
+     4264,
+     2492,
+     3443
+    ]
+   },
+   "all": {
+    "chains": 107,
+    "pupils": 23,
+    "two": 14,
+    "ids": [
+     2484,
+     5288,
+     2492,
+     3443,
+     2491,
+     4264,
+     5816,
+     6936,
+     8186,
+     2151,
+     3436,
+     718,
+     8160,
+     2122
+    ]
+   }
+  },
+  "around": {
+   "nine": {
+    "chains": 16,
+    "pupils": 5,
+    "two": 2,
+    "ids": [
+     5594,
+     4110
+    ]
+   },
+   "y241": {
+    "chains": 9,
+    "pupils": 4,
+    "two": 1,
+    "ids": [
+     4932
+    ]
+   },
+   "all": {
+    "chains": 65,
+    "pupils": 8,
+    "two": 4,
+    "ids": [
+     5594,
+     1146,
+     4110,
+     4932
+    ]
+   }
+  }
+ }
+}
