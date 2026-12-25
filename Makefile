@@ -144,8 +144,8 @@ common-link-rules:
 	$(PY) -m itibar.common_link_report
 
 ## make answer-key: later chains checked against surviving books (D273) -> out/answer_key/, reports/answer_key/ and
-##   reports/answer_key.md (~7 min). Reads books, chains, network_units, texts, units and the wording inputs; writes none
-##   of them. ITIBAR_ANSWER_KEY_DIR sends its own output elsewhere. Half B was run once, on 2026-12-24.
+##   reports/answer_key.md (~9 min). Reads books, chains, network_units, texts, units and the wording inputs; writes none
+##   of them. ITIBAR_ANSWER_KEY_DIR sends its own output elsewhere. Half B: once for each part, 2026-12-24 and 25.
 .PHONY: answer-key ci-answer-key
 ANSWER_KEY_WORKERS ?= 2
 answer-key:

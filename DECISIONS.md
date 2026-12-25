@@ -3677,3 +3677,38 @@ half B was not run again.
   is an error.
 - *The committed page is generated.* `page.md` holds the words and `report.py` fills in the figures from
   `reports/answer_key/results.json`. A test compares the two.
+
+**D284 · 2026-12-25.** The answer key, part 2: how far back it reaches, full marks and lone strands (`reach.py`, `marks.py`,
+`strands.py`). Predictions came first (`reports/answer_key_predictions_2.md`, a656601), then every definition was settled on
+half A, then half B was run once (3f1f5cf). The halves are those of D273. D276–D283 belong to the case studies.
+
+- *A student of al-Zuhrī or Nāfiʿ* is the man next to him in a chain that does not pass through Mālik. He is left out if he
+  is unnamed or by his dates cannot have met the teacher. Ibn Wahb (d. 197) "from Nāfiʿ" (d. 117) is a chain with a man
+  missing, and that man may be Mālik.
+- *The baseline* is Mālik's sayings on themes that he does not have from that teacher. It gives 13% by saying and 24% by theme
+  where the pilot gave 12% and 23%. The other reading, the same saying from the same other teacher of Mālik's, gives 9%
+  and 11%. It is stored, and the page uses the first, which is the harder one to beat.
+- *The same informant* leaves out unnamed men and breaks in the chain, since they are nobody's name.
+- *Prediction 6f* is read by saying: a shared saying counts if either man's version comes by another road.
+- *Full marks* are counted twice, by saying and by chain, because the score counts chains and the hidden-edition figures (86%,
+  91%, 81%) count sayings. By chain Mālik has 80% of 96%, by saying 42% of 87%. For authors whose books are different
+  works the figure is printed but is no ceiling. For five authors there is one book, and it cannot be done.
+- *A lone strand* needs at least one man between the author and the later book. A direct citation by the author's own student
+  has no strand to be lone.
+
+**D285 · 2026-12-25.** Added on half A before half B was run, not in the predictions, and so exploratory: students of al-Zuhrī
+and Nāfiʿ in books without ʿAbd al-Razzāq, the search for parallels by shared rare words, and the wording comparison that
+forgives shortening. The search calls two texts parallel when the rarer words they share reach 0.35 of the weight of both. That
+cut was set on half A, where one in ten of Mālik's reports from other men reach it too.
+
+**D286 · 2026-12-25.** Added after half B was known. No definition or scored figure changed, and half B was not run again: the
+stored tables were read.
+
+- *Prediction 1a, matched.* The scored row stands at 48 points, met by R and C. Against pupils of the same teachers, in the
+  same proportions, half B gives 61.2% against 31.2%: 30.0 points, 27 to 32, on a line of 30. By the page's rule that is
+  unclear. It is printed under the scored row as not scored, and the text leads with it.
+- *What the skeptics argued.* Schacht and Juynboll wrote mostly about the chain before the common link, and largely accept
+  that later books copied earlier ones. The committed predictions are not edited. The page says beside the
+  scoreboard which rows do not test them (1a, 1d, 2a, 2b) and which do (silence, 1e, 3b, 6a–6j, 7a–7c).
+- *Any road around ʿAbd al-Razzāq.* The share of the sayings that Mālik shares with Maʿmar or Ibn Jurayj that also come through
+  another student of either man, or in a book up to 211 from another student of al-Zuhrī without him: 77% of 86.

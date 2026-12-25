@@ -393,6 +393,11 @@ def results(f: dict[str, pd.DataFrame], one: pd.DataFrame, sep: pd.DataFrame, cu
     out["elsewhere"]["by_pupil"] = {k: rate(y, "elsewhere") for k, y in shared.groupby("pupil")}
     best = shared.groupby("saying")["elsewhere"].max().reset_index()
     out["elsewhere"]["by_saying"] = rate(best, "elsewhere")
+    # added after half B (D286): a road that ʿAbd al-Razzāq has no part in, by the same men or by al-Zuhrī's other students
+    z = p[p["teacher"].eq("zuhri") & p["his"] & p["saying_either"]]
+    around = set(best.loc[best["elsewhere"].astype(bool), "saying"])
+    z = z.assign(around=z["saying"].isin(around) | z["saying_other_early"].astype(bool))
+    out["elsewhere"]["any_road_around_him"] = rate(z, "around")
     y = f["leaning"]
     out["leaning"] = {"nearer": middle(y, "nearer"), "collector": median_ci(y, "collector"), "others": median_ci(y, "others"),
                       "collector_is_nearer": middle(y.assign(z=(y["nearer"] > 0) + 0.5 * (y["nearer"] == 0)), "z")}
