@@ -1435,8 +1435,10 @@ A case states what each method concludes and why they part. It gives no verdict 
   - A case's own measures read only the versions that carry the report, because T7's meaning groups also hold other
     hadiths.
   - The studies still waiting for their PDFs are listed in the cases README.
-- **The rules on trial** (D276–D282). A study's general rule is stated, its test is committed, and it is run wherever it
+- **The rules on trial** (D276–D283). A study's general rule is stated, its test is committed, and it is run wherever it
   applies. [The Nāfiʿ file](../reports/cases/nafi_file.md) (`make case-nafi`) takes Juynboll's list of 51 traditions.
+  Whether the other pupils copied Mālik is asked by likeness to the *Muwaṭṭaʾ*, beside versions known to come from him
+  (`itibar.cases.nafi_copies`, D283). The odds in these reports come from the answer key, below.
   `make case-disputes` tests Su's and Özgür's rules on the corpus and makes the reports on
   [the best three and the ten](../reports/cases/su_dives.md), [the night raid](../reports/cases/ozgur_night_raid.md),
   [ʿUrwa's stories](../reports/cases/shoemaker_urwa.md) and

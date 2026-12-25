@@ -1,4 +1,4 @@
-"""The rules on trial (D276-D282): the measures on small made-up sayings, and every number a reader meets against the
+"""The rules on trial (D276-D283): the measures on small made-up sayings, and every number a reader meets against the
 stored results. Nothing here needs the corpus."""
 
 import json
@@ -9,6 +9,7 @@ import pandas as pd
 
 from itibar import paths
 from itibar.cases import disputes as D
+from itibar.cases import nafi_copies as N
 from itibar.cases import nafi_file as F
 
 CASES = paths.REPORTS_DIR / "cases"
@@ -49,9 +50,11 @@ def test_hand_written_numbers_match_the_stored_results():
     board = (CASES / "replication.md").read_text(encoding="utf-8")
     log = (paths.ROOT / "DECISIONS.md").read_text(encoding="utf-8")
     met = n["counts"]["nine_chains"]["two"]["met"]
-    w, s = n["words"], c["sort"]
+    s, k = c["sort"], stored("nafi_copies.json")["checks"][0]
     assert f"two other pupils branch in {met} of his {n['traditions']} traditions" in board
-    assert f"Of {w['scored']} comparisons of wording, {w['not_held']} do not carry Mālik's own" in board
+    assert f"typically {k['pupils']['median']:.2f} like his *Muwaṭṭaʾ*" in board and f"are {k['copies']['median']:.2f} like it" in board
+    assert f"median is {k['pupils']['median']:.2f} and the known copies' {k['copies']['median']:.2f}" in log
+    assert f"{n['copied']['held']} of {n['copied']['scored']} hold" in log and f"{n['words']['held']} of {n['words']['scored']} (" in log
     sorting = f"{s['clean_cases']:,} of {s['cases']:,} cases against {s['chance_cases']:.0f} by chance"
     assert sorting in board
     assert f"{s['clean_cases']:,} of {s['cases']:,}" in log.replace("\n", " ") and f"against {s['chance_cases']:.0f} with" in log
@@ -65,6 +68,27 @@ def test_hand_written_numbers_match_the_stored_results():
     rows = [json.loads(x) for x in (CASES / "data/catalogue.jsonl").read_text(encoding="utf-8").splitlines()]
     claims = [x for r in rows for x in r["claims"]]
     assert f"{len({x['study'] for x in claims})} publications on {sum(bool(r['claims']) for r in rows)} reports" in board
+
+
+def test_the_odds_are_the_answer_keys_and_none_is_pending():
+    o, pc = D.odds(), lambda x: f"{100 * x:.0f}%"
+    cite = {k: pc(o[f"cite_{k}"]["rate"]) for k in ("all", "students_1", "students_2", "students_3plus", "common_link_around", "common_link_through")}
+    pages = {p: (CASES / f"{p}.md").read_text(encoding="utf-8") for p in (*D.REPORTS, "nafi_file", "aisha_marital_age", "replication")}
+    for name, text in pages.items():
+        assert not re.search(r"\bpending\b|not on main|not finished", text, re.I), name
+        assert "eight authors" in text and "179 and 241 AH" in " ".join(text.split()), name       # what they were measured on
+    now = pages["replication"].split("*Everything from here", 1)[0]
+    assert (f"bears out {cite['all']} of the chains. With one student it is {cite['students_1']}, with two {cite['students_2']}, and with three "
+            f"or more {cite['students_3plus']}. Around Juynboll's common link it is {cite['common_link_around']}, and through it "
+            f"{cite['common_link_through']}.") in now
+    assert f"{cite['common_link_around']} of the chains do, and through it {cite['common_link_through']}" in pages["aisha_marital_age"]
+
+
+def test_the_wording_of_the_routes_to_aisha_is_as_stored():
+    a, text = stored("disputes_cases.json")["aisha"], " ".join((CASES / "aisha_marital_age.md").read_text(encoding="utf-8").split())
+    x = a["alike"]
+    assert f"typically {x['his']:.2f} alike" in text and f"typically {min(x['around']):.2f} to {max(x['around']):.2f} like his" in text
+    assert len(a["own"]) == 2 < F.MIN_OWN and "He has two readings of his own" in text
 
 
 def test_the_first_scoreboard_is_kept():
@@ -115,6 +139,38 @@ def test_a_mans_own_wording_and_who_holds_it():
     held = W.pupils(A)
     assert held[C] == 1 and held[B] == 0
     assert W.holds(frozenset(), dict(list(mine.items())[:F.MIN_OWN - 1])) is None     # too few readings to judge
+
+
+def test_a_mans_own_wording_cannot_show_that_he_was_copied():
+    """The fault D283 records: where all copy him, his words are no longer his own, and nothing can be read."""
+    text = "كتاب شجره حجاره ماء"
+    d = frame([(i, p, 10 * p, text) for i, p in enumerate((A, B, C, 4, 5), 1)])
+    assert F.Wording(d, {}, None).own(A, C) == {}
+    S = D.Saying([], {})
+    assert S.like(F.readings(text), F.readings(text)) == 1 and S.like(F.readings(text), F.readings("جبل نهر قمر")) == 0
+
+
+def test_likeness_to_the_book_can_go_either_way():
+    """It has to be able to say that they did copy him."""
+    said = lambda pupil: pd.DataFrame([{"key": k, "kind": kind, "like": x} for k in "abc" for kind, x in (("pupil", pupil), ("copy", 0.8)) for _ in "12"])
+    apart, copied = N.compare(said(0.2)), N.compare(said(0.8))
+    assert (apart["further"], apart["pupils"]["half"]) == (3, 0) and (copied["further"], copied["equal"], copied["pupils"]["half"]) == (0, 3, 6)
+
+
+def test_the_pretend_world_keeps_malik_as_his_own_book():
+    book, ids = F.MUWATTA[0], [77, 7, F.MALIK, F.NAFI]
+    d = pd.DataFrame([{"version_id": 1, "book_id": book, "own": True, "pupil": F.MALIK, "student": -book, "ids": [F.MALIK, F.NAFI]},
+                      {"version_id": 2, "book_id": 999, "own": True, "pupil": F.MALIK, "student": 7, "ids": ids},
+                      {"version_id": 3, "book_id": 999, "own": True, "pupil": B, "student": 8, "ids": [88, 8, B, F.NAFI]}])
+    got = F.pretend(d).set_index("version_id")
+    assert got.pupil.to_dict() == {1: F.MALIK, 2: 7} and got.student[2] == 77
+
+
+def test_the_checks_follow_from_the_stored_versions():
+    rows, k = pd.read_csv(CASES / "data/nafi_likeness.csv", dtype={"key": str}), stored("nafi_copies.json")
+    assert [{"what": name, **N.compare(rows[f(rows)])} for name, f in N.CHECKS] == k["checks"]
+    assert all(x["copies"]["median"] - x["pupils"]["median"] > 0.3 and x["further"] > 0.8 * x["traditions"] for x in k["checks"])
+    assert min(k["checks"], key=lambda x: x["copies"]["median"] - x["pupils"]["median"]) is k["checks"][-1]       # "smallest in the last one"
 
 
 def line(book, words, down):

@@ -3695,8 +3695,10 @@ and round 2's site readings could not sort the eleven pupils Motzki sorted by ha
 - A version *holds* his wording when it has a quarter or more of it by weight.
 - Mālik's wording is taken from the *Muwaṭṭaʾ* itself, in all its transmissions, and his pupils' copies are not set aside.
 
+*Corrected by D283: this measure cannot tell copying from separate hearing, and the controls named here did not show it.*
+
 It was tuned on Motzki's one hadith (al-Mizzī no. 8321) before the other traditions were touched, so its fit there is not
-evidence for it. The controls on the whole list are. On that hadith the pupils he traces to the man named hold 0 to 17% of Mālik's wording, and his two composites 35 and 44%. It cannot single out Ibn Abī
+evidence for it. We took the controls on the whole list for evidence, wrongly. On that hadith the pupils he traces to the man named hold 0 to 17% of Mālik's wording, and his two composites 35 and 44%. It cannot single out Ibn Abī
 Rawwād. *Alternative:* say that the wording question cannot be answered at scale. The check did not call for that.
 
 **D278 · 2026-12-24.** Juynboll's list, matched and run once under rules set first. His 51 traditions are matched to our
@@ -3722,6 +3724,34 @@ grouping splits this report.
 **D282 · 2026-12-24.** The other disputes. For ʿUrwa, pupils who branch are counted twice: by the story's phrase, as
 committed, and by every text from him in the same groups. The second count was added after the first was seen, because
 the phrase misses men who tell the story in other words, and it is applied to al-Zuhrī and Hishām alike. For the ʿUrayna story one of three
-expectations failed: the wording does not sort cleanly by pupil. The odds, and the number of lines needed, are marked as pending until
-`reports/answer_key.md` is on main. *Alternative:* estimate them here. Two sets of odds from two methods would then
-stand side by side.
+expectations failed: the wording does not sort cleanly by pupil. The odds were marked as pending until the answer
+key was on main, and are now filled in from `reports/answer_key/odds.csv`. Each report says what they were measured on:
+later chains citing eight authors who died between 179 and 241 AH. No "number of lines needed" is given for ʿUrwa, who
+died around 94, because the key does not test his period. *Alternative:* estimate the odds here. Two sets of odds from two
+methods would then stand side by side.
+
+**D283 · 2026-12-25.** The wording evidence in the Nāfiʿ file was wrong, and is replaced (`itibar.cases.nafi_copies`). A
+review of the report found it.
+
+- *The fault.* A reading counted as Mālik's own (D277) only if the other pupils had it at most a quarter of the time. If
+  they had all copied him, the copied words would have stopped counting as his. In a world where everyone did copy him,
+  made from the versions known to come through him, 15 of 79 hold a quarter of his own wording (19%). Among the real
+  pupils it is 76 of 445 (17%). The figure cannot tell the two apart. The 81% it was set against had never been under that
+  limit.
+- *The new comparison.* Each man's oldest version against the nearest text of the *Muwaṭṭaʾ*: shared readings over all
+  readings in the two, by weight. The other pupils' median is 0.24 and the known copies' 0.84. The pupils are further from
+  the book in 50 of 51 traditions, with one tie. It was repeated by length, by period, without loose matches, without men
+  known to have handed down the book, within one later book, and against pairs of fellow pupils who each left a book
+  (0.59). It holds in all of them, and the gap is smallest with every filter at once (0.39 against 0.83).
+- *What it cannot rule out.* A forger who reworded on purpose, and a free retelling from memory. Two students of another
+  of Nāfiʿ's pupils are only 0.30 alike themselves.
+- *The verdict stays a split.* The third sign of the committed rule used the old measure and could not have worked. The
+  new comparison was chosen after the run, so it does not take that sign's place. The fourth sign's control was also
+  wrong: it left out the texts where Mālik opens the chain. With them his book ranks 0.48 and not 0.42, and the
+  control still fails.
+- *The same limit elsewhere.* "None of the other lines holds a quarter" for Yūsuf b. al-Mājishūn was low by design and is
+  gone. As whole texts, none of Su's eight lines is the one nearest to its supposed model. For the raid the finding
+  stands on whole texts too. For ʿĀʾisha's age neither comparison can separate the two readings.
+
+*Alternative:* put the new comparison in the third sign's place and call Juynboll refuted. A rule changed after the result
+is no longer a rule set beforehand.

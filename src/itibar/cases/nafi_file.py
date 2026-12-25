@@ -1,9 +1,10 @@
-"""The Nāfiʿ file: Juynboll's list of 1993 on trial (reports/cases/nafi_file.md; DECISIONS D276-D279).
+"""The Nāfiʿ file: Juynboll's list of 1993 on trial (reports/cases/nafi_file.md; DECISIONS D276-D279, D283).
 
 Juynboll says Mālik put these traditions into circulation, and that the lines of Nāfiʿ's other pupils are later
 additions. Four questions are asked of every tradition he lists (labels/ilal/replication/nafi_list.yaml, matched to our data
 in nafi_match.yaml): is his own condition met, does the answer survive even-handed treatment, who had it first, and whose
-words are they. The wording measure was built on one tradition only, where Motzki had sorted eleven pupils by hand.
+words are they. The wording measure was built on one tradition only, where Motzki had sorted eleven pupils by hand. It
+cannot show copying (D283): `pretend` measures that, and `nafi_copies` has the comparison used in its place.
 
     python -m itibar.cases.nafi_file eleven    # the check on Motzki's eleven pupils
     python -m itibar.cases.nafi_file run       # the whole list -> reports/cases/data/nafi_*.{csv,json}
@@ -324,6 +325,21 @@ def first(T: Texts, corpus, d: pd.DataFrame) -> dict[int, dict]:
 
 # ---------------------------------------------------------------- one tradition, and the list
 
+def pretend(d: pd.DataFrame) -> pd.DataFrame:
+    """A world where everyone did copy Mālik: the later versions that come from him, each named student of his standing
+    as a pupil of Nāfiʿ, beside Mālik's own book. What a measure says here is what it says of copying (D283)."""
+    m = d[d.own & d.pupil.eq(MALIK)]
+    book = m.book_id.isin(MUWATTA)
+    late = m[~book & m.student.gt(0)]
+    below = [i[i.index(MALIK) - 2] if i.index(MALIK) > 1 else -b for i, b in zip(late.ids, late.book_id)]
+    return pd.concat([late.assign(pupil=late.student, student=below), m[book]])
+
+
+def holding(W: Wording, x: int) -> list[bool]:
+    """Does each of the others hold x's own wording? Mālik himself is not asked whether he holds another man's."""
+    return [v >= CUT for q, v in W.pupils(x).items() if x == MALIK or q != MALIK] if x in W.profiles else []
+
+
 def rank(values: dict[int, float], x: int) -> float | None:
     """Where x stands among the others: 0 lowest, 1 highest, ties halved."""
     if x not in values or len(values) < 4:
@@ -388,13 +404,12 @@ def one(T: Texts, corpus, vocab, elsewhere: Elsewhere, e: dict) -> tuple[dict, l
         z = z[~z.version_id.isin(d.version_id)]
         h = [W.holds(readings(t), own) for t in z.txt]
         row["away_scored"], row["away_hold"] = len(h), sum(v >= CUT for v in h)
-    # a true source for comparison: Mālik's surviving book among his own pupils in later books
-    m = T.saying(e, through=MALIK)
-    m = m[m.own & m.ids.map(lambda i: NAFI in i)] if len(m) else m
-    if len(m):
-        book = m.book_id.isin(MUWATTA)
-        V = Wording(m.assign(pupil=m.pupil.where(~book, 0)).assign(pupil=lambda y: y.pupil.fillna(0)), vocab)
-        row["book_rank"] = rank(V.missing(), 0)
+    # what the same measures say where everyone did copy Mālik, and his book is known to be the source
+    V = Wording(pretend(d), vocab)
+    h, o = holding(V, MALIK), [x for p in V.profiles if p != MALIK for x in holding(V, p)]
+    row["copied_scored"], row["copied_hold"] = len(h), sum(h)
+    row["copied_own_scored"], row["copied_own_held"] = len(o), sum(o)
+    row["book_rank"] = rank(V.missing(), MALIK)
     return row, [{"key": e["key"], "label": e["label"], "pupil": p, "name": T.names.get(p), **v} for p, v in people.items()]
 
 
@@ -461,11 +476,13 @@ def summary(rows: pd.DataFrame, people: pd.DataFrame) -> dict:
         "away_held": int(r.away_hold.sum()), "away_scored": int(r.away_scored.sum()),
         "away_share": float(r.away_hold.sum() / r.away_scored.sum()),
         "rank": mean_ci(m.malik_rank), "book_rank": mean_ci(m.book_rank)}
+    z = m[m.copied_scored.gt(0)]
+    out["copied"] = {"readable": len(z), "held": int(z.copied_hold.sum()), "scored": int(z.copied_scored.sum()),
+                     "share": float(z.copied_hold.sum() / z.copied_scored.sum()), "half": int((z.copied_hold / z.copied_scored).ge(0.5).sum()),
+                     "others_share": float(m.copied_own_held.sum() / m.copied_own_scored.sum())}
     b = "two|his nine books|chains"
     out["only_malik_nine"] = int((m[f"malik {b}"].astype(bool) & m[b].lt(2)).sum())
     out["words"]["unread"] = len(m) - len(r)
-    y = others[others.pupil.eq(LAYTH) & others.holds.notna()]
-    out["layth"] = {"holds": int(y.holds.ge(CUT).sum()), "readable": len(y)}
     out["men"] = {}
     for p, name in WELL_KNOWN.items():
         z, y = o[o.pupil.eq(p)], others[others.pupil.eq(p) & others.holds.notna()]
@@ -476,7 +493,7 @@ def summary(rows: pd.DataFrame, people: pd.DataFrame) -> dict:
     return out
 
 
-def tables(rows: pd.DataFrame, people: pd.DataFrame, s: dict) -> dict[str, str]:
+def tables(rows: pd.DataFrame, people: pd.DataFrame, s: dict, likeness: pd.DataFrame) -> dict[str, str]:
     c = s["counts"]
     label = {"nine": "his nine books", "y241": "books finished by 241", "y261": "books finished by 261", "all": "all books"}
     md = {"counts": table(["Books", "two others or more", "one other or more", "Mālik", "strict: two others", "strict: one other",
@@ -484,11 +501,17 @@ def tables(rows: pd.DataFrame, people: pd.DataFrame, s: dict) -> dict[str, str]:
                           [[v, *(c[f"{k}_chains"][a][b] for a, b in (("two", "met"), ("two", "any"), ("two", "malik"),
                             ("strict", "met"), ("strict", "any"), ("strict", "malik"), ("elsewhere", "met"), ("elsewhere", "malik")))]
                            for k, v in label.items()])}
-    md["men"] = table(["Pupil", "how often the others hold his own wording", "traditions where he holds Mālik's own wording",
-                       "his rank on missing wording (95% interval)"],
-                      [["Mālik", pct(s["words"]["share"]), "", "{mean} ({low} to {high})".format(**s["words"]["rank"])]] +
-                      [[n, pct(v["own_share"]), f"{v['holds_malik']} of {v['readable']}", "{mean} ({low} to {high})".format(**v["rank"])]
-                       for n, v in s["men"].items()])
+    two = lambda x: f"{x:.2f}"
+    k = s["check"]
+    md["checks"] = table(["What is compared", "other pupils: versions", "typical likeness", "known copies: versions", "typical likeness",
+                          "traditions where the pupils are further"],
+                         [[x["what"], x["pupils"]["n"], two(x["pupils"]["median"]), x["copies"]["n"], two(x["copies"]["median"]),
+                           f"{x['further']} of {x['traditions']}"] for x in k["checks"]])
+    md["men"] = table(["Pupil", "traditions", "typical likeness to Mālik's book", "of these, half or more alike",
+                       "how alike two of his own students are", "his students and Mālik's book"],
+                      [[n, v["n"], two(v["median"]), v["half"], two(v["lines"]["alike"]), two(v["lines"]["to_book"])]
+                       for n, v in k["men"].items()])
+    near = likeness.pivot_table(index="key", columns="kind", values="like", aggfunc="median")
     gist = {e["key"]: e["gist"] for e in entries()}
     oldest = people[people.pupil.ne(MALIK)].groupby("key").first_reliable.min()
     b9, b41, al = "two|his nine books|chains", "two|books finished by 241|chains", "two|all books|chains"
@@ -499,10 +522,10 @@ def tables(rows: pd.DataFrame, people: pd.DataFrame, s: dict) -> dict[str, str]:
         body.append([d["key"], gist[d["key"]], d["muwatta"] or "not in it", d[b9], d[b41], d[al],
                      f"{d['strict|his nine books|chains']} / {'yes' if d['malik strict|his nine books|chains'] else 'no'}",
                      "" if pd.isna(old) else int(old), d["others_by_211_reliable"],
-                     f"{int(d['hold_malik'])} of {int(d['scored'])}" if d["scored"] else "cannot be read"])
+                     f"{two(near.pupil[d['key']])} / {two(near['copy'][d['key']])}" if d["key"] in near.index else "not compared"])
     head = ["al-Mizzī", "Tradition", "Muwaṭṭaʾ", "others with two students, nine books", "same, books by 241", "same, all books",
             "strict, nine books: others / Mālik", "oldest book with an accepted line through another pupil (AH)",
-            "other pupils with one by 211", "others who hold Mālik's own words"]
+            "other pupils with one by 211", "typical likeness to Mālik's book: others / known copies"]
     n = int((~rows.extra).sum())
     md["list"], md["extra"] = table(head, body[:n]), table(head, body[n:])
     return md
@@ -517,11 +540,17 @@ def store(rows: pd.DataFrame, people: pd.DataFrame) -> None:
 
 def report() -> str:
     """The report from the stored results alone, so it can be checked without the corpus."""
+    from itibar.cases import disputes          # it reads this module, so it is loaded only here
+
     rows = pd.read_csv(DATA / "nafi_entries.csv", dtype={"key": str})
     people = pd.read_csv(DATA / "nafi_pupils.csv", dtype={"key": str})
     s = json.loads((DATA / "nafi_file.json").read_text(encoding="utf-8"))
+    s["check"] = json.loads((DATA / "nafi_copies.json").read_text(encoding="utf-8"))
+    s["all"], s["odds"] = s["check"]["checks"][0], disputes.odds()
+    s["ubayd_allah"], s["layth"] = (s["check"]["men"][WELL_KNOWN[p]] for p in (UBAYD_ALLAH, LAYTH))
+    likeness = pd.read_csv(DATA / "nafi_likeness.csv", dtype={"key": str})
     prose = (paths.ROOT / "src/itibar/cases/prose/trial/nafi_file.md").read_text(encoding="utf-8")
-    return render(s, tables(rows, people, s), prose)
+    return render(s, tables(rows, people, s, likeness), prose)
 
 
 if __name__ == "__main__":
@@ -534,6 +563,8 @@ if __name__ == "__main__":
             "holds").to_csv(DATA / "nafi_eleven.csv", index=False)
         print(got.sort_values("holds").round(2).to_string())
     if a.what == "run":
+        from itibar.cases import nafi_copies
         store(*run())
+        nafi_copies.store(*nafi_copies.run())
     if a.what in ("run", "report"):
         (paths.REPORTS_DIR / "cases" / "nafi_file.md").write_text(report(), encoding="utf-8")

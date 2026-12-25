@@ -1,5 +1,5 @@
 """The disputes: Su, Özgür, Shoemaker, and the two other narratives in Motzki's volume (reports/cases/disputes_expectations.md;
-DECISIONS D280-D282). Two rules are tested on the whole corpus: that pupils of one city share wording beyond what their
+DECISIONS D280-D283). Two rules are tested on the whole corpus: that pupils of one city share wording beyond what their
 common teacher explains, and that each pupil keeps a wording of his own.
 
     python -m itibar.cases.disputes corpus     # the two corpus tests -> reports/cases/data/disputes_corpus.json
@@ -266,6 +266,21 @@ def branches(d: pd.DataFrame, men: list[int]) -> pd.DataFrame:
                     student=[-b for b in d.book_id])
 
 
+def plain(vocab, W: F.Wording, source: int) -> dict[int, float]:
+    """Line -> how like its oldest version is to the nearest version through `source`. "Own wording" leaves out what
+    many lines share, so it is low for the rest by design. This has no such limit (D283)."""
+    S = Saying([], vocab)
+    lines = {int(p): list(x.sort_values(["written", "version_id"]).f) for p, x in W.d.groupby("pupil")}
+    return {p: max(S.like(v[0], f) for f in lines[source]) for p, v in lines.items() if p != source}
+
+
+def typical(vocab, a, b=None) -> float:
+    """The middle likeness between two sets of versions, or inside one."""
+    S = Saying([], vocab)
+    pairs = [(x, y) for x in a for y in b] if b is not None else list(combinations(a, 2))
+    return round(float(np.median([S.like(x, y) for x, y in pairs])), 2)
+
+
 def su(corpus, vocab) -> dict:
     T = F.Texts([728, 419, 195])
     home = {i: c for i, x in T.con.sql("select id, iqama from rawis where iqama is not null").fetchall() if (c := cities(x))}
@@ -284,6 +299,10 @@ def su(corpus, vocab) -> dict:
     out["best3"] = {"versions": int(d.version_id.nunique()),
                     "iraq": sum(i for i, _ in lines.values()), "iraq_best": sum(i and b for i, b in lines.values()),
                     "elsewhere": sum(not i for i, _ in lines.values()), "elsewhere_best": sum(b and not i for i, b in lines.values())}
+    verbs = {}                         # who has both of the cousin's verbs, "we made nobody equal" and "we ranked nobody above"
+    for m, x in branches(d, [15145, 8599, 6936, 4577, SUHAYL, F.NAFI, ZUHRI]).groupby("pupil"):
+        verbs[int(m)] = bool((x.txt.str.contains("نفاضل") & x.txt.str.contains("نعدل")).any())
+    out["best3"]["both_verbs"] = sorted(LATIN.get(m, str(m)) for m, v in verbs.items() if v)
     t = T.saying(episode("dives", "ten"), through=None)
     t = t[t.own]
     cases = [("best3", d, 15145, 6936), ("best3", d, 8599, 4577), ("ten", t, 3897, 8090), ("ten", t, 7877, 8090),
@@ -294,7 +313,7 @@ def su(corpus, vocab) -> dict:
         if man not in W.profiles or source not in W.profiles:
             continue
         own = W.own(source, man)
-        others = {p: v for p, v in W.pupils(source).items() if p != man}
+        near = plain(vocab, W, source)
         mine = [set(i[i.index(man) + 1:]) for i in x.ids if man in i[:-1]]
         his = [set(i[i.index(source) + 1:]) for i in x.ids if source in i[:-1]]
         shared = set().union(*mine) & set().union(*his)
@@ -302,7 +321,8 @@ def su(corpus, vocab) -> dict:
         y = y[y.pupil.eq(man)].holds.dropna()
         out["dives"].append({"slug": slug, "man": man, "source": source, "versions": int(W.d.pupil.eq(man).sum()),
                              "own_readings": len(own), "holds": round(float(y.median()), 2) if len(y) else None,
-                             "others": len(others), "others_hold": sum(v >= F.CUT for v in others.values()),
+                             "like": round(near[man], 2), "place": 1 + sum(v > near[man] for v in near.values()), "lines": len(near),
+                             "nearer": sorted(T.names.get(p, str(p)) for p, v in near.items() if v > near[man])[:5],
                              "shared_above": sorted(T.names.get(p, str(p)) for p in shared)})
     return out
 
@@ -393,6 +413,9 @@ def raid(vocab) -> dict:
         v = [W.holds(f, own) for f in long[long.pupil.eq(c)].f]
         out[k] = {"own_readings": len(own), "versions": len(v), "hold": sum(x is not None and x >= F.CUT for x in v),
                   "median": round(float(np.median([x for x in v if x is not None])), 2) if any(x is not None for x in v) else None}
+    his, theirs = (list(long[long.pupil.eq(p)].f) for p in (ZUHRI, IBN_ISHAQ))
+    out["alike"] = {"between": typical(vocab, his, theirs), "zuhri": typical(vocab, his), "ibn_ishaq": typical(vocab, theirs)}
+    out["one_text_for_both"] = sorted(int(v) for v in set(long.version_id[long.pupil.eq(ZUHRI)]) & set(long.version_id[long.pupil.eq(IBN_ISHAQ)]))
     out["others"] = int(d[~d.ids.map(lambda i: ZUHRI in i or IBN_ISHAQ in i)].version_id.nunique())
     return out
 
@@ -452,7 +475,11 @@ def aisha(vocab) -> dict:
     own = W.own(HISHAM)
     rows = [{"pupil": int(p), "name": T.names.get(int(p)), "versions": len(x), "holds": round(float(x.holds.median()), 2)}
             for p, x in W.versions(HISHAM).dropna(subset=["holds"]).groupby("pupil")]
+    his = list(W.d[W.d.pupil.eq(HISHAM)].f)
+    around = {int(p): typical(vocab, list(x.f), his) for p, x in W.d[W.d.pupil.ne(HISHAM)].groupby("pupil")}
     return {"versions": int(d.version_id.nunique()), "own": sorted(own), "routes": rows, "readable": len(rows),
+            "common": sum(v >= F.HELD for v in W.profiles[HISHAM].values()),
+            "alike": {"his_versions": len(his), "his": typical(vocab, his), "around": sorted(around.values())},
             "hold": sum(r["holds"] >= F.CUT for r in rows), "hisham": tally(d, HISHAM), "around": tally(
                 d[~d.ids.map(lambda i: HISHAM in i)], AISHA)}
 
@@ -481,9 +508,9 @@ REPORTS = ("su_dives", "ozgur_night_raid", "shoemaker_urwa", "raid_and_urayna")
 def dispute_tables(d: dict) -> dict[str, str]:
     md = {}
     md["dives"] = table(["Line around the common link", "Modelled on, by her account", "versions", "share of that man's own wording it holds",
-                         "other lines that hold a quarter or more", "the earlier borrowing measure (D220)"],
+                         "likeness to his nearest version", "its place among the other lines", "the earlier borrowing measure (D220)"],
                         [[LATIN[r["man"]], LATIN[r["source"]], r["versions"], "–" if r["holds"] is None else pct(r["holds"]),
-                          f"{r['others_hold']} of {r['others']}", {"looks_borrowed": "looks borrowed", "no_sign": "no sign"}[b]]
+                          f"{r['like']:.2f}", f"{r['place']} of {r['lines']}", {"looks_borrowed": "looks borrowed", "no_sign": "no sign"}[b]]
                          for r, b in zip(d["su"]["dives"], d["borrowed"], strict=True)])
     kinds = ["of them", "of them, and quotes the other", "of their fathers", "with their fathers"]
     said = {"of them": 0, "of them / of their fathers": 1, "of them / with their fathers": 1, "of their fathers": 2, "with their fathers": 3}
@@ -499,8 +526,8 @@ def dispute_tables(d: dict) -> dict[str, str]:
              "hud": "Ḥudaybiya", "murder": "The killing of Abū Rāfiʿ"}
     basis = {"phrase": "the story's own phrase", "wide": "every text in the groups"}
     md["urwa"] = table(["Episode", "Counted by", "al-Zuhrī from ʿUrwa: books by 241", "nine books", "all books",
-                        "Hishām from ʿUrwa: books by 241", "nine books", "all books", "number needed"],
-                       [[title[k], basis[w], *(cell(v[w][m][b]) for m in ("zuhri", "hisham") for b in ("y241", "nine", "all")), "pending"]
+                        "Hishām from ʿUrwa: books by 241", "nine books", "all books"],
+                       [[title[k], basis[w], *(cell(v[w][m][b]) for m in ("zuhri", "hisham") for b in ("y241", "nine", "all"))]
                         for k, v in d["urwa"].items() for w in basis])
     who = lambda x: ", ".join(LATIN.get(i, str(i)) for i in x["all"]["ids"]) or "nobody"
     md["urwa_men"] = "\n".join(f"- **{title[k]}.** al-Zuhrī: {who(v['wide']['zuhri'])}. Hishām: {who(v['wide']['hisham'])}."
@@ -518,10 +545,19 @@ def dispute_tables(d: dict) -> dict[str, str]:
     return md
 
 
+def odds() -> dict:
+    """The answer key's table (reports/answer_key/odds.csv), one entry per row, under names a template can use."""
+    d = pd.read_csv(paths.REPORTS_DIR / "answer_key" / "odds.csv")
+    return {r.id.replace(".", "_").replace("+", "plus").replace("-", "_"): {"rate": r.rate, "against": r.against, "ratio": r.ratio}
+            for r in d.itertuples()}
+
+
 def reports() -> dict[str, str]:
     """The reports from the stored results alone."""
     d = json.loads((DATA / "disputes_cases.json").read_text(encoding="utf-8"))
     d["corpus"] = json.loads((DATA / "disputes_corpus.json").read_text(encoding="utf-8"))
+    d["odds"] = odds()
+    d["borrow_innocent"] = pct(d["odds"]["borrow_flag"]["against"], 1)
     index = [json.loads(x) for x in (DATA / "catalogue.jsonl").read_text(encoding="utf-8").splitlines()]
     d["borrowed"] = [c["outcome"] for s in ("best3", "ten") for e in index if e["slug"] == s
                      for c in e["claims"] if c["kind"] == "borrowed"]        # in the encoding's order, as in `su`

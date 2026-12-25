@@ -582,11 +582,11 @@ cases-borrow:
 case:
 	$(PY) -m itibar.cases $(STUDY)
 
-## make case-nafi: Juynboll's list of 51 traditions from Nāfiʿ -> reports/cases/nafi_file.md and data/nafi_* (D276-D279)
+## make case-nafi: Juynboll's list of 51 traditions from Nāfiʿ -> reports/cases/nafi_file.md and data/nafi_* (D276-D279, D283)
 case-nafi:
 	$(PY) -m itibar.cases.nafi_file run
 
-## make case-disputes: two rules on the whole corpus, then the dispute reports -> reports/cases/ (D280-D282)
+## make case-disputes: two rules on the whole corpus, then the dispute reports -> reports/cases/ (D280-D283)
 case-disputes:
 	$(PY) -m itibar.cases.disputes corpus
 	$(PY) -m itibar.cases.disputes cases

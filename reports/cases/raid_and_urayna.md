@@ -29,7 +29,8 @@ Studies: Nicolet Boekhoff-van der Voort, "The Raid of the Hudhayl", and Sean W. 
 
 - **Different.** Al-Zuhrī sends ten scouts and Ibn Isḥāq six men. The borrowed razor, the grapes in Mecca and the verses at Khubayb's death are in most of al-Zuhrī's versions and in none of Ibn Isḥāq's here.
 - **Shared.** The names, the place, and the bees that guard ʿĀṣim's body.
-- **Wording.** The prayer both are said to share word for word is only on al-Zuhrī's side in our versions. None of Ibn Isḥāq's 6 long versions holds a quarter of al-Zuhrī's own wording. Of al-Zuhrī's 24, 1 holds that much of Ibn Isḥāq's.
+- **Wording.** Compared as whole texts, on a scale from 0 to 1, a long version of al-Zuhrī's and one of Ibn Isḥāq's are typically 0.05 alike. Two of al-Zuhrī's are 0.29 alike, and two of Ibn Isḥāq's 0.23. The prayer both are said to share word for word is only on al-Zuhrī's side in our versions.
+- **Each man's own wording** gives the same answer. None of Ibn Isḥāq's 6 long versions holds a quarter of al-Zuhrī's. Of al-Zuhrī's 24, 1 holds that much of Ibn Isḥāq's, and it is a text that Ibn Saʿd gives for both men at once. The fault we found in this measure ([the Nāfiʿ file](nafi_file.md#what-was-wrong-with-our-first-reading)) does not decide this, because the man under test is left out when the other's own wording is defined.
 - **Lines.** 3 pupils of al-Zuhrī have two students or more, and 1 of Ibn Isḥāq's.
 
 **What stays open.** Whether the older source was a person, a text or a story in common circulation. Boekhoff-van der Voort dates it to the turn of the first century or shortly before. The books in our corpus begin too late to test the date. Ibn Hishām's edition of Ibn Isḥāq is not in our corpus. A detail missing from the table above is missing from the versions we have, and he may still have told it.
@@ -60,4 +61,6 @@ Anthony's own marks explain why. We looked at them after the test had failed:
 
 The marks do follow the men he gives them to. But many versions are short and leave them out, so no mark reaches 90%.
 
-**What stays open.** One story is one story. It shows that a well-spread report need not sort cleanly, and that on the count of branching pupils the Nāfiʿ traditions are not far behind it. It cannot show that the story is true, or where the 51 come from. How often such a pattern is genuine comes from the answer key. **Odds: pending.**
+**What stays open.** One story is one story. It shows that a well-spread report need not sort cleanly, and that on the count of branching pupils the Nāfiʿ traditions are not far behind it. It cannot show that the story is true, or where the 51 come from.
+
+**Odds.** The [answer key](../answer_key.md) checked later chains that cite eight authors, who died between 179 and 241 AH, against the books those authors left. A chain checks out when the book has the saying from the same teacher. Where three or more students have a saying from the author, the chains check out in 77% of cases, against 60% with one student. The ʿUrayna story has the first shape. But Anas died around 93, roughly a century before those authors, and left no book to check against. So for him the odds are untested.

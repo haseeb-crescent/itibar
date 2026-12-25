@@ -13,7 +13,7 @@ His complaint is about a number, so here is the count. We count pupils who have 
 - **So ʿUrwa has two branching pupils in two episodes only,** the slander and the emigration. For the killing of Abū Rāfiʿ our data has no line through either man to ʿUrwa.
 - **The early books hold much less.** In books finished by 241, Hishām never has more than one.
 
-Whether this is *too* thin depends on how many lines are enough. That number comes from the answer key, which is not finished.
+Whether this is *too* thin we cannot say. No test we have reaches back to ʿUrwa's time. For authors a century later, more students do mean better odds, but there is no number at which a line becomes safe (see the end).
 
 ## What each side's rule predicts
 
@@ -24,18 +24,18 @@ Whether this is *too* thin depends on how many lines are enough. That number com
 
 Each cell gives the pupils with two students or more, out of all the pupils on this report. Each episode is counted twice. The story's own phrase, fixed beforehand, misses men who tell it in other words. Every text from ʿUrwa in the same groups takes in some that belong to other stories. The first count is likely too low and the second too high.
 
-| Episode | Counted by | al-Zuhrī from ʿUrwa: books by 241 | nine books | all books | Hishām from ʿUrwa: books by 241 | nine books | all books | number needed |
-|---|---|---|---|---|---|---|---|---|
-| The beginning of revelation | the story's own phrase | 1 of 3 | 1 of 3 | 2 of 8 | 0 of 0 | 0 of 0 | 0 of 0 | pending |
-| The beginning of revelation | every text in the groups | 1 of 5 | 2 of 4 | 3 of 9 | 0 of 0 | 0 of 0 | 0 of 0 | pending |
-| The slander against ʿĀʾisha | the story's own phrase | 0 of 2 | 2 of 4 | 5 of 20 | 0 of 0 | 0 of 1 | 1 of 3 | pending |
-| The slander against ʿĀʾisha | every text in the groups | 1 of 5 | 2 of 5 | 6 of 28 | 1 of 2 | 1 of 4 | 3 of 8 | pending |
-| The emigration to Medina | the story's own phrase | 0 of 1 | 0 of 2 | 1 of 4 | 0 of 0 | 0 of 1 | 1 of 2 | pending |
-| The emigration to Medina | every text in the groups | 1 of 2 | 1 of 2 | 3 of 6 | 0 of 2 | 1 of 3 | 2 of 5 | pending |
-| Ḥudaybiya | the story's own phrase | 0 of 0 | 1 of 1 | 1 of 1 | 0 of 0 | 0 of 0 | 0 of 0 | pending |
-| Ḥudaybiya | every text in the groups | 3 of 5 | 2 of 5 | 4 of 7 | 0 of 2 | 0 of 1 | 0 of 3 | pending |
-| The killing of Abū Rāfiʿ | the story's own phrase | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | pending |
-| The killing of Abū Rāfiʿ | every text in the groups | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | pending |
+| Episode | Counted by | al-Zuhrī from ʿUrwa: books by 241 | nine books | all books | Hishām from ʿUrwa: books by 241 | nine books | all books |
+|---|---|---|---|---|---|---|---|
+| The beginning of revelation | the story's own phrase | 1 of 3 | 1 of 3 | 2 of 8 | 0 of 0 | 0 of 0 | 0 of 0 |
+| The beginning of revelation | every text in the groups | 1 of 5 | 2 of 4 | 3 of 9 | 0 of 0 | 0 of 0 | 0 of 0 |
+| The slander against ʿĀʾisha | the story's own phrase | 0 of 2 | 2 of 4 | 5 of 20 | 0 of 0 | 0 of 1 | 1 of 3 |
+| The slander against ʿĀʾisha | every text in the groups | 1 of 5 | 2 of 5 | 6 of 28 | 1 of 2 | 1 of 4 | 3 of 8 |
+| The emigration to Medina | the story's own phrase | 0 of 1 | 0 of 2 | 1 of 4 | 0 of 0 | 0 of 1 | 1 of 2 |
+| The emigration to Medina | every text in the groups | 1 of 2 | 1 of 2 | 3 of 6 | 0 of 2 | 1 of 3 | 2 of 5 |
+| Ḥudaybiya | the story's own phrase | 0 of 0 | 1 of 1 | 1 of 1 | 0 of 0 | 0 of 0 | 0 of 0 |
+| Ḥudaybiya | every text in the groups | 3 of 5 | 2 of 5 | 4 of 7 | 0 of 2 | 0 of 1 | 0 of 3 |
+| The killing of Abū Rāfiʿ | the story's own phrase | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 |
+| The killing of Abū Rāfiʿ | every text in the groups | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 |
 
 Those who have two or more, on all books and the wider count:
 
@@ -55,7 +55,9 @@ Those who have two or more, on all books and the wider count:
 
 ## What stays open
 
-- **The number needed: pending** (`reports/answer_key.md`, not on main yet). We have not estimated it.
+- **No number of lines is given, on purpose.** The [answer key](../answer_key.md) checked later chains that cite eight authors, who died between 179 and 241 AH, against the books those authors left. A chain checks out when the book has the saying from the same teacher. Chains check out in 60% of cases where one student has the saying from the author, in 64% with two, and in 77% with three or more. That is a slope and not a threshold, and two students do little better than one. It depends on the author as well. Of the sayings that only one student tells from Mālik, 10% are in his book, against 51% for the other seven.
+- **ʿUrwa's own period is untested.** He died around 94, roughly a century before those authors. The figures above must not be read back onto him.
+- **The next step** is a separate piece of work that takes the key back to al-Zuhrī (d. 124). That comes closer to ʿUrwa and still does not reach him.
 - Counting lines does not weigh wording. Görke and Schoeler also argue from what the versions say. A thin network with clearly different wording is another kind of evidence, and this count does not see it.
 - **The second count was added after the first was seen.** The phrase found almost nothing for Hishām, and it missed Ibn Isḥāq at Ḥudaybiya. Both men are now counted both ways.
 - The count reads chains as written, including those that stop before a Companion, because much of the biography is told that way.

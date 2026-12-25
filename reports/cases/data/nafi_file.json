@@ -204,18 +204,22 @@
    "n": 48
   },
   "book_rank": {
-   "mean": 0.42,
-   "low": 0.34,
-   "high": 0.51,
-   "n": 46
+   "mean": 0.48,
+   "low": 0.41,
+   "high": 0.54,
+   "n": 51
   },
   "unread": 14
  },
- "only_malik_nine": 23,
- "layth": {
-  "holds": 8,
-  "readable": 21
+ "copied": {
+  "readable": 10,
+  "held": 15,
+  "scored": 79,
+  "share": 0.189873417721519,
+  "half": 3,
+  "others_share": 0.10460069444444445
  },
+ "only_malik_nine": 23,
  "men": {
   "ʿUbayd Allāh b. ʿUmar": {
    "own_share": 0.26804123711340205,

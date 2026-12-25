@@ -61,4 +61,5 @@ So her kind of evidence is found all over the corpus, and it is far beyond chanc
 ## What stays open
 
 - Clean sorting shows that lines below a man belong together. A forged line that was then widely copied would sort just as cleanly. Whether the man himself was truthful is not in the wording.
-- How often lone chains prove genuine comes from the answer key (`reports/answer_key.md`), which is not on main yet. **Odds: pending.**
+- **Odds for lone chains.** The [answer key](../answer_key.md) checked later chains that cite eight authors, who died between 179 and 241 AH, against the books those authors left. A chain checks out when the book has the saying from the same teacher. Where one student alone has a saying from the author, his chains check out in 60% of cases. With two students it is 64%, and with three or more 77%. It depends on the author as well. Of the sayings that only one student tells from Mālik, 10% are in his book. For the other seven authors it is 51%.
+- Al-Zuhrī died in 124, before all of these authors, so his own lone chains are untested. A separate piece of work is taking the key back to him.
