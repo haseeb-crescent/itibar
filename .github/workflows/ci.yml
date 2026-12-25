@@ -184,6 +184,8 @@ jobs:
         with:
           name: ci-network-units
           path: .ci-out/network_units
+      - name: Later chains checked against surviving books
+        run: make ci-answer-key
       - name: Tests that need every output
         run: make ci-test-late
       - name: Render a gold bundle

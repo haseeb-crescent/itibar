@@ -485,7 +485,7 @@ The chains decoded for records the corpus left unparsed count here only at posit
 
 Little and Ṣalāḥ al-Dīn al-Idlibī (`labels/ilal/replication/idlibi.yaml`) read the same routes around Hishām in
 opposite ways. Little reads them as borrowed from his version. Al-Idlibī reads them as independent witnesses. Since
-this case was written, the rules behind both readings have been tested on the whole corpus (DECISIONS D277–D279, data
+this case was written, the rules behind both readings have been tested on the whole corpus (DECISIONS D280–D282, data
 in `data/disputes_corpus.json` and `data/disputes_cases.json`).
 
 - **Likeness does not show borrowing by itself.** Two pupils of one teacher have about two fifths of their wording in

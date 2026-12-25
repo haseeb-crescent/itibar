@@ -1,5 +1,5 @@
 """The disputes: Su, Özgür, Shoemaker, and the two other narratives in Motzki's volume (reports/cases/disputes_expectations.md;
-DECISIONS D277-D279). Two rules are tested on the whole corpus: that pupils of one city share wording beyond what their
+DECISIONS D280-D282). Two rules are tested on the whole corpus: that pupils of one city share wording beyond what their
 common teacher explains, and that each pupil keeps a wording of his own.
 
     python -m itibar.cases.disputes corpus     # the two corpus tests -> reports/cases/data/disputes_corpus.json

@@ -1,4 +1,4 @@
-"""The Nāfiʿ file: Juynboll's list of 1993 on trial (reports/cases/nafi_file.md; DECISIONS D273-D276).
+"""The Nāfiʿ file: Juynboll's list of 1993 on trial (reports/cases/nafi_file.md; DECISIONS D276-D279).
 
 Juynboll says Mālik put these traditions into circulation, and that the lines of Nāfiʿ's other pupils are later
 additions. Four questions are asked of every tradition he lists (labels/ilal/replication/nafi_list.yaml, matched to our data

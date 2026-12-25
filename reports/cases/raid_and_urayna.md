@@ -1,6 +1,6 @@
 # Two more narratives: the raid of Hudhayl, and the men of ʿUrayna
 
-Studies: Nicolet Boekhoff-van der Voort, "The Raid of the Hudhayl", and Sean W. Anthony, "Crime and Punishment in Early Medina", both in H. Motzki, *Analysing Muslim Traditions* (2010), 305–383 and 385–465. Encodings: `labels/ilal/replication/raid.yaml` and `crime.yaml`. What each side expects was fixed first, in [disputes_expectations.md](disputes_expectations.md). Data: `data/disputes_cases.json`. DECISIONS D279.
+Studies: Nicolet Boekhoff-van der Voort, "The Raid of the Hudhayl", and Sean W. Anthony, "Crime and Punishment in Early Medina", both in H. Motzki, *Analysing Muslim Traditions* (2010), 305–383 and 385–465. Encodings: `labels/ilal/replication/raid.yaml` and `crime.yaml`. What each side expects was fixed first, in [disputes_expectations.md](disputes_expectations.md). Data: `data/disputes_cases.json`. DECISIONS D282.
 
 ## In plain words
 

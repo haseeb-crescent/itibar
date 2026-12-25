@@ -1,6 +1,6 @@
 # The Nāfiʿ file: did Mālik stand behind these traditions?
 
-Encoding: `labels/ilal/replication/nafi.yaml`, `nafi_list.yaml` and `nafi_match.yaml`. What each side expects was committed first, in [nafi_file_expectations.md](nafi_file_expectations.md). Made by `python -m itibar.cases.nafi_file run`; the counts are in `data/nafi_file.json`, `data/nafi_entries.csv` and `data/nafi_pupils.csv`. DECISIONS D273 to D276.
+Encoding: `labels/ilal/replication/nafi.yaml`, `nafi_list.yaml` and `nafi_match.yaml`. What each side expects was committed first, in [nafi_file_expectations.md](nafi_file_expectations.md). Made by `python -m itibar.cases.nafi_file run`; the counts are in `data/nafi_file.json`, `data/nafi_entries.csv` and `data/nafi_pupils.csv`. DECISIONS D276 to D279.
 
 ## In plain words
 

@@ -1,6 +1,6 @@
 # Özgür: does each student keep his own wording?
 
-Study: Ayşe Mutlu Özgür, "Using Isnād-cum-Matn Analysis to Verify the Authenticity of the Transmission Process of Single Strands" (*Comparative Islamic Studies* 16.1). Encoding: `labels/ilal/replication/p18.yaml` and `p18_chains.csv`. The corpus test was fixed first, in [disputes_expectations.md](disputes_expectations.md). Data: `data/ozgur_chains.csv`, `data/disputes_cases.json`, `data/disputes_corpus.json`. DECISIONS D278.
+Study: Ayşe Mutlu Özgür, "Using Isnād-cum-Matn Analysis to Verify the Authenticity of the Transmission Process of Single Strands" (*Comparative Islamic Studies* 16.1). Encoding: `labels/ilal/replication/p18.yaml` and `p18_chains.csv`. The corpus test was fixed first, in [disputes_expectations.md](disputes_expectations.md). Data: `data/ozgur_chains.csv`, `data/disputes_cases.json`, `data/disputes_corpus.json`. DECISIONS D281.
 
 ## In plain words
 

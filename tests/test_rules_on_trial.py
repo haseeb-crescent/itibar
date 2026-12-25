@@ -1,4 +1,4 @@
-"""The rules on trial (D273-D279): the measures on small made-up sayings, and every number a reader meets against the
+"""The rules on trial (D276-D282): the measures on small made-up sayings, and every number a reader meets against the
 stored results. Nothing here needs the corpus."""
 
 import json

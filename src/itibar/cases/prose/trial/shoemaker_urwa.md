@@ -1,6 +1,6 @@
 # Shoemaker against Görke, Schoeler and Motzki: how many lines reach ʿUrwa?
 
-Study: Stephen J. Shoemaker, "In Search of ʿUrwa's Sīra" (*Der Islam* 85, 2011). Encoding: `labels/ilal/replication/shoe.yaml`. The count was fixed first, in [disputes_expectations.md](disputes_expectations.md). Data: `data/disputes_cases.json`. DECISIONS D279.
+Study: Stephen J. Shoemaker, "In Search of ʿUrwa's Sīra" (*Der Islam* 85, 2011). Encoding: `labels/ilal/replication/shoe.yaml`. The count was fixed first, in [disputes_expectations.md](disputes_expectations.md). Data: `data/disputes_cases.json`. DECISIONS D282.
 
 ## In plain words
 
