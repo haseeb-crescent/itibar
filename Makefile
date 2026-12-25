@@ -143,6 +143,17 @@ common-link-rules:
 	$(PY) -m itibar.common_link_report tables
 	$(PY) -m itibar.common_link_report
 
+## make answer-key: later chains checked against surviving books (D273) -> out/answer_key/, reports/answer_key/ and
+##   reports/answer_key.md (~7 min). Reads books, chains, network_units, texts, units and the wording inputs; writes none
+##   of them. ITIBAR_ANSWER_KEY_DIR sends its own output elsewhere. Half B was run once, on 2026-12-24.
+.PHONY: answer-key ci-answer-key
+ANSWER_KEY_WORKERS ?= 2
+answer-key:
+	$(PY) -m itibar.answer_key run --half A --workers $(ANSWER_KEY_WORKERS)
+	$(PY) -m itibar.answer_key run --half B --workers $(ANSWER_KEY_WORKERS)
+	$(PY) -m itibar.answer_key combine
+	$(PY) -m itibar.answer_key report
+
 ## make network-report: score the predictions -> out/network/{stats,scores}.parquet, reports/network.md, fig8-fig13
 network-report:
 	$(PY) -m itibar.network_stats
@@ -176,7 +187,7 @@ fixture:
 CI_ENV     = ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT)
 CI_WORKERS ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
 CI_TESTS_REBUILD := tests/test_reproducible.py
-CI_TESTS_LATE    := tests/test_network_units.py tests/test_catalogue.py tests/test_sayings.py
+CI_TESTS_LATE    := tests/test_network_units.py tests/test_catalogue.py tests/test_sayings.py tests/test_answer_key.py
 
 ci:
 	$(MAKE) ci-pipeline
@@ -186,6 +197,7 @@ ci-pipeline:
 	$(MAKE) ci-base
 	@# neither part reads what the other writes: each gives the serial run's results with the other's output absent
 	$(MAKE) ci-network-units & n=$$!; $(MAKE) ci-wording; w=$$?; wait $$n && exit $$w
+	$(MAKE) ci-answer-key
 
 ci-base:
 	$(CI_ENV) $(PY) -m itibar.words
@@ -216,6 +228,12 @@ ci-wording:
 
 ci-network-units:
 	$(CI_ENV) $(PY) -m itibar.network_units --fixture --workers $(CI_WORKERS)
+
+# the two halves do not read each other; --fixture goes without the critics' list, which the fixture has not got
+ci-answer-key:
+	$(CI_ENV) $(PY) -m itibar.answer_key run --half A --workers 1 --fixture & a=$$!; \
+	$(CI_ENV) $(PY) -m itibar.answer_key run --half B --workers 1 --fixture; b=$$?; wait $$a && exit $$b
+	$(CI_ENV) $(PY) -m itibar.answer_key combine
 
 ci-test:
 	$(CI_ENV) $(PYTEST) -q -n auto
