@@ -208,12 +208,14 @@ def case_leads(directory):
 
 # The case index groups the cases by subject; a case missing here falls under "Other cases".
 CASE_TOPICS = (
+    ("The rules on trial", ("nafi_file", "su_dives", "ozgur_night_raid", "shoemaker_urwa", "raid_and_urayna",
+                            "nafi_file_expectations", "disputes_expectations")),
     ("Worked cases, in depth", ("innama_al_amal", "man_kadhaba", "aisha_marital_age")),
     ("Worship and daily life", ("fitr", "tah", "five", "see", "dye", "fly", "trip")),
-    ("Law and government", ("adul", "riba", "rule", "ubada", "kal")),
+    ("Law and government", ("adul", "riba", "rule", "ubada", "kal", "surraq", "night")),
     ("Illness, death and destiny", ("ruq", "contagion", "cry", "child", "unborn")),
-    ("The Prophet’s life", ("iqra", "hijra", "hud", "ifk", "murder", "camel", "unw", "flag")),
-    ("Revelation, faith and scripture", ("seven", "book", "straight", "syria", "stone")),
+    ("The Prophet’s life", ("iqra", "hijra", "hud", "ifk", "murder", "camel", "unw", "flag", "raji", "urayna")),
+    ("Revelation, faith and scripture", ("seven", "book", "straight", "syria", "stone", "best3", "ten")),
     ("How the comparison works", ("README", "borrowing")),
 )
 
