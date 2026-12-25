@@ -1,7 +1,8 @@
 # Motzki's answer to Juynboll on the alms of Ramadan. Physical PDF page = printed page + 17.
 # `traced` is his verdict on each pupil's version: `named` (it goes back to the man named), `secondary` (a later
 # composite or a version made on another), `wrong` (a mistake or a forgery). `marks` are the telling details he sorts by.
-# Both were committed before any of our measures was run on the eleven pupils (reports/cases/nafi_file.md).
+# Both were committed before any of our measures was run on the eleven pupils (reports/cases/nafi_file.md). One mark was
+# corrected afterwards: `ordered` had also matched the word for woman, which put it on al-Ḍaḥḥāk's long version.
 study: whither
 kind: catalogue
 citation: Harald Motzki, “Whither Ḥadīth Studies?” In H. Motzki with N. Boekhoff-van der Voort and S. W. Anthony,
@@ -145,7 +146,7 @@ cases:
     claim: Only part of Nāfiʿ's wording can be rebuilt. It has the measure of one ṣāʿ, and the later remark on wheat.
   marks:
     imposed: فرض
-    ordered: امر
+    ordered: امر(?!اه)
     zakat: زكاه (?:الفطر|رمضان)
     sadaqa: صدقه (?:الفطر|رمضان)
     of_ramadan: من رمضان|(?:صدقه|زكاه) رمضان

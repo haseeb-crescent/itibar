@@ -1,0 +1,64 @@
+# Which of our reports each entry of nafi_list.yaml is. `version` is the text in Yaḥyā's Muwaṭṭaʾ (book 8), found by its
+# wording and checked against Juynboll's page order: over the 53 entries that stand in the Muwaṭṭaʾ, his pages and our
+# numbers rise together. `groups` maps each of our groups that holds the saying to `whole` (every version in it) or to a
+# pattern on normal-form text. `not` takes out another saying that shares the group. Only texts whose chain passes through
+# Nāfiʿ are read. The boundaries were set by reading wordings; no count of pupils, books or shared words was looked at.
+# Where two of our groups hold the saying in clearly different forms, only the form of the Muwaṭṭaʾ is taken. That leaves
+# out versions of Nāfiʿ's other pupils, so it favours Juynboll. They are listed under `left_out`.
+study: nafi_match
+kind: list
+entries:
+  8321: {version: 3497000, groups: {44: '(?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر|صدقه رمضان|عن كل صغير وكبير'}, left_out: {1909: paid before people go out to the prayer}}
+  8322: {version: 3551600, groups: {75: whole}}
+  8323: {version: 3544300, groups: {294: whole}}
+  8324: {version: 3582400, groups: {92: whole}, not: 'ايه الرجم فقد|تهلكوا'}
+  8325: {version: 3504900, groups: {558: whole}, left_out: {518: the shoes alone}}
+  8326: {version: 3506500, groups: {202: whole}}
+  8327: {version: 3565600, groups: {62: 'يستوف|يقبض'}}
+  8328: {version: 3578800, groups: {97: whole}}
+  8329: {version: 3570600, groups: {22: 'علي بيع'}}
+  8330: {version: 3562300, groups: {297: 'نخل|الحديثين'}}
+  8331: {version: 3523200, groups: {107: whole}}
+  8332: {version: 3527800, groups: {413: whole, 436: 'فدفد|شرف', 1365: 'السرايا'}}
+  8333: {version: 3584800, groups: {64: whole, 15138: whole}}
+  8334: {version: 3580400, groups: {119: whole}, left_out: {435: another story of a freed girl}}
+  8335: {version: 3599000, groups: {207: whole, 6147: 'سيراء'}}
+  8336: {version: 3553600, groups: {88: whole, 225: 'حاءض'}}
+  8337: {version: 3616500, groups: {754: whole}}
+  8338: {version: 3524300, groups: {1056: 'اناخ|ينيخ|البطحاء|بات بها|بات فيها|نزل|ينزل|يبيت'}}
+  8339: {version: 3546900, groups: {482: whole}, left_out: {1742: answer this invitation}}
+  8340: {version: 3533500, groups: {663: whole}}
+  8341: {version: 3569100, groups: {90: whole}}
+  8342: {version: 3450500, groups: {181: 'رحال'}}
+  8343: {version: 3474900, groups: {836: whole}, left_out: {1546: the prayer after Friday alone}}
+  8344: {version: 3507000, groups: {302: whole}}
+  8345: {version: 3437200, groups: {244: whole}}
+  8346: {version: 3461800, groups: {70: 'مثني|ركعت', 1845: 'مثني', 9556: 'مثني'}, not: 'قبل الظهر'}
+  8347: {version: 3529700, groups: {398: whole}}
+  8348: {version: 3570800, groups: {2714: whole, 22: 'نجش'}}
+  8349: {version: 3609600, groups: {460: whole}}
+  8350: {version: 3439600, groups: {1089: whole}}
+  8351: {version: 3496800, groups: {163: whole, 4654: whole, 11003: whole}}
+  8352: {version: 3612600, groups: {867: whole}}
+  8353: {version: 3501000, groups: {147: whole}}
+  8354: {version: 3522300, groups: {361: whole, 493: whole}}
+  8355: {version: 3562400, groups: {53: 'يبدو|صلاح|تزهو|تزهي|يزهو|تحمر'}}
+  8356: {version: 3609900, groups: {1250: whole}}
+  8357: {version: 3530500, groups: {705: whole, 6162: whole}}
+  8358: {version: 3598300, groups: {104: whole}}
+  8359: {version: 3587400, groups: {1050: whole}, left_out: {16: joined to every intoxicant is wine}}
+  8360: {version: 3563800, groups: {21: 'مزابنه|بالتمر كيلا', 22: 'مزابنه', 53: 'مزابنه|بالتمر كيلا'}}
+  8361: {version: 3491100, groups: {1147: whole}}
+  8362: {version: 3497400, groups: {40: whole, 183: 'تروه|رءيته'}, not: 'تراءي الناس'}
+  8363: {version: 3504100, groups: {19: 'ليله القدر|الاواخر|ليله سبع'}}
+  8364: {version: null, groups: {692: whole}}
+  8365: {version: 3512500, groups: {153: whole}}
+  8366: {version: 3480400, groups: {79: whole}}
+  8367: {version: 3463700, groups: {100: whole}}
+  8368: {version: 3482100, groups: {1300: whole}}
+  8369: {version: 3604800, groups: {124: 'حمي'}}
+  8370: {version: 3567600, groups: {1061: whole, 1012: 'حبل', 22: 'حبل'}}
+  8371: {version: 3565800, groups: {62: 'الركبان|جزافا|السوق|الاسواق|بانتقاله|بنقله|ينقل|نبتاع الطعام|نتبايع الطعام'}}
+  XI 15800: {version: 3521900, groups: {9: 'لبدت|لبد|حتي انحر'}}
+  III 4385: {version: 3564400, groups: {23: 'الذهب'}}
+  VII 9776: {version: 3510900, groups: {582: whole}}

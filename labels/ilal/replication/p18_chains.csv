@@ -1,0 +1,61 @@
+n,student_of_zuhri,book,path,book_id,keys
+1,Mālik,al-Nasāʾī,Ibn al-ʿAlāʾ < ʿAbd Allāh b. Idrīs,17,محمد بن العلاء;عبد الله بن إدريس;مالك بن أنس
+2,Maʿmar,ʿAbd al-Razzāq,his own book,61,عبد الرزاق بن همام;معمر بن راشد
+3,Maʿmar,Ibn Ḥanbal,ʿAbd al-Razzāq,9,أحمد بن محمد بن حنبل;عبد الرزاق بن همام;معمر بن راشد
+4,Maʿmar,Ibn Ḥanbal,Isḥāq b. Manṣūr < ʿAbd al-Razzāq,9,إسحاق بن منصور;عبد الرزاق بن همام;معمر بن راشد
+5,Maʿmar,al-Ṭabarānī,Isḥāq b. Ibrāhīm < ʿAbd al-Razzāq,67,إسحاق بن إبراهيم;عبد الرزاق بن همام;معمر بن راشد
+6,Maʿmar,Muslim,ʿAbd b. Ḥumayd < ʿAbd al-Razzāq,2,عبد الحميد بن حميد;عبد الرزاق بن همام;معمر بن راشد
+7,Ibn ʿUyayna,Saʿīd b. Manṣūr,his own book,18,سعيد بن منصور;سفيان بن عيينة
+8,Ibn ʿUyayna,Muslim,Saʿīd b. Manṣūr,2,سعيد بن منصور;سفيان بن عيينة
+9,Ibn ʿUyayna,Muslim,ʿAmr al-Nāqid,2,عمرو بن محمد;سفيان بن عيينة
+10,Ibn ʿUyayna,Muslim,Yaḥyā al-Naysābūrī,2,يحيى بن يحيى;سفيان بن عيينة
+11,Ibn ʿUyayna,Ibn al-Jārūd,ʿAbd Allāh b. Hāshim,19,عبد الله بن هاشم;سفيان بن عيينة
+12,Ibn ʿUyayna,al-Ṭaḥāwī,Yūnus b. ʿAbd al-Aʿlā,229,يونس بن عبد الأعل;سفيان بن عيينة
+13,Ibn ʿUyayna,al-Ṭabarānī,Yūsuf b. Yazīd < Ibn ʿAbd al-Ḥakam,67,يوسف بن يزيد;عبد الله بن عبد الحكم;سفيان بن عيينة
+14,Ibn ʿUyayna,al-Nasāʾī,al-Ḥārith b. Miskīn,17,حارث بن مسكين;سفيان بن عيينة
+15,Ibn ʿUyayna,al-Nasāʾī,ʿAbd Allāh b. Muḥammad,17,عبد الله بن محمد;سفيان بن عيينة
+16,Ibn ʿUyayna,Abū Dāwūd,Aḥmad b. ʿAmr,4,أحمد بن عمرو;سفيان بن عيينة
+17,Ibn ʿUyayna,al-Bayhaqī,Abū Zakariyyāʾ < Muḥammad b. Yaʿqūb < al-Rabīʿ < al-Shāfiʿī,22,يحيى بن إبراهيم;محمد بن إدريس;سفيان بن عيينة
+18,Ibn ʿUyayna,al-Bayhaqī,al-Ḥākim < Muḥammad b. Yaʿqūb < al-Rabīʿ < al-Shāfiʿī,22,محمد بن عبد الله بن حم;محمد بن إدريس;سفيان بن عيينة
+19,Ibn ʿUyayna,al-Bayhaqī,Aḥmad b. al-Ḥasan < Muḥammad b. Yaʿqūb < al-Rabīʿ < al-Shāfiʿī,22,أحمد بن الحسن;محمد بن إدريس;سفيان بن عيينة
+20,Ibn ʿUyayna,al-Bayhaqī,Abū ʿAmr al-Bisṭāmī < al-Ismāʿīlī < al-Firyābī < ʿAlī b. al-Madīnī,22,جعفر بن محمد;علي بن عبد الله;سفيان بن عيينة
+21,Ibn ʿUyayna,Ibn Ḥanbal,direct,9,أحمد بن محمد بن حنبل;سفيان بن عيينة
+22,Ibn ʿUyayna,al-Bukhārī,ʿAlī b. al-Madīnī,1,علي بن عبد الله;سفيان بن عيينة
+23,Ibn ʿUyayna,al-Tirmidhī,Naṣr b. ʿAlī,3,نصر بن علي;سفيان بن عيينة
+24,Ibn ʿUyayna,Ibn Ḥanbal,Abū Khaythama,9,زهير بن حرب;سفيان بن عيينة
+25,Ibn ʿUyayna,al-Ḥumaydī,his own book,31,عبد الله بن الزبير;سفيان بن عيينة
+26,Ibn ʿUyayna,Ibn Ḥanbal,Isḥāq b. Manṣūr < al-Ḥumaydī,9,إسحاق بن منصور;عبد الله بن الزبير;سفيان بن عيينة
+27,Ibn ʿUyayna,Ibn Ḥanbal,Isḥāq b. Manṣūr,9,إسحاق بن منصور;سفيان بن عيينة
+28,Ibn ʿUyayna,Ibn Abī Shayba,his own book,62,عبد الله بن محمد بن إب;سفيان بن عيينة
+29,Ibn ʿUyayna,Ibn Māja,Ibn Abī Shayba,6,عبد الله بن محمد بن إب;سفيان بن عيينة
+30,Ibn ʿUyayna,Ibn Ḥibbān,al-Ḥasan b. Sufyān < Ibn Abī Shayba,11,حسن بن سفيان;عبد الله بن محمد بن إب;سفيان بن عيينة
+31,Ibn ʿUyayna,Ibn Ḥibbān,ʿUmar b. Muḥammad < ʿAbd al-Jabbār b. al-ʿAlāʾ,11,عمر بن محمد;عبد الجبار بن العل;سفيان بن عيينة
+32,ʿAmr b. Dīnār,Muslim,Muḥammad b. Rāfiʿ < ʿAbd al-Razzāq < Ibn Jurayj,2,محمد بن رافع;عبد الرزاق بن همام;عمرو بن دينار
+33,ʿAmr b. Dīnār,Ibn Ḥanbal,ʿAbd al-Razzāq < Ibn Jurayj,9,عبد الرزاق بن همام;عمرو بن دينار
+34,ʿAmr b. Dīnār,al-Ḥākim,Ismāʿīl b. Muḥammad < Muḥammad b. al-Faraj < Ḥajjāj < Ibn Jurayj,12,محمد بن الفرج;حجاج بن محمد;عمرو بن دينار
+35,ʿAmr b. Dīnār,al-Nasāʾī,Ibrāhīm b. al-Ḥasan < Ḥajjāj < Ibn Jurayj,17,إبراهيم بن الحسن;حجاج بن محمد;عمرو بن دينار
+36,ʿAmr b. Dīnār,al-Nasāʾī,Yūsuf b. Saʿīd < Ḥajjāj < Ibn Jurayj,17,يوسف بن سعيد;حجاج بن محمد;عمرو بن دينار
+37,ʿAmr b. Dīnār,al-Ṭabarānī,ʿAlī b. ʿAbd al-ʿAzīz < Abū ʿUbayd < Ḥajjāj < Ibn Jurayj,67,قاسم بن سلام;حجاج بن محمد;عمرو بن دينار
+38,ʿAmr b. Dīnār (past al-Zuhrī),al-Ṭaḥāwī,Ibrāhīm < Bishr < Ḥammād b. Zayd,229,بشر بن عمر;حماد بن زيد;عمرو بن دينار
+39,ʿAmr b. Dīnār (past al-Zuhrī),al-Ṭabarānī,ʿAlī b. ʿAbd al-ʿAzīz < Ḥajjāj < Ḥammād b. Zayd,67,حجاج بن منهال;حماد بن زيد;عمرو بن دينار
+40,ʿAmr b. Dīnār (past al-Zuhrī),al-Ṭabarānī,ʿAlī b. ʿAbd al-ʿAzīz < Muḥammad b. al-Faḍl < Ḥammād b. Zayd,67,محمد بن الفضل;حماد بن زيد;عمرو بن دينار
+41,ʿAmr b. Dīnār (past al-Zuhrī),al-Ṭabarānī,ʿAbdān < Yaḥyā b. Durust < Ḥammād b. Zayd,67,يحيى بن درست;حماد بن زيد;عمرو بن دينار
+42,ʿAmr b. Dīnār (past al-Zuhrī),Ibn Ḥanbal,Muḥammad b. Abī Bakr < Ḥammād b. Zayd,9,محمد بن أبي بكر;حماد بن;عمرو بن دينار
+43,ʿAmr b. Dīnār,al-Ṭabarānī,ʿAbdān < Yaḥyā b. Durust < Muḥammad b. Thābit,67,يحيى بن درست;محمد بن ثابت;عمرو بن دينار
+44,ʿAmr b. Dīnār,Ibn Ḥanbal,Muḥammad b. Abī Bakr < Muḥammad b. Thābit,9,محمد بن أبي بكر;محمد بن ثابت;عمرو بن دينار
+45,Muḥammad b. ʿAmr,Ibn Ḥibbān,Jaʿfar b. Sinān < ʿAbbās b. Muḥammad < Muḥammad b. ʿUbayd,11,عباس بن محمد;محمد بن عبيد;محمد بن عمرو
+46,Muḥammad b. ʿAmr,Ibn Ḥibbān,Muḥammad b. Aḥmad < al-Ḥusayn b. Ḥurayth < al-Faḍl b. Mūsā,11,حسين بن حريث;فضل بن موسى;محمد بن عمرو
+47,Ibn Isḥāq,Ibn Ḥanbal,Abū Ḥumayd < ʿAbd al-Wahhāb b. Najda < Ismāʿīl b. ʿAyyāsh < Jaʿfar b. al-Ḥārith,9,جعفر بن الحارث;محمد بن إسحاق
+48,Ibn Isḥāq,al-Ṭabarānī,al-Ḥusayn b. Isḥāq < ʿUthmān b. Abī Shayba < Jarīr,67,عثمان بن محمد;جرير بن عبد الحميد;محمد بن إسحاق
+49,Ibn Isḥāq,al-Ṭabarānī,al-Ḥusayn b. Jaʿfar < Minjāb < ʿAlī b. Mushir,67,منجاب بن الحارث;علي بن مسهر;محمد بن إسحاق
+50,Ibn Isḥāq,al-Ṭabarānī,Abū Zurʿa al-Dimashqī < Aḥmad b. Khālid,67,عبد الرحمن بن عمرو;أحمد بن خالد;محمد بن إسحاق
+51,Ibn Isḥāq,al-Ṭabarānī,Aḥmad b. ʿAbd al-Wahhāb < Aḥmad b. Khālid,67,أحمد بن عبد الوهاب;أحمد بن خالد;محمد بن إسحاق
+52,Isḥāq b. Rāshid,al-Ṭabarānī,al-Tustarī < ʿAlī b. Shuʿayb < Hāshim b. al-Qāsim < ʿAbd Allāh b. ʿUtba,67,علي بن شعيب;هاشم بن القاسم;إسحاق بن راشد
+53,Usāma b. Zayd,al-Ṭabarānī,Ismāʿīl b. al-Ḥasan < Aḥmad b. Ṣāliḥ < Ibn Wahb,67,أحمد بن صالح;عبد الله بن وهب;أسامة بن زيد
+54,Usāma b. Zayd,al-Ṭabarānī,Sahl b. Mūsā < Ibn Abī Ṣafwān < Abū Bakr al-Ḥanafī,67,محمد بن عثمان;عبد الكبير بن عبد;أسامة بن زيد
+55,Muslim b. Khālid,Ibn al-Jaʿd,his own book,32,علي بن الجعد;مسلم بن خالد
+56,Muslim b. Khālid,al-Ṭabarānī,Muḥammad b. ʿAbd al-Ṣamad < Ibn al-Jaʿd,67,علي بن الجعد;مسلم بن خالد
+57,Muslim b. Khālid,Ibn Ḥanbal,al-Ḥakam b. Mūsā,9,حكم بن موسى;مسلم بن خالد
+58,ʿAbd al-Raḥmān b. al-Ḥārith,al-Ṭaḥāwī,Muḥammad b. Ibrāhīm < Surayj b. al-Nuʿmān < Ibn Abī l-Zinād,229,سريج بن النعمان;عبد الرحمن بن الحا
+59,ʿAbd al-Raḥmān b. al-Ḥārith (past al-Zuhrī),al-Ṭabarānī,ʿAbd Allāh b. Aḥmad < Dāwūd b. ʿAmr < Ibn Abī l-Zinād,67,داود بن عمرو;عبد الرحمن بن الحا
+60,ʿAbd al-Raḥmān b. Amīn (past al-Zuhrī),al-Ṭabarānī,Ibrāhīm b. Mattūya < Yaḥyā b. ʿUthmān < Muḥammad b. Ḥimyar < Sulaymān,67,يحيى بن عثمان;محمد بن حمير;عبد الرحمن بن آمين
