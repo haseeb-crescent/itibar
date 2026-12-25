@@ -6,7 +6,7 @@ Study: Ayşe Mutlu Özgür, "Using Isnād-cum-Matn Analysis to Verify the Authen
 
 The Prophet was asked about women and children struck in a night raid. Juynboll made Ibn ʿUyayna the man behind this hadith. Özgür says it is al-Zuhrī, and that the lone chains beside Ibn ʿUyayna are genuine. Her evidence is one phrase. ʿAmr b. Dīnār's version answers "they are of their fathers", and al-Zuhrī's other students answer "they are of them".
 
-- **Her sorting is real.** ʿAmr's chains have it in 12 of 12: "of their fathers". Of the 47 others, 44 have "of them".
+- **Her sorting is real.** All 12 of ʿAmr's chains have "of their fathers". Of the 47 others, 44 have "of them".
 - **Such clean sorting is common.** In the corpus a pupil's lines sort this cleanly in 5,492 of 27,949 cases. With the lines shuffled it would be about 535.
 - **It shows that ʿAmr had a wording of his own.** It does not show that he had it from someone other than al-Zuhrī. Ibn ʿUyayna, who heard them both, says ʿAmr told it from al-Zuhrī.
 

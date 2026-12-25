@@ -4,7 +4,7 @@
 
 The first pass of case studies asked how often our leading narrator is the scholar's. It was 9 of 20. That number teaches little. The scholar's answer is itself a guess, so agreeing does not make us right, and disagreeing does not make them wrong.
 
-This pass asks something else. Every study rests on a general rule. The author had one hadith and could only assert the rule. We have the corpus and can test it. So each case below is a rule on trial, with the hadith as its example. What would count for and against each rule was committed before the test was run.
+This pass asks something else. Every study rests on a general rule. The author had one hadith and could only assert the rule. We have the corpus and can test it. So each case below is a rule on trial, with the hadith as its example. For the list and the corpus, what would count for and against the rule was committed before the test was run. Where a count was added later, the report says so.
 
 | The rule | Who leans on it | What the record shows | How far it holds |
 |---|---|---|---|

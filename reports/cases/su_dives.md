@@ -1,6 +1,6 @@
 # Su: can a line around the common link be dated by its wording and its city?
 
-Study: I-Wen Su, "The Merits and Limits of Isnād-Cum-Matn Analysis in Dating Deep Dives" (*Comparative Islamic Studies* 16.1). Encoding: `labels/ilal/replication/dives.yaml`. The tests were fixed first, in [disputes_expectations.md](disputes_expectations.md). Data: `data/disputes_corpus.json`, `data/disputes_cases.json`. DECISIONS D277.
+Study: I-Wen Su, "The Merits and Limits of Isnād-Cum-Matn Analysis in Dating Deep Dives" (*Comparative Islamic Studies* 16.1). Encoding: `labels/ilal/replication/dives.yaml`. The test on the corpus was fixed first, in [disputes_expectations.md](disputes_expectations.md). The look at her own eight lines was not. Data: `data/disputes_corpus.json`, `data/disputes_cases.json`. DECISIONS D277.
 
 ## In plain words
 
