@@ -8,7 +8,7 @@
 study: nafi_match
 kind: list
 entries:
-  8321: {version: 3497000, groups: {44: '(?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر|صدقه رمضان|عن كل صغير وكبير'}, left_out: {1909: paid before people go out to the prayer}}
+  8321: {version: 3497000, groups: {44: '(?:فرض|امر).*?(?:زكاه|صدقه).*?الفطر|صدقه رمضان|عن كل صغير وكبير|يخرجون.{0,8}صدقه الفطر'}, left_out: {1909: paid before people go out to the prayer}}
   8322: {version: 3551600, groups: {75: whole}}
   8323: {version: 3544300, groups: {294: whole}}
   8324: {version: 3582400, groups: {92: whole}, not: 'ايه الرجم فقد|تهلكوا'}

@@ -1,0 +1,407 @@
+"""The Nāfiʿ file: Juynboll's list of 1993 on trial (reports/cases/nafi_file.md; DECISIONS D273-D276).
+
+Juynboll says Mālik put these traditions into circulation, and that the lines of Nāfiʿ's other pupils were invented
+later. Four questions are asked of every tradition he lists (labels/ilal/replication/nafi_list.yaml, matched to our data
+in nafi_match.yaml): is his own condition met, does the answer survive even-handed treatment, who had it first, and whose
+words are they. The wording measure was built on one tradition only, where Motzki had sorted eleven pupils by hand.
+
+    python -m itibar.cases.nafi_file eleven    # the check on Motzki's eleven pupils
+    python -m itibar.cases.nafi_file run       # the whole list -> reports/cases/data/nafi_*.{csv,json}
+    python -m itibar.cases.nafi_file report    # the report, from the stored results and prose/nafi_file.md
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+from collections import Counter, defaultdict
+
+import pandas as pd
+import yaml
+
+from itibar import common_link_rules as rules
+from itibar import data, load, paths
+from itibar import network as NW
+from itibar.ilal import replication as R
+from itibar.structure import students
+from itibar.text import normalize as N
+
+NAFI, MALIK, IBN_UMAR = 7863, 6659, 4967
+MUWATTA = (8, 25, 26, 27, 46)      # Yaḥyā, al-Shaybānī, Abū Muṣʿab, Ibn Wahb, and al-Jawharī's collection of its texts
+AYYUB, LAYTH, UBAYD_ALLAH, MUSA = 746, 6641, 5421, 7756
+THREADS = 2
+
+HELD, RARE, CUT = 0.5, 0.25, 0.25  # a pupil holds a reading in half his versions; a reading is one man's own when the
+#                                    others hold it at most a quarter of the time; the cut comes from the eleven pupils
+MIN_OWN = 3                        # fewer readings of a man's own than this, and nothing can be said about him
+
+_COMMENT = re.compile(r" (?:قال|وقال|سءل|وسءل) (?:مالك|يحيي|محمد بن الحسن|ابو عيسي|ابو داود|ابو عبد الرحمن|الشافعي)\b.*$")
+
+
+def encoding(name: str) -> dict:
+    return yaml.safe_load((R.DIR / f"{name}.yaml").read_text(encoding="utf-8"))
+
+
+def entries() -> list[dict]:
+    """The list with its match, in its own order; the three he adds from other Companions last."""
+    lst, match = encoding("nafi_list"), encoding("nafi_match")["entries"]
+    match = {str(k): v for k, v in match.items()}
+    return [{**e, "key": str(e["mizzi"]), "extra": e in lst["extra"], **match[str(e["mizzi"])]}
+            for e in lst["entries"] + lst["extra"]]
+
+
+# ---------------------------------------------------------------- what is read
+
+class Texts:
+    """Every version of the listed groups, with its chains from the last narrator back to the Companion."""
+
+    def __init__(self, groups):
+        self.con = con = data.views()
+        con.execute(f"SET threads={THREADS}")
+        self.groups = sorted(groups)
+        sel = "(" + ",".join(map(str, self.groups)) + ")"
+        self.t = con.sql(f"""select version_id, book_id, group_id, kind, coalesce(cmp_text, '') as txt, ref_target,
+            chains from read_parquet('{paths.OUT_DIR / "texts.parquet"}') where group_id in {sel}""").df()
+        self.dates = dict(con.sql(f"""select sanad_id, any_value(first_written) from
+            read_parquet('{paths.OUT_DIR / "network/chains.parquet"}') where group_id in {sel} group by 1""").fetchall())
+        self.chains = {c.sanad_id: c for cs in load.chains_by_group(con, self.groups).values() for c in cs}
+        self.names = dict(con.sql("select id, name from rawis").fetchall())
+        self.died = dict(con.sql("select id, death_year from rawis where death_year is not null").fetchall())
+        self.books = dict(con.sql("select id, name from books").fetchall())
+
+    def saying(self, entry: dict, through: int | None = NAFI) -> pd.DataFrame:
+        """The entry's versions, one row per version and chain. A version without its own text ("the same") is kept
+        with `own` False: it counts as a chain and not as a text."""
+        t = self.t[self.t.group_id.isin(entry["groups"])]
+        keep = pd.Series(False, index=t.index)
+        for g, p in entry["groups"].items():
+            here = t.group_id.eq(g)
+            keep |= here if p == "whole" else here & (t.txt.eq("") | t.txt.str.contains(p))
+        if "not" in entry:
+            keep &= ~t.txt.str.contains(entry["not"])
+        rows = []
+        for r in t[keep].itertuples():
+            for sid in r.chains:
+                c = self.chains.get(sid)
+                if c is None:
+                    continue
+                ids = list(c.rawis)
+                if through is not None and through not in ids[1:]:
+                    continue
+                k = ids.index(through) if through is not None else len(ids) - 1
+                rows.append({"version_id": r.version_id, "book_id": r.book_id, "group_id": r.group_id, "sanad_id": sid,
+                             "own": r.kind == "full" and len(r.txt.split()) >= 4, "txt": _COMMENT.sub("", r.txt),
+                             "pupil": ids[k - 1] if k else None, "student": ids[k - 2] if k > 1 else -r.book_id,
+                             "ids": ids, "companion": ids[-1], "written": self.dates.get(sid)})
+        return pd.DataFrame(rows)
+
+
+def vocabulary(con) -> dict[str, int]:
+    """Stem -> the number of our reports it occurs in: how telling a word is (round 2's idea, D161, on words)."""
+    p = paths.ROOT / "out" / "cases" / "vocabulary.parquet"
+    if not p.exists():
+        d = con.sql(f"""select w, count(distinct group_id) as n from (select group_id, unnest(tok_cmp) as w from
+            read_parquet('{paths.OUT_DIR / "texts.parquet"}') where kind = 'full' and group_id is not null)
+            group by 1""").df()
+        d["stem"] = [N.stem(w)[1] for w in d.w]
+        p.parent.mkdir(parents=True, exist_ok=True)
+        d.groupby("stem", as_index=False).n.max().to_parquet(p, index=False)
+    d = pd.read_parquet(p)
+    return dict(zip(d.stem, d.n))
+
+
+# ---------------------------------------------------------------- whose words
+
+_NAMING = {w for x in N.normalize_text("الله رسول النبي نبي صلى وسلم قال قالت وقال فقال حدثنا سمعت").split() for w in (x, N.stem(x)[1])}
+_SMALL = {w for x in N.FUNCTION_WORDS for w in (x, N.stem(x)[1])} - _NAMING
+
+
+def readings(text: str) -> frozenset[str]:
+    """The stems of a text's content words, and each small word joined to the content word beside it, so that «على
+    الناس» and «من المسلمين» count as readings of their own. How a text names the Prophet, and "he said", are left out."""
+    t = []
+    for w in text.split():
+        t.append(w if w in _SMALL or w in _NAMING else N.stem(w)[1])
+    one = {w for w in t if w not in _SMALL and w not in _NAMING and len(w) > 1}
+    two = {f"{a} {b}" for a, b in zip(t, t[1:])
+           if (a in _SMALL) != (b in _SMALL) and a not in _NAMING and b not in _NAMING}
+    return frozenset(one | two)
+
+
+class Wording:
+    """The wording of one saying, pupil by pupil. Each pupil counts once, and inside a pupil each of his students
+    counts once, so a version repeated in many late books weighs no more than one in a single early book."""
+
+    def __init__(self, d: pd.DataFrame, vocab: dict[str, int]):
+        self.vocab = vocab
+        d = d[d.own & d.pupil.notna()].copy()
+        with_malik = set(d.version_id[d.pupil.eq(MALIK)])
+        joint = d.pupil.ne(MALIK) & d.version_id.isin(with_malik)     # one text given for Mālik and another together
+        d = d[~joint].drop_duplicates(["version_id", "pupil"])
+        d["f"] = d.txt.map(readings)
+        self.d = d
+        self.malik_book = d[d.pupil.eq(MALIK) & d.book_id.isin(MUWATTA)]
+        self.profiles = {int(p): self.profile(x) for p, x in d.groupby("pupil")}
+        if len(self.malik_book):
+            self.profiles[MALIK] = self.profile(self.malik_book)
+
+    def weight(self, r: str) -> float:
+        return 1 / (1 + math.log(max(self.vocab.get(w, 1) for w in r.split() if w not in _SMALL)))
+
+    @staticmethod
+    def profile(x: pd.DataFrame) -> dict[str, float]:
+        """Reading -> the share of a man's versions that hold it, each student one voice."""
+        out: Counter = Counter()
+        lines = x.groupby("student")
+        for _, y in lines:
+            for f in y.f:
+                for r in f:
+                    out[r] += 1 / len(y) / lines.ngroups
+        return dict(out)
+
+    def own(self, x: int, but: int | None = None) -> dict[str, float]:
+        """The readings that are x's own: in at least half his versions, and in at most a quarter of the versions of
+        Nāfiʿ's other pupils (`but`: the man under test, left out)."""
+        rest = [p for q, p in self.profiles.items() if q not in (x, but)]
+        if len(rest) < 2:
+            return {}
+        return {r: self.weight(r) for r, v in self.profiles[x].items()
+                if v >= HELD and sum(p.get(r, 0) for p in rest) / len(rest) <= RARE}
+
+    def holds(self, f: frozenset[str], own: dict[str, float]) -> float | None:
+        """The weighted share of a man's own readings that a text holds."""
+        return sum(w for r, w in own.items() if r in f) / sum(own.values()) if len(own) >= MIN_OWN else None
+
+    def versions(self, x: int = MALIK) -> pd.DataFrame:
+        """Every version through a pupil other than x, scored for x's own readings."""
+        own = {p: self.own(x, p) for p in self.profiles}
+        y = self.d[self.d.pupil.ne(x)] if x in self.profiles else self.d[:0]
+        return y.assign(holds=[self.holds(f, own[int(p)]) for f, p in zip(y.f, y.pupil)])
+
+    def pupils(self, x: int = MALIK) -> dict[int, float]:
+        """Pupil -> how much of x's own wording his versions hold: the middle one of his students."""
+        v = self.versions(x).dropna(subset=["holds"])
+        return {int(p): float(y.groupby("student").holds.median().median()) for p, y in v.groupby("pupil")}
+
+    def missing(self) -> dict[int, float]:
+        """Pupil -> the weighted share of the wording that two or more of the others hold and he lacks. If all the
+        others were modelled on one man, he should lack the least."""
+        out = {}
+        for x, mine in self.profiles.items():
+            n = Counter(r for q, p in self.profiles.items() if q != x for r, v in p.items() if v >= HELD)
+            shared = {r: self.weight(r) for r, k in n.items() if k >= 2}
+            if len(shared) >= MIN_OWN:
+                out[x] = sum(w * (1 - mine.get(r, 0)) for r, w in shared.items()) / sum(shared.values())
+        return out
+
+    def likeness(self, a: dict[str, float], b: dict[str, float]) -> float:
+        keys = a.keys() | b.keys()
+        top = sum(self.weight(r) * min(a.get(r, 0), b.get(r, 0)) for r in keys)
+        return top / sum(self.weight(r) * max(a.get(r, 0), b.get(r, 0)) for r in keys)
+
+
+def outside(W: Wording, others: pd.DataFrame) -> pd.DataFrame:
+    """For each pupil: his likeness to the versions of Nāfiʿ's other pupils, and to the nearest other Companion."""
+    o = others[others.own].drop_duplicates(["version_id", "companion"]).copy()
+    o["f"] = o.txt.map(readings)
+    comp = {int(c): W.profile(x.assign(student=x.book_id)) for c, x in o.groupby("companion") if x.version_id.nunique() >= 3}
+    rows = []
+    for p, mine in W.profiles.items():
+        rest = [W.likeness(mine, q) for k, q in W.profiles.items() if k != p]
+        far = max(((W.likeness(mine, q), c) for c, q in comp.items()), default=(0, None))
+        rows.append({"pupil": p, "to_pupils": sum(rest) / len(rest) if rest else None, "to_companion": far[0],
+                     "companion": far[1]})
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- the check on Motzki's eleven
+
+ELEVEN = {6659: "named", 7756: "named", 5421: "named", 746: "named", 6641: "named", 774: "named", 7057: "named",
+          1490: "both", 6013: "secondary", 4968: "secondary", 4555: "wrong"}
+
+
+def eleven() -> pd.DataFrame:
+    e = next(x for x in entries() if x["key"] == "8321")
+    T = Texts(e["groups"])
+    d = T.saying(e)
+    W = Wording(d, vocabulary(T.con))
+    v = W.versions()
+    every = T.saying({**e, "groups": {g: "صاع" for g in e["groups"]}}, through=None)
+    away = every[every.ids.map(lambda i: NAFI not in i)]
+    out = outside(W, away[away.companion.ne(IBN_UMAR)]).set_index("pupil")
+    mid, miss = W.pupils(), W.missing()
+    rows = [{"pupil": p, "name": T.names.get(p), "motzki": ELEVEN.get(p), "versions": int(W.d.pupil.eq(p).sum()),
+             "holds": mid.get(p), "low": v.holds[v.pupil.eq(p)].min(), "high": v.holds[v.pupil.eq(p)].max(),
+             "missing": miss.get(p), **out.loc[p].to_dict()} for p in W.profiles]
+    return pd.DataFrame(rows), W, T, every
+
+
+# ---------------------------------------------------------------- whose pupils branch
+
+BOOKS = {"his nine books": None, "books finished by 241": 241, "books finished by 261": 261, "all books": 9999}
+READINGS = ("two", "strict", "elsewhere")
+OTHER_TRADITIONS = 3               # a man "known elsewhere" has two students in at least three other reports
+
+
+def on(d: pd.DataFrame, books: str) -> pd.DataFrame:
+    if BOOKS[books] is None:
+        return d[d.book_id.isin(NW.book_set(rules.HIS_BOOKS))]
+    return d[d.written.le(BOOKS[books])]
+
+
+class Elsewhere:
+    """In how many of our reports a man has two or more students (his own definition of a partial common link)."""
+
+    def __init__(self):
+        self.reports = {}
+        for name, variant in (("his nine books", "juynboll_sources"), ("all books", "juynboll")):
+            by = defaultdict(set)
+            for g, vs in rules.partial_links(variant).items():
+                for v in vs:
+                    by[v].add(g)
+            self.reports[name] = by
+
+    def solid(self, man: str, books: str, groups) -> bool:
+        by = self.reports["his nine books" if books == "his nine books" else "all books"]
+        return len(by.get(man, set()) - set(groups)) >= OTHER_TRADITIONS
+
+
+def branching_pupils(T: Texts, corpus, d: pd.DataFrame, books: str, groups, elsewhere: Elsewhere) -> dict[int, dict]:
+    """Nāfiʿ's pupils on these books: how many students each has, and whether he counts under each reading.
+    `two`: two students. `strict`: two students who have two themselves. `elsewhere`: two students who have two here or
+    in at least three other traditions, which is the allowance Juynboll gives Mālik's pupils (1993, p. 236)."""
+    chains = [T.chains[s] for s in d.sanad_id.unique()]
+    if not chains:
+        return {}
+    g = NW.graph(int(d.group_id.iloc[0]), chains, corpus)
+    st = students(g.B, g.on, g.sub)
+    out = {}
+    for w in st.get(f"r{NAFI}", ()):
+        mine = st.get(w, set())
+        here = [x for x in mine if len(st.get(x, ())) >= 2]
+        known = [x for x in mine if x in here or elsewhere.solid(x, books, groups)]
+        out[rules.ident(w)] = {"students": len(mine), "two": len(mine) >= 2, "strict": len(here) >= 2,
+                               "elsewhere": len(known) >= 2}
+    return out
+
+
+# ---------------------------------------------------------------- who had it first
+
+# The men Juynboll blames for each pupil's lines (1993, pp. 229-237), and for ʿUbayd Allāh all he names in any tradition.
+BLAMED = {AYYUB: {2491}, LAYTH: {6460}, UBAYD_ALLAH: {3567, 7426, 5049, 9880, 927, 8271}}
+RELIABLE = 9                       # the ordinal of ṣadūq, the lowest grade the critics accept
+
+
+def first(T: Texts, corpus, d: pd.DataFrame) -> dict[int, dict]:
+    """For each pupil but Mālik: the oldest book with his line, the oldest with a text of its own, whether a man other
+    than those blamed carries it, and whether a line of accepted narrators exists."""
+    out = {}
+    for p, x in d[d.pupil.notna()].groupby("pupil"):
+        blamed = BLAMED.get(int(p), set())
+        free = x[[not blamed & set(i[1:] + i[:1]) for i in x.ids]] if blamed else x
+        died = min((T.died[b] for b in blamed if b in T.died), default=None)
+        ok = [all(corpus.narrators.ordinal[v] >= RELIABLE for v in i[:i.index(NAFI)] if v in corpus.narrators.ordinal)
+              for i in x.ids]
+        texts = x[x.own]
+        o = x.sort_values("written").iloc[0] if x.written.notna().any() else None
+        out[int(p)] = {
+            "chains": len(x), "books": int(x.book_id.nunique()),
+            "first": None if o is None or pd.isna(o.written) else int(o.written),
+            "first_book": None if o is None else int(o.book_id),
+            "first_text": None if not texts.written.notna().any() else int(texts.written.min()),
+            "reliable": any(ok), "first_reliable": x.written[ok].min() if any(ok) else None,
+            "blamed": bool(blamed), "other_carrier": len(free) > 0 if blamed else None,
+            "before_blamed": bool(free.written.lt(died).any()) if blamed and died else None}
+    return out
+
+
+# ---------------------------------------------------------------- one tradition, and the list
+
+def rank(values: dict[int, float], x: int) -> float | None:
+    """Where x stands among the others: 0 lowest, 1 highest, ties halved."""
+    if x not in values or len(values) < 4:
+        return None
+    rest = [v for k, v in values.items() if k != x]
+    return sum((v < values[x]) + 0.5 * (v == values[x]) for v in rest) / len(rest)
+
+
+def one(T: Texts, corpus, vocab, elsewhere: Elsewhere, e: dict) -> tuple[dict, list[dict]]:
+    d = T.saying(e)
+    row = {"key": e["key"], "label": e["label"], "muwatta": e["muwatta"], "extra": e["extra"],
+           "versions": int(d.version_id.nunique()), "chains": int(d.sanad_id.nunique()),
+           "pupils": int(d.pupil.nunique())}
+    people: dict[int, dict] = defaultdict(dict)
+    for b in BOOKS:
+        for basis in ("chains", "texts"):
+            x = on(d if basis == "chains" else d[d.own], b)
+            got = branching_pupils(T, corpus, x, b, e["groups"], elsewhere)
+            for r in READINGS:
+                row[f"{r}|{b}|{basis}"] = sum(v[r] for p, v in got.items() if p != MALIK)
+                row[f"malik {r}|{b}|{basis}"] = bool(got.get(MALIK, {}).get(r))
+            if basis == "chains":
+                for p, v in got.items():
+                    if isinstance(p, int):
+                        people[p][f"students|{b}"] = v["students"]
+    for p, v in first(T, corpus, d).items():
+        people[p].update(v)
+    others = {p: v for p, v in people.items() if p != MALIK}
+    row["others_by_211"] = sum((v.get("first") or 9999) <= 211 for v in others.values())
+    row["others_by_211_reliable"] = sum((v.get("first_reliable") or 9999) <= 211 for v in others.values())
+    # whose words
+    W = Wording(d, vocab)
+    row["with_text"] = len(W.profiles)
+    row["own_readings"] = len(W.own(MALIK)) if MALIK in W.profiles else 0
+    row["has_malik_book"] = len(W.malik_book) > 0
+    held, miss = W.pupils(MALIK) if MALIK in W.profiles else {}, W.missing()
+    row["scored"], row["hold_malik"] = len(held), sum(v >= CUT for v in held.values())
+    row["malik_missing"], row["malik_rank"] = miss.get(MALIK), rank(miss, MALIK)
+    for p, v in held.items():
+        people[p]["holds"] = v
+    for p, v in miss.items():
+        people[p]["missing"], people[p]["missing_rank"] = v, rank(miss, p)
+    # the same question asked of every other pupil in Mālik's place
+    for p in W.profiles:
+        if p == MALIK:
+            continue
+        h = {q: v for q, v in W.pupils(p).items() if q != MALIK}
+        people[p]["own_scored"], people[p]["own_held"] = len(h), sum(v >= CUT for v in h.values())
+    # controls: versions known to come through Mālik in later books, and versions that never touch Nāfiʿ
+    own = W.own(MALIK) if MALIK in W.profiles else {}
+    if len(own) >= MIN_OWN:
+        m = d[d.pupil.eq(MALIK) & d.own & ~d.book_id.isin(MUWATTA)].drop_duplicates("version_id")
+        h = [W.holds(readings(t), own) for t in m.txt]
+        row["malik_line_scored"], row["malik_line_hold"] = len(h), sum(v >= CUT for v in h)
+        z = T.saying(e, through=None)
+        z = z[z.own & z.ids.map(lambda i: NAFI not in i)].drop_duplicates("version_id")
+        z = z[~z.version_id.isin(d.version_id)]
+        h = [W.holds(readings(t), own) for t in z.txt]
+        row["away_scored"], row["away_hold"] = len(h), sum(v >= CUT for v in h)
+    # a true source for comparison: Mālik's surviving book among his own pupils in later books
+    m = T.saying(e, through=MALIK)
+    m = m[m.own & m.ids.map(lambda i: NAFI in i)] if len(m) else m
+    if len(m):
+        book = m.book_id.isin(MUWATTA)
+        V = Wording(m.assign(pupil=m.pupil.where(~book, 0)).assign(pupil=lambda y: y.pupil.fillna(0)), vocab)
+        row["book_rank"] = rank(V.missing(), 0)
+    return row, [{"key": e["key"], "label": e["label"], "pupil": p, "name": T.names.get(p), **v} for p, v in people.items()]
+
+
+def run(only: list[str] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    es = [e for e in entries() if not only or e["key"] in only]
+    T = Texts({g for e in es for g in e["groups"]})
+    corpus, vocab, elsewhere = load.corpus(), vocabulary(T.con), Elsewhere()
+    rows, people = [], []
+    for e in es:
+        r, p = one(T, corpus, vocab, elsewhere, e)
+        rows.append(r)
+        people += p
+    return pd.DataFrame(rows), pd.DataFrame(people)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("what", choices=["eleven", "run", "report"])
+    a = ap.parse_args()
+    if a.what == "eleven":
+        print(eleven()[0].sort_values("holds").round(2).to_string())
