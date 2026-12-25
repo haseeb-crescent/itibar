@@ -288,6 +288,9 @@ Input: [emadjumaah/hadith-kg](https://huggingface.co/datasets/emadjumaah/hadith-
 upstream build reads a 2017 MongoDB dump of an Arabic hadith project it does not name, plus a
 meaning-groups CSV; narrator resolution, meaning grouping, the narrator grades and the recorded
 hadith grades are that project's, not ours.
+That project is most likely Jawāmiʿ al-Kalim, the hadith database Islamweb publishes for Qatar's Ministry of
+Endowments: Mairaj Syed's [Hadith Network Project](https://mairajsyed.faculty.ucdavis.edu/?p=130) works from it, and
+its count of 49,845 transmitters matches the corpus's 49,844 to one. Neither side has confirmed this yet.
 
 **Whose verdicts the narrator labels are** (PR 5, audit §11.7). A sample of 40 narrators of
 al-Bukhārī or Muslim, checked against Shamela's *Taqrīb al-Tahdhīb* and *Taḥrīr Taqrīb al-Tahdhīb*
