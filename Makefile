@@ -154,6 +154,19 @@ answer-key:
 	$(PY) -m itibar.answer_key combine
 	$(PY) -m itibar.answer_key report
 
+## make traces: two traces a forger could not see (reports/invisible_traces.md) -> out/traces/, reports/invisible_traces/,
+##   fig28-fig29 (~4 min). Reads rawis, chains, books and network_units; writes none of them. ITIBAR_TRACES_DIR sends its own
+##   output elsewhere. The untouched halves were run once, 2026-12-26.
+.PHONY: traces
+traces:
+	$(PY) -m itibar.traces names --half seen
+	$(PY) -m itibar.traces names --half untouched
+	$(PY) -m itibar.traces sayings --half A
+	$(PY) -m itibar.traces sayings --half B
+	$(PY) -m itibar.traces together
+	$(PY) -m itibar.traces lists
+	$(PY) -m itibar.traces report
+
 ## make network-report: score the predictions -> out/network/{stats,scores}.parquet, reports/network.md, fig8-fig13
 network-report:
 	$(PY) -m itibar.network_stats
@@ -187,7 +200,8 @@ fixture:
 CI_ENV     = ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT)
 CI_WORKERS ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
 CI_TESTS_REBUILD := tests/test_reproducible.py
-CI_TESTS_LATE    := tests/test_network_units.py tests/test_catalogue.py tests/test_sayings.py tests/test_answer_key.py
+CI_TESTS_LATE    := tests/test_network_units.py tests/test_catalogue.py tests/test_sayings.py tests/test_answer_key.py \
+                    tests/test_traces.py
 
 ci:
 	$(MAKE) ci-pipeline

@@ -31,8 +31,8 @@ someone was still printing stickers, new ones would keep turning up faster than 
   made up carelessly, but not that some were.
 - **On trusted chains, new sayings run out when they should.** After 303 AH the doubles say that
   {B:sayings>bands>trusted>303>forecast|pct} of the sayings in the next sixty years of books should already be known. We counted
-  {B:sayings>bands>trusted>303>count|pct}. If one saying in twelve in those books had been freshly made up, we would have
-  noticed.
+  {B:sayings>bands>trusted>303>count|pct}. Most of the rest turn out to be old as well, so at most two or three in
+  a hundred can be fresh inventions.
 - **On chains with a weak or unknown man, they do not.** There the doubles say {B:sayings>bands>weak>303>forecast|pct} and the count is
   {B:sayings>bands>weak>303>count|pct}. The critics marked those chains as weak, and here the count is on their side. But a man is often
   called unknown *because* he turns up only once or twice, so part of this is bound to happen, invention or not.
@@ -48,6 +48,8 @@ someone was still printing stickers, new ones would keep turning up faster than 
   tests. We tested that by planting inventions among the real data. The forecast never noticed a steady inventor, however
   busy. And one early writer accused of inventing 150 companions gave them perfectly good old names, if he did
   invent them (section 4).
+- *It does not see a new chain put under an old saying.* The second test looks for new sayings. Someone who gave a known saying a
+  better chain added nothing new.
 - *A chain that was not invented can still carry a mistake.* Men forget, mix up names, and improve a story.
 - *Nothing here says that any one man existed, or that any hadith is authentic.*
 
@@ -113,7 +115,7 @@ freed slaves add nothing: a kunya is recorded separately for only {untouched:nam
 tribe for {untouched:names>resolution>has>tribe>known|pct} of known but {untouched:names>resolution>has>tribe>unknown|pct} of unknown men. Men of generations 3 and 7 died about sixty years
 apart, near 100 and 162 AH, and even there the guess is right only seven times in ten. So **one man's names cannot tell 100 AH from 150 AH.**
 
-**A group: to within about twenty years.** With a hundred men, half of all tries land this close to the truth:
+**A group: to within about twenty years.** This is how close to the truth 19 tries in 20 land:
 
 [[groups]]
 
@@ -150,7 +152,7 @@ one in six of those placed 90 to 165 has a name from about 200.
   only through liars ({seen:names>through_forgers>liars>excess|ptsn} points). That was found by looking, and it did not come
   back in the untouched half ({untouched:names>through_forgers>liars>excess|ptsn}).
 - *One man entered twice.* Leaving out {untouched:names>without_doubles>men_dropped|n} men who may be the same as another gives
-  {untouched:names>without_doubles>middle_200>excess|ptsn} points for the third row.
+  {untouched:names>without_doubles>middle_200>excess|ptsn} points for the men placed 90 to 165.
 - *The region*, or *a few common names*.
 
 **The strongest objection.** A clever inventor does not use the names of his own day. He uses old ones, and then the names look right.
@@ -192,11 +194,11 @@ Of {lists:lists>unknown_men|n} unknown men placed before 165, {lists:lists>late_
 so the list is a place to start looking and not a list of inventions.
 
 - **They do not gather around anyone.** The ten busiest students have {untouched:names>gathers>student>on_top|ci} of them, where chance gives
-  {untouched:names>gathers>student>by_chance>value|pct}. It is the same for teachers, compilers, books and subjects.
+  {untouched:names>gathers>student>by_chance>value|pct}. That is not clearly more. Teachers, compilers, books and subjects show nothing either.
 - **Many stand in family chains**, from father to son: {lists:lists>who>family_chain>late|pct}, against {lists:lists>who>family_chain>other|pct} of the other unknown men. So that does not set them apart.
 - **They are more often Syrian**: {lists:lists>who>syria>late|pct} against {lists:lists>who>syria>other|pct}. That is the one difference that stands
   out, and it was found by looking through several.
-- **Some have a simple explanation.** Sulaymān b. Hishām, an Umayyad prince, is on the list. Rūḥ b. Rūḥ appears with his father, whose name he
+- **Some have a simple explanation.** Sulaymān b. Hishām is on the list, and he was a real Umayyad prince. Rūḥ b. Rūḥ appears with his father, whose name he
   shares.
 - **Most enter late.** The first book to name half of them was written in 360 AH or after.
 
@@ -219,7 +221,9 @@ al-Dāraquṭnī and Abū l-Shaykh of Isfahan bring {B:sayings>lean>top_share_of
 
 [[variants]]
 
-Nothing changes with the subject, the books of oddities or the regional collections. The last two rows matter most. The shortfall
+Trusted chains look the same in every row. On weak chains the count is below the forecast nearly everywhere after 261, but a single
+subject has fewer sayings, and some rows no longer stand out from the shuffles. Leaving out the books of oddities or the regional collections does
+not remove it after 303. The last two rows matter most. The shortfall
 is much larger where the weakest man is only *unknown* than where he is known to be weak.
 
 **The strongest objection.** That last point cuts both ways. A man is unknown because few reports go through him. If he had passed
@@ -227,7 +231,8 @@ on well-known sayings to several students, somebody would have known him. So cha
 nowhere else. That is why the next check matters.
 
 **Rating men without the circle.** The critics rated men partly by whether they told odd reports. So we rated each man again, using only
-critics who died before the books in question were written, and leaving out every remark about odd or unknown reports.
+critics who died before the books in question were written, and leaving out every remark about odd or unknown reports. The forecasts here use only chains of the same kind, so their counts are lower than the
+first columns, which look in every earlier book.
 
 [[critics]]
 
@@ -246,8 +251,14 @@ noticed nine times in ten:
 [[planted]]
 
 **The forecast never notices a steady inventor.** It would notice a wave of invention after 261 on trusted chains if it made up
-{B:sayings>planted>trusted burst 261>least|pct} of the sayings, and after 303 at {B:sayings>planted>trusted burst 303>least|pct}. That rules out a late wave. It says nothing
-about invention that was already going on when the first books were written.
+{B:sayings>planted>trusted burst 261>least|pct} of the sayings, and after 303 at {B:sayings>planted>trusted burst 303>least|pct}. That rules out a
+large, sudden wave there. Invention that grew slowly from 150 on would need to reach {B:sayings>planted>trusted rising 303>least|pct} after 303 to be noticed.
+
+**What the plain count can say.** It needs no forecast. Whoever makes up a saying after 303 adds a new one, however steadily he
+works. On trusted chains only {B:sayings>bands>trusted>303>count|less} of the sayings in those books seem new, and most of these are old ones after all (section 8). So after 303 at
+most two or three in a hundred can be fresh inventions. For the books after 241 the figure is {B:sayings>bands>trusted>241>count|less}, before any such second look. The further back
+we go, the less this says, and before the first books it says nothing. It also misses **a new chain put under an old
+saying**, because that saying is not new.
 
 **A second design.** A real saying was heard by several people, so a later book has some chance of finding it by another road. A made-up
 one has no other road. We took each saying that only one compiler had by a given year, and asked how often a new compiler found it within a century by a
@@ -260,7 +271,9 @@ road that shares nobody with the first except the companion.
 - **Counted by theme and companion it is lower**, {B:sayings>lone_by_report>261>rates>ratio|ratio} after 261. That is a mild sign in the skeptic's favor. This
   count was added after the predictions.
 - **It is a blunt tool.** Inventions would have to be {B:sayings>lone>261>rates>least_noticed|pct} of these one-compiler sayings on weak and rejected chains to be noticed.
-- **No single man stands out.** Sayings that only one man tells do not gather on men whose sayings are never found again, beyond chance.
+- **No small group of men stands out.** We looked for men whose one-compiler sayings are almost never found again. There are no more of
+  them than chance gives. When we planted a few inventors holding {B:sayings>lone>261>men>planted>1>share|pct} of these sayings, the test caught them
+  {B:sayings>lone>261>men>planted>1>caught|pct} of the time.
 
 **The strongest objection.** Joseph Schacht and Michael Cook argued that chains *spread*: a man who likes a saying gives it a second road of
 his own. Then "found by another road" proves nothing. This test cannot answer that. It can only say that anyone who did this did it as
@@ -283,7 +296,7 @@ Shayba's book. A century and a half later al-Dāraquṭnī has it as a saying of
 ## 9. Was al-Bayhaqī right?
 
 Al-Bayhaqī, who died in 458, wrote that the hadiths had all been collected by his day. If someone brought one that nobody else had, it was
-not to be accepted ([the passage](../docs/METHODS.md)). That can be counted. Of the themes in books after 458,
+not to be accepted ([the passage](../docs/METHODS.md#time-and-the-network)). That can be counted. Of the themes in books after 458,
 **{B:sayings>bayhaqi>all>theme>known|ci} are already in an earlier book**, and the forecast was {B:sayings>bayhaqi>all>theme>forecast|pct}. We had
 said beforehand that 95% would make him right. The figure is on the line, so by our own rule the answer is *unclear*. Some later books gather
 older ones that are now lost. Without those it is {B:sayings>bayhaqi>without_lost>theme>known|ci}.
@@ -314,12 +327,12 @@ whole range is on one side of its line.
 - **Real transmission is not simply proved.** It fails where the weak chains bring too much that is new (G2) and where the early critics' praise means something
   (G3). On the names it is *unclear*: the difference is about where we drew the line.
 - **The critics' account does best on the sayings and worst on the men.** Their weak chains do bring more that is new. But the later names do not gather
-  under the men they rejected, and those men's lone sayings are found again as often as anyone's.
+  under the men they rejected, and by wording, those men's lone sayings are found again about as often as anyone's.
 - N2, N4 and L1 were not blind guesses. The seen half had already shown which way they would go.
 
 **The skeptic's best reply.** Most of the inventing was done early, before the books, by people close to the men they wrote about. Neither test can
-see that. What is ruled out here is the wide version: that inventing went on through the third and fourth centuries on chains of trusted men, or
-that most of the unknown early men were made up by someone who used the names around him.
+see that. And a new chain for an old saying leaves no trace here either. What is ruled out is the wide version: that trusted chains went on bringing many
+new sayings into the fourth century, or that most of the unknown early men were made up by someone who used the names around him.
 
 ## 12. Other marks a forger could not see
 
@@ -365,4 +378,4 @@ Four more, tried briefly on the seen half only. None is scored.
 - The critics' remarks were sorted by key words and not read one by one. The readings of {hand:read|n} sayings and the list of invented men were made for
   this report, and no specialist has checked them.
 - What was added after the predictions is marked where it appears: the counts by theme and companion, the second search, the split of the weak chains, men known only
-  through liars, and the table on al-Bayhaqī. [DECISIONS.md](../DECISIONS.md) gives the reasons, and [METHODS.md](../docs/METHODS.md) the definitions.
+  through liars, and the table on al-Bayhaqī. [DECISIONS.md](../DECISIONS.md) gives the reasons (D288–D292), and [METHODS.md](../docs/METHODS.md) the definitions.

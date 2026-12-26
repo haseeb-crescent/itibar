@@ -90,7 +90,7 @@ def tables(r: dict) -> dict[str, str]:
     out = {"scores": scores(r)}
     t, u = n["tests"], r["seen"]["names"]["tests"]
     names = (("early_150", "placed 60 to 115, names from about 150"), ("early_200", "placed 60 to 115, names from about 200"),
-             ("middle_200", "placed 90 to 165, names from about 200"), ("middle_240", "placed 90 to 165, names from about 240"),
+             ("middle_240", "placed 90 to 165, names from about 240"), ("middle_200", "placed 90 to 165, names from about 200"),
              ("middle_200_own", "… own name alone"), ("middle_200_father", "… father's name alone"),
              ("middle_200_grandfather", "… grandfather's name alone"), ("middle_200_common", "… common names only"),
              ("no_region", "… without holding the region fixed"), ("with_tribe", "… men with a tribe's surname"),

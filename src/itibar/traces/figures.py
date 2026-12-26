@@ -12,6 +12,7 @@ NAMES, SAYINGS = "fig28_names_by_generation", "fig29_forecast_and_count"
 
 
 def save(fig, name: str, d: pd.DataFrame) -> None:
+    plt.rcParams["svg.hashsalt"] = name      # the same file each time
     for ext in ("png", "svg"):
         fig.savefig(paths.FIGURES_DIR / f"{name}.{ext}", dpi=200, bbox_inches="tight", metadata={"Date": None} if ext == "svg" else None)
     d.to_csv(paths.FIGURES_DIR / f"{name}.csv", index=False)
