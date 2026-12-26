@@ -1,0 +1,161 @@
+"""python -m itibar.lost_teachers trial --half A|B | build | sheets | climb --half A|B | report
+
+Reads the built data (ITIBAR_OUT_DIR, ITIBAR_PARQUET_DIR) and writes only to ITIBAR_LOST_TEACHERS_DIR and reports/lost_teachers."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import time
+
+import numpy as np
+import pandas as pd
+
+from itibar import paths
+from itibar.answer_key import stats as T
+from itibar.answer_key import words
+from itibar.lost_teachers import base, collection, names, shelves, sheets, trial
+
+DATA = paths.REPORTS_DIR / "lost_teachers" / "data"
+
+
+def out(half: str | None = None):
+    d = base.out_dir() / (half or "both")
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def write(path, x) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(x, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def ready(half: str | None):
+    w = base.world(half)
+    V = words.versions(w)
+    lines = base.Lines(w, V)
+    return w, lines, lines.told(base.roster(w))
+
+
+def middle(d: pd.DataFrame, col: str, mean: bool = False, draws: int = 1000) -> dict:
+    """The median (or mean) of one figure per teacher and saying. The interval resamples sayings, whoever taught them."""
+    d = d.dropna(subset=[col])
+    if not len(d):
+        return {"n": 0, "median": None, "low": None, "high": None}
+    d = d.sort_values([col, "saying"], kind="stable")
+    v, codes = d[col].to_numpy(float), pd.factorize(d["saying"], sort=True)[0]
+    k, rng = codes.max() + 1, np.random.default_rng(3)
+
+    def at(times) -> float:
+        if mean:
+            return float((v * times).sum() / times.sum())
+        c = np.cumsum(times)
+        return float((v[np.searchsorted(c, c[-1] / 2)] + v[np.searchsorted(c, c[-1] / 2, side="right")]) / 2)
+    r = [at(np.bincount(rng.integers(0, k, k), minlength=k)[codes]) for _ in range(draws)]
+    return {"n": len(d), "median": round(at(np.ones(len(v))), 4), "low": round(float(np.quantile(r, .025)), 4),
+            "high": round(float(np.quantile(r, .975)), 4)}
+
+
+def trial_results(w, h: pd.DataFrame, n: pd.DataFrame, expected: trial.Expected) -> dict:
+    """The figures behind predictions 1a to 1e, and the table by period."""
+    three = h[h["left"].ge(3)]
+    cols = ["likeness", "old", "single", "fellows"]
+    g = trial.by_saying(three, cols, ("period", "man", "saying"))
+    g["gain"], g["beats"] = g["likeness"] - g["old"], (g["likeness"] > g["single"]) + 0.5 * (g["likeness"] == g["single"])
+    r = {"by_period": {p: {c: middle(x, c, draws=300) for c in cols} | {"beats": T.rate(x, "beats")} for p, x in g.groupby("period")},
+         "zuhri": {c: middle(g[g["man"].eq(7272)], c, draws=300) for c in cols},
+         "gain": middle(g, "gain"), "beats_early": T.rate(g[g["period"].eq("died by 130")], "beats")}
+    c = trial.covered(h, expected, w.corpus.narrators)
+    c = trial.by_saying(c.assign(inside=c["inside"].astype(float)), ["inside"], ("period", "man", "saying"))
+    r["covered"] = {"all": T.rate(c, "inside"), **{p: T.rate(x, "inside") for p, x in c.groupby("period")}}
+    m = n.groupby(["man", "saying"])[["same", "chance", "above"]].mean().reset_index()
+    o = n[n["open"]].groupby(["man", "saying"])[["same", "chance", "above"]].mean().reset_index()
+    per = m["man"].map(lambda x: base.period(int(w.corpus.narrators.death[x])))
+    r["names"] = {"all": {k: T.rate(m, k) for k in ("same", "chance", "above")},
+                  "open": {k: T.rate(o, k) for k in ("same", "chance", "above")},
+                  **{p: {k: T.rate(m[per.eq(p)], k) for k in ("same", "chance", "above")} for p in sorted(set(per))}}
+    s = base.cfg()
+    k = h[h["left"].ge(2) & h["hidden"].gt(0)]
+    k = k.assign(kept=k["likeness"] - k.groupby(["man", "saying"])["likeness"].transform("mean"))
+    good, bad = k[k["level"].between(*s["trusted"])], k[k["level"].between(*s["weak"])]
+    r["ratings"] = {"trusted_less_weak": T.difference(good, bad, "kept"), "plain": T.difference(good, bad, "likeness"),
+                    "by_level": {int(a): {"n": len(x), "kept": round(float(x["kept"].mean()), 4)} for a, x in k.groupby("level")}}
+    e = h[h["left"].ge(3)]
+    e = e.assign(w=1 / e.groupby(["man", "saying"])["likeness"].transform("size"))
+    kinds = {}
+    for p, x in e.groupby("period"):
+        t = {c: float((x[c] * x["w"]).sum()) for c in ("same", "swap", "other", "only_hidden", "only_rebuilt")}
+        his = t["same"] + t["swap"] + t["other"] + t["only_hidden"]
+        kinds[p] = {c: round(v / his, 4) for c, v in t.items()}
+    r["kinds_of_difference"] = kinds
+    return r
+
+
+def run_trial(half: str, workers: int) -> None:
+    t = time.time()
+    w, lines, told = ready(half)
+    sw = base.swaps()
+    h = trial.hidden(lines, told, sw, workers)
+    h.to_parquet(out(half) / "hidden.parquet", index=False)
+    n = names.pairs(w, told, lines)
+    n.to_parquet(out(half) / "names.parquet", index=False)
+    if half == "A":
+        d = trial.ways(w, lines, told, sw, h, workers=workers)
+        d.to_parquet(out("A") / "ways.parquet", index=False)
+        trial.ways_table(d).reset_index(names="way").to_csv(out("A") / "ways.csv", index=False)
+    expected = trial.Expected(pd.read_parquet(out("A") / "hidden.parquet"))
+    write(out(half) / "trial.json", trial_results(w, h, n, expected))
+    print(f"[{half}] trial done ({time.time() - t:.0f} s)", flush=True)
+
+
+def run_build(workers: int) -> None:
+    """Every saying, both halves. The printed ranges come from half A."""
+    t = time.time()
+    w, lines, told = ready(None)
+    ha = pd.read_parquet(out("A") / "hidden.parquet")
+    h = pd.concat([ha, pd.read_parquet(out("B") / "hidden.parquet")], ignore_index=True)
+    expected = trial.Expected(ha)
+    men = collection.listed(w, told, h)
+    d = collection.build(w, lines, told, men["teacher"], expected, base.swaps(), workers)
+    DATA.mkdir(parents=True, exist_ok=True)
+    men.to_csv(DATA / "teachers.csv", index=False)
+    expected.table().to_csv(DATA / "expected.csv", index=False)
+    shelves.save(d, DATA / "texts.parquet")
+    s = shelves.table(w, lines, told)
+    shelves.save(s, DATA / "shelves.parquet")
+    pd.concat([shelves.by_city(s).assign(chapters="all"), shelves.by_city(s, legal=True).assign(chapters="legal")]).to_csv(
+        DATA / "by_city.csv", index=False)
+    print(f"built {len(men)} collections, {len(d)} texts, {len(s)} rows on the shelves ({time.time() - t:.0f} s)", flush=True)
+
+
+def run_sheets() -> None:
+    w = base.world(None)
+    V = words.versions(w)
+    expected = trial.Expected(pd.read_parquet(out("A") / "hidden.parquet"))
+    d = sheets.run(w, V, expected, sheets.load())
+    d.to_parquet(out() / "sheets.parquet", index=False)
+    d.drop(columns=[c for c in ("rebuilt",) if c in d]).to_csv(DATA / "sheets.csv", index=False)
+    print(d.groupby("sheet")[["found", "likeness", "single", "fellows", "middle", "inside"]].mean(numeric_only=False))
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(prog="itibar.lost_teachers", description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("trial",):
+        p = sub.add_parser(name)
+        p.add_argument("--half", choices=("A", "B"), required=True)
+        p.add_argument("--workers", type=int, default=4)
+    p = sub.add_parser("build")
+    p.add_argument("--workers", type=int, default=4)
+    sub.add_parser("sheets")
+    a = ap.parse_args(argv)
+    if a.cmd == "trial":
+        run_trial(a.half, a.workers)
+    elif a.cmd == "build":
+        run_build(a.workers)
+    else:
+        run_sheets()
+
+
+if __name__ == "__main__":
+    main()

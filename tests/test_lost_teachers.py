@@ -1,0 +1,250 @@
+"""The lost teachers: the vote and who carries each word, hiding a student and a road, the printed range, the search for a
+sheet's report, how a chain grows, and the shelves."""
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from itibar.answer_key import base as key
+from itibar.answer_key.words import Version, likeness
+from itibar.lost_teachers import base, names, sheets, shelves, texts, trial, vote
+from tests.synthetic import make_corpus
+
+PROPHET_COMPANION, OTHER_COMPANION, SOURCE, TEACHER, A, B, C, D, LOW1, LOW2, FELLOW = 11, 21, 12, 13, 14, 15, 16, 17, 18, 19, 20
+
+
+def t(s: str) -> tuple[str, ...]:
+    return tuple(s.split())
+
+
+def world(chains: dict, people=None):
+    folk = {PROPHET_COMPANION: {"rank_no": 1, "death": 60}, OTHER_COMPANION: {"rank_no": 1, "death": 60},
+            SOURCE: {"rank_no": 2, "death": 95},
+            TEACHER: {"rank_no": 2, "death": 124}, A: {"rank_no": 2, "death": 150}, B: {"rank_no": 2, "death": 155},
+            C: {"rank_no": 8, "death": 160}, D: {"rank_no": 2, "death": 300, "birth": 240}, LOW1: {"rank_no": 2, "death": 200},
+            LOW2: {"rank_no": 2, "death": 205}, FELLOW: {"rank_no": 2, "death": 130}} | (people or {})
+    corpus = make_corpus(folk, {10: {"author_no": 1}, 20: {"author_no": 2}})
+    return key.World(con=None, corpus=corpus, rawis={s: c[0] for s, c in chains.items()},
+                     saying={s: c[1] for s, c in chains.items()}, group={s: 1 for s in chains}, book={s: 20 for s in chains},
+                     hadith={s: s for s in chains}, year={20: 250}, compiler={}, books_of={})
+
+
+UP = (TEACHER, SOURCE, PROPHET_COMPANION)
+
+
+@pytest.fixture
+def told():
+    chains = {1: ((A, *UP), "q"), 2: ((LOW1, B, *UP), "q"), 3: ((LOW2, B, *UP), "q"), 4: ((C, *UP), "q"),
+              5: ((FELLOW, SOURCE, PROPHET_COMPANION), "q"), 6: ((D, *UP), "q")}
+    w = world(chains)
+    V = {1: Version(1, (1,), t("one two three four")), 2: Version(2, (2,), t("one two three five")),
+         3: Version(3, (3,), t("one two three five")), 4: Version(4, (4,), t("one two extra words here three four")),
+         5: Version(5, (5,), t("other text of the same thing")), 6: Version(6, (6,), t("one two three four"))}
+    lines = base.Lines(w, V)
+    return lines, lines.told([TEACHER])[TEACHER]
+
+
+def test_the_vote_keeps_what_most_have_and_says_who_has_it():
+    x = [t("a b c d"), t("a b x d"), t("a b c d e")]
+    cols = vote.lay_out(x, [1, 1, 1])
+    got = vote.decide(cols, [1, 1, 1], 0.5)
+    assert tuple(w for _, w, _ in got if w) == t("a b c d")
+    c = next(c for c, w, _ in got if w == "c")
+    assert sorted(c.words["c"]) == [0, 2] and c.words["x"] == [1]
+
+
+def test_a_stock_swap_lends_its_vote():
+    x = [t("he said go"), t("then-said he go"), t("he told go")]
+    swaps = {"said": frozenset({"told"}), "told": frozenset({"said"})}
+    plain = vote.decide(vote.lay_out(x, [1] * 3), [1] * 3, 0.6)
+    lent = vote.decide(vote.lay_out(x, [1] * 3, swaps), [1] * 3, 0.6, swaps)
+    assert not {"said", "told"} & {w for _, w, _ in plain}
+    assert {"said", "told"} & {w for _, w, _ in lent}
+
+
+def test_the_layout_does_not_depend_on_the_order_of_the_versions():
+    x = [t("a b c d e f"), t("a c d x f"), t("b c d e f g"), t("a b d e f")]
+    first = vote.best(vote.lay_out(x, [1] * 4), [1] * 4, x, [0.3, 0.5])[1]
+    for p in ([3, 1, 0, 2], [2, 3, 1, 0]):
+        y = [x[i] for i in p]
+        assert vote.best(vote.lay_out(y, [1] * 4), [1] * 4, y, [0.3, 0.5])[1] == first
+
+
+def test_students_are_named_men_who_can_have_met_him(told):
+    lines, x = told
+    assert set(x.by["q"]) == {A, B, C}                  # D died in 300, and the fellow pupil never names the teacher
+    assert x.by["q"][B] == [2, 3]
+    assert x.names[1] == {SOURCE}
+
+
+def test_a_hidden_student_takes_every_version_of_his_with_him(told):
+    _, x = told
+    x.shared[1] = frozenset({A, B})
+    assert set(x.without("q", frozenset({B}))) == {C}
+
+
+def test_a_student_with_students_of_his_own_has_more_say(told):
+    lines, x = told
+    vids, who, weight = texts.says(lines, TEACHER, x.by["q"])
+    say = {p: sum(z for z, q in zip(weight, who) if q == p) for p in set(who)}
+    assert say[A] == say[C] == 1 and say[B] == pytest.approx(2 ** 0.5)
+
+
+def test_the_page_says_what_all_agree_on_and_what_was_left_out(told):
+    lines, x = told
+    r = texts.rebuild(lines, TEACHER, x.by["q"])
+    d = texts.detail(r, {v: lines.V[v].words for v in r.versions}, lines.V, {})
+    assert d["words"][:3] == list(t("one two three")) and d["agreed"][:3] == [True] * 3
+    assert d["agreed"][3] is False and {z["text"] for z in d["lost"][3]} | {d["words"][3]} == {"four", "five"}
+    assert d["passages"] == []                           # one student only: no marked alternative
+
+
+def test_a_passage_that_two_students_have_is_kept_beside_the_text():
+    chains = {i: ((p, *UP), "q") for i, p in enumerate((A, B, C, LOW1, LOW2), 1)}
+    w = world(chains)
+    long, short = t("a b k l m n c d"), t("a b c d")
+    V = {i: Version(i, (i,), long if i <= 2 else short) for i in chains}
+    lines = base.Lines(w, V)
+    r = texts.rebuild(lines, TEACHER, lines.told([TEACHER])[TEACHER].by["q"])
+    d = texts.detail(r, {v: V[v].words for v in V}, V, {})
+    assert r.words == short and [p["text"] for p in d["passages"]] == ["k l m n"] and d["passages"][0]["after"] == 2
+
+
+def test_fellow_pupils_never_touch_the_teacher(told):
+    lines, x = told
+    f = trial.fellows(lines, {"q": [1, 2, 3, 4, 5, 6]}, TEACHER, "q", frozenset({SOURCE}))
+    assert f == {SOURCE: {FELLOW: [5]}}
+
+
+def test_differences_add_up():
+    same, swap, other, mine, his = trial.differences(t("a b c d"), t("a x d e"), {"b": frozenset({"x"}), "x": frozenset({"b"})})
+    assert same + swap + other + his == 4 and same + swap + other + mine == 4 and swap == 1
+
+
+def test_the_printed_range_covers_what_it_should():
+    rng = np.random.default_rng(1)
+    n = 4000
+    d = pd.DataFrame({"man": 1, "saying": [f"s{i}" for i in range(n)], "period": "died by 130", "left": rng.integers(1, 12, n),
+                      "fit": rng.random(n)})
+    d["likeness"] = np.clip(d["fit"] * 0.6 + rng.normal(0.2, 0.08, n), 0, 1)
+    e = trial.Expected(d.iloc[:2000])
+
+    class N:
+        death = {1: 120}
+    c = trial.covered(d.iloc[2000:], e, N)
+    assert 0.76 < c["inside"].mean() < 0.84
+    assert e.of(120, 4, 0.95)["middle"] > e.of(120, 4, 0.05)["middle"]
+
+
+def test_luck_is_judged_given_the_companion():
+    chains = {}
+    for k in range(4):                                   # four sayings from one companion, always through the same man
+        chains[10 * k + 1] = ((A, *UP), f"q{k}")
+        chains[10 * k + 2] = ((B, *UP), f"q{k}")
+    w = world(chains)
+    V = {s: Version(s, (s,), t("a b c d")) for s in chains}
+    lines = base.Lines(w, V)
+    d = names.pairs(w, lines.told([TEACHER]), lines)
+    assert d["same"].all() and (d["chance"] == 1).all() and (d["above"] == 0).all()
+
+
+# ---------------------------------------------------------------- the sheets
+
+def marker(chains, words, kinds, monkeypatch, tmp_path):
+    w = world(chains)
+    monkeypatch.setattr(sheets.paths, "OUT_DIR", tmp_path)           # no extra tables
+
+    class Con:
+        def execute(self, *a):
+            return self
+
+        def fetchall(self):
+            return [(s, k) for s, k in kinds.items()]
+    w.con = Con()
+    V = {s: Version(s, (s,), x) for s, x in words.items()}
+    d = pd.DataFrame({"man": 1, "saying": [f"s{i}" for i in range(300)], "period": "died by 130", "left": [1, 2, 3] * 100,
+                      "fit": np.linspace(0, 1, 300), "likeness": np.linspace(0, 1, 300)})
+    return sheets.Marker(w, V, trial.Expected(d), {TEACHER})
+
+
+FILLER = {100 + i: t(f"f{i} g{i} h{i} i{i} common words") for i in range(12)}
+
+
+@pytest.fixture
+def mark(monkeypatch, tmp_path):
+    chains = {1: ((LOW1, A, *UP), "q"), 2: ((B, *UP), "q"), 3: ((C, *UP), "q"), 4: ((FELLOW, SOURCE, PROPHET_COMPANION), "q"),
+              5: ((B, TEACHER), "z")}
+    chains |= {s: ((FELLOW, SOURCE, OTHER_COMPANION), f"f{s}") for s in FILLER}
+    words = {1: t("kin mercy throne rope cut join"), 2: t("kin mercy throne rope cut"), 3: t("kin mercy throne rope tie"),
+             4: t("kin mercy hung upon rope cut"), 5: t("tax magians hajar took")} | FILLER
+    return marker(chains, words, {1: 1, 2: 1, 3: 1, 4: 1, 5: 3}, monkeypatch, tmp_path)
+
+
+def sheet(reports, road=(A,)):
+    return sheets.Sheet("s", "papyrus", "a page", TEACHER, frozenset(road), 200, "an edition", reports)
+
+
+def report(words, level="prophet", nm=(SOURCE, PROPHET_COMPANION), torn=False):
+    return sheets.Report("s", "1", "1", TEACHER, nm, level, " ".join(words), torn, words=words)
+
+
+def test_the_road_is_hidden_and_the_report_is_found_without_it(mark):
+    r = report(t("kin mercy throne rope cut join"))
+    d = mark.mark(sheet([r]), r)
+    assert d["found"] and d["students"] == 2 and d["best"] == 2          # not version 1, which is the sheet's own road
+    assert d["likeness"] == pytest.approx(likeness(r.words, d["rebuilt"].split()))
+    assert d["fellows"] < d["likeness"] and d["same_name"] is True
+    assert d["later_best"] == d["later_worst"] == "prophet" and d["only_better"] is False
+
+
+def test_a_report_nobody_has_from_him_is_not_found(mark):
+    d = mark.mark(sheet([]), report(t("camels graze beside distant wells")))
+    assert not d["found"] and not d["found_anywhere"]
+
+
+def test_a_chain_that_grew_is_seen_and_one_that_did_not_is_too(mark):
+    grew = mark.mark(sheet([]), report(t("kin mercy throne rope cut join"), "prophet, broken", (0,)))
+    assert grew["only_better"] is True and grew["same_name"] is None
+    kept = mark.mark(sheet([]), report(t("tax magians hajar took"), "later", ()))
+    assert kept["found"] and kept["only_better"] is False and kept["later_worst"] == "later"
+
+
+def test_a_torn_report_is_marked_on_the_words_it_has(mark):
+    d = mark.mark(sheet([]), report(t("kin mercy throne rope cut missing"), torn=True))
+    has = set(d["rebuilt"].split())
+    assert d["usable"] and d["found"] and d["likeness"] == pytest.approx(len(has & set(t("kin mercy throne rope cut missing"))) / 6)
+    assert not mark.mark(sheet([]), report(t("kin mercy"), torn=True))["usable"]
+
+
+def test_a_sheets_text_is_read_like_our_versions():
+    assert sheets.body("قال رسول الله صلى الله عليه وسلم: لا تقاطعوا ولا تدابروا") == ("لا", "تقاطعوا", "ولا", "تدابروا")
+
+
+# ---------------------------------------------------------------- the shelves
+
+def test_places_are_pooled_and_a_region_gives_way_to_its_city():
+    assert shelves.places("الشام ، المدينة") == ["Syria, no city given", "Medina"] or \
+        shelves.places("الشام ، المدينة") == ["Medina", "Syria, no city given"]
+    assert shelves.places("دمشق ، الشام") == ["Damascus"]
+    assert shelves.places("بنانة") == ["elsewhere"] and shelves.places(None) == []
+
+
+def test_the_odds_are_the_answer_keys():
+    assert shelves.odds_row(5, "trusted") == "cite.students.3+.trusted"
+    assert shelves.odds_row(1, "none") == "cite.students.1"
+    assert 0.8 < float(shelves.odds()["cite.students.3+.trusted"]["rate"]) < 0.83
+
+
+def test_what_stood_on_a_citys_shelf_by_a_year():
+    d = pd.DataFrame({"teacher": [1, 2, 3], "saying": ["a", "a", "b"], "died": [120, 148, 160], "places": [["Kufa"], ["Kufa", "Basra"], ["Kufa"]],
+                      "several_places": [False, True, False], "students": [1, 4, 5], "odds": [.6, .8, .8], "legal": [True, True, False],
+                      "line": ["one student", "several students", "several students"]})
+    x = shelves.standing(d, "Kufa", 150)
+    assert x["saying"].tolist() == ["a"] and x["teacher"].tolist() == [2] and x["teachers_there"].tolist() == [2]
+    c = shelves.by_city(d).set_index(["place", "quarter"])
+    assert c.loc[("Kufa", 150), "several students"] == 1 and c.loc[("Kufa", 150), "several students, teacher of one place"] == 0
+    assert shelves.quarter(150) == 150 and shelves.quarter(151) == 175
+
+
+def test_the_chapters_of_the_law_exist():
+    assert len(set(base.cfg()["legal"])) == len(base.cfg()["legal"]) > 50

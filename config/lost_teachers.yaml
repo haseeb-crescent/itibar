@@ -1,0 +1,79 @@
+# The lost teachers (reports/lost_teachers.md; DECISIONS, the section of the same name). The predictions were committed before
+# any of this was settled (reports/lost_teachers_predictions.md).
+
+# Who is on the list. No book of his own in out/books.parquet.
+rule: {worst_level: 4, died: [90, 215], generations: [2, 10]}
+# A teacher gets a page when this many of his sayings have at least this many students.
+page:
+  sayings: 100
+  students: 3
+  # A teacher with fewer is taken in when he has this many, and a hidden student of his is recovered at least as well as for
+  # the middle one of the teachers above who died in the same period.
+  fewer: 30
+
+# How a text is rebuilt. Settled on half A (reports/lost_teachers.md, "What helped").
+rebuild:
+  # The share of the votes a word needs. Each saying takes the one that brings the text nearest to the versions in hand.
+  keep: [0.25, 0.3, 0.35, 0.4, 0.45, 0.5]
+  # A student's say grows with the number of his own students for the saying, to this power.
+  backed: 0.5
+  # A run of at least so many words that lost the vote, but that so many students have, is kept beside the text.
+  passage: {words: 3, students: 2}
+  # Stock swaps count as one word when we ask what every student agrees on. The swap has been seen in so many themes.
+  swap_themes: 100
+
+# How close a rebuilt text should be. One student is hidden, and the text rebuilt from the rest is set against his.
+expect:
+  periods: {"died by 130": [0, 130], "died 131 to 170": [131, 170], "died 171 to 215": [171, 215]}
+  students: [[1, 1], [2, 2], [3, 3], [4, 5], [6, 9], [10, 999]]
+  range: [0.1, 0.9]
+  smallest: 60          # a cell with fewer hidden students than this takes the next wider one
+
+# Critics' levels (Ibn Ḥajar, 1 best): who counts as trusted and who as weak.
+trusted: [1, 3]
+weak: [5, 12]
+
+# The shelves of the cities. Recorded places (rawis.iqama) as they are pooled; a place not listed is left as "elsewhere". A
+# region says nothing where the same man also has a city in it. Names of tribes and quarters are not places here.
+places:
+  Medina: [المدينة, قباء, السنح, الحرقات]
+  Mecca: [مكة, جدة]
+  Kufa: [الكوفة]
+  Basra: [البصرة, الخريبة, الأبلة, أبلة, المربد]
+  Wasit: [واسط]
+  Baghdad: [بغداد, المخرم, الكرخ, الرصافة, الزعفرانية, المدائن, الأنبار, سر من رأى, سامراء]
+  Damascus: [دمشق, داريا]
+  Homs: [حمص]
+  Rest of Syria: [فلسطين, الرملة, عسقلان, بيروت, الأردن, القدس, بيت المقدس, طبرية, صور, صيدا, صيداء, قيسارية, قنسرين, حلب,
+                  أنطاكيا, المصيصة, طرسوس, أيلة, بعلبك, أذنة, عكا]
+  Egypt: [مصر, الإسكندرية, تنيس, دمياط]
+  Yemen: [اليمن, صنعاء, صنعاء اليمن, زبيد, عدن, ذمار, الجند, جند]
+  Khurasan and the East: [مرو, مرو الروذ, نيسابور, بلخ, هراة, بخارى, سمرقند, ترمذ, طوس, سرخس, نسا, أبيورد, جرجان, الري, أصبهان,
+                          قزوين, طبرستان, طالقان, فارياب, خوارزم, سجستان, كرمان, دامغان, قومس, بوشنج]
+  The Jazira: [الجزيرة, الرقة, حران, الموصل, نصيبين, الرها, رأس العين]
+  Yamama: [اليمامة]
+  Ta'if: [الطائف]
+  North Africa and Spain: [إفريقية, القيروان, الأندلس, المغرب, بلاد المغرب, أطرابلس المغرب, برقة]
+regions:
+  Syria, no city given: {word: الشام, holds: [Damascus, Homs, Rest of Syria]}
+  Hijaz, no city given: {word: الحجاز, holds: [Medina, Mecca, Ta'if]}
+  Iraq, no city given: {word: العراق, holds: [Kufa, Basra, Wasit, Baghdad]}
+  Khurasan and the East: {word: خراسان, holds: [Khurasan and the East]}
+# The legal chapters: the branches of the source's own table of contents that hold rules (topics at level 2, by id). Worship
+# from purity to vows, sales and property, rulings, and the law of the family.
+legal: [29849, 30234, 30692, 30838, 30920, 30984, 31219, 35416, 36180, 36957, 38316, 38359, 39393, 39751, 39893, 41583, 42316,
+        42388, 42391, 42480, 42529, 42570, 42720, 42739, 42787, 42944, 42972, 43090, 43097, 43109, 43150, 43225, 43257, 43264,
+        43293, 43437, 43469, 43623, 43659, 43664, 46937, 47364, 48060, 48271, 48360, 48393, 48423, 48458, 48491, 48496, 48592,
+        48886, 49857, 49906, 50001, 55067]
+
+# The answer sheets. A report of the sheet is found among the later versions told from the teacher when the rarer words the two
+# share reach `alike` of the weight of both. A torn report counts the share of its own words that are found (`torn`). Both
+# were settled on half A, with hidden students in the place of sheets, before any sheet was opened (`itibar.lost_teachers.sheets`).
+# A match between `read_from` and the line is read by eye and counted apart, never in the scored figure.
+sheets:
+  alike: 0.5
+  torn: 0.7
+  read_from: 0.35
+  least_words: 4
+  least_words_torn: 6
+  least_reports: 20       # fewer than this and no prediction is scored on that kind of sheet
