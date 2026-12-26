@@ -12,7 +12,7 @@ import pandas as pd
 
 from itibar import paths, translate
 from itibar.answer_key.report import table
-from itibar.lost_teachers import base
+from itibar.lost_teachers import base, shelves
 
 HOME = paths.REPORTS_DIR / "lost_teachers"
 DATA, PAGES = HOME / "data", HOME / "teachers"
@@ -227,6 +227,21 @@ def write() -> int:
         (PAGES / f"{slug(m)}.md").write_text(w.page(m), encoding="utf-8")
     (PAGES / "README.md").write_text(w.index(), encoding="utf-8")
     return len(w.men)
+
+
+def shelf(place: str, year: int, legal: bool = False) -> pd.DataFrame:
+    """What could have been learned in a place by a year, in words: which saying, from whom, how it is known and how surely he taught it."""
+    d = shelves.standing(pd.read_parquet(DATA / "shelves.parquet"), place, year, legal)
+    if not len(d):
+        return pd.DataFrame(columns=["saying"])
+    t = pd.read_parquet(DATA / "texts.parquet", columns=["teacher", "saying", "text", "likely"])
+    d = d.merge(t, how="left", on=["teacher", "saying"])
+    return pd.DataFrame({
+        "saying": d["saying"], "in_english": [openings().get(q) or "" for q in d["saying"]], "teacher": [name(int(m)) for m in d["teacher"]],
+        "died": d["died"], "his_other_places": ["; ".join(p for p in z if p not in (place, "elsewhere")) for z in d["places"]],
+        "students": d["students"], "students_lived_in": d["student_places"].map("; ".join), "how_it_is_known": d["line"],
+        "he_taught_it": d["odds"].round(2), "teachers_there": d["teachers_there"], "rebuilt_text": d["text"].fillna(""),
+        "expected_closeness": d["likely"].round(2)})
 
 
 def show(m: int) -> str:

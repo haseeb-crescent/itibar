@@ -383,6 +383,13 @@ def test_every_teacher_has_a_page_that_says_it_is_not_his_book():
     assert all(p.name in index for p in files.values()) and "|  |" not in index
 
 
+def test_anyone_can_ask_what_a_shelf_held():
+    d = pages.shelf("Medina", 95, legal=True)
+    assert len(d) and d["saying"].is_unique and d["died"].le(95).all() and d["he_taught_it"].between(0, 1).all()
+    assert d.loc[d["students"].lt(2), "rebuilt_text"].eq("").all()
+    assert not d["his_other_places"].str.contains("Medina").any() and not len(pages.shelf("Atlantis", 150))
+
+
 # ---------------------------------------------------------------- the run on the fixture
 
 def test_the_fixture_run():

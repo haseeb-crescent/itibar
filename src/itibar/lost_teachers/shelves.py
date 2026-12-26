@@ -5,7 +5,6 @@ say that he did."""
 from __future__ import annotations
 
 import csv
-import json
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
@@ -139,7 +138,3 @@ def standing(d: pd.DataFrame, place: str, year: int, legal: bool = False) -> pd.
 def save(d: pd.DataFrame, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     d.to_parquet(path, index=False, compression="zstd", compression_level=19)
-
-
-def main_json(d: pd.DataFrame) -> str:
-    return json.dumps(json.loads(d.to_json(orient="records")), ensure_ascii=False, indent=0)

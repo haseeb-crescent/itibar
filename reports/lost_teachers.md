@@ -234,10 +234,11 @@ them through three students or more. A few of those:
 | [النبي قدمه من كان رسول الله يقدم ضعفة أهله بغلس ويأمرهم](https://haseeb-crescent.github.io/itibar/reports/301/931800/) | Ḥabīb b. Abī Thābit (119) | 2 | two students | 71% | 0.42 |
 | [لا يدخل الجنة إلا مؤمن وهذه أيام أكل وشرب أيام منى](https://haseeb-crescent.github.io/itibar/reports/72/2584800/) | Ḥabīb b. Abī Thābit (119) | 2 | two students | 71% | 0.55 |
 
-The same question can be put for any city and year:
+The same question can be put for any place in the figure and any year. The answer is a table with one line for each saying: what, from whom,
+through how many students, and how likely he taught it.
 
 ```bash
-uv run python -c "import pandas as pd; from itibar.lost_teachers import shelves; print(shelves.standing(pd.read_parquet('reports/lost_teachers/data/shelves.parquet'), 'Kufa', 150, legal=True))"
+uv run python -m itibar.lost_teachers shelf Kufa 150 --legal > kufa.csv
 ```
 
 Three cautions, for anyone who wants to use the shelves to ask why the imams disagreed:

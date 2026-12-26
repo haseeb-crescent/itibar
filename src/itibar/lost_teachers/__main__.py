@@ -1,5 +1,5 @@
 """python -m itibar.lost_teachers trial --half A|B | build | rehearse | sheets | climb --half A|B | further | pages |
-fixture | report [--check] | show <teacher>
+fixture | report [--check] | show <teacher> | shelf <place> <year> [--legal]
 
 Reads the built data (ITIBAR_OUT_DIR, ITIBAR_PARQUET_DIR) and writes only to ITIBAR_LOST_TEACHERS_DIR and reports/lost_teachers."""
 
@@ -221,6 +221,10 @@ def main(argv=None) -> None:
     p.add_argument("--check", action="store_true")
     p = sub.add_parser("show")
     p.add_argument("teacher", type=int)
+    p = sub.add_parser("shelf")
+    p.add_argument("place")
+    p.add_argument("year", type=int)
+    p.add_argument("--legal", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "trial":
         run_trial(a.half, a.workers)
@@ -242,6 +246,8 @@ def main(argv=None) -> None:
         figure.shelves()
     elif a.cmd == "report":
         report.main(a.check)
+    elif a.cmd == "shelf":
+        print(pages.shelf(a.place, a.year, a.legal).to_csv(index=False), end="")
     else:
         print(pages.show(a.teacher))
 
