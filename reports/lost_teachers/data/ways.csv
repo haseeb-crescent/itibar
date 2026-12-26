@@ -1,0 +1,14 @@
+way,"authors, against the book: median",died 131 to 170: median,died 171 to 215: median,died by 130: median,"authors, against the book: mean",died 131 to 170: mean,died 171 to 215: mean,died by 130: mean
+answer key's vote,0.898,0.6409,0.7745,0.534,0.8572,0.6293,0.7309,0.5476
+"columns, half the votes",0.9057,0.6606,0.7875,0.5452,0.8616,0.6419,0.7399,0.5565
+"columns, the share that fits best",0.9137,0.6743,0.795,0.5812,0.8706,0.6603,0.748,0.5858
+"the same, backed students count more",0.9147,0.6772,0.7922,0.5851,0.8728,0.6625,0.749,0.5922
+in two stages,0.9123,0.6713,0.7924,0.5706,0.8691,0.6576,0.7468,0.5782
+by the critics' rating,0.9143,0.6719,0.7946,0.5653,0.8688,0.6569,0.7483,0.5811
+by how well he keeps a text,0.9137,0.6741,0.7981,0.5793,0.87,0.661,0.7496,0.5861
+stock swaps as one word,0.9143,0.6731,0.7922,0.5831,0.871,0.6609,0.7483,0.5904
+the version most like the rest,0.9062,0.6493,0.7826,0.5611,0.8665,0.6363,0.733,0.5735
+one student on average,0.8124,0.5792,0.6925,0.4764,0.7943,0.5766,0.6684,0.4945
+"the same, backed students count more (swaps forgiven)",0.9247,0.7057,0.8158,0.6206,0.8857,0.6881,0.7693,0.622
+stock swaps as one word (swaps forgiven),0.9268,0.7057,0.8176,0.624,0.8865,0.6909,0.7704,0.6243
+sayings,845.0,600.0,596.0,590.0,845.0,600.0,596.0,590.0

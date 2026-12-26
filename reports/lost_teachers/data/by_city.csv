@@ -1,0 +1,207 @@
+place,quarter,teachers,sayings,several students,two students,one student,one weak line,"several students, teacher of one place",chapters
+Baghdad,125,1,870,142,124,319,285,0,all
+Baghdad,150,9,5740,1174,887,2106,1573,540,all
+Baghdad,175,21,2814,606,451,1254,503,16,all
+Baghdad,200,34,5324,1225,840,2587,672,8,all
+Baghdad,225,46,8410,1436,1739,4623,612,251,all
+Basra,100,29,1711,69,146,512,984,51,all
+Basra,125,38,6813,945,1046,2372,2450,367,all
+Basra,150,74,7811,1406,1062,3202,2141,978,all
+Basra,175,55,8311,2793,1180,3263,1075,1644,all
+Basra,200,66,9729,2746,1725,4399,859,1989,all
+Basra,225,54,6994,1341,1282,3676,695,794,all
+Damascus,100,5,148,5,15,30,98,2,all
+Damascus,125,18,2016,147,253,566,1050,33,all
+Damascus,150,26,1154,83,189,356,526,44,all
+Damascus,175,16,2099,427,305,706,661,91,all
+Damascus,200,13,2777,500,414,1299,564,359,all
+Damascus,225,13,1277,119,216,742,200,19,all
+Egypt,100,14,1126,36,105,439,546,7,all
+Egypt,125,28,3569,267,508,988,1806,10,all
+Egypt,150,35,2653,207,389,977,1080,96,all
+Egypt,175,29,3757,817,617,1552,771,691,all
+Egypt,200,13,1161,64,199,722,176,16,all
+Egypt,225,17,1227,82,173,775,197,9,all
+"Hijaz, no city given",100,1,4,0,0,3,1,0,all
+"Hijaz, no city given",125,3,68,3,7,40,18,2,all
+"Hijaz, no city given",150,2,208,8,25,31,144,0,all
+Homs,100,3,73,2,3,4,64,0,all
+Homs,125,9,699,26,66,136,471,5,all
+Homs,150,12,788,34,91,172,491,13,all
+Homs,175,6,1287,135,217,616,319,90,all
+Homs,200,5,473,48,68,154,203,48,all
+Homs,225,7,687,60,112,409,106,38,all
+"Iraq, no city given",125,1,687,61,100,123,403,0,all
+"Iraq, no city given",150,1,19,1,3,1,14,0,all
+"Iraq, no city given",175,3,798,53,134,414,197,0,all
+"Iraq, no city given",200,4,473,60,85,228,100,0,all
+"Iraq, no city given",225,1,1,0,0,0,1,0,all
+Khurasan and the East,125,7,2264,134,321,621,1188,0,all
+Khurasan and the East,150,15,3184,486,467,1006,1225,4,all
+Khurasan and the East,175,15,1249,152,195,489,413,31,all
+Khurasan and the East,200,22,3072,587,543,1388,554,34,all
+Khurasan and the East,225,43,7912,1530,1485,4105,792,39,all
+Kufa,100,25,3302,273,401,1245,1383,165,all
+Kufa,125,59,5097,451,687,1945,2014,282,all
+Kufa,150,68,10122,2311,1507,3302,3002,963,all
+Kufa,175,44,7430,2062,1157,2716,1495,1461,all
+Kufa,200,68,10904,3006,1733,4508,1657,895,all
+Kufa,225,45,6334,1240,1220,3270,604,734,all
+Mecca,100,4,1063,89,141,324,509,0,all
+Mecca,125,22,5627,497,751,1591,2788,280,all
+Mecca,150,20,4929,994,757,1734,1444,346,all
+Mecca,175,14,1428,209,231,665,323,54,all
+Mecca,200,13,4730,1468,672,1981,609,20,all
+Mecca,225,12,2308,357,380,1189,382,4,all
+Medina,100,42,5567,318,624,1968,2657,284,all
+Medina,125,86,12797,1687,1676,3772,5662,608,all
+Medina,150,105,11462,2098,1551,3534,4279,1119,all
+Medina,175,39,2622,381,334,1093,814,80,all
+Medina,200,21,3984,694,690,1772,828,430,all
+Medina,225,7,1363,213,218,720,212,23,all
+North Africa and Spain,100,1,53,4,3,19,27,0,all
+North Africa and Spain,125,4,1619,107,201,368,943,0,all
+North Africa and Spain,150,2,126,3,14,17,92,0,all
+North Africa and Spain,175,1,80,15,14,23,28,0,all
+North Africa and Spain,200,3,11,0,0,9,2,0,all
+North Africa and Spain,225,3,671,133,126,325,87,0,all
+Rest of Syria,100,3,109,3,6,23,77,0,all
+Rest of Syria,125,5,593,26,69,141,357,3,all
+Rest of Syria,150,5,479,26,58,122,273,1,all
+Rest of Syria,175,9,2267,466,381,796,624,166,all
+Rest of Syria,200,12,967,68,118,478,303,8,all
+Rest of Syria,225,11,2969,275,520,1684,490,1,all
+"Syria, no city given",100,5,270,17,29,115,109,0,all
+"Syria, no city given",125,6,5327,998,698,1442,2189,0,all
+"Syria, no city given",150,4,849,178,102,312,257,0,all
+"Syria, no city given",175,6,896,61,143,444,248,0,all
+"Syria, no city given",200,6,4039,1349,617,1636,437,0,all
+"Syria, no city given",225,2,978,82,186,655,55,59,all
+Ta'if,125,5,1490,179,214,490,607,0,all
+The Jazira,100,1,19,0,0,14,5,0,all
+The Jazira,125,5,591,22,56,290,223,2,all
+The Jazira,150,11,2820,479,424,1020,897,24,all
+The Jazira,175,5,1010,247,176,435,152,0,all
+The Jazira,200,21,2456,209,340,1097,810,156,all
+The Jazira,225,8,610,46,87,390,87,8,all
+Wasit,100,1,4,0,0,4,0,0,all
+Wasit,125,7,3274,539,470,1354,911,6,all
+Wasit,150,7,2587,691,384,829,683,17,all
+Wasit,175,3,3341,1336,484,1095,426,2,all
+Wasit,200,12,3465,771,610,1702,382,157,all
+Wasit,225,6,2834,848,530,1241,215,4,all
+Yamama,100,1,2,0,0,0,2,0,all
+Yamama,150,3,1267,211,151,468,437,0,all
+Yamama,200,2,20,5,3,4,8,2,all
+Yamama,225,2,227,33,30,139,25,30,all
+Yemen,100,3,74,4,4,21,45,0,all
+Yemen,125,4,2230,160,276,621,1173,57,all
+Yemen,150,8,765,43,91,287,344,20,all
+Yemen,175,5,291,27,35,115,114,9,all
+Yemen,200,12,1930,312,312,1035,271,15,all
+Yemen,225,2,227,9,29,106,83,9,all
+elsewhere,150,2,45,0,1,2,42,0,all
+elsewhere,175,1,101,14,17,36,34,14,all
+Baghdad,125,1,526,99,74,209,144,0,legal
+Baghdad,150,9,3399,816,518,1383,682,410,legal
+Baghdad,175,19,1548,341,260,731,216,10,legal
+Baghdad,200,33,3007,768,511,1465,263,3,legal
+Baghdad,225,42,4710,876,992,2570,272,156,legal
+Basra,100,28,1052,39,83,303,627,26,legal
+Basra,125,37,3519,574,536,1349,1060,217,legal
+Basra,150,73,4251,916,581,1828,926,635,legal
+Basra,175,53,4662,1702,659,1796,505,961,legal
+Basra,200,65,5663,1772,1031,2480,380,1336,legal
+Basra,225,54,3989,837,723,2112,317,522,legal
+Damascus,100,5,65,2,7,18,38,0,legal
+Damascus,125,18,1098,93,139,344,522,15,legal
+Damascus,150,26,561,43,95,176,247,21,legal
+Damascus,175,16,1198,290,187,418,303,61,legal
+Damascus,200,13,1542,285,229,745,283,208,legal
+Damascus,225,13,811,88,139,474,110,12,legal
+Egypt,100,14,622,25,61,259,277,4,legal
+Egypt,125,28,2007,189,290,594,934,5,legal
+Egypt,150,35,1483,127,221,594,541,55,legal
+Egypt,175,28,2156,555,358,851,392,477,legal
+Egypt,200,12,746,41,129,466,110,13,legal
+Egypt,225,17,835,60,120,543,112,6,legal
+"Hijaz, no city given",100,1,4,0,0,3,1,0,legal
+"Hijaz, no city given",125,3,37,2,5,22,8,2,legal
+"Hijaz, no city given",150,2,91,7,12,17,55,0,legal
+Homs,100,2,24,1,0,0,23,0,legal
+Homs,125,8,295,18,28,53,196,3,legal
+Homs,150,12,406,19,42,95,250,6,legal
+Homs,175,6,659,84,116,330,129,59,legal
+Homs,200,5,261,24,35,93,109,24,legal
+Homs,225,7,431,43,76,245,67,23,legal
+"Iraq, no city given",125,1,382,47,55,75,205,0,legal
+"Iraq, no city given",150,1,11,1,1,1,8,0,legal
+"Iraq, no city given",175,3,487,32,79,257,119,0,legal
+"Iraq, no city given",200,4,289,35,53,154,47,0,legal
+"Iraq, no city given",225,1,1,0,0,0,1,0,legal
+Khurasan and the East,125,6,1194,87,154,345,608,0,legal
+Khurasan and the East,150,15,1620,285,233,610,492,2,legal
+Khurasan and the East,175,15,696,81,112,274,229,17,legal
+Khurasan and the East,200,21,1769,346,315,838,270,21,legal
+Khurasan and the East,225,42,4375,929,843,2263,340,19,legal
+Kufa,100,25,1771,175,227,681,688,115,legal
+Kufa,125,59,2814,284,390,1165,975,189,legal
+Kufa,150,68,5228,1362,765,1855,1246,591,legal
+Kufa,175,44,4262,1288,678,1615,681,925,legal
+Kufa,200,68,5985,1850,941,2533,661,568,legal
+Kufa,225,43,3457,737,678,1759,283,451,legal
+Mecca,100,4,565,55,69,182,259,0,legal
+Mecca,125,22,3236,347,461,1004,1424,206,legal
+Mecca,150,19,2850,618,441,1065,726,252,legal
+Mecca,175,14,828,114,133,406,175,32,legal
+Mecca,200,13,2830,973,428,1153,276,13,legal
+Mecca,225,11,1323,200,233,719,171,3,legal
+Medina,100,41,3232,221,404,1282,1325,199,legal
+Medina,125,85,7056,1170,919,2376,2591,465,legal
+Medina,150,104,6113,1347,849,2079,1838,731,legal
+Medina,175,38,1557,270,221,703,363,55,legal
+Medina,200,21,2218,406,402,1029,381,250,legal
+Medina,225,7,870,154,148,458,110,20,legal
+North Africa and Spain,100,1,34,4,2,12,16,0,legal
+North Africa and Spain,125,4,911,74,113,214,510,0,legal
+North Africa and Spain,150,2,53,2,7,5,39,0,legal
+North Africa and Spain,175,1,37,9,5,11,12,0,legal
+North Africa and Spain,200,2,8,0,0,7,1,0,legal
+North Africa and Spain,225,3,368,74,68,186,40,0,legal
+Rest of Syria,100,3,55,3,4,10,38,0,legal
+Rest of Syria,125,5,293,21,32,88,152,2,legal
+Rest of Syria,150,4,264,15,35,76,138,1,legal
+Rest of Syria,175,8,1356,323,249,484,300,114,legal
+Rest of Syria,200,12,529,34,63,264,168,3,legal
+Rest of Syria,225,11,1825,180,344,1069,232,1,legal
+"Syria, no city given",100,5,125,9,13,52,51,0,legal
+"Syria, no city given",125,6,3026,679,395,881,1071,0,legal
+"Syria, no city given",150,4,480,126,56,191,107,0,legal
+"Syria, no city given",175,6,530,37,84,270,139,0,legal
+"Syria, no city given",200,6,2479,916,388,964,211,0,legal
+"Syria, no city given",225,2,535,34,101,373,27,22,legal
+Ta'if,125,5,950,119,140,329,362,0,legal
+The Jazira,100,1,8,0,0,6,2,0,legal
+The Jazira,125,4,359,16,40,188,115,2,legal
+The Jazira,150,11,1482,290,216,614,362,16,legal
+The Jazira,175,5,615,162,113,271,69,0,legal
+The Jazira,200,20,1318,121,202,659,336,98,legal
+The Jazira,225,8,367,34,54,235,44,6,legal
+Wasit,100,1,3,0,0,3,0,0,legal
+Wasit,125,7,1819,338,264,776,441,1,legal
+Wasit,150,7,1397,396,198,486,317,9,legal
+Wasit,175,3,2166,904,317,710,235,1,legal
+Wasit,200,12,2149,514,379,1057,199,100,legal
+Wasit,225,6,1705,545,325,747,88,4,legal
+Yamama,100,1,2,0,0,0,2,0,legal
+Yamama,150,3,807,163,97,314,233,0,legal
+Yamama,200,2,7,3,1,0,3,0,legal
+Yamama,225,2,130,21,14,82,13,20,legal
+Yemen,100,3,45,4,2,14,25,0,legal
+Yemen,125,3,1321,122,167,395,637,51,legal
+Yemen,150,8,495,36,54,214,191,20,legal
+Yemen,175,5,184,14,23,84,63,2,legal
+Yemen,200,12,1100,168,196,603,133,9,legal
+Yemen,225,2,164,6,23,77,58,6,legal
+elsewhere,150,2,20,0,1,0,19,0,legal
+elsewhere,175,1,43,8,8,15,12,8,legal
