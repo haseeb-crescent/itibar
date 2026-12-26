@@ -3841,7 +3841,7 @@ Sayings with one student and a weak man in the line are kept and marked.
 - *What the search should give.* On our own students it finds the right saying 80% of the time, and other students have 67% to 91% of a man's
   sayings. So about two in three found is what a real booklet gives. This was measured before the sheets were opened, and nobody thought
   to move the 70% line of prediction 2a for it. The line stands as written.
-- *Read by eye.* 179 near misses, 98 changed chains. The program's labels for how high a chain reaches are rough, and most of the flagged
+- *Read by eye.* 179 near misses, 98 changed chains, read by an AI assistant and not yet checked by a person. The page says so. The program's labels for how high a chain reaches are rough, and most of the flagged
   chains had not changed. The page leads with the hand reading and scores the program's figure.
 - *Prediction 2g* is scored as worded: unknown means nobody has the report. The other reading is printed beside it.
 

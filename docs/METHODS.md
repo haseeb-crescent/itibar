@@ -7,7 +7,7 @@ names such as "PR 5" or "bucket 2" mark the stage of the work in which a definit
 
 ## How AI was used
 
-Language models did four research jobs. Every label names the model that wrote it.
+Language models did five research jobs. In the first four, every label names the model that wrote it.
 
 - **English translations.** Most saying translations are by DeepSeek V4.1 Flash and Muse Ember 1.1. For 20,246 items
   an early check flagged, GPT-6.3 Astra chose one or wrote its own. Names, places, critics and the English first made
@@ -23,6 +23,8 @@ Language models did four research jobs. Every label names the model that wrote i
   differences in the second wording study.
 - **The climb study.** Claude Sonnet 5.5 and GPT-6.3 Astra each judged whether two texts were the same report and who
   the speaker and teacher were, on candidates found by a word search and multilingual E5 large.
+- **The lost teachers.** An AI assistant transcribed the 24 answer sheets (1,518 reports) from their editions, matched the names in
+  their chains, and read 179 near misses and 98 changed chains.
 
 No person graded these labels, and a planned hand check of the case files was not done.
 

@@ -245,7 +245,7 @@ out that came by the sheet's own road.
 **What should we expect?** We tried the search on our own students first, as if each were a sheet. Other students have between {both:rehearsal>least|pct}
 and {both:rehearsal>most|pct} of a man's sayings, depending on the teacher. The search then found the right one {both:rehearsal>whole>right|pct} of the time ({both:rehearsal>n|n} tries), and a wrong one
 {both:rehearsal>whole>wrong|pct}. So about two in three is what a real student's booklet would give. It is not a sign that a third of a sheet is unknown.
-We also read all {both:by_eye>near>all|n} near misses by eye. {both:by_eye>near>same report|n} of them are the same report told differently. The scored figures leave them out. The
+We also read all {both:by_eye>near>all|n} near misses by eye ([who read them](#what-this-cannot-show)). {both:by_eye>near>same report|n} of them are the same report told differently. The scored figures leave them out. The
 next table has a column that counts them in.
 
 ### How much of a sheet do later books have?
@@ -468,6 +468,16 @@ What to take from this:
 Row 2g can be read in two ways. As it is worded, a report is "unknown" when nobody has it, and that is what is scored: {both:papyri_reading>from_anybody|ci}. If
 "unknown" means not known from this teacher, it is {both:papyri_reading>from_him|ci}, and S meets its line.
 
+**What a skeptic can still say.** Several of these results leave room. The booklets come down in later manuscripts, and those could have been made to agree
+with the famous books. The papyri, which could not, know most of their reports alone. Students from one city may have taken a text from each other and put the
+teacher's name on it, and once those are set aside the climb gets unclear. For the companions it nearly fails. And half of the early names could be false without
+our test telling that from loose memory.
+
+**What a defender can still say.** False names do not agree with each other. These do, far beyond chance, and on papyrus as well as in the booklets. The
+signal is there in different cities, in both halves and by theme. Chains that grew are the exception, and in a few of them the later collector says so
+himself. A missing report is not a false one: in the papyri and booklets, most of the missing ones are the words of companions and later men, which a
+hadith book had less reason to keep.
+
 ## Looked at afterwards
 
 Nobody predicted anything here. These came up on the way, on all sayings, and should be tested again before anyone builds on them.
@@ -507,7 +517,7 @@ Silence here means silence in the books we hold.
 - That a report is true, or that the Prophet said it. A teacher can pass on, in good faith and with many students, something that is wrong.
 - Where a teacher got a report, except as far as the climb reaches.
 - His exact words. His students heard him and wrote it their own way.
-- Anything from one papyrus alone. All six sheets together hold {both:sheets>papyrus>n|n} reports, about the size of a single chapter.
+- Anything from one papyrus alone. All ten papyri together give {both:sheets>papyrus>n|n} reports, about as many as a single chapter of a hadith book.
 - That two students who agree did not both take it from a third man whom nobody names.
 - How many early links are false. Loose retelling and false links look the same here.
 
@@ -515,8 +525,9 @@ Things about the test itself:
 
 - The ten booklets and seven collections are known from later manuscripts. Someone may have corrected them against the famous books. Only the
   papyri are free of that.
-- The sheets were typed in and read by one reader, from editions. The names in the chains were matched to our list by hand. The readings
-  of near matches and of changed chains are in [labels/lost_teachers](../labels/lost_teachers), one line each, so they can be checked.
+- **No person has checked the readings yet.** An AI assistant typed in the sheets from their editions, matched the names in the chains to our
+  list, and did every reading that this page calls "by eye". Each one is a line in [labels/lost_teachers](../labels/lost_teachers), so that a
+  scholar can go through them. The scored figures do not use the readings by eye, but the share of chains that grew does.
 - The search does not find everything, and it can find the wrong thing. The figures are [above](#what-we-found-and-what-we-could-use).
 - "Later books" always means the books our data holds. They are strong in hadith and weak in early law.
 
