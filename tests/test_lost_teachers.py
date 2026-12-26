@@ -248,3 +248,23 @@ def test_what_stood_on_a_citys_shelf_by_a_year():
 
 def test_the_chapters_of_the_law_exist():
     assert len(set(base.cfg()["legal"])) == len(base.cfg()["legal"]) > 50
+
+
+# ---------------------------------------------------------------- the transcriptions
+
+def test_a_report_can_have_a_road_of_its_own(mark):
+    r = report(t("kin mercy throne rope cut join"))
+    alone = sheets.Report(**{**r.__dict__, "road": frozenset({A})})
+    assert mark.mark(sheet([], road=()), alone)["students"] == mark.mark(sheet([]), r)["students"] == 2
+    assert mark.mark(sheet([], road=()), r)["students"] == 3
+
+
+def test_every_transcribed_sheet_can_be_read():
+    got = sheets.load()
+    assert len(got) == 24 and len({s.id for s in got}) == 24
+    for s in got:
+        assert s.edition and s.reports and s.written < 400
+        assert s.road or all(r.road or r.note or s.kind in ("collection", "yardstick") for r in s.reports), s.id
+        assert len({r.no for r in s.reports}) == len(s.reports), s.id
+        for r in s.reports:
+            assert r.page and r.text.strip() and not (r.road | s.road) & {r.teacher, 1131, 30000, 30001, 30002}, (s.id, r.no)

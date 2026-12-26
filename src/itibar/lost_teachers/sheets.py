@@ -4,7 +4,8 @@ Written and committed before any sheet was opened. A sheet is a file in `labels/
 road it came by, and its reports, each with its page in the edition, the men behind the teacher, how far the chain goes, and
 the Arabic text.
 
-1. The road is hidden: every chain that passes, below the teacher, through one of the men it came by.
+1. The road is hidden: every chain that passes, below the teacher, through one of the men it came by. In a collection somebody
+   else made, and on a page that holds several teachers, each report has a road of its own, added to the sheet's.
 2. Each report is looked for among what is left of the teacher's versions, by the rarer words the two texts share. Our grouping
    covers only reports about the Prophet, so sayings of companions and later men are searched as well, in the extra tables.
 3. The saying of the best match is rebuilt from the students that are left. Which versions go into it is settled by that
@@ -33,7 +34,7 @@ from itibar.lost_teachers.trial import Expected
 from itibar.text import normalize, segment
 
 SHEETS = paths.ROOT / "labels" / "lost_teachers" / "sheets"
-KINDS = ("papyrus", "booklet", "collection")
+KINDS = ("papyrus", "booklet", "collection", "yardstick")      # the last: a leaf of a book that survives, never counted
 RARE = 3000                             # a word in more versions than this points nowhere
 LEVELS = {"later": 0, "companion": 1, "prophet, broken": 2, "prophet": 3}
 
@@ -50,6 +51,7 @@ class Report:
     torn: bool = False
     note: str = ""
     words: tuple[str, ...] = ()
+    road: frozenset[int] = frozenset()     # the men this one report came by, beside the sheet's own
 
 
 @dataclass
@@ -83,7 +85,7 @@ def load(folder: Path = SHEETS) -> list[Sheet]:
             assert r["level"] in LEVELS, (p, r["no"])
             rs.append(Report(s["id"], str(r["no"]), str(r["page"]), int(r.get("teacher", s["teacher"])),
                              tuple(int(x) for x in r.get("names", ())), r["level"], r["text"], bool(r.get("torn")),
-                             r.get("note", ""), body(r["text"])))
+                             r.get("note", ""), body(r["text"]), frozenset(int(x) for x in r.get("road", ()) if int(x))))
         out.append(Sheet(s["id"], s["kind"], s["title"], int(s["teacher"]), frozenset(int(x) for x in s["road"]),
                          int(s["written"]), s["edition"], rs, s.get("skipped", []), s.get("note", "")))
     return out
@@ -240,7 +242,8 @@ class Marker:
         return out
 
     def mark(self, sheet: Sheet, r: Report) -> dict:
-        t = hide(self.lines, self.told[r.teacher], sheet.road)
+        road = sheet.road | r.road
+        t = hide(self.lines, self.told[r.teacher], road)
         row = {"sheet": sheet.id, "kind": sheet.kind, "no": r.no, "page": r.page, "teacher": r.teacher, "level": r.level,
                "torn": r.torn, "words": len(r.words), "usable": len(r.words) >= int(cfg()["sheets"]["least_words_torn" if r.torn else "least_words"])}
         if not row["usable"]:
@@ -250,7 +253,7 @@ class Marker:
         row |= {"best": m.version, "score": round(m.score, 4), "found": m.found}
         # does anybody have it, from any teacher?
         every = {v for v in self.rare.candidates(r.words)
-                 if not any(sheet.road & set(self.w.rawis[s]) for s in self.V[v].chains)}
+                 if not any(road & set(self.w.rawis[s]) for s in self.V[v].chains)}
         z = find(self.rare, r.words, r.torn, every)
         row |= {"best_anywhere": z.version, "score_anywhere": round(z.score, 4), "found_anywhere": z.found,
                 "level_anywhere": self._level(z.version) if z.found else None}
@@ -261,7 +264,7 @@ class Marker:
         like = (lambda a: len(list((Counter(r.words) & Counter(a)).elements())) / len(r.words)) if r.torn \
             else (lambda a: likeness(r.words, a))
         ones = [float(np.mean([like(self.V[v].words) for v in xs])) for xs in own.values()]
-        others = self.fellows(r, t, own, sheet.road)
+        others = self.fellows(r, t, own, road)
         rng = np.random.default_rng([r.teacher, len(r.words)])
         rest = [q for q, x in t.by.items() if len(x) > 1 and not set(near) & {v for xs in x.values() for v in xs}]
         rest = [rest[i] for i in sorted(rng.choice(len(rest), min(20, len(rest)), replace=False))]
