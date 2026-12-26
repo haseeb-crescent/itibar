@@ -77,3 +77,14 @@ sheets:
   least_words: 4
   least_words_torn: 6
   least_reports: 20       # fewer than this and no prediction is scored on that kind of sheet
+
+# The climb above al-Zuhrī. The teacher died in these years; each of the students set side by side is himself rebuilt from at
+# least so many students of his own. `later`: the same test on teachers whose links the answer key could check.
+climb:
+  died: [1, 123]
+  later: [124, 180]
+  own_students: 2
+  planted: [0.1, 0.25, 0.5, 1.0]     # shares of false teachers put into the real data
+  deals: 40                        # how often each is dealt
+  steps: [[1, 94], [95, 109], [110, 123], [124, 150], [151, 180]]
+  sections: [7863, 4903, 5594, 4396]   # Nāfiʿ, Abū Salama, ʿUrwa, Abū Hurayra

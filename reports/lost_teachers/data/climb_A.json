@@ -1,0 +1,1992 @@
+{
+ "after_saying": {
+  "texts": 7312,
+  "checks": {
+   "all": {
+    "pairs": 4556,
+    "same_pairs": 2072,
+    "sayings": 169,
+    "same": 0.5209,
+    "other": 0.4476,
+    "nearer": {
+     "n": 169,
+     "sayings": 169,
+     "rate": 0.6657,
+     "low": 0.5947,
+     "high": 0.7337
+    },
+    "gap": {
+     "n": 169,
+     "sayings": 169,
+     "rate": 0.0733,
+     "low": 0.0502,
+     "high": 0.0974
+    }
+   },
+   "no student in common": {
+    "pairs": 4136,
+    "same_pairs": 1844,
+    "sayings": 161,
+    "same": 0.5083,
+    "other": 0.444,
+    "nearer": {
+     "n": 161,
+     "sayings": 161,
+     "rate": 0.6242,
+     "low": 0.5466,
+     "high": 0.7019
+    },
+    "gap": {
+     "n": 161,
+     "sayings": 161,
+     "rate": 0.0643,
+     "low": 0.0393,
+     "high": 0.09
+    }
+   },
+   "nobody in common on the way down": {
+    "pairs": 875,
+    "same_pairs": 386,
+    "sayings": 46,
+    "same": 0.4641,
+    "other": 0.3655,
+    "nearer": {
+     "n": 46,
+     "sayings": 46,
+     "rate": 0.5761,
+     "low": 0.4348,
+     "high": 0.7065
+    },
+    "gap": {
+     "n": 46,
+     "sayings": 46,
+     "rate": 0.0985,
+     "low": 0.0297,
+     "high": 0.1621
+    }
+   },
+   "three students or more each": {
+    "pairs": 1473,
+    "same_pairs": 734,
+    "sayings": 69,
+    "same": 0.5692,
+    "other": 0.4712,
+    "nearer": {
+     "n": 69,
+     "sayings": 69,
+     "rate": 0.7029,
+     "low": 0.594,
+     "high": 0.7973
+    },
+    "gap": {
+     "n": 69,
+     "sayings": 69,
+     "rate": 0.098,
+     "low": 0.0587,
+     "high": 0.1358
+    }
+   },
+   "different cities": {
+    "pairs": 2010,
+    "same_pairs": 726,
+    "sayings": 80,
+    "same": 0.5041,
+    "other": 0.438,
+    "nearer": {
+     "n": 80,
+     "sayings": 80,
+     "rate": 0.675,
+     "low": 0.5625,
+     "high": 0.7628
+    },
+    "gap": {
+     "n": 80,
+     "sayings": 80,
+     "rate": 0.0661,
+     "low": 0.0318,
+     "high": 0.1025
+    }
+   },
+   "neither passes on from the other": {
+    "pairs": 2394,
+    "same_pairs": 919,
+    "sayings": 103,
+    "same": 0.4931,
+    "other": 0.4434,
+    "nearer": {
+     "n": 103,
+     "sayings": 103,
+     "rate": 0.6019,
+     "low": 0.5143,
+     "high": 0.699
+    },
+    "gap": {
+     "n": 103,
+     "sayings": 103,
+     "rate": 0.0497,
+     "low": 0.0173,
+     "high": 0.0832
+    }
+   },
+   "the borrowing measure is silent": {
+    "pairs": 4547,
+    "same_pairs": 2067,
+    "sayings": 167,
+    "same": 0.5198,
+    "other": 0.4445,
+    "nearer": {
+     "n": 167,
+     "sayings": 167,
+     "rate": 0.6677,
+     "low": 0.5928,
+     "high": 0.7425
+    },
+    "gap": {
+     "n": 167,
+     "sayings": 167,
+     "rate": 0.0753,
+     "low": 0.0501,
+     "high": 0.1
+    }
+   },
+   "all three": {
+    "pairs": 1249,
+    "same_pairs": 358,
+    "sayings": 53,
+    "same": 0.4737,
+    "other": 0.4234,
+    "nearer": {
+     "n": 53,
+     "sayings": 53,
+     "rate": 0.6226,
+     "low": 0.4906,
+     "high": 0.7547
+    },
+    "gap": {
+     "n": 53,
+     "sayings": 53,
+     "rate": 0.0503,
+     "low": 0.0009,
+     "high": 0.1045
+    }
+   }
+  },
+  "evened": {
+   "sayings": 169,
+   "pairs": 2845,
+   "value": 0.0526,
+   "low": 0.0353,
+   "high": 0.0719
+  },
+  "false_names": [
+   {
+    "share": 0.1,
+    "sayings": 170.2,
+    "nearer": 0.6554,
+    "gap": 0.0707,
+    "gap_low": 0.0657,
+    "gap_high": 0.0751,
+    "nearer_low": 0.636,
+    "nearer_high": 0.6737
+   },
+   {
+    "share": 0.25,
+    "sayings": 174.2,
+    "nearer": 0.6267,
+    "gap": 0.0613,
+    "gap_low": 0.0521,
+    "gap_high": 0.0716,
+    "nearer_low": 0.5876,
+    "nearer_high": 0.6622
+   },
+   {
+    "share": 0.5,
+    "sayings": 185.1,
+    "nearer": 0.5627,
+    "gap": 0.0356,
+    "gap_low": 0.0192,
+    "gap_high": 0.0509,
+    "nearer_low": 0.5075,
+    "nearer_high": 0.614
+   },
+   {
+    "share": 1.0,
+    "sayings": 208.3,
+    "nearer": 0.4495,
+    "gap": -0.0004,
+    "gap_low": -0.0144,
+    "gap_high": 0.0166,
+    "nearer_low": 0.3923,
+    "nearer_high": 0.4882
+   }
+  ],
+  "copies": {
+   "pairs": 3082,
+   "same_pairs": 598,
+   "sayings": 275,
+   "same": 0.7058,
+   "other": 0.4413,
+   "nearer": {
+    "n": 275,
+    "sayings": 275,
+    "rate": 0.8582,
+    "low": 0.8145,
+    "high": 0.8964
+   },
+   "gap": {
+    "n": 275,
+    "sayings": 275,
+    "rate": 0.2645,
+    "low": 0.2389,
+    "high": 0.2895
+   }
+  },
+  "teachers": {
+   "7863": {
+    "pairs": 901,
+    "same_pairs": 596,
+    "sayings": 27,
+    "same": 0.5462,
+    "other": 0.4203,
+    "nearer": {
+     "n": 27,
+     "sayings": 27,
+     "rate": 0.7407,
+     "low": 0.5926,
+     "high": 0.8889
+    },
+    "gap": {
+     "n": 27,
+     "sayings": 27,
+     "rate": 0.1259,
+     "low": 0.0519,
+     "high": 0.1977
+    }
+   },
+   "4903": {
+    "pairs": 290,
+    "same_pairs": 49,
+    "sayings": 18,
+    "same": 0.5197,
+    "other": 0.4933,
+    "nearer": {
+     "n": 18,
+     "sayings": 18,
+     "rate": 0.6111,
+     "low": 0.3889,
+     "high": 0.8333
+    },
+    "gap": {
+     "n": 18,
+     "sayings": 18,
+     "rate": 0.0264,
+     "low": -0.0662,
+     "high": 0.1082
+    }
+   },
+   "5594": {
+    "pairs": 176,
+    "same_pairs": 33,
+    "sayings": 10,
+    "same": 0.4349,
+    "other": 0.3273,
+    "nearer": {
+     "n": 10,
+     "sayings": 10,
+     "rate": 0.7,
+     "low": 0.4,
+     "high": 1.0
+    },
+    "gap": {
+     "n": 10,
+     "sayings": 10,
+     "rate": 0.1076,
+     "low": 0.0125,
+     "high": 0.2127
+    }
+   },
+   "4396": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  },
+  "by_death": {
+   "1-94": {
+    "pairs": 2645,
+    "same_pairs": 161,
+    "sayings": 41,
+    "same": 0.5066,
+    "other": 0.4353,
+    "nearer": {
+     "n": 41,
+     "sayings": 41,
+     "rate": 0.6341,
+     "low": 0.4878,
+     "high": 0.7805
+    },
+    "gap": {
+     "n": 41,
+     "sayings": 41,
+     "rate": 0.0712,
+     "low": 0.0113,
+     "high": 0.1281
+    }
+   },
+   "95-109": {
+    "pairs": 2787,
+    "same_pairs": 303,
+    "sayings": 60,
+    "same": 0.4787,
+    "other": 0.4097,
+    "nearer": {
+     "n": 60,
+     "sayings": 60,
+     "rate": 0.7,
+     "low": 0.5833,
+     "high": 0.8167
+    },
+    "gap": {
+     "n": 60,
+     "sayings": 60,
+     "rate": 0.0691,
+     "low": 0.0379,
+     "high": 0.1001
+    }
+   },
+   "110-123": {
+    "pairs": 4092,
+    "same_pairs": 1608,
+    "sayings": 118,
+    "same": 0.5409,
+    "other": 0.4648,
+    "nearer": {
+     "n": 118,
+     "sayings": 118,
+     "rate": 0.6229,
+     "low": 0.5339,
+     "high": 0.7076
+    },
+    "gap": {
+     "n": 118,
+     "sayings": 118,
+     "rate": 0.0761,
+     "low": 0.0452,
+     "high": 0.1083
+    }
+   },
+   "124-150": {
+    "pairs": 2484,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "151-180": {
+    "pairs": 2484,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  },
+  "borrowing": {
+   "asked": {
+    "n": 4556,
+    "sayings": 788,
+    "rate": 0.6183,
+    "low": 0.533,
+    "high": 0.6843
+   },
+   "taken_same": {
+    "n": 2072,
+    "sayings": 617,
+    "rate": 0.0024,
+    "low": 0.0005,
+    "high": 0.0049
+   },
+   "taken_other": {
+    "n": 2484,
+    "sayings": 368,
+    "rate": 0.0016,
+    "low": 0.0,
+    "high": 0.0034
+   }
+  }
+ },
+ "after_theme": {
+  "texts": 7319,
+  "checks": {
+   "all": {
+    "pairs": 6161,
+    "same_pairs": 2367,
+    "sayings": 205,
+    "same": 0.4779,
+    "other": 0.3939,
+    "nearer": {
+     "n": 205,
+     "sayings": 205,
+     "rate": 0.7,
+     "low": 0.6365,
+     "high": 0.7585
+    },
+    "gap": {
+     "n": 205,
+     "sayings": 205,
+     "rate": 0.084,
+     "low": 0.0598,
+     "high": 0.1049
+    }
+   },
+   "no student in common": {
+    "pairs": 5620,
+    "same_pairs": 2101,
+    "sayings": 199,
+    "same": 0.4672,
+    "other": 0.3899,
+    "nearer": {
+     "n": 199,
+     "sayings": 199,
+     "rate": 0.6658,
+     "low": 0.603,
+     "high": 0.7287
+    },
+    "gap": {
+     "n": 199,
+     "sayings": 199,
+     "rate": 0.0773,
+     "low": 0.0543,
+     "high": 0.1026
+    }
+   },
+   "nobody in common on the way down": {
+    "pairs": 1248,
+    "same_pairs": 440,
+    "sayings": 56,
+    "same": 0.3964,
+    "other": 0.2999,
+    "nearer": {
+     "n": 56,
+     "sayings": 56,
+     "rate": 0.5982,
+     "low": 0.4732,
+     "high": 0.7232
+    },
+    "gap": {
+     "n": 56,
+     "sayings": 56,
+     "rate": 0.0965,
+     "low": 0.0444,
+     "high": 0.1527
+    }
+   },
+   "three students or more each": {
+    "pairs": 2015,
+    "same_pairs": 891,
+    "sayings": 97,
+    "same": 0.511,
+    "other": 0.4101,
+    "nearer": {
+     "n": 97,
+     "sayings": 97,
+     "rate": 0.7268,
+     "low": 0.6392,
+     "high": 0.8093
+    },
+    "gap": {
+     "n": 97,
+     "sayings": 97,
+     "rate": 0.1008,
+     "low": 0.0665,
+     "high": 0.1355
+    }
+   },
+   "different cities": {
+    "pairs": 2941,
+    "same_pairs": 853,
+    "sayings": 102,
+    "same": 0.4526,
+    "other": 0.3724,
+    "nearer": {
+     "n": 102,
+     "sayings": 102,
+     "rate": 0.7549,
+     "low": 0.6667,
+     "high": 0.8333
+    },
+    "gap": {
+     "n": 102,
+     "sayings": 102,
+     "rate": 0.0802,
+     "low": 0.0497,
+     "high": 0.1125
+    }
+   },
+   "neither passes on from the other": {
+    "pairs": 3362,
+    "same_pairs": 1058,
+    "sayings": 129,
+    "same": 0.4509,
+    "other": 0.3876,
+    "nearer": {
+     "n": 129,
+     "sayings": 129,
+     "rate": 0.6279,
+     "low": 0.5504,
+     "high": 0.7132
+    },
+    "gap": {
+     "n": 129,
+     "sayings": 129,
+     "rate": 0.0633,
+     "low": 0.0329,
+     "high": 0.0951
+    }
+   },
+   "the borrowing measure is silent": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "all three": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  },
+  "evened": {
+   "sayings": 205,
+   "pairs": 4299,
+   "value": 0.0639,
+   "low": 0.0462,
+   "high": 0.0821
+  },
+  "false_names": [
+   {
+    "share": 0.1,
+    "sayings": 205.8,
+    "nearer": 0.6939,
+    "gap": 0.0809,
+    "gap_low": 0.0772,
+    "gap_high": 0.0851,
+    "nearer_low": 0.6788,
+    "nearer_high": 0.7098
+   },
+   {
+    "share": 0.25,
+    "sayings": 209.5,
+    "nearer": 0.6568,
+    "gap": 0.0678,
+    "gap_low": 0.0556,
+    "gap_high": 0.0794,
+    "nearer_low": 0.6253,
+    "nearer_high": 0.6911
+   },
+   {
+    "share": 0.5,
+    "sayings": 219.9,
+    "nearer": 0.5779,
+    "gap": 0.04,
+    "gap_low": 0.0274,
+    "gap_high": 0.0531,
+    "nearer_low": 0.5383,
+    "nearer_high": 0.6318
+   },
+   {
+    "share": 1.0,
+    "sayings": 240.9,
+    "nearer": 0.4505,
+    "gap": -0.0026,
+    "gap_low": -0.0177,
+    "gap_high": 0.0104,
+    "nearer_low": 0.387,
+    "nearer_high": 0.4986
+   }
+  ],
+  "copies": {
+   "pairs": 4602,
+   "same_pairs": 808,
+   "sayings": 335,
+   "same": 0.6923,
+   "other": 0.3837,
+   "nearer": {
+    "n": 335,
+    "sayings": 335,
+    "rate": 0.9194,
+    "low": 0.8896,
+    "high": 0.9478
+   },
+   "gap": {
+    "n": 335,
+    "sayings": 335,
+    "rate": 0.3085,
+    "low": 0.2854,
+    "high": 0.3325
+   }
+  },
+  "teachers": {
+   "7863": {
+    "pairs": 1206,
+    "same_pairs": 682,
+    "sayings": 38,
+    "same": 0.4481,
+    "other": 0.3357,
+    "nearer": {
+     "n": 38,
+     "sayings": 38,
+     "rate": 0.7895,
+     "low": 0.6579,
+     "high": 0.8947
+    },
+    "gap": {
+     "n": 38,
+     "sayings": 38,
+     "rate": 0.1124,
+     "low": 0.06,
+     "high": 0.1624
+    }
+   },
+   "4903": {
+    "pairs": 396,
+    "same_pairs": 56,
+    "sayings": 19,
+    "same": 0.4844,
+    "other": 0.4428,
+    "nearer": {
+     "n": 19,
+     "sayings": 19,
+     "rate": 0.6842,
+     "low": 0.4737,
+     "high": 0.8947
+    },
+    "gap": {
+     "n": 19,
+     "sayings": 19,
+     "rate": 0.0416,
+     "low": -0.0476,
+     "high": 0.1266
+    }
+   },
+   "5594": {
+    "pairs": 336,
+    "same_pairs": 38,
+    "sayings": 14,
+    "same": 0.4416,
+    "other": 0.2997,
+    "nearer": {
+     "n": 14,
+     "sayings": 14,
+     "rate": 0.8571,
+     "low": 0.6429,
+     "high": 1.0
+    },
+    "gap": {
+     "n": 14,
+     "sayings": 14,
+     "rate": 0.142,
+     "low": 0.0533,
+     "high": 0.2426
+    }
+   },
+   "4396": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  },
+  "by_death": {
+   "1-94": {
+    "pairs": 3979,
+    "same_pairs": 185,
+    "sayings": 51,
+    "same": 0.4601,
+    "other": 0.3745,
+    "nearer": {
+     "n": 51,
+     "sayings": 51,
+     "rate": 0.6863,
+     "low": 0.549,
+     "high": 0.8039
+    },
+    "gap": {
+     "n": 51,
+     "sayings": 51,
+     "rate": 0.0855,
+     "low": 0.0308,
+     "high": 0.1432
+    }
+   },
+   "95-109": {
+    "pairs": 4160,
+    "same_pairs": 366,
+    "sayings": 79,
+    "same": 0.4508,
+    "other": 0.364,
+    "nearer": {
+     "n": 79,
+     "sayings": 79,
+     "rate": 0.7468,
+     "low": 0.6456,
+     "high": 0.8354
+    },
+    "gap": {
+     "n": 79,
+     "sayings": 79,
+     "rate": 0.0867,
+     "low": 0.0531,
+     "high": 0.1223
+    }
+   },
+   "110-123": {
+    "pairs": 5610,
+    "same_pairs": 1816,
+    "sayings": 156,
+    "same": 0.4884,
+    "other": 0.3968,
+    "nearer": {
+     "n": 156,
+     "sayings": 156,
+     "rate": 0.6571,
+     "low": 0.5801,
+     "high": 0.7244
+    },
+    "gap": {
+     "n": 156,
+     "sayings": 156,
+     "rate": 0.0916,
+     "low": 0.063,
+     "high": 0.1224
+    }
+   },
+   "124-150": {
+    "pairs": 3794,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "151-180": {
+    "pairs": 3794,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  }
+ },
+ "companion_saying": {
+  "texts": 4529,
+  "checks": {
+   "all": {
+    "pairs": 3200,
+    "same_pairs": 1017,
+    "sayings": 157,
+    "same": 0.4992,
+    "other": 0.4002,
+    "nearer": {
+     "n": 157,
+     "sayings": 157,
+     "rate": 0.7293,
+     "low": 0.6592,
+     "high": 0.7962
+    },
+    "gap": {
+     "n": 157,
+     "sayings": 157,
+     "rate": 0.099,
+     "low": 0.0733,
+     "high": 0.1266
+    }
+   },
+   "no student in common": {
+    "pairs": 2978,
+    "same_pairs": 879,
+    "sayings": 141,
+    "same": 0.4888,
+    "other": 0.4004,
+    "nearer": {
+     "n": 141,
+     "sayings": 141,
+     "rate": 0.6844,
+     "low": 0.6064,
+     "high": 0.7625
+    },
+    "gap": {
+     "n": 141,
+     "sayings": 141,
+     "rate": 0.0884,
+     "low": 0.0619,
+     "high": 0.1188
+    }
+   },
+   "nobody in common on the way down": {
+    "pairs": 446,
+    "same_pairs": 114,
+    "sayings": 37,
+    "same": 0.5065,
+    "other": 0.3935,
+    "nearer": {
+     "n": 37,
+     "sayings": 37,
+     "rate": 0.7162,
+     "low": 0.5676,
+     "high": 0.8649
+    },
+    "gap": {
+     "n": 37,
+     "sayings": 37,
+     "rate": 0.1129,
+     "low": 0.0386,
+     "high": 0.192
+    }
+   },
+   "three students or more each": {
+    "pairs": 603,
+    "same_pairs": 260,
+    "sayings": 43,
+    "same": 0.5444,
+    "other": 0.4395,
+    "nearer": {
+     "n": 43,
+     "sayings": 43,
+     "rate": 0.686,
+     "low": 0.5465,
+     "high": 0.814
+    },
+    "gap": {
+     "n": 43,
+     "sayings": 43,
+     "rate": 0.1049,
+     "low": 0.0508,
+     "high": 0.1634
+    }
+   },
+   "different cities": {
+    "pairs": 1681,
+    "same_pairs": 366,
+    "sayings": 68,
+    "same": 0.4935,
+    "other": 0.4244,
+    "nearer": {
+     "n": 68,
+     "sayings": 68,
+     "rate": 0.5662,
+     "low": 0.4557,
+     "high": 0.6838
+    },
+    "gap": {
+     "n": 68,
+     "sayings": 68,
+     "rate": 0.0691,
+     "low": 0.0275,
+     "high": 0.1137
+    }
+   },
+   "neither passes on from the other": {
+    "pairs": 2296,
+    "same_pairs": 595,
+    "sayings": 104,
+    "same": 0.4806,
+    "other": 0.3926,
+    "nearer": {
+     "n": 104,
+     "sayings": 104,
+     "rate": 0.6779,
+     "low": 0.5962,
+     "high": 0.7692
+    },
+    "gap": {
+     "n": 104,
+     "sayings": 104,
+     "rate": 0.088,
+     "low": 0.0584,
+     "high": 0.1234
+    }
+   },
+   "the borrowing measure is silent": {
+    "pairs": 3196,
+    "same_pairs": 1013,
+    "sayings": 154,
+    "same": 0.4945,
+    "other": 0.4028,
+    "nearer": {
+     "n": 154,
+     "sayings": 154,
+     "rate": 0.724,
+     "low": 0.6525,
+     "high": 0.7922
+    },
+    "gap": {
+     "n": 154,
+     "sayings": 154,
+     "rate": 0.0917,
+     "low": 0.0646,
+     "high": 0.1195
+    }
+   },
+   "all three": {
+    "pairs": 1326,
+    "same_pairs": 259,
+    "sayings": 52,
+    "same": 0.4733,
+    "other": 0.3884,
+    "nearer": {
+     "n": 52,
+     "sayings": 52,
+     "rate": 0.6058,
+     "low": 0.4615,
+     "high": 0.7308
+    },
+    "gap": {
+     "n": 52,
+     "sayings": 52,
+     "rate": 0.0849,
+     "low": 0.036,
+     "high": 0.1391
+    }
+   }
+  },
+  "evened": {
+   "sayings": 157,
+   "pairs": 2199,
+   "value": 0.0705,
+   "low": 0.0505,
+   "high": 0.0908
+  },
+  "false_names": [
+   {
+    "share": 0.1,
+    "sayings": 157.3,
+    "nearer": 0.7249,
+    "gap": 0.0968,
+    "gap_low": 0.0907,
+    "gap_high": 0.1026,
+    "nearer_low": 0.7028,
+    "nearer_high": 0.7375
+   },
+   {
+    "share": 0.25,
+    "sayings": 157.7,
+    "nearer": 0.6894,
+    "gap": 0.0825,
+    "gap_low": 0.0715,
+    "gap_high": 0.0983,
+    "nearer_low": 0.6588,
+    "nearer_high": 0.723
+   },
+   {
+    "share": 0.5,
+    "sayings": 159.5,
+    "nearer": 0.6076,
+    "gap": 0.0561,
+    "gap_low": 0.0362,
+    "gap_high": 0.0825,
+    "nearer_low": 0.5601,
+    "nearer_high": 0.6576
+   },
+   {
+    "share": 1.0,
+    "sayings": 163.4,
+    "nearer": 0.4333,
+    "gap": -0.0011,
+    "gap_low": -0.0311,
+    "gap_high": 0.0198,
+    "nearer_low": 0.3437,
+    "nearer_high": 0.4855
+   }
+  ],
+  "copies": {
+   "pairs": 2511,
+   "same_pairs": 328,
+   "sayings": 214,
+   "same": 0.6625,
+   "other": 0.4133,
+   "nearer": {
+    "n": 214,
+    "sayings": 214,
+    "rate": 0.8388,
+    "low": 0.7921,
+    "high": 0.8879
+   },
+   "gap": {
+    "n": 214,
+    "sayings": 214,
+    "rate": 0.2492,
+    "low": 0.2187,
+    "high": 0.2807
+   }
+  },
+  "teachers": {
+   "7863": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "4903": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "5594": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "4396": {
+    "pairs": 702,
+    "same_pairs": 210,
+    "sayings": 34,
+    "same": 0.5653,
+    "other": 0.3911,
+    "nearer": {
+     "n": 34,
+     "sayings": 34,
+     "rate": 0.7941,
+     "low": 0.6471,
+     "high": 0.9118
+    },
+    "gap": {
+     "n": 34,
+     "sayings": 34,
+     "rate": 0.1742,
+     "low": 0.0983,
+     "high": 0.2536
+    }
+   }
+  },
+  "by_death": {
+   "1-94": {
+    "pairs": 3183,
+    "same_pairs": 1000,
+    "sayings": 153,
+    "same": 0.4974,
+    "other": 0.3988,
+    "nearer": {
+     "n": 153,
+     "sayings": 153,
+     "rate": 0.7222,
+     "low": 0.6536,
+     "high": 0.7942
+    },
+    "gap": {
+     "n": 153,
+     "sayings": 153,
+     "rate": 0.0986,
+     "low": 0.0694,
+     "high": 0.1314
+    }
+   },
+   "95-109": {
+    "pairs": 2183,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "110-123": {
+    "pairs": 2183,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "124-150": {
+    "pairs": 2183,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "151-180": {
+    "pairs": 2183,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  },
+  "borrowing": {
+   "asked": {
+    "n": 3200,
+    "sayings": 641,
+    "rate": 0.6872,
+    "low": 0.6095,
+    "high": 0.7564
+   },
+   "taken_same": {
+    "n": 1017,
+    "sayings": 355,
+    "rate": 0.0039,
+    "low": 0.0009,
+    "high": 0.0084
+   },
+   "taken_other": {
+    "n": 2183,
+    "sayings": 443,
+    "rate": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  }
+ },
+ "companion_theme": {
+  "texts": 4683,
+  "checks": {
+   "all": {
+    "pairs": 6374,
+    "same_pairs": 1486,
+    "sayings": 234,
+    "same": 0.4163,
+    "other": 0.3059,
+    "nearer": {
+     "n": 234,
+     "sayings": 234,
+     "rate": 0.75,
+     "low": 0.6923,
+     "high": 0.8056
+    },
+    "gap": {
+     "n": 234,
+     "sayings": 234,
+     "rate": 0.1105,
+     "low": 0.0828,
+     "high": 0.1356
+    }
+   },
+   "no student in common": {
+    "pairs": 5982,
+    "same_pairs": 1291,
+    "sayings": 212,
+    "same": 0.4003,
+    "other": 0.3019,
+    "nearer": {
+     "n": 212,
+     "sayings": 212,
+     "rate": 0.6958,
+     "low": 0.6321,
+     "high": 0.7547
+    },
+    "gap": {
+     "n": 212,
+     "sayings": 212,
+     "rate": 0.0984,
+     "low": 0.0725,
+     "high": 0.1241
+    }
+   },
+   "nobody in common on the way down": {
+    "pairs": 958,
+    "same_pairs": 164,
+    "sayings": 60,
+    "same": 0.3614,
+    "other": 0.2714,
+    "nearer": {
+     "n": 60,
+     "sayings": 60,
+     "rate": 0.625,
+     "low": 0.4917,
+     "high": 0.7417
+    },
+    "gap": {
+     "n": 60,
+     "sayings": 60,
+     "rate": 0.09,
+     "low": 0.0362,
+     "high": 0.1444
+    }
+   },
+   "three students or more each": {
+    "pairs": 1197,
+    "same_pairs": 368,
+    "sayings": 71,
+    "same": 0.4535,
+    "other": 0.3486,
+    "nearer": {
+     "n": 71,
+     "sayings": 71,
+     "rate": 0.7535,
+     "low": 0.6548,
+     "high": 0.8451
+    },
+    "gap": {
+     "n": 71,
+     "sayings": 71,
+     "rate": 0.1049,
+     "low": 0.0666,
+     "high": 0.1464
+    }
+   },
+   "different cities": {
+    "pairs": 3557,
+    "same_pairs": 571,
+    "sayings": 104,
+    "same": 0.3894,
+    "other": 0.3122,
+    "nearer": {
+     "n": 104,
+     "sayings": 104,
+     "rate": 0.5913,
+     "low": 0.4904,
+     "high": 0.6875
+    },
+    "gap": {
+     "n": 104,
+     "sayings": 104,
+     "rate": 0.0772,
+     "low": 0.0435,
+     "high": 0.1086
+    }
+   },
+   "neither passes on from the other": {
+    "pairs": 4788,
+    "same_pairs": 896,
+    "sayings": 163,
+    "same": 0.4081,
+    "other": 0.2916,
+    "nearer": {
+     "n": 163,
+     "sayings": 163,
+     "rate": 0.7025,
+     "low": 0.6288,
+     "high": 0.7699
+    },
+    "gap": {
+     "n": 163,
+     "sayings": 163,
+     "rate": 0.1165,
+     "low": 0.0865,
+     "high": 0.1458
+    }
+   },
+   "the borrowing measure is silent": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "all three": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  },
+  "evened": {
+   "sayings": 234,
+   "pairs": 5122,
+   "value": 0.0869,
+   "low": 0.0676,
+   "high": 0.1064
+  },
+  "false_names": [
+   {
+    "share": 0.1,
+    "sayings": 234.3,
+    "nearer": 0.7414,
+    "gap": 0.1072,
+    "gap_low": 0.1018,
+    "gap_high": 0.1118,
+    "nearer_low": 0.7285,
+    "nearer_high": 0.7502
+   },
+   {
+    "share": 0.25,
+    "sayings": 235.2,
+    "nearer": 0.6952,
+    "gap": 0.0924,
+    "gap_low": 0.0813,
+    "gap_high": 0.1004,
+    "nearer_low": 0.6715,
+    "nearer_high": 0.7226
+   },
+   {
+    "share": 0.5,
+    "sayings": 238.3,
+    "nearer": 0.6098,
+    "gap": 0.0605,
+    "gap_low": 0.0424,
+    "gap_high": 0.0797,
+    "nearer_low": 0.5729,
+    "nearer_high": 0.659
+   },
+   {
+    "share": 1.0,
+    "sayings": 242.3,
+    "nearer": 0.4446,
+    "gap": 0.0024,
+    "gap_low": -0.0153,
+    "gap_high": 0.0211,
+    "nearer_low": 0.3912,
+    "nearer_high": 0.4857
+   }
+  ],
+  "copies": {
+   "pairs": 5456,
+   "same_pairs": 568,
+   "sayings": 322,
+   "same": 0.6028,
+   "other": 0.3094,
+   "nearer": {
+    "n": 322,
+    "sayings": 322,
+    "rate": 0.896,
+    "low": 0.8633,
+    "high": 0.927
+   },
+   "gap": {
+    "n": 322,
+    "sayings": 322,
+    "rate": 0.2933,
+    "low": 0.268,
+    "high": 0.3183
+   }
+  },
+  "teachers": {
+   "7863": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "4903": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "5594": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "4396": {
+    "pairs": 1181,
+    "same_pairs": 245,
+    "sayings": 53,
+    "same": 0.4681,
+    "other": 0.3107,
+    "nearer": {
+     "n": 53,
+     "sayings": 53,
+     "rate": 0.6226,
+     "low": 0.4906,
+     "high": 0.7547
+    },
+    "gap": {
+     "n": 53,
+     "sayings": 53,
+     "rate": 0.1574,
+     "low": 0.0863,
+     "high": 0.2339
+    }
+   }
+  },
+  "by_death": {
+   "1-94": {
+    "pairs": 6351,
+    "same_pairs": 1463,
+    "sayings": 229,
+    "same": 0.4147,
+    "other": 0.304,
+    "nearer": {
+     "n": 229,
+     "sayings": 229,
+     "rate": 0.7445,
+     "low": 0.6856,
+     "high": 0.7969
+    },
+    "gap": {
+     "n": 229,
+     "sayings": 229,
+     "rate": 0.1106,
+     "low": 0.0869,
+     "high": 0.1345
+    }
+   },
+   "95-109": {
+    "pairs": 4888,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "110-123": {
+    "pairs": 4888,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "124-150": {
+    "pairs": 4888,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "151-180": {
+    "pairs": 4888,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  }
+ },
+ "later_saying": {
+  "texts": 22926,
+  "checks": {
+   "all": {
+    "pairs": 43215,
+    "same_pairs": 11531,
+    "sayings": 1172,
+    "same": 0.6292,
+    "other": 0.474,
+    "nearer": {
+     "n": 1172,
+     "sayings": 1172,
+     "rate": 0.8358,
+     "low": 0.814,
+     "high": 0.8562
+    },
+    "gap": {
+     "n": 1172,
+     "sayings": 1172,
+     "rate": 0.1552,
+     "low": 0.1451,
+     "high": 0.1647
+    }
+   },
+   "no student in common": {
+    "pairs": 39965,
+    "same_pairs": 10548,
+    "sayings": 1141,
+    "same": 0.6285,
+    "other": 0.4744,
+    "nearer": {
+     "n": 1141,
+     "sayings": 1141,
+     "rate": 0.8225,
+     "low": 0.8002,
+     "high": 0.8444
+    },
+    "gap": {
+     "n": 1141,
+     "sayings": 1141,
+     "rate": 0.154,
+     "low": 0.1427,
+     "high": 0.1647
+    }
+   },
+   "nobody in common on the way down": {
+    "pairs": 23207,
+    "same_pairs": 6191,
+    "sayings": 891,
+    "same": 0.6515,
+    "other": 0.4713,
+    "nearer": {
+     "n": 891,
+     "sayings": 891,
+     "rate": 0.8429,
+     "low": 0.8187,
+     "high": 0.8664
+    },
+    "gap": {
+     "n": 891,
+     "sayings": 891,
+     "rate": 0.1803,
+     "low": 0.1676,
+     "high": 0.1931
+    }
+   },
+   "three students or more each": {
+    "pairs": 8414,
+    "same_pairs": 2602,
+    "sayings": 451,
+    "same": 0.6416,
+    "other": 0.4839,
+    "nearer": {
+     "n": 451,
+     "sayings": 451,
+     "rate": 0.8226,
+     "low": 0.7871,
+     "high": 0.8559
+    },
+    "gap": {
+     "n": 451,
+     "sayings": 451,
+     "rate": 0.1578,
+     "low": 0.1391,
+     "high": 0.1748
+    }
+   },
+   "different cities": {
+    "pairs": 26176,
+    "same_pairs": 5562,
+    "sayings": 858,
+    "same": 0.6221,
+    "other": 0.4659,
+    "nearer": {
+     "n": 858,
+     "sayings": 858,
+     "rate": 0.8129,
+     "low": 0.7861,
+     "high": 0.8374
+    },
+    "gap": {
+     "n": 858,
+     "sayings": 858,
+     "rate": 0.1562,
+     "low": 0.1445,
+     "high": 0.1687
+    }
+   },
+   "neither passes on from the other": {
+    "pairs": 27665,
+    "same_pairs": 6313,
+    "sayings": 936,
+    "same": 0.6342,
+    "other": 0.4728,
+    "nearer": {
+     "n": 936,
+     "sayings": 936,
+     "rate": 0.8034,
+     "low": 0.7799,
+     "high": 0.8275
+    },
+    "gap": {
+     "n": 936,
+     "sayings": 936,
+     "rate": 0.1614,
+     "low": 0.1493,
+     "high": 0.1735
+    }
+   },
+   "the borrowing measure is silent": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "all three": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  },
+  "evened": {
+   "sayings": 1172,
+   "pairs": 38075,
+   "value": 0.1201,
+   "low": 0.1118,
+   "high": 0.1277
+  },
+  "false_names": [
+   {
+    "share": 0.1,
+    "sayings": 1173.2,
+    "nearer": 0.8249,
+    "gap": 0.149,
+    "gap_low": 0.1472,
+    "gap_high": 0.1509,
+    "nearer_low": 0.82,
+    "nearer_high": 0.8298
+   },
+   {
+    "share": 0.25,
+    "sayings": 1183.2,
+    "nearer": 0.7786,
+    "gap": 0.1259,
+    "gap_low": 0.1195,
+    "gap_high": 0.1313,
+    "nearer_low": 0.765,
+    "nearer_high": 0.7905
+   },
+   {
+    "share": 0.5,
+    "sayings": 1206.1,
+    "nearer": 0.6655,
+    "gap": 0.0776,
+    "gap_low": 0.0692,
+    "gap_high": 0.083,
+    "nearer_low": 0.6386,
+    "nearer_high": 0.6856
+   },
+   {
+    "share": 1.0,
+    "sayings": 1271.0,
+    "nearer": 0.4455,
+    "gap": -0.0005,
+    "gap_low": -0.0077,
+    "gap_high": 0.006,
+    "nearer_low": 0.4143,
+    "nearer_high": 0.4657
+   }
+  ],
+  "copies": {
+   "pairs": 34548,
+   "same_pairs": 2864,
+   "sayings": 1148,
+   "same": 0.7996,
+   "other": 0.4819,
+   "nearer": {
+    "n": 1148,
+    "sayings": 1148,
+    "rate": 0.9395,
+    "low": 0.9264,
+    "high": 0.9521
+   },
+   "gap": {
+    "n": 1148,
+    "sayings": 1148,
+    "rate": 0.3178,
+    "low": 0.3066,
+    "high": 0.3295
+   }
+  },
+  "teachers": {
+   "7863": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "4903": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "5594": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "4396": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  },
+  "by_death": {
+   "1-94": {
+    "pairs": 31684,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "95-109": {
+    "pairs": 31684,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "110-123": {
+    "pairs": 31684,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "124-150": {
+    "pairs": 38261,
+    "same_pairs": 6577,
+    "sayings": 894,
+    "same": 0.5975,
+    "other": 0.4777,
+    "nearer": {
+     "n": 894,
+     "sayings": 894,
+     "rate": 0.7679,
+     "low": 0.7399,
+     "high": 0.797
+    },
+    "gap": {
+     "n": 894,
+     "sayings": 894,
+     "rate": 0.1198,
+     "low": 0.1091,
+     "high": 0.1307
+    }
+   },
+   "151-180": {
+    "pairs": 36638,
+    "same_pairs": 4954,
+    "sayings": 765,
+    "same": 0.6788,
+    "other": 0.473,
+    "nearer": {
+     "n": 765,
+     "sayings": 765,
+     "rate": 0.8732,
+     "low": 0.8497,
+     "high": 0.8987
+    },
+    "gap": {
+     "n": 765,
+     "sayings": 765,
+     "rate": 0.2059,
+     "low": 0.1934,
+     "high": 0.2208
+    }
+   }
+  }
+ },
+ "later_theme": {
+  "texts": 23114,
+  "checks": {
+   "all": {
+    "pairs": 56899,
+    "same_pairs": 12451,
+    "sayings": 1071,
+    "same": 0.621,
+    "other": 0.4431,
+    "nearer": {
+     "n": 1071,
+     "sayings": 1071,
+     "rate": 0.8585,
+     "low": 0.8389,
+     "high": 0.8791
+    },
+    "gap": {
+     "n": 1071,
+     "sayings": 1071,
+     "rate": 0.178,
+     "low": 0.1675,
+     "high": 0.1888
+    }
+   },
+   "no student in common": {
+    "pairs": 52495,
+    "same_pairs": 11367,
+    "sayings": 1054,
+    "same": 0.6199,
+    "other": 0.4439,
+    "nearer": {
+     "n": 1054,
+     "sayings": 1054,
+     "rate": 0.8463,
+     "low": 0.8249,
+     "high": 0.8672
+    },
+    "gap": {
+     "n": 1054,
+     "sayings": 1054,
+     "rate": 0.176,
+     "low": 0.165,
+     "high": 0.1873
+    }
+   },
+   "nobody in common on the way down": {
+    "pairs": 30050,
+    "same_pairs": 6538,
+    "sayings": 856,
+    "same": 0.6362,
+    "other": 0.4362,
+    "nearer": {
+     "n": 856,
+     "sayings": 856,
+     "rate": 0.8627,
+     "low": 0.8382,
+     "high": 0.8826
+    },
+    "gap": {
+     "n": 856,
+     "sayings": 856,
+     "rate": 0.2,
+     "low": 0.1862,
+     "high": 0.2126
+    }
+   },
+   "three students or more each": {
+    "pairs": 11487,
+    "same_pairs": 2876,
+    "sayings": 478,
+    "same": 0.6269,
+    "other": 0.4428,
+    "nearer": {
+     "n": 478,
+     "sayings": 478,
+     "rate": 0.8441,
+     "low": 0.8117,
+     "high": 0.8745
+    },
+    "gap": {
+     "n": 478,
+     "sayings": 478,
+     "rate": 0.184,
+     "low": 0.1669,
+     "high": 0.2017
+    }
+   },
+   "different cities": {
+    "pairs": 35414,
+    "same_pairs": 6078,
+    "sayings": 825,
+    "same": 0.6079,
+    "other": 0.4335,
+    "nearer": {
+     "n": 825,
+     "sayings": 825,
+     "rate": 0.837,
+     "low": 0.8127,
+     "high": 0.863
+    },
+    "gap": {
+     "n": 825,
+     "sayings": 825,
+     "rate": 0.1744,
+     "low": 0.1619,
+     "high": 0.1878
+    }
+   },
+   "neither passes on from the other": {
+    "pairs": 36762,
+    "same_pairs": 6822,
+    "sayings": 892,
+    "same": 0.6199,
+    "other": 0.4415,
+    "nearer": {
+     "n": 892,
+     "sayings": 892,
+     "rate": 0.8223,
+     "low": 0.7988,
+     "high": 0.8464
+    },
+    "gap": {
+     "n": 892,
+     "sayings": 892,
+     "rate": 0.1784,
+     "low": 0.1664,
+     "high": 0.1907
+    }
+   },
+   "the borrowing measure is silent": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "all three": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  },
+  "evened": {
+   "sayings": 1071,
+   "pairs": 51909,
+   "value": 0.1348,
+   "low": 0.1267,
+   "high": 0.1433
+  },
+  "false_names": [
+   {
+    "share": 0.1,
+    "sayings": 1072.5,
+    "nearer": 0.8481,
+    "gap": 0.17,
+    "gap_low": 0.1682,
+    "gap_high": 0.1725,
+    "nearer_low": 0.8417,
+    "nearer_high": 0.854
+   },
+   {
+    "share": 0.25,
+    "sayings": 1078.3,
+    "nearer": 0.8072,
+    "gap": 0.1434,
+    "gap_low": 0.1382,
+    "gap_high": 0.1475,
+    "nearer_low": 0.7864,
+    "nearer_high": 0.8239
+   },
+   {
+    "share": 0.5,
+    "sayings": 1093.3,
+    "nearer": 0.6893,
+    "gap": 0.0868,
+    "gap_low": 0.0788,
+    "gap_high": 0.0964,
+    "nearer_low": 0.6702,
+    "nearer_high": 0.7121
+   },
+   {
+    "share": 1.0,
+    "sayings": 1142.5,
+    "nearer": 0.4464,
+    "gap": -0.0001,
+    "gap_low": -0.0084,
+    "gap_high": 0.007,
+    "nearer_low": 0.4118,
+    "nearer_high": 0.478
+   }
+  ],
+  "copies": {
+   "pairs": 47724,
+   "same_pairs": 3276,
+   "sayings": 1081,
+   "same": 0.7834,
+   "other": 0.447,
+   "nearer": {
+    "n": 1081,
+    "sayings": 1081,
+    "rate": 0.9352,
+    "low": 0.9195,
+    "high": 0.9496
+   },
+   "gap": {
+    "n": 1081,
+    "sayings": 1081,
+    "rate": 0.3364,
+    "low": 0.3228,
+    "high": 0.349
+   }
+  },
+  "teachers": {
+   "7863": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "4903": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "5594": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "4396": {
+    "pairs": 0,
+    "same_pairs": 0,
+    "sayings": 0
+   }
+  },
+  "by_death": {
+   "1-94": {
+    "pairs": 44448,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "95-109": {
+    "pairs": 44448,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "110-123": {
+    "pairs": 44448,
+    "same_pairs": 0,
+    "sayings": 0
+   },
+   "124-150": {
+    "pairs": 51630,
+    "same_pairs": 7182,
+    "sayings": 844,
+    "same": 0.5837,
+    "other": 0.4433,
+    "nearer": {
+     "n": 844,
+     "sayings": 844,
+     "rate": 0.8211,
+     "low": 0.7962,
+     "high": 0.8448
+    },
+    "gap": {
+     "n": 844,
+     "sayings": 844,
+     "rate": 0.1405,
+     "low": 0.1292,
+     "high": 0.1522
+    }
+   },
+   "151-180": {
+    "pairs": 49717,
+    "same_pairs": 5269,
+    "sayings": 749,
+    "same": 0.6709,
+    "other": 0.44,
+    "nearer": {
+     "n": 749,
+     "sayings": 749,
+     "rate": 0.8805,
+     "low": 0.8565,
+     "high": 0.9019
+    },
+    "gap": {
+     "n": 749,
+     "sayings": 749,
+     "rate": 0.231,
+     "low": 0.2164,
+     "high": 0.2447
+    }
+   }
+  }
+ }
+}

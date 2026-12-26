@@ -14,7 +14,7 @@ import pandas as pd
 from itibar import paths
 from itibar.answer_key import stats as T
 from itibar.answer_key import words
-from itibar.lost_teachers import base, collection, names, shelves, sheets, trial
+from itibar.lost_teachers import base, climb, collection, further, names, pages, shelves, sheets, trial
 
 DATA = paths.REPORTS_DIR / "lost_teachers" / "data"
 
@@ -128,6 +128,40 @@ def run_build(workers: int) -> None:
     print(f"built {len(men)} collections, {len(d)} texts, {len(s)} rows on the shelves ({time.time() - t:.0f} s)", flush=True)
 
 
+def run_climb(half: str, workers: int, only=climb.KINDS) -> None:
+    """Each kind of teacher writes its own files, so the kinds can run side by side."""
+    t = time.time()
+    w = base.world(half)
+    V = words.versions(w)
+    lines = base.Lines(w, V)
+    for kind in only:
+        for theme in (False, True):
+            unit = "theme" if theme else "saying"
+            d, r = climb.run(w, V, lines, kind, theme, workers)
+            d.to_parquet(out(half) / f"climb_{kind}_{unit}.parquet", index=False)
+            write(out(half) / f"climb_{kind}_{unit}.json", r)
+            print(f"[{half}] climb, {kind} by {unit}: {len(d)} pairs ({time.time() - t:.0f} s)", flush=True)
+    gather(half)
+
+
+def gather(half: str) -> None:
+    """The climb's results so far, in one file for the repository."""
+    r = {f"{k}_{u}": out(half) / f"climb_{k}_{u}.json" for k in climb.KINDS for u in ("saying", "theme")}
+    write(DATA / f"climb_{half}.json", {k: json.loads(p.read_text(encoding="utf-8")) for k, p in r.items() if p.exists()})
+
+
+def run_further(workers: int) -> None:
+    """The questions nobody asked, on every saying. Looked at after the rest was known."""
+    t = time.time()
+    w, lines, told = ready(None)
+    men = [int(m) for m in pd.read_csv(DATA / "teachers.csv")["teacher"]]
+    d = further.splits(w, lines, told, men, workers)
+    d.to_parquet(out() / "splits.parquet", index=False)
+    h = pd.concat([pd.read_parquet(out(x) / "hidden.parquet") for x in ("A", "B")], ignore_index=True)
+    write(out() / "further.json", {"splits": further.split_results(d), "keepers": further.keepers(h), "shared": further.shared(w, told, men)})
+    print(f"looked further ({time.time() - t:.0f} s)", flush=True)
+
+
 def run_sheets() -> None:
     w = base.world(None)
     V = words.versions(w)
@@ -147,14 +181,31 @@ def main(argv=None) -> None:
         p.add_argument("--workers", type=int, default=4)
     p = sub.add_parser("build")
     p.add_argument("--workers", type=int, default=4)
+    p = sub.add_parser("climb")
+    p.add_argument("--half", choices=("A", "B"), required=True)
+    p.add_argument("--workers", type=int, default=2)
+    p.add_argument("--only", choices=climb.KINDS, nargs="+", default=climb.KINDS)
+    p = sub.add_parser("further")
+    p.add_argument("--workers", type=int, default=3)
     sub.add_parser("sheets")
+    sub.add_parser("pages")
+    p = sub.add_parser("show")
+    p.add_argument("teacher", type=int)
     a = ap.parse_args(argv)
     if a.cmd == "trial":
         run_trial(a.half, a.workers)
     elif a.cmd == "build":
         run_build(a.workers)
-    else:
+    elif a.cmd == "climb":
+        run_climb(a.half, a.workers, a.only)
+    elif a.cmd == "further":
+        run_further(a.workers)
+    elif a.cmd == "sheets":
         run_sheets()
+    elif a.cmd == "pages":
+        print(f"wrote {pages.write()} pages")
+    else:
+        print(pages.show(a.teacher))
 
 
 if __name__ == "__main__":

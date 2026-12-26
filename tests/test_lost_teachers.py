@@ -7,7 +7,7 @@ import pytest
 
 from itibar.answer_key import base as key
 from itibar.answer_key.words import Version, likeness
-from itibar.lost_teachers import base, names, sheets, shelves, texts, trial, vote
+from itibar.lost_teachers import base, climb, names, sheets, shelves, texts, trial, vote
 from tests.synthetic import make_corpus
 
 PROPHET_COMPANION, OTHER_COMPANION, SOURCE, TEACHER, A, B, C, D, LOW1, LOW2, FELLOW = 11, 21, 12, 13, 14, 15, 16, 17, 18, 19, 20
@@ -268,3 +268,55 @@ def test_every_transcribed_sheet_can_be_read():
         assert len({r.no for r in s.reports}) == len(s.reports), s.id
         for r in s.reports:
             assert r.page and r.text.strip() and not (r.road | s.road) & {r.teacher, 1131, 30000, 30001, 30002}, (s.id, r.no)
+
+
+# ---------------------------------------------------------------- the climb
+
+def text(man, teacher, words, unit="q", companion=9, above=(), below=(), own=(101, 102)):
+    return climb.Text(unit, companion, teacher, man, {p: [p] for p in own}, frozenset({teacher, companion, *above}), frozenset(below),
+                      frozenset({1}), 2.0, tuple(words))
+
+
+def test_only_men_who_could_be_independent_are_set_against_each_other():
+    a = text(1, 50, "x y z".split())
+    assert climb.related(a, text(2, 50, "x y".split()), "after") == "same"
+    assert climb.related(a, text(2, 51, "x y".split()), "after") == "other"
+    assert climb.related(a, text(1, 51, "x y".split()), "after") is None                    # one man twice
+    assert climb.related(a, text(2, 50, "x".split(), below=(1,)), "after") is None          # the other's student
+    assert climb.related(a, text(2, 51, "x".split(), above=(50,)), "after") is None         # his teacher had it from the same man
+    assert climb.related(a, text(2, 51, "x".split(), above=(50,)), "companion") == "other"
+
+
+def test_pairs_are_only_compared_inside_one_companion():
+    d = pd.DataFrame([("q", 1, True, .9), ("q", 2, False, .1), ("r", 1, True, .6), ("r", 1, False, .4), ("r", 2, True, .5), ("r", 2, False, .5)],
+                     columns=["unit", "group", "same", "likeness"])
+    v = climb.votes(d)
+    assert v["saying"].tolist() == ["r"] and v["gap"].iloc[0] == pytest.approx(.1) and v["nearer"].iloc[0] == 1
+
+
+def test_a_gap_goes_when_the_teachers_are_false():
+    rng, ts = np.random.default_rng(1), []
+    for q in range(120):
+        for k, teacher in enumerate((50, 50, 51, 51)):
+            own = [f"t{teacher}w{i}" for i in range(6)]                    # what the shared teacher gives them
+            ts.append(text(10 * q + k, teacher, [*own, *(f"c{i}" for i in range(6)), *(f"n{rng.integers(99)}" for _ in range(3))], unit=f"q{q:03d}"))
+    v = climb.votes(climb.pairs(ts, "after"))
+    assert v["nearer"].mean() == 1 and v["gap"].mean() > .3
+    none = climb.swapped(ts, "after", 1.0, 10)
+    assert abs(none["gap"].mean()) < .03 and none["nearer"].mean() < .6
+    half = climb.swapped(ts, "after", 0.5, 10)
+    assert .05 < half["gap"].mean() < v["gap"].mean()
+
+
+def test_length_is_evened_out():
+    """The shared teacher does nothing here: texts of his students are only shorter, and short texts are more alike."""
+    rng, rows = np.random.default_rng(2), []
+    for q in range(200):
+        for same in (True, False):
+            for _ in range(3):
+                n = rng.integers(5, 15) if same else rng.integers(10, 30)
+                rows.append((f"q{q}", 0, same, 1 - .1 * np.log(n) + rng.normal(0, .02), n, 0.0, 2.0, 2, 2))
+    d = pd.DataFrame(rows, columns=["unit", "group", "same", "likeness", "words", "apart_in_length", "links", "own", "own_least"])
+    assert climb.votes(d)["gap"].mean() > .05
+    e = climb.evened(d)
+    assert e["low"] < .005 and abs(e["value"]) < .01
