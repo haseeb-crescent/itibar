@@ -70,7 +70,7 @@ def lists() -> None:
     at = n["saying"].map(base.half_of)
     t = x.new_themes(r, con)
     base.write("lists", "lists", {"late_men": len(m), "unknown_men": len(men), "new": x.summary(n),
-                                  "bayhaqi": x.summary(t),
+                                  "bayhaqi": x.summary(t), "bayhaqi_by_band": x.late_by_band(r, con), "who": x.who(men, con),
                                   **{h: x.summary(n[at == h]) for h in "AB"}})
     say("the two lists")
 

@@ -3,6 +3,7 @@ chain, each with what a second look found."""
 
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 from itibar import data
@@ -71,6 +72,35 @@ def new_themes(r: Record, con) -> pd.DataFrame:
     first = e.groupby("theme")["year"].min()
     x = e[(e["year"] > at) & (e["theme"].map(first) == e["year"]) & ~e["book"].isin(lost)]
     return look.kind(x.sort_values("sanad_id").drop_duplicates("theme"), e, con).rename(columns={"kind": "second_look"})
+
+
+def late_by_band(r: Record, con) -> dict:
+    """After al-Bayhaqī, by kind of chain: how many of a later compiler's themes are new to the record."""
+    from itibar.traces import sayings
+    e, at = r.e, sayings.cfg()["bayhaqi"]
+    first = e.groupby("theme")["year"].min()
+    x = e[(e["year"] > at) & ~e["book"].isin(sayings.lost_books(con))].drop_duplicates(["band", "compiler", "theme"])
+    new = x["theme"].map(first) == x["year"]
+    return {b: {"entries": int((x["band"] == b).sum()), "new": int(new[x["band"] == b].sum()),
+                "rate": round(float(new[x["band"] == b].mean()), 4)} for b in sayings.BANDS}
+
+
+def who(men: pd.DataFrame, con) -> dict:
+    """What sets the unknown men with late names apart from the other unknown early men."""
+    from itibar.traces import people
+    p = people.table(con)
+    own, father, grand = (p[c].to_dict() for c in ("own", "father", "grandfather"))
+    kin = [any(a and a == b for a, b in ((father.get(m), own.get(t)), (grand.get(m), own.get(t)), (father.get(s), own.get(m))))
+           for m, t, s in zip(men["man"], men["teacher"], men["student"])]
+    d = pd.DataFrame({"late": men["late"].to_numpy(), "syria": men["man"].map(p["region"]).eq("syria").to_numpy(),
+                      "family_chain": kin, "tribe_known": men["man"].map(p["tribe"].notna()).to_numpy()})
+    rng, out = np.random.default_rng(1), {"late": int(d["late"].sum()), "other": int((~d["late"]).sum())}
+    for c in ("syria", "family_chain", "tribe_known"):
+        a, b = d.loc[d["late"], c].to_numpy(float), d.loc[~d["late"], c].to_numpy(float)
+        v = [rng.choice(a, len(a)).mean() - rng.choice(b, len(b)).mean() for _ in range(2000)]
+        out[c] = {"late": round(float(a.mean()), 4), "other": round(float(b.mean()), 4),
+                  "points": base.interval(a.mean() - b.mean(), v)}
+    return out
 
 
 def summary(d: pd.DataFrame) -> dict:

@@ -2,13 +2,13 @@ half,n,chain_id,verdict,note
 A,1,100005,new,
 A,2,394929,other companion,
 A,3,406424,known,"Ibn ʿUmar's report of ʿUmar moving the Jews of Khaybar, told in other words"
-A,4,152460,new,
+A,4,152460,new,"a ruling of ʿUmar b. ʿAbd al-ʿAzīz in Ibn Abī Shayba, here a saying of the Prophet"
 A,5,216777,known,
 A,6,278392,known,the same report with an angel in place of a rooster
 A,7,378349,known,
 A,8,379146,known,the ending of the report of Muʿādh and Abū Mūsā in Yemen
 A,9,480220,known,the opening of Fayrūz al-Daylamī's report on raisins
-A,10,436116,new,
+A,10,436116,known,"Abū Hurayra on the biting dog, in ʿAbd al-Razzāq"
 A,11,408586,known,
 A,12,105615,known,
 A,13,567597,other companion,
@@ -39,3 +39,43 @@ A,37,380385,known,
 A,38,84726,known,
 A,39,363051,known,
 A,40,154705,known,"the end of Ibn Masʿūd's tashahhud, in al-Bukhārī"
+B,1,239878,known,
+B,2,398555,known,
+B,3,402591,known,
+B,4,214920,new,
+B,5,185741,known,
+B,6,415025,known,
+B,7,216327,known,"Sahl on praying in one garment, told in other words"
+B,8,132390,known,
+B,9,103890,known,
+B,10,475286,known,the same report of the martyr and his debt
+B,11,252446,known,
+B,12,225174,known,
+B,13,114157,known,
+B,14,228070,new,
+B,15,387781,known,
+B,16,152353,known,
+B,17,329732,known,"Kaʿb b. ʿUjra on the preacher who sat, in Muslim"
+B,18,157484,known,
+B,19,184072,known,
+B,20,105617,known,as number 7
+B,21,112197,known,
+B,22,275076,other companion,in al-Bukhārī's al-Adab al-mufrad from Abū Hurayra
+B,23,250668,known,
+B,24,109833,known,"Ibn ʿUmar on temporary marriage, in Ibn Abī Shayba"
+B,25,300981,known,the report of Salmān and Abū al-Dardāʾ
+B,26,306195,known,"Abū al-Dardāʾ on provision, told in other words"
+B,27,160454,known,"Jābir on praying in one garment, in al-Bukhārī"
+B,28,482116,known,"Umm Hāniʾ on the proposal, told in other words"
+B,29,246985,known,
+B,30,229562,known,
+B,31,430714,new,
+B,32,473942,new,
+B,33,88362,new,
+B,34,168331,known,
+B,35,171098,known,
+B,36,111662,known,one clause of a report in al-Bukhārī
+B,37,92210,known,"Ibn ʿUmar on taking two dates at once, told in other words"
+B,38,574891,known,"Abū Hurayra on the neighbour and the beam, told in other words"
+B,39,125712,known,
+B,40,90237,known,
