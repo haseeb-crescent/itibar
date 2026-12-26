@@ -42,7 +42,7 @@ def listed(w: World, told: dict[int, Told], hid: pd.DataFrame) -> pd.DataFrame:
     line = {p: float(np.median([mid[m] for m in first if per[m] == p and m in mid])) for p in set(per[m] for m in first)}
     rows = []
     for m in sorted(told):
-        ok = m not in first and whole[m] >= int(s["fewer"]) and mid.get(m, 0) >= line[per[m]]
+        ok = m not in first and whole[m] >= int(s["fewer"]) and mid.get(m, 0) >= line.get(per[m], np.inf)
         if m in first or ok:
             rows.append((m, "first list" if m in first else "taken in", int(nar.death[m]), per[m], whole[m],
                          round(float(mid.get(m, np.nan)), 4), int(size.get(m, 0)), round(line[per[m]], 4)))

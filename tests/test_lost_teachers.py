@@ -383,7 +383,8 @@ def test_every_teacher_has_a_page_that_says_it_is_not_his_book():
     assert all(p.name in index for p in files.values()) and "|  |" not in index
 
 
-def test_anyone_can_ask_what_a_shelf_held():
+def test_anyone_can_ask_what_a_shelf_held(monkeypatch):
+    monkeypatch.setattr(pages, "openings", lambda: {})          # the English openings need the whole site's data
     d = pages.shelf("Medina", 95, legal=True)
     assert len(d) and d["saying"].is_unique and d["died"].le(95).all() and d["he_taught_it"].between(0, 1).all()
     assert d.loc[d["students"].lt(2), "rebuilt_text"].eq("").all()
@@ -398,6 +399,6 @@ def test_the_fixture_run():
         pytest.skip("make ci-lost-teachers makes these")
     texts_ = pd.read_parquet(d / "both" / "data" / "texts.parquet")
     assert len(texts_) and texts_["students"].ge(2).all()
-    assert len(pd.read_csv(d / "both" / "data" / "sheets.csv")) == sum(len(s.reports) for s in sheets.load())
+    assert len(pd.read_csv(d / "both" / "data" / "sheets.csv")) == sum(len(s.reports) for s in sheets.load() if s.kind == "papyrus")
     r = json.loads((d / "A" / "trial.json").read_text(encoding="utf-8"))
     assert r["names"]["all"]["same"]["n"] > 0

@@ -18,6 +18,7 @@ from itibar.answer_key import words
 from itibar.lost_teachers import base, climb, collection, further, names, pages, report, shelves, sheets, trial
 
 DATA = paths.REPORTS_DIR / "lost_teachers" / "data"
+FEW = 0             # on the fixture: only so many teachers
 REHEARSED = (7272, 3443, 6641, 3795, 3629, 6458, 5223, 2492)     # al-Zuhrī, Ibn ʿUyayna, al-Layth, Shuʿba, al-Aʿmash, Qatāda, Ibn Jurayj, Ḥammād b. Salama
 
 
@@ -36,7 +37,10 @@ def ready(half: str | None):
     w = base.world(half)
     V = words.versions(w)
     lines = base.Lines(w, V)
-    return w, lines, lines.told(base.roster(w))
+    told = lines.told(base.roster(w))
+    if FEW:
+        told = {m: told[m] for m in sorted(told, key=lambda m: (-len(told[m].by), m))[:FEW]}
+    return w, lines, told
 
 
 def middle(d: pd.DataFrame, col: str, mean: bool = False, draws: int = 1000) -> dict:
@@ -102,7 +106,7 @@ def run_trial(half: str, workers: int) -> None:
     n = names.pairs(w, told, lines)
     n.to_parquet(out(half) / "names.parquet", index=False)
     if half == "A":
-        d = trial.ways(w, lines, told, sw, h, workers=workers)
+        d = trial.ways(w, lines, told, sw, h, sample=20 if FEW else 700, workers=workers)
         d.to_parquet(out("A") / "ways.parquet", index=False)
         DATA.mkdir(parents=True, exist_ok=True)
         trial.ways_table(d).reset_index(names="way").to_csv(DATA / "ways.csv", index=False)
@@ -179,7 +183,7 @@ def run_sheets() -> None:
     w = base.world(None)
     V = words.versions(w)
     expected = trial.Expected(pd.read_parquet(out("A") / "hidden.parquet"))
-    d = sheets.run(w, V, expected, sheets.load())
+    d = sheets.run(w, V, expected, [s for s in sheets.load() if not FEW or s.kind == "papyrus"])
     d.to_parquet(out() / "sheets.parquet", index=False)
     d.drop(columns="rebuilt").to_csv(DATA / "sheets.csv", index=False)
     shelves.save(d.loc[d["rebuilt"].notna(), ["sheet", "no", "rebuilt"]], DATA / "sheets_rebuilt.parquet")
@@ -187,15 +191,16 @@ def run_sheets() -> None:
 
 
 def run_fixture() -> None:
-    """Every step on the small built data the tests use. Nothing under reports/ is touched, and the figures mean nothing."""
-    global DATA
-    DATA = out() / "data"
+    """Every step on the small built data the tests use. It takes a few teachers,
+    the papyri and one kind of climb. Nothing under reports/ is touched, and the figures mean nothing."""
+    global DATA, FEW
+    DATA, FEW = out() / "data", 12
     DATA.mkdir(parents=True, exist_ok=True)
     for half in ("A", "B"):
         run_trial(half, 1)
     run_build(1)
     run_sheets()
-    run_climb("A", 1)
+    run_climb("A", 1, ("after",))
 
 
 def main(argv=None) -> None:

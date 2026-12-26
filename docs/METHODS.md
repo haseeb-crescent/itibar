@@ -7,7 +7,7 @@ names such as "PR 5" or "bucket 2" mark the stage of the work in which a definit
 
 ## How AI was used
 
-Language models did five research jobs. In the first four, every label names the model that wrote it.
+Language models did four research jobs. Every label names the model that wrote it.
 
 - **English translations.** Most saying translations are by DeepSeek V4.1 Flash and Muse Ember 1.1. For 20,246 items
   an early check flagged, GPT-6.3 Astra chose one or wrote its own. Names, places, critics and the English first made
@@ -23,8 +23,6 @@ Language models did five research jobs. In the first four, every label names the
   differences in the second wording study.
 - **The climb study.** Claude Sonnet 5.5 and GPT-6.3 Astra each judged whether two texts were the same report and who
   the speaker and teacher were, on candidates found by a word search and multilingual E5 large.
-- **The lost teachers.** An AI assistant transcribed the 24 answer sheets (1,518 reports) from their editions, matched the names in
-  their chains, and read 179 near misses and 98 changed chains.
 
 No person graded these labels, and a planned hand check of the case files was not done.
 
@@ -1529,7 +1527,8 @@ answer key's. Definitions were settled on A, and B was run once. The answer shee
   through the sheet's own road below the teacher is hidden. A report is found when the rarer words it shares with a version of the
   teacher's reach half of the weight of both; a torn one, when 0.7 of its own words' weight is found. `rehearse` tries the
   search on our own students. Near misses (0.35 up) and all changed chains were read by eye: `read_by_eye.csv`, `grown.csv`.
-  A reading by eye never enters a scored figure.
+  A reading by eye never enters a scored figure. An AI assistant made the transcriptions, matched the names in the chains and did these
+  readings. No person has checked them.
 - **The climb** (`climb.py`). *Text*: one student's version of a saying from one teacher and one companion, rebuilt from at least two of his
   own students. *Same*: two students of one teacher. *Other*: students of two teachers, neither of whom stands in the other's chain.
   Compared only inside one saying and one companion; a saying has one vote. *Nearer* is the share of sayings where the same-teacher
@@ -1539,7 +1538,8 @@ answer key's. Definitions were settled on A, and B was run once. The answer shee
   borrowing measure is silent; the same by theme. False teachers: a share of students dealt to teachers not their own, 40 times.
   Copies: one student's text put in the place of the other's, with the wear of an ordinary retelling.
 
-`make lost-teachers` takes about half an hour with three workers. `make ci-lost-teachers` runs every step on the fixture.
+`make lost-teachers` takes about half an hour with three workers. `make ci-lost-teachers` runs the steps on the fixture, with a few
+teachers. To ask what a place had by a year: `python -m itibar.lost_teachers shelf Kufa 150 --legal`.
 
 ## Outputs
 
