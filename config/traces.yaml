@@ -40,3 +40,42 @@ names:
                   سندي, وردان, نبهان, طهمان, فروخ, برزويه, سابور, شابور, جابان, باذان, باذام, هرم]
   # How far apart two generations are, one man at a time.
   pairs: [[3, 4], [3, 5], [4, 6], [3, 7], [5, 7], [3, 9], [7, 9], [3, 11]]
+
+sayings:
+  # The source's levels, for the weakest named man between the book and the end of the chain. A chain with a gap or an
+  # unnamed man is a group of its own unless a rejected man stands in it: the source itself gives such chains level 12.
+  bands: {trusted: [1, 3], accepted: [4, 5], weak: [6, 9], rejected: [10, 12]}
+  after: [211, 241, 261, 303, 360, 405]
+  window: 60
+  shuffles: 300
+  block: 8                            # dates are dealt out again among this many compilers of nearest size
+  # Topics of the source's tree (figures/fig5_chapter_census.csv), by subject. A theme under two subjects counts in both.
+  subjects:
+    law: [29848, 41582, 46936, 48886, 50001, 55067]          # worship, dealings, judgments, marriage, divorce, inheritance
+    virtues: [22555, 10590, 10952]                           # of people and tribes, of chapters and verses of the Quran
+    stories: [13693, 14705, 12397]                           # earlier prophets, the Prophet's life, the creation
+    end_times: [28644, 3343]                                 # strife and its signs, the Last Day
+  # Not a law subject though it stands under worship in the tree: supplication, remembrance, campaigns.
+  not_law: [40618, 39955, 38359]
+  # Kinds of book that gather a region's or a man's own teachers.
+  regional: ["تراجم وتواريخ", "معاجم ومشيخات"]
+  plant: {shares: [0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8], rising_from: 150, worlds: 60}
+  lone: {after: [211, 241, 261, 303, 360], window: 100, scored: 261, man_has: 15, line: 0.01}
+  bayhaqi: 458
+
+critics:
+  after: [241, 261, 303, 360]
+  # A critic misdated in the source: Abū Zurʿa al-Rāzī died in 264, not 375.
+  dates: {481: 264}
+  # Remarks are cut at «and once he said». A remark that speaks of reports nobody else has, or says only that the man is
+  # unknown, counts for nothing here: it would be the thing we are testing, said by a critic.
+  cut: '\s+ومرة\s+|\s+وقال مرة\s+'
+  odd: 'منكر|مناكير|أنكر|عجائب|يتابع|غرائب|غريب|تعرف وتنكر|يعرف وينكر|تفرد|موضوعة|لا أصل|بواطيل|أباطيل|لا يشبه'
+  unknown: 'مجهول|جهله|لا أعرف|لا يعرف|لا نعرف|ما أعرف|لم يعرف|لم أعرف|بمشهور|بالمشهور|بمعروف|بالمعروف|غير معروف|لا أدري من'
+  fault: 'ضعيف|ضعف|متروك|تركه|تركوه|تركوا|ترك حديثه|ترك الناس|تركته|ليس(?: حديثه)? بشي?[ءئ]|لا شيء|لا يساوي|ليس بثقة|غير ثقة|ليس ب(?:ال)?قوي|لم يكن بالقوي|كذاب|يكذب|كذبه|بالكذب|يضع|لا يكتب حديثه|ذاهب|ذهب حديثه|واهي|وهاه|(?<!\w)لين|فيه نظر|في حديثه نظر|سكتوا عنه|بذاك|مضطرب|يحتج|بحجة|يتكلمون فيه|(?<!م)تكلم|ساقط|أسقطه|ضرب على|لا يحدث عنه|لم يرضه|لا يرضاه|ب(?:ال)?مرضي|في الضعفاء|يخطئ|كثير الخطأ|سيئ الحفظ|غير مقنع|زائغ|ارم به|لا يشتغل'
+  praise: 'ثقة|ثقه|وثق|ثقات|بأس|صدوق|الصدق|رجل صدق|(?<!بن )صالح|ثبت|حجة|حافظ|متقن|أثن|الثناء|مأمون|مستقيم|حسن الحديث|حسن حديثه|لا أعلم إلا خيرا|ما علمت إلا خيرا|صحيح الحديث|رضي(?! الله)|خيار'
+
+look:
+  common: 0.05                        # a word in more texts than this says nothing
+  same: 0.5                           # as like as this, from the same companion: the same report (settled on 40 read by hand)
+  other: 0.6

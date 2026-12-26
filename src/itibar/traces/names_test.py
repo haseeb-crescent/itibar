@@ -6,6 +6,8 @@ difference between the two is read. Intervals draw one chain per man and resampl
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 import pandas as pd
 
@@ -42,6 +44,7 @@ class Sample:
         s = p["rank_no"].where(p["kind"].ne("none"), 0)
         t["student_level"] = t["student"].map(s)
         t["tribe"] = t["man"].map(p["tribe"].notna())
+        t["region_code"] = pd.factorize(t["region"], sort=True)[0]
         self.t = t.reset_index(drop=True)
 
     def judge(self, k, u, **a) -> np.ndarray:
@@ -68,11 +71,13 @@ def weigh(k: pd.DataFrame, u: pd.DataFrame, by_region: bool = True) -> np.ndarra
     step = base.cfg("names")["weigh_by"]["years"]
 
     def cell(d):
-        y = (d["place"] // step).astype(int).to_numpy()
-        return pd.Series(list(zip(d["region"], y)) if by_region else list(y))
+        y = (d["place"].to_numpy() // step).astype(np.int64)
+        return y + 1000 * d["region_code"].to_numpy() if by_region else y
     a, b = cell(k), cell(u)
-    r = (b.value_counts() / len(b)) / (a.value_counts() / len(a))
-    w = a.map(r).fillna(0).to_numpy(float)
+    m = max(a.max(), b.max()) + 1
+    have = np.bincount(a, minlength=m) / len(a)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        w = np.where(have > 0, np.bincount(b, minlength=m) / len(b) / have, 0)[a]
     return w * len(w) / w.sum() if w.sum() else w
 
 
@@ -212,13 +217,14 @@ def same_man_twice(S: Sample) -> dict:
     st = t.groupby("man").agg(students=("student", set), teachers=("teacher", set))
     named = p[p["own"].notna() & p["father"].notna() & p.index.isin(st.index)]
     groups = named.groupby(["own", "father"]).groups
-    twice = {}
+    gen, own, father = (p[c].to_dict() for c in ("tabaka", "own", "father"))
+    students, teachers = st["students"].to_dict(), st["teachers"].to_dict()
+    named, twice = set(named.index), {}
     for m in S.men.index[~S.known]:
-        if m not in named.index:
+        if m not in named:
             continue
-        for o in groups[(named.at[m, "own"], named.at[m, "father"])]:
-            if o != m and abs(p.at[m, "tabaka"] - p.at[o, "tabaka"]) <= 1 and \
-                    st.at[m, "students"] & st.at[o, "students"] and st.at[m, "teachers"] & st.at[o, "teachers"]:
+        for o in groups[(own[m], father[m])]:
+            if o != m and abs(gen[m] - gen[o]) <= 1 and students[m] & students[o] and teachers[m] & teachers[o]:
                 twice[int(m)] = int(o)
                 break
     return twice
@@ -298,7 +304,7 @@ def auc(a: np.ndarray, b: np.ndarray) -> float:
     return float((r[:len(a)].sum() - len(a) * (len(a) + 1) / 2) / len(a) / len(b))
 
 
-def resolution(S: Sample, sizes=(25, 50, 100, 200, 400), draws: int = 200) -> dict:
+def resolution(S: Sample, sizes=(25, 50, 100, 200, 400), draws: int = 100) -> dict:
     """How finely names date anything, on known men of the seen half judged by pools that do not hold them. One man at a
     time: of two men of two generations, how often the names pick the later one. In groups: how far off the date of a
     group of this many men falls, 19 times in 20. And what the kunya, the tribe and a foreign name would add."""
@@ -356,17 +362,22 @@ def through_forgers(S: Sample, draws: int, seed: int = 7) -> dict:
     return out
 
 
-def run(half: str, con=None, draws: int | None = None) -> dict:
-    S = Sample(half, con)
+def run(S: Sample, draws: int | None = None) -> dict:
+    half = S.half
     draws = draws or base.cfg("names")["draws"]
     e = exceptions(S)
     base.save(half, "late_names", e)
     twice = same_man_twice(S)
+    # the slow parts side by side, in two processes
+    with ProcessPoolExecutor(2) as x:
+        f = {"tests": x.submit(compare, S, draws), "power": x.submit(power, S), "resolution": x.submit(resolution, S),
+             "dating": x.submit(dating, S, draws // 4), "through_forgers": x.submit(through_forgers, S, draws // 4),
+             "again": x.submit(compare, S, draws // 4, 1, set(twice))}
+        r = {k: v.result() for k, v in f.items()}
+    again = r.pop("again")
     r = {"half": half, "draws": draws, "place_line": people.place_line(S.chains, S.people),
-         "recorded_generation": recorded_generation(S), "dating": dating(S, draws // 4), "tests": compare(S, draws),
-         "without_doubles": {"men_dropped": len(twice), **{k: v for k, v in compare(S, draws // 4, drop=set(twice)).items()
-                                                           if k in ("early_150", "middle_200")}},
-         "resolution": resolution(S), "through_forgers": through_forgers(S, draws // 4), "power": power(S),
+         "recorded_generation": recorded_generation(S), **r,
+         "without_doubles": {"men_dropped": len(twice), "early_150": again["early_150"], "middle_200": again["middle_200"]},
          "gathers": {k: gathers(e, k) for k in ("student", "teacher")}}
     base.write(half, "names", r)
     return r
