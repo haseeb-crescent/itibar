@@ -1,0 +1,45 @@
+{
+ "n": 480,
+ "whole": {
+  "right": 0.7979,
+  "wrong": 0.0354
+ },
+ "torn": {
+  "right": 0.6562,
+  "wrong": 0.0833
+ },
+ "shares": {
+  "7272": {
+   "students": 34,
+   "middle": 0.8113
+  },
+  "3443": {
+   "students": 43,
+   "middle": 0.9091
+  },
+  "6641": {
+   "students": 20,
+   "middle": 0.8833
+  },
+  "3795": {
+   "students": 39,
+   "middle": 0.8917
+  },
+  "3629": {
+   "students": 28,
+   "middle": 0.8072
+  },
+  "6458": {
+   "students": 13,
+   "middle": 0.6667
+  },
+  "5223": {
+   "students": 19,
+   "middle": 0.7572
+  },
+  "2492": {
+   "students": 30,
+   "middle": 0.8462
+  }
+ }
+}

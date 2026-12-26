@@ -360,6 +360,20 @@ def rehearse(w: World, lines: Lines, told: dict[int, Told], teachers, per: int =
     return pd.DataFrame(rows)
 
 
+def rehearsal(w: World, lines: Lines, told: dict[int, Told], teachers, per: int = 60) -> dict:
+    """The figures the report quotes: how often the search is right, and what share of a student's sayings others have too."""
+    d = rehearse(w, lines, told, teachers, per)
+    n = {"n": int(len(d))}
+    for name, at in (("whole", cfg()["sheets"]["alike"]), ("torn", cfg()["sheets"]["torn"])):
+        got = d[f"{name}_score"].ge(at)
+        n[name] = {"right": round(float((got & d[f"{name}_right"]).mean()), 4), "wrong": round(float((got & ~d[f"{name}_right"]).mean()), 4)}
+    shares = {}
+    for m in teachers:
+        u = usual_share(lines, told[m])
+        shares[int(m)] = {"students": int(len(u)), "middle": round(float(u["share"].median()), 4)}
+    return n | {"shares": shares}
+
+
 def usual_share(lines: Lines, t: Told, least: int = 20) -> pd.DataFrame:
     """For every student with enough sayings from the teacher: how many of them somebody else also has from him, once
     everything that passes through this student is gone. A sheet is one student's road, so this is what it should give."""

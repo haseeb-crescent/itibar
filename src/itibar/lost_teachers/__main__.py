@@ -1,4 +1,5 @@
-"""python -m itibar.lost_teachers trial --half A|B | build | sheets | climb --half A|B | report
+"""python -m itibar.lost_teachers trial --half A|B | build | rehearse | sheets | climb --half A|B | further | pages |
+report [--check] | show <teacher>
 
 Reads the built data (ITIBAR_OUT_DIR, ITIBAR_PARQUET_DIR) and writes only to ITIBAR_LOST_TEACHERS_DIR and reports/lost_teachers."""
 
@@ -14,9 +15,10 @@ import pandas as pd
 from itibar import paths
 from itibar.answer_key import stats as T
 from itibar.answer_key import words
-from itibar.lost_teachers import base, climb, collection, further, names, pages, shelves, sheets, trial
+from itibar.lost_teachers import base, climb, collection, further, names, pages, report, shelves, sheets, trial
 
 DATA = paths.REPORTS_DIR / "lost_teachers" / "data"
+REHEARSED = (7272, 3443, 6641, 3795, 3629, 6458, 5223, 2492)     # al-Zuhrī, Ibn ʿUyayna, al-Layth, Shuʿba, al-Aʿmash, Qatāda, Ibn Jurayj, Ḥammād b. Salama
 
 
 def out(half: str | None = None):
@@ -158,8 +160,16 @@ def run_further(workers: int) -> None:
     d = further.splits(w, lines, told, men, workers)
     d.to_parquet(out() / "splits.parquet", index=False)
     h = pd.concat([pd.read_parquet(out(x) / "hidden.parquet") for x in ("A", "B")], ignore_index=True)
-    write(out() / "further.json", {"splits": further.split_results(d), "keepers": further.keepers(h), "shared": further.shared(w, told, men)})
+    r = {"splits": further.split_results(d), "keepers": further.keepers(h), "shared": further.shared(w, told, men),
+         "unmentioned": further.unmentioned(pd.read_parquet(DATA / "texts.parquet"))}
+    write(DATA / "further.json", r)
     print(f"looked further ({time.time() - t:.0f} s)", flush=True)
+
+
+def run_rehearse() -> None:
+    """The search tried on our own students, on half A, with well-known teachers. No answer sheet is used."""
+    w, lines, told = ready("A")
+    write(DATA / "rehearsal.json", sheets.rehearsal(w, lines, told, REHEARSED))
 
 
 def run_sheets() -> None:
@@ -168,7 +178,8 @@ def run_sheets() -> None:
     expected = trial.Expected(pd.read_parquet(out("A") / "hidden.parquet"))
     d = sheets.run(w, V, expected, sheets.load())
     d.to_parquet(out() / "sheets.parquet", index=False)
-    d.drop(columns=[c for c in ("rebuilt",) if c in d]).to_csv(DATA / "sheets.csv", index=False)
+    d.drop(columns="rebuilt").to_csv(DATA / "sheets.csv", index=False)
+    shelves.save(d.loc[d["rebuilt"].notna(), ["sheet", "no", "rebuilt"]], DATA / "sheets_rebuilt.parquet")
     print(d.groupby("sheet")[["found", "likeness", "single", "fellows", "middle", "inside"]].mean(numeric_only=False))
 
 
@@ -187,8 +198,11 @@ def main(argv=None) -> None:
     p.add_argument("--only", choices=climb.KINDS, nargs="+", default=climb.KINDS)
     p = sub.add_parser("further")
     p.add_argument("--workers", type=int, default=3)
+    sub.add_parser("rehearse")
     sub.add_parser("sheets")
     sub.add_parser("pages")
+    p = sub.add_parser("report")
+    p.add_argument("--check", action="store_true")
     p = sub.add_parser("show")
     p.add_argument("teacher", type=int)
     a = ap.parse_args(argv)
@@ -200,10 +214,16 @@ def main(argv=None) -> None:
         run_climb(a.half, a.workers, a.only)
     elif a.cmd == "further":
         run_further(a.workers)
+    elif a.cmd == "rehearse":
+        run_rehearse()
     elif a.cmd == "sheets":
         run_sheets()
     elif a.cmd == "pages":
         print(f"wrote {pages.write()} pages")
+        from itibar.lost_teachers import figure     # the drawing library loads slowly, and only this needs it
+        figure.shelves()
+    elif a.cmd == "report":
+        report.main(a.check)
     else:
         print(pages.show(a.teacher))
 
