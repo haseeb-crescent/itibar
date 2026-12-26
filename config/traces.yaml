@@ -1,0 +1,42 @@
+# Two traces a forger could not see (reports/invisible_traces.md; DECISIONS D288-). The halves and the lines are committed
+# with the predictions; everything else here was settled on the seen halves.
+
+names:
+  # blake2b of "names:{id}", 8 bytes; even is the seen half.
+  split: "names:"
+  known: [1, 6]                       # source levels: described men
+  unknown: [7, 9]                     # described only as unknown (8 is weak, not unknown)
+  # The year men of each generation died, for a man whose own year is missing (medians of the source, reports/audit.md §3).
+  generation_year: {1: 48, 2: 77, 3: 100, 4: 121, 5: 132, 6: 136, 7: 162, 8: 188, 9: 214, 10: 241, 11: 267, 12: 292,
+                    13: 318, 14: 344, 15: 369, 16: 393}
+  # How common each name was, by year: known men around each year, weighted by a bell curve this many years wide.
+  bandwidth: 20
+  prior: 60                           # men's worth of the all-time shares mixed into each year
+  min_count: 3                        # names seen less often are counted together
+  years: [40, 360, 5]
+  place_groups: [[60, 90], [90, 115], [115, 140], [140, 165], [165, 190], [190, 220]]
+  weigh_by: {years: 15}               # known men are weighted to the unknown men's regions and places, in steps this wide
+  draws: 400
+  late: {year: 200, times: 4}         # an exception: his names are this many times likelier among men who died about then
+
+  # The part of the Islamic world a man is tied to: his town, else the towns or people in his surname, else his student's or
+  # teacher's. First match wins.
+  regions:
+    kufa: 'كوف|النخعي|الهمداني'
+    basra: 'بصر'
+    medina: 'مدني|المدين'
+    mecca: 'مكي|مكة'
+    syria: 'شام|دمشق|حمص|فلسطين|الأردن|بيروت|قنسرين|الرمل|حلب|عسقلان'
+    egypt: 'مصر'
+    yemen: 'يمن|يمان|صنع|الجندي'
+    jazira: 'جزري|الجزيرة|حران|الرق|موصل|رها'
+    iraq: 'بغداد|واسط|مدائن'
+    east: 'خراسان|مرو|نيساب|بلخ|هرا|هرو|الري|رازي|أصبهان|سمرقند|بخار|جرجان|طوس|سجستان|همذان|قزوين|ترمذ|كرمان|فارس|سرخس'
+  # Surnames that name a town or a country, not a tribe.
+  towns: 'كوف|بصر|مدني|المدين|مكي|حجاز|شام|دمشق|حمص|فلسطين|الأردن|بيروت|قنسرين|رمل|حلب|عسقلان|مصر|يمن|يماني|صنع|جزري|حران|الرق|موصل|رها|بغداد|واسط|مدائن|خراسان|مرو|نيساب|بلخ|هرو|رازي|أصبه|سمرقند|بخار|جرجان|طوس|سجستان|همذان|قزوين|ترمذ|كرمان|فارس|سرخس|طائفي|يمام|أيلي|إفريق|أندلس|بدري'
+  # Names of freed slaves and of men who were not Arabs by birth.
+  foreign_names: [يسار, نافع, رباح, ميمون, مهران, فيروز, هرمز, ماهان, مينا, ميناء, ذكوان, مرجانة, سيرين, دينار, شيرويه, مرزوق,
+                  بشار, أبان, زاذان, كيسان, أبجر, بهرام, شهريار, ساسان, رستم, جشنس, راهويه, يزداد, خرزاد, مهرويه, بندار, درهم,
+                  سندي, وردان, نبهان, طهمان, فروخ, برزويه, سابور, شابور, جابان, باذان, باذام, هرم]
+  # How far apart two generations are, one man at a time.
+  pairs: [[3, 4], [3, 5], [4, 6], [3, 7], [5, 7], [3, 9], [7, 9], [3, 11]]
