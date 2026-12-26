@@ -1,0 +1,15 @@
+id: ap259
+kind: papyrus
+title: 'Vienna A.P. 259: Yaḥyā b. Saʿīd al-Anṣārī through Suwayd b. ʿAbd al-ʿAzīz'
+teacher: 8272
+road: [3712]
+written: 210
+edition: Petra M. Sijpesteijn, “A Ḥadīth Fragment on Papyrus”, Der Islam 92 (2015), pp. 321–331
+skipped: []
+reports:
+- 'no': "1"
+  page: "324"
+  names: [6796, 4903, 5913]
+  level: companion
+  text: "ان عمر بن الخطاب صلى المغرب ولم يقرى فيها فلما انصرف قال له الناس انك لم تقرى قال فكيف كان الركوع والسجود قالوا حسنا قال فلا باس اذا"
+  note: the last words restored by Sijpesteijn

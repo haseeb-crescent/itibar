@@ -1,0 +1,38 @@
+id: ap4741
+kind: papyrus
+title: 'Vienna A.P. 4741: ʿIkrima through Dāwūd b. al-Ḥuṣayn'
+teacher: 5703
+road: [2775]
+written: 200
+edition: Hüseyin Akgün, “Analysis of a Papyrus Fragment Attributed to Dāwūd b. al-Ḥusayn al-Umawī”, OMÜİFD 47 (2019), pp. 123–136
+skipped: []
+reports:
+- 'no': "1"
+  page: "128"
+  names: [4883]
+  level: companion
+  text: "لا باس بالصلوة في رحبة المسجد ولا في البلاط بصلوة الامام"
+  note: the names restored by Akgün
+- 'no': "2"
+  page: "128"
+  names: [4883]
+  level: companion
+  text: "من صلا في ثوب فيه دم او جنابة ثم علم بعد ما صلى فلا يعيد صلاته"
+- 'no': "3"
+  page: "128"
+  names: [4883]
+  level: companion
+  text: "لو ان مائة رجل قتلوا رجلا [...] لقتلوا به جميعا"
+  torn: true
+- 'no': "4"
+  page: "128"
+  names: [4883]
+  level: prophet
+  text: "ضحا رسول الله بكبش اقرن اعين فحل"
+  note: two words restored by Akgün
+- 'no': "5"
+  page: "129"
+  names: [4883]
+  level: prophet
+  text: "شر الناس الذي يسال بالله ولا يعط به"
+  note: on the back; the names before Ibn ʿAbbās are lost, and Akgün takes them to be the same

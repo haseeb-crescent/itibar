@@ -1,0 +1,58 @@
+id: perf731
+kind: yardstick
+title: 'Vienna PERF 731: a leaf of Mālik’s own book'
+teacher: 6659
+road: []
+written: 175
+edition: Nabia Abbott, Studies in Arabic Literary Papyri II (Chicago, 1967), Document 2, pp. 114–115
+note: Mālik’s book survives, so this leaf shows what a perfect answer looks like. The gaps were filled by Abbott from the printed book, so the
+  likeness is a ceiling and not a test.
+skipped: []
+reports:
+- 'no': "1"
+  page: "114"
+  names: [7859, 0, 4396]
+  level: companion
+  text: "اترونها حمرا كناركم هذه التي توقدون انها لا اشد سوادا من القار"
+  note: from his uncle Abū Suhayl, from his father
+- 'no': "2"
+  page: "114"
+  names: [8272, 3418]
+  level: prophet, broken
+  text: "من تصدق بصدقة من كسب طيب ولا يقبل الله الا طيبا كان انما يضعها في كف الرحمن فيربيها كما يربي احدكم فلوه او فصيله حتى تكون مثل الجبل"
+  note: from Abū al-Ḥubāb Saʿīd b. Yasār, who names no companion here
+- 'no': "3"
+  page: "114"
+  names: [952, 720]
+  level: prophet
+  text: "كان ابو طلحة اكثر انصاري بالمدينة مالا من نخل وكان احب امواله اليه بيرحاء وكانت مستقبلة المسجد وكان رسول الله يدخلها ويشرب من ماء فيها\
+    \ طيب قال انس فلما انزلت هذه الاية لن تنالوا البر حتى تنفقوا مما تحبون قام ابو طلحة الى رسول الله فقال يرسول الله ان الله تعالى يقول لن تنالوا\
+    \ البر حتى تنفقوا مما تحبون وان احب اموالي الي بيرحاء وانها صدقة لله ارجو برها وذخرها عند الله فضعها يرسول الله حيث شئت فقال رسول الله بخ\
+    \ ذلك مال رابح ذلك مال رابح قد سمعت ما قلت فيها واني ارى ان تجعله في الاقربين فقال ابو طلحة افعل يرسول الله فقسمها ابو طلحة في اقاربه وبني\
+    \ عمه"
+  note: from Isḥāq b. ʿAbd Allāh b. Abī Ṭalḥa
+- 'no': "4"
+  page: "114"
+  names: [3122]
+  level: prophet, broken
+  text: "اعطوا السائل وان جاء على فرس"
+- 'no': "5"
+  page: "115"
+  names: [0, 4049]
+  level: companion
+  text: "ان مسكينا سالها وهي صائمة وليس في بيتها الا رغيف فقالت لمولاة لها اعطيه اياه فقالت ليس لك ما تفطرين عليه فقالت اعطيه اياه قالت ففعلت\
+    \ قالت فما امسينا حتى اهدى لنا اهل بيت او انسان ما كان يهدي لنا شاة وكفنها فدعتني ام المومنين فقالت كلي هذا خير من قرصتك"
+  note: “it has reached him”
+- 'no': "6"
+  page: "115"
+  names: [0, 4049]
+  level: companion
+  text: "ان مسكينا استطعم عايشة ام المومنين وبين يديها عنب فقالت لانسان خذ حبة فاعطيه اياها فجعل ينظر اليها ويعجب فقالت عايشة اتعجب كم ترى في\
+    \ هذه الحبة من مثقال ذرة"
+  note: “it has reached him”
+- 'no': "7"
+  page: "115"
+  names: [3122, 0, 0]
+  level: prophet
+  text: "يا نساء المومنات لا تحقرن احداكن ان تهدى لجارتها ولو كراع شاة محرقا"
+  note: from ʿAmr b. Muʿādh al-Ashhalī, from his grandmother

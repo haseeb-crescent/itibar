@@ -1,0 +1,52 @@
+id: oi17632
+kind: papyrus
+title: 'Chicago OI 17632: Abū ʿAbd al-Raḥmān al-Muqriʾ from Ḥaywa b. Shurayḥ'
+teacher: 5157
+road: [541]
+written: 220
+edition: Nabia Abbott, Studies in Arabic Literary Papyri II (Chicago, 1967), Document 11, pp. 237–238
+note: The writer is not named. Abbott took the hand for the circle of Asad b. Mūsā, so his road is hidden.
+skipped:
+- 'no': '1'
+  why: the names are lost
+- 'no': '7'
+  why: lost
+reports:
+- 'no': "2"
+  page: "237"
+  names: [2596, 3200, 2812, 3617, 3260]
+  level: prophet
+  text: "ان الله اذا رضي عن العبد اثنى عليه لسبعة اضعاف من الخير لم يعمله واذا سخط على العبد اثني عليه لسبعة اصناف من الشر لم يعمله"
+- 'no': "3"
+  page: "237"
+  names: [2596, 2539, 2552, 5155, 4980]
+  level: prophet
+  text: "ما من كان [...] في سبيل الله يقسم بر غنيمة الا يعدل اتا مثله في الدنيا والاخرة وشقا بهم [...] فان لم يقسم غنيمة"
+  torn: true
+- 'no': "4"
+  page: "237–238"
+  names: [2596, 2539, 8455, 2788, 4098, 4396]
+  level: prophet
+  text: "اذ طلع خباب صاحب المقصورة فقال يا عبد الله بن عمر الا تسمع ما يقول ابو هريرة انه سمع رسول الله يقول من خرج مع جنازة من بيتها وصلا عليها\
+    \ ثم اتبعها حتا تدفن كان له قيراطان كل قيراط مثل احد ومن صلا عليها ثم رجع كان له قيراط مثل احد فارسل بن عمر خبابا الى عايشة يسئلها عن قول\
+    \ ابي هريرة ثم امره ان يرجع اليه فيخبره ما قالت فاخذ بن عمر قبضة من حصا المسجد يقلبها في يده حتا رجع اليه الرسول فقال قالت عايشة صدق ابو هريرة\
+    \ فضرب بن عمر بالحصا الذي كان في يده الارض ثم قال لقد فرطنا في قراريط كثيرة"
+- 'no': "5"
+  page: "238"
+  names: [2596, 2539, 7659, 373]
+  level: prophet
+  text: "من قام مقام رياء وسمعة يرائي الله به يوم القيامة ويسمع"
+- 'no': "6"
+  page: "238"
+  names: [2596, 2539, 0, 0]
+  level: prophet
+  text: "اذا رفع عبد الله يديه وان مدهما شهدت له الملائكة عند الركعتين"
+  torn: true
+  note: through Abū Ṣakhr and Yazīd al-Laythī; the companion is torn away
+- 'no': "8"
+  page: "238"
+  names: [2596, 1895, 1800, 3260]
+  level: prophet
+  text: "يكون خلق من بعد ستين سنة اضاعوا الصلاة واتبعوا"
+  torn: true
+  note: breaks off here
