@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 from itibar import paths
-from itibar.answer_key.base import NOBODY, World
+from itibar.answer_key.base import World
 from itibar.lost_teachers.base import Lines, cfg
 
 ODDS = paths.ROOT / "reports" / "answer_key" / "odds.csv"

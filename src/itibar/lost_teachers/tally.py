@@ -14,7 +14,7 @@ import yaml
 from itibar import paths
 from itibar.answer_key import stats as T
 from itibar.answer_key.score import score
-from itibar.lost_teachers import further, pages, sheets, shelves
+from itibar.lost_teachers import pages, sheets, shelves
 from itibar.lost_teachers.pages import DATA, name
 
 LABELS = paths.ROOT / "labels" / "lost_teachers"
