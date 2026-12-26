@@ -80,7 +80,7 @@ def _climb(r: dict, kind: str) -> str:
             x = r[h]["climb"][f"{kind}_{unit}"]["checks"]["all"]
             cells += [x["sayings"], share(x["nearer"]), span(x["gap"], signed)]
         rows.append(cells)
-    cells = ["**Matched** on length, links and number of students"]
+    cells = ["**Length, links and number of students held fixed**"]
     for h in "BA":
         x = r[h]["climb"][f"{kind}_saying"]["evened"]
         cells += [x["sayings"], "–", span(x, signed)]
@@ -198,7 +198,7 @@ def fill(text: str, r: dict) -> str:
     t = tables(r)
     text = re.sub(r"\{(A|B|both):([^}|]+)\|(\w+)\}", lambda m: FORMATS[m.group(3)](get(r[m.group(1)], m.group(2))), text)
     text = re.sub(r"^\[\[(\w+)\]\]$", lambda m: t[m.group(1)], text, flags=re.M)
-    left = re.findall(r"\{(?:A|B|both):[^}]*\}|\[\[\w+\]\]", text)
+    left = re.findall(r"\{\w+:[^}]*\}|\[\[\w+\]\]", text)
     if left:
         raise ValueError(f"not filled in: {left}")
     return text

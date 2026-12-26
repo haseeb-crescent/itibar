@@ -3810,3 +3810,44 @@ no stored table changed, and half B was not run again. One new table was added f
 - *6c stays as scored.* Its line was fixed beforehand and does not use chance.
 - *The score by saying for all eight authors* is 53%, beside 69% by chain (`cite.all_by_saying`). A saying told from an author
   with a teacher counts once, as in the full marks (D284).
+
+## The lost teachers
+
+**D293 · 2026-12-26.** The lost teachers: who is on the list, how a text is rebuilt, and what may be claimed for it. Predictions were
+committed first (28ede00). Everything was settled on half A of the answer key's split, and half B was run once.
+
+- *Eighty-four men.* The brief's rule gives 84 teachers if unnamed men and gaps in a chain count as students, 82 if only named
+  students whose dates fit do, and 59 if a student needs a whole text. The first count draws up the list, so that it is the pilot's. Everything else
+  uses the last. 38 more are taken in because a hidden student of theirs comes back as well.
+- *The vote.* Letting each saying choose the share of votes a word needs was the one change that helped (+0.013 on half B, 95% 0.012 to
+  0.015). Two stages, the critics' ratings, a student's record, stock swaps and picking the most typical version did not. The answer key's vote is not changed.
+- *Two students at least.* With one there is nothing to compare, so his version stays on the shelves and gets no rebuilt text.
+- *Not smoothed.* A rebuilt text can be bad Arabic. Lost readings are printed beside it. We do not repair it by hand, since then nobody could
+  say what the students gave and what we did.
+- *Odds from the answer key,* by number of students and weakest man. They were measured on men whose books survive and are carried over.
+
+**D294 · 2026-12-26.** The shelves say "could have known". A man counts in every place our source records for him, and is marked when there is more
+than one. The source gives no place for 48 of the 1,335, ʿUrwa among them. We did not fill these in from outside, so that every row has one origin.
+It also puts six men in Baghdad who had died by 145, the year of its founding, and a seventh comes from al-Madāʾin, pooled with it. We left the rows as the source has them, since the climb had already used
+these places, and the page and the figure warn about it.
+Sayings with one student and a weak man in the line are kept and marked.
+
+**D295 · 2026-12-26.** The answer sheets: what was scored and what was read.
+
+- *Order.* Rebuilt texts and scoring code (28a1dcd, 9ab0d0e), then the transcriptions (7640c37), then one scoring run (5f7ec33).
+  1ac5a4d lies between: collections and mixed leaves needed a road for each report. It changed no rule.
+- *Three kinds, never pooled in a score.* Papyri, booklets by the teachers' students, collections made by others. Mālik's leaf is a yardstick
+  and counts nowhere. A row with fewer than 20 reports is printed and not scored.
+- *What the search should give.* On our own students it finds the right saying 80% of the time, and other students have 67% to 91% of a man's
+  sayings. So about two in three found is what a real booklet gives. This was measured before the sheets were opened, and nobody thought
+  to move the 70% line of prediction 2a for it. The line stands as written.
+- *Read by eye.* 179 near misses, 98 changed chains. The program's labels for how high a chain reaches are rough, and most of the flagged
+  chains had not changed. The page leads with the hand reading and scores the program's figure.
+- *Prediction 2g* is scored as worded: unknown means nobody has the report. The other reading is printed beside it.
+
+**D296 · 2026-12-26.** The climb compares students only inside one saying and one companion. The first version compared them across companions, and with every
+teacher false it still showed a gap of 0.02 by saying and 0.04 by theme. That was a flaw in the test. It was found and mended on half A, before half B was
+run. For companions the comparison has to cross companions, and two of them may be telling of two occasions. The page says so, and claims less there.
+
+**D297 · 2026-12-26.** What the climb is not allowed to say. Half of the names false in the real data looks much like the early teachers do. So does a
+looser way of retelling. The page says that the names are not all false, and that the test cannot count how many are.

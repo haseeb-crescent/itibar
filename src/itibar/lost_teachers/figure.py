@@ -50,9 +50,9 @@ def shelves() -> None:
                  ha="left", fontsize=12.5, fontweight="bold")
     fig.text(.012, .938, "Large number and colour: sayings known through three or more of a teacher’s students. Small number: every saying "
              "that some chain says was taught there.", fontsize=9, color=F.INK2)
-    fig.text(.012, .012, "122 teachers who left no book. A teacher recorded in several places counts in each of them. The table does not say that "
-             "anyone in the city knew the saying.\nSource: hadith-kg (CC-BY-4.0), itibar.", fontsize=7.5, color=F.MUTED)
-    fig.subplots_adjust(left=.155, right=.99, top=.855, bottom=.06)
+    fig.text(.012, .012, "1,335 teachers who left no book that we have. A teacher recorded in several places counts in each of them. The table does not say "
+             "that anyone in the city knew the saying.\nBaghdad was founded in 145: its row has seven men who had died by then. Source: hadith-kg (CC-BY-4.0), itibar.", fontsize=7.5, color=F.MUTED)
+    fig.subplots_adjust(left=.155, right=.99, top=.855, bottom=.065)
     for ext in ("png", "svg"):
         fig.savefig(HOME / f"shelves.{ext}", dpi=150)
     plt.close(fig)

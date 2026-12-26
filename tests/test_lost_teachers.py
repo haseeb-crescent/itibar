@@ -1,13 +1,17 @@
 """The lost teachers: the vote and who carries each word, hiding a student and a road, the printed range, the search for a
-sheet's report, how a chain grows, and the shelves."""
+sheet's report, how a chain grows, the shelves, and the pages against the results."""
+
+import json
 
 import numpy as np
 import pandas as pd
 import pytest
 
+from itibar import paths
 from itibar.answer_key import base as key
 from itibar.answer_key.words import Version, likeness
-from itibar.lost_teachers import base, climb, names, sheets, shelves, texts, trial, vote
+from itibar.lost_teachers import base, climb, names, pages, sheets, shelves, tally, texts, trial, vote
+from itibar.lost_teachers import report as written
 from tests.synthetic import make_corpus
 
 PROPHET_COMPANION, OTHER_COMPANION, SOURCE, TEACHER, A, B, C, D, LOW1, LOW2, FELLOW = 11, 21, 12, 13, 14, 15, 16, 17, 18, 19, 20
@@ -320,3 +324,73 @@ def test_length_is_evened_out():
     assert climb.votes(d)["gap"].mean() > .05
     e = climb.evened(d)
     assert e["low"] < .005 and abs(e["value"]) < .01
+
+
+# ---------------------------------------------------------------- the report
+
+def test_the_committed_pages_say_what_the_results_say():
+    for path, text in written.pages(written.stored()).items():
+        assert path.read_text(encoding="utf-8") == text, path
+
+
+def test_a_missing_figure_stops_the_page():
+    with pytest.raises(KeyError):
+        written.fill("{both:counts>no_such_thing|n}", written.stored())
+    with pytest.raises(ValueError):
+        written.fill("{C:counts>teachers|n}", written.stored())
+
+
+def test_small_figures_keep_their_places_and_nothing_is_minus_nought():
+    assert written.span({"rate": 0.0131, "low": 0.0119, "high": 0.0145}, written.signed) == "+0.013 (+0.012 to +0.015)"
+    assert written.signed(-0.001) == "0.00" and written.signed(-0.03) == "−0.03"
+    assert written.of({"rate": 0.2857, "n": 14}) == "4 of 14 (29%)" and written.of({"rate": None, "n": 0}) == "–"
+
+
+def test_every_hand_reading_points_at_a_report():
+    at = {(r.sheet, r.no) for s in sheets.load() for r in s.reports}
+    near = pd.read_csv(tally.LABELS / "read_by_eye.csv", dtype={"no": str})
+    grown = pd.read_csv(tally.LABELS / "grown.csv", dtype={"no": str})
+    for d in (near, grown):
+        assert set(zip(d["sheet"], d["no"])) <= at
+        assert not d.duplicated(["sheet", "no"] + (["direction"] if "direction" in d else [])).any()
+    assert set(near["reading"]) == {"same report", "different", "unsure"}
+    assert set(grown["reading"]) <= set(written.READING) and set(grown["later_versions"]) == {"all", "some"}
+
+
+def test_the_hand_readings_cover_every_flagged_chain():
+    d = tally.marked()
+    short = d[d["found"].eq(1) & d["level"].ne("prophet") & d["later_best"].notna() & d["also_better"].eq(1)]
+    assert short["chain"].notna().all()
+
+
+def test_a_kind_with_few_reports_is_not_scored():
+    scores = {(x["kind"], x["id"]): x for x in written.stored()["both"]["scores"]}
+    assert scores["papyrus", "2e"]["S"] == "too few" and scores["booklet", "2e"]["S"] == "not met"
+
+
+def test_a_reading_by_eye_never_moves_the_scored_figure():
+    d = tally.marked()
+    g = tally.group(d[d["kind"].eq("booklet")])
+    assert g["found"]["rate"] == round(float(d[d["kind"].eq("booklet")]["found"].mean()), 4) < g["found_by_eye"]["rate"]
+
+
+def test_every_teacher_has_a_page_that_says_it_is_not_his_book():
+    men = pd.read_csv(pages.DATA / "teachers.csv")["teacher"]
+    files = {int(p.stem.rsplit("-", 1)[1]): p for p in pages.PAGES.glob("*-*.md")}
+    assert set(files) == set(men)
+    assert all("not his book" in p.read_text(encoding="utf-8") for p in files.values())
+    index = (pages.PAGES / "README.md").read_text(encoding="utf-8")
+    assert all(p.name in index for p in files.values()) and "|  |" not in index
+
+
+# ---------------------------------------------------------------- the run on the fixture
+
+def test_the_fixture_run():
+    d = paths.OUT_DIR / "lost_teachers"
+    if not (d / "both" / "data" / "climb_A.json").exists():
+        pytest.skip("make ci-lost-teachers makes these")
+    texts_ = pd.read_parquet(d / "both" / "data" / "texts.parquet")
+    assert len(texts_) and texts_["students"].ge(2).all()
+    assert len(pd.read_csv(d / "both" / "data" / "sheets.csv")) == sum(len(s.reports) for s in sheets.load())
+    r = json.loads((d / "A" / "trial.json").read_text(encoding="utf-8"))
+    assert r["names"]["all"]["same"]["n"] > 0

@@ -154,6 +154,23 @@ answer-key:
 	$(PY) -m itibar.answer_key combine
 	$(PY) -m itibar.answer_key report
 
+## make lost-teachers: the lost teachers rebuilt, the shelves, the answer sheets and the climb (D293) -> out/lost_teachers/,
+##   reports/lost_teachers/ and reports/lost_teachers.md. Reads books, chains, network_units, texts and units; writes none of them.
+##   ITIBAR_LOST_TEACHERS_DIR sends its own output elsewhere. Half B and the answer sheets: run once, 2026-12-26.
+.PHONY: lost-teachers ci-lost-teachers
+LOST_TEACHERS_WORKERS ?= 3
+lost-teachers:
+	$(PY) -m itibar.lost_teachers trial --half A --workers $(LOST_TEACHERS_WORKERS)
+	$(PY) -m itibar.lost_teachers trial --half B --workers $(LOST_TEACHERS_WORKERS)
+	$(PY) -m itibar.lost_teachers build --workers $(LOST_TEACHERS_WORKERS)
+	$(PY) -m itibar.lost_teachers rehearse
+	$(PY) -m itibar.lost_teachers sheets
+	$(PY) -m itibar.lost_teachers climb --half A --workers $(LOST_TEACHERS_WORKERS)
+	$(PY) -m itibar.lost_teachers climb --half B --workers $(LOST_TEACHERS_WORKERS)
+	$(PY) -m itibar.lost_teachers further --workers $(LOST_TEACHERS_WORKERS)
+	$(PY) -m itibar.lost_teachers pages
+	$(PY) -m itibar.lost_teachers report
+
 ## make network-report: score the predictions -> out/network/{stats,scores}.parquet, reports/network.md, fig8-fig13
 network-report:
 	$(PY) -m itibar.network_stats
@@ -187,7 +204,8 @@ fixture:
 CI_ENV     = ITIBAR_PARQUET_DIR=$(CURDIR)/$(FIXTURE_PARQUET) ITIBAR_OUT_DIR=$(CURDIR)/$(CI_OUT)
 CI_WORKERS ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
 CI_TESTS_REBUILD := tests/test_reproducible.py
-CI_TESTS_LATE    := tests/test_network_units.py tests/test_catalogue.py tests/test_sayings.py tests/test_answer_key.py
+CI_TESTS_LATE    := tests/test_network_units.py tests/test_catalogue.py tests/test_sayings.py tests/test_answer_key.py \
+                    tests/test_lost_teachers.py
 
 ci:
 	$(MAKE) ci-pipeline
@@ -198,6 +216,7 @@ ci-pipeline:
 	@# neither part reads what the other writes: each gives the serial run's results with the other's output absent
 	$(MAKE) ci-network-units & n=$$!; $(MAKE) ci-wording; w=$$?; wait $$n && exit $$w
 	$(MAKE) ci-answer-key
+	$(MAKE) ci-lost-teachers
 
 ci-base:
 	$(CI_ENV) $(PY) -m itibar.words
@@ -234,6 +253,9 @@ ci-answer-key:
 	$(CI_ENV) $(PY) -m itibar.answer_key run --half A --workers 1 --fixture & a=$$!; \
 	$(CI_ENV) $(PY) -m itibar.answer_key run --half B --workers 1 --fixture; b=$$?; wait $$a && exit $$b
 	$(CI_ENV) $(PY) -m itibar.answer_key combine
+
+ci-lost-teachers:
+	$(CI_ENV) $(PY) -m itibar.lost_teachers fixture
 
 ci-test:
 	$(CI_ENV) $(PYTEST) -q -n auto

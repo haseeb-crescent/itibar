@@ -249,6 +249,8 @@ Three cautions, for anyone who wants to use the shelves to ask why the imams dis
   1,036 of them have three students or more.
 - **The places come from one source, and it has holes.** It gives no place at all for 48 teachers. ʿUrwa b. al-Zubayr of Medina
   is one of them, so his sayings are missing from the shelf of Medina.
+  It also has mistakes. The Baghdad row has seven teachers who had died by 145, the year the city was founded. The source puts six of them there,
+  Ibn Sīrīn (died 110) among them. The seventh is from al-Madāʾin nearby, which we count with Baghdad. Do not use the early years of that row.
 
 ## Part 2. The answer sheets
 
@@ -317,7 +319,7 @@ early teachers by these books sees their hadith and misses a good half of their 
 that our data does not hold.
 
 The papyri do worst. In OI 17628, nine of the sixteen marked reports are opinions about sales, divorce, pilgrimage and the like, from
-Yaḥyā b. Saʿīd himself or men of his time. None of the nine was found from him. One booklet does badly for another reason. Al-Ashyab's teachers are many, and later books have most
+Yaḥyā b. Saʿīd himself or men before him. None of the nine was found from him. One booklet does badly for another reason. Al-Ashyab's teachers are many, and later books have most
 of his reports, but from other students of other men. In Shuʿba's hadith collected by Ibn al-Muẓaffar the rarity is the point:
 he gathered reports that few people had.
 
@@ -473,7 +475,7 @@ Each saying gets one vote. Pairs are compared only inside one saying and one com
 | The borrowing measure is silent | 193 | 72% (66–77) | +0.09 (+0.06 to +0.11) | 167 | 67% (59–74) | +0.08 (+0.05 to +0.10) |
 | Different cities, neither passes on from the other, measure silent | 49 | 65% (53–78) | +0.08 (+0.03 to +0.13) | 53 | 62% (49–75) | +0.05 (0.00 to +0.10) |
 | **By theme** | 238 | 74% (68–79) | +0.11 (+0.09 to +0.13) | 205 | 70% (64–76) | +0.08 (+0.06 to +0.10) |
-| **Matched** on length, links and number of students | 198 | – | +0.06 (+0.04 to +0.08) | 169 | – | +0.05 (+0.04 to +0.07) |
+| **Length, links and number of students held fixed** | 198 | – | +0.06 (+0.04 to +0.08) | 169 | – | +0.05 (+0.04 to +0.07) |
 
 The shared teacher shows. It shows by saying and by theme, on both halves, and with each of the guards on.
 
@@ -483,8 +485,8 @@ sayings left. The shared teacher's pair is nearer in 65% (53–78). The range st
 +0.08 (+0.03 to +0.13). But we had asked for a clear 60%, and on this few sayings the result is unclear. Two cautions. The borrowing measure flags almost nothing, about 4 pairs in 1,000, and [we
 know it misses most borrowing](answer_key.md), so its silence is weak comfort. And two students from different cities may have met.
 
-**Is it only the easy texts?** No. Short, much-copied sayings are closer to each other anyway. Matched on length, on the number of links down
-to the books and on the number of students, the gap is +0.06 (+0.04 to +0.08).
+**Is it only the easy texts?** No. Short, much-copied sayings are closer to each other anyway. With length, the number of links
+down to the books and the number of students held fixed, the gap is +0.06 (+0.04 to +0.08).
 
 **Is it our own way of sorting sayings?** No. We sort sayings by their words. The themes are wider groups that came with the source data, and by theme the result is 74% (68–79).
 
@@ -503,7 +505,7 @@ Here the shared "teacher" is a companion, and the comparison is with students of
 | The borrowing measure is silent | 174 | 70% (63–77) | +0.12 (+0.09 to +0.15) | 154 | 72% (65–79) | +0.09 (+0.06 to +0.12) |
 | Different cities, neither passes on from the other, measure silent | 56 | 61% (48–73) | +0.10 (+0.04 to +0.15) | 52 | 61% (46–73) | +0.08 (+0.04 to +0.14) |
 | **By theme** | 255 | 69% (63–75) | +0.10 (+0.08 to +0.13) | 234 | 75% (69–81) | +0.11 (+0.08 to +0.14) |
-| **Matched** on length, links and number of students | 177 | – | +0.10 (+0.08 to +0.13) | 157 | – | +0.07 (+0.05 to +0.09) |
+| **Length, links and number of students held fixed** | 177 | – | +0.10 (+0.08 to +0.13) | 157 | – | +0.07 (+0.05 to +0.09) |
 
 In the pilot this came out much like a coin. On all sayings it no longer does. But look at the line for different cities, and the one with all three
 guards. The gap in likeness remains, while the share falls to about 60% and its range touches a coin. We cannot say with confidence that the
@@ -650,8 +652,8 @@ What to take from this:
 - **S fails on the names and on the climb.** The students agree on the source far more than chance, and the shared teacher shows
   above al-Zuhrī. The defence that fits S best, borrowing, was row 3c, and it came out unclear.
 - **S is right about the papyri, on one count.** Less than half of what they hold is known from the same teacher later.
-- **R fails on how much survived.** It expected 70% of a sheet to be in later books, and no kind of sheet reached that. The loss
-  falls on companions and later men, which R's defenders do say, but the prediction did not say it.
+- **R fails on how much survived.** It expected 70% of a sheet to be in later books, and no kind of sheet reached that. Two things soften this. The loss
+  falls on companions and later men, and with the near matches read by eye the booklets and collections do pass 70%. Neither was in the prediction.
 - **Neither account has the chains right.** Growth is real and can be shown case by case. It is also the exception.
 - **C fails on the ratings.** Trusted students keep a text barely better than weak ones.
 

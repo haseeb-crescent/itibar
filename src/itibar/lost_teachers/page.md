@@ -222,6 +222,8 @@ Three cautions, for anyone who wants to use the shelves to ask why the imams dis
   {both:counts>kufa_sole>several students|n} of them have three students or more.
 - **The places come from one source, and it has holes.** It gives no place at all for {both:counts>shelf>no_place|n} teachers. ʿUrwa b. al-Zubayr of Medina
   is one of them, so his sayings are missing from the shelf of Medina.
+  It also has mistakes. The Baghdad row has seven teachers who had died by 145, the year the city was founded. The source puts six of them there,
+  Ibn Sīrīn (died 110) among them. The seventh is from al-Madāʾin nearby, which we count with Baghdad. Do not use the early years of that row.
 
 ## Part 2. The answer sheets
 
@@ -356,8 +358,8 @@ sayings left. The shared teacher's pair is nearer in {B:climb>after_saying>check
 {B:climb>after_saying>checks>all three>gap|gap}. But we had asked for a clear 60%, and on this few sayings the result is unclear. Two cautions. The borrowing measure flags almost nothing, about 4 pairs in 1,000, and [we
 know it misses most borrowing](answer_key.md), so its silence is weak comfort. And two students from different cities may have met.
 
-**Is it only the easy texts?** No. Short, much-copied sayings are closer to each other anyway. Matched on length, on the number of links down
-to the books and on the number of students, the gap is {B:climb>after_saying>evened|gap}.
+**Is it only the easy texts?** No. Short, much-copied sayings are closer to each other anyway. With length, the number of links
+down to the books and the number of students held fixed, the gap is {B:climb>after_saying>evened|gap}.
 
 **Is it our own way of sorting sayings?** No. We sort sayings by their words. The themes are wider groups that came with the source data, and by theme the result is {B:climb>after_theme>checks>all>nearer|ci}.
 

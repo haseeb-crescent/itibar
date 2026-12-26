@@ -1,5 +1,5 @@
 """python -m itibar.lost_teachers trial --half A|B | build | rehearse | sheets | climb --half A|B | further | pages |
-report [--check] | show <teacher>
+fixture | report [--check] | show <teacher>
 
 Reads the built data (ITIBAR_OUT_DIR, ITIBAR_PARQUET_DIR) and writes only to ITIBAR_LOST_TEACHERS_DIR and reports/lost_teachers."""
 
@@ -104,9 +104,12 @@ def run_trial(half: str, workers: int) -> None:
     if half == "A":
         d = trial.ways(w, lines, told, sw, h, workers=workers)
         d.to_parquet(out("A") / "ways.parquet", index=False)
-        trial.ways_table(d).reset_index(names="way").to_csv(out("A") / "ways.csv", index=False)
+        DATA.mkdir(parents=True, exist_ok=True)
+        trial.ways_table(d).reset_index(names="way").to_csv(DATA / "ways.csv", index=False)
     expected = trial.Expected(pd.read_parquet(out("A") / "hidden.parquet"))
-    write(out(half) / "trial.json", trial_results(w, h, n, expected))
+    r = trial_results(w, h, n, expected)
+    write(out(half) / "trial.json", r)
+    write(DATA / f"trial_{half}.json", r)
     print(f"[{half}] trial done ({time.time() - t:.0f} s)", flush=True)
 
 
@@ -183,6 +186,18 @@ def run_sheets() -> None:
     print(d.groupby("sheet")[["found", "likeness", "single", "fellows", "middle", "inside"]].mean(numeric_only=False))
 
 
+def run_fixture() -> None:
+    """Every step on the small built data the tests use. Nothing under reports/ is touched, and the figures mean nothing."""
+    global DATA
+    DATA = out() / "data"
+    DATA.mkdir(parents=True, exist_ok=True)
+    for half in ("A", "B"):
+        run_trial(half, 1)
+    run_build(1)
+    run_sheets()
+    run_climb("A", 1)
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="itibar.lost_teachers", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -201,6 +216,7 @@ def main(argv=None) -> None:
     sub.add_parser("rehearse")
     sub.add_parser("sheets")
     sub.add_parser("pages")
+    sub.add_parser("fixture")
     p = sub.add_parser("report")
     p.add_argument("--check", action="store_true")
     p = sub.add_parser("show")
@@ -218,6 +234,8 @@ def main(argv=None) -> None:
         run_rehearse()
     elif a.cmd == "sheets":
         run_sheets()
+    elif a.cmd == "fixture":
+        run_fixture()
     elif a.cmd == "pages":
         print(f"wrote {pages.write()} pages")
         from itibar.lost_teachers import figure     # the drawing library loads slowly, and only this needs it
