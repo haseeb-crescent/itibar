@@ -1,0 +1,1 @@
+"""Vault-safe data package."""
