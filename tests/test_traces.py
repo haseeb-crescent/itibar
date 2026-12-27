@@ -179,3 +179,20 @@ def test_men_called_invented_have_a_page_and_a_year():
         rows = list(csv.DictReader(h))
     assert {x["set"] for x in rows} == {"invented", "slip", "long_lived"}
     assert all(re.fullmatch(r"\d+/\d+", x["page"]) and x["words"] for x in rows)
+
+
+def test_the_made_up_and_the_long_lived_are_counted_apart():
+    r = report.stored()["seen"]["invented"]
+    few, tested = r["few"], r["tested"]
+    for s in ("invented", "long_lived"):
+        x = [m for m in tested if m["set"] == s]
+        assert (len(x), sum(m["times"] > 1 for m in x)) == (few[s]["men"], few[s]["later"])
+    assert all(few["invented"][k] + few["long_lived"][k] == few["both"][k] for k in ("men", "later"))
+    assert few["invented"]["excess"]["high"] < .5                           # N6 would not be met on them alone
+
+
+def test_every_label_names_its_model_and_the_page_names_none():
+    for f in ("invented_men.csv", "sayf_men.csv", "new_sayings_read.csv"):
+        with open(paths.ROOT / "labels" / "traces" / f, encoding="utf-8") as h:
+            assert all(x["model"].startswith("claude-") for x in csv.DictReader(h)), f
+    assert not re.search(r"claude|opus|haiku|sonnet|gpt", report.OUT.read_text(encoding="utf-8"), re.I)

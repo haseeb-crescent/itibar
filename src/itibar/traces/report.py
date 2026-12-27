@@ -29,7 +29,12 @@ MANY = {"signed": lambda x: f"{100 * x:+.1f}".replace("-", "−"), "ptsn": lambd
 
 def collect() -> dict:
     d = base.out_dir()
-    return {h: {f: json.loads((d / h / f"{f}.json").read_text(encoding="utf-8")) for f in fs} for h, fs in FILES.items()}
+    r = {h: {f: json.loads((d / h / f"{f}.json").read_text(encoding="utf-8")) for f in fs} for h, fs in FILES.items()}
+    men = base.stored("seen", "invented_men")
+    r["seen"]["invented"]["tested"] = [
+        {"set": x.set, "name": x.name, "claimed": int(x.claimed_year), "later": int(x.made_year), "times": round(x.times, 2)}
+        for x in men[men["set"].ne("slip") & men["times"].notna() & (men["apart"] >= 60)].itertuples(index=False)]
+    return r
 
 
 def difference(x: dict) -> str:
@@ -99,6 +104,11 @@ def tables(r: dict) -> dict[str, str]:
     out["names"] = table(["", "known men", "unknown men", "unknown above known, untouched half", "seen half"],
                          [[lab, pct(t[x]["known"]), pct(t[x]["unknown"]), points(t[x]["excess"]), points(u[x]["excess"])]
                           for x, lab in names])
+    few = r["seen"]["invented"]["few"]
+    out["invented"] = table(["", "men", "names fit the later time", "honest men", "men who really lived then", "above honest men"], [
+        [lab, x["men"], f"{x['later']} ({pct(x['share'])})", pct(x["honest_men"]["value"]), pct(x["men_of_that_time"]["value"]), points(x["excess"])]
+        for x, lab in ((few["invented"], "made up by somebody"), (few["long_lived"], "lied about their age"),
+                       (few["both"], "both together (N6, the scored row)"))])
     p = k["untouched"]["names"]["power"]
     rows = []
     for g, lab in (("60-115", "60 to 115"), ("90-165", "90 to 165"), ("115-165", "115 to 165")):

@@ -3848,6 +3848,19 @@ sets the exceptions apart. No definition behind a scored figure was changed afte
 - *Counted by theme and companion*, lone sayings on weak and rejected chains are found again 0.72 times as often as on trusted ones after 261. By wording, as
   predicted and scored, it is 0.92. Both are printed.
 
+**Amended 2026-12-27**, after a review. Nothing was run again and no scored row changed.
+
+- *The 17 men of N6 are two groups, now printed apart.* Seven were made up by somebody: 3 of them have names of the later time, 11 points above honest men (−18 to +40).
+  Ten claimed impossibly long lives, nearly all of them real men under their own names: 5 of them, 37 points above (+7 to +67). The names of the second group are no
+  evidence about inventors. N6 speaks of men who were made up, and the long-lived were put with them when the list was made, before the untouched halves were
+  run. The scored row stays as it was. On the seven alone it is not met either.
+- *So it is not shown that the names test catches an invented man.* The predictions said what follows if N6 failed: a match between names and time
+  is no evidence against invention, and the report says so beside the results of the names test. The first version of the page left that out. The
+  sentence that "a real inventor's men do not simply carry the names of his own day" is withdrawn, since it leaned on the ten.
+- *Two of the ten are less sure.* Sarbātak is known only from another man's story, and Khirāsh almost only through a known liar. Neither has names of the later time.
+- *The other 24 men on the list have a date missing.* The page had given two other reasons.
+- *Who read them.* A model read the 80 sayings and compiled both lists, and no person has checked them. The label files now name it.
+
 **D292 · 2026-12-26.** What the paper can say, and what comes next.
 
 - *It can say* that after 303 trusted chains bring at most two or three really new sayings in a hundred, by plain count, and that most unknown

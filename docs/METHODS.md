@@ -7,7 +7,7 @@ names such as "PR 5" or "bucket 2" mark the stage of the work in which a definit
 
 ## How AI was used
 
-Language models did four research jobs. Every label names the model that wrote it.
+Language models did five research jobs. Every label names the model that wrote it.
 
 - **English translations.** Most saying translations are by DeepSeek V4.1 Flash and Muse Ember 1.1. For 20,246 items
   an early check flagged, GPT-6.3 Astra chose one or wrote its own. Names, places, critics and the English first made
@@ -23,6 +23,9 @@ Language models did four research jobs. Every label names the model that wrote i
   differences in the second wording study.
 - **The climb study.** Claude Sonnet 5.5 and GPT-6.3 Astra each judged whether two texts were the same report and who
   the speaker and teacher were, on candidates found by a word search and multilingual E5 large.
+- **The forgery tests.** Claude Opus 5.6 read 80 sayings that looked new, to see whether an earlier book had them, and
+  listed the men two dictionaries call invented. Claude Haiku 5.5 copied the names of Sayf's supposed inventions from a
+  web page, and Claude Opus 5.6 tidied them.
 
 No person graded these labels, and a planned hand check of the case files was not done.
 
@@ -1522,7 +1525,9 @@ The untouched halves were run once with the code frozen (6828bf5).
   none planted would pass.
 - **An exception** is an unknown man placed after 60 and up to 165 whose names are at least four times likelier among men who died about 200.
 - **Invented men.** `labels/traces/invented_men.csv`, from *Lisān al-mīzān* and *Mīzān al-iʿtidāl*, each with its page. A man is *later* when his names fit the
-  forger's year better than the year claimed. `sayf_men.csv` is al-ʿAskarī's list, read as a claim.
+  later year better than the year claimed. The later year is the forger's for the 7 men who were made up, and his own for the 10 who claimed long lives. The two groups are printed
+  apart, because the names of the second are their own and say nothing about inventors. N6 scores them together (D291). `sayf_men.csv` is al-ʿAskarī's
+  list, read as a claim. Neither list shows that inventors used the names of their own day, which the power table assumes.
 
 **The new sayings** (`sayings.py`, `critics.py`, `lone.py`, `look.py`)
 
@@ -1540,7 +1545,8 @@ The untouched halves were run once with the code frozen (6828bf5).
 - **Lone sayings.** Those that one compiler alone had by a date. *Found by another road*: a new compiler within 100 years has the saying in a chain that
   shares no man with the first ones, except the companion.
 - **The second look.** The likest earlier text by TF–IDF on rarer words: 0.5 from the same companion is the same report, 0.6 from another companion the same
-  words. `labels/traces/new_sayings_read.csv` holds 80 read one by one.
+  words. `labels/traces/new_sayings_read.csv` holds 80 read one by one by a model, and the first 40 set the 0.5. The column `model` in the three files of
+  `labels/traces/` names who wrote each row. No person has checked them.
 - **Scoring.** `score.py`: met, not met or unclear, on the untouched halves only.
 
 ## Outputs
