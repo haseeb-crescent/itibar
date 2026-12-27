@@ -60,7 +60,7 @@ read a rule in two ways, both are computed. Every step is on the saying page, be
 
 ## How AI was used
 
-Language models did four research jobs. Every label names the model that wrote it.
+Language models did five research jobs. Every label names the model that wrote it.
 
 - **English translations.** Most saying translations are by DeepSeek V4.1 Flash and Muse Ember 1.1. For 20,246 items
   an early check flagged, GPT-6.3 Astra chose one or wrote its own. Names, places, critics and the English first made
@@ -76,6 +76,9 @@ Language models did four research jobs. Every label names the model that wrote i
   differences in the second wording study.
 - **The climb study.** Claude Sonnet 5.5 and GPT-6.3 Astra each judged whether two texts were the same report and who
   the speaker and teacher were, on candidates found by a word search and multilingual E5 large.
+- **The forgery tests.** Claude Opus 5.6 read 80 sayings that looked new, to see whether an earlier book had them, and
+  listed the men two dictionaries call invented. Claude Haiku 5.5 copied the names of Sayf's supposed inventions from a
+  web page, and Claude Opus 5.6 tidied them.
 
 No person graded these labels, and a planned hand check of the case files was not done.
 

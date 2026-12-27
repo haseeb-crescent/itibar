@@ -3810,3 +3810,64 @@ no stored table changed, and half B was not run again. One new table was added f
 - *6c stays as scored.* Its line was fixed beforehand and does not use chance.
 - *The score by saying for all eight authors* is 53%, beside 69% by chain (`cite.all_by_saying`). A saying told from an author
   with a teacher counts once, as in the full marks (D284).
+
+## Two traces a forger could not see (reports/invisible_traces.md)
+
+**D288 · 2026-12-26.** Two tests of whether chains were made up later, each on something an inventor could not see. The
+predictions were committed before the definitions were settled. The code was frozen at 6828bf5, and the untouched halves were
+run once after it.
+
+- *The names are set against a man's place, not against the source's generation.* For an unknown man with one teacher and one
+  student, the source's generation lies midway between theirs in 52% of cases and within one of it in 89%. It restates the chain. A place
+  worked out from the two neighbours' years says the same thing openly and in years.
+- *Unknown men are read against known men, never against zero.* Known men treated in the same way have 10% to 11% "later" names,
+  because places are rough. They are weighted to the unknown men's regions and places.
+- *The count is read against shuffles, not against the forecast.* Real books do not draw on one stock evenly, and the forecast alone is
+  off by several points in either direction.
+- *N6 is not split into halves.* Only 17 of the 41 men collected can be tested.
+
+**D289 · 2026-12-26.** A chain with a gap is not a liar's chain. The source gives a missing or unnamed man level 12, the level of a
+liar. In the pilot, 21,605 of the 49,602 chains in the "abandoned or accused" group only had a gap. They are a group of
+their own here, unless a rejected man stands in them too. The published grades already treat gaps apart and do not change.
+
+**D290 · 2026-12-26.** Choices settled on the seen halves.
+
+- *The kunya, the tribe and foreign names are left out of the score.* They add nothing to telling generations apart, and the tribe is
+  recorded for 80% of known men but 48% of unknown men. Tribe is used to split the men instead.
+- *Whose remarks count.* A critic's remark about unknown reports would be the thing under test, said by a critic. Remarks on odd reports and
+  "unknown" are dropped. Keeping them hardly moves the result.
+- *The second look* takes two texts from one companion as the same report from a likeness of 0.5. That was set on the 40 sayings of half A
+  that were read. On half B's 40, read afterwards, 34 were in an earlier book from the same companion.
+- *Lone sayings* count a road as another one only when it shares nobody but the companion, and only from a compiler with no book before the date.
+
+**D291 · 2026-12-26.** Added after the predictions, and so not scored: the counts by theme and companion, the split of the weak chains into unknown
+and known-weak men, men known only through liars, the second look, the table of what is new after 458 by kind of chain, and what
+sets the exceptions apart. No definition behind a scored figure was changed after the untouched halves were run.
+
+- *One of them failed.* Men known only through liars had 21 points more later names on the seen half, and 0.5 on the untouched one. The report says so.
+- *Counted by theme and companion*, lone sayings on weak and rejected chains are found again 0.72 times as often as on trusted ones after 261. By wording, as
+  predicted and scored, it is 0.92. Both are printed.
+
+**Amended 2026-12-27**, after a review. Nothing was run again and no scored row changed.
+
+- *The 17 men of N6 are two groups, now printed apart.* Seven were made up by somebody: 3 of them have names of the later time, 11 points above honest men (−18 to +40).
+  Ten claimed impossibly long lives, nearly all of them real men under their own names: 5 of them, 37 points above (+7 to +67). The names of the second group are no
+  evidence about inventors. N6 speaks of men who were made up, and the long-lived were put with them when the list was made, before the untouched halves were
+  run. The scored row stays as it was. On the seven alone it is not met either.
+- *So it is not shown that the names test catches an invented man.* The predictions said what follows if N6 failed: a match between names and time
+  is no evidence against invention, and the report says so beside the results of the names test. The first version of the page left that out. The
+  sentence that "a real inventor's men do not simply carry the names of his own day" is withdrawn, since it leaned on the ten.
+- *Two of the ten are less sure.* Sarbātak is known only from another man's story, and Khirāsh almost only through a known liar. Neither has names of the later time.
+- *The other 24 men on the list have a date missing.* The page had given two other reasons.
+- *Who read them.* A model read the 80 sayings and compiled both lists, and no person has checked them. The label files now name it.
+
+**D292 · 2026-12-26.** What the paper can say, and what comes next.
+
+- *It can say* that after 303 trusted chains bring at most two or three really new sayings in a hundred, by plain count, and that most unknown
+  early men do not carry the names of 150 or 200 AH. *It cannot say* that the chains were not invented. The forecast never notices a steady inventor.
+  Neither test sees a new chain put under an old saying. An inventor with a good ear is not noticed by the names, as Sayf's companions show
+  if he did invent them.
+- *The weak chains' extra new sayings are not evidence of invention by themselves.* They gather where the weakest man is only unknown, and a man
+  is unknown because few reports go through him. When men are rated by early critics alone, the extra goes away.
+- *Worth its own build:* how a student's reports grow with the years he shared with his teacher. *Not worth it as they stand:* age at first hearing (the
+  critics used it), travel between cities (no baseline), the middle of long reports (no trace).

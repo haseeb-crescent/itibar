@@ -7,7 +7,7 @@ names such as "PR 5" or "bucket 2" mark the stage of the work in which a definit
 
 ## How AI was used
 
-Language models did four research jobs. Every label names the model that wrote it.
+Language models did five research jobs. Every label names the model that wrote it.
 
 - **English translations.** Most saying translations are by DeepSeek V4.1 Flash and Muse Ember 1.1. For 20,246 items
   an early check flagged, GPT-6.3 Astra chose one or wrote its own. Names, places, critics and the English first made
@@ -23,6 +23,9 @@ Language models did four research jobs. Every label names the model that wrote i
   differences in the second wording study.
 - **The climb study.** Claude Sonnet 5.5 and GPT-6.3 Astra each judged whether two texts were the same report and who
   the speaker and teacher were, on candidates found by a word search and multilingual E5 large.
+- **The forgery tests.** Claude Opus 5.6 read 80 sayings that looked new, to see whether an earlier book had them, and
+  listed the men two dictionaries call invented. Claude Haiku 5.5 copied the names of Sayf's supposed inventions from a
+  web page, and Claude Opus 5.6 tidied them.
 
 No person graded these labels, and a planned hand check of the case files was not done.
 
@@ -1500,6 +1503,52 @@ frozen (3f1f5cf).
 
 `make answer-key` takes about 9 minutes with two workers. `make ci-answer-key` runs it on the fixture.
 
+## Two traces a forger could not see
+
+`src/itibar/traces/`, `config/traces.yaml`, [reports/invisible_traces.md](../reports/invisible_traces.md), D288–D292. Predictions:
+[reports/invisible_traces_predictions.md](../reports/invisible_traces_predictions.md), committed before the definitions were settled.
+The untouched halves were run once with the code frozen (6828bf5).
+
+**The names** (`people.py`, `names.py`, `names_test.py`, `invented.py`)
+
+- **Halves.** By the parity of blake2b of `names:{id}` (8 bytes); even is seen. *Known* men have source levels 1–6, *unknown* men 7
+  or 9. The pools of names come from known men of the seen half only. Known men of that half are judged by pools without them (8 folds).
+- **A man's names.** His own, his father's and his grandfather's, from the line of descent. ʿAbd Allāh and its like stay whole. Names seen fewer than three
+  times count together.
+- **Place.** Year of death = a + b · teacher's year + c · student's year in one chain, fitted on seen known men with a recorded year. A neighbour
+  without a year takes the median of his generation. Nothing about the man himself enters.
+- **Pools.** P(name | year) from known men, weighted by a bell curve 20 years wide, with 60 men's worth of the all-time shares mixed in.
+- **Share.** The likeliest share of a group that comes from the pool of the inventor's year and not from the pool of each man's own place.
+  Only the difference between unknown and known men is read. Known men are weighted to the unknown men's regions and
+  places, in steps of 15 years. Intervals draw both groups again, 400 times.
+- **Power.** Real men of the inventor's time are planted among known men in growing shares. The line is what fewer than 1 in 40 worlds with
+  none planted would pass.
+- **An exception** is an unknown man placed after 60 and up to 165 whose names are at least four times likelier among men who died about 200.
+- **Invented men.** `labels/traces/invented_men.csv`, from *Lisān al-mīzān* and *Mīzān al-iʿtidāl*, each with its page. A man is *later* when his names fit the
+  later year better than the year claimed. The later year is the forger's for the 7 men who were made up, and his own for the 10 who claimed long lives. The two groups are printed
+  apart, because the names of the second are their own and say nothing about inventors. N6 scores them together (D291). `sayf_men.csv` is al-ʿAskarī's
+  list, read as a claim. Neither list shows that inventors used the names of their own day, which the power table assumes.
+
+**The new sayings** (`sayings.py`, `critics.py`, `lone.py`, `look.py`)
+
+- **Unit.** A chain's saying is its smallest C cluster id in `out/network_units/chains.parquet`, one vote per compiler. A compiler with several books stands at
+  their middle year. Chains that hand on an earlier book are left out. `report` is a theme from one companion, and `theme` the theme alone.
+- **Bands.** The weakest named man below the end of the chain: levels 1–3 trusted, 4–5 accepted, 6–9 weak or unknown, 10–12 rejected. *Broken*: a gap or an
+  unnamed man, and no rejected one. The source gives a gap level 12, so the level alone would call it a liar's chain (D289).
+- **Forecast.** Coverage by Chao and Jost: 1 − f1/n · (n−1)f1 / ((n−1)f1 + 2f2), with n entries, f1 sayings with one compiler and f2 with two, in books up to
+  the date. **Count:** the share of the entries in the next 60 years whose saying was already there.
+- **Shuffles.** The compilers' years are dealt out again among eight of nearest size, 300 times. `below` is the share of shuffles whose
+  gap between count and forecast is higher than the real one.
+- **Planted inventions.** Each is new and is never found again. The inventor works at a steady rate, at one that rises from 150, or only in the window.
+- **Early critics.** Each remark is dated by its critic's death and sorted by key words into odd reports, unknown, fault, praise and other. Only critics dead by
+  the date count. The first two kinds are dropped.
+- **Lone sayings.** Those that one compiler alone had by a date. *Found by another road*: a new compiler within 100 years has the saying in a chain that
+  shares no man with the first ones, except the companion.
+- **The second look.** The likest earlier text by TF–IDF on rarer words: 0.5 from the same companion is the same report, 0.6 from another companion the same
+  words. `labels/traces/new_sayings_read.csv` holds 80 read one by one by a model, and the first 40 set the 0.5. The column `model` in the three files of
+  `labels/traces/` names who wrote each row. No person has checked them.
+- **Scoring.** `score.py`: met, not met or unclear, on the untouched halves only.
+
 ## Outputs
 
 | file | content |
@@ -1555,7 +1604,9 @@ frozen (3f1f5cf).
 | `lists/source/critics_definitions.jsonl` | the classical definitions the claims are scored against, from Shamela with page and URL, checked byte for byte |
 | `out/answer_key/{A,B,both}/` | the answer key by half and combined: `citations`, `fellow_pupils`, `failures`, `rebuilt`, the wording pairs, `dating`, `borrowing`, `marks`, `strands`, `reach_*` (Parquet), and each question's results (JSON) |
 | `reports/answer_key.md`, `reports/answer_key/odds.csv`, `results.json` | the report; one row per rule and condition, with how often it is right; every figure behind the page (D273–D275, D284–D287) |
-| `figures/` | fig1 (κ by threshold), fig2 (width by Taqrib layer 1–12), fig3 (list bins), fig4 (common-link death years), fig5 (chapter census), fig6 (the residue by layer, primary tag and direction), fig7 (the critics: tafarrud holds/fails per critic by the breaking route's book date; al-Tirmidhī's verdict classes by κ), fig8 (κ growth by threshold), fig9 (join classes by period), fig10 (oral-only common links: death years by class, law against the rest, and the book boundary), fig11 (dives against through routes, and by book), fig12 (ratings against solitude, tadlīs tiers against «عن»), fig13 (early books against random recording order), fig14–17 (3b: the node test, depth, worlds, fidelity), fig18–21 (3b round 2: the chain-blind check, the node test in both rounds, Q7, the slot map), each with a CSV |
+| `out/traces/{seen,untouched,A,B,lists}/` | the two traces by half: `names`, `invented`, `sayings`, `further`, `together`, `lists` (JSON), `late_names` (Parquet) |
+| `reports/invisible_traces.md`, `reports/invisible_traces/` | the report (D288–D292); `late_names.csv`, every unknown early man with a late name; `new_sayings.csv`, every saying new to the record after 303 on a trusted chain, with what an earlier book has; `results.json`, every figure behind the page |
+| `figures/` | fig1 (κ by threshold), fig2 (width by Taqrib layer 1–12), fig3 (list bins), fig4 (common-link death years), fig5 (chapter census), fig6 (the residue by layer, primary tag and direction), fig7 (the critics: tafarrud holds/fails per critic by the breaking route's book date; al-Tirmidhī's verdict classes by κ), fig8 (κ growth by threshold), fig9 (join classes by period), fig10 (oral-only common links: death years by class, law against the rest, and the book boundary), fig11 (dives against through routes, and by book), fig12 (ratings against solitude, tadlīs tiers against «عن»), fig13 (early books against random recording order), fig14–17 (3b: the node test, depth, worlds, fidelity), fig18–21 (3b round 2: the chain-blind check, the node test in both rounds, Q7, the slot map), fig28–29 (the two traces: names by generation, the forecast against the count), each with a CSV |
 
 ## Gates and gold set
 

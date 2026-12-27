@@ -156,7 +156,7 @@ def test_method_page_is_plain_and_shares_its_ai_section_with_the_definitions():
     assert _ai_section(method) == _ai_section(methods)
     prose = re.sub(r"\]\([^)]*\)", "]", method)
     assert not re.search(r"\bD\d{1,3}\b|\bPR \d|`|\bκ|_[a-z]", prose), "no decision codes, PR numbers, paths or variables"
-    assert 1000 <= _words(method) <= 1200
+    assert 1000 <= _words(method) <= 1250
     # Model names appear on the site only in the method page's AI section.
     assert not MODEL_NAMES.search(method.replace(_ai_section(method), ""))
 
