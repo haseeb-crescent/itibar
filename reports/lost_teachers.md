@@ -9,18 +9,28 @@ students of those students, until someone wrote it down in a book that survives.
 
 That gives us a way back. Suppose five people sat in one lesson and each tells you later what the teacher said. No two will
 tell it the same way. One forgets a line, another swaps a word. But they rarely make the *same* mistake. Lay the five side by
-side, keep what most of them have, and you are close to what was said in the room.
+side. One of them will be closest to all the others, and that is a version somebody really told. The words that most of them have
+are the safest ones.
+
+So for every saying we print two things. **First, a real version**: the one closest to all the others, whole, with the name of the
+student who told it and the book it stands in. **Under it, the words most students share**, in order. That second text is our
+measuring tool, and nobody ever said it like that. Two words can stand side by side in it that no student has side by side (57% of
+the texts with three students or more). In 15% of them there are two that no student has both of.
 
 We did this for 122 teachers who left no book. Then we tested it. A few old papyrus pages and small booklets survive that
-carry what these teachers taught, and that our data had never seen. We finished the rebuilt texts first, and only then opened
+carry what these teachers taught, and that our data had never seen. We finished the shared words first, and only then opened
 these **answer sheets**. Last, we used the same method to look one step further back, to men who died long before any
 surviving book.
 
 **What we found.**
 
-- **The rebuilding works.** Hide one student, rebuild the saying from the others, and the result is closer to the hidden
-  student than a single other student is, 93% of the time for the earliest teachers
-  (1,466 sayings). On all three kinds of answer sheet it again beat a single student.
+- **The method works.** Hide one student, and take the words that most of the others share. For the earliest teachers they are closer to the
+  hidden student than one other student is on average, 93% of the time (1,466 sayings). On all three kinds of answer
+  sheet they again beat what one student gives on average.
+- **But they are hardly better than the most typical real version.** Set against the real version closest to the others, the shared words gain about
+  1.5 words in 100 (8,404 sayings). On the booklets (470 reports) and collections (465) it is about 0.9, and
+  on the papyri (21) they gain nothing. So the value of this work is knowing what each
+  man taught, from whom, and which words are secure. It is not the voted wording itself. *(This comparison was added after a review. It is not scored.)*
 - **It is not his exact words.** For teachers who died by 130 AH, about 60 words in 100 match a hidden student's version. For
   those who died between 171 and 215 it is about 76. Each text comes with the closeness you should expect, and that
   promise held: it said 80% of hidden versions would fall in the range, and 81% did (28,584 sayings).
@@ -29,10 +39,14 @@ surviving book.
 - **Later books kept the Prophet's words and much less of the rest.** Of the reports that the booklets trace in full to the Prophet, our
   later books have 326 of 386 (84%) from the same teacher. Of a companion's words they have 96 of 220 (44%). Part of that gap is
   our data, which holds books of hadith better than books of law.
-- **Some chains did grow, but most stayed as they were.** 211 reports on the answer sheets have a chain that is broken, or that stops
-  at a companion or a later man, and are also in later books from the same teacher. We read every one that looks better there. In
-  12% of the 211, at least some later chains had really been completed or raised to the Prophet. In 5% the older, shorter chain
-  is not in the later books any more.
+- **Some chains are fuller in later books, but most are not.** 512 reports on the answer sheets have a chain that is broken, or that stops
+  at a companion or a later man. 211 of them are also in later books from the same teacher, and we read every one that looks better there. In
+  12% of the 211, at least some later chains are fuller: the missing man is named, or the words are the Prophet's. In 5% the
+  older, shorter chain is not in the later books any more.
+  - *Fuller need not mean grown.* The old page and the later books come through different students of the same teacher. The chain may have
+    been filled in later. Or one student had it whole from the start, and the page's own student cut it short. The sheets cannot tell the two apart.
+  - *And 299 of the 512 were not found from their teacher at all.* For 37 of those, later books have like words on a whole chain from other men. A
+    skeptic will start there, and should.
 - **The papyri know things that later books do not.** Our later books have only 21 of 61 (34%) of the papyrus reports from the same
   teacher. Many of the missing ones are legal opinions, or are badly torn. This is the best evidence here for the skeptics,
   and it is a small sample.
@@ -48,41 +62,44 @@ something, and roughly what. Where he got it is a separate question, and we can 
 reaches.
 
 **Where to look.** Each teacher has [a page of his own](lost_teachers/teachers/README.md). [The answer sheets](lost_teachers/answer_sheets.md) shows every papyrus report
-beside its rebuilt text. The predictions were [written before any of this was run](lost_teachers_predictions.md). They are
+beside the later students' versions. If you know hadith, [start with this short list](#what-a-scholar-should-check-first) of what to check. The predictions were [written before any of this was run](lost_teachers_predictions.md). They are
 [scored below](#the-predictions-scored).
 
 ## Four examples to follow by eye
 
+In each example the real versions come first, as the books have them. In them, **bold** marks the words that every student has.
+The number after a book is the standard one for the six books and the *Muwaṭṭaʾ*, and our source's own for the rest.
+
 ### 1. A page that agrees
 
 A papyrus in Chicago, OI 17628, has a saying from Yaḥyā b. Saʿīd al-Anṣārī, who died in 143. We hid the man the papyrus came
-through, and rebuilt the saying from four other students.
+through, and compared the versions of four other students.
 
 > the papyrus: من ضار اضر الله به ومن شاق شاق الله عليه
 >
-> rebuilt: من ضار اضر الله به ومن شاق شق الله عليه
-
-"Whoever does harm, God will harm him, and whoever is hard on others, God will be hard on him." One word differs, by one letter:
-شاق and شق are two forms of "be hard". The closeness is 0.90. The four students taken one at a time average 0.79.
-
-### 2. A rebuild that lost its verb
-
-Al-Zuhrī taught that sins are forgiven to the person who does something in Ramadan. Does what? Twenty students tell it. Some say
-*stands in prayer* (قام), some say *fasts* (صام), and some speak of the Night of Power. Three of them:
-
-> Ṣāliḥ b. Kaysān: من قام رمضان إيمانا واحتسابا غفر له ما تقدم من ذنبه
+> the real version closest to the others, from Zuhayr b. Muʿāwiya, in al-Bayhaqī's *Greater Sunan*, no. 18821:
+> يُحَدِّثُ ، أَنَّ رَسُولَ اللَّهِ ﷺ ، قَالَ : **مَنْ ضَارَّ** أَضَرَّ **اللَّهُ** بِهِ ، **وَمَنْ** شَاقَّ **شَقَّ اللَّهُ عَلَيْهِ**
 >
-> Usāma b. Zayd al-Laythī: من صام رمضان إيمانا واحتسابا غفر له ما تقدم من ذنبه
->
-> Shuʿayb b. Abī Ḥamza: لرمضان من قامه إيمانا واحتسابا غفر له ما تقدم من ذنبه
+> the words most students share: من ضار اضر الله به ومن شاق شق الله عليه
 
-The verb split the vote and stands in different places, so none of the forms reached the line. The rebuilt text reads:
+"Whoever does harm, God will harm him, and whoever is hard on others, God will be hard on him." Here the real version and the shared words are the
+same. They differ from the papyrus by one letter: شق for شاق, "be hard". Counted word by word, that is a closeness of 0.90. The four students taken one at a time average 0.79.
+
+### 2. Why the shared words are only a tool
+
+Al-Zuhrī taught a saying on what a man earns by keeping Ramadan. Twenty students tell it. This is the version closest to all
+the others, from ʿUqayl, in al-Bayhaqī's *Greater Sunan*, no. 4225:
+
+> قَالَ : سَمِعْتُ رَسُولَ اللَّهِ ﷺ ، يَقُولُ : **مَنْ** قَامَ رَمَضَانَ إِيمَانًا ، وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ **مِنْ** ذَنْبِهِ
+
+"Whoever stands in prayer in Ramadan, in faith and hoping for reward, his earlier sins are forgiven." Now the words most students share:
 
 > من رمضان إيمانا واحتسابا غفر له ما تقدم من ذنبه
 
-"Whoever Ramadan, in faith and hoping for reward, his earlier sins are forgiven." Every word is right and the sentence is broken.
-The rebuilt texts are built word by word and nobody has smoothed them. That is why the readings that lost are printed under each
-text. Here they tell you what is missing.
+"Whoever Ramadan, in faith and hoping for reward …" The verb is gone. Some students say *stands in prayer* (قام), some say *fasts* (صام), and some
+speak of the Night of Power. The verb also stands in different places, so no form of it got enough votes. Every word that is left is right, and
+the sentence is broken. We have not smoothed these texts. That is why a real version stands above each one, and the readings that lost stand
+under it.
 
 ### 3. A rebuild that went wrong
 
@@ -94,27 +111,31 @@ A booklet of Ibn ʿUyayna (died 198) has this:
 it almost word for word. But our data files it with another report from Ibn ʿUyayna on joining the two, the story of Ibn ʿUmar setting out
 for Mecca in a dangerous year. Two students tell that one, so the vote went to the wrong story:
 
-> rebuilt: خرج من المدينة إلى مكة مهلا بعمرة مخافة الحصر ثم قال ما شأنهما إلا واحدا …
+> the real version closest to the others, from Muḥammad b. Manṣūr al-Makkī, in Ibn ʿAbd al-Barr's *Preface*, no. 2429:
+> قَرَنَ بَيْنَ الْحَجِّ وَالْعُمْرَةِ ، وَطَافَ لَهُمَا طَوَافًا وَاحِدًا ، ثُمَّ قَالَ : هَكَذَا رَأَيْتُ رَسَولَ اللَّهِ ﷺ يَفْعَلُ
+>
+> the words most students share: خرج من المدينة إلى مكة مهلا بعمرة مخافة الحصر ثم قال ما شأنهما إلا واحدا …
 
-"He left Medina for Mecca, set on an ʿumra and fearing to be blocked. Then he said: the two are one matter …" Closeness: 0.13. The printed range began at
-0.25, so this one also broke the promise. When a teacher had two reports on one subject, the rebuilt text can be a mixture of
+"He joined the hajj and the ʿumra, walked round the Kaʿba once for both, and said: this is how I saw the Messenger of God do it." And the shared words:
+"He left Medina for Mecca, set on an ʿumra and fearing to be blocked. Then he said: the two are one matter …" Both are the wrong report. Their closeness to the booklet
+is 0.22 and 0.13. The printed range began at 0.25, so this one also broke the promise. When a teacher had two reports on one subject, what we print can be a mixture of
 them, or simply the other one.
 
 ### 4. Two students of one man, and a stranger
 
 Samura b. Jundab is said to have told of the Prophet's words about white clothes. Two men have it through Ḥabīb b. Abī Thābit
-(died 119). A third, Ayyūb, has it from the same Samura through a different teacher. We have no book by any of the three, so each is
-himself rebuilt from his own students.
+(died 119). A third, Ayyūb, has it from the same Samura through a different teacher. We have no book by any of the three, so for each we take
+his own students, and print the version of theirs that is closest to the others.
 
-> Ḥamza al-Zayyāt, from Ḥabīb: البسوا هذه الثياب البيض فإنها أطيب وأطيب وكفنوا فيها موتاكم
+> Ḥamza al-Zayyāt, from Ḥabīb (told by Yaḥyā b. Abī Bukayr): قَالَ : قَالَ رَسُولُ اللَّهِ ﷺ : الْبَسُوا هَذِهِ الثِّيَابَ الْبِيضَ فَإِنَّهَا أَطْيَبُ وَأَطْهَرُ ، وَكَفِّنُوا فِيهَا مَوْتَاكُمْ
 >
-> Sufyān al-Thawrī, from Ḥabīb: البسوا الثياب البياض فإنها أطهر وأطيب وكفنوا فيها موتاكم
+> Sufyān al-Thawrī, from Ḥabīb (told by Wakīʿ): قَالَ : قَالَ رَسُولُ اللَّهِ ﷺ : الْبَسُوا الثِّيَابَ الْبَيَاضَ وَكَفِّنُوا فِيهَا مَوْتَاكُمْ ، فَإِنَّهَا أَطْهَرُ وَأَطْيَبُ
 >
-> Ayyūb, from Abū Qilāba: عليكم بهذه الثياب البياض فليلبسها أحياؤكم وكفنوا فيها موتاكم فإنها من خير ثيابكم
+> Ayyūb, from Abū Qilāba (told by Ibn ʿUlayya): قَالَ : قَالَ رَسُولُ اللَّهِ ﷺ : عَلَيْكُمْ بِهَذِهِ الْبَيَاضِ ، فَلْيَلْبَسْهَا أَحْيَاؤُكُمْ ، وَكَفِّنُوا فِيهَا مَوْتَاكُمْ ، فَإِنَّهَا مِنْ خَيْرِ ثِيَابِكُمْ
 
-"Wear white clothes, for they are purer and better, and shroud your dead in them", say the first two. "Keep to these white
-clothes. Let your living wear them, and shroud your dead in them, for they are among your best clothes", says the third. The two
-who share a teacher have 74% of their words in common. Neither has more than 55% in common with Ayyūb. So something reached both of
+"Wear white clothes, for they are purer and better, and shroud your dead in them", say the first two. "Keep to this white. Let your living wear it, and
+shroud your dead in it, for it is among your best clothes", says the third. The two who share a teacher have 63% of their words in common, and neither has more than
+48% in common with Ayyūb. In the words that most of each man's students share, which is what we measured, it is 74% against 55%. So something reached both of
 them from one place, and Ḥabīb is the man they both name.
 
 One saying proves nothing. Both of these men lived in Kufa, so one could have taken it from the other. And plenty of sayings go
@@ -134,26 +155,32 @@ and not just a fragment, 59 do. We used the first count to draw up the list, and
 
 ### What was built
 
-- **39,203 rebuilt texts**, one for each saying that two or more students tell from one of these teachers. 21,434 rest on three
-  students or more, and 6,079 on six or more. Sayings with one student are on the shelves below, but cannot be rebuilt: his version is all
+- **39,203 sayings compared**, each told by two or more students of one of these teachers. 21,434 rest on three
+  students or more, and 6,079 on six or more. Sayings with one student are on the shelves below, but there is nothing to compare: his version is all
   there is.
-- With each text: the words every student has, who carries each word, the readings that lost and who has them, the man the
-  teacher names as his source and how many students say so, how likely it is that he taught it, and how close the text should be.
+- For each, **the real version closest to all the others**, whole, with the student and the book. In 11% of the sayings this telling is much longer than
+  the others', and in 7% much shorter. That is said beside it.
+- Under it, **the words most students share, in order**. Wherever this report says *rebuilt text*, it means these words.
+- With them: the words every student has, who carries each word, the readings that lost and who has them, the man the
+  teacher names as his source and how many students say so, how likely it is that he taught it, and how close the shared words should be.
 - In the middle text with three students or more, 44% of the words are in every single version.
 
 *How likely he taught it* comes from [the answer key](answer_key.md). There, later chains were checked against early books that do
 survive. A saying with three students or more checked out far more often than a saying with one. We carry over the rate for the same
 number of students and the same weakest man.
 
-### How a text is rebuilt
+### How the two texts are made
 
-The versions are lined up word by word, like columns. In each column every student has one vote, however many books carry him, and a student whose
+*The real version* is a choice. Every version is set against what the other students tell. Each of them has one vote, however many books carry him. The
+closest version is taken as it stands in the book, from the words that open it to its last word.
+
+*The rebuilt text* is a vote. The versions are lined up word by word, like columns. In each column every student has one vote, however many books carry him, and a student whose
 own students back him up counts a little more. A word stays if its share of the votes is high enough. The one thing that made a real
 difference was to let each saying choose that share for itself: the one that brings the result closest to all the versions in hand.
 
 We tried other ways on half of the sayings. Weighing students by the critics' ratings did not help. Neither did weighing them by
-how well each keeps a text elsewhere, going in two stages, treating stock swaps ("the Prophet" for "the Messenger of God") as one
-word, or simply picking the version most like the rest.
+how well each keeps a text elsewhere, going in two stages, or treating stock swaps ("the Prophet" for "the Messenger of God") as one
+word. Simply picking the version most like the rest, the last line but one, came nearly as close. The version we print first is chosen in almost that way. The one change is that a student's own copies no longer speak for each other.
 
 | way of rebuilding (half A) | surviving books | died by 130 | 131 to 170 | 171 to 215 |
 | --- | ---: | ---: | ---: | ---: |
@@ -175,7 +202,7 @@ student and set the text rebuilt from three others or more against him.
 
 Sayings were split at random into two halves. Everything was settled on half A. Half B was run once, and these are its figures.
 
-| teachers who | sayings | rebuilt | answer key's vote | one other student | rebuilt from fellow pupils | beats one student |
+| teachers who | sayings | rebuilt | answer key's vote | one other student, on average | rebuilt from fellow pupils | beats that average |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | died by 130 | 1,466 | 0.60 | 0.55 | 0.49 | 0.50 | 93% |
 | 131 to 170 | 3,460 | 0.67 | 0.64 | 0.57 | 0.54 | 93% |
@@ -198,6 +225,32 @@ What kind of differences are left:
 | 171 to 215 | 68 | 2 | 9 | 21 |
 
 Most of the difference is missing words and not different ones: the hidden student tells more of the story than the others do.
+
+### The harder comparison
+
+*Added after a review of this page. Nobody predicted anything here, and it is not scored.*
+
+One other student *on average* is easy to beat, since some students tell half the story and some tell it twice over. The harder rival is the best
+real version we could pick without seeing the answer: the one closest to all the others. Here both are set against the same hidden students on half B, and against the same
+reports on the answer sheets.
+
+|  | sayings or reports | rebuilt text | closest real version | gap | rebuilt text nearer | real version nearer | the same |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| teachers who died by 130 | 1,466 | 0.60 | 0.58 | +0.019 (+0.016 to +0.022) | 59% | 33% | 9% |
+| those who died 131 to 170 | 3,460 | 0.66 | 0.64 | +0.015 (+0.013 to +0.017) | 58% | 32% | 10% |
+| those who died 171 to 215 | 3,478 | 0.73 | 0.72 | +0.013 (+0.011 to +0.015) | 55% | 30% | 15% |
+| **all of half B** | 8,404 | 0.68 | 0.66 | +0.015 (+0.014 to +0.016) | 57% | 31% | 12% |
+| papyri | 21 | 0.73 | 0.73 | −0.006 (−0.030 to +0.016) | 33% | 33% | 33% |
+| booklets by these teachers | 470 | 0.72 | 0.71 | +0.009 (0.000 to +0.017) | 38% | 22% | 41% |
+| collections made by others | 465 | 0.67 | 0.66 | +0.009 (+0.001 to +0.017) | 36% | 28% | 37% |
+
+*Averages here, where the table above has the middle case. The last three columns are how often each one is nearer. They are often the same on the
+sheets, where many reports have only one or two students left.*
+
+The rebuilt text is ahead by about 1.5 words in 100 on half B, and by about 0.9 on the booklets and collections. On the papyri the two are level, though 21 reports are
+too few to say much. (We corrected the choice of the real version once after first making this table, so that a student's own copies no longer speak for each other. Before that the gain on half B was 1.8.)
+It is a small gain, and it is paid for with sentences that nobody said. So the value of this work is knowing what each man taught, from whom, and which words
+are secure, more than the voted wording itself.
 
 ### Do the students agree on his source?
 
@@ -225,17 +278,17 @@ taught 13,606 different sayings. Of these, 2,652 are known through three student
 one. The other 4,609 hang on a single weak line, and should not be leaned on. In the legal chapters alone it is 6,957 sayings, 1,566 of
 them through three students or more. A few of those:
 
-| rebuilt text | teacher (death) | students | how it is known | he taught it | expected closeness |
-| --- | --- | --- | --- | --- | --- |
-| [النبي سباطة قوم فبال ثم توضأ ومسح على خفيه رأيت رسول الله على](https://haseeb-crescent.github.io/itibar/reports/3/19800/) | al-Aʿmash (148) | 44 | several students | 77% | 0.58 |
-| [كفن رسول الله في ثلاثة أثواب بيض ليس فيها قميص ولا عمامة](https://haseeb-crescent.github.io/itibar/reports/184/119100/) | Hishām b. ʿUrwa (145) | 38 | several students | 77% | 0.58 |
-| [رأيت رسول الله يصلي في بيت أم سلمة في ثوب واحد به طرفيه على](https://haseeb-crescent.github.io/itibar/reports/30/34400/) | Hishām b. ʿUrwa (145) | 36 | several students | 77% | 0.72 |
-| [لا تجزئ صلاة لا يقيم الرجل فيها صلبه في الركوع والسجود](https://haseeb-crescent.github.io/itibar/reports/716/1264300/) | al-Aʿmash (148) | 26 | several students | 81% | 0.83 |
-| [النبي قدمه من كان رسول الله يقدم ضعفة أهله بغلس ويأمرهم](https://haseeb-crescent.github.io/itibar/reports/301/931800/) | Ḥabīb b. Abī Thābit (119) | 2 | two students | 71% | 0.42 |
-| [لا يدخل الجنة إلا مؤمن وهذه أيام أكل وشرب أيام منى](https://haseeb-crescent.github.io/itibar/reports/72/2584800/) | Ḥabīb b. Abī Thābit (119) | 2 | two students | 71% | 0.55 |
+| the real version closest to the others | told by | teacher (death) | students | how it is known | he taught it | the words most students share |
+| --- | --- | --- | --- | --- | --- | --- |
+| أَنّ رَسُولَ اللَّهِ ﷺ أَتَى سُبَاطَةَ قَوْمٍ ، فَبَالَ قَائِمًا ، ثُمَّ تَوَضَّأَ وَمَسَحَ عَلَى خُفِيهِ | [Shuʿba, in The Ṣaḥīḥ of Ibn Ḥibbān, no. 1452](https://haseeb-crescent.github.io/itibar/reports/3/19800/) | al-Aʿmash (148) | 44 | several students | 77% | النبي سباطة قوم فبال ثم توضأ ومسح على خفيه رأيت رسول الله على |
+| أَنَّ رَسُولَ اللَّهِ ﷺ كُفِّنَ فِي ثَلَاثَةِ أَثْوَابٍ بِيضٍ سَحُولِيَّةٍ لَيْسَ فِيهَا قَمِيصٌ وَلَا عِمَامَةٌ | [Mālik, in al-Bukhārī 1273](https://haseeb-crescent.github.io/itibar/reports/184/119100/) | Hishām b. ʿUrwa (145) | 38 | several students | 77% | كفن رسول الله في ثلاثة أثواب بيض ليس فيها قميص ولا عمامة |
+| قَالَ : رَأَيْتُ رَسُولَ اللَّهِ ﷺ يُصَلِّي فِي بَيْتِ أُمِّ سَلَمَةَ فِي ثَوْبٍ وَاحِدٍ | [Shuʿba, in The History of Baghdad by al-Khaṭīb al-Baghdādī, no. 2297](https://haseeb-crescent.github.io/itibar/reports/30/34400/) | Hishām b. ʿUrwa (145) | 36 | several students | 77% | رأيت رسول الله يصلي في بيت أم سلمة في ثوب واحد به طرفيه على |
+| عَنِ النَّبِيِّ ﷺ أَنَّهُ قَالَ : **لا** تُجْزِئُ **صَلاةٌ لا يُقِيمُ** فِيهَا الرَّجُلُ صُلْبَهُ فِي الرُّكُوعِ **وَالسُّجُودِ** | [Shuʿba, in The Musnad of al-Sarrāj, no. 726](https://haseeb-crescent.github.io/itibar/reports/716/1264300/) | al-Aʿmash (148) | 26 | several students | 81% | لا تجزئ صلاة لا يقيم الرجل فيها صلبه في الركوع والسجود |
+| أَنّ النَّبِيَّ ﷺ قَدَّمَهُ مِنْ مُزْدَلِفَةَ فِي ضَعَفَةِ **أَهْلِهِ** | [Sufyān al-Thawrī, in The Great Lexicon of al-Ṭabarānī, no. 11128](https://haseeb-crescent.github.io/itibar/reports/301/931800/) | Ḥabīb b. Abī Thābit (119) | 2 | two students | 71% | النبي قدمه من كان رسول الله يقدم ضعفة أهله بغلس ويأمرهم |
+| قال : قال رسول الله صلى الله عليه وسلم : **لا يدخل الجنة إلا** نفس مسلمة ، **وهذه أيام أكل وشرب** | [Shuʿba, in Knowledge of the Companions, no. 35](https://haseeb-crescent.github.io/itibar/reports/72/2584800/) | Ḥabīb b. Abī Thābit (119) | 2 | two students | 71% | لا يدخل الجنة إلا مؤمن وهذه أيام أكل وشرب أيام منى |
 
-The same question can be put for any place in the figure and any year. The answer is a table with one line for each saying: what, from whom,
-through how many students, and how likely he taught it.
+*Told by* links to all the chains of the saying. The same question can be put for any place in the figure and any year. The answer is a table with one line for each saying: what, from whom,
+through how many students, and how likely he taught it, with the real version first and the shared words after it.
 
 ```bash
 uv run python -m itibar.lost_teachers shelf Kufa 150 --legal > kufa.csv
@@ -265,7 +318,7 @@ so we know the answer. It is in none of the counts.
 The order is in the history of this repository. The rebuilt texts and the scoring code were committed first. Then the sheets were
 read and typed in from their editions, and committed. Then they were scored, once.
 
-| sheet | teacher | written by (AH) | later books have it from him | rebuilt text | one student | in the range |
+| sheet | teacher | written by (AH) | later books have it from him | rebuilt text | one student, on average | in the range |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Vienna A.P. 259 | Yaḥyā b. Saʿīd al-Anṣārī | 210 | 1 of 1 (100%) | 0.69 | 0.56 | 1 of 1 (100%) |
 | Vienna A.P. 4741 | ʿIkrima | 200 | 0 of 5 (0%) | – | – | – |
@@ -326,13 +379,13 @@ he gathered reports that few people had.
 
 ### How close is the rebuilt text to the sheet?
 
-|  | found | rebuilt text | one student | rebuilt / from fellow pupils (reports) | his other sayings | in the printed range | same source / by chance (reports) |
+|  | found | rebuilt text | one student, on average | rebuilt / from fellow pupils (reports) | his other sayings | in the printed range | same source / by chance (reports) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Papyri | 21 | 0.73 | 0.65 | 0.75 / 0.57 (10) | 0.07 | 100% | 100% / 29% (12) |
 | Booklets by these teachers | 470 | 0.72 | 0.65 | 0.72 / 0.59 (278) | 0.06 | 89% | 95% / 37% (372) |
 | Collections made by others | 465 | 0.67 | 0.60 | 0.67 / 0.60 (330) | 0.06 | 86% | 78% / 23% (349) |
 
-On every kind of sheet the rebuilt text is closer than one student's version, and closer than a text rebuilt from fellow pupils. His
+On every kind of sheet the rebuilt text is closer than one student's version is on average, and closer than a text rebuilt from fellow pupils. His
 other sayings are nowhere near, which shows that the likeness is not just the common language of hadith. The printed range promised
 80%, and these came out above that.
 
@@ -342,7 +395,8 @@ collections. The odd one out is again Ibn al-Muẓaffar's collection of rare had
 ### Did the chains grow?
 
 This is where the skeptics and the traditional view differ most. The skeptical account says a report that first stopped at a
-later man was traced back to a companion, and then to the Prophet. An old page can show it.
+later man was traced back to a companion, and then to the Prophet. An old page can show where the later books have more. It cannot show by itself
+that they added it, because the page and the later books come through different students of the same teacher.
 
 On the answer sheets, 512 reports have a broken chain, or one that stops short of the Prophet. 211 of them are in later books from
 the same teacher. Our program compared the chains. In 33 cases every later chain stands higher than the sheet's, and in 45 more some do.
@@ -350,67 +404,72 @@ In the other 133 no later chain is better. Then we read all the ones that looked
 
 | what reading them showed | every later chain is better | some are |
 | --- | ---: | ---: |
-| A missing man was added | 5 | 4 |
-| The words became the Prophet's | 6 | 10 |
+| The missing man is there | 5 | 4 |
+| The words are the Prophet's | 6 | 10 |
 | Like words by another road | 7 | 16 |
 | Stands at the same place | 15 | 14 |
 | Cannot be told | 0 | 1 |
 | **All** | 33 | 45 |
 
+Two more were found, but no later chain of theirs could be read to the end.
+
 *Stands at the same place* means that only a label differs. For example, "we were forbidden to follow funerals" is a companion's words in
 one place and counted as the Prophet's in another. *Another road* means that a different chain carries like words.
 
-So 12% of the 211 show real growth in at least some later chains, and in 5% every later chain we have is the grown one. This counts what the
-later books print and does not say who changed it. It may have been a student who knew the full chain. The two tables show every
+So in 12% of the 211 at least some later chains are fuller, and in 5% every later chain we have is. This counts what the
+later books print. It does not say who changed it, or that anybody did. Somebody may have filled the chain in. Or one student knew the full chain from the start, and the page's own
+student cut it short. The two tables show every
 one. The flagged cases that turned out to be something else are at the end of [the answer sheets](lost_teachers/answer_sheets.md).
 
-**A missing man was added:**
+*What differs* is told from the side of the page. "Is added" means that the later book has it and the page does not. The links go to all the chains of the saying.
 
-| report | chain on the sheet | found in | for example | what changed |
+**The missing man is named in later books:**
+
+| report | chain on the sheet | found in | for example | what differs |
 | --- | --- | --- | --- | --- |
-| amash_waki 34 | al-Aʿmash ← Abū Ṣāliḥ al-Sammān ← the Prophet | every later version | The Sunan of Ibn Mājah, 3929 | The companion, Abū Saʿīd, is named |
-| amash_waki 36 | al-Aʿmash ← Abū Ṣāliḥ al-Sammān ← the Prophet | some | Supplication by al-Ṭabarānī, 199 | Abū Hurayra is added |
-| ayyub_ismail 6 | Ayyūb al-Sakhtiyānī ← Abū Qilāba al-Jarmī ← the Prophet | every later version | The Musnad of al-Rūyānī, 99 | The men up to ʿImrān b. Ḥuṣayn are named; the collector says so himself |
-| chicago_single 4.13 | ʿAbd Allāh b. Dīnār ← Ibn ʿUmar | every later version | The Hadiths of Ismāʿīl b. Jaʿfar, 36 | Ibn ʿUmar’s words become ʿUmar’s |
-| oi17627 14 | al-Zuhrī ← the Prophet | some | The Great Lexicon of al-Ṭabarānī, 6520 | Al-Sāʾib b. Yazīd is added, by one student of Mālik |
-| perf731 2 *(yardstick)* | Mālik ← Yaḥyā b. Saʿīd al-Anṣārī ← Saʿīd b. Yasār ← the Prophet | some | The Oneness of Allah by Ibn Khuzayma, 73 | Abū Hurayra is added |
-| shuba_najih 63 | Ḥammād b. Zayd ← Wāṣil mawlā Abī ʿUyayna ← al-Bāqir ← the Prophet | some | The Greater Sunan of al-Bayhaqī, 10986 | The companion Samura becomes the teller |
-| shuba_najih 90 | Shuʿba ← ʿAbd Allāh b. Abī al-Safar ← al-Shaʿbī | every later version | Manly Virtue by Ibn al-Marzubān, 13 | Al-Shaʿbī’s words become ʿUmar’s, through Ziyād b. Ḥudayr |
-| ubayd 101 | ʿUbayd Allāh b. ʿUmar ← Nāfiʿ ← the Prophet | some | The Sunan of Abū Dāwūd, 2329 | Ibn ʿUmar is added |
-| uyayna_marwazi 26 | Ibn ʿUyayna ← Ismāʿīl b. Abī Khālid ← ʿAbd Allāh b. Abī Qatāda ← the Prophet | every later version | The Farewell Pilgrimage by Ibn Ḥazm, 481 | The father, Abū Qatāda, is added |
+| [amash_waki 34](../labels/lost_teachers/sheets/amash_waki.yaml#L191) | al-Aʿmash ← Abū Ṣāliḥ al-Sammān ← the Prophet | every later version | [Ibn Mājah 3931](https://haseeb-crescent.github.io/itibar/reports/167/6600/) | The companion, Abū Saʿīd, is named |
+| [amash_waki 36](../labels/lost_teachers/sheets/amash_waki.yaml#L204) | al-Aʿmash ← Abū Ṣāliḥ al-Sammān ← the Prophet | some | [Supplication by al-Ṭabarānī, no. 199](https://haseeb-crescent.github.io/itibar/reports/2098/4540800/) | Abū Hurayra is added |
+| [ayyub_ismail 6](../labels/lost_teachers/sheets/ayyub_ismail.yaml#L53) | Ayyūb al-Sakhtiyānī ← Abū Qilāba al-Jarmī ← the Prophet | every later version | [The Musnad of al-Rūyānī, no. 99](https://haseeb-crescent.github.io/itibar/reports/99/124200/) | The men up to ʿImrān b. Ḥuṣayn are named; the collector says so himself |
+| [chicago_single 4.13](../labels/lost_teachers/sheets/chicago_single.yaml#L76) | ʿAbd Allāh b. Dīnār ← Ibn ʿUmar | every later version | [The Hadiths of Ismāʿīl b. Jaʿfar, no. 36](https://haseeb-crescent.github.io/itibar/reports/1993/1801200/) | Ibn ʿUmar’s words become ʿUmar’s |
+| [oi17627 14](../labels/lost_teachers/sheets/oi17627.yaml#L86) | al-Zuhrī ← the Prophet | some | [The Great Lexicon of al-Ṭabarānī, no. 6520](https://haseeb-crescent.github.io/itibar/reports/427/293900/) | Al-Sāʾib b. Yazīd is added, by one student of Mālik |
+| [perf731 2](../labels/lost_teachers/sheets/perf731.yaml#L19) *(yardstick)* | Mālik ← Yaḥyā b. Saʿīd al-Anṣārī ← Saʿīd b. Yasār ← the Prophet | some | [The Oneness of Allah by Ibn Khuzayma, no. 73](https://haseeb-crescent.github.io/itibar/reports/490/132600/) | Abū Hurayra is added |
+| [shuba_najih 63](../labels/lost_teachers/sheets/shuba_najih.yaml#L169) | Ḥammād b. Zayd ← Wāṣil mawlā Abī ʿUyayna ← al-Bāqir ← the Prophet | some | [The Greater Sunan of al-Bayhaqī, no. 10986](https://haseeb-crescent.github.io/itibar/reports/9007/1947600/) | The companion Samura becomes the teller |
+| [shuba_najih 90](../labels/lost_teachers/sheets/shuba_najih.yaml#L312) | Shuʿba ← ʿAbd Allāh b. Abī al-Safar ← al-Shaʿbī | every later version | Manly Virtue by Ibn al-Marzubān, no. 13 | Al-Shaʿbī’s words become ʿUmar’s, through Ziyād b. Ḥudayr |
+| [ubayd 101](../labels/lost_teachers/sheets/ubayd.yaml#L539) | ʿUbayd Allāh b. ʿUmar ← Nāfiʿ ← the Prophet | some | [Abū Dāwūd 2701](https://haseeb-crescent.github.io/itibar/reports/8652/1865100/) | Ibn ʿUmar is added |
+| [uyayna_marwazi 26](../labels/lost_teachers/sheets/uyayna_marwazi.yaml#L155) | Ibn ʿUyayna ← Ismāʿīl b. Abī Khālid ← ʿAbd Allāh b. Abī Qatāda ← the Prophet | every later version | [The Farewell Pilgrimage by Ibn Ḥazm, no. 481](https://haseeb-crescent.github.io/itibar/reports/18/158500/) | The father, Abū Qatāda, is added |
 
-**The words became the Prophet's:**
+**The words are the Prophet's in later books:**
 
-| report | chain on the sheet | found in | for example | what changed |
+| report | chain on the sheet | found in | for example | what differs |
 | --- | --- | --- | --- | --- |
-| ayyub_ismail 45 | Ayyūb al-Sakhtiyānī ← Abū Qilāba al-Jarmī ← Muʿādha al-ʿAdawiyya ← ʿĀʾisha | some | The Lesser Sunan of al-Nasāʾī, 379 | “with the Prophet” is added |
-| jurayj 37 | Ibn Jurayj ← Abū al-Zubayr ← Jābir b. ʿAbd Allāh | every later version | The Lifting of the Veils, 2778 | “I think he raised it”, says the later version |
-| shuba_najih 46 | Ḥammād b. Zayd ← Ayyūb al-Sakhtiyānī ← ʿIkrima ← Ibn ʿAbbās | some | The Great Lexicon of al-Ṭabarānī, 20574 | The Prophet’s own act is added, from Umm al-Faḍl |
-| shuba_najih 81 | Shuʿba ← Qatāda ← Abū al-ʿĀliya ← Ibn ʿAbbās | some | The Explanation of the Meanings of the Reports by al-Ṭaḥāwī, 4696 | Ibn ʿAbbās’s words become the Prophet’s |
-| thawri_firyabi 314 | Sufyān al-Thawrī ← al-Aʿmash ← Abū Wāʾil ← Ibn Masʿūd | some | The Ornament of the Friends of Allah by Abū Nuʿaym, 9891 | Ibn Masʿūd’s words become the Prophet’s |
-| thawri_sari 108 | Sufyān al-Thawrī ← Manṣūr ← Hilāl b. Yisāf ← al-Agharr b. ʿAbd Allāh ← Abū Hurayra | some | The Ornament of the Friends of Allah by Abū Nuʿaym, 10071 | Abū Hurayra’s words become the Prophet’s; the later book says one student alone does so |
-| thawri_sari 118 | Sufyān al-Thawrī ← Manṣūr ← Ibrāhīm al-Nakhaʿī ← ʿAlqama ← Ibn Masʿūd | every later version | The Lesser Sunan of al-Nasāʾī, 5037 | “God has cursed” becomes “the Messenger of God cursed” |
-| ubayd 10 | ʿUbayd Allāh b. ʿUmar ← Nāfiʿ ← Ibn ʿUmar | some | The Jāmiʿ of al-Tirmidhī, 822 | Ibn ʿUmar’s habit becomes the Prophet’s; the later book says others do not raise it |
-| ubayd 45 | ʿUbayd Allāh b. ʿUmar ← Nāfiʿ ← Ibn ʿUmar | every later version | The Greater Sunan of al-Bayhaqī, 2585 | “and Ibn ʿUmar traced this to the Prophet” is added |
-| ubayd 65 | ʿUbayd Allāh b. ʿUmar ← Nāfiʿ ← Ibn ʿUmar | some | The Middle Lexicon of al-Ṭabarānī, 818 | Ibn ʿUmar’s habit becomes the Prophet’s; the later book says one man alone does so |
-| ubayd 99 | ʿUbayd Allāh b. ʿUmar ← Nāfiʿ ← Ibn ʿUmar | some | The Abridgement of Rulings Extracted upon the Jāmiʿ of al-Tirmidhī, 519 | Ibn ʿUmar’s ruling becomes the Prophet’s |
-| uyayna_tai 9 | Ibn ʿUyayna ← ʿAbd Allāh b. Dīnār | every later version | The Branches of Faith by al-Bayhaqī, 3879 | “because the Prophet used to come to it” is added |
-| uyayna_tai 59b | Ibn ʿUyayna ← ʿAmr b. Dīnār ← ʿUbayd b. ʿUmayr | every later version | The Lofty Aims: The Additional Hadiths of the Eight Musnads by Ibn Ḥajar, 4714 | ʿUbayd b. ʿUmayr’s words become the Prophet’s, still broken |
-| uyayna_tai 142 | Ibn ʿUyayna ← ? ← Ibn al-Munkadir | some | The Branches of Faith by al-Bayhaqī, 7161 | Ibn al-Munkadir’s words become the Prophet’s, still broken |
-| zuhri_abbar 2 | al-Zuhrī ← Ibn ʿUmar | some | The Lexicon of Ibn al-Muqriʾ, 282 | Ibn ʿUmar’s walking before a bier becomes the Prophet’s |
-| zuhri_yaman 27 | al-Zuhrī ← Saʿīd b. al-Musayyab ← ʿAbd Allāh b. ʿAmr b. al-ʿĀṣ | every later version | The Benefits of Tammām al-Rāzī, 270 | ʿAbd Allāh b. ʿAmr’s words become the Prophet’s |
+| [ayyub_ismail 45](../labels/lost_teachers/sheets/ayyub_ismail.yaml#L241) | Ayyūb al-Sakhtiyānī ← Abū Qilāba al-Jarmī ← Muʿādha al-ʿAdawiyya ← ʿĀʾisha | some | [al-Nasāʾī 382](https://haseeb-crescent.github.io/itibar/reports/2532/31300/) | “with the Prophet” is added |
+| [jurayj 37](../labels/lost_teachers/sheets/jurayj.yaml#L203) | Ibn Jurayj ← Abū al-Zubayr ← Jābir b. ʿAbd Allāh | every later version | [The Lifting of the Veils, no. 2778](https://haseeb-crescent.github.io/itibar/reports/912/325000/) | “I think he raised it”, says the later version |
+| [shuba_najih 46](../labels/lost_teachers/sheets/shuba_najih.yaml#L41) | Ḥammād b. Zayd ← Ayyūb al-Sakhtiyānī ← ʿIkrima ← Ibn ʿAbbās | some | The Great Lexicon of al-Ṭabarānī, no. 20574 | The Prophet’s own act is added, from Umm al-Faḍl |
+| [shuba_najih 81](../labels/lost_teachers/sheets/shuba_najih.yaml#L264) | Shuʿba ← Qatāda ← Abū al-ʿĀliya ← Ibn ʿAbbās | some | [The Explanation of the Meanings of the Reports by al-Ṭaḥāwī, no. 4696](https://haseeb-crescent.github.io/itibar/reports/1153/316700/) | Ibn ʿAbbās’s words become the Prophet’s |
+| [thawri_firyabi 314](../labels/lost_teachers/sheets/thawri_firyabi.yaml#L577) | Sufyān al-Thawrī ← al-Aʿmash ← Abū Wāʾil ← Ibn Masʿūd | some | The Ornament of the Friends of Allah by Abū Nuʿaym, no. 9891 | Ibn Masʿūd’s words become the Prophet’s |
+| [thawri_sari 108](../labels/lost_teachers/sheets/thawri_sari.yaml#L697) | Sufyān al-Thawrī ← Manṣūr ← Hilāl b. Yisāf ← al-Agharr b. ʿAbd Allāh ← Abū Hurayra | some | [The Ornament of the Friends of Allah by Abū Nuʿaym, no. 10071](https://haseeb-crescent.github.io/itibar/reports/4595/20573300/) | Abū Hurayra’s words become the Prophet’s; the later book says one student alone does so |
+| [thawri_sari 118](../labels/lost_teachers/sheets/thawri_sari.yaml#L764) | Sufyān al-Thawrī ← Manṣūr ← Ibrāhīm al-Nakhaʿī ← ʿAlqama ← Ibn Masʿūd | every later version | [al-Nasāʾī 5099](https://haseeb-crescent.github.io/itibar/reports/69/453200/) | “God has cursed” becomes “the Messenger of God cursed” |
+| [ubayd 10](../labels/lost_teachers/sheets/ubayd.yaml#L58) | ʿUbayd Allāh b. ʿUmar ← Nāfiʿ ← Ibn ʿUmar | some | al-Tirmidhī 900 | Ibn ʿUmar’s habit becomes the Prophet’s; the later book says others do not raise it |
+| [ubayd 45](../labels/lost_teachers/sheets/ubayd.yaml#L245) | ʿUbayd Allāh b. ʿUmar ← Nāfiʿ ← Ibn ʿUmar | every later version | [The Greater Sunan of al-Bayhaqī, no. 2585](https://haseeb-crescent.github.io/itibar/reports/4/69600/) | “and Ibn ʿUmar traced this to the Prophet” is added |
+| [ubayd 65](../labels/lost_teachers/sheets/ubayd.yaml#L347) | ʿUbayd Allāh b. ʿUmar ← Nāfiʿ ← Ibn ʿUmar | some | [The Middle Lexicon of al-Ṭabarānī, no. 818](https://haseeb-crescent.github.io/itibar/reports/731/1262600/) | Ibn ʿUmar’s habit becomes the Prophet’s; the later book says one man alone does so |
+| [ubayd 99](../labels/lost_teachers/sheets/ubayd.yaml#L529) | ʿUbayd Allāh b. ʿUmar ← Nāfiʿ ← Ibn ʿUmar | some | [The Abridgement of Rulings Extracted upon the Jāmiʿ of al-Tirmidhī, no. 519](https://haseeb-crescent.github.io/itibar/reports/3970/2838700/) | Ibn ʿUmar’s ruling becomes the Prophet’s |
+| [uyayna_tai 9](../labels/lost_teachers/sheets/uyayna_tai.yaml#L69) | Ibn ʿUyayna ← ʿAbd Allāh b. Dīnār | every later version | [The Branches of Faith by al-Bayhaqī, no. 3879](https://haseeb-crescent.github.io/itibar/reports/979/112300/) | “because the Prophet used to come to it” is added |
+| [uyayna_tai 59b](../labels/lost_teachers/sheets/uyayna_tai.yaml#L447) | Ibn ʿUyayna ← ʿAmr b. Dīnār ← ʿUbayd b. ʿUmayr | every later version | [The Lofty Aims: The Additional Hadiths of the Eight Musnads by Ibn Ḥajar, no. 4714](https://haseeb-crescent.github.io/itibar/reports/145/730600/) | ʿUbayd b. ʿUmayr’s words become the Prophet’s, still broken |
+| [uyayna_tai 142](../labels/lost_teachers/sheets/uyayna_tai.yaml#L1003) | Ibn ʿUyayna ← ? ← Ibn al-Munkadir | some | The Branches of Faith by al-Bayhaqī, no. 7161 | Ibn al-Munkadir’s words become the Prophet’s, still broken |
+| [zuhri_abbar 2](../labels/lost_teachers/sheets/zuhri_abbar.yaml#L23) | al-Zuhrī ← Ibn ʿUmar | some | [The Lexicon of Ibn al-Muqriʾ, no. 282](https://haseeb-crescent.github.io/itibar/reports/504/1332400/) | Ibn ʿUmar’s walking before a bier becomes the Prophet’s |
+| [zuhri_yaman 27](../labels/lost_teachers/sheets/zuhri_yaman.yaml#L189) | al-Zuhrī ← Saʿīd b. al-Musayyab ← ʿAbd Allāh b. ʿAmr b. al-ʿĀṣ | every later version | [The Benefits of Tammām al-Rāzī, no. 270](https://haseeb-crescent.github.io/itibar/reports/2186/2622600/) | ʿAbd Allāh b. ʿAmr’s words become the Prophet’s |
 
-Later collectors saw this happening. For three of the cases above, the later book itself remarks that others do not raise the report, or that one
+Later collectors noticed the difference. For three of the cases above, the later book itself remarks that others do not raise the report, or that one
 man alone does.
 
 **The other direction.** A chain can also be shorter in the later books. 735 found reports are whole on the sheet, and for 19 of
 them every later chain looked lower. We read those too. In 3 it is so:
 
-| report | chain on the sheet | found in | for example | what changed |
+| report | chain on the sheet | found in | for example | what differs |
 | --- | --- | --- | --- | --- |
-| shuba_muzaffar 91 | Shuʿba ← Saʿd b. Ibrāhīm ← Ḥumayd b. ʿAbd al-Raḥmān b. ʿAwf ← Ibn Masʿūd ← the Prophet | every later version | The Lesser Sunan of al-Nasāʾī, 1780 | Stops at Ḥumayd b. ʿAbd al-Raḥmān |
-| shuba_muzaffar 177 | Shuʿba ← ʿAmr b. Dīnār ← Ibn ʿUmar ← the Prophet | every later version | The Muṣannaf of ʿAbd al-Razzāq, 9445 | ʿUbayd b. ʿUmayr in place of Ibn ʿUmar |
-| ayyub_ismail 41 | Ayyūb al-Sakhtiyānī ← Abū Qilāba al-Jarmī ← ʿAbd Allāh al-Baṣrī ← ʿĀʾisha ← the Prophet | every later version | The Comprehensive Exposition of the Interpretation of the Verses of the Qurʾan, 9763 | Stops at Abū Qilāba |
+| [shuba_muzaffar 91](../labels/lost_teachers/sheets/shuba_muzaffar.yaml#L517) | Shuʿba ← Saʿd b. Ibrāhīm ← Ḥumayd b. ʿAbd al-Raḥmān b. ʿAwf ← Ibn Masʿūd ← the Prophet | every later version | al-Nasāʾī 1793 | Stops at Ḥumayd b. ʿAbd al-Raḥmān |
+| [shuba_muzaffar 177](../labels/lost_teachers/sheets/shuba_muzaffar.yaml#L955) | Shuʿba ← ʿAmr b. Dīnār ← Ibn ʿUmar ← the Prophet | every later version | [The Muṣannaf of ʿAbd al-Razzāq, no. 9445](https://haseeb-crescent.github.io/itibar/reports/9889/17984400/) | ʿUbayd b. ʿUmayr in place of Ibn ʿUmar |
+| [ayyub_ismail 41](../labels/lost_teachers/sheets/ayyub_ismail.yaml#L219) | Ayyūb al-Sakhtiyānī ← Abū Qilāba al-Jarmī ← ʿAbd Allāh al-Baṣrī ← ʿĀʾisha ← the Prophet | every later version | [The Comprehensive Exposition of the Interpretation of the Verses of the Qurʾan, no. 9763](https://haseeb-crescent.github.io/itibar/reports/2951/1345300/) | Stops at Abū Qilāba |
 
 **What we cannot see.** 299 of the reports with a short chain were not found from their teacher at all. For 37 of these the
 later books have like words from other men, with a whole chain to the Prophet. Some may be the same report on its way up by another
@@ -598,7 +657,7 @@ A prediction is *met* when the figure passes its line and the whole 95% range do
 |  | what | half B, scored | half A | S | R | C | the method |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1a | the new way of rebuilding, less the answer key's vote: likeness to the hidden student | 0.013 (0.012 to 0.015) | 0.014 |  |  |  | met |
-| 1b | teachers who died by 130: the rebuilt text beats one other student | 0.93 (0.92 to 0.94) | 0.94 |  |  |  | met |
+| 1b | teachers who died by 130: the rebuilt text beats what one other student gives on average | 0.93 (0.92 to 0.94) | 0.94 |  |  |  | met |
 | 1c | the printed 80% range covers the hidden student | 0.81 (0.81 to 0.82) | 0.81 |  |  |  | met |
 | 1d | two students name the same source: above chance given the companion | 0.54 (0.53 to 0.54) | 0.55 | not met | met | met |  |
 | 1e | trusted students less weak ones: likeness to the text rebuilt from the others | 0.013 (0.009 to 0.016) | 0.013 | met | met | not met |  |
@@ -655,7 +714,7 @@ What to take from this:
 - **S is right about the papyri, on one count.** Less than half of what they hold is known from the same teacher later.
 - **R fails on how much survived.** It expected 70% of a sheet to be in later books, and no kind of sheet reached that. Two things soften this. The loss
   falls on companions and later men, and with the near matches read by eye the booklets and collections do pass 70%. Neither was in the prediction.
-- **Neither account has the chains right.** Growth is real and can be shown case by case. It is also the exception.
+- **Neither account has the chains right.** Some chains are fuller in later books, and each case can be looked at. They are the exception.
 - **C fails on the ratings.** Trusted students keep a text barely better than weak ones.
 
 Row 2g can be read in two ways. As it is worded, a report is "unknown" when nobody has it, and that is what is scored: 59% (46–72). If
@@ -667,8 +726,8 @@ teacher's name on it, and once those are set aside the climb gets unclear. For t
 our test telling that from loose memory.
 
 **What a defender can still say.** False names do not agree with each other. These do, far beyond chance, and on papyrus as well as in the booklets. The
-signal is there in different cities, in both halves and by theme. Chains that grew are the exception, and in a few of them the later collector says so
-himself. A missing report is not a false one: in the papyri and booklets, most of the missing ones are the words of companions and later men, which a
+signal is there in different cities, in both halves and by theme. Fuller chains are the exception. Some may only have been cut short on the page, and in a few the later collector himself
+says that others tell it differently. A missing report is not a false one: in the papyri and booklets, most of the missing ones are the words of companions and later men, which a
 hadith book had less reason to keep.
 
 ## Looked at afterwards
@@ -721,14 +780,14 @@ known of the silent ones:
 
 | teacher | students | how it begins |
 | --- | --- | --- |
-| Hishām b. ʿUrwa | 22 | [كنت ألعب بالبنات صواحبي رسول الله رسول الله إلي معي](https://haseeb-crescent.github.io/itibar/reports/2431/569200/) |
-| Ibn ʿUyayna | 17 | [النبي كان يتعوذ من جهد البلاء الشقاء وسوء القضاء وشماتة الأعداء](https://haseeb-crescent.github.io/itibar/reports/3064/589800/) |
-| Abū ʿAbd al-Raḥmān al-Muqriʾ | 16 | [لا تجالسوا أهل القدر ولا تفاتحوهم](https://haseeb-crescent.github.io/itibar/reports/2730/2041100/) |
-| Shuʿba | 14 | [لما إبراهيم قال إن له مرضعا في الجنة](https://haseeb-crescent.github.io/itibar/reports/1342/129900/) |
-| Shuʿba | 13 | [رسول الله النبي في المربد وهو يسم غنما قال شعبة أنه قال في آذانها](https://haseeb-crescent.github.io/itibar/reports/5353/514200/) |
-| al-Darāwardī | 12 | [قلت يا رسول الله فسخ الحج لنا خاصة أم للناس عامة قال بل لنا خاصة](https://haseeb-crescent.github.io/itibar/reports/2630/1786700/) |
-| Yazīd b. Hārūn | 12 | [من وحد الله وكفر بما يعبد من دونه حرم ماله ودمه وحسابه على الله](https://haseeb-crescent.github.io/itibar/reports/2948/706800/) |
-| Ibn Abī Dhiʾb | 12 | [من صلى على جنازة في المسجد فلا شيء له](https://haseeb-crescent.github.io/itibar/reports/3044/1910000/) |
+| Hishām b. ʿUrwa | 22 | [قَالَتْ : كُنْتُ أَلْعَبُ بِالْبَنَاتِ عَلَى عَهْدِ رَسُولِ اللَّهِ ﷺ ، قَالَتْ : فَكُنَّ يَأْتِينِي صَوَاحِبِي ، فَكُنَّ إِذَا رَأَيْنَ رَسُولَ اللَّهِ](https://haseeb-crescent.github.io/itibar/reports/2431/569200/) |
+| Ibn ʿUyayna | 17 | [أَنّ النَّبِيَّ ﷺ ، كَانَ يَتَعَوَّذُ مِنْ جَهْدِ الْبَلاءِ ، وَدَرْكِ الشَّقَاءِ ، وَشَمَاتَةِ الأَعْدَاءِ ، وَسُوءِ الْقَضَاءِ](https://haseeb-crescent.github.io/itibar/reports/3064/589800/) |
+| Abū ʿAbd al-Raḥmān al-Muqriʾ | 16 | [عَنِ النَّبِيِّ ﷺ ، قَالَ : لَا تُجَالِسُوا أَهْلَ الْقَدَرِ وَلَا تُفَاتِحُوهُمْ](https://haseeb-crescent.github.io/itibar/reports/2730/2041100/) |
+| Shuʿba | 14 | [قَالَ : لَمَّا مَاتَ ابْنُهُ إِبْرَاهِيمُ ، قَالَ : إِنَّ لَهُ مُرْضِعًا فِي الْجَنَّةِ](https://haseeb-crescent.github.io/itibar/reports/1342/129900/) |
+| Shuʿba | 13 | [قَالَ : دَخَلْتُ عَلَى النَّبِيِّ ﷺ فِي الْمِرْبَدِ وَهُوَ يَسِمُ غَنَمًا ، قَالَ شُعْبَةُ : حَسِبْتُهُ قَالَ : فِي آذَانِهَا](https://haseeb-crescent.github.io/itibar/reports/5353/514200/) |
+| al-Darāwardī | 12 | [قَالَ : قُلْتُ : يَا رَسُولَ اللَّهِ ، فُسِخَ الْحَجُّ لَنَا ، خَاصَّةً أَمْ لِلنَّاسِ ؟ قَالَ : بَلْ لَنَا خَاصَّةً](https://haseeb-crescent.github.io/itibar/reports/2630/1786700/) |
+| Yazīd b. Hārūn | 12 | [أَنَّهُ سَمِعَ النَّبِيَّ ﷺ ، قَالَ : مَنْ وَحَّدَ اللَّهَ وَكَفَرَ بِمَا يُعْبَدُ مِنْ دُونِهِ ، حَرُمَ مَالُهُ وَدَمُهُ ، وَحِسَابُهُ عَلَى](https://haseeb-crescent.github.io/itibar/reports/2948/706800/) |
+| Ibn Abī Dhiʾb | 12 | [يَقُولُ : قَالَ رَسُولُ اللَّهِ ﷺ : مَنْ صَلَّى عَلَى جِنَازَةٍ فِي الْمَسْجِدِ ، فَلا شَيْءَ لَهُ](https://haseeb-crescent.github.io/itibar/reports/3044/1910000/) |
 
 Silence here means silence in the books we hold.
 
@@ -736,7 +795,8 @@ Silence here means silence in the books we hold.
 
 - That a report is true, or that the Prophet said it. A teacher can pass on, in good faith and with many students, something that is wrong.
 - Where a teacher got a report, except as far as the climb reaches.
-- His exact words. His students heard him and wrote it their own way.
+- His exact words. His students heard him and wrote it their own way. The version we print first is one student's, and the shared words are nobody's.
+- That a chain grew. We can show that later books have a fuller one.
 - Anything from one papyrus alone. All ten papyri together give 61 reports, about as many as a single chapter of a hadith book.
 - That two students who agree did not both take it from a third man whom nobody names.
 - How many early links are false. Loose retelling and false links look the same here.
@@ -747,9 +807,62 @@ Things about the test itself:
   papyri are free of that.
 - **No person has checked the readings yet.** An AI assistant typed in the sheets from their editions, matched the names in the chains to our
   list, and did every reading that this page calls "by eye". Each one is a line in [labels/lost_teachers](../labels/lost_teachers), so that a
-  scholar can go through them. The scored figures do not use the readings by eye, but the share of chains that grew does.
+  scholar can go through them, and [the next section](#what-a-scholar-should-check-first) says where to begin. The scored figures do not use the readings by eye, but the share of chains that are fuller
+  does. Which AI, and what else it did here, is in [How AI was used](../docs/METHODS.md#how-ai-was-used).
 - The search does not find everything, and it can find the wrong thing. The figures are [above](#what-we-found-and-what-we-could-use).
 - "Later books" always means the books our data holds. They are strong in hadith and weak in early law.
+
+## What a scholar should check first
+
+These are few, and the most disputed results rest on them.
+
+1. **The 26 fuller chains.** Is it the same report? Is the chain on the page read rightly? Does the later book really have more? The two tables [above](#did-the-chains-grow) give
+   the later book for each. (25 are in the counts, and one is on the yardstick leaf.) Each number opens the report as we typed it in:
+
+   - Al-Aʿmash, the booklet of Wakīʿ b. al-Jarrāḥ (d. 197): [34](../labels/lost_teachers/sheets/amash_waki.yaml#L191), [36](../labels/lost_teachers/sheets/amash_waki.yaml#L204)
+   - Ayyūb al-Sakhtiyānī, his hadith collected by Ismāʿīl b. Isḥāq al-Qāḍī (d. 282): [6](../labels/lost_teachers/sheets/ayyub_ismail.yaml#L53), [45](../labels/lost_teachers/sheets/ayyub_ismail.yaml#L241)
+   - Single reports of our teachers on five other Chicago leaves: [4.13](../labels/lost_teachers/sheets/chicago_single.yaml#L76)
+   - Ibn Jurayj, the booklet of Rawḥ b. ʿUbāda (d. 205) from him, through Muḥammad b. Ismāʿīl al-Ṣāʾigh (d. 276): [37](../labels/lost_teachers/sheets/jurayj.yaml#L203)
+   - Chicago OI 17627: al-Zuhrī through ʿUqayl b. Khālid and al-Layth: [14](../labels/lost_teachers/sheets/oi17627.yaml#L86)
+   - Vienna PERF 731: a leaf of Mālik’s own book: [2](../labels/lost_teachers/sheets/perf731.yaml#L19)
+   - Shuʿba and Ḥammād b. Zayd, from the booklet of Ibn Najīḥ al-Bazzāz (d. 345): [46](../labels/lost_teachers/sheets/shuba_najih.yaml#L41), [63](../labels/lost_teachers/sheets/shuba_najih.yaml#L169), [81](../labels/lost_teachers/sheets/shuba_najih.yaml#L264), [90](../labels/lost_teachers/sheets/shuba_najih.yaml#L312)
+   - Al-Thawrī, the booklet of Muḥammad b. Yūsuf al-Firyābī (d. 212): [314](../labels/lost_teachers/sheets/thawri_firyabi.yaml#L577)
+   - Al-Thawrī, his hadith gathered by al-Sarī b. Yaḥyā (d. 274) from Qabīṣa, Abū Nuʿaym, Yaʿlā b. ʿUbayd and Wakīʿ: [108](../labels/lost_teachers/sheets/thawri_sari.yaml#L697), [118](../labels/lost_teachers/sheets/thawri_sari.yaml#L764)
+   - ʿUbayd Allāh b. ʿUmar, the booklet of Shuʿayb b. Isḥāq (d. 189), through Ibn al-Mufassir (d. 365): [10](../labels/lost_teachers/sheets/ubayd.yaml#L58), [45](../labels/lost_teachers/sheets/ubayd.yaml#L245), [65](../labels/lost_teachers/sheets/ubayd.yaml#L347), [99](../labels/lost_teachers/sheets/ubayd.yaml#L529), [101](../labels/lost_teachers/sheets/ubayd.yaml#L539)
+   - Sufyān b. ʿUyayna, his booklet through Zakariyyā b. Yaḥyā al-Marwazī (d. 270): [26](../labels/lost_teachers/sheets/uyayna_marwazi.yaml#L155)
+   - Sufyān b. ʿUyayna, the second part of his hadith through ʿAlī b. Ḥarb al-Ṭāʾī (d. 265): [9](../labels/lost_teachers/sheets/uyayna_tai.yaml#L69), [59b](../labels/lost_teachers/sheets/uyayna_tai.yaml#L447), [142](../labels/lost_teachers/sheets/uyayna_tai.yaml#L1003)
+   - Al-Zuhrī, his hadith collected by al-Abbār (d. 290), part one: [2](../labels/lost_teachers/sheets/zuhri_abbar.yaml#L23)
+   - Al-Zuhrī, the booklet of Abū al-Yamān (d. 222) from Shuʿayb b. Abī Ḥamza (d. 162): [27](../labels/lost_teachers/sheets/zuhri_yaman.yaml#L189)
+
+2. **The ten papyri.** They are the only sheets that nobody can have corrected since. Is the text typed in as the edition has it, and are the men in the chains the right ones?
+
+   - Vienna A.P. 259: Yaḥyā b. Saʿīd al-Anṣārī through Suwayd b. ʿAbd al-ʿAzīz: [as typed in](../labels/lost_teachers/sheets/ap259.yaml), [beside the later versions](lost_teachers/answer_sheets.md#vienna-ap-259-yaḥyā-b-saʿīd-al-anṣārī-through-suwayd-b-ʿabd-al-ʿazīz). Petra M. Sijpesteijn, “A Ḥadīth Fragment on Papyrus”, Der Islam 92 (2015), pp. 321–331
+   - Vienna A.P. 4741: ʿIkrima through Dāwūd b. al-Ḥuṣayn: [as typed in](../labels/lost_teachers/sheets/ap4741.yaml), [beside the later versions](lost_teachers/answer_sheets.md#vienna-ap-4741-ʿikrima-through-dāwūd-b-al-ḥuṣayn). Hüseyin Akgün, “Analysis of a Papyrus Fragment Attributed to Dāwūd b. al-Ḥusayn al-Umawī”, OMÜİFD 47 (2019), pp. 123–136
+   - Single reports of our teachers on five other Chicago leaves: [as typed in](../labels/lost_teachers/sheets/chicago_single.yaml), [beside the later versions](lost_teachers/answer_sheets.md#single-reports-of-our-teachers-on-five-other-chicago-leaves). Nabia Abbott, Studies in Arabic Literary Papyri II (Chicago, 1967), Documents 3, 4, 5, 9, 12
+   - Chicago OI 17627: al-Zuhrī through ʿUqayl b. Khālid and al-Layth: [as typed in](../labels/lost_teachers/sheets/oi17627.yaml), [beside the later versions](lost_teachers/answer_sheets.md#chicago-oi-17627-al-zuhrī-through-ʿuqayl-b-khālid-and-al-layth). Nabia Abbott, Studies in Arabic Literary Papyri II (Chicago, 1967), Document 6, pp. 166–168; read with Hüseyin Akgün’s corrections (DAAD 20/2, 2020, pp. 651–687)
+   - Chicago OI 17628: Yaḥyā b. Saʿīd al-Anṣārī through al-Layth: [as typed in](../labels/lost_teachers/sheets/oi17628.yaml), [beside the later versions](lost_teachers/answer_sheets.md#chicago-oi-17628-yaḥyā-b-saʿīd-al-anṣārī-through-al-layth). Nabia Abbott, Studies in Arabic Literary Papyri II (Chicago, 1967), Document 7, pp. 185–187
+   - Chicago OI 17632: Abū ʿAbd al-Raḥmān al-Muqriʾ from Ḥaywa b. Shurayḥ: [as typed in](../labels/lost_teachers/sheets/oi17632.yaml), [beside the later versions](lost_teachers/answer_sheets.md#chicago-oi-17632-abū-ʿabd-al-raḥmān-al-muqriʾ-from-ḥaywa-b-shurayḥ). Nabia Abbott, Studies in Arabic Literary Papyri II (Chicago, 1967), Document 11, pp. 237–238
+
+3. **The 37 short chains with like words elsewhere.** They were not found from their teacher, but later books have like words from other men on a whole chain. Are they the same report on
+   another road, or a companion repeating a well-known saying? The numbers open the reports as typed in:
+
+   - Al-Aʿmash, the booklet of Wakīʿ b. al-Jarrāḥ (d. 197): [17](../labels/lost_teachers/sheets/amash_waki.yaml#L101)
+   - Al-Ḥasan b. Mūsā al-Ashyab, his booklet through Bishr b. Mūsā (d. 288): [35](../labels/lost_teachers/sheets/ashyab.yaml#L211)
+   - Al-Awzāʿī, his hadith collected by Ibn Ḥadhlam (d. 347): [19](../labels/lost_teachers/sheets/awzai_hadhlam.yaml#L130), [37](../labels/lost_teachers/sheets/awzai_hadhlam.yaml#L246), [43](../labels/lost_teachers/sheets/awzai_hadhlam.yaml#L286)
+   - Ayyūb al-Sakhtiyānī, his hadith collected by Ismāʿīl b. Isḥāq al-Qāḍī (d. 282): [24](../labels/lost_teachers/sheets/ayyub_ismail.yaml#L146)
+   - Single reports of our teachers on five other Chicago leaves: [3.12](../labels/lost_teachers/sheets/chicago_single.yaml#L20), [4.10](../labels/lost_teachers/sheets/chicago_single.yaml#L52)
+   - Ibn Jurayj, the booklet of Rawḥ b. ʿUbāda (d. 205) from him, through Muḥammad b. Ismāʿīl al-Ṣāʾigh (d. 276): [44](../labels/lost_teachers/sheets/jurayj.yaml#L244)
+   - Al-Layth b. Saʿd, ten hadiths and one more through ʿĪsā b. Ḥammād Zughba (d. 248): [1389](../labels/lost_teachers/sheets/layth_zughba.yaml#L33)
+   - Chicago OI 17627: al-Zuhrī through ʿUqayl b. Khālid and al-Layth: [5](../labels/lost_teachers/sheets/oi17627.yaml#L35), [12](../labels/lost_teachers/sheets/oi17627.yaml#L74)
+   - Shuʿba, his rare hadith collected by Ibn al-Muẓaffar (d. 379): [27](../labels/lost_teachers/sheets/shuba_muzaffar.yaml#L149), [28](../labels/lost_teachers/sheets/shuba_muzaffar.yaml#L155), [53](../labels/lost_teachers/sheets/shuba_muzaffar.yaml#L297), [71](../labels/lost_teachers/sheets/shuba_muzaffar.yaml#L401), [201](../labels/lost_teachers/sheets/shuba_muzaffar.yaml#L1098)
+   - Shuʿba and Ḥammād b. Zayd, from the booklet of Ibn Najīḥ al-Bazzāz (d. 345): [110](../labels/lost_teachers/sheets/shuba_najih.yaml#L405), [111](../labels/lost_teachers/sheets/shuba_najih.yaml#L411)
+   - Al-Thawrī, the booklet of Muḥammad b. Yūsuf al-Firyābī (d. 212): [223](../labels/lost_teachers/sheets/thawri_firyabi.yaml#L73), [313](../labels/lost_teachers/sheets/thawri_firyabi.yaml#L572)
+   - Al-Thawrī, his hadith gathered by al-Sarī b. Yaḥyā (d. 274) from Qabīṣa, Abū Nuʿaym, Yaʿlā b. ʿUbayd and Wakīʿ: [71](../labels/lost_teachers/sheets/thawri_sari.yaml#L463), [84](../labels/lost_teachers/sheets/thawri_sari.yaml#L545), [159](../labels/lost_teachers/sheets/thawri_sari.yaml#L1032), [166](../labels/lost_teachers/sheets/thawri_sari.yaml#L1082)
+   - ʿUbayd Allāh b. ʿUmar, the booklet of Shuʿayb b. Isḥāq (d. 189), through Ibn al-Mufassir (d. 365): [3](../labels/lost_teachers/sheets/ubayd.yaml#L23), [95](../labels/lost_teachers/sheets/ubayd.yaml#L509), [96](../labels/lost_teachers/sheets/ubayd.yaml#L514)
+   - Sufyān b. ʿUyayna, the second part of his hadith through ʿAlī b. Ḥarb al-Ṭāʾī (d. 265): [58b](../labels/lost_teachers/sheets/uyayna_tai.yaml#L436), [61](../labels/lost_teachers/sheets/uyayna_tai.yaml#L460), [95](../labels/lost_teachers/sheets/uyayna_tai.yaml#L680), [98](../labels/lost_teachers/sheets/uyayna_tai.yaml#L695), [102](../labels/lost_teachers/sheets/uyayna_tai.yaml#L721), [109](../labels/lost_teachers/sheets/uyayna_tai.yaml#L767), [109b](../labels/lost_teachers/sheets/uyayna_tai.yaml#L772), [127](../labels/lost_teachers/sheets/uyayna_tai.yaml#L906)
+   - Al-Zuhrī, the booklet of Abū al-Yamān (d. 222) from Shuʿayb b. Abī Ḥamza (d. 162): [14](../labels/lost_teachers/sheets/zuhri_yaman.yaml#L113)
+
+4. **The near misses.** [read_by_eye.csv](../labels/lost_teachers/read_by_eye.csv) has 179. We called 141 the same report and 34 different, and could not decide 4.
 
 ## How to run it
 

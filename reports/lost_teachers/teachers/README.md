@@ -2,9 +2,9 @@
 
 122 teachers who left no book that we have, in the order they died. Each page is a reconstruction and not the man's book. [The report](../../lost_teachers.md) says how it was done and how far to trust it.
 
-*Expected closeness* is for sayings with three students or more: the share of words that the rebuilt text and a true version should have in common.
+*Expected closeness* is for sayings with three students or more: the share of words that the words most students share and a true version should have in common.
 
-| teacher | died (AH) | lived in | texts rebuilt | with three students or more | expected closeness |
+| teacher | died (AH) | lived in | sayings with two students or more | with three or more | expected closeness |
 | --- | --- | --- | ---: | ---: | ---: |
 | [Abū Salama b. ʿAbd al-Raḥmān](abu-salama-b-abd-al-rahman-4903.md) | 94 | Medina | 308 | 114 | 0.58 |
 | [ʿUrwa b. al-Zubayr](urwa-b-al-zubayr-5594.md) | 94 | not recorded | 292 | 102 | 0.46 |

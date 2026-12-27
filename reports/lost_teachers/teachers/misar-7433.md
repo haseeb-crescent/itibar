@@ -2,7 +2,7 @@
 
 مسعر بن كدام بن ظهير بن عبيدة بن الحارث
 
-> **This is a reconstruction, not his book.** He left none that we have. The texts below were put back together by comparing what his students passed on. They are a best guess at what he taught, and never his exact words. Nothing here says whether a report is true. [How it was done](../../lost_teachers.md).
+> **This is a reconstruction, not his book.** He left none that we have. For each saying the page first prints a version that one of his students really told: the one closest to all the others, whole, with the student and the book. Under it are the words that most students share, in order. That second text was put together by counting words. It is our measuring tool, and is often not a proper sentence. Neither one is his exact words, and nothing here says whether a report is true. [How it was done](../../lost_teachers.md).
 
 ## Who he was
 
@@ -14,7 +14,7 @@ Where two or more students name a source for one saying, at least two of them na
 
 ## What is recovered
 
-Our books have 605 sayings with him in the chain. We rebuilt the 160 that two or more of his students tell. **84 rest on three students or more.** Of the rest, 228 are known through one weak line only.
+Our books have 605 sayings with him in the chain. We compared the 160 that two or more of his students tell. **84 rest on three students or more.** Of the rest, 228 are known through one weak line only.
 
 | students | sayings | expected closeness | usual range |
 | --- | ---: | ---: | ---: |
@@ -22,99 +22,147 @@ Our books have 605 sayings with him in the chain. We rebuilt the 160 that two or
 | three to five | 66 | 0.70 | 0.42 to 0.89 |
 | two | 76 | 0.62 | 0.36 to 0.85 |
 
-*Closeness* is the share of words two texts have in common: 1 means the same words, 0 means none. The range is where a true version should fall four times in five. It was measured on men of his own time.
+*Closeness* is the share of words two texts have in common: 1 means the same words, 0 means none. The figures are for the words most students share. The range is where a true version should fall four times in five. It was measured on men of his own time.
 
 ## What errors to expect
 
-We hid one student at a time and rebuilt the saying from three others or more (53 sayings). The middle result was 0.68. One other student alone gave 0.59.
+We hid one student at a time and set what three others or more tell against him (53 sayings). The words most of them share came to 0.68 in the middle case. The real version closest to the others came to 0.63. One other student gives 0.59 on average.
 
 Out of 100 words that a hidden student has, judged on his own sayings, about:
 
-- 61 are in the rebuilt text
+- 61 are among the words most students share
 - 2 are there as a common swap, such as “the Prophet” for “the Messenger of Allah”
 - 13 have another word in their place
 - 24 are missing, because the other students do not have them
-- and the rebuilt text has 24 words that he does not
+- and the shared words have 24 that he does not
 
 ## Sayings with the most students
 
-Only sayings of up to 40 words are printed here. **Bold** marks the words that every student has. Then come the main readings that lost, with how many students have each.
+Only sayings of up to 40 words are printed here. First comes a version really told, as the book has it. **Bold** marks the words in it that every student has. Then come the words most students share, and the main readings that lost, with how many students have each. The number after a book is the standard one for the six books and the Muwaṭṭaʾ, and our source's own for the rest.
 
 **1. So he recited in it: 'By the fig and the olive'** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/1015/72800/))
 
-> النبي يقرأ **في العشاء** ب التين والزيتون فما سمعت أحسن صوتا منه
+> قَالَ : سَمِعْتُ النَّبِيَّ ﷺ يَقْرَأُ **فِي الْعِشَاءِ** بِـ التِّينِ وَالزَّيْتُونِ ، فَمَا سَمِعْتُ أَحَدًا أَحْسَنَ صَوْتًا مِنْهُ وَقِرَاءَةً
 
-12 students; his source: ʿAdī b. Thābit; expected closeness 0.72 (0.43 to 0.90). Lost readings: for التين: والتين (6 of 12); for النبي: الله (5 of 12); for فما: وما (3 of 12).
+Told by Khallād b. Yaḥyā, in The Greater Sunan of al-Bayhaqī, no. 2817.
+
+*The words most students share, in order:* النبي يقرأ في العشاء ب التين والزيتون فما سمعت أحسن صوتا منه
+
+12 students; his source: ʿAdī b. Thābit; expected closeness of the shared words 0.72 (0.43 to 0.90). Lost readings: for التين: والتين (6 of 12); for النبي: الله (5 of 12); for فما: وما (3 of 12).
 
 **2. He recited in the morning prayer: 'By the night when it darkens'** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/1359/773000/))
 
-> **النبي** يقرأ **في** الفجر **والليل إذا عسعس**
+> قَالَ : سَمِعْتُ **النَّبِيَّ** ﷺ يَقْرَأُ **فِي** الْفَجْرِ : **وَاللَّيْلِ إِذَا عَسْعَسَ**
 
-11 students; his source: al-Walīd b. Sarīʿ; expected closeness 0.83 (0.55 to 1.00). Lost readings: for الفجر: الصبح (5 of 11); for يقرأ: قرأ (3 of 11); for النبي: الله (2 of 11).
+Told by Abū Nuʿaym, in The Lexicon of the Companions by Ibn Qāniʿ, no. 1090.
 
-**3. If a man adds or subtracts, let him prostrate twice. He said: Then he prostrated twice** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/5/38900/))
+*The words most students share, in order:* النبي يقرأ في الفجر والليل إذا عسعس
 
-> صلى نقص في الصلاة شيء قال لو حدث إنما أنا بشر أنسى كما تنسون فأيكم صلاته فلينظر أحرى ذلك فليتحر الصواب فليتم عليه ثم وليسجد سجدتي سجدتين
+11 students; his source: al-Walīd b. Sarīʿ; expected closeness of the shared words 0.83 (0.55 to 1.00). Lost readings: for الفجر: الصبح (5 of 11); for يقرأ: قرأ (3 of 11); for النبي: الله (2 of 11).
 
-9 students; his source: Manṣūr, as 8 of them say; expected closeness 0.58 (0.27 to 0.80). Lost readings: for سجدتين: السهو (6 of 9); for لو: إذا (3 of 9); for حدث: أحدكم (3 of 9); for فليتحر: إلى (3 of 9); for وليسجد: يسجد (3 of 9).
+**3. He would hand me the vessel and I would drink from it while menstruating, then give it back; he would seek the place of my mouth and put it to his mouth** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/1675/748900/))
 
-**4. He would hand me the vessel and I would drink from it while menstruating, then give it back; he would seek the place of my mouth and put it to his mouth** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/1675/748900/))
+> قَالَت : إِنْ كَانَ رَسُولُ اللَّهِ ﷺ لَيُؤْتَى بِالْإِنَاءِ ، فَأَشْرَبُ مِنْهُ وَأَنَا حَائِضٌ ، ثُمَّ يَأْخُذُهُ ، فَيَضَعُ فَاهُ عَلَى مَوْضِعِ فِيَّ ، وَإِنْ كُنْتُ لَآخُذُ الْعَرْقَ ، فَآكُلُ مِنْهُ ، ثُمَّ يَأْخُذُهُ ، فَيَضَعُ فَاهُ عَلَى مَوْضِعِ فِيَّ
 
-> كان كنت الله بالإناء فأشرب منه وأنا حائض ثم يأخذه فيضع فاه على موضع في العرق فيضع فاه على موضع في
+Told by Muḥammad b. ʿUbayd al-Ṭanāfisī, in The Musnad of Aḥmad b. Ḥanbal, no. 23771.
 
-9 students; his source: al-Miqdām b. Shurayḥ; expected closeness 0.58 (0.27 to 0.80). Lost readings: for كنت: رسول (5 of 9); for فاه: فمه (3 of 9); for فيضع: يضع (3 of 9); for يأخذه: النبي (2 of 9); for فاه: فيضعه (2 of 9).
+*The words most students share, in order:* كان كنت الله بالإناء فأشرب منه وأنا حائض ثم يأخذه فيضع فاه على موضع في العرق فيضع فاه على موضع في
 
-**5. What did the Prophet ﷺ first do when he entered his house? She said: The siwāk** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/2542/740700/))
+9 students; his source: al-Miqdām b. Shurayḥ; expected closeness of the shared words 0.58 (0.27 to 0.80). Lost readings: for كنت: رسول (5 of 9); for فاه: فمه (3 of 9); for فيضع: يضع (3 of 9); for يأخذه: النبي (2 of 9); for فاه: فيضعه (2 of 9).
 
-> **بأي شيء كان يبدأ** رسول الله **إذا دخل بيته قالت بالسواك**
+**4. What did the Prophet ﷺ first do when he entered his house? She said: The siwāk** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/2542/740700/))
 
-9 students; his source: al-Miqdām b. Shurayḥ; expected closeness 0.85 (0.59 to 1.00). Lost readings: for الله: النبي (3 of 9).
+> **بِأَيِّ شَيْءٍ كَانَ يَبْدَأُ** النَّبِيُّ ﷺ **إِذَا دَخَلَ بَيْتَهُ ؟ قَالَتْ : بِالسِّوَاكِ**
 
-**6. Are your parents alive? He said yes. He said: Strive in their service** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/348/279800/))
+Told by ʿĪsā b. Yūnus, in [al-Nasāʾī 8](https://sunnah.com/nasai:8).
 
-> جاء رجل إلى النبي يستأذنه في **الجهاد فقال** أحي والداك قال نعم قال ففيهما فجاهد
+*The words most students share, in order:* بأي شيء كان يبدأ رسول الله إذا دخل بيته قالت بالسواك
 
-8 students; his source: Ḥabīb b. Abī Thābit, as 7 of them say; expected closeness 0.72 (0.43 to 0.90). Lost readings: for النبي: الله (2 of 8); for والداك: أبواك (2 of 8).
+9 students; his source: al-Miqdām b. Shurayḥ; expected closeness of the shared words 0.85 (0.59 to 1.00). Lost readings: for الله: النبي (3 of 9).
 
-**7. The Messenger of Allah ﷺ left neither dinar nor dirham, nor sheep nor camel, and did not bequeath anything** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/643/254700/))
+**5. Are your parents alive? He said yes. He said: Strive in their service** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/348/279800/))
 
-> ما ترك رسول الله دينارا **ولا** درهما **ولا** عبدا **ولا** أمة **ولا** شاة **ولا** بعيرا
+> قَالَ : جَاءَ رَجُلٌ إِلَى النَّبِيِّ ﷺ يَسْتَأْذِنُهُ فِي **الْجِهَادِ ، فَقَالَ** : أَحِيٌّ وَالِدَاكَ ؟ , قَالَ : نَعَمْ ، قَالَ : فَفِيهِمَا فَجَاهِدْ
 
-7 students; his source: ʿĀṣim b. Abī al-Nujūd, as 6 of them say; expected closeness 0.85 (0.59 to 1.00). Lost readings: for الله: النبي (3 of 7); for دينارا: صفراء (2 of 7); for درهما: بيضاء (2 of 7); for عبدا: شاة (2 of 7); for شاة: عبدا (2 of 7).
+Told by al-Ḥasan b. Qutayba, in The Lives of the Noble Figures by al-Dhahabī, no. 185.
 
-**8. Should I not be a grateful servant?** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/415/106800/))
+*The words most students share, in order:* جاء رجل إلى النبي يستأذنه في الجهاد فقال أحي والداك قال نعم قال ففيهما فجاهد
 
-> **كان** رسول الله **حتى ترم** قدماه أو قدماه فقيل **له** غفر الله لك ما تقدم من ذنبك وما تأخر فيقول **أفلا أكون عبدا شكورا**
+8 students; his source: Ḥabīb b. Abī Thābit, as 7 of them say; expected closeness of the shared words 0.72 (0.43 to 0.90). Lost readings: for النبي: الله (2 of 8); for والداك: أبواك (2 of 8).
 
-6 students; his source: Ziyād b. ʿIlāqa, as 4 of them say; expected closeness 0.58 (0.27 to 0.80). Lost readings: for الله: النبي (4 of 6); for فيقول: قال (4 of 6); for فقيل: فيقال (3 of 6); for قدماه: رجلاه (2 of 6); for فيقول: فقال (2 of 6).
+**6. The Messenger of Allah ﷺ left neither dinar nor dirham, nor sheep nor camel, and did not bequeath anything** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/643/254700/))
 
-**9. Allah has pardoned my community for what their souls whisper, so long as they do not speak or act on it** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/825/235500/))
+> قَالَتْ : مَا تَرَكَ رَسُولُ اللَّهِ ﷺ دِينَارًا **وَلَا** دِرْهَمًا ، **وَلَا** عَبْدًا **وَلَا** أَمَةً ، **وَلَا** شَاةً **وَلَا** بَعِيرًا
 
-> إن **الله تجاوز** لأمتي عما **وسوست** حدثت **به أنفسها ما لم** تعمل به **أو** تكلم به
+Told by Wakīʿ, in The Musnad of Aḥmad b. Ḥanbal, no. 24489.
 
-6 students; his source: Qatāda; expected closeness 0.85 (0.59 to 1.00). Lost readings: for عما: ما (4 of 6); for تكلم: تعمل (4 of 6); for لأمتي: أمتي (3 of 6); for تعمل: تكلم (3 of 6); for تكلم: تتكلم (3 of 6).
+*The words most students share, in order:* ما ترك رسول الله دينارا ولا درهما ولا عبدا ولا أمة ولا شاة ولا بعيرا
 
-**10. With one of you is Jibrīl and with the other Mīkāʾīl, and Isrāfīl is a great angel who attends the fighting and is in the line** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/3548/7805600/))
+7 students; his source: ʿĀṣim b. Abī al-Nujūd, as 6 of them say; expected closeness of the shared words 0.85 (0.59 to 1.00). Lost readings: for الله: النبي (3 of 7); for دينارا: صفراء (2 of 7); for درهما: بيضاء (2 of 7); for عبدا: شاة (2 of 7); for شاة: عبدا (2 of 7).
 
-> لي ولأبي **بكر** مع أحدكما **جبريل** ومع الآخر **ميكائيل وإسرافيل ملك عظيم** يشهد القتال أو **في الصف**
+**7. Should I not be a grateful servant?** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/415/106800/))
 
-6 students; his source: Muḥammad al-Thaqafī, as 5 of them say; expected closeness 0.72 (0.43 to 0.90). Lost readings: for مع: يمين (2 of 6); for أحدكما: معك (2 of 6); for الآخر: والآخر (2 of 6).
+> يَقُولُ : **كَانَ** النَّبِيُّ ﷺ لَيُصَلِّي **حَتَّى تَرِمَ** قَدَمَاهُ ، أَوْ قِيلَ ، سَاقَاهُ ، فَقِيلَ **لَهُ** : أَلَيْسَ قَدْ غَفَرَ اللَّهُ لَكَ مَا تَقَدَّمَ مِنْ ذَنْبِكَ وَمَا تَأَخَّرَ ؟ فَيَقُولُ : **أَفَلا أَكُونُ عَبْدًا شَكُورًا**
 
-**11. I will raid Quraysh. Then he was silent, then said: If Allah wills** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/2793/1918300/))
+Told by Abū Nuʿaym, in Establishing the Imamate and the Order of the Caliphate by Abū Nuʿaym, no. 157.
 
-> والله لأغزون قريشا **والله لأغزون قريشا** والله لأغزون قريشا **ثم** سكت ساعة ثم **قال إن شاء الله**
+*The words most students share, in order:* كان رسول الله حتى ترم قدماه أو قدماه فقيل له غفر الله لك ما تقدم من ذنبك وما تأخر فيقول أفلا أكون عبدا شكورا
 
-6 students; his source: Simāk b. Ḥarb; expected closeness 0.72 (0.43 to 0.90). Lost readings: for قريشا: ثلاثا (3 of 6).
+6 students; his source: Ziyād b. ʿIlāqa, as 4 of them say; expected closeness of the shared words 0.58 (0.27 to 0.80). Lost readings: for الله: النبي (4 of 6); for فيقول: قال (4 of 6); for فقيل: فيقال (3 of 6); for قدماه: رجلاه (2 of 6); for فيقول: فقال (2 of 6).
 
-**12. While I was in Paradise, I saw a house and asked about it; it was said: For ʿUmar** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/402/1144600/))
+**8. Allah has pardoned my community for what their souls whisper, so long as they do not speak or act on it** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/825/235500/))
 
-> **عمر** من أهل **الجنة إن رسول الله** ما رأى **في** نومه وفي يقظته **فهو** حق قال بينا أنا في **الجنة** إذ رأيت فيها **دارا** فقلت لمن هذه فقيل **لعمر** بن الخطاب
+> قَالَ : قَالَ رَسُولُ اللَّهِ ﷺ : إِنَّ **اللَّهَ تَجَاوَزَ** لأُمَّتِي عَمَّا **وَسْوَسَتْ بِهِ أَنْفُسُهَا ، مَا لَمْ** تَعْمَلْ بِهِ **أَوْ** تُكَلِّمُ بِهِ
 
-6 students; his source: ʿAbd al-Malik b. Maysara; expected closeness 0.85 (0.59 to 1.00). Lost readings: for إن: وإن (4 of 6); for أهل: في (3 of 6); for بينا: بينما (3 of 6); for من: لمن (2 of 6); for رأى: رآه (2 of 6).
+Told by al-Qāsim b. Maʿn, in The Middle Lexicon of al-Ṭabarānī, no. 3773.
+
+*The words most students share, in order:* إن الله تجاوز لأمتي عما وسوست حدثت به أنفسها ما لم تعمل به أو تكلم به
+
+6 students; his source: Qatāda; expected closeness of the shared words 0.85 (0.59 to 1.00). Lost readings: for عما: ما (4 of 6); for تكلم: تعمل (4 of 6); for لأمتي: أمتي (3 of 6); for تعمل: تكلم (3 of 6); for تكلم: تتكلم (3 of 6).
+
+**9. With one of you is Jibrīl and with the other Mīkāʾīl, and Isrāfīl is a great angel who attends the fighting and is in the line** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/3548/7805600/))
+
+> قَالَ : قَالَ لِيَ النَّبِيُّ ﷺ ، وَلأَبِي **بَكْرٍ** يَوْمَ بَدْرٍ : مَعَ أَحَدِكُمَا **جِبْرِيلُ** ، وَمَعَ الآخَرِ **مِيكَائِيلُ ، وَإِسْرَافِيلُ مَلَكٌ عَظِيمٌ** يَشْهَدُ الْقِتَالَ ، وَيَكُونُ **فِي الصَّفِّ**
+
+Told by Abū Aḥmad al-Zubayrī, in The Benefits of Tammām al-Rāzī, no. 959.
+
+*The words most students share, in order:* لي ولأبي بكر مع أحدكما جبريل ومع الآخر ميكائيل وإسرافيل ملك عظيم يشهد القتال أو في الصف
+
+6 students; his source: Muḥammad al-Thaqafī, as 5 of them say; expected closeness of the shared words 0.72 (0.43 to 0.90). Lost readings: for مع: يمين (2 of 6); for أحدكما: معك (2 of 6); for الآخر: والآخر (2 of 6).
+
+**10. I will raid Quraysh. Then he was silent, then said: If Allah wills** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/2793/1918300/))
+
+> قَالَ : قَالَ رَسُولُ اللَّهِ ﷺ : **وَاللَّهِ لأَغْزُوَنَّ قُرَيْشًا** ، وَاللَّهِ لأَغْزُوَنَّ قُرَيْشًا ، **ثُمَّ** سَكَتَ سَاعَةً ، ثُمَّ **قَالَ : إِنْ شَاءَ اللَّهُ**
+
+Told by al-Ḥasan b. Qutayba, in The Lexicon of Ibn al-Aʿrābī, no. 1432.
+
+*The words most students share, in order:* والله لأغزون قريشا والله لأغزون قريشا والله لأغزون قريشا ثم سكت ساعة ثم قال إن شاء الله
+
+6 students; his source: Simāk b. Ḥarb; expected closeness of the shared words 0.72 (0.43 to 0.90). Lost readings: for قريشا: ثلاثا (3 of 6).
+
+**11. While I was in Paradise, I saw a house and asked about it; it was said: For ʿUmar** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/402/1144600/))
+
+> قَالَ : إِنَّ **عُمَرَ** فِي **الْجَنَّةِ ، وَإِنَّ رَسُولَ اللَّهِ** ﷺ مَا رَآهُ **فِي** نَوْمِهِ وَفِي يَقَظَتِهِ **فَهُوَ** حَقٌّ ، إِنَّ رَسُولَ اللَّهِ ﷺ , قَالَ : بَيْنَمَا أَنَا فِي **الْجَنَّةِ** ، إِذْ رَأَيْتُ فِيهَا **دَارًا** ، فَقُلْتُ : لِمَنْ هَذِهِ الدَّارُ ؟ فَقِيلَ : **لِعُمَرَ** بْنِ الْخَطَّابِ
+
+Told by Abū Usāma and ʿAbda b. Sulaymān al-Kilābī, in The Sunna by Ibn Abī ʿĀṣim, no. 1059.
+
+*The words most students share, in order:* عمر من أهل الجنة إن رسول الله ما رأى في نومه وفي يقظته فهو حق قال بينا أنا في الجنة إذ رأيت فيها دارا فقلت لمن هذه فقيل لعمر بن الخطاب
+
+6 students; his source: ʿAbd al-Malik b. Maysara; expected closeness of the shared words 0.85 (0.59 to 1.00). Lost readings: for إن: وإن (4 of 6); for أهل: في (3 of 6); for بينا: بينما (3 of 6); for من: لمن (2 of 6); for رأى: رآه (2 of 6).
+
+**12. Pray two rakʿas—he owed me a debt, so he paid me and gave me more** ([all its chains](https://haseeb-crescent.github.io/itibar/reports/2023/42700/))
+
+> قَالَ : دَخَلْتُ عَلَى **النَّبِيِّ** ﷺ فِي الْمَسْجِدِ ضُحًى . فَقَالَ لِي : قُمْ فَصَلِّ وَكَانَ لِي عَلَيْهِ دَيْنٌ ، فَقَضَانِي وَزَادَنِي
+
+Told by Thābit b. Muḥammad, Khallād b. Yaḥyā and ʿUbayd Allāh b. Mūsā, in The Dictations of Ibn Bishrān, no. 889.
+
+*The words most students share, in order:* كان لي على النبي وهو في المسجد ضحى فقال وكان لي عليه دين فقضاني وزادني
+
+6 students; his source: Muḥārib b. Dithār; expected closeness of the shared words 0.72 (0.43 to 0.90). Lost readings: for لي: دخلت (2 of 6); for على: أتيت (2 of 6).
 
 ## The rest
 
-All 160 texts are in [the data](../data/texts.parquet), under teacher 7433: each word with the students who carry it, the readings that lost, the source each student names, and the expected range. To print them:
+All 160 sayings are in [the data](../data/texts.parquet), under teacher 7433: the closest real version with its student and book, the words most students share and who carries each, the readings that lost, the source each student names, and the expected range. To print them:
 
 ```bash
 uv run python -m itibar.lost_teachers show 7433

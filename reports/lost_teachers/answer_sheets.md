@@ -2,7 +2,7 @@
 
 Pages, booklets and collections that our data has never held, each with its edition. [The report](../lost_teachers.md) says what they show. The transcriptions are in [labels/lost_teachers/sheets](../../labels/lost_teachers/sheets), and one row for each report is in [data/sheets.csv](data/sheets.csv).
 
-*Hidden* are the men the sheet came by after the teacher. Every version of ours that passes through one of them was taken out before the sheet was marked. For the papyri each report stands beside the text rebuilt without them. […] is a hole in the papyrus.
+*Hidden* are the men the sheet came by after the teacher. Every version of ours that passes through one of them was taken out before the sheet was marked. For the papyri, each report is followed by the real version closest to the other students' versions, with the words that all of them have in bold, and then by the words most of them share, in order. The second text is the one that was scored. […] is a hole in the papyrus.
 
 ## Papyri
 
@@ -12,11 +12,15 @@ Pages, booklets and collections that our data has never held, each with its edit
 
 Written down by 210 AH. Hidden: Suwayd b. ʿAbd al-ʿAzīz. Transcribed: 1. Long enough to be marked: 1. Found in later books from the same teacher: 1.
 
-**1** (p. 324; Yaḥyā b. Saʿīd al-Anṣārī; reaches a companion) · 1 other student, likeness 0.69, printed range 0.27 to 0.92 · the last words restored by Sijpesteijn
+**1** (p. 324; Yaḥyā b. Saʿīd al-Anṣārī; reaches a companion) · 1 other student, likeness of the shared words 0.69, printed range 0.27 to 0.92 · the last words restored by Sijpesteijn
 
 > ان عمر بن الخطاب صلى المغرب ولم يقرى فيها فلما انصرف قال له الناس انك لم تقرى قال فكيف كان الركوع والسجود قالوا حسنا قال فلا باس اذا
 
-> *rebuilt:* صلي المغرب فلم يقرا فيها فلما انصرف قيل له ما قرات قال فكيف كان الركوع والسجود قالوا حسنا قال فلا باس اذا
+> *Told by Mālik, in The Mother Book by al-Shāfiʿī, no. 1989:* **صَلَّى بِالنَّاسِ الْمَغْرِبَ فَلَمْ يَقْرَأْ فِيهَا , فَلَمَّا انْصَرَفَ قِيلَ لَهُ : مَا قَرَأَتْ , قَالَ : فَكَيْفَ كَانَ الرُّكُوعُ وَالسُّجُودُ ؟ قالوا : حَسَنًا , قَالَ : فَلَا بَأْسَ**
+
+Likeness of this version to the papyrus: 0.65.
+
+> *The words most students share:* صلي المغرب فلم يقرا فيها فلما انصرف قيل له ما قرات قال فكيف كان الركوع والسجود قالوا حسنا قال فلا باس اذا
 
 ### Vienna A.P. 4741: ʿIkrima through Dāwūd b. al-Ḥuṣayn
 
@@ -82,11 +86,15 @@ Left out: no. 3, rest (mostly “it has reached us” without a teacher; no. 11 
 
 > لما امر رسول الله اصحابه ان يحلوا قيل له ما منعك ان تحل قال اني لبدت راسي وقلدت هديي قالت فلم يحل الا يحل الحج
 
-**4.13** (p. 147; ʿAbd Allāh b. Dīnār; reaches a companion) · 1 other student, likeness 0.73, printed range 0.21 to 0.91 · OI 17623
+**4.13** (p. 147; ʿAbd Allāh b. Dīnār; reaches a companion) · 1 other student, likeness of the shared words 0.73, printed range 0.21 to 0.91 · OI 17623
 
 > اذا رميت الجمرة يوم النحر بعد ان كان عليك تمتع فقد حل لك كل شي حرمه عليك الا النساء والطيب حتى تطوف البيت
 
-> *rebuilt:* اذا رميت الجمره يوم النحر وفرغت وحلقت وذبحت ان كان لك ذبح فقد حل لك كل شيء حرمه عليك الحج الا النساء والطيب حتي تطوف بالبيت
+> *Told by the compiler himself, in The Hadiths of Ismāʿīl b. Jaʿfar, no. 36:* **إِذَا رَمَيْتَ الْجَمْرَةَ يَوْمَ النَّحْرِ ، وَفَرَغْتَ وَحَلَقْتَ وَذَبَحْتَ ، إِنْ كَانَ لَكَ ذَبْحٌ ، فَقَدْ حَلَّ لَكَ كُلُّ شَيْءٍ حَرَّمَهُ عَلَيْكَ الْحَجُّ ، إِلا النِّسَاءَ ، وَالطِّيبَ حَتَّى تَطُوفَ بِالْبَيْتِ**
+
+Likeness of this version to the papyrus: 0.73.
+
+> *The words most students share:* اذا رميت الجمره يوم النحر وفرغت وحلقت وذبحت ان كان لك ذبح فقد حل لك كل شيء حرمه عليك الحج الا النساء والطيب حتي تطوف بالبيت
 
 **4.14** (p. 147; Ḥumayd al-Ṭawīl; reaches a companion) · not found from him · OI 17623; “Ḥumayd”, taken by Abbott for al-Ṭawīl
 
@@ -96,41 +104,65 @@ Left out: no. 3, rest (mostly “it has reached us” without a teacher; no. 11 
 
 > اذا رما الجمرة فقد حل له كل شي الا النساء حتى يطوف بالبيت
 
-**5.3** (p. 158; al-Aʿmash; reaches the Prophet, whole) · 18 other students, likeness 0.91, printed range 0.55 to 1.00 · OI 17626
+**5.3** (p. 158; al-Aʿmash; reaches the Prophet, whole) · 18 other students, likeness of the shared words 0.91, printed range 0.55 to 1.00 · OI 17626
 
 > لا تجزى صلاة لا يقيم الرجل فيها صلبه في الركوع والسجود
 
-> *rebuilt:* لا تجزء صلاه لا يقيم الرجل فيها صلبه في الركوع والسجود
+> *Told by Shuʿba, in The Musnad of al-Sarrāj, no. 726:* عَنِ النَّبِيِّ ﷺ أَنَّهُ قَالَ : **لا** تُجْزِئُ **صَلاةٌ لا يُقِيمُ** فِيهَا الرَّجُلُ صُلْبَهُ فِي الرُّكُوعِ **وَالسُّجُودِ**
 
-**5.4** (p. 158; Ḥammād b. Salama; reaches the Prophet, whole) · 5 other students, likeness 0.67, printed range 0.42 to 0.89 · OI 17626; Thābit and Ḥumayd together; the man who had it from Ḥammād is lost
+Likeness of this version to the papyrus: 0.91.
+
+> *The words most students share:* لا تجزء صلاه لا يقيم الرجل فيها صلبه في الركوع والسجود
+
+**5.4** (p. 158; Ḥammād b. Salama; reaches the Prophet, whole) · 5 other students, likeness of the shared words 0.67, printed range 0.42 to 0.89 · OI 17626; Thābit and Ḥumayd together; the man who had it from Ḥammād is lost
 
 > صليت خلف رجل اوجز في صلاة من رسول الله في قيام وكانت صلاة رسول الله متقاربة وصلاة ابي بكر متقاربة فلما كان زمان عمر بن الخطاب مد في الركعتين من صلاة الصبح وكان رسول الله اذا قال سمع الله لمن حمده قام حتا نقول قد اوهم ثم يسجد واذا رفع راسه من السجود قعد حتا نقول قد اوهم ثم يسجد
 
-> *rebuilt:* ما صليت خلف احد اوجز صلاه من رسول الله في تمام وكانت صلاه ابي بكر متقاربه فلما كان عمر مد في الفجر وكان رسول الله اذا قال سمع الله لمن حمده قام حتي نقول قد اوهم بين السجدتين حتي نقول قد اوهم
+> *Told by ʿAffān, in The Musnad of Aḥmad b. Ḥanbal, no. 13316:* أَنَّهُ قَالَ : **مَا صَلَّيْتُ خَلْفَ** رَجُلٍ أَوْجَزَ **صَلَاةً مِنْ** رَسُولِ اللَّهِ ﷺ مُتَقَارِبَةً ، وَكَانَتْ صَلَاةُ أَبِي بَكْرٍ مُتَقَارِبَةً ، فَلَمَّا كَانَ عُمَرُ مَدَّ فِي صَلَاةِ الْفَجْرِ ، قَالَ : فَكَانَ رَسُولُ اللَّهِ ﷺ إِذَا قَالَ : سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ ، قَامَ حَتَّى نَقُولَ : قَدْ أَوْهَمَ ، وَكَانَ يَقْعُدُ بَيْنَ السَّجْدَتَيْنِ ، حَتَّى نَقُولَ : قَدْ أَوْهَمَ
 
-**9.9** (p. 209; Ḥammād b. Salama; reaches the Prophet, whole) · 8 other students, likeness 0.59, printed range 0.43 to 0.90 · OI 17630; the man who had it from Ḥammād is lost
+Likeness of this version to the papyrus: 0.69. This telling is much longer than most: 45 words, where the middle one of the others has 30.
+
+> *The words most students share:* ما صليت خلف احد اوجز صلاه من رسول الله في تمام وكانت صلاه ابي بكر متقاربه فلما كان عمر مد في الفجر وكان رسول الله اذا قال سمع الله لمن حمده قام حتي نقول قد اوهم بين السجدتين حتي نقول قد اوهم
+
+**9.9** (p. 209; Ḥammād b. Salama; reaches the Prophet, whole) · 8 other students, likeness of the shared words 0.59, printed range 0.43 to 0.90 · OI 17630; the man who had it from Ḥammād is lost
 
 > رايت النبي فيما يرا النائم نصف النهار وبيده قارورة فيها دم فقلت بابي انت يا رسول الله مالي اراك اشعث اغبر وما هذه القارورة التي في يدك قال اني لم ازل منذ الليلة التقط دم الحسين واصحابه قال فنظروا فوجدوا قتل في تلك الليلة
 
-> *rebuilt:* رايت النبي فيما يري الناءم بنصف النهار اشعث اغبر بيده قاروره فيها دم فقلت بابي وامي يا رسول الله ما هذا قال هذا دم الحسين واصحابه لم ازل التقطه منذ اليوم فاحصي ذلك اليوم قتل في ذلك اليوم
+> *Told by ʿAffān, in The Musnad of Aḥmad b. Ḥanbal, no. 2455:* **رَأَيْتُ** النَّبِيَّ ﷺ فِيمَا يَرَى النَّائِمُ بِنِصْفِ النَّهَارِ ، وَهُوَ قَائِمٌ ، **أَشْعَثَ أَغْبَرَ** ، بِيَدِهِ قَارُورَةٌ فِيهَا دَمٌ ، **فَقُلْتُ** : بِأَبِي أَنْتَ وَأُمِّي يَا رَسُولَ اللَّهِ ، **مَا هَذَا** ؟ قَالَ : هَذَا **دَمُ الْحُسَيْنِ** وَأَصْحَابِهِ ، لَمْ أَزَلْ أَلْتَقِطُهُ مُنْذُ **الْيَوْمِ** , فَأَحْصَيْنَا ذَلِكَ الْيَوْمَ ، فَوَجَدُوهُ قُتِلَ فِي ذَلِكَ الْيَوْمِ
 
-**12.1** (p. 246–247; Ḥumayd al-Ṭawīl; reaches the Prophet, whole) · 3 other students, likeness 0.71, printed range 0.38 to 0.89 · OI 17625; line beginnings restored by Abbott; his first line, mostly restored, is left out
+Likeness of this version to the papyrus: 0.58.
+
+> *The words most students share:* رايت النبي فيما يري الناءم بنصف النهار اشعث اغبر بيده قاروره فيها دم فقلت بابي وامي يا رسول الله ما هذا قال هذا دم الحسين واصحابه لم ازل التقطه منذ اليوم فاحصي ذلك اليوم قتل في ذلك اليوم
+
+**12.1** (p. 246–247; Ḥumayd al-Ṭawīl; reaches the Prophet, whole) · 3 other students, likeness of the shared words 0.71, printed range 0.38 to 0.89 · OI 17625; line beginnings restored by Abbott; his first line, mostly restored, is left out
 
 > اعيدوا تمركم في وعائه واعيدوا سمنكم في سقائه ثم قام فصلى صلاة غير مكتوبة وصلينا معه فدعا لام سليم ولاهل بيتها فقالت ام سليم يا رسول الله ان لي حويصة قال ما هي قالت خادمك انس فما ترك خير لاخرة ولا دنيا وقال اللهم ارزقه مالا وولدا وبارك فيه فاني لمن اكثر الانصار مالا وولدا ثم قال واخبرتني ابنتي امينة انه قد دفن من صلبي الى مقدم الحجاج البصرة بضع وعشرين وماية
 
-> *rebuilt:* دخل رسول الله علي ام سليم فاتته بتمر وسمن فقال اعيدوا سمنكم في وتمركم في فاني صاءم ثم قام ناحيه البيت فصلي صلاه غير مكتوبه وصلينا معه ثم دعا لام سليم بيتها فقالت ام سليم يا رسول الله ان لي خويصه قال ما هي قالت خادمك انس قال فما ترك خير اخره ولا دنيا الا دعا لي بخير الدنيا به وقال اللهم ارزقه مالا وولدا وبارك له فيه قال فاني من اكثر الانصار ولدا قال انس واخبرتني ابنتي امينه انه دفن من صلبي الي مقدم الحجاج البصره عشرين ومءه
+> *Told by Ibn Abī ʿAdī, in The History of Damascus by Ibn ʿAsākir, no. 7409:* قَالَ : دَخَلَ رَسُولُ اللَّهِ ﷺ **عَلَى أُمِّ سُلَيْمٍ** ، فَأَتَتْهُ بِتَمْرٍ وَسَمْنٍ ، فَكَانَ صَائِمًا ، **فَقَالَ : أَعِيدُوا** تَمْرَكُمْ **فِي** وِعَائِهِ ، وَسَمْنَكُمْ **فِي** سِقَائِهِ ، **ثُمَّ قَامَ** إِلَى نَاحِيَةِ الْبَيْتِ فَصَلَّى رَكْعَتَيْنِ وَصَلَّيْنَا مَعَهُ ، ثُمَّ دَعَا **لأُمِّ سُلَيْمٍ** وَلأَهْلِهَا بِخَيْرٍ ، **فَقَالَتْ أُمُّ سُلَيْمٍ : يَا رَسُولَ اللَّهِ ، إِنَّ لِي خُوَيْصَةً ، قَالَ : مَا هِيَ ؟ قَالَتْ** : خَادِمُكَ **أَنَسٌ ، قَالَ** : فَمَا تَرَكَ خَيْرَ آخِرَةٍ وَلا دُنْيَا إِلا دَعَا لِي بِهِ ، وَقَالَ : **اللَّهُمَّ ارْزُقْهُ مَالا وَوَلَدًا وَبَارِكْ لَهُ** فِيهِ ، **قَالَ** : فَمَا مِنَ الأَنْصَارِ إِنْسَانٌ أَكْثَرُ مَالا مِنِّي ، وَذَكَرَ أَنَّهُ لا يَمْلُكُ ذَهَبًا وَلا فِضَّةً غَيْرَ خَاتَمِهِ ، **قَالَ** : وَذَكَرَ أَنَّ ابْنَتَهُ الْكُبْرَى أَمِينَةَ أَخْبَرَتْهُ ، **أَنَّه دَفَنَ مِنْ** صُلْبِهِ إِلَى مَقْدَمِ الْحَجَّاجِ نَيِّفًا عَلَى عِشْرِينَ **وَمِائَةٍ**
 
-**12.2** (p. 247; al-Aʿmash; reaches the Prophet, whole) · 4 other students, likeness 0.55, printed range 0.27 to 0.79 · OI 17625
+Likeness of this version to the papyrus: 0.59.
+
+> *The words most students share:* دخل رسول الله علي ام سليم فاتته بتمر وسمن فقال اعيدوا سمنكم في وتمركم في فاني صاءم ثم قام ناحيه البيت فصلي صلاه غير مكتوبه وصلينا معه ثم دعا لام سليم بيتها فقالت ام سليم يا رسول الله ان لي خويصه قال ما هي قالت خادمك انس قال فما ترك خير اخره ولا دنيا الا دعا لي بخير الدنيا به وقال اللهم ارزقه مالا وولدا وبارك له فيه قال فاني من اكثر الانصار ولدا قال انس واخبرتني ابنتي امينه انه دفن من صلبي الي مقدم الحجاج البصره عشرين ومءه
+
+**12.2** (p. 247; al-Aʿmash; reaches the Prophet, whole) · 4 other students, likeness of the shared words 0.55, printed range 0.27 to 0.79 · OI 17625
 
 > انه ياتيني كتب لا احب ان يقراها احد اتحسن السريانية قلت لا قال فتعلمها قال فتعلمتها في سبعة عشر يوما
 
-> *rebuilt:* لي النبي انه تاتيني كتب لا احب ان يقراها كل احد فهل تستطيع ان تعلم كتاب السريانيه قلت نعم قال فتعلمتها في سبع عشره يوما
+> *Told by Yaḥyā b. ʿĪsā al-Ramlī, in The Codices by Ibn Abī Dāwūd, no. 2:* قَالَ : قَالَ رَسُولُ اللَّهِ ﷺ : إِنَّهَا تَأْتِينِي كُتُبٌ ، لا أُحِبُّ **أَنْ** يَقْرَأَهَا كُلُّ أَحَدٍ ، هَلْ تَسْتَطِيعَ أَنْ تَعَلَّمَ كِتَابَ الْعِبْرَانِيَّةِ ؟ أَوْ قَالَ : **السُّرْيَانِيَّةِ** ؟ فَقُلْتُ : نَعَمْ ، **فَتَعَلَّمْتُهَا فِي** سَبْعَةَ عَشَرَ يومًا
 
-**12.3** (p. 247; Ḥammād b. Salama; reaches a companion) · 3 other students, likeness 0.62, printed range 0.50 to 1.00 · OI 17625; the man between Ḥammād and Ibn ʿAbbās is not named
+Likeness of this version to the papyrus: 0.57.
+
+> *The words most students share:* لي النبي انه تاتيني كتب لا احب ان يقراها كل احد فهل تستطيع ان تعلم كتاب السريانيه قلت نعم قال فتعلمتها في سبع عشره يوما
+
+**12.3** (p. 247; Ḥammād b. Salama; reaches a companion) · 3 other students, likeness of the shared words 0.62, printed range 0.50 to 1.00 · OI 17625; the man between Ḥammād and Ibn ʿAbbās is not named
 
 > لما مات زيد بن ثابت جلسنا الى ابن عباس في ضل قصره وزيد بن ثابت قد دلى في قبره فقال هكذا يذهب العلم دفن اليوم علم كثير
 
-> *rebuilt:* لما بن ثابت جلسنا مع ابن عباس في ظل فقال هكذا ذهاب العلم لقد دفن اليوم علم كثير
+> *Told by al-Ḥajjāj b. al-Minhāl, in The Supplement to the Ṣaḥīḥayn, no. 5797:* لَمَّا مَاتَ زَيْدُ بْنُ ثَابِتٍ **جَلَسْنَا** مَعَ **ابْنِ عَبَّاسٍ فِي ظِلِّ** قَصْرٍ ، **فَقَالَ** : هَكَذَا ذَهَابُ الْعِلْمِ **لَقَدْ دُفِنَ الْيَوْمَ عَلْمٌ كَثِيرٌ**
+
+Likeness of this version to the papyrus: 0.67.
+
+> *The words most students share:* لما بن ثابت جلسنا مع ابن عباس في ظل فقال هكذا ذهاب العلم لقد دفن اليوم علم كثير
 
 **12.5** (p. 247; Yaḥyā b. Abī Kathīr; reaches the Prophet, broken) · not found from him · OI 17625; “it has reached us”
 
@@ -140,11 +172,15 @@ Left out: no. 3, rest (mostly “it has reached us” without a teacher; no. 11 
 
 > ان اليهود استخاروا ابا لبابة في ان ينزلوا عن حكم رسول الله فقال لهم افعلوا وقد قال مرة اخرى نعم قال واشار بيده الى حلقه انه الذبح قال ابو لبابة انا والله الذي خنت الله ورسوله قال فانطلق فاوثق نفسه بسارية من سوارى المسجد فقال رسول الله لامراة من اهله عجب او عجيب ثلثة على ابي لبابة
 
-**12.7** (p. 248; Ḥumayd al-Ṭawīl; reaches the Prophet, whole) · 6 other students, likeness 0.76, printed range 0.27 to 0.80 · OI 17625
+**12.7** (p. 248; Ḥumayd al-Ṭawīl; reaches the Prophet, whole) · 6 other students, likeness of the shared words 0.76, printed range 0.27 to 0.80 · OI 17625
 
 > ان الربيع عمته كسرت ثنية جارية فطلبوا اليها لتعفوا فابوا والارش فابوا فاتوا رسول الله فابوا الا القصاص فامر رسول الله بالقصاص فقال انس بن النضر يا رسول الله اتكسر ثنية الربيع لا والذي بعثك بالحق لا تكسر ثنيتها فقال رسول الله يا انس كتاب الله القصاص فبره القوم فعفوا فقال ان من عباد الله من لو اقسم على الله لابره
 
-> *rebuilt:* ابنه الربيع انس كسرت ثنيه جاريه فطلبوا العفو فابوا فاتوا النبي الله بالقصاص قال انس بن النضر يا رسول الله تكسر ثنيه لا فقال رسول يا انس كتاب الله القصاص فقال والذي بعثك بالحق لا تكسر ثنيه فلانه قال فرضي القوم فقال رسول ان من عباد الله من لو اقسم علي الله لابره
+> *Told by Muḥammad b. ʿAbd Allāh al-Anṣārī, in The Greater Sunan of al-Bayhaqī, no. 14602:* أَنَّ الرُّبَيِّعَ بِنْتَ النَّضْرِ كَسَرَتْ ثَنِيَّةَ جَارِيَةٍ ، فَعَرَضُوا عَلَيْهِمُ الأَرْشَ فَأَبَوْا ، وَعَرَضُوا عَلَيْهِمُ الْعَفْوَ فَأَبَوْا ، فَأَتَوَا النَّبِيَّ ﷺ ، فَأَمَرَ بِالْقِصَاصِ ، فَجَاءَ أَخُوهَا أَنَسُ بْنُ النَّضْرِ ، فَقَالَ : يَا رَسُولَ اللَّهِ ، أَتَكْسِرُ ثَنِيَّةَ الرُّبَيِّعِ ؟ لا وَالَّذِي بَعَثَكَ بِالْحَقِّ لا تُكْسَرُ ثَنِيَّتُهَا ، فَقَالَ النَّبِيُّ ﷺ : يَا أَنَسُ ، كِتَابُ اللَّهِ الْقِصَاصُ . قَالَ : فَرَضِيَ الْقَوْمُ فَعَفَوْا ، فَقَالَ رَسُولُ اللَّهِ ﷺ : إِنَّ مِنْ عِبَادِ اللَّهِ مَنْ لَوْ أَقْسَمَ عَلَى اللَّهِ لأَبَرَّهُ
+
+Likeness of this version to the papyrus: 0.78.
+
+> *The words most students share:* ابنه الربيع انس كسرت ثنيه جاريه فطلبوا العفو فابوا فاتوا النبي الله بالقصاص قال انس بن النضر يا رسول الله تكسر ثنيه لا فقال رسول يا انس كتاب الله القصاص فقال والذي بعثك بالحق لا تكسر ثنيه فلانه قال فرضي القوم فقال رسول ان من عباد الله من لو اقسم علي الله لابره
 
 ### Chicago OI 17627: al-Zuhrī through ʿUqayl b. Khālid and al-Layth
 
@@ -156,21 +192,29 @@ The papyrus is dated by its hand to the late 2nd or early 3rd century AH. ʿUqay
 
 Left out: no. 1 (the top is lost; what is left is a remark on what counts as a sound report); no. 9 (“the like of this report”, without a text of its own).
 
-**2** (p. 166; al-Zuhrī; reaches the Prophet, whole) · 2 other students, likeness 0.74, printed range 0.27 to 0.82 · the last two words are restored by Abbott
+**2** (p. 166; al-Zuhrī; reaches the Prophet, whole) · 2 other students, likeness of the shared words 0.74, printed range 0.27 to 0.82 · the last two words are restored by Abbott
 
 > من احب ان يبسط له في رزقه وينسأ له في اثره فليصل رحمه
 
-> *rebuilt:* من سره ان يوسع الله عليه في رزقه وينسا له في اثره فليصل رحمه
+> *Told by Yūnus b. Yazīd, in The Lexicon of Ibn al-Aʿrābī, no. 1821:* قَالَ : قَالَ رَسُولُ اللَّهِ ﷺ : **مَنْ** سَرَّهُ **أَنْ يُوَسَّعَ** لَهُ **فِي رِزْقِهِ ، وَيُنْسَأَ فِي أَثَرِهِ فَلْيَصِلْ رَحِمَهُ**
+
+Likeness of this version to the papyrus: 0.80.
+
+> *The words most students share:* من سره ان يوسع الله عليه في رزقه وينسا له في اثره فليصل رحمه
 
 **3** (p. 166; al-Zuhrī; reaches the Prophet, broken) · not found from him · “it has reached us”; the opening as Akgün reads it, where Abbott guessed differently
 
 > اذا اخصبت الارض فانزلوا عن ظهركم فاعطوه حقه من الكلا واذا اجدبت الارض فامضوا عليها بنقيها وعليكم بالدلجة فان الارض تطوى بالليل
 
-**4** (p. 166; al-Zuhrī; reaches the Prophet, whole) · 1 other student, likeness 0.76, printed range 0.21 to 0.91 · as Akgün reads it; Abbott could not make out the middle
+**4** (p. 166; al-Zuhrī; reaches the Prophet, whole) · 1 other student, likeness of the shared words 0.76, printed range 0.21 to 0.91 · as Akgün reads it; Abbott could not make out the middle
 
 > كان اذا اخذ مضجعه نفث في يديه وقرا فيهما بالمعوذات ثم مسح بهما جسده
 
-> *rebuilt:* كان رسول الله اذا اخذ مضجعه نفث في يديه يقرا فيهما بالمعوذات ويمسح بهما جسده
+> *Told by Abū Bakr al-Hudhalī, in Supplication by al-Ṭabarānī, no. 249:* قَالَتْ : **كَانَ رَسُولُ اللَّهِ** ﷺ **إِذَا أَخَذَ مَضْجَعَهُ نَفَثَ فِي يَدَيْهِ يَقْرَأُ فِيهِمَا بِالْمُعَوِّذَاتِ ، وَيَمْسَحُ بِهِمَا جَسَدَهُ**
+
+Likeness of this version to the papyrus: 0.76.
+
+> *The words most students share:* كان رسول الله اذا اخذ مضجعه نفث في يديه يقرا فيهما بالمعوذات ويمسح بهما جسده
 
 **5** (p. 166; al-Zuhrī; reaches the Prophet, broken) · not found from him, but others have it · “it has reached us”; ʿUqayl was unsure and had it written down for him
 
@@ -184,11 +228,15 @@ Left out: no. 1 (the top is lost; what is left is a remark on what counts as a s
 
 > كان اسمح الناس وكان اسمح ما يكون في رمضان
 
-**8** (p. 167; al-Zuhrī; reaches the Prophet, broken) · 6 other students, likeness 0.73, printed range 0.48 to 1.00 · the last line as Akgün reads it
+**8** (p. 167; al-Zuhrī; reaches the Prophet, broken) · 6 other students, likeness of the shared words 0.73, printed range 0.48 to 1.00 · the last line as Akgün reads it
 
 > خلق الله النسمة قال ملك الارحام معرضا يا رب اذكر ام انثى فيقضي اليه امره فيقول يا رب اشقي ام سعيد فيقضي اليه امره فيكتب بين عينيه ما هو لاق حتى النكبة ينكبها
 
-> *rebuilt:* اذا اراد الله ان يخلق النسمه قال ملك الارحام اي رب اذكر ام انثي فيقضي الله امره ثم يقول اي رب اشقي ام سعيد فيقضي الله اليه امره ثم يكتب بين عينيه ما هو لاق حتي النكبه ينكبها
+> *Told by Yūnus b. Yazīd, in The Musnad of Abū Yaʿlā al-Mawṣilī, no. 5725:* قَالَ : قَالَ رَسُولُ اللَّهِ ﷺ : إِذَا أَرَادَ اللَّهُ أَنْ يَخْلُقَ نَسَمَةً ، قَالَ **مَلَكُ الأَرْحَامِ** مُعْرِضًا : **أَيْ رَبِّ ، أَذَكَرٌ أَمْ أُنْثَى** ؟ فَيَقُولُ ، **فَيَقْضِي اللَّهُ أَمْرَهُ** ، ثُمَّ يَقُولُ : أَيْ رَبِّ ، **أَشَقِيٌّ أَمْ سَعِيدٌ** ؟ فَيَقْضِي **اللَّهُ أَمْرَهُ** ، ثُمَّ يَكْتُبُ بَيْنَ عَيْنَيْهِ مَا هُوَ لاقٍ حَتَّى النَّكْبَةَ يُنْكَبُهَا
+
+Likeness of this version to the papyrus: 0.72.
+
+> *The words most students share:* اذا اراد الله ان يخلق النسمه قال ملك الارحام اي رب اذكر ام انثي فيقضي الله امره ثم يقول اي رب اشقي ام سعيد فيقضي الله اليه امره ثم يكتب بين عينيه ما هو لاق حتي النكبه ينكبها
 
 **10** (p. 167; al-Zuhrī; reaches the Prophet, whole) · not found from him, though a near match read by eye is the same report · two short phrases restored by Abbott
 
@@ -202,11 +250,15 @@ Left out: no. 1 (the top is lost; what is left is a remark on what counts as a s
 
 > قد كان رجال من [...] يلقنوا موتاهم حتى اذا اعياهم زعزعوه ولقنوه اياها حتى يموت
 
-**14** (p. 167; al-Zuhrī; reaches the Prophet, broken) · 4 other students, likeness 0.68, printed range 0.30 to 0.85 · “it has reached us”
+**14** (p. 167; al-Zuhrī; reaches the Prophet, broken) · 4 other students, likeness of the shared words 0.68, printed range 0.30 to 0.85 · “it has reached us”
 
 > ان رسول الله قد اخذ الجزية من مجوس هجر فاخذ عمر بن الخطاب من مجوس السواد الجزية واخذ عثمان بن عفان من البربر الجزية
 
-> *rebuilt:* رسول الله اخذ الجزيه من مجوس هجر وان عمر من مجوس عثمان اخذها من البربر
+> *Told by Mālik, in The Great Lexicon of al-Ṭabarānī, no. 6520:* أَنّ **رَسُولَ اللَّهِ** ﷺ **أَخَذَ الْجِزْيَةَ مِنْ مَجُوسِ هَجَرَ** ، وَأَنَّ عُمَرَ بْنَ الْخَطَّابِ أَخَذَ مِنْ مَجُوسِ فَارِسَ ، وَأَخَذَهَا عُثْمَانُ رَضِيَ اللَّهُ تَعَالَى عَنْهُ مِنْ بَرْبَرَ
+
+Likeness of this version to the papyrus: 0.67.
+
+> *The words most students share:* رسول الله اخذ الجزيه من مجوس هجر وان عمر من مجوس عثمان اخذها من البربر
 
 **15** (p. 167; al-Zuhrī; reaches the Prophet, whole) · not found from him · the names behind al-Zuhrī are torn: “ʿAbd Allāh b. … Zayd b. …”; Abbott and Akgün fill the gap differently
 
@@ -230,21 +282,29 @@ Half of the page is law in Yaḥyā’s own name or in the name of men before hi
 
 Left out: no. 9, 10, 19 (rulings of Yaḥyā himself, too torn to read); no. 20, 21 (lost).
 
-**1** (p. 185; Yaḥyā b. Saʿīd al-Anṣārī; reaches the Prophet, whole) · 6 other students, likeness 0.84, printed range 0.43 to 0.90 · the opening is restored by Abbott from al-Nasāʾī and al-Tirmidhī, so its first line proves nothing
+**1** (p. 185; Yaḥyā b. Saʿīd al-Anṣārī; reaches the Prophet, whole) · 6 other students, likeness of the shared words 0.84, printed range 0.43 to 0.90 · the opening is restored by Abbott from al-Nasāʾī and al-Tirmidhī, so its first line proves nothing
 
 > كنت نائمة الى جنب رسول الله ليلة ففقدته فلمسته فوقعت يدي على قدميه وهو ساجد نحو القبلة وهو يقول اعوذ برضاك من سخطك واعوذ بمعافاتك من عقوبتك واعوذ بك منك لا احصي ثناء عليك انت كما اثنيت على نفسك
 
-> *rebuilt:* فقدت النبي الي رسول الله من ذات ليله بيدي فوقعت يدي علي قدميه وهو ساجد وهو يقول اعوذ برضاك من سخطك واعوذ بمعافاتك من عقوبتك واعوذ بك منك لا احصي ثناء عليك انت كما اثنيت علي نفسك
+> *Told by Jarīr b. ʿAbd al-Ḥamīd, in [al-Nasāʾī 1130](https://sunnah.com/nasai:1130):* قالت : فَقَدْتُ رَسُولَ اللَّهِ ﷺ ذَاتَ لَيْلَةٍ فَوَجَدْتُهُ **وَهُوَ سَاجِدٌ** وَصُدُورُ قَدَمَيْهِ نَحْوَ الْقِبْلَةِ فَسَمِعْتُهُ **يَقُولُ : أَعُوذُ** بِرِضَاكَ **مِنْ** سَخَطِكَ وَأَعُوذُ بِمُعَافَاتِكَ **مِنْ** عُقُوبَتِكَ **وَأَعُوذُ بِكَ مِنْكَ لَا أُحْصِي ثَنَاءً عَلَيْكَ أَنَتْ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ**
+
+Likeness of this version to the papyrus: 0.79.
+
+> *The words most students share:* فقدت النبي الي رسول الله من ذات ليله بيدي فوقعت يدي علي قدميه وهو ساجد وهو يقول اعوذ برضاك من سخطك واعوذ بمعافاتك من عقوبتك واعوذ بك منك لا احصي ثناء عليك انت كما اثنيت علي نفسك
 
 **2** (p. 185; Yaḥyā b. Saʿīd al-Anṣārī; reaches the Prophet, whole) · not found from him
 
 > التمست رسول الله فادخلت يدي في شعره فقال اقد جاك شيطانك فقلت امالك شيطان فقال بلا ولكن الله اعني عليه فاسلم
 
-**3** (p. 185; Yaḥyā b. Saʿīd al-Anṣārī; reaches the Prophet, whole) · 4 other students, likeness 0.90, printed range 0.53 to 1.00 · from Abū Ṣirma, a companion
+**3** (p. 185; Yaḥyā b. Saʿīd al-Anṣārī; reaches the Prophet, whole) · 4 other students, likeness of the shared words 0.90, printed range 0.53 to 1.00 · from Abū Ṣirma, a companion
 
 > من ضار اضر الله به ومن شاق شاق الله عليه
 
-> *rebuilt:* من ضار اضر الله به ومن شاق شق الله عليه
+> *Told by Zuhayr b. Muʿāwiya, in The Greater Sunan of al-Bayhaqī, no. 18821:* يُحَدِّثُ ، أَنَّ رَسُولَ اللَّهِ ﷺ ، قَالَ : **مَنْ ضَارَّ** أَضَرَّ **اللَّهُ** بِهِ ، **وَمَنْ** شَاقَّ **شَقَّ اللَّهُ عَلَيْهِ**
+
+Likeness of this version to the papyrus: 0.90.
+
+> *The words most students share:* من ضار اضر الله به ومن شاق شق الله عليه
 
 **4** (p. 185; Yaḥyā b. Saʿīd al-Anṣārī; reaches a later man) · not found from him
 
@@ -254,21 +314,29 @@ Left out: no. 9, 10, 19 (rulings of Yaḥyā himself, too torn to read); no. 20,
 
 > ايوشكن احدكم ان يكون الموت احب اليه من الغسل بالماء البارد في الثبرة الجارية فلا يموت
 
-**6** (p. 185; Yaḥyā b. Saʿīd al-Anṣārī; reaches a companion) · 2 other students, likeness 0.57, printed range 0.23 to 0.76
+**6** (p. 185; Yaḥyā b. Saʿīd al-Anṣārī; reaches a companion) · 2 other students, likeness of the shared words 0.57, printed range 0.23 to 0.76
 
 > من ولي هذا الامر فليعلم ان سيريده القريب والبعيد فاني ار اذا لا اقاتل الناس عن نفسي قتالا ولو اني اعرف مكان من هو اقوى على هذا الامر مني لكنت ان اقدم فتضرب عنقي احب الي من ان اليه
 
-> *rebuilt:* ليعلم من ولي هذا الامر من بعدي ان سيريده القريب والبعيد لاقاتل الناس عن نفسي قتالا ولو لو علمت ان احدا من الناس اقوي هذا الامر مني لكان ان اقدم فتضرب عنقي اهون علي فمن ولي هذا الامر بعدي فليعلم سيرده عنه القريب والبعيد وايم من ان كنت لاقاتل الناس عن نفسي
+> *Told by Ḥammād b. Salama, in The History of Medina by Ibn Shabba, no. 1053:* لِيَعْلَمَ مَنْ وَلِيَ هَذَا الأَمْرَ مِنْ بَعْدِي أَنْ سَيُرِيدُهُ عَنْهُ الْقَرِيبُ وَالْبَعِيدُ ، إِنِّي لأُقَاتِلُ النَّاسَ عَنْ نَفْسِي قِتَالا ، وَلَوْ **عَلِمْتُ أَنَّ أَحَدًا** مِنَ النَّاسِ **أَقْوَى عَلَى # هذَا الأَمْرِ مِنِّي** لَكُنْتُ **أَنْ أُقَدَّمَ فَيُضْرَبَ عُنُقِي** أَحَبُّ إِلَيَّ مِنْ **أَنْ** آتِيَ إِلَيْهِ
+
+Likeness of this version to the papyrus: 0.73.
+
+> *The words most students share:* ليعلم من ولي هذا الامر من بعدي ان سيريده القريب والبعيد لاقاتل الناس عن نفسي قتالا ولو لو علمت ان احدا من الناس اقوي هذا الامر مني لكان ان اقدم فتضرب عنقي اهون علي فمن ولي هذا الامر بعدي فليعلم سيرده عنه القريب والبعيد وايم من ان كنت لاقاتل الناس عن نفسي
 
 **7** (p. 185; Yaḥyā b. Saʿīd al-Anṣārī; reaches a later man) · not found from him
 
 > العتق او الزواج وشي من الربح والقصد يبلغوا والقصد يبلغوا
 
-**8** (p. 186; Yaḥyā b. Saʿīd al-Anṣārī; reaches the Prophet, whole) · 6 other students, likeness 0.51, printed range 0.27 to 0.80
+**8** (p. 186; Yaḥyā b. Saʿīd al-Anṣārī; reaches the Prophet, whole) · 6 other students, likeness of the shared words 0.51, printed range 0.27 to 0.80
 
 > الا اخبركم بخير دور الانصار او بخير الانصار قالو بلا يا رسول الله قال بنو النجار ثم الذين يلوهم بنو عبد الاشهل ثم الذين يلوهم بنو الحرث بن الخزرج ثم الذين يلوهم بنو ساعدة ثم قال بيده فقبض اصابعه ثم بسطهم كالرامي بيده ثم قال وفي دور الانصار كلها خير
 
-> *rebuilt:* الا اخبركم بخير دور الانصار بنو النجار ثم بني عبد الاشهل ثم بني الحارث بن الخزرج ثم بني ساعده ثم في كل دور الانصار خير
+> *Told by Mālik, in The Musnad of Aḥmad b. Ḥanbal, no. 382:* يَقُولُ : قَالَ رَسُولُ اللَّهِ ﷺ : أَلَا أُخْبِرُكُمْ بِخَيْرِ دُورِ الْأَنْصَارِ ؟ بَنِي النَّجَّارِ ، ثُمَّ بَنِي عَبْدِ الْأَشْهَلِ ، ثُمَّ بِالْحَارِثِ بْنِ الْخَزْرَجِ ، ثُمَّ بَنِي سَاعِدَةَ وَقَالَ : فِي **كُلِّ** دُورِ الْأَنْصَارِ خَيْرٌ
+
+Likeness of this version to the papyrus: 0.46.
+
+> *The words most students share:* الا اخبركم بخير دور الانصار بنو النجار ثم بني عبد الاشهل ثم بني الحارث بن الخزرج ثم بني ساعده ثم في كل دور الانصار خير
 
 **11** (p. 186; Yaḥyā b. Saʿīd al-Anṣārī; reaches a companion) · not found from him
 
@@ -312,37 +380,53 @@ The writer is not named. Abbott took the hand for the circle of Asad b. Mūsā, 
 
 Left out: no. 1 (the names are lost); no. 7 (lost).
 
-**2** (p. 237; Abū ʿAbd al-Raḥmān al-Muqriʾ; reaches the Prophet, whole) · 6 other students, likeness 0.86, printed range 0.67 to 1.00
+**2** (p. 237; Abū ʿAbd al-Raḥmān al-Muqriʾ; reaches the Prophet, whole) · 6 other students, likeness of the shared words 0.86, printed range 0.67 to 1.00
 
 > ان الله اذا رضي عن العبد اثنى عليه لسبعة اضعاف من الخير لم يعمله واذا سخط على العبد اثني عليه لسبعة اصناف من الشر لم يعمله
 
-> *rebuilt:* ان الله اذا رضي عن العبد اثني عليه سبعه اصناف من الخير لم يعمله واذا سخط علي العبد اثني عليه سبعه اصناف من الشر لم يعمله
+> *Told by al-Ḥārith b. Abī Usāma, in The Ornament of the Friends of Allah by Abū Nuʿaym, no. 1321:* أَنَّهُ سَمِعَ رَسُولَ اللَّهِ ﷺ ، يَقُولُ : **إِنَّ اللَّهَ إِذَا** رَضِيَ عَنِ الْعَبْدِ **أَثْنَى عَلَيْهِ** سَبْعَةَ أَضْعَافٍ **مِنَ الْخَيْرِ لَمْ** يَعْمَلْهُ ، وَإِذَا **سَخَطَ عَلَى** الْعَبْدِ **أَثْنَى عَلَيْهِ** سَبْعَةُ أَضْعَافٍ **مِنَ الشَّرِّ لَمْ** يَعْمَلْهُ
+
+Likeness of this version to the papyrus: 0.86.
+
+> *The words most students share:* ان الله اذا رضي عن العبد اثني عليه سبعه اصناف من الخير لم يعمله واذا سخط علي العبد اثني عليه سبعه اصناف من الشر لم يعمله
 
 **3** (p. 237; Abū ʿAbd al-Raḥmān al-Muqriʾ; reaches the Prophet, whole) · not found from him
 
 > ما من كان [...] في سبيل الله يقسم بر غنيمة الا يعدل اتا مثله في الدنيا والاخرة وشقا بهم [...] فان لم يقسم غنيمة
 
-**4** (p. 237–238; Abū ʿAbd al-Raḥmān al-Muqriʾ; reaches the Prophet, whole) · 3 other students, likeness 0.78, printed range 0.25 to 0.87
+**4** (p. 237–238; Abū ʿAbd al-Raḥmān al-Muqriʾ; reaches the Prophet, whole) · 3 other students, likeness of the shared words 0.78, printed range 0.25 to 0.87
 
 > اذ طلع خباب صاحب المقصورة فقال يا عبد الله بن عمر الا تسمع ما يقول ابو هريرة انه سمع رسول الله يقول من خرج مع جنازة من بيتها وصلا عليها ثم اتبعها حتا تدفن كان له قيراطان كل قيراط مثل احد ومن صلا عليها ثم رجع كان له قيراط مثل احد فارسل بن عمر خبابا الى عايشة يسئلها عن قول ابي هريرة ثم امره ان يرجع اليه فيخبره ما قالت فاخذ بن عمر قبضة من حصا المسجد يقلبها في يده حتا رجع اليه الرسول فقال قالت عايشة صدق ابو هريرة فضرب بن عمر بالحصا الذي كان في يده الارض ثم قال لقد فرطنا في قراريط كثيرة
 
-> *rebuilt:* كان قاعدا مع عبد الله بن عمر اذ طلع خباب صاحب المقصوره فقال يا عبد الله بن عمر الا تسمع ما يقول ابو هريره انه سمع رسول الله يقول من خرج مع جنازه من بيتها علوها فصلي عليها ثم وقعد حتي تدفن كان له قيراطان كل قيراط من الاجر ومن صلي عليها ثم رجع كان له قيراط من الاجر مثل احد فارسل ابن عمر خبابا الي عاءشه يسالها عن قول ابي هريره ثم يرجع اليه فيخبره بما قالت قال واخذ ابن عمر قبضه من حصاه المسجد يقلبها في يده حتي رجع اليه الرسول قال فقالت عاءشه صدق ابو هريره فضرب ابن عمر بالحصي الذي كان في يده الارض ثم وقال لقد فرطنا في قراريط كثيره
+> *Told by Isḥāq b. Rāhawayh, in The Refinement of al-Kamāl by al-Mizzī, no. 775:* أَنَّهُ كان قاعدا مع عَبْد اللَّهِ بْن عمر إذ طلع خباب صاحب المقصورة ، فقَالَ : يا عَبْد اللَّهِ , ألا تسمع ما يَقُولُ أَبُو هريرة , أَنَّهُ سمع النَّبِيّ صَلَّى اللَّهُ عَلَيْهِ وسَلَّمَ يَقُولُ : **من** خرج مع **جنازة من** بيتها وصلى عليها ، ثم اتبعها **حَتَّى** تدفن ، كان **لَهُ** قيراطان كل قيراط مثل أحد ، ومن صلى عليها ثم رجع ، كان لَهُ **قيراط مثل أحد** . فأرسل بْن عمر خبابا إِلَى عَائِشَة يسألها عَنْ قول أبي هريرة ، ثم أمره أن يرجع إليه فيخبره ، قال : وأخذ بْن عمر قبضة من حصى المسجد يقلبها فِي يده حَتَّى رجع إليه الرسول ، فقَالَتْ عَائِشَة : صدق أَبُو هريرة ، فضرب بْن عمر بالحصى الذي فِي يده الأرض ، وقال : لقد فرطنا فِي قراريط كثيرة
 
-**5** (p. 238; Abū ʿAbd al-Raḥmān al-Muqriʾ; reaches the Prophet, whole) · 12 other students, likeness 0.82, printed range 0.59 to 1.00
+Likeness of this version to the papyrus: 0.85. This telling is much longer than most: 106 words, where the middle one of the others has 66.
+
+> *The words most students share:* كان قاعدا مع عبد الله بن عمر اذ طلع خباب صاحب المقصوره فقال يا عبد الله بن عمر الا تسمع ما يقول ابو هريره انه سمع رسول الله يقول من خرج مع جنازه من بيتها علوها فصلي عليها ثم وقعد حتي تدفن كان له قيراطان كل قيراط من الاجر ومن صلي عليها ثم رجع كان له قيراط من الاجر مثل احد فارسل ابن عمر خبابا الي عاءشه يسالها عن قول ابي هريره ثم يرجع اليه فيخبره بما قالت قال واخذ ابن عمر قبضه من حصاه المسجد يقلبها في يده حتي رجع اليه الرسول قال فقالت عاءشه صدق ابو هريره فضرب ابن عمر بالحصي الذي كان في يده الارض ثم وقال لقد فرطنا في قراريط كثيره
+
+**5** (p. 238; Abū ʿAbd al-Raḥmān al-Muqriʾ; reaches the Prophet, whole) · 12 other students, likeness of the shared words 0.82, printed range 0.59 to 1.00
 
 > من قام مقام رياء وسمعة يرائي الله به يوم القيامة ويسمع
 
-> *rebuilt:* من قام مقام رياء وسمعه راءي الله به يوم القيامه وسمع
+> *Told by the compiler himself, in The Seeker's Goal: The Additional Hadiths of the Musnad of al-Ḥārith, no. 882:* قَالَ : سَمِعْتُ رَسُولَ اللَّهِ ﷺ ، يَقُولُ : **مَنْ قَامَ مَقَامَ** رِيَاءٍ وَسُمْعَةٍ رَاءَى **اللَّهُ** بِهِ **يَوْمَ الْقِيَامَةِ** وَسَمَّعَ
+
+Likeness of this version to the papyrus: 0.82.
+
+> *The words most students share:* من قام مقام رياء وسمعه راءي الله به يوم القيامه وسمع
 
 **6** (p. 238; Abū ʿAbd al-Raḥmān al-Muqriʾ; reaches the Prophet, whole) · not found from him · through Abū Ṣakhr and Yazīd al-Laythī; the companion is torn away
 
 > اذا رفع عبد الله يديه وان مدهما شهدت له الملائكة عند الركعتين
 
-**8** (p. 238; Abū ʿAbd al-Raḥmān al-Muqriʾ; reaches the Prophet, whole) · 6 other students, likeness 0.89, printed range 0.49 to 0.95 · breaks off here
+**8** (p. 238; Abū ʿAbd al-Raḥmān al-Muqriʾ; reaches the Prophet, whole) · 6 other students, likeness of the shared words 0.89, printed range 0.49 to 0.95 · breaks off here
 
 > يكون خلق من بعد ستين سنة اضاعوا الصلاة واتبعوا
 
-> *rebuilt:* يكون خلف من بعد ستين سنه اضاعوا الصلاه واتبعوا الشهوات فسوف يلقون غيا ثم يكون خلف يقرءون القران لا يعدو تراقيهم ويقرا القران ثلاثه مءمن ومنافق وفاجر قال بشير فقلت للوليد ما هءلاء الثلاثه المنافق كافر به والفاجر يتاكل به والمءمن يءمن به
+> *Told by Aḥmad b. Ḥanbal, in The Musnad of Aḥmad b. Ḥanbal, no. 11124:* يَقُولُ : سَمِعْتُ رَسُولَ اللَّهِ ﷺ ، يَقُولُ : يَكُونُ خَلْفٌ من **بَعْدَ** سِتِّينَ **سَنَةً أَضَاعُوا الصَّلَاةَ ، وَاتَّبَعُوا الشَّهَوَاتِ** ، فَسَوْفَ يَلْقَوْنَ غَيًّا ، **ثُمَّ يَكُونُ خَلْفٌ** يَقْرَءُونَ **الْقُرْآنَ لَا** يَعْدُو **تَرَاقِيَهُمْ** ، وَيَقْرَأُ الْقُرْآنَ ثَلَاثَةٌ مُؤْمِنٌ ، وَمُنَافِقٌ ، وَفَاجِرٌ ، قَالَ بَشِيرٌ ، فَقُلْتُ لِلْوَلِيدِ : مَا هَؤُلَاءِ الثَّلَاثَةُ ؟ ، فَقَالَ : الْمُنَافِقُ كَافِرٌ بِهِ ، وَالْفَاجِرُ يَتَأَكَّلُ بِهِ ، وَالْمُؤْمِنُ يُؤْمِنُ بِهِ
+
+Likeness of this version to the papyrus: 0.89.
+
+> *The words most students share:* يكون خلف من بعد ستين سنه اضاعوا الصلاه واتبعوا الشهوات فسوف يلقون غيا ثم يكون خلف يقرءون القران لا يعدو تراقيهم ويقرا القران ثلاثه مءمن ومنافق وفاجر قال بشير فقلت للوليد ما هءلاء الثلاثه المنافق كافر به والفاجر يتاكل به والمءمن يءمن به
 
 ## Booklets by these teachers
 
@@ -488,120 +572,148 @@ Written down by 175 AH. Hidden: the road of each report by itself. Transcribed: 
 
 Mālik’s book survives, so this leaf shows what a perfect answer looks like. The gaps were filled by Abbott from the printed book, so the likeness is a ceiling and not a test.
 
-**1** (p. 114; Mālik; reaches a companion) · 2 other students, likeness 0.67, printed range 0.51 to 1.00 · from his uncle Abū Suhayl, from his father
+**1** (p. 114; Mālik; reaches a companion) · 2 other students, likeness of the shared words 0.67, printed range 0.51 to 1.00 · from his uncle Abū Suhayl, from his father
 
 > اترونها حمرا كناركم هذه التي توقدون انها لا اشد سوادا من القار
 
-> *rebuilt:* اترونها حمراء مثل ناركم هذه التي توقدون انها لاشد سوادا من القار
+> *Told by Muṭarrif b. ʿAbd Allāh al-Yasārī, in The Explanation of the Sunna, no. 4341:* **أَتَرَوْنَهَا حَمْرَاءَ مِثْلَ نَارِكُمْ هَذِهِ الَّتِي** تُوقِدُونَ ؟ **إِنَّهَا لأَشَدُّ سَوَادًا مِنَ الْقَارِ**
 
-**2** (p. 114; Mālik; reaches the Prophet, broken) · 6 other students, likeness 0.98, printed range 0.67 to 1.00 · from Abū al-Ḥubāb Saʿīd b. Yasār, who names no companion here
+Likeness of this version to the papyrus: 0.67.
+
+> *The words most students share:* اترونها حمراء مثل ناركم هذه التي توقدون انها لاشد سوادا من القار
+
+**2** (p. 114; Mālik; reaches the Prophet, broken) · 6 other students, likeness of the shared words 0.98, printed range 0.67 to 1.00 · from Abū al-Ḥubāb Saʿīd b. Yasār, who names no companion here
 
 > من تصدق بصدقة من كسب طيب ولا يقبل الله الا طيبا كان انما يضعها في كف الرحمن فيربيها كما يربي احدكم فلوه او فصيله حتى تكون مثل الجبل
 
-> *rebuilt:* من تصدق بصدقه من كسب طيب ولا يقبل الله الا طيبا كان انما يضعها في كف الرحمن فيربيها يربيها كما يربي احدكم فلوه او فصيله حتي تكون مثل الجبل
+> *Told by the compiler himself, in [al-Muwaṭṭaʾ 58/1](https://sunnah.com/malik/58/1):* أَنّ رَسُولَ اللَّهِ ﷺ قَالَ : **مَنْ تَصَدَّقَ بِصَدَقَةٍ مِنْ كَسْبٍ طَيِّبٍ ، وَلَا يَقْبَلُ اللَّهُ إِلَّا** طَيِّبًا ، كَانَ إِنَّمَا يَضَعُهَا **فِي كَفِّ الرَّحْمَنِ** يُرَبِّيهَا **كَمَا يُرَبِّي أَحَدُكُمْ فَلُوَّهُ** أَوْ فَصِيلَهُ **حَتَّى تَكُونَ مِثْلَ الْجَبَلِ**
 
-**3** (p. 114; Mālik; reaches the Prophet, whole) · 15 other students, likeness 0.90, printed range 0.59 to 1.00 · from Isḥāq b. ʿAbd Allāh b. Abī Ṭalḥa
+Likeness of this version to the papyrus: 0.96.
+
+> *The words most students share:* من تصدق بصدقه من كسب طيب ولا يقبل الله الا طيبا كان انما يضعها في كف الرحمن فيربيها يربيها كما يربي احدكم فلوه او فصيله حتي تكون مثل الجبل
+
+**3** (p. 114; Mālik; reaches the Prophet, whole) · 15 other students, likeness of the shared words 0.90, printed range 0.59 to 1.00 · from Isḥāq b. ʿAbd Allāh b. Abī Ṭalḥa
 
 > كان ابو طلحة اكثر انصاري بالمدينة مالا من نخل وكان احب امواله اليه بيرحاء وكانت مستقبلة المسجد وكان رسول الله يدخلها ويشرب من ماء فيها طيب قال انس فلما انزلت هذه الاية لن تنالوا البر حتى تنفقوا مما تحبون قام ابو طلحة الى رسول الله فقال يرسول الله ان الله تعالى يقول لن تنالوا البر حتى تنفقوا مما تحبون وان احب اموالي الي بيرحاء وانها صدقة لله ارجو برها وذخرها عند الله فضعها يرسول الله حيث شئت فقال رسول الله بخ ذلك مال رابح ذلك مال رابح قد سمعت ما قلت فيها واني ارى ان تجعله في الاقربين فقال ابو طلحة افعل يرسول الله فقسمها ابو طلحة في اقاربه وبني عمه
 
-> *rebuilt:* كان ابو طلحه اكثر انصاري بالمدينه مالا من نخل وكان احب امواله اليه بيرحاء وكانت مستقبله المسجد وكان رسول الله يدخلها ويشرب من ماء فيها طيب قال انس فلما نزلت هذه الايه لن تنالوا البر حتي تنفقوا مما تحبون قام ابو طلحه الي رسول الله فقال يا رسول الله ان الله يقول لن تنالوا البر حتي تنفقوا مما تحبون وان احب اموالي الي بيرحاء وانها صدقه لله ارجو برها وذخرها عند الله فضعها يا رسول الله حيث اراك الله فقال رسول الله بخ ذلك مال رابح مال وقد سمعت ما قلت واني اري ان تجعلها في الاقربين فقال ابو طلحه افعل يا رسول الله فقسمها ابو طلحه في اقاربه وبني عمه
+> *Told by ʿAbd Allāh b. Yūsuf, in [al-Bukhārī 1461](https://sunnah.com/bukhari:1461):* يَقُولُ : كَانَ أَبُو **طَلْحَةَ أَكْثَرَ** الْأَنْصَارِ بِالْمَدِينَةِ **مَالًا** مِنْ نَخْلٍ ، وَكَانَ **أَحَبُّ أَمْوَالِهِ إِلَيْهِ** بَيْرُحَاءَ ، **وَكَانَتْ مُسْتَقْبِلَةَ الْمَسْجِدِ** ، وَكَانَ رَسُولُ اللَّهِ ﷺ يَدْخُلُهَا وَيَشْرَبُ مِنْ مَاءٍ فِيهَا **طَيِّبٍ** ، قَالَ أَنَسٌ : فَلَمَّا أُنْزِلَتْ هَذِهِ الْآيَةُ لَنْ تَنَالُوا الْبِرَّ حَتَّى تُنْفِقُوا مِمَّا تُحِبُّونَ سورة آل عمران آية 92 ، قَامَ أَبُو طَلْحَةَ إِلَى رَسُولِ اللَّهِ ﷺ ، فَقَالَ : يَا رَسُولَ اللَّهِ ، إِنَّ اللَّهَ تَبَارَكَ وَتَعَالَى يَقُولُ : لَنْ تَنَالُوا الْبِرَّ حَتَّى تُنْفِقُوا مِمَّا تُحِبُّونَ سورة آل عمران آية 92 وَإِنَّ أَحَبَّ أَمْوَالِي إِلَيَّ بَيْرُحَاءَ ، وَإِنَّهَا صَدَقَةٌ لِلَّهِ أَرْجُو بِرَّهَا ، وَذُخْرَهَا عِنْدَ اللَّهِ فَضَعْهَا يَا رَسُولَ اللَّهِ حَيْثُ أَرَاكَ اللَّهُ , قَالَ : فَقَالَ رَسُولُ اللَّهِ ﷺ : بَخٍ ذَلِكَ مَالٌ رَابِحٌ ذَلِكَ مَالٌ رَابِحٌ ، وَقَدْ سَمِعْتُ مَا قُلْتَ : وَإِنِّي أَرَى أَنْ تَجْعَلَهَا فِي الْأَقْرَبِينَ ، فَقَالَ أَبُو طَلْحَةَ : أَفْعَلُ يَا رَسُولَ اللَّهِ ، فَقَسَمَهَا أَبُو طَلْحَةَ فِي أَقَارِبِهِ وَبَنِي عَمِّهِ
 
-**4** (p. 114; Mālik; reaches the Prophet, broken) · 2 other students, likeness 1.00, printed range 0.51 to 1.00
+Likeness of this version to the papyrus: 0.91.
+
+> *The words most students share:* كان ابو طلحه اكثر انصاري بالمدينه مالا من نخل وكان احب امواله اليه بيرحاء وكانت مستقبله المسجد وكان رسول الله يدخلها ويشرب من ماء فيها طيب قال انس فلما نزلت هذه الايه لن تنالوا البر حتي تنفقوا مما تحبون قام ابو طلحه الي رسول الله فقال يا رسول الله ان الله يقول لن تنالوا البر حتي تنفقوا مما تحبون وان احب اموالي الي بيرحاء وانها صدقه لله ارجو برها وذخرها عند الله فضعها يا رسول الله حيث اراك الله فقال رسول الله بخ ذلك مال رابح مال وقد سمعت ما قلت واني اري ان تجعلها في الاقربين فقال ابو طلحه افعل يا رسول الله فقسمها ابو طلحه في اقاربه وبني عمه
+
+**4** (p. 114; Mālik; reaches the Prophet, broken) · 2 other students, likeness of the shared words 1.00, printed range 0.51 to 1.00
 
 > اعطوا السائل وان جاء على فرس
 
-> *rebuilt:* اعطوا الساءل وان جاء علي فرس
+> *Told by the compiler himself, in The Muwaṭṭaʾ of Mālik in the Transmission of Abū Muṣʿab al-Zuhrī, no. 1178:* أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ : **أَعْطُوا السَّائِلَ وَإِنْ جَاءَ عَلَى فَرَسٍ**
 
-**5** (p. 115; Mālik; reaches a companion) · 1 other student, likeness 0.84, printed range 0.32 to 0.96 · “it has reached him”
+Likeness of this version to the papyrus: 1.00.
+
+> *The words most students share:* اعطوا الساءل وان جاء علي فرس
+
+**5** (p. 115; Mālik; reaches a companion) · 1 other student, likeness of the shared words 0.84, printed range 0.32 to 0.96 · “it has reached him”
 
 > ان مسكينا سالها وهي صائمة وليس في بيتها الا رغيف فقالت لمولاة لها اعطيه اياه فقالت ليس لك ما تفطرين عليه فقالت اعطيه اياه قالت ففعلت قالت فما امسينا حتى اهدى لنا اهل بيت او انسان ما كان يهدي لنا شاة وكفنها فدعتني ام المومنين فقالت كلي هذا خير من قرصتك
 
-> *rebuilt:* بلغه عن عاءشه زوج النبي ان مسكينا سالها وهي صاءمه وليس في بيتها الا رغيف فقالت لمولاه لها اعطيه اياه فقالت ليس لك ما تفطرين عليه فقالت اعطيه اياه قالت ففعلت قالت فلما امسينا اهدي لنا اهل بيت او انسان ما كان يهدي لنا شاه وكفنها فدعتني عاءشه ام المءمنين فقالت كلي من هذا هذا خير من قرصك وحدثني عن
+> *Told by the compiler himself, in [al-Muwaṭṭaʾ 58/5](https://sunnah.com/malik/58/5):* **كُلِي مِنْ هَذَا ، هَذَا خَيْرٌ مِنْ قُرْصِكِ . وَحَدَّثَنِي ، عَنْ مَالِك ، قَالَ : بَلَغَنِي : أَنَّ مِسْكِينًا اسْتَطْعَمَ عَائِشَةَ أُمَّ الْمُؤْمِنِينَ وَبَيْنَ يَدَيْهَا عِنَبٌ ، فَقَالَتْ لِإِنْسَانٍ : خُذْ حَبَّةً فَأَعْطِهِ إِيَّاهَا ، فَجَعَلَ يَنْظُرُ إِلَيْهَا وَيَعْجَبُ ، فَقَالَتْ عَائِشَةُ : أَتَعْجَبُ كَمْ تَرَى فِي هَذِهِ الْحَبَّةِ مِنْ مِثْقَالِ ذَرَّةٍ**
 
-**6** (p. 115; Mālik; reaches a companion) · 1 other student, likeness 0.83, printed range 0.32 to 0.96 · “it has reached him”
+Likeness of this version to the papyrus: 0.84.
+
+> *The words most students share:* بلغه عن عاءشه زوج النبي ان مسكينا سالها وهي صاءمه وليس في بيتها الا رغيف فقالت لمولاه لها اعطيه اياه فقالت ليس لك ما تفطرين عليه فقالت اعطيه اياه قالت ففعلت قالت فلما امسينا اهدي لنا اهل بيت او انسان ما كان يهدي لنا شاه وكفنها فدعتني عاءشه ام المءمنين فقالت كلي من هذا هذا خير من قرصك وحدثني عن
+
+**6** (p. 115; Mālik; reaches a companion) · 1 other student, likeness of the shared words 0.83, printed range 0.32 to 0.96 · “it has reached him”
 
 > ان مسكينا استطعم عايشة ام المومنين وبين يديها عنب فقالت لانسان خذ حبة فاعطيه اياها فجعل ينظر اليها ويعجب فقالت عايشة اتعجب كم ترى في هذه الحبة من مثقال ذرة
 
-> *rebuilt:* بلغني ان مسكينا استطعم عاءشه ام المءمنين وبين يديها عنب فقالت لانسان خذ حبه فاعطه اياها فجعل ينظر اليها ويعجب فقالت عاءشه اتعجب كم تري في هذه الحبه من مثقال ذره
+> *Told by the compiler himself, in [al-Muwaṭṭaʾ 58/5](https://sunnah.com/malik/58/5):* قَالَ : **بَلَغَنِي : أَنَّ مِسْكِينًا اسْتَطْعَمَ عَائِشَةَ أُمَّ الْمُؤْمِنِينَ وَبَيْنَ يَدَيْهَا عِنَبٌ ، فَقَالَتْ لِإِنْسَانٍ : خُذْ حَبَّةً فَأَعْطِهِ إِيَّاهَا ، فَجَعَلَ يَنْظُرُ إِلَيْهَا وَيَعْجَبُ ، فَقَالَتْ عَائِشَةُ : أَتَعْجَبُ كَمْ تَرَى فِي هَذِهِ الْحَبَّةِ مِنْ مِثْقَالِ ذَرَّةٍ**
 
-**7** (p. 115; Mālik; reaches the Prophet, whole) · 10 other students, likeness 0.83, printed range 0.59 to 1.00 · from ʿAmr b. Muʿādh al-Ashhalī, from his grandmother
+Likeness of this version to the papyrus: 0.83.
+
+> *The words most students share:* بلغني ان مسكينا استطعم عاءشه ام المءمنين وبين يديها عنب فقالت لانسان خذ حبه فاعطه اياها فجعل ينظر اليها ويعجب فقالت عاءشه اتعجب كم تري في هذه الحبه من مثقال ذره
+
+**7** (p. 115; Mālik; reaches the Prophet, whole) · 10 other students, likeness of the shared words 0.83, printed range 0.59 to 1.00 · from ʿAmr b. Muʿādh al-Ashhalī, from his grandmother
 
 > يا نساء المومنات لا تحقرن احداكن ان تهدى لجارتها ولو كراع شاة محرقا
 
-> *rebuilt:* يا نساء المءمنات لا تحقرن احداكن لجارتها ولو كراع شاه محرقا
+> *Told by Rawḥ b. ʿUbāda, in The Musnad of Aḥmad b. Ḥanbal, no. 16267:* أَنَّها قَالَتْ : قَالَ : رَسُولُ اللَّهِ ﷺ : **يَا نِسَاءَ** الْمُؤْمِنَاتِ **لَا** تَحْقِرَنَّ إِحْدَاكُنَّ **لِجَارَتِهَا وَلَوْ كُرَاعُ شَاةٍ** مُحْرَقًا
+
+Likeness of this version to the papyrus: 0.83.
+
+> *The words most students share:* يا نساء المءمنات لا تحقرن احداكن لجارتها ولو كراع شاه محرقا
 
 ## Chains that look better or worse in later books, and are not
 
-The report lists every chain that really grew or shrank. These are the rest of the ones our program flagged, as read by eye.
+The report lists every chain that is fuller or shorter in later books. These are the rest of the ones our program flagged, as read by eye.
 
 | report | flagged as | later versions | what reading showed | for example | note |
 | --- | --- | --- | --- | --- | --- |
-| amash_waki 4 | higher | some | stands at the same place | The History of al-Ṭabarī, 72 |  |
-| amash_waki 22 | higher | some | stands at the same place | The Muṣannaf of Ibn Abī Shayba, 29495 |  |
-| awzai_hadhlam 20 | higher | some | like words by another road | The Sunan of Ibn Mājah, 851 |  |
-| jurayj 65 | higher | every one | stands at the same place | The Musnad of Aḥmad b. Ḥanbal, 9639 |  |
-| oi17627 8 | higher | some | like words by another road | The Great Elucidation by Ibn Baṭṭa, 807 |  |
-| shuba_muzaffar 13 | higher | every one | like words by another road | The Refinement of the Reports by al-Ṭabarī, 2534 |  |
-| shuba_muzaffar 72 | higher | some | stands at the same place | The Greater Sunan of al-Bayhaqī, 7644 |  |
-| shuba_muzaffar 133 | higher | every one | stands at the same place | The Greater Sunan of al-Nasāʾī, 10801 |  |
-| shuba_muzaffar 151 | higher | every one | like words by another road | The History of Damascus by Ibn ʿAsākir, 15542 |  |
-| shuba_muzaffar 199 | higher | some | stands at the same place | The History of Damascus by Ibn ʿAsākir, 30493 |  |
-| shuba_najih 70 | higher | some | stands at the same place | The Explanation of the Meanings of the Reports by al-Ṭaḥāwī, 910 |  |
-| shuba_najih 76 | higher | every one | stands at the same place | The Lexicon of the Companions by Ibn Qāniʿ, 746 |  |
-| shuba_najih 82 | higher | some | like words by another road | The Sunan of Abū Dāwūd, 4051 |  |
-| thawri_firyabi 216 | higher | every one | stands at the same place | The Ṣaḥīḥ of al-Bukhārī, 1205 |  |
-| thawri_firyabi 250 | higher | some | stands at the same place | The Ṣaḥīḥ of al-Bukhārī, 4646 |  |
-| thawri_firyabi 261 | higher | every one | like words by another road | The History of Damascus by Ibn ʿAsākir, 7585 |  |
-| thawri_firyabi 262 | higher | every one | stands at the same place | The Well-Ordered Work on the History of Nations by Ibn al-Jawzī, 909 |  |
-| thawri_sari 41 | higher | some | like words by another road | The Lesser Sunan of al-Nasāʾī, 1484 |  |
-| thawri_sari 54 | higher | every one | like words by another road | The Jāmiʿ of al-Tirmidhī, 1901 |  |
-| thawri_sari 75 | higher | some | like words by another road | The Ornament of the Friends of Allah by Abū Nuʿaym, 12460 |  |
-| thawri_sari 82 | higher | some | like words by another road | The Fourth Booklet of the Hadiths of Ibn al-Bakhtarī, 55 |  |
-| thawri_sari 86 | higher | some | like words by another road | The Greater Sunan of al-Nasāʾī, 8713 |  |
-| thawri_sari 107 | higher | some | like words by another road | The Comprehensive Exposition of the Interpretation of the Verses of the Qurʾan, 21126 |  |
-| thawri_sari 109 | higher | some | like words by another road | The Middle Lexicon of al-Ṭabarānī, 6758 |  |
-| thawri_sari 122 | higher | every one | stands at the same place | The Muṣannaf of Ibn Abī Shayba, 17655 |  |
-| thawri_sari 126 | higher | every one | like words by another road | The Muṣannaf of ʿAbd al-Razzāq, 4701 |  |
-| thawri_sari 153 | higher | some | stands at the same place | The Abundant Sea: The Musnad of al-Bazzār, 1333 |  |
-| thawri_sari 204 | higher | some | stands at the same place | The Commentary on the Qurʾan by ʿAbd al-Razzāq al-Ṣanʿānī, 3577 |  |
-| ubayd 60 | higher | every one | stands at the same place | The Intermediate Work on the Sunan, Consensus and Disagreement by Ibn al-Mundhir, 2403 |  |
-| uyayna_marwazi 3 | higher | every one | stands at the same place | The Muṣannaf of Ibn Abī Shayba, 16623 |  |
-| uyayna_marwazi 42 | higher | every one | stands at the same place | The Muṣannaf of ʿAbd al-Razzāq, 13705 |  |
-| uyayna_tai 3 | higher | some | stands at the same place | The Teachers of Ibn al-Bukhārī, 440 |  |
-| uyayna_tai 8 | higher | some | like words by another road | The Musnad of al-Ḥumaydī, 735 |  |
-| uyayna_tai 21 | higher | every one | like words by another road | The Musnad of Abū Yaʿlā al-Mawṣilī, 1823 |  |
-| uyayna_tai 22 | higher | some | like words by another road | The Muṣannaf of Ibn Abī Shayba, 35824 |  |
-| uyayna_tai 23 | higher | some | stands at the same place | The Muṣannaf of ʿAbd al-Razzāq, 13132 |  |
-| uyayna_tai 45e | higher | every one | like words by another road | The Comprehensive Exposition of the Interpretation of the Verses of the Qurʾan, 4791 |  |
-| uyayna_tai 56 | higher | some | like words by another road | The Musnad of al-Shāfiʿī, 69 |  |
-| uyayna_tai 59 | higher | some | like words by another road | The Problematic Reports by al-Ṭaḥāwī, 4504 |  |
-| uyayna_tai 64 | higher | every one | stands at the same place | The Booklet of Abū ʿUthmān Saʿdān b. Naṣr b. Manṣūr al-Mukharrimī, 70 |  |
-| uyayna_tai 66b | higher | every one | stands at the same place | The Great Lexicon of Teachers by al-Dhahabī, 608 |  |
-| uyayna_tai 78 | higher | every one | stands at the same place | The Muṣannaf of Ibn Abī Shayba, 4711 |  |
-| uyayna_tai 111 | higher | some | stands at the same place | The Supplement to the Ṣaḥīḥayn, 7240 |  |
-| uyayna_tai 117 | higher | some | cannot be told | The Sunan of Ibn Mājah, 3219 | the sheet’s two names could not be settled |
-| uyayna_tai 123 | higher | some | stands at the same place | The Landmarks of Revelation: The Qurʾan Commentary of al-Baghawī, 1191 |  |
-| uyayna_tai 131 | higher | some | like words by another road | The Mursal Reports with Their Chains by Abū Dāwūd, 209 |  |
-| uyayna_tai 138c | higher | some | like words by another road | The Qurʾan Commentary of Sufyān al-Thawrī, 45 |  |
-| zuhri_abbar 1 | higher | some | stands at the same place | The Great History by al-Bukhārī, 700 |  |
-| zuhri_abbar 12 | higher | some | like words by another road | The Ṣaḥīḥ of Ibn Ḥibbān, 2472 |  |
-| zuhri_dhuhli 100 | higher | some | stands at the same place | The Great Lexicon of al-Ṭabarānī, 16484 |  |
-| zuhri_dhuhli 105 | higher | every one | stands at the same place | The Explanation of the Principles of the Creed of the People of the Sunna and the Community by al-Lālakāʾī, 963 |  |
-| zuhri_yaman 8 | higher | every one | stands at the same place | The Ṣaḥīḥ of al-Bukhārī, 4727 |  |
-| zuhri_yaman 32 | higher | every one | stands at the same place | The Landmarks of Revelation: The Qurʾan Commentary of al-Baghawī, 498 |  |
-| shuba_muzaffar 33 | lower | every one | like words by another road | The Lexicon of the Companions by Ibn Qāniʿ, 1750 |  |
-| shuba_muzaffar 105 | lower | every one | like words by another road | The Refinement of the Reports by al-Ṭabarī, 2340 |  |
-| shuba_muzaffar 189 | lower | every one | like words by another road | The Guidance to Knowledge of the Hadith Scholars by Abū Yaʿlā al-Khalīlī, 157 |  |
-| shuba_muzaffar 200 | lower | every one | like words by another road | The Muṣannaf of Ibn Abī Shayba, 4367 |  |
-| shuba_najih 98 | lower | every one | like words by another road | The Musnad of Ibn al-Jaʿd, 64 |  |
-| thawri_sari 2 | lower | every one | like words by another road | The Muṣannaf of Ibn Abī Shayba, 23528 |  |
-| uyayna_tai 54 | lower | every one | like words by another road | The Seeker's Goal: The Additional Hadiths of the Musnad of al-Ḥārith, 954 |  |
-| uyayna_tai 107 | lower | every one | like words by another road | The Muṣannaf of Ibn Abī Shayba, 7417 |  |
-| ashyab 17 | lower | every one | stands at the same place | The Musnad of Aḥmad b. Ḥanbal, 13246 |  |
-| ashyab 18 | lower | every one | stands at the same place | The Sunan of Ibn Mājah, 3560 |  |
-| layth_bukayr 3 | lower | every one | stands at the same place | The Lexicon of the Companions by Ibn Qāniʿ, 985 |  |
-| thawri_firyabi 294 | lower | every one | stands at the same place | The Great Elucidation by Ibn Baṭṭa, 894 |  |
-| thawri_sari 127 | lower | every one | stands at the same place | The Great Lexicon of al-Ṭabarānī, 17174 |  |
-| zuhri_abbar 17 | lower | every one | stands at the same place | The Great Book of Generations by Ibn Saʿd, 2138 |  |
-| zuhri_abbar 98 | lower | every one | stands at the same place | The History of Damascus by Ibn ʿAsākir, 13142 |  |
-| zuhri_yaman 10 | lower | every one | stands at the same place | The History of Damascus by Ibn ʿAsākir, 10877 |  |
+| amash_waki 4 | higher | some | stands at the same place | The History of al-Ṭabarī, no. 72 |  |
+| amash_waki 22 | higher | some | stands at the same place | The Muṣannaf of Ibn Abī Shayba, no. 29495 |  |
+| awzai_hadhlam 20 | higher | some | like words by another road | Ibn Mājah 861 |  |
+| jurayj 65 | higher | every one | stands at the same place | The Musnad of Aḥmad b. Ḥanbal, no. 9639 |  |
+| oi17627 8 | higher | some | like words by another road | The Great Elucidation by Ibn Baṭṭa, no. 807 |  |
+| shuba_muzaffar 13 | higher | every one | like words by another road | The Refinement of the Reports by al-Ṭabarī, no. 2534 |  |
+| shuba_muzaffar 72 | higher | some | stands at the same place | The Greater Sunan of al-Bayhaqī, no. 7644 |  |
+| shuba_muzaffar 133 | higher | every one | stands at the same place | The Greater Sunan of al-Nasāʾī, no. 10801 |  |
+| shuba_muzaffar 151 | higher | every one | like words by another road | The History of Damascus by Ibn ʿAsākir, no. 15542 |  |
+| shuba_muzaffar 199 | higher | some | stands at the same place | The History of Damascus by Ibn ʿAsākir, no. 30493 |  |
+| shuba_najih 70 | higher | some | stands at the same place | The Explanation of the Meanings of the Reports by al-Ṭaḥāwī, no. 910 |  |
+| shuba_najih 76 | higher | every one | stands at the same place | The Lexicon of the Companions by Ibn Qāniʿ, no. 746 |  |
+| shuba_najih 82 | higher | some | like words by another road | Abū Dāwūd 4669 |  |
+| thawri_firyabi 216 | higher | every one | stands at the same place | al-Bukhārī 1278 |  |
+| thawri_firyabi 250 | higher | some | stands at the same place | al-Bukhārī 5005 |  |
+| thawri_firyabi 261 | higher | every one | like words by another road | The History of Damascus by Ibn ʿAsākir, no. 7585 |  |
+| thawri_firyabi 262 | higher | every one | stands at the same place | The Well-Ordered Work on the History of Nations by Ibn al-Jawzī, no. 909 |  |
+| thawri_sari 41 | higher | some | like words by another road | al-Nasāʾī 1495 |  |
+| thawri_sari 54 | higher | every one | like words by another road | al-Tirmidhī 1982 |  |
+| thawri_sari 75 | higher | some | like words by another road | The Ornament of the Friends of Allah by Abū Nuʿaym, no. 12460 |  |
+| thawri_sari 82 | higher | some | like words by another road | The Fourth Booklet of the Hadiths of Ibn al-Bakhtarī, no. 55 |  |
+| thawri_sari 86 | higher | some | like words by another road | The Greater Sunan of al-Nasāʾī, no. 8713 |  |
+| thawri_sari 107 | higher | some | like words by another road | The Comprehensive Exposition of the Interpretation of the Verses of the Qurʾan, no. 21126 |  |
+| thawri_sari 109 | higher | some | like words by another road | The Middle Lexicon of al-Ṭabarānī, no. 6758 |  |
+| thawri_sari 122 | higher | every one | stands at the same place | The Muṣannaf of Ibn Abī Shayba, no. 17655 |  |
+| thawri_sari 126 | higher | every one | like words by another road | The Muṣannaf of ʿAbd al-Razzāq, no. 4701 |  |
+| thawri_sari 153 | higher | some | stands at the same place | The Abundant Sea: The Musnad of al-Bazzār, no. 1333 |  |
+| thawri_sari 204 | higher | some | stands at the same place | The Commentary on the Qurʾan by ʿAbd al-Razzāq al-Ṣanʿānī, no. 3577 |  |
+| ubayd 60 | higher | every one | stands at the same place | The Intermediate Work on the Sunan, Consensus and Disagreement by Ibn al-Mundhir, no. 2403 |  |
+| uyayna_marwazi 3 | higher | every one | stands at the same place | The Muṣannaf of Ibn Abī Shayba, no. 16623 |  |
+| uyayna_marwazi 42 | higher | every one | stands at the same place | The Muṣannaf of ʿAbd al-Razzāq, no. 13705 |  |
+| uyayna_tai 3 | higher | some | stands at the same place | The Teachers of Ibn al-Bukhārī, no. 440 |  |
+| uyayna_tai 8 | higher | some | like words by another road | The Musnad of al-Ḥumaydī, no. 735 |  |
+| uyayna_tai 21 | higher | every one | like words by another road | The Musnad of Abū Yaʿlā al-Mawṣilī, no. 1823 |  |
+| uyayna_tai 22 | higher | some | like words by another road | The Muṣannaf of Ibn Abī Shayba, no. 35824 |  |
+| uyayna_tai 23 | higher | some | stands at the same place | The Muṣannaf of ʿAbd al-Razzāq, no. 13132 |  |
+| uyayna_tai 45e | higher | every one | like words by another road | The Comprehensive Exposition of the Interpretation of the Verses of the Qurʾan, no. 4791 |  |
+| uyayna_tai 56 | higher | some | like words by another road | The Musnad of al-Shāfiʿī, no. 69 |  |
+| uyayna_tai 59 | higher | some | like words by another road | The Problematic Reports by al-Ṭaḥāwī, no. 4504 |  |
+| uyayna_tai 64 | higher | every one | stands at the same place | The Booklet of Abū ʿUthmān Saʿdān b. Naṣr b. Manṣūr al-Mukharrimī, no. 70 |  |
+| uyayna_tai 66b | higher | every one | stands at the same place | The Great Lexicon of Teachers by al-Dhahabī, no. 608 |  |
+| uyayna_tai 78 | higher | every one | stands at the same place | The Muṣannaf of Ibn Abī Shayba, no. 4711 |  |
+| uyayna_tai 111 | higher | some | stands at the same place | The Supplement to the Ṣaḥīḥayn, no. 7240 |  |
+| uyayna_tai 117 | higher | some | cannot be told | Ibn Mājah 3220 | the sheet’s two names could not be settled |
+| uyayna_tai 123 | higher | some | stands at the same place | The Landmarks of Revelation: The Qurʾan Commentary of al-Baghawī, no. 1191 |  |
+| uyayna_tai 131 | higher | some | like words by another road | The Mursal Reports with Their Chains by Abū Dāwūd, no. 209 |  |
+| uyayna_tai 138c | higher | some | like words by another road | The Qurʾan Commentary of Sufyān al-Thawrī, no. 45 |  |
+| zuhri_abbar 1 | higher | some | stands at the same place | The Great History by al-Bukhārī, no. 700 |  |
+| zuhri_abbar 12 | higher | some | like words by another road | The Ṣaḥīḥ of Ibn Ḥibbān, no. 2472 |  |
+| zuhri_dhuhli 100 | higher | some | stands at the same place | The Great Lexicon of al-Ṭabarānī, no. 16484 |  |
+| zuhri_dhuhli 105 | higher | every one | stands at the same place | The Explanation of the Principles of the Creed of the People of the Sunna and the Community by al-Lālakāʾī, no. 963 |  |
+| zuhri_yaman 8 | higher | every one | stands at the same place | al-Bukhārī 5092 |  |
+| zuhri_yaman 32 | higher | every one | stands at the same place | The Landmarks of Revelation: The Qurʾan Commentary of al-Baghawī, no. 498 |  |
+| shuba_muzaffar 33 | lower | every one | like words by another road | The Lexicon of the Companions by Ibn Qāniʿ, no. 1750 |  |
+| shuba_muzaffar 105 | lower | every one | like words by another road | The Refinement of the Reports by al-Ṭabarī, no. 2340 |  |
+| shuba_muzaffar 189 | lower | every one | like words by another road | The Guidance to Knowledge of the Hadith Scholars by Abū Yaʿlā al-Khalīlī, no. 157 |  |
+| shuba_muzaffar 200 | lower | every one | like words by another road | The Muṣannaf of Ibn Abī Shayba, no. 4367 |  |
+| shuba_najih 98 | lower | every one | like words by another road | The Musnad of Ibn al-Jaʿd, no. 64 |  |
+| thawri_sari 2 | lower | every one | like words by another road | The Muṣannaf of Ibn Abī Shayba, no. 23528 |  |
+| uyayna_tai 54 | lower | every one | like words by another road | The Seeker's Goal: The Additional Hadiths of the Musnad of al-Ḥārith, no. 954 |  |
+| uyayna_tai 107 | lower | every one | like words by another road | The Muṣannaf of Ibn Abī Shayba, no. 7417 |  |
+| ashyab 17 | lower | every one | stands at the same place | The Musnad of Aḥmad b. Ḥanbal, no. 13246 |  |
+| ashyab 18 | lower | every one | stands at the same place | Ibn Mājah 3562 |  |
+| layth_bukayr 3 | lower | every one | stands at the same place | The Lexicon of the Companions by Ibn Qāniʿ, no. 985 |  |
+| thawri_firyabi 294 | lower | every one | stands at the same place | The Great Elucidation by Ibn Baṭṭa, no. 894 |  |
+| thawri_sari 127 | lower | every one | stands at the same place | The Great Lexicon of al-Ṭabarānī, no. 17174 |  |
+| zuhri_abbar 17 | lower | every one | stands at the same place | The Great Book of Generations by Ibn Saʿd, no. 2138 |  |
+| zuhri_abbar 98 | lower | every one | stands at the same place | The History of Damascus by Ibn ʿAsākir, no. 13142 |  |
+| zuhri_yaman 10 | lower | every one | stands at the same place | The History of Damascus by Ibn ʿAsākir, no. 10877 |  |
