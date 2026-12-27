@@ -581,7 +581,7 @@ Things about the test itself:
 - **No person has checked the readings yet.** An AI assistant typed in the sheets from their editions, matched the names in the chains to our
   list, and did every reading that this page calls "by eye". Each one is a line in [labels/lost_teachers](../labels/lost_teachers), so that a
   scholar can go through them, and [the next section](#what-a-scholar-should-check-first) says where to begin. The scored figures do not use the readings by eye, but the share of chains that are fuller
-  does. Which AI, and what else it did here, is in [How AI was used](../docs/METHODS.md#how-ai-was-used).
+  does. Which AI it was, and when, is in [the note beside the labels](../labels/lost_teachers/README.md).
 - The search does not find everything, and it can find the wrong thing. The figures are [above](#what-we-found-and-what-we-could-use).
 - "Later books" always means the books our data holds. They are strong in hadith and weak in early law.
 
