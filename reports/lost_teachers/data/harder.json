@@ -1,0 +1,626 @@
+{
+ "A": {
+  "all": {
+   "likeness": {
+    "n": 8186,
+    "sayings": 3530,
+    "rate": 0.6795,
+    "low": 0.6738,
+    "high": 0.6851
+   },
+   "closest": {
+    "n": 8186,
+    "sayings": 3530,
+    "rate": 0.6644,
+    "low": 0.6586,
+    "high": 0.6707
+   },
+   "gap": {
+    "n": 8186,
+    "sayings": 3530,
+    "rate": 0.0151,
+    "low": 0.0139,
+    "high": 0.0163
+   },
+   "voted": {
+    "n": 8186,
+    "sayings": 3530,
+    "rate": 0.5603,
+    "low": 0.5479,
+    "high": 0.5735
+   },
+   "real": {
+    "n": 8186,
+    "sayings": 3530,
+    "rate": 0.3221,
+    "low": 0.3114,
+    "high": 0.3323
+   },
+   "same": {
+    "n": 8186,
+    "sayings": 3530,
+    "rate": 0.1175,
+    "low": 0.107,
+    "high": 0.1294
+   }
+  },
+  "died 131 to 170": {
+   "likeness": {
+    "n": 3452,
+    "sayings": 2205,
+    "rate": 0.6671,
+    "low": 0.6604,
+    "high": 0.6732
+   },
+   "closest": {
+    "n": 3452,
+    "sayings": 2205,
+    "rate": 0.6502,
+    "low": 0.6431,
+    "high": 0.6568
+   },
+   "gap": {
+    "n": 3452,
+    "sayings": 2205,
+    "rate": 0.0169,
+    "low": 0.0151,
+    "high": 0.0189
+   },
+   "voted": {
+    "n": 3452,
+    "sayings": 2205,
+    "rate": 0.5794,
+    "low": 0.5617,
+    "high": 0.5963
+   },
+   "real": {
+    "n": 3452,
+    "sayings": 2205,
+    "rate": 0.3216,
+    "low": 0.3052,
+    "high": 0.3371
+   },
+   "same": {
+    "n": 3452,
+    "sayings": 2205,
+    "rate": 0.0991,
+    "low": 0.0875,
+    "high": 0.1116
+   }
+  },
+  "died 171 to 215": {
+   "likeness": {
+    "n": 3273,
+    "sayings": 2173,
+    "rate": 0.7321,
+    "low": 0.7251,
+    "high": 0.7385
+   },
+   "closest": {
+    "n": 3273,
+    "sayings": 2173,
+    "rate": 0.7215,
+    "low": 0.7141,
+    "high": 0.7284
+   },
+   "gap": {
+    "n": 3273,
+    "sayings": 2173,
+    "rate": 0.0106,
+    "low": 0.0089,
+    "high": 0.0124
+   },
+   "voted": {
+    "n": 3273,
+    "sayings": 2173,
+    "rate": 0.5261,
+    "low": 0.5078,
+    "high": 0.544
+   },
+   "real": {
+    "n": 3273,
+    "sayings": 2173,
+    "rate": 0.3217,
+    "low": 0.3046,
+    "high": 0.3384
+   },
+   "same": {
+    "n": 3273,
+    "sayings": 2173,
+    "rate": 0.1522,
+    "low": 0.1381,
+    "high": 0.1672
+   }
+  },
+  "died by 130": {
+   "likeness": {
+    "n": 1461,
+    "sayings": 1082,
+    "rate": 0.5909,
+    "low": 0.5812,
+    "high": 0.6018
+   },
+   "closest": {
+    "n": 1461,
+    "sayings": 1082,
+    "rate": 0.5702,
+    "low": 0.5594,
+    "high": 0.5818
+   },
+   "gap": {
+    "n": 1461,
+    "sayings": 1082,
+    "rate": 0.0207,
+    "low": 0.0175,
+    "high": 0.024
+   },
+   "voted": {
+    "n": 1461,
+    "sayings": 1082,
+    "rate": 0.5921,
+    "low": 0.5658,
+    "high": 0.6166
+   },
+   "real": {
+    "n": 1461,
+    "sayings": 1082,
+    "rate": 0.3244,
+    "low": 0.3027,
+    "high": 0.3499
+   },
+   "same": {
+    "n": 1461,
+    "sayings": 1082,
+    "rate": 0.0835,
+    "low": 0.0669,
+    "high": 0.0997
+   }
+  }
+ },
+ "B": {
+  "all": {
+   "likeness": {
+    "n": 8404,
+    "sayings": 3588,
+    "rate": 0.6786,
+    "low": 0.6726,
+    "high": 0.6849
+   },
+   "closest": {
+    "n": 8404,
+    "sayings": 3588,
+    "rate": 0.6638,
+    "low": 0.6573,
+    "high": 0.6704
+   },
+   "gap": {
+    "n": 8404,
+    "sayings": 3588,
+    "rate": 0.0147,
+    "low": 0.0136,
+    "high": 0.016
+   },
+   "voted": {
+    "n": 8404,
+    "sayings": 3588,
+    "rate": 0.5684,
+    "low": 0.5566,
+    "high": 0.5807
+   },
+   "real": {
+    "n": 8404,
+    "sayings": 3588,
+    "rate": 0.3118,
+    "low": 0.3015,
+    "high": 0.3216
+   },
+   "same": {
+    "n": 8404,
+    "sayings": 3588,
+    "rate": 0.1198,
+    "low": 0.1108,
+    "high": 0.1295
+   }
+  },
+  "died 131 to 170": {
+   "likeness": {
+    "n": 3460,
+    "sayings": 2180,
+    "rate": 0.6598,
+    "low": 0.6532,
+    "high": 0.6666
+   },
+   "closest": {
+    "n": 3460,
+    "sayings": 2180,
+    "rate": 0.6448,
+    "low": 0.6379,
+    "high": 0.6522
+   },
+   "gap": {
+    "n": 3460,
+    "sayings": 2180,
+    "rate": 0.015,
+    "low": 0.0131,
+    "high": 0.0169
+   },
+   "voted": {
+    "n": 3460,
+    "sayings": 2180,
+    "rate": 0.5818,
+    "low": 0.5644,
+    "high": 0.5979
+   },
+   "real": {
+    "n": 3460,
+    "sayings": 2180,
+    "rate": 0.3191,
+    "low": 0.3045,
+    "high": 0.3348
+   },
+   "same": {
+    "n": 3460,
+    "sayings": 2180,
+    "rate": 0.0991,
+    "low": 0.0875,
+    "high": 0.1097
+   }
+  },
+  "died 171 to 215": {
+   "likeness": {
+    "n": 3478,
+    "sayings": 2271,
+    "rate": 0.731,
+    "low": 0.7236,
+    "high": 0.7386
+   },
+   "closest": {
+    "n": 3478,
+    "sayings": 2271,
+    "rate": 0.7182,
+    "low": 0.7104,
+    "high": 0.7261
+   },
+   "gap": {
+    "n": 3478,
+    "sayings": 2271,
+    "rate": 0.0128,
+    "low": 0.011,
+    "high": 0.0146
+   },
+   "voted": {
+    "n": 3478,
+    "sayings": 2271,
+    "rate": 0.548,
+    "low": 0.5302,
+    "high": 0.5651
+   },
+   "real": {
+    "n": 3478,
+    "sayings": 2271,
+    "rate": 0.2979,
+    "low": 0.2827,
+    "high": 0.3132
+   },
+   "same": {
+    "n": 3478,
+    "sayings": 2271,
+    "rate": 0.1541,
+    "low": 0.1416,
+    "high": 0.1672
+   }
+  },
+  "died by 130": {
+   "likeness": {
+    "n": 1466,
+    "sayings": 1074,
+    "rate": 0.5984,
+    "low": 0.5885,
+    "high": 0.6091
+   },
+   "closest": {
+    "n": 1466,
+    "sayings": 1074,
+    "rate": 0.5795,
+    "low": 0.5685,
+    "high": 0.591
+   },
+   "gap": {
+    "n": 1466,
+    "sayings": 1074,
+    "rate": 0.019,
+    "low": 0.0159,
+    "high": 0.022
+   },
+   "voted": {
+    "n": 1466,
+    "sayings": 1074,
+    "rate": 0.5853,
+    "low": 0.5569,
+    "high": 0.6122
+   },
+   "real": {
+    "n": 1466,
+    "sayings": 1074,
+    "rate": 0.3274,
+    "low": 0.3043,
+    "high": 0.3529
+   },
+   "same": {
+    "n": 1466,
+    "sayings": 1074,
+    "rate": 0.0873,
+    "low": 0.0701,
+    "high": 0.1048
+   }
+  }
+ },
+ "sheets": {
+  "booklet": {
+   "likeness": {
+    "n": 470,
+    "sayings": 470,
+    "rate": 0.717,
+    "low": 0.6998,
+    "high": 0.733
+   },
+   "closest": {
+    "n": 470,
+    "sayings": 470,
+    "rate": 0.7082,
+    "low": 0.6892,
+    "high": 0.7265
+   },
+   "gap": {
+    "n": 470,
+    "sayings": 470,
+    "rate": 0.0088,
+    "low": 0.0002,
+    "high": 0.0173
+   },
+   "voted": {
+    "n": 470,
+    "sayings": 470,
+    "rate": 0.3766,
+    "low": 0.3297,
+    "high": 0.4213
+   },
+   "real": {
+    "n": 470,
+    "sayings": 470,
+    "rate": 0.217,
+    "low": 0.1809,
+    "high": 0.2532
+   },
+   "same": {
+    "n": 470,
+    "sayings": 470,
+    "rate": 0.4064,
+    "low": 0.3596,
+    "high": 0.4532
+   }
+  },
+  "collection": {
+   "likeness": {
+    "n": 465,
+    "sayings": 465,
+    "rate": 0.6679,
+    "low": 0.6504,
+    "high": 0.6842
+   },
+   "closest": {
+    "n": 465,
+    "sayings": 465,
+    "rate": 0.6589,
+    "low": 0.6408,
+    "high": 0.6756
+   },
+   "gap": {
+    "n": 465,
+    "sayings": 465,
+    "rate": 0.009,
+    "low": 0.0011,
+    "high": 0.017
+   },
+   "voted": {
+    "n": 465,
+    "sayings": 465,
+    "rate": 0.3591,
+    "low": 0.3161,
+    "high": 0.4022
+   },
+   "real": {
+    "n": 465,
+    "sayings": 465,
+    "rate": 0.2753,
+    "low": 0.2366,
+    "high": 0.3161
+   },
+   "same": {
+    "n": 465,
+    "sayings": 465,
+    "rate": 0.3656,
+    "low": 0.3225,
+    "high": 0.4086
+   }
+  },
+  "papyrus": {
+   "likeness": {
+    "n": 21,
+    "sayings": 21,
+    "rate": 0.7291,
+    "low": 0.6791,
+    "high": 0.776
+   },
+   "closest": {
+    "n": 21,
+    "sayings": 21,
+    "rate": 0.7347,
+    "low": 0.6831,
+    "high": 0.7841
+   },
+   "gap": {
+    "n": 21,
+    "sayings": 21,
+    "rate": -0.0056,
+    "low": -0.0296,
+    "high": 0.0157
+   },
+   "voted": {
+    "n": 21,
+    "sayings": 21,
+    "rate": 0.3333,
+    "low": 0.1429,
+    "high": 0.5238
+   },
+   "real": {
+    "n": 21,
+    "sayings": 21,
+    "rate": 0.3333,
+    "low": 0.1429,
+    "high": 0.5238
+   },
+   "same": {
+    "n": 21,
+    "sayings": 21,
+    "rate": 0.3333,
+    "low": 0.1429,
+    "high": 0.5238
+   }
+  }
+ },
+ "sheets_three": {
+  "booklet": {
+   "likeness": {
+    "n": 301,
+    "sayings": 301,
+    "rate": 0.727,
+    "low": 0.7054,
+    "high": 0.7491
+   },
+   "closest": {
+    "n": 301,
+    "sayings": 301,
+    "rate": 0.7138,
+    "low": 0.689,
+    "high": 0.7374
+   },
+   "gap": {
+    "n": 301,
+    "sayings": 301,
+    "rate": 0.0132,
+    "low": 0.0022,
+    "high": 0.0233
+   },
+   "voted": {
+    "n": 301,
+    "sayings": 301,
+    "rate": 0.495,
+    "low": 0.4385,
+    "high": 0.5482
+   },
+   "real": {
+    "n": 301,
+    "sayings": 301,
+    "rate": 0.2359,
+    "low": 0.1894,
+    "high": 0.2824
+   },
+   "same": {
+    "n": 301,
+    "sayings": 301,
+    "rate": 0.2691,
+    "low": 0.2226,
+    "high": 0.3189
+   }
+  },
+  "collection": {
+   "likeness": {
+    "n": 338,
+    "sayings": 338,
+    "rate": 0.661,
+    "low": 0.6385,
+    "high": 0.6829
+   },
+   "closest": {
+    "n": 338,
+    "sayings": 338,
+    "rate": 0.6531,
+    "low": 0.6274,
+    "high": 0.679
+   },
+   "gap": {
+    "n": 338,
+    "sayings": 338,
+    "rate": 0.0079,
+    "low": -0.0025,
+    "high": 0.0186
+   },
+   "voted": {
+    "n": 338,
+    "sayings": 338,
+    "rate": 0.4083,
+    "low": 0.355,
+    "high": 0.4615
+   },
+   "real": {
+    "n": 338,
+    "sayings": 338,
+    "rate": 0.2988,
+    "low": 0.2515,
+    "high": 0.3462
+   },
+   "same": {
+    "n": 338,
+    "sayings": 338,
+    "rate": 0.2929,
+    "low": 0.2485,
+    "high": 0.3432
+   }
+  },
+  "papyrus": {
+   "likeness": {
+    "n": 16,
+    "sayings": 16,
+    "rate": 0.7382,
+    "low": 0.6755,
+    "high": 0.7972
+   },
+   "closest": {
+    "n": 16,
+    "sayings": 16,
+    "rate": 0.7342,
+    "low": 0.6666,
+    "high": 0.7956
+   },
+   "gap": {
+    "n": 16,
+    "sayings": 16,
+    "rate": 0.004,
+    "low": -0.0148,
+    "high": 0.0248
+   },
+   "voted": {
+    "n": 16,
+    "sayings": 16,
+    "rate": 0.375,
+    "low": 0.1875,
+    "high": 0.625
+   },
+   "real": {
+    "n": 16,
+    "sayings": 16,
+    "rate": 0.3125,
+    "low": 0.0625,
+    "high": 0.5625
+   },
+   "same": {
+    "n": 16,
+    "sayings": 16,
+    "rate": 0.3125,
+    "low": 0.125,
+    "high": 0.5625
+   }
+  }
+ }
+}

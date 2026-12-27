@@ -1,0 +1,113 @@
+id: oi17627
+kind: papyrus
+model: claude-opus-5-6
+title: 'Chicago OI 17627: al-Zuhrī through ʿUqayl b. Khālid and al-Layth'
+teacher: 7272
+road: [5688, 6641]
+written: 210
+edition: Nabia Abbott, Studies in Arabic Literary Papyri II (Chicago, 1967), Document 6, pp. 166–168; read with Hüseyin Akgün’s corrections (DAAD
+  20/2, 2020, pp. 651–687)
+note: The papyrus is dated by its hand to the late 2nd or early 3rd century AH. ʿUqayl died in 144 and al-Layth in 175.
+skipped:
+- 'no': '1'
+  why: the top is lost; what is left is a remark on what counts as a sound report
+- 'no': '9'
+  why: “the like of this report”, without a text of its own
+reports:
+- 'no': "2"
+  page: "166"
+  names: [720]
+  level: prophet
+  text: "من احب ان يبسط له في رزقه وينسأ له في اثره فليصل رحمه"
+  note: the last two words are restored by Abbott
+- 'no': "3"
+  page: "166"
+  names: []
+  level: prophet, broken
+  text: "اذا اخصبت الارض فانزلوا عن ظهركم فاعطوه حقه من الكلا واذا اجدبت الارض فامضوا عليها بنقيها وعليكم بالدلجة فان الارض تطوى بالليل"
+  note: “it has reached us”; the opening as Akgün reads it, where Abbott guessed differently
+- 'no': "4"
+  page: "166"
+  names: [5594, 4049]
+  level: prophet
+  text: "كان اذا اخذ مضجعه نفث في يديه وقرا فيهما بالمعوذات ثم مسح بهما جسده"
+  note: as Akgün reads it; Abbott could not make out the middle
+- 'no': "5"
+  page: "166"
+  names: []
+  level: prophet, broken
+  text: "صلى على المتسحرين ثلثا واستغفر لهم ثلثا"
+  note: “it has reached us”; ʿUqayl was unsure and had it written down for him
+- 'no': "6"
+  page: "166"
+  names: []
+  level: prophet, broken
+  text: "كان يسال عن الرويا فيجيبه الرجل فاذا ابوا يسالهم مرارا فلم يخبره احد منهم بشي فرا اظفارهم قد طالت ودخلها وسخ فقال ترون وترون هذا في اظفاركم"
+  note: “it has reached us”
+- 'no': "7"
+  page: "166–167"
+  names: []
+  level: prophet, broken
+  text: "كان اسمح الناس وكان اسمح ما يكون في رمضان"
+  note: “it has reached us”
+- 'no': "8"
+  page: "167"
+  names: [118]
+  level: prophet, broken
+  text: "خلق الله النسمة قال ملك الارحام معرضا يا رب اذكر ام انثى فيقضي اليه امره فيقول يا رب اشقي ام سعيد فيقضي اليه امره فيكتب بين عينيه ما\
+    \ هو لاق حتى النكبة ينكبها"
+  note: the last line as Akgün reads it
+- 'no': "10"
+  page: "167"
+  names: [5594, 4049]
+  level: prophet
+  text: "ما من نبي يموت حتى يرا مقعده من الجنة ثم يخير فلما كان عند وفاته قال بل الرفيق الاعلى فكان اخر كلامه حتى لقي الله في الافق الاعلى وهو\
+    \ يتناظر الى السقف ثم يقول اللهم الرفيق الاعلى قالت عايشة اذا لا يختارنا وعرفت انه الحديث الذي كان يحدث به"
+  note: two short phrases restored by Abbott
+- 'no': "11"
+  page: "167"
+  names: []
+  level: prophet, broken
+  text: "لا ربا في ال"
+  torn: true
+  note: “it has reached us”; Abbott completes it with “a slave for two”, Akgün with “animals”
+- 'no': "12"
+  page: "167"
+  names: []
+  level: prophet, broken
+  text: "لقنوا موتاكم لا اله الا الله فانها تهدم ما قبلها فقيل كيف هي للاحياء يا رسول الله فقال هي للاحياء اهدم"
+  note: “it has reached us”
+- 'no': "13"
+  page: "167"
+  names: []
+  level: later
+  text: "قد كان رجال من [...] يلقنوا موتاهم حتى اذا اعياهم زعزعوه ولقنوه اياها حتى يموت"
+  torn: true
+- 'no': "14"
+  page: "167"
+  names: []
+  level: prophet, broken
+  text: "ان رسول الله قد اخذ الجزية من مجوس هجر فاخذ عمر بن الخطاب من مجوس السواد الجزية واخذ عثمان بن عفان من البربر الجزية"
+  note: “it has reached us”
+- 'no': "15"
+  page: "167"
+  names: [0, 0]
+  level: prophet
+  text: "ان رسول الله دعي الى رجل من بني سلمة توفي فلما حضره سال عنه فاثني عليه خيرا في عفافه وجواره من رجل كان مسيكا يعني بخيلا فقال يا بني سلمة\
+    \ اي داء ادوى من الشح فصلوا على صاحبكم"
+  note: 'the names behind al-Zuhrī are torn: “ʿAbd Allāh b. … Zayd b. …”; Abbott and Akgün fill the gap differently'
+- 'no': "16"
+  page: "167–168"
+  names: []
+  level: prophet, broken
+  text: "صنعت لرسول الله نمرة فلبسها ثم خرج متزرا بها فقعد وهو يضرب على يده فعجب بها ابا بكر اذ قال رجل يا رسول الله اكسنيها فدخل فاتزر ازاره\
+    \ الذي كان اتزر ونزعها وخرج بها فرما بها الى الرجل الذي كان ساله اياها قال ولامه الناس وقالوا ارايت عجب رسول الله بها وتخلخل ازاره ثم سالته\
+    \ فقال قد كان ما كان قال وتوفي رسول الله وله نمرة قد نسج له فدفن فيها"
+  note: told by al-Zuhrī himself, no source named
+- 'no': "17"
+  page: "168"
+  names: []
+  level: prophet, broken
+  text: "لما نحر يوم الحديبية فامرهم ان يحلقوا فلم يفعلوا ثم امرهم الثانية والثالثة فلم يفعلوا فدخل على ام سلمة"
+  torn: true
+  note: breaks off here

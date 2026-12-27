@@ -1,0 +1,180 @@
+sheet,no,score,version_id,reading,model
+amash_waki,38,0.351,52493800,same report,claude-opus-5-6
+ap4741,3,0.452,59908800,different,claude-opus-5-6
+ashyab,31,0.43,18954300,same report,claude-opus-5-6
+ashyab,34,0.598,37718400,same report,claude-opus-5-6
+awzai_hadhlam,7,0.428,27945300,same report,claude-opus-5-6
+awzai_hadhlam,15,0.407,23332600,different,claude-opus-5-6
+awzai_hadhlam,16,0.397,12092600,same report,claude-opus-5-6
+awzai_hadhlam,37,0.39,68865500,same report,claude-opus-5-6
+awzai_hadhlam,43,0.388,62106100,different,claude-opus-5-6
+ayyub_ismail,1,0.393,29359200,same report,claude-opus-5-6
+ayyub_ismail,5,0.359,41375300,same report,claude-opus-5-6
+ayyub_ismail,9,0.494,3353900,same report,claude-opus-5-6
+ayyub_ismail,10,0.443,69154600,same report,claude-opus-5-6
+ayyub_ismail,11,0.463,13178400,same report,claude-opus-5-6
+ayyub_ismail,14,0.489,9869500,same report,claude-opus-5-6
+ayyub_ismail,26,0.371,18770300,same report,claude-opus-5-6
+ayyub_ismail,28,0.461,8690200,same report,claude-opus-5-6
+ayyub_ismail,29,0.497,1606400,same report,claude-opus-5-6
+ayyub_ismail,42,0.454,55711800,same report,claude-opus-5-6
+ayyub_ismail,46,0.423,1660400,same report,claude-opus-5-6
+ayyub_ismail,50,0.447,40909900,same report,claude-opus-5-6
+chicago_single,3.12,0.389,55301400,different,claude-opus-5-6
+chicago_single,4.12,0.484,41936400,same report,claude-opus-5-6
+chicago_single,4.16,0.496,24484300,same report,claude-opus-5-6
+jurayj,6,0.428,53882500,same report,claude-opus-5-6
+jurayj,19,0.476,4381600,same report,claude-opus-5-6
+jurayj,24,0.478,67688000,same report,claude-opus-5-6
+jurayj,44,0.378,2368400,same report,claude-opus-5-6
+layth_zughba,1392,0.422,2103700,same report,claude-opus-5-6
+oi17627,7,0.485,41523900,same report,claude-opus-5-6
+oi17627,10,0.492,51915300,same report,claude-opus-5-6
+oi17627,17,0.482,46378500,same report,claude-opus-5-6
+oi17628,5,0.435,68833900,same report,claude-opus-5-6
+oi17628,12,0.361,22326000,unsure,claude-opus-5-6
+shuba_muzaffar,8,0.454,29909200,same report,claude-opus-5-6
+shuba_muzaffar,14,0.469,15264800,same report,claude-opus-5-6
+shuba_muzaffar,21,0.41,9325300,different,claude-opus-5-6
+shuba_muzaffar,24,0.368,15629300,same report,claude-opus-5-6
+shuba_muzaffar,34,0.444,31215300,same report,claude-opus-5-6
+shuba_muzaffar,40,0.419,18933103,same report,claude-opus-5-6
+shuba_muzaffar,45,0.366,12092500,same report,claude-opus-5-6
+shuba_muzaffar,52,0.475,53424000,same report,claude-opus-5-6
+shuba_muzaffar,53,0.412,16742200,different,claude-opus-5-6
+shuba_muzaffar,63,0.377,15629900,different,claude-opus-5-6
+shuba_muzaffar,65,0.47,28873000,same report,claude-opus-5-6
+shuba_muzaffar,68,0.489,23823800,different,claude-opus-5-6
+shuba_muzaffar,81,0.381,5984600,same report,claude-opus-5-6
+shuba_muzaffar,84,0.396,12356600,same report,claude-opus-5-6
+shuba_muzaffar,92,0.488,2779400,different,claude-opus-5-6
+shuba_muzaffar,101,0.489,30495700,same report,claude-opus-5-6
+shuba_muzaffar,104,0.355,41987200,same report,claude-opus-5-6
+shuba_muzaffar,117,0.462,15636800,different,claude-opus-5-6
+shuba_muzaffar,125,0.358,50182100,different,claude-opus-5-6
+shuba_muzaffar,136,0.378,7218600,same report,claude-opus-5-6
+shuba_muzaffar,138,0.409,17988100,different,claude-opus-5-6
+shuba_muzaffar,142,0.433,52741600,different,claude-opus-5-6
+shuba_muzaffar,144,0.493,45365800,same report,claude-opus-5-6
+shuba_muzaffar,148,0.419,50801300,different,claude-opus-5-6
+shuba_muzaffar,170,0.48,41021600,same report,claude-opus-5-6
+shuba_muzaffar,179,0.489,12362500,unsure,claude-opus-5-6
+shuba_muzaffar,182,0.452,18833200,same report,claude-opus-5-6
+shuba_muzaffar,186,0.471,15747800,unsure,claude-opus-5-6
+shuba_muzaffar,187,0.454,10526100,different,claude-opus-5-6
+shuba_muzaffar,188,0.376,52331800,different,claude-opus-5-6
+shuba_muzaffar,201,0.462,55845500,same report,claude-opus-5-6
+shuba_muzaffar,210,0.456,22945700,same report,claude-opus-5-6
+shuba_najih,53,0.485,4758300,same report,claude-opus-5-6
+shuba_najih,54,0.364,36098900,same report,claude-opus-5-6
+shuba_najih,56,0.425,29149300,different,claude-opus-5-6
+shuba_najih,78,0.453,48874600,same report,claude-opus-5-6
+shuba_najih,85,0.408,35281800,same report,claude-opus-5-6
+shuba_najih,86,0.389,11013700,same report,claude-opus-5-6
+shuba_najih,110,0.37,54546401,different,claude-opus-5-6
+shuba_najih,111,0.418,15646200,different,claude-opus-5-6
+thawri_firyabi,220,0.409,65125800,same report,claude-opus-5-6
+thawri_firyabi,231,0.464,17690100,same report,claude-opus-5-6
+thawri_firyabi,241,0.448,20036600,same report,claude-opus-5-6
+thawri_firyabi,296,0.48,35039900,same report,claude-opus-5-6
+thawri_firyabi,317,0.462,34371100,same report,claude-opus-5-6
+thawri_sari,12,0.374,44907700,same report,claude-opus-5-6
+thawri_sari,29,0.455,3664700,same report,claude-opus-5-6
+thawri_sari,60,0.446,3226700,different,claude-opus-5-6
+thawri_sari,72,0.47,55971200,same report,claude-opus-5-6
+thawri_sari,94,0.485,46379900,different,claude-opus-5-6
+thawri_sari,99,0.4,23178900,different,claude-opus-5-6
+thawri_sari,102,0.388,47628600,same report,claude-opus-5-6
+thawri_sari,106,0.402,50738200,same report,claude-opus-5-6
+thawri_sari,116,0.387,35883700,same report,claude-opus-5-6
+thawri_sari,119,0.46,29974600,same report,claude-opus-5-6
+thawri_sari,128,0.47,23481900,same report,claude-opus-5-6
+thawri_sari,129,0.486,2302200,same report,claude-opus-5-6
+thawri_sari,134,0.432,21578900,unsure,claude-opus-5-6
+thawri_sari,145,0.478,21692000,same report,claude-opus-5-6
+thawri_sari,149,0.41,14014100,same report,claude-opus-5-6
+thawri_sari,164,0.473,5175100,same report,claude-opus-5-6
+thawri_sari,166,0.351,21402200,different,claude-opus-5-6
+thawri_sari,169,0.44,6981900,same report,claude-opus-5-6
+thawri_sari,170,0.417,3851600,same report,claude-opus-5-6
+thawri_sari,174,0.472,3198900,same report,claude-opus-5-6
+thawri_sari,179,0.352,4121800,same report,claude-opus-5-6
+thawri_sari,190,0.443,21494600,different,claude-opus-5-6
+thawri_sari,205,0.493,49462900,same report,claude-opus-5-6
+thawri_sari,207,0.417,22230800,different,claude-opus-5-6
+ubayd,2,0.471,1322000,different,claude-opus-5-6
+ubayd,5,0.468,29191300,same report,claude-opus-5-6
+ubayd,12,0.362,24606700,same report,claude-opus-5-6
+ubayd,16,0.491,12461900,same report,claude-opus-5-6
+ubayd,23,0.45,4068700,same report,claude-opus-5-6
+ubayd,25,0.475,8507000,same report,claude-opus-5-6
+ubayd,27,0.372,26396200,same report,claude-opus-5-6
+ubayd,33,0.473,23236500,same report,claude-opus-5-6
+ubayd,38,0.373,23377700,same report,claude-opus-5-6
+ubayd,48,0.408,4050500,different,claude-opus-5-6
+ubayd,49,0.442,27626300,same report,claude-opus-5-6
+ubayd,68,0.389,31511400,different,claude-opus-5-6
+ubayd,75,0.449,43905800,same report,claude-opus-5-6
+ubayd,76,0.376,49480000,same report,claude-opus-5-6
+ubayd,78,0.466,24334500,same report,claude-opus-5-6
+ubayd,83,0.377,11764800,same report,claude-opus-5-6
+ubayd,87,0.424,13440700,same report,claude-opus-5-6
+ubayd,95,0.391,23719700,same report,claude-opus-5-6
+ubayd,110,0.488,28289000,same report,claude-opus-5-6
+uyayna_marwazi,10,0.483,40383300,same report,claude-opus-5-6
+uyayna_marwazi,27,0.46,17193000,same report,claude-opus-5-6
+uyayna_marwazi,41,0.386,22314500,different,claude-opus-5-6
+uyayna_marwazi,47,0.418,50866300,same report,claude-opus-5-6
+uyayna_marwazi,50,0.609,11213600,same report,claude-opus-5-6
+uyayna_tai,11,0.41,66836800,same report,claude-opus-5-6
+uyayna_tai,20b,0.475,25341200,same report,claude-opus-5-6
+uyayna_tai,25,0.469,30018100,same report,claude-opus-5-6
+uyayna_tai,33,0.449,38400,same report,claude-opus-5-6
+uyayna_tai,39,0.443,53855600,same report,claude-opus-5-6
+uyayna_tai,41,0.494,53634800,same report,claude-opus-5-6
+uyayna_tai,44,0.453,67376100,same report,claude-opus-5-6
+uyayna_tai,45i,0.439,11086100,same report,claude-opus-5-6
+uyayna_tai,45o,0.434,11203900,same report,claude-opus-5-6
+uyayna_tai,45r,0.368,53870800,same report,claude-opus-5-6
+uyayna_tai,58b,0.698,1378400,same report,claude-opus-5-6
+uyayna_tai,61,0.392,45077500,same report,claude-opus-5-6
+uyayna_tai,65,0.386,13175800,same report,claude-opus-5-6
+uyayna_tai,66e,0.475,21820700,same report,claude-opus-5-6
+uyayna_tai,69,0.477,16920400,same report,claude-opus-5-6
+uyayna_tai,91,0.495,11041600,same report,claude-opus-5-6
+uyayna_tai,93,0.365,16043401,same report,claude-opus-5-6
+uyayna_tai,100,0.48,23769500,same report,claude-opus-5-6
+uyayna_tai,101b,0.494,43358300,same report,claude-opus-5-6
+uyayna_tai,103,0.422,16016800,same report,claude-opus-5-6
+uyayna_tai,104,0.4,50861300,same report,claude-opus-5-6
+uyayna_tai,109b,0.353,53856100,same report,claude-opus-5-6
+uyayna_tai,110,0.538,4803100,same report,claude-opus-5-6
+uyayna_tai,112b,0.45,42300100,same report,claude-opus-5-6
+uyayna_tai,121,0.635,70156600,same report,claude-opus-5-6
+uyayna_tai,125,0.562,15503100,different,claude-opus-5-6
+uyayna_tai,140b,0.435,53654400,same report,claude-opus-5-6
+zuhri_abbar,10,0.382,5485500,same report,claude-opus-5-6
+zuhri_abbar,18,0.394,27960100,different,claude-opus-5-6
+zuhri_abbar,24,0.631,29989500,same report,claude-opus-5-6
+zuhri_abbar,30,0.412,59529300,same report,claude-opus-5-6
+zuhri_abbar,31,0.364,4679100,same report,claude-opus-5-6
+zuhri_abbar,33,0.382,4896300,same report,claude-opus-5-6
+zuhri_abbar,34,0.462,26937400,same report,claude-opus-5-6
+zuhri_abbar,36,0.383,10567200,same report,claude-opus-5-6
+zuhri_abbar,42,0.42,6154700,different,claude-opus-5-6
+zuhri_abbar,51,0.414,29448100,same report,claude-opus-5-6
+zuhri_abbar,73,0.355,144600,different,claude-opus-5-6
+zuhri_abbar,74,0.376,31488000,same report,claude-opus-5-6
+zuhri_abbar,75,0.38,52051900,same report,claude-opus-5-6
+zuhri_abbar,86,0.414,21092400,same report,claude-opus-5-6
+zuhri_abbar,87,0.488,21092400,same report,claude-opus-5-6
+zuhri_abbar,101,0.355,11783000,same report,claude-opus-5-6
+zuhri_abbar,120,0.41,35173700,same report,claude-opus-5-6
+zuhri_abbar,133,0.379,19531800,different,claude-opus-5-6
+zuhri_dhuhli,6,0.416,190400,same report,claude-opus-5-6
+zuhri_dhuhli,19,0.454,32014100,same report,claude-opus-5-6
+zuhri_dhuhli,60,0.444,41606200,same report,claude-opus-5-6
+zuhri_dhuhli,89,0.467,67709600,same report,claude-opus-5-6
+zuhri_dhuhli,90,0.461,29458500,same report,claude-opus-5-6
+zuhri_yaman,18,0.432,52361000,same report,claude-opus-5-6
+zuhri_yaman,37,0.482,2109400,same report,claude-opus-5-6

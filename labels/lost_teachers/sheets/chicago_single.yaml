@@ -1,0 +1,179 @@
+id: chicago_single
+kind: papyrus
+model: claude-opus-5-6
+title: Single reports of our teachers on five other Chicago leaves
+teacher: 7863
+road: []
+written: 220
+edition: Nabia Abbott, Studies in Arabic Literary Papyri II (Chicago, 1967), Documents 3, 4, 5, 9, 12
+note: 'Each report has its own teacher and its own road. The numbers are Abbott’s: document, then report.'
+skipped:
+- 'no': 3, rest
+  why: mostly “it has reached us” without a teacher; no. 11 names Mālik for a prayer
+- 'no': 4.4, 4.6
+  why: rulings of ʿAṭāʾ, two or three words
+- 'no': '9.8'
+  why: Ḥammād b. Salama, too torn
+- 'no': '12.4'
+  why: Muḥammad b. ʿAmr, not one of our teachers
+reports:
+- 'no': "3.12"
+  page: "130"
+  names: []
+  level: prophet, broken
+  text: "اذا نزل بكم هم او شدة فقولوا لا اله الا الله الحليم الكريم سبحانه تبارك الله رب العرش العظيم والحمد لله رب العالمين"
+  teacher: 7272
+  road: [5688]
+  note: OI 17622; four words restored by Abbott; no source named
+- 'no': "4.2"
+  page: "146"
+  names: [4967]
+  level: companion
+  text: "ان ابن عمر كان يغتسل اذا رما الجمار"
+  teacher: 7863
+  road: [5421]
+  note: OI 17623; through al-Musayyab b. Sharīk from ʿUbayd Allāh b. ʿUmar
+- 'no': "4.3"
+  page: "146"
+  names: [4967]
+  level: companion
+  text: "ان ابن عمر كان يغسل راسه بالخطمي حين يرمي الجمرة فيحلق راسه بعد ما يغسل وكان لا يرى بذلك باسا"
+  teacher: 7863
+  road: [5421]
+  note: OI 17623; the same road
+- 'no': "4.7"
+  page: "146"
+  names: [4967]
+  level: companion
+  text: "ابن عمر انه كان يمشي اذا رما الجمار ذاهبا وحده"
+  teacher: 7863
+  road: [5421]
+  note: OI 17623; the same road
+- 'no': "4.10"
+  page: "147"
+  names: [7863, 5913]
+  level: companion
+  text: "جاء عمر الناس فعلمهم امر مناسكهم وقال اذا رميتم الجمرة فقد حل لكم كل شي الا النساء والطيب واذا زرتم البيت فقد حل لكم كل شي حرم عليكم"
+  teacher: 746
+  road: [2491]
+  note: OI 17623
+- 'no': "4.11"
+  page: "147"
+  names: [902]
+  level: later
+  text: "كان اصحابنا لا يتطيبون ولا يلبسون ثياب الحل حتى يزوروا البيت يوم الافاضة"
+  teacher: 7673
+  road: [2122]
+  note: OI 17623
+- 'no': "4.12"
+  page: "147"
+  names: [3949, 2457]
+  level: prophet
+  text: "لما امر رسول الله اصحابه ان يحلوا قيل له ما منعك ان تحل قال اني لبدت راسي وقلدت هديي قالت فلم يحل الا يحل الحج"
+  teacher: 7863
+  road: [774]
+  note: OI 17623; “one of the Prophet’s wives”, whom the other books name as Ḥafṣa
+- 'no': "4.13"
+  page: "147"
+  names: [4967]
+  level: companion
+  text: "اذا رميت الجمرة يوم النحر بعد ان كان عليك تمتع فقد حل لك كل شي حرمه عليك الا النساء والطيب حتى تطوف البيت"
+  teacher: 4797
+  road: [1012]
+  note: OI 17623
+- 'no': "4.14"
+  page: "147"
+  names: [5703, 4883]
+  level: companion
+  text: "من قضى المناسك كلها غير زيارة البيت فقد حل من الطيب وغيره الا من النساء"
+  teacher: 2531
+  road: [7405]
+  note: OI 17623; “Ḥumayd”, taken by Abbott for al-Ṭawīl
+- 'no': "4.16"
+  page: "147"
+  names: [902]
+  level: later
+  text: "اذا رما الجمرة فقد حل له كل شي الا النساء حتى يطوف بالبيت"
+  teacher: 3629
+  note: OI 17623; through al-Musayyab b. Sharīk
+- 'no': "5.3"
+  page: "158"
+  names: [5885, 4824, 5680]
+  level: prophet
+  text: "لا تجزى صلاة لا يقيم الرجل فيها صلبه في الركوع والسجود"
+  teacher: 3629
+  road: [3443, 6343]
+  note: OI 17626
+- 'no': "5.4"
+  page: "158"
+  names: [2009, 720]
+  level: prophet
+  text: "صليت خلف رجل اوجز في صلاة من رسول الله في قيام وكانت صلاة رسول الله متقاربة وصلاة ابي بكر متقاربة فلما كان زمان عمر بن الخطاب مد في الركعتين\
+    \ من صلاة الصبح وكان رسول الله اذا قال سمع الله لمن حمده قام حتا نقول قد اوهم ثم يسجد واذا رفع راسه من السجود قعد حتا نقول قد اوهم ثم يسجد"
+  teacher: 2492
+  note: OI 17626; Thābit and Ḥumayd together; the man who had it from Ḥammād is lost
+- 'no': "9.9"
+  page: "209"
+  names: [5847, 4883]
+  level: prophet
+  text: "رايت النبي فيما يرا النائم نصف النهار وبيده قارورة فيها دم فقلت بابي انت يا رسول الله مالي اراك اشعث اغبر وما هذه القارورة التي في يدك\
+    \ قال اني لم ازل منذ الليلة التقط دم الحسين واصحابه قال فنظروا فوجدوا قتل في تلك الليلة"
+  teacher: 2492
+  note: OI 17630; the man who had it from Ḥammād is lost
+- 'no': "12.1"
+  page: "246–247"
+  names: [720]
+  level: prophet
+  text: "اعيدوا تمركم في وعائه واعيدوا سمنكم في سقائه ثم قام فصلى صلاة غير مكتوبة وصلينا معه فدعا لام سليم ولاهل بيتها فقالت ام سليم يا رسول الله\
+    \ ان لي حويصة قال ما هي قالت خادمك انس فما ترك خير لاخرة ولا دنيا وقال اللهم ارزقه مالا وولدا وبارك فيه فاني لمن اكثر الانصار مالا وولدا ثم\
+    \ قال واخبرتني ابنتي امينة انه قد دفن من صلبي الى مقدم الحجاج البصرة بضع وعشرين وماية"
+  teacher: 2531
+  road: [7103]
+  note: OI 17625; line beginnings restored by Abbott; his first line, mostly restored, is left out
+- 'no': "12.2"
+  page: "247"
+  names: [2019, 3131]
+  level: prophet
+  text: "انه ياتيني كتب لا احب ان يقراها احد اتحسن السريانية قلت لا قال فتعلمها قال فتعلمتها في سبعة عشر يوما"
+  teacher: 3629
+  road: [2122]
+  note: OI 17625
+- 'no': "12.3"
+  page: "247"
+  names: [0, 4883]
+  level: companion
+  text: "لما مات زيد بن ثابت جلسنا الى ابن عباس في ضل قصره وزيد بن ثابت قد دلى في قبره فقال هكذا يذهب العلم دفن اليوم علم كثير"
+  teacher: 2492
+  road: [7721]
+  note: OI 17625; the man between Ḥammād and Ibn ʿAbbās is not named
+- 'no': "12.5"
+  page: "247"
+  names: []
+  level: prophet, broken
+  text: "ان الله يامركم يليق الاسلام ان تقرضوا من اموالكم يضاعفه لكم اضعافا كثيرة فقال عمرو بن الدحداحة يا رسول الله لي مالان بالعالية ومالي في\
+    \ بني ظفر فارسل الى مسر رضيت فروة بن عمرو فليقبض عني خيرهما ابتغى بر الله والدار الاخرة فقال له رسول الله انظر خير ماليه واقبض الاخر فقال\
+    \ فروة ان رسول الله قد امرني ان اترك خير ماليك قال عمرو وما كنت لا قرض ربي شر ما املك ولكني اقرضه خير ما املك وليست اخاف فقيل قال رسول الله\
+    \ رب عذق مدلا لابي الدحداحة في الجنة"
+  teacher: 8208
+  road: [5745]
+  note: OI 17625; “it has reached us”
+- 'no': "12.6"
+  page: "247–248"
+  names: []
+  level: prophet, broken
+  text: "ان اليهود استخاروا ابا لبابة في ان ينزلوا عن حكم رسول الله فقال لهم افعلوا وقد قال مرة اخرى نعم قال واشار بيده الى حلقه انه الذبح قال\
+    \ ابو لبابة انا والله الذي خنت الله ورسوله قال فانطلق فاوثق نفسه بسارية من سوارى المسجد فقال رسول الله لامراة من اهله عجب او عجيب ثلثة على\
+    \ ابي لبابة"
+  teacher: 1239
+  road: [3601]
+  note: OI 17625
+- 'no': "12.7"
+  page: "248"
+  names: [720]
+  level: prophet
+  text: "ان الربيع عمته كسرت ثنية جارية فطلبوا اليها لتعفوا فابوا والارش فابوا فاتوا رسول الله فابوا الا القصاص فامر رسول الله بالقصاص فقال انس\
+    \ بن النضر يا رسول الله اتكسر ثنية الربيع لا والذي بعثك بالحق لا تكسر ثنيتها فقال رسول الله يا انس كتاب الله القصاص فبره القوم فعفوا فقال\
+    \ ان من عباد الله من لو اقسم على الله لابره"
+  teacher: 2531
+  road: [4746]
+  note: OI 17625
