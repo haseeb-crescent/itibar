@@ -1,0 +1,10 @@
+local/
+__pycache__/
+*.pyc
+.DS_Store
+*.parquet
+*.npy
+*.npz
+*.pt
+*.bin
+*.duckdb
