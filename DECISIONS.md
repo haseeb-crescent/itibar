@@ -3851,3 +3851,19 @@ run. For companions the comparison has to cross companions, and two of them may 
 
 **D297 · 2026-12-26.** What the climb is not allowed to say. Half of the names false in the real data looks much like the early teachers do. So does a
 looser way of retelling. The page says that the names are not all false, and that the test cannot count how many are.
+
+**D298 · 2026-12-27.** After a review of the lost teachers. No scored run was repeated and the predictions are untouched.
+
+- *A real version first.* The voted text is often not a sentence: in 57% of the texts with three students or more it puts two words side by side that no
+  student has side by side, and in 15% two that no student has both of. So every page, example, shelf and row of `texts.parquet` now gives first the student's version closest to
+  all the others, whole, with his name and the book. Half A had measured nearly the same choice as one of the
+  ways of rebuilding. There a student's own copies spoke for each other, which favours a man in many books. Now only the other students count (0.003 nearer on half A). The voted text stands under it as the words most students share,
+  and is still what is scored. It came out word for word as before when the table was built again.
+- *The harder comparison.* "Closer than a single student 93% of the time" is against what one student scores on average, and now says so. Against
+  the closest real version the voted text gains 1.5 words in 100 on half B, 0.9 on the booklets and collections, and nothing on the 21 papyrus reports. Before a
+  student's own copies were left out of the choice, the same figures were 1.8, 1.0 and 0.8. That correction was made on half A, after both had been seen, and it makes the voted text look worse. The page draws the conclusion: what the work gives is what each man
+  taught, from whom, and which words are secure.
+- *Fuller, not grown.* The page and the later books come through different students of one teacher. A fuller chain may have been filled in, or the page's own
+  student may have cut it short. The page says "fuller" throughout, and gives the 299 short chains that were not found beside it.
+- *Numbers a reader can look up.* Books are cited by the standard number where the crosswalk has one.
+- *The model is named* in `labels/lost_teachers/`, and what a scholar should check first is a short list in the report.

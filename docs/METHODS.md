@@ -1502,7 +1502,7 @@ frozen (3f1f5cf).
 
 ## The lost teachers: rebuilding what early men taught
 
-`src/itibar/lost_teachers/`, `config/lost_teachers.yaml`, [reports/lost_teachers.md](../reports/lost_teachers.md), D293–D297. Predictions:
+`src/itibar/lost_teachers/`, `config/lost_teachers.yaml`, [reports/lost_teachers.md](../reports/lost_teachers.md), D293–D298. Predictions:
 [reports/lost_teachers_predictions.md](../reports/lost_teachers_predictions.md), committed before anything past the pilot. The halves are the
 answer key's. Definitions were settled on A, and B was run once. The answer sheets were scored once.
 
@@ -1514,8 +1514,19 @@ answer key's. Definitions were settled on A, and B was run once. The answer shee
 - **The vote** (`vote.py`). Versions are laid out in columns, word by word. A student's say grows with the square root of the number of his
   own students for that saying. A word stays when its share passes a line, and each saying takes the line (0.25 to 0.5) that brings the
   text nearest to the versions in hand. A run of three words that lost, but that two students have, is kept beside the text.
+- **The closest real version** (`closest.py`, D298). The version most like those of the other students, by the same likeness, each of them having one
+  vote. In the table of ways, "the version most like the rest" also let a student's own copies speak for each other. Leaving them out came 0.003 nearer on
+  half A. It is printed first, from the words that open the text (*qāla rasūl Allāh*) to its last word,
+  as the source has it. The end of the chain and the compiler's remarks are left out. Bold: every student has the word at that place, or a stock swap of it. *Much longer* or
+  *shorter*: 1.5 times the median of the other students, and at least five words.
+- **`texts.parquet`.** `closest_text`, `closest_marks` (where the bold runs stand in it), `closest_student`, `closest_with` (others named beside him),
+  `closest_book`, `closest_no` (our source's number), `closest_hadith` (gives the standard number, `numbering.py`), `closest_words`, `others_words`,
+  `closest_length`; then `voted_text`, the words most students share. `seams`: neighbours in it that no version has side by side.
+  `seams_apart`: neighbours that no version has both of.
 - **Hidden student** (`trial.py`). Every version that passes through him is taken out, and the text rebuilt from the rest is set against
   his. Likeness is Dice with repeats on normalised words. Each teacher and saying weighs one, and intervals resample sayings.
+- **The harder comparison** (`closest.hidden`, `closest.on_sheets`). The closest real version of the students who are left, set against the same hidden students
+  and the same found reports as the voted text. Added after the review. It reads the runs already made, scores nothing and changes no scored figure.
 - **Printed range** (`trial.Expected`). The 10th and 90th percentiles of that likeness on half A, for the teacher's period, the number of
   students, and how well the text fits the versions in hand. Cells under 60 hidden students take the next wider one.
 - **Same source** (`names.py`). Two students of a teacher, one saying: do they name the same man behind him? Chance is how often another
@@ -1537,6 +1548,9 @@ answer key's. Definitions were settled on A, and B was run once. The answer shee
 - **Checks on the climb.** No student in common; nobody in common further down; different cities; neither passes on from the other; the D220
   borrowing measure is silent; the same by theme. False teachers: a share of students dealt to teachers not their own, 40 times.
   Copies: one student's text put in the place of the other's, with the wear of an ordinary retelling.
+
+- **Fuller chains.** `grown.csv` says what a later book has and the page does not. It does not say that the chain grew, since the page and the
+  later books come through different students of the same teacher, and the page's own student may have cut it short.
 
 `make lost-teachers` takes about half an hour with three workers. `make ci-lost-teachers` runs the steps on the fixture, with a few
 teachers. To ask what a place had by a year: `python -m itibar.lost_teachers shelf Kufa 150 --legal`.
@@ -1597,7 +1611,7 @@ teachers. To ask what a place had by a year: `python -m itibar.lost_teachers she
 | `out/answer_key/{A,B,both}/` | the answer key by half and combined: `citations`, `fellow_pupils`, `failures`, `rebuilt`, the wording pairs, `dating`, `borrowing`, `marks`, `strands`, `reach_*` (Parquet), and each question's results (JSON) |
 | `reports/answer_key.md`, `reports/answer_key/odds.csv`, `results.json` | the report; one row per rule and condition, with how often it is right; every figure behind the page (D273–D275, D284–D287) |
 | `out/lost_teachers/{A,B,both}/` | the lost teachers by half and together: `hidden`, `names`, `ways`, the climb's pairs, `sheets`, `splits` (Parquet), and their results (JSON) |
-| `reports/lost_teachers.md`, `reports/lost_teachers/` | the report; `teachers/` has a page for each man, `answer_sheets.md` every papyrus report beside the rebuilt text; `data/texts.parquet` the rebuilt texts, `data/shelves.parquet` what was taught where, `data/sheets.csv` one row for each report scored, `data/results.json` every figure behind the page (D293–D297) |
+| `reports/lost_teachers.md`, `reports/lost_teachers/` | the report; `teachers/` has a page for each man, `answer_sheets.md` every papyrus report beside the closest real version and the voted text; `data/texts.parquet` both for every saying, `data/shelves.parquet` what was taught where, `data/sheets.csv` one row for each report scored, `data/results.json` every figure behind the page (D293–D298) |
 | `labels/lost_teachers/` | the answer sheets as transcribed, with pages; the ones not used and why; the near matches and changed chains read by eye |
 | `figures/` | fig1 (κ by threshold), fig2 (width by Taqrib layer 1–12), fig3 (list bins), fig4 (common-link death years), fig5 (chapter census), fig6 (the residue by layer, primary tag and direction), fig7 (the critics: tafarrud holds/fails per critic by the breaking route's book date; al-Tirmidhī's verdict classes by κ), fig8 (κ growth by threshold), fig9 (join classes by period), fig10 (oral-only common links: death years by class, law against the rest, and the book boundary), fig11 (dives against through routes, and by book), fig12 (ratings against solitude, tadlīs tiers against «عن»), fig13 (early books against random recording order), fig14–17 (3b: the node test, depth, worlds, fidelity), fig18–21 (3b round 2: the chain-blind check, the node test in both rounds, Q7, the slot map), each with a CSV |
 
