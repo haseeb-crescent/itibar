@@ -1,5 +1,6 @@
 id: thawri_sari
 kind: collection
+model: claude-opus-5-6
 title: Al-Thawrī, his hadith gathered by al-Sarī b. Yaḥyā (d. 274) from Qabīṣa, Abū Nuʿaym, Yaʿlā b. ʿUbayd and Wakīʿ
 teacher: 3436
 road: [17654]

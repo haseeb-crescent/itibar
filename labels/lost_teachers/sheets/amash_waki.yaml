@@ -1,5 +1,6 @@
 id: amash_waki
 kind: booklet
+model: claude-opus-5-6
 title: Al-Aʿmash, the booklet of Wakīʿ b. al-Jarrāḥ (d. 197)
 teacher: 3629
 road: [8160]

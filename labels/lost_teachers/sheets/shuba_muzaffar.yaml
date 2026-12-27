@@ -1,5 +1,6 @@
 id: shuba_muzaffar
 kind: collection
+model: claude-opus-5-6
 title: Shuʿba, his rare hadith collected by Ibn al-Muẓaffar (d. 379)
 teacher: 3795
 road: []
