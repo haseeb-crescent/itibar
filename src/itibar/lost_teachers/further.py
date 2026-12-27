@@ -146,4 +146,4 @@ def unmentioned(texts: pd.DataFrame, show: int = 8) -> dict:
     share = lambda x: {"n": int(len(x)), "quiet": int(x["quiet"].sum()), "rate": round(float(x["quiet"].mean()), 4)}  # noqa: E731
     return {"three": share(d), "six": share(six), "legal": share(d[d["legal"]]), "other": share(d[~d["legal"]]),
             "most": [{"man": int(r.teacher), "saying": r.saying, "students": int(r.students), "words": int(r.words),
-                      "text": " ".join(r.text.split()[:22])} for r in top.itertuples()]}
+                      "text": " ".join(r.closest_text.split()[:22])} for r in top.itertuples()]}

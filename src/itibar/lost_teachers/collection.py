@@ -1,5 +1,6 @@
-"""The rebuilt collections: who gets one, and for each saying the text, the words every student agrees on, who carries each
-word, the man the teacher names, how likely it is that he taught it, and how close the text should be."""
+"""The rebuilt collections: who gets one, and for each saying the version closest to all the others, as a student really told it,
+the voted text (the words most students share, in order), the words every student agrees on, who carries each word, the man the
+teacher names, how likely it is that he taught it, and how close the voted text should be."""
 
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from itibar.answer_key.base import NOBODY, World
-from itibar.lost_teachers import shelves, texts
+from itibar.lost_teachers import closest, shelves, texts
 from itibar.lost_teachers.base import Lines, Told, cfg, period
 from itibar.lost_teachers.trial import Expected, by_saying, spread
 
@@ -50,7 +51,7 @@ def listed(w: World, told: dict[int, Told], hid: pd.DataFrame) -> pd.DataFrame:
 
 
 def _build(batch) -> list[dict]:
-    lines, told, swaps, expected, shown = (CTX[k] for k in ("lines", "told", "swaps", "expected", "shown"))
+    lines, told, swaps, expected, shown, printed = (CTX[k] for k in ("lines", "told", "swaps", "expected", "shown", "printed"))
     nar, rows = lines.w.corpus.narrators, []
     for m, q in batch:
         t = told[m]
@@ -60,8 +61,10 @@ def _build(batch) -> list[dict]:
         n = Counter(x for men in said.values() for x in men if x not in NOT)
         top = min(n, key=lambda x: (-n[x], x)) if n else None
         e = expected.of(int(nar.death[m]), len(r.students), r.fit)
+        seams, apart = closest.seams(r, lines.V)
         rows.append({"teacher": m, "saying": q, "theme": lines.w.group[lines.V[r.versions[0]].chains[0]], "students": len(r.students),
-                     "versions": len(r.versions), "text": " ".join(d["words"]),
+                     "versions": len(r.versions), **closest.row(lines, t, t.by[q], r, printed, swaps), "voted_text": " ".join(d["words"]),
+                     "seams": seams, "seams_apart": apart,
                      "agreed_words": sum(d["agreed"]), "words": len(d["words"]), "source": top,
                      "source_students": n[top] if n else 0, "sources": json.dumps(sorted(n.items(), key=lambda x: (-x[1], x[0]))),
                      "likely_low": e["low"], "likely": e["middle"], "likely_high": e["high"], "votes_needed": r.keep,
@@ -77,7 +80,8 @@ def build(w: World, lines: Lines, told: dict[int, Told], men, expected: Expected
     texts are marked by their number of students and are not counted as recovered."""
     jobs = [(m, q) for m in sorted(men) for q, x in told[m].by.items() if len(x) > 1]
     vids = {v for m, q in jobs for xs in told[m].by[q].values() for v in xs}
-    CTX.update(lines=lines, told=told, swaps=swaps, expected=expected, shown=texts.spellings(w, vids))
+    CTX.update(lines=lines, told=told, swaps=swaps, expected=expected, shown=texts.spellings(w, vids),
+               printed=closest.printed(w, vids))
     d = pd.DataFrame(spread(_build, jobs, workers))
     s = shelves.table(w, lines, men)[["teacher", "saying", "students", "weakest_man", "odds_id", "odds", "legal"]]
     s = s.rename(columns={"students": "students_by_chain"})

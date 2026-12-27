@@ -1,5 +1,5 @@
-"""python -m itibar.lost_teachers trial --half A|B | build | rehearse | sheets | climb --half A|B | further | pages |
-fixture | report [--check] | show <teacher> | shelf <place> <year> [--legal]
+"""python -m itibar.lost_teachers trial --half A|B | build | rehearse | sheets | climb --half A|B | harder | further |
+pages | fixture | report [--check] | show <teacher> | shelf <place> <year> [--legal]
 
 Reads the built data (ITIBAR_OUT_DIR, ITIBAR_PARQUET_DIR) and writes only to ITIBAR_LOST_TEACHERS_DIR and reports/lost_teachers."""
 
@@ -15,7 +15,7 @@ import pandas as pd
 from itibar import paths
 from itibar.answer_key import stats as T
 from itibar.answer_key import words
-from itibar.lost_teachers import base, climb, collection, further, names, pages, report, shelves, sheets, trial
+from itibar.lost_teachers import base, climb, closest, collection, further, names, pages, report, shelves, sheets, trial
 
 DATA = paths.REPORTS_DIR / "lost_teachers" / "data"
 FEW = 0             # on the fixture: only so many teachers
@@ -190,6 +190,28 @@ def run_sheets() -> None:
     print(d.groupby("sheet")[["found", "likeness", "single", "fellows", "middle", "inside"]].mean(numeric_only=False))
 
 
+def run_harder(workers: int) -> None:
+    """The voted text beside the closest real version, on the hidden students and the sheets already run. Added after the review: it
+    reads the scored results and changes none of them."""
+    t = time.time()
+    w = base.world(None)
+    V = words.versions(w)
+    lines = base.Lines(w, V)
+    run = {h: pd.read_parquet(out(h) / "hidden.parquet") for h in "AB"}
+    told = lines.told({int(m) for d in run.values() for m in d["man"]})
+    for h, d in sorted(run.items()):
+        run[h] = closest.hidden(lines, told, d, workers)
+        run[h].to_parquet(out(h) / "closest.parquet", index=False)
+        print(f"[{h}] the closest real version on {len(d):,} hidden students ({time.time() - t:.0f} s)", flush=True)
+    scored = pd.read_parquet(out() / "sheets.parquet")
+    ss = [s for s in sheets.load() if s.id in set(scored["sheet"])]
+    marker = sheets.Marker(w, V, None, sheets.men_of(ss))
+    d = closest.on_sheets(marker, ss, scored, base.swaps())
+    d.to_csv(DATA / "sheets_closest.csv", index=False)
+    write(DATA / "harder.json", closest.results(run, d))
+    print(f"the harder comparison is done ({time.time() - t:.0f} s)", flush=True)
+
+
 def run_fixture() -> None:
     """Every step on the small built data the tests use. It takes a few teachers,
     the papyri and one kind of climb. Nothing under reports/ is touched, and the figures mean nothing."""
@@ -201,6 +223,7 @@ def run_fixture() -> None:
     run_build(1)
     run_sheets()
     run_climb("A", 1, ("after",))
+    run_harder(1)
 
 
 def main(argv=None) -> None:
@@ -216,8 +239,9 @@ def main(argv=None) -> None:
     p.add_argument("--half", choices=("A", "B"), required=True)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--only", choices=climb.KINDS, nargs="+", default=climb.KINDS)
-    p = sub.add_parser("further")
-    p.add_argument("--workers", type=int, default=3)
+    for name in ("harder", "further"):
+        p = sub.add_parser(name)
+        p.add_argument("--workers", type=int, default=3)
     sub.add_parser("rehearse")
     sub.add_parser("sheets")
     sub.add_parser("pages")
@@ -237,6 +261,8 @@ def main(argv=None) -> None:
         run_build(a.workers)
     elif a.cmd == "climb":
         run_climb(a.half, a.workers, a.only)
+    elif a.cmd == "harder":
+        run_harder(a.workers)
     elif a.cmd == "further":
         run_further(a.workers)
     elif a.cmd == "rehearse":

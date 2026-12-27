@@ -156,7 +156,8 @@ answer-key:
 
 ## make lost-teachers: the lost teachers rebuilt, the shelves, the answer sheets and the climb (D293) -> out/lost_teachers/,
 ##   reports/lost_teachers/ and reports/lost_teachers.md. Reads books, chains, network_units, texts and units; writes none of them.
-##   ITIBAR_LOST_TEACHERS_DIR sends its own output elsewhere. Half B and the answer sheets: run once, 2026-12-26.
+##   ITIBAR_LOST_TEACHERS_DIR sends its own output elsewhere. Half B and the answer sheets: run once, 2026-12-26. `harder` reads those
+##   runs and scores nothing (D298).
 .PHONY: lost-teachers ci-lost-teachers
 LOST_TEACHERS_WORKERS ?= 3
 lost-teachers:
@@ -167,6 +168,7 @@ lost-teachers:
 	$(PY) -m itibar.lost_teachers sheets
 	$(PY) -m itibar.lost_teachers climb --half A --workers $(LOST_TEACHERS_WORKERS)
 	$(PY) -m itibar.lost_teachers climb --half B --workers $(LOST_TEACHERS_WORKERS)
+	$(PY) -m itibar.lost_teachers harder --workers $(LOST_TEACHERS_WORKERS)
 	$(PY) -m itibar.lost_teachers further --workers $(LOST_TEACHERS_WORKERS)
 	$(PY) -m itibar.lost_teachers pages
 	$(PY) -m itibar.lost_teachers report

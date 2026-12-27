@@ -10,7 +10,7 @@ import pytest
 from itibar import paths
 from itibar.answer_key import base as key
 from itibar.answer_key.words import Version, likeness
-from itibar.lost_teachers import base, climb, names, pages, sheets, shelves, tally, texts, trial, vote
+from itibar.lost_teachers import base, climb, closest, names, pages, sheets, shelves, tally, texts, trial, vote
 from itibar.lost_teachers import report as written
 from tests.synthetic import make_corpus
 
@@ -112,6 +112,70 @@ def test_a_passage_that_two_students_have_is_kept_beside_the_text():
     r = texts.rebuild(lines, TEACHER, lines.told([TEACHER])[TEACHER].by["q"])
     d = texts.detail(r, {v: V[v].words for v in V}, V, {})
     assert r.words == short and [p["text"] for p in d["passages"]] == ["k l m n"] and d["passages"][0]["after"] == 2
+
+
+# ---------------------------------------------------------------- the version really told
+
+def test_the_closest_version_is_chosen_with_one_vote_for_each_student():
+    x = [t("a b c d"), t("a b c e"), t("a b x y z"), t("a b x y z"), t("a b x y z")]
+    V = {i: Version(i, (i,), w) for i, w in enumerate(x)}
+    assert closest.pick(V, [0, 1, 2, 3, 4], [A, B, C, C, C]) in (0, 1)          # one man in three books is still one man
+    assert closest.pick(V, [0, 1, 2, 3, 4], [A, B, C, LOW1, LOW2]) in (2, 3, 4)
+
+
+def test_the_text_runs_from_its_opening_words_to_its_last():
+    parts = [["blessing", 1, 10], ["formula", 11, 20], ["blessing", 20, 21], ["quoted", 23, 60], ["blessing", 61, 62], ["remark", 63, 80]]
+    assert closest.whole(parts, 23, 60) == (11, 62)              # neither the blessing that ends the chain nor the remark after it
+    assert closest.whole([["quoted", 5, 9]], 5, 9) == (5, 9)
+
+
+def test_bold_marks_only_what_every_student_has(told):
+    lines, x = told
+    r = texts.rebuild(lines, TEACHER, x.by["q"])
+    k = closest.pick(lines.V, r.versions, r.student_of)
+    held = closest.held(r, k, {})
+    words = lines.V[r.versions[k]].words
+    assert len(held) == len(words) and [w for w, ok in zip(words, held) if ok] == list(t("one two three"))
+    text = "one two, * three four"
+    at = [(0, 3), (4, 7), (11, 16), (17, 21)]
+    assert closest.runs(text, at, [True, True, True, False]) == [[0, 16]]
+    assert closest.runs(text.replace("*", "x"), at, [True, True, True, False]) == [[0, 7], [11, 16]]     # x was not counted
+
+
+def test_a_much_longer_telling_is_marked():
+    assert closest.apart(37, 21) == "longer" and closest.apart(11, 24) == "shorter" and closest.apart(20, 24) == ""
+    assert closest.apart(6, 4) == ""                             # half as long again, and only two words
+
+
+def test_seams_count_neighbours_that_nobody_has():
+    V = {1: Version(1, (1,), t("a b c")), 2: Version(2, (2,), t("x y"))}
+    r = texts.Rebuilt(t("a c x"), .5, [1, 2], [A, B], [1, 1], [], 1.0)
+    assert closest.seams(r, V) == (2, 1)                         # a c: apart in the first version; c x: no version has both
+
+
+def test_the_harder_comparison_adds_up():
+    d = pd.DataFrame({"saying": list("abcd"), "likeness": [.5, .6, .7, .8], "closest": [.4, .7, .7, .6]})
+    x = closest.against(d, "saying")
+    assert x["gap"]["rate"] == .05 and (x["voted"]["rate"], x["real"]["rate"], x["same"]["rate"]) == (.5, .25, .25)
+
+
+def test_the_harder_comparison_uses_the_scored_runs_as_they_are():
+    r = written.stored()
+    hard = r["both"]["harder"]
+    for p in written.PERIODS:
+        assert hard["B"][p]["gap"]["n"] == r["B"]["trial"]["by_period"][p]["likeness"]["n"]
+    for k in written.KINDS:
+        a, b = hard["sheets"][k]["likeness"], r["both"]["sheets"][k]["likeness"]
+        assert (a["n"], a["rate"]) == (b["n"], b["rate"])
+
+
+def test_every_text_has_a_version_somebody_told():
+    d = pd.read_parquet(pages.DATA / "texts.parquet", columns=["closest_text", "closest_marks", "closest_student", "student_ids", "closest_hadith", "closest_book"])
+    assert d["closest_text"].str.len().gt(0).all() and d["closest_hadith"].gt(0).all()
+    assert all(p in ps for p, ps in zip(d["closest_student"], d["student_ids"]))
+    for x, m in zip(d["closest_text"].head(3000), d["closest_marks"]):
+        at = [z for ab in json.loads(m) for z in ab]
+        assert at == sorted(at) and (not at or at[-1] <= len(x))
 
 
 def test_fellow_pupils_never_touch_the_teacher(told):
@@ -357,6 +421,24 @@ def test_every_hand_reading_points_at_a_report():
     assert set(grown["reading"]) <= set(written.READING) and set(grown["later_versions"]) == {"all", "some"}
 
 
+def test_every_reading_names_the_model_that_made_it():
+    for f in ("read_by_eye", "grown"):
+        assert pd.read_csv(tally.LABELS / f"{f}.csv")["model"].eq("claude-opus-5-6").all()
+    assert all("\nmodel: claude-opus-5-6\n" in p.read_text(encoding="utf-8") for p in sheets.SHEETS.glob("*.yaml"))
+
+
+def test_the_short_list_for_a_scholar_opens_the_right_reports():
+    check = written.stored()["both"]["check"]
+    assert len(check["chain_rows"]) == check["chains"] == 26 and len(check["elsewhere_rows"]) == check["elsewhere"]
+    for sheet, no, at in check["chain_rows"] + check["elsewhere_rows"]:
+        line = (sheets.SHEETS / f"{sheet}.yaml").read_text(encoding="utf-8").splitlines()[at - 1]
+        assert line.startswith("- 'no':") and line.split(":", 1)[1].strip().strip("'\"") == no
+    page, answers = written.OUT.read_text(encoding="utf-8"), written.SHEETS.read_text(encoding="utf-8")
+    heads = {written.anchor(x[4:]) for x in answers.splitlines() if x.startswith("### ")}
+    linked = {x.split(")")[0] for x in page.split("answer_sheets.md#")[1:]}
+    assert len(linked) == 6 and linked <= heads
+
+
 def test_the_hand_readings_cover_every_flagged_chain():
     d = tally.marked()
     short = d[d["found"].eq(1) & d["level"].ne("prophet") & d["later_best"].notna() & d["also_better"].eq(1)]
@@ -379,6 +461,10 @@ def test_every_teacher_has_a_page_that_says_it_is_not_his_book():
     files = {int(p.stem.rsplit("-", 1)[1]): p for p in pages.PAGES.glob("*-*.md")}
     assert set(files) == set(men)
     assert all("not his book" in p.read_text(encoding="utf-8") for p in files.values())
+    for p in files.values():                                     # a version really told comes first, the shared words after it
+        x = p.read_text(encoding="utf-8")
+        n = x.count("\nTold by ")
+        assert 0 < n == x.count(f"\n*{pages.SHARED}:* ") <= pages.SHOWN and x.index("\nTold by ") < x.index(f"*{pages.SHARED}:*")
     index = (pages.PAGES / "README.md").read_text(encoding="utf-8")
     assert all(p.name in index for p in files.values()) and "|  |" not in index
 
@@ -387,7 +473,9 @@ def test_anyone_can_ask_what_a_shelf_held(monkeypatch):
     monkeypatch.setattr(pages, "openings", lambda: {})          # the English openings need the whole site's data
     d = pages.shelf("Medina", 95, legal=True)
     assert len(d) and d["saying"].is_unique and d["died"].le(95).all() and d["he_taught_it"].between(0, 1).all()
-    assert d.loc[d["students"].lt(2), "rebuilt_text"].eq("").all()
+    assert d.loc[d["students"].lt(2), "words_most_students_share"].eq("").all()
+    assert (d["closest_real_version"].eq("") == d["words_most_students_share"].eq("")).all()
+    assert list(d).index("closest_real_version") < list(d).index("words_most_students_share")
     assert not d["his_other_places"].str.contains("Medina").any() and not len(pages.shelf("Atlantis", 150))
 
 
@@ -400,5 +488,16 @@ def test_the_fixture_run():
     texts_ = pd.read_parquet(d / "both" / "data" / "texts.parquet")
     assert len(texts_) and texts_["students"].ge(2).all()
     assert len(pd.read_csv(d / "both" / "data" / "sheets.csv")) == sum(len(s.reports) for s in sheets.load() if s.kind == "papyrus")
+    assert texts_["closest_text"].str.len().gt(0).all()
     r = json.loads((d / "A" / "trial.json").read_text(encoding="utf-8"))
     assert r["names"]["all"]["same"]["n"] > 0
+    assert json.loads((d / "both" / "data" / "harder.json").read_text(encoding="utf-8"))["A"]["all"]["gap"]["n"] > 0
+
+
+def test_the_examples_quote_versions_that_are_in_the_data():
+    real = set(pd.read_parquet(pages.DATA / "texts.parquet", columns=["closest_text"])["closest_text"])
+    real |= set(pd.read_csv(pages.DATA / "sheets_closest.csv")["closest_text"])
+    x = written.PAGE.read_text(encoding="utf-8").split("## Four examples")[1].split("### 4. ")[0]
+    quoted = [y.split("\n")[1].lstrip("> ") for y in x.split("the real version closest to the others, from ")[1:]]
+    quoted.append(next(y for y in x.split("### 2. ")[1].split("\n") if y.startswith("> ")).lstrip("> "))
+    assert len(quoted) == 3 and all(q.replace("**", "") in real for q in quoted)

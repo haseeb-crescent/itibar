@@ -22,7 +22,7 @@ FOUND_LEAST = 20            # a kind of sheet is scored only from this many repo
 
 PART_1 = [
     ("1a", "the new way of rebuilding, less the answer key's vote: likeness to the hidden student", "trial>gain", {"method": (.01, INF)}),
-    ("1b", "teachers who died by 130: the rebuilt text beats one other student", "trial>beats_early", {"method": (.70, 1)}),
+    ("1b", "teachers who died by 130: the rebuilt text beats what one other student gives on average", "trial>beats_early", {"method": (.70, 1)}),
     ("1c", "the printed 80% range covers the hidden student", "trial>covered>all", {"method": (.75, .85)}),
     ("1d", "two students name the same source: above chance given the companion", "trial>names>all>above",
      {"S": (-.10, .10), "R": (.25, INF), "C": (.25, INF)}),
@@ -130,32 +130,74 @@ def by_eye() -> dict:
             "lower": down["reading"].value_counts().to_dict() | {"all": len(down)}}
 
 
+def lines(sheet: str) -> dict[str, int]:
+    """Report -> the line of its transcription, so that a page can open it there."""
+    out = {}
+    for i, x in enumerate((sheets.SHEETS / f"{sheet}.yaml").read_text(encoding="utf-8").splitlines(), 1):
+        if x == "reports:":
+            out = {}
+        elif x.startswith("- 'no':"):
+            out[x.split(":", 1)[1].strip().strip("'\"")] = i
+    return out
+
+
+def to_check(d: pd.DataFrame, rows: list[dict]) -> dict:
+    """The short list for a scholar: the fuller chains, the papyri, and the short chains whose words stand elsewhere on a whole chain."""
+    z = d[d["kind"].ne("yardstick") & d["found"].eq(0) & d["level"].ne("prophet") & d["level_anywhere"].eq("prophet")]
+    full = [x for x in rows if x["direction"] == "higher" and x["reading"] in ("completed", "raised")]
+    out = {"chains": len(full), "elsewhere": len(z), "chain_rows": [[x["sheet"], x["no"], x["line"]] for x in full], "elsewhere_rows": []}
+    for r in z.itertuples():
+        out["elsewhere_rows"].append([r.sheet, r.no, lines(r.sheet)[r.no]])
+    return out
+
+
+def hadith_of(versions) -> dict[int, int]:
+    """Version -> the report's number in our source."""
+    out, left = {}, set(map(int, versions))
+    for f in ("texts", "versions_extra"):
+        d = pd.read_parquet(paths.OUT_DIR / f"{f}.parquet", columns=["version_id", "hadith_id"], filters=[("version_id", "in", left - set(out))])
+        out |= dict(zip(d["version_id"].astype(int), d["hadith_id"].astype(int)))
+    return out
+
+
 def changed() -> list[dict]:
     """Every report whose chain stands higher or lower in later books, by the hand reading."""
     g = pd.read_csv(LABELS / "grown.csv", dtype={"no": str}).fillna("")
     at = {(r.sheet, r.no): (s, r) for s in sheets.load() for r in s.reports}
+    q = pd.read_csv(DATA / "sheets.csv", dtype={"no": str}, low_memory=False).set_index(["sheet", "no"])["saying"]
+    hadith = hadith_of(g["version_id"])
     out = []
     for r in g.itertuples():
         s, x = at[(r.sheet, r.no)]
-        out.append({"direction": r.direction, "sheet": r.sheet, "no": r.no, "teacher": name(x.teacher), "level": x.level,
+        saying = q.get((r.sheet, r.no))
+        out.append({"line": lines(r.sheet)[r.no], "saying": saying if isinstance(saying, str) and saying.startswith("c") else "", "direction": r.direction, "sheet": r.sheet, "no": r.no, "teacher": name(x.teacher), "level": x.level,
                     "behind": [name(z) if z else "?" for z in x.names], "all": r.later_versions == "all", "reading": r.reading, "note": r.note, "kind": s.kind,
-                    "book": pages.book(int(r.book)).removeprefix("the compiler of "), "hadith": str(r.hadith), "text": " ".join(x.text.split()[:12])})
+                    "later": pages.cite(r.book, r.hadith, hadith[int(r.version_id)], linked=False), "text": " ".join(x.text.split()[:12])})
     return out
 
 
 def side_by_side(d: pd.DataFrame) -> list[dict]:
-    """Every papyrus report beside the rebuilt text."""
+    """Every papyrus report beside the closest real version and the voted text."""
     z = pd.read_parquet(DATA / "sheets_rebuilt.parquet").set_index(["sheet", "no"])["rebuilt"]
+    c = closest_on_sheets()
+    real = {(r.sheet, r.no): {"text": pages.marked(r), "told_by": pages.told_by(r), "length": pages.length(r), "likeness": round(float(r.closest), 2)}
+            for r in c.itertuples()}
     at = {(r.sheet, r.no): r for s in sheets.load() for r in s.reports}
     out = []
     for r in d[d["kind"].isin(["papyrus", "yardstick"])].itertuples():
         x = at[(r.sheet, r.no)]
         out.append({"sheet": r.sheet, "no": r.no, "page": x.page, "teacher": name(x.teacher), "level": x.level, "text": x.text, "note": x.note,
-                    "rebuilt": z.get((r.sheet, r.no), ""), "students": None if r.found != 1 else int(r.students),
+                    "real": real.get((r.sheet, r.no)), "rebuilt": z.get((r.sheet, r.no), ""), "students": None if r.found != 1 else int(r.students),
                     "likeness": None if r.found != 1 else round(float(r.likeness), 2), "low": None if r.found != 1 else round(float(r.low), 2),
                     "high": None if r.found != 1 else round(float(r.high), 2), "reading": r.reading if isinstance(r.reading, str) else "",
                     "elsewhere": bool(r.found_anywhere == 1), "later": r.later_best if isinstance(r.later_best, str) else ""})
     return out
+
+
+def closest_on_sheets() -> pd.DataFrame:
+    """The closest real version for every sheet's report that was found."""
+    c = pd.read_csv(DATA / "sheets_closest.csv", dtype={"no": str}, keep_default_na=False)
+    return c.assign(closest_with=c["closest_with"].map(json.loads), closest=c["closest"].astype(float))
 
 
 def counts() -> dict:
@@ -170,6 +212,8 @@ def counts() -> dict:
     top = kufa[kufa["line"].eq("several students")]["teacher"].value_counts().head(5)
     return {"teachers": int(len(m)), "first_list": int(m["why"].eq("first list").sum()), "taken_in": int(m["why"].eq("taken in").sum()),
             "by_130": int(m["died"].le(130).sum()), "texts": int(len(t)), "three": int(t["students"].ge(3).sum()), "six": int(t["students"].ge(6).sum()),
+            **{k: round(float(t[t["students"].ge(3)][k].gt(0).mean()), 4) for k in ("seams", "seams_apart")},
+            "longer": round(float(t["closest_length"].eq("longer").mean()), 4), "shorter": round(float(t["closest_length"].eq("shorter").mean()), 4),
             "agreed": round(float((t[t["students"].ge(3)]["agreed_words"] / t[t["students"].ge(3)]["words"].clip(lower=1)).median()), 4),
             "shelf": n(s) | {"teachers": int(s["teacher"].nunique()), "sayings": int(s["saying"].nunique()),
                              "several_places": int(homes["several_places"].sum()), "no_place": int(homes["places"].map(lambda z: set(z) <= {"elsewhere"}).sum())},
@@ -181,16 +225,16 @@ def kufa_rows(show: int = 8) -> list[dict]:
     """A few legal sayings that could have been learned in Kufa by 150, the best supported first and one at each step down."""
     s = pd.read_parquet(DATA / "shelves.parquet")
     k = shelves.standing(s, "Kufa", 150, legal=True)
-    t = pd.read_parquet(DATA / "texts.parquet", columns=["teacher", "saying", "text", "likely"]).set_index(["teacher", "saying"])
+    t = pd.read_parquet(DATA / "texts.parquet", columns=["teacher", "saying", *pages.CLOSEST, "voted_text", "likely"]).set_index(["teacher", "saying"])
     out, seen = [], set()
     for r in k.itertuples():
         if (r.teacher, r.saying) not in t.index or r.theme in seen:
             continue
         x = t.loc[(r.teacher, r.saying)]
-        if not 5 <= len(x["text"].split()) <= 14 or sum(z["line"] == r.line for z in out) >= show / 4 * (2 if r.line == "several students" else 1):
+        if not 5 <= len(x["voted_text"].split()) <= 14 or sum(z["line"] == r.line for z in out) >= show / 4 * (2 if r.line == "several students" else 1):
             continue
         seen.add(r.theme)
-        out.append({"text": x["text"], "teacher": name(int(r.teacher)), "died": int(r.died), "students": int(r.students), "saying": r.saying,
+        out.append({"text": pages.marked(x), "told_by": pages.told_by(x, False), "length": x["closest_length"], "shared": x["voted_text"], "teacher": name(int(r.teacher)), "died": int(r.died), "students": int(r.students), "saying": r.saying,
                     "line": r.line, "odds": round(float(r.odds), 4), "likely": round(float(x["likely"]), 2)})
     order = ["several students", "two students", "one student", "one weak line"]
     return sorted(out, key=lambda z: order.index(z["line"]))
@@ -221,20 +265,20 @@ def collect() -> dict:
     d = marked()
     load = lambda f: json.loads((DATA / f).read_text(encoding="utf-8"))  # noqa: E731
     r = {h: {"trial": load(f"trial_{h}.json"), "climb": load(f"climb_{h}.json")} for h in "AB"}
-    ss = sheets.load()
+    ss, rows = sheets.load(), changed()
     r["both"] = {
         "counts": counts(), "kufa": kufa_rows(),
         "sheets": {k: group(x) for k, x in d.groupby("kind")}, "papyri": {"zuhri_found": int(d[d["sheet"].eq("oi17627")]["found"].sum()), "zuhri_eye": int(d[d["sheet"].eq("oi17627")]["found_by_eye"].sum())},
         "papyri_reading": {"from_him": _rate(d[d["kind"].eq("papyrus")], "not_from_him_or_better"),
                                                                                     "from_anybody": _rate(d[d["kind"].eq("papyrus")], "unknown_or_better")},
         "three_kinds": {k: group(d[d["kind"].ne("yardstick")])["short"][k] for k in ("all", "found", "only_better", "also_better", "grew", "always_higher")}
-        | {"whole": group(d[d["kind"].ne("yardstick")])["whole"], "left_alone": left_alone(d), "elsewhere_whole": group(d[d["kind"].ne("yardstick")])["short_elsewhere_whole"],
+        | {"whole": group(d[d["kind"].ne("yardstick")])["whole"], "left_alone": left_alone(d), "fuller": int(d[d["kind"].ne("yardstick") & d["found"].eq(1)]["grew"].sum()), "elsewhere_whole": group(d[d["kind"].ne("yardstick")])["short_elsewhere_whole"],
            "not_found": group(d[d["kind"].ne("yardstick")])["short_not_found"]},
         "by_sheet": [{"id": s.id, "kind": s.kind, "title": s.title, "teacher": name(s.teacher), "written": s.written, "edition": s.edition, "note": s.note,
                       "copied": len(s.reports), "skipped": s.skipped, "road": [name(x) for x in sorted(s.road)], **group(d[d["sheet"].eq(s.id)])} for s in ss],
-        "scores": sheet_scores(d), "by_eye": by_eye(), "changed": changed(), "side_by_side": side_by_side(d),
+        "scores": sheet_scores(d), "by_eye": by_eye(), "changed": rows, "check": to_check(d, rows), "side_by_side": side_by_side(d),
         "not_used": yaml.safe_load((LABELS / "not_used.yaml").read_text(encoding="utf-8")),
-        "rehearsal": rehearsal(), "further": with_names(load("further.json")),
+        "harder": load("harder.json"), "rehearsal": rehearsal(), "further": with_names(load("further.json")),
         "ways": pd.read_csv(DATA / "ways.csv").to_dict("records"),
     }
     return json.loads(json.dumps(r, ensure_ascii=False, default=lambda z: z.item() if isinstance(z, np.generic) else str(z)).replace("NaN", "null"))

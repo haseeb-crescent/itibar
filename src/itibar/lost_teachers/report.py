@@ -20,8 +20,21 @@ SMALL = 0.02        # below this a figure is printed with three places
 KINDS = {"papyrus": "Papyri", "booklet": "Booklets by these teachers", "collection": "Collections made by others"}
 PERIODS = ("died by 130", "died 131 to 170", "died 171 to 215")
 LEVEL = {"later": "a later man", "companion": "a companion", "prophet, broken": "the Prophet, broken", "prophet": "the Prophet, whole"}
-READING = {"completed": "a missing man was added", "raised": "the words became the Prophet's", "another road": "like words by another road",
+READING = {"completed": "the missing man is there", "raised": "the words are the Prophet's", "another road": "like words by another road",
            "same place": "stands at the same place", "cannot tell": "cannot be told", "lower": "stands lower"}
+
+
+TYPED = "../labels/lost_teachers/sheets"
+
+
+def typed(sheet: str, no: str, line: int, label: str | None = None) -> str:
+    """A link that opens the transcription at this report."""
+    return f"[{label or no}]({TYPED}/{sheet}.yaml#L{line})"
+
+
+def anchor(heading: str) -> str:
+    """The name GitHub gives a heading."""
+    return re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
 
 
 def get(r, path: str):
@@ -53,7 +66,7 @@ def of(x: dict) -> str:
     return "–" if x["rate"] is None else f"{round(x['rate'] * x['n']):,} of {x['n']:,} ({pct(x['rate'])})"
 
 
-FORMATS = FORMATS | {"span": span, "gap": lambda x: span(x, signed), "of": of, "abs3": lambda x: num(abs(x), 3), "num": num, "signed": lambda x: signed(x, 3 if abs(x) < SMALL else 2), "out": lambda x: f"{100 * x:.0f}"}
+FORMATS = FORMATS | {"span": span, "gap": lambda x: span(x, signed), "of": of, "abs3": lambda x: num(abs(x), 3), "num": num, "signed": lambda x: signed(x, 3 if abs(x) < SMALL else 2), "out": lambda x: f"{100 * x:.0f}", "out1": lambda x: f"{100 * x:.1f}"}
 
 
 def _scores(rows, half_a=None) -> str:
@@ -97,7 +110,7 @@ def tables(r: dict) -> dict[str, str]:
 
     t = r["B"]["trial"]
     names = {"died by 130": "died by 130", "died 131 to 170": "131 to 170", "died 171 to 215": "171 to 215"}
-    out["periods"] = table(["teachers who", "sayings", "rebuilt", "answer key's vote", "one other student", "rebuilt from fellow pupils", "beats one student"],
+    out["periods"] = table(["teachers who", "sayings", "rebuilt", "answer key's vote", "one other student, on average", "rebuilt from fellow pupils", "beats that average"],
                            [[names[p], f"{x['likeness']['n']:,}", *(num(x[c]["median"]) for c in ("likeness", "old", "single", "fellows")), pct(x["beats"]["rate"])]
                             for p in PERIODS for x in [t["by_period"][p]]] +
                            [["*al-Zuhrī alone (124)*", f"{t['zuhri']['likeness']['n']:,}", *(num(t["zuhri"][c]["median"]) for c in ("likeness", "old", "single", "fellows")), ""]])
@@ -120,7 +133,7 @@ def tables(r: dict) -> dict[str, str]:
         rows.append([label, f"{g['likeness']['n']:,}", num(g["likeness"]["rate"]), num(g["single"]["rate"]),
                      f"{num(g['with_fellows']['rate'])} / {num(g['fellows']['rate'])} ({g['fellows']['n']})", num(g["other_sayings"]["rate"]), pct(g["inside"]["rate"]),
                      f"{pct(g['same_name']['rate'])} / {pct(g['name_chance']['rate'])} ({g['name_chance']['n']})"])
-    out["closeness"] = table(["", "found", "rebuilt text", "one student", "rebuilt / from fellow pupils (reports)", "his other sayings",
+    out["closeness"] = table(["", "found", "rebuilt text", "one student, on average", "rebuilt / from fellow pupils (reports)", "his other sayings",
                               "in the printed range", "same source / by chance (reports)"], rows)
 
     rows = []
@@ -129,13 +142,14 @@ def tables(r: dict) -> dict[str, str]:
                      num(s["likeness"]["rate"]), num(s["single"]["rate"]), of(s["inside"]) if s["inside"]["n"] else "–"])
     order = ["papyrus", "booklet", "collection", "yardstick"]
     rows = [x for _, x in sorted(zip([(order.index(s["kind"]), i) for i, s in enumerate(b["by_sheet"])], rows), key=lambda z: z[0])]
-    out["by_sheet"] = table(["sheet", "teacher", "written by (AH)", "later books have it from him", "rebuilt text", "one student", "in the range"], rows, 2)
+    out["by_sheet"] = table(["sheet", "teacher", "written by (AH)", "later books have it from him", "rebuilt text", "one student, on average", "in the range"], rows, 2)
 
     def line(x):
-        return [f"{x['sheet']} {x['no']}" + (" *(yardstick)*" if x["kind"] == "yardstick" else ""), " ← ".join([x["teacher"], *x["behind"]]) + (" ← the Prophet" if x["level"].startswith("prophet") else ""),
+        return [typed(x["sheet"], x["no"], x["line"], f"{x['sheet']} {x['no']}") + (" *(yardstick)*" if x["kind"] == "yardstick" else ""), " ← ".join([x["teacher"], *x["behind"]]) + (" ← the Prophet" if x["level"].startswith("prophet") else ""),
                 ("every later version" if x["all"] else "some") if x["direction"] == "higher" else "every later version",
-                f"{x['book']}, {x['hadith']}", x["note"][:1].upper() + x["note"][1:]]
-    head = ["report", "chain on the sheet", "found in", "for example", "what changed"]
+                f"[{x['later']}](https://haseeb-crescent.github.io/itibar/reports/{x['saying'][1:].replace('-', '/', 1)}/)" if x["saying"] else x["later"],
+                x["note"][:1].upper() + x["note"][1:]]
+    head = ["report", "chain on the sheet", "found in", "for example", "what differs"]
     for k in ("completed", "raised"):
         out[k] = table(head, [line(x) for x in b["changed"] if x["direction"] == "higher" and x["reading"] == k], 9)
     out["lowered"] = table(head, [line(x) for x in b["changed"] if x["reading"] == "lower"], 9)
@@ -176,9 +190,17 @@ def tables(r: dict) -> dict[str, str]:
                                                          for z in (pct(x["nearer"]["rate"]), signed(x["gap"]["rate"]))])
     out["false_names"] = table(["false teachers put in"] + [z for _, label in kinds for z in (f"{label}: nearer", "gap")], rows)
 
-    out["kufa"] = table(["rebuilt text", "teacher (death)", "students", "how it is known", "he taught it", "expected closeness"],
-                        [[f"[{x['text']}](https://haseeb-crescent.github.io/itibar/reports/{x['saying'][1:].replace('-', '/', 1)}/)", f"{x['teacher']} ({x['died']})",
-                          x["students"], x["line"], pct(x["odds"]), num(x["likely"])] for x in b["kufa"]], 9)
+    out["kufa"] = table(["the real version closest to the others", "told by", "teacher (death)", "students", "how it is known", "he taught it",
+                         "the words most students share"],
+                        [[x["text"], f"[{x['told_by']}](https://haseeb-crescent.github.io/itibar/reports/{x['saying'][1:].replace('-', '/', 1)}/)"
+                          + (f" (much {x['length']} than most)" if x["length"] else ""), f"{x['teacher']} ({x['died']})",
+                          x["students"], x["line"], pct(x["odds"]), x["shared"]] for x in b["kufa"]], 9)
+    rows = []
+    for label, x in [(f"teachers who died {names[p].removeprefix('died ')}" if p == PERIODS[0] else f"those who died {names[p]}", b["harder"]["B"][p]) for p in PERIODS] + \
+                    [("**all of half B**", b["harder"]["B"]["all"])] + [(KINDS[k].lower(), b["harder"]["sheets"][k]) for k in KINDS]:
+        rows.append([label, f"{x['gap']['n']:,}", num(x["likeness"]["rate"]), num(x["closest"]["rate"]), span(x["gap"], signed),
+                     *(pct(x[c]["rate"]) for c in ("voted", "real", "same"))])
+    out["harder"] = table(["", "sayings or reports", "rebuilt text", "closest real version", "gap", "rebuilt text nearer", "real version nearer", "the same"], rows)
     f = b["further"]
     out["keepers"] = table(["closest to the others", "", "versions", "furthest from the others", "", "versions"],
                            [[p["man_name"], signed(p["kept"]), p["n"], q["man_name"], signed(q["kept"]), q["n"]]
@@ -189,6 +211,15 @@ def tables(r: dict) -> dict[str, str]:
     out["quiet"] = table(["teacher", "students", "how it begins"],
                          [[x["man_name"], x["students"], f"[{x['text']}](https://haseeb-crescent.github.io/itibar/reports/{x['saying'][1:].replace('-', '/', 1)}/)"]
                           for x in f["unmentioned"]["most"]], 9)
+    title = {s["id"]: s for s in b["by_sheet"]}
+    for k in ("chain", "elsewhere"):
+        got: dict[str, list[str]] = {}
+        for sheet, no, at in b["check"][f"{k}_rows"]:
+            got.setdefault(sheet, []).append(typed(sheet, no, at))
+        out["check_chains" if k == "chain" else "check_elsewhere"] = "\n".join(f"   - {title[s]['title']}: {', '.join(xs)}" for s, xs in got.items())
+    out["check_papyri"] = "\n".join(
+        f"   - {s['title']}: [as typed in]({TYPED}/{s['id']}.yaml), [beside the later versions](lost_teachers/answer_sheets.md#{anchor(s['title'])}). {s['edition']}"
+        for s in b["by_sheet"] if s["kind"] == "papyrus")
     for k in ("papyri", "booklets"):
         out[f"not_used_{k}"] = "\n".join(f"- {x['what']}: {x['why']}." for x in b["not_used"][k])
     return out
@@ -214,7 +245,8 @@ def answer_sheets(r: dict) -> str:
            "The transcriptions are in [labels/lost_teachers/sheets](../../labels/lost_teachers/sheets), and one row for each report is in "
            "[data/sheets.csv](data/sheets.csv).", "",
            "*Hidden* are the men the sheet came by after the teacher. Every version of ours that passes through one of them was taken out before the sheet was "
-           "marked. For the papyri each report stands beside the text rebuilt without them. […] is a hole in the papyrus.", ""]
+           "marked. For the papyri, each report is followed by the real version closest to the other students' versions, with the words that all of them have in bold, "
+           "and then by the words most of them share, in order. The second text is the one that was scored. […] is a hole in the papyrus.", ""]
     for kind, label in [*KINDS.items(), ("yardstick", "A yardstick")]:
         out += [f"## {label}", ""]
         if kind == "yardstick":
@@ -229,16 +261,19 @@ def answer_sheets(r: dict) -> str:
             if s["skipped"]:
                 out += ["Left out: " + "; ".join(f"no. {x['no']} ({x['why']})" for x in s["skipped"]) + ".", ""]
             for x in papyri.get(s["id"], []):
-                state = (f"{x['students']} other student{'s' if x['students'] != 1 else ''}, likeness {num(x['likeness'])}, printed range {num(x['low'])} to {num(x['high'])}"
+                state = (f"{x['students']} other student{'s' if x['students'] != 1 else ''}, likeness of the shared words {num(x['likeness'])}, printed range {num(x['low'])} to {num(x['high'])}"
                          if x["students"] is not None else "not found from him"
                          + (", though a near match read by eye is the same report" if x["reading"] == "same report" else ", but others have it" if x["elsewhere"] else ""))
                 out += [f"**{x['no']}** (p. {x['page']}; {x['teacher']}; reaches {LEVEL[x['level']]}) · {state}" + (f" · {x['note']}" if x["note"] else ""), "",
                         f"> {x['text']}", ""]
-                out += [f"> *rebuilt:* {x['rebuilt']}", ""] if x["rebuilt"] else []
+                if x["real"]:
+                    y = x["real"]
+                    out += [f"> *Told by {y['told_by']}:* {y['text']}", "", f"Likeness of this version to the papyrus: {num(y['likeness'])}. {y['length']}".rstrip(), "",
+                            f"> *The words most students share:* {x['rebuilt']}", ""]
     out += ["## Chains that look better or worse in later books, and are not", "",
-            "The report lists every chain that really grew or shrank. These are the rest of the ones our program flagged, as read by eye.", ""]
+            "The report lists every chain that is fuller or shorter in later books. These are the rest of the ones our program flagged, as read by eye.", ""]
     rows = [[f"{x['sheet']} {x['no']}", "higher" if x["direction"] == "higher" else "lower", "every one" if x["all"] else "some", READING[x["reading"]],
-             f"{x['book']}, {x['hadith']}", x["note"]] for x in b["changed"] if x["reading"] in ("another road", "same place", "cannot tell")]
+             x["later"], x["note"]] for x in b["changed"] if x["reading"] in ("another road", "same place", "cannot tell")]
     out += [table(["report", "flagged as", "later versions", "what reading showed", "for example", "note"], rows, 9)]
     return "\n".join(out).rstrip() + "\n"
 

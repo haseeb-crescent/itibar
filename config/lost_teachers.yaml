@@ -22,6 +22,11 @@ rebuild:
   # Stock swaps count as one word when we ask what every student agrees on. The swap has been seen in so many themes.
   swap_themes: 100
 
+# The version somebody really told, printed before the voted text. His telling is called much longer or much shorter than the
+# others' when it has so many times as many words as the middle one of them, or they have so many times as many as he, and the
+# difference is at least so many words.
+closest: {times: 1.5, words: 5}
+
 # How close a rebuilt text should be. One student is hidden, and the text rebuilt from the rest is set against his.
 expect:
   periods: {"died by 130": [0, 130], "died 131 to 170": [131, 170], "died 171 to 215": [171, 215]}
