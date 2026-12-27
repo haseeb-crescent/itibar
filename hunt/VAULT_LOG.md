@@ -36,4 +36,31 @@ Vault rule: every theme (`group_id`) with `zlib.crc32(str(group_id).encode()) % 
   4. Running Scoreboard v3 cold on the locked Vault, chains with an accused liar (`rank 12 / kadhdhāb / waḍḍāʿ`) fail to show `>= +0.55 bpw` higher chain-blind `oracle_bpw` than All-Trusted chains inside matched `(Theme × 50y Book Era × Length Bin)` cells (`Z <= 4.0`).
 
 ---
-*Result will be appended below immediately after the single authorized run of `hunt/vault_verify.py`.*
+
+## Opening #1 — Recorded Results (Executed Once on 2026-12-27 after Commit `c26a507`)
+
+Command run: `HUNT_ALLOW_VAULT=1 PYTHONPATH=. ~/dev/itibar/.venv/bin/python hunt/vault_verify.py`
+Full raw output saved in `hunt/local/vault_results.json`.
+
+### Claim 1 — The Ibāḍī Firewall Breach (*Musnad al-Rabīʿ*): **SURVIVED**
+- Ranked **#1 out of 147** non-Mālik Vault books with `>= 20` *Muwaṭṭaʾ*-shared texts (`mean_Dice = 0.5987`, `P>=0.80 = 34.4%`, `n = 93`) vs corpus median `0.3387` (`+0.2600` above median).
+- Head-to-head (Mālik's *Muwaṭṭaʾ* vs max over all 424 non-Mālik Sunni books combined):
+  - *Musnad al-Rabīʿ* (`n = 93`): Mālik wins **46 / 88 (52.3%)** (exceeded `>= 30%` threshold).
+  - Basran control *Musnad al-Ṭayālisī* (`n = 191`): Mālik wins **0 / 189 (0.0%)** (`< 5%` threshold).
+- Core vs Appendix cliff: Core (`no <= 750`) = **68.7% overlap**, `n = 90`, `mean_Dice = 0.6109`; Appendix (`no > 750`) = **14.3% overlap**, `n = 3`, `mean_Dice = 0.2332`.
+- Zaydī counter-control (*Musnad Zayd*, book 55, `n = 14`): `mean_Dice = 0.2089`, **`P>=0.80 = 0.0%`**.
+
+### Claim 2 — 30–90 AH Cross-City Companion Signal: **FALSIFIED**
+- **Same-City Opponent (`cluster_id`, strictly node-disjoint & book-disjoint)**: `themes = 176`, `n = 1,494`, **`win = 50.35% ± 5.56% (Z = +0.12)`** vs Shuffled Null `48.06% ± 4.79% (Z = -0.79)`. Excluding `Jaccard >= 0.80`: `49.68% ± 5.56% (Z = -0.11)`. **Failed** pre-registered `> 54.0%`, `Z > 2.5` thresholds.
+- **Pure `group_id` Macro-Region Opponent (zero `cluster_id`)**: `themes = 248`, `n = 2,921`, **`win = 57.74% ± 4.39% (Z = +3.46)`** vs Shuffled Null `51.82% ± 3.94% (Z = +0.91)` (`+5.92` pts above null, just under the `+6.0` pre-registered gap).
+- **Verdict:** Same-cluster Companion signal does NOT replicate cleanly out of sample on the Vault; Claim 2 is retired from headline finds and documented transparently.
+
+### Claim 3 — Seismic Tomography, Lexicon Glass Transition & Chain-Blind Accused-Liar Surprise: **3 of 4 Sub-Checks SURVIVED (Composite Strict Gate Missed by 0.17 pts on Quoted-vs-Frame Shrinkage)**
+- **Sub-check 1 (Seismic Tomography — `PASS`)**: Within-theme FE (`-ln(Containment)`, `n = 80,465` oral Vault rays, `1,676` themes): `60–120 AH: +10.98% ± 0.13%` → `120–140: +8.44% ± 0.20%` → `140–180: +6.26% ± 0.17%` → `180–200: +3.14% ± 0.23%` → `200–240: +0.91% ± 0.21%` (strictly positive!) → **`240–360: +0.03% ± 0.14%` (exact zero!)**.
+- **Sub-check 2 (Quoted vs Frame — `MISS by 0.17 pts`)**: Oral `100–175 AH` gap = **`+5.97 pts`** (`n = 4,230`, passed `>= +3.0`); Frozen `200–350 AH` gap = **`+3.16 pts`** (`n = 1,546` — shrank by 47.1%, missing the `<= 50%` = `2.985 pts` cutoff by `0.175 pts`).
+- **Sub-check 3 (Lexicon Glass Jump — `PASS`)**: Rare words (`freq < 12` in Vault) jumped **`34.4% → 68.7% (+34.3 pts)`** vs UltraCommon **`77.6% → 89.6% (+12.0 pts)`** (`+22.3` pt differential jump vs `>= +5.0` threshold).
+- **Sub-check 4 (Scoreboard v3 Cold on Vault & Accused-Liar Chain-Blind Surprise — `PASS`)**:
+  - Scoreboard v3 on all `80,582` dated Vault texts (`2,769,529` words, all 7 modes **100% lossless decode PASS**): `lm = 9.5721 bpw`, `theme_typical = 8.8353`, `shuf_chain = 8.3390`, `real_chain = 6.6565`, **`real_chain_phylo = 6.2530 bpw`**, `oracle_best = 6.3494 bpw`, `hybrid_chain_ghost = 6.2359 bpw`. Phylogenetic chains beat the chain-blind oracle by `33.4 KB` out of sample!
+  - Matched `(Theme × 50y Book Era × Length Bin)` cells (`11,379` All-Trusted vs `1,937` Accused Liar Vault texts): Trusted `−0.3011 bpw` vs Accused Liar `+0.8283 bpw` → **Gap = `+1.1293 ± 0.1351 bpw` (`Z = +16.38`)**!
+
+No further vault openings will be performed.

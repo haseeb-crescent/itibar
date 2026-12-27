@@ -364,7 +364,10 @@ def main() -> None:
     print("\n================================================================================")
     print("3. KILL-TESTING PROBE G's ACCUSED-LIAR TEXTUAL OUTLIER EFFECT (Controlling Era+Len+Theme!)")
     print("================================================================================")
-    sb = pd.read_parquet(LOCAL_DIR / "scoreboard_v2_open.parquet")
+    sb_path = LOCAL_DIR / "scoreboard_v2_open.parquet"
+    if not sb_path.exists():
+        sb_path = LOCAL_DIR / "scoreboard_v3_open.parquet"
+    sb = pd.read_parquet(sb_path)
     len_arr = sb["n_words"].values
     sb["oracle_bpw"] = sb["bits_oracle_best"] / sb["n_words"]
     sb["ghost_bpw"] = (sb["bits_real_chain_phylo"] - sb["bits_oracle_best"]) / sb["n_words"]
