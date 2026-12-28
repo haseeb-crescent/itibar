@@ -32,5 +32,15 @@
 
 ---
 
-## Execution Results (Filled Immediately After Single Run)
-*Pending pre-registration commit.*
+## Execution Results (Single Run — Executed After Pre-Registration Commit `bee6ac6`)
+
+Command: `HUNT_ALLOW_VAULT=1 HUNT_ALLOW_EXT_HOLDOUT=1 python hunt/firewall/vault_verify.py` (elapsed `77.6s`; saved to `hunt/local/firewall_cache/vault_results.json`).
+
+| Claim | Locked Split Tested | Pre-Registered Outcome | Key Locked Out-of-Sample Numbers |
+|---|---|---|---|
+| **Claim 1** (*Musnad al-Rabīʿ* Core vs *Muwaṭṭaʾ*) | Locked 20% `itibar` Vault (`4,078` themes) | **SURVIVED** | `al-Rabīʿ Core <-> Muwaṭṭaʾ` (`n=71`): `Dice=0.680 [0.625, 0.732]`, `P>=0.80=42.3%`, `ExTract=9.7` vs `H0_max` (`n=120`): `0.374 [0.336, 0.411]`, `ExTract=4.0`; `al-Shaybānī` (`n=46`): `0.508`; `alpha=0.67`, `log10(LR)=+30.8`; ABBA–BABA `al-Rabīʿ D=+0.7370 [+0.567, +0.869] (Z=+9.55)` vs Basran *al-Ṭayālisī* `D=-0.7468 (Z=-8.70)`; Recension `D=+0.6934 (Z=+9.40)`. |
+| **Claim 2A** (*al-Kāfī* Super-Spreaders & Double Dissociation) | Locked 50% *al-Kāfī* (`7,440` reports) & Locked 50% *Daʿāʾim* (`2,460`) | **PARTIAL / FALSIFIED (3rd sub-clause)** | **Border-Crosser Sunni surge SURVIVED:** `Border (n=311)` = **`22.83% [18.41, 27.83]`** vs `Core Kufan (n=2,004)` = **`9.43% [8.09, 10.85]`** (`2.42x`); Prophetic-only: **`31.52%` vs `19.93%`**. **Sub-clause 3 missed `1.50x` cutoff:** on locked *Daʿāʾim* alone, `Core Kufan = 3.74% [2.85, 4.71]` vs `Other Imami = 2.73% [2.21, 3.24]` (`1.37x` — positive, below `1.50x`; `Border` also crossed into *Daʿāʾim* at `10.29%`!). Logged honestly; strict "double dissociation" softened to asymmetric border-crosser enrichment. |
+| **Claim 2B** (Opposite Permeability Gradients in *al-Kāfī*) | Locked 50% *al-Kāfī* (length `12..60`) & Locked 50% *Daʿāʾim* | **SURVIVED** | **Sunni ↔ Locked *al-Kāfī*:** `Iman/Ethics (n=717) = 24.13% [20.45, 27.86]` > `Ritual (n=1,004) = 12.95%` > `Family/Penal Law (n=1,271) = 8.34% [6.73, 10.19]` > `Theology/Imamate (n=458) = 5.24% [2.95, 7.91]`. **Ismāʿīlī *Daʿāʾim* ↔ Locked *al-Kāfī* (exact inverse):** `Law/Late Furu' = 3.86%–4.38%` > `Iman/Ethics = 1.81% [0.58, 3.47]` & `Theology = 2.18%`. |
+| **Claim 2C** (*Daʿāʾim* Three-Way DNA, Zero Mālikī & Synteny) | Locked 50% *Daʿāʾim* (`2,460`) × Locked *al-Kāfī*/*al-Faqīh*/*Amālī* | **SURVIVED** | `Imami = 288 (11.71%)`, `Sunni = 382 (15.53%)`, `Zaydi = 75 (3.05%)`, `Maliki = 6 (0.24%)`. Locked *Daʿāʾim* ↔ Locked *al-Kāfī* Synteny (`n=217, adj=94`): **`47.9%` vs topic-block null `7.2%` (`Z = +16.4`)**. |
+| **Claim 3** (Pre-148 AH Ahl al-Bayt Bridge & Post-148 Wall Closure) | Locked 50% Imāmī Holdout & Double-Unseen 20% Vault × 50% Imāmī | **SURVIVED** | Early Sunni (`<=285 AH`, ex-55/56, len `8..60`): **Jaʿfar al-Ṣādiq `17/140 (12.14%)`**, **al-Bāqir `23/220 (10.45%)`**, Combined `21/230 (9.13%)` vs Medinan Controls (`al-Zuhrī 2.90%`, `Hishām 2.36%`, `Mālik 2.89%` → `2.80%`) = **`3.26x` lift**! Double-unseen Vault × Imāmī: `4/50 (8.00%)` vs `9/364 (2.47%)` (`3.24x`). **Mūsā al-Kāẓim:** Early `0/2` → Late `15/97 (15.46%)`. |
+| **Claim 4** (425×425 Conduits & Neptune Clique Null) | Locked 20% `itibar` Vault (`4,078` themes) | **SURVIVED** | `#1` *Muwaṭṭaʾ Abū Muṣʿab* ↔ *Musnad al-Rabīʿ* (`excl=19, Z=+38.2`), `#2` *Yaḥyā* ↔ *al-Rabīʿ* (`excl=16, Z=+31.1`); *Tafsīr Ibn Abī Zamanīn* ↔ *Yaḥyā b. Sallām* (`n=5`): `mean_Dice = 0.893`; Neptune clique `>= 3` rate = `22/1,925 (1.14%)`. |
