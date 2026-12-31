@@ -478,16 +478,240 @@ def make_fig3_sahifa_and_forgers(vault: dict) -> None:
     print(f"Saved {out}")
 
 
+def make_fig4_thermometer_and_roots(vault_w3: dict) -> None:
+    """Wave 3 Figure 4: 1st-Century Indirect Particle-Physics Thermometer + CAMeL Root Oral-to-Written Transition."""
+    fig, axes = plt.subplots(1, 2, figsize=(15.0, 5.6), dpi=220)
+    fig.suptitle("Wave 3 Breakthroughs: Measuring the Unobservable 1st Century & The Oral-to-Written Paraphrase Shift", fontsize=13.2, fontweight="bold", y=0.98)
+
+    # Panel A: 1st-Century Indirect Particle-Physics Thermometer (from Probe T14 + Vault Opening #2)
+    ax = axes[0]
+    eras = ["≤ 75 AH\n(Early 1st c.)", "75–100 AH\n(Late 1st c.)", "100–125 AH\n(Early 2nd c.)",
+            "125–150 AH\n(Mid 2nd c.)", "150–180 AH\n(Late 2nd c.)", "180–220 AH\n(Freeze Era)"]
+    # Exact raw single-hop thermometer (Probe T14 Part A) + debiased (1.28x Monte Carlo calibration)
+    raw_pts = np.array([9.26, 9.66, 9.35, 10.68, 6.18, 4.29])
+    raw_lo  = np.array([4.25, 4.72, 6.43,  8.56, 4.96, 1.43])
+    raw_hi  = np.array([13.60, 14.73, 12.45, 12.73, 7.61, 7.37])
+    deb_pts = raw_pts * 1.28
+    xs = np.arange(len(eras))
+
+    # Shaded falsified catastrophic collapse zone (>= 22%)
+    ax.axhspan(22, 33, color="#fee2e2", alpha=0.55, label="Falsified Pre-100 Collapse Zone (≥22%/hop)")
+    ax.axhline(25, color="#dc2626", ls=":", lw=1.2)
+    ax.text(-0.18, 26.0, "Falsified 'Catastrophic 1st-Century\nOral Collapse' (25–30%/hop)", color="#991b1b", fontsize=8.0, fontweight="bold", ha="left")
+
+    ax.errorbar(xs, raw_pts, yerr=[raw_pts - raw_lo, raw_hi - raw_pts], fmt="-o", color="#1d4ed8", lw=2.2, capsize=4, label="Raw Indirect Thermometer κ(A→CL) (Open, 95% CI)")
+    ax.plot(xs, deb_pts, "--s", color="#0f766e", lw=1.8, markersize=5.5, label="Monte-Carlo Debiased Rate (~1.28× Lexicon Glass)")
+
+    # Overlay Locked Vault Pre-100 AH replication point!
+    c4 = vault_w3["claim4_thermometer"]["pre100_all"]
+    v_pt, v_lo, v_hi = c4["k_hop"] * 100, c4["k_lo"] * 100, c4["k_hi"] * 100
+    ax.errorbar([0.5], [v_pt], yerr=[[v_pt - v_lo], [v_hi - v_pt]], fmt="D", color="#d97706", markersize=8.5, capsize=5, lw=2.2, zorder=6,
+                label=f"LOCKED VAULT Pre-100 AH: {v_pt:.2f}% [{v_lo:.1f}–{v_hi:.1f}%]")
+
+    # Inset text box showing exact h=1 -> h=2 -> h=3 exponential scaling!
+    inset = (
+        "Exponential Hop Scaling (≤100 AH):\n"
+        "• h=1 hop:  Λ =  9.49% (Vault:  8.37%)\n"
+        "• h=2 hops: Λ = 17.89% (Vault: 21.60%)\n"
+        "• h=3 hops: Λ = 25.00% (9.14%/hop)\n"
+        "⇒ Pins 100 AH EKPS Horizon to ~37–42%"
+    )
+    ax.text(0.98, 0.56, inset, transform=ax.transAxes, ha="right", va="top", fontsize=7.8,
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor="#64748b", lw=0.9))
+
+    ax.set_xticks(xs)
+    ax.set_xticklabels(eras, fontsize=8.0)
+    ax.set_ylim(0, 32)
+    ax.set_ylabel("Indirect Per-Hop Oral Word Loss κ (% / hop)")
+    ax.set_title("A. The 1st-Century Particle-Physics Thermometer\nExact Self-Normalized Inversion: σ_stem = (1 − f_D) / (1 − f_S3)", fontsize=10.3)
+    ax.legend(loc="upper right", fontsize=7.4, framealpha=0.94)
+
+    # Panel B: CAMeL Triliteral Root/Lemma Lift across Eras (Oral Paraphrase -> Written Verbatim!)
+    ax2 = axes[1]
+    era_lbls = ["Early Oral Era\n60–125 AH\n(Paraphrase Barrier)", "Transition Era\n125–160 AH\n(Mixed Oral/Notes)", "Verbatim Freeze Era\n160–260 AH\n(Written Books)"]
+    # Open Half B (Probe T15) vs Locked Vault (Claim 7)
+    c7 = vault_w3["claim7_camel_roots"]
+    open_d  = np.array([1.12, 0.87, -0.04])
+    open_lo = np.array([0.20, -0.08, -0.88])
+    open_hi = np.array([1.86, 1.85, 0.66])
+    v_d  = np.array([c7["60_125"]["delta"] * 100, c7["125_160"]["delta"] * 100, c7["160_260"]["delta"] * 100])
+    v_lo = np.array([c7["60_125"]["d_lo"] * 100,  c7["125_160"]["d_lo"] * 100,  c7["160_260"]["d_lo"] * 100])
+    v_hi = np.array([c7["60_125"]["d_hi"] * 100,  c7["125_160"]["d_hi"] * 100,  c7["160_260"]["d_hi"] * 100])
+
+    x2 = np.arange(3)
+    w = 0.34
+    ax2.axhline(0.0, color="#334155", ls="--", lw=1.2)
+    b1 = ax2.bar(x2 - w / 2, open_d, w, yerr=[open_d - open_lo, open_hi - open_d], capsize=4,
+                 color="#2563eb", edgecolor="#1e3a8a", alpha=0.88, label="Open Half B (Out-of-Theme, n=23,930)")
+    b2 = ax2.bar(x2 + w / 2, v_d, w, yerr=[v_d - v_lo, v_hi - v_d], capsize=4,
+                 color="#d97706", edgecolor="#78350f", alpha=0.92, label="LOCKED VAULT (Cold Test, n=10,825)")
+    for bars, pts, los, his in [(b1, open_d, open_lo, open_hi), (b2, v_d, v_lo, v_hi)]:
+        for bar, p, lo, h in zip(bars, pts, los, his):
+            if p >= 0:
+                ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.16, f"{p:+.2f}", ha="center", va="bottom", fontsize=8.3, fontweight="bold")
+            else:
+                ax2.text(bar.get_x() + bar.get_width() / 2, lo - 0.16, f"{p:+.2f}", ha="center", va="top", fontsize=8.3, fontweight="bold")
+
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(era_lbls, fontsize=8.8)
+    ax2.set_ylim(-1.8, 5.4)
+    ax2.set_ylabel("CAMeL Root/Lemma Quartet Lift over Lexical M3 (pts)")
+    ax2.set_title("B. Direct Signal of Riwāya bi-l-Maʿnā → bi-l-Lafẓ\nTriliteral Roots Help ONLY in the Early Oral Era, Zero After 160 AH", fontsize=10.3)
+    ax2.legend(loc="upper right", fontsize=8.2)
+    note2 = (
+        "Why dense 128d Neural InfoNCE lost (−1.4 to −2.1 pts):\n"
+        "Exact rare-word fossils get blurred by 128d compression,\n"
+        "whereas sparse CAMeL roots keep fossils sharp AND bridge\n"
+        "1st-century morphological paraphrases (+2.41 pts Vault!)."
+    )
+    ax2.text(0.98, 0.78, note2, transform=ax2.transAxes, ha="right", va="top", fontsize=7.6,
+             bbox=dict(boxstyle="round,pad=0.35", facecolor="#fffbeb", edgecolor="#b45309", lw=0.85))
+
+    plt.tight_layout(rect=[0, 0, 1, 0.93])
+    out = FIG_DIR / "fig4_first_century_thermometer_and_roots.png"
+    fig.savefig(out, dpi=220)
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
+def make_fig5_social_graph_and_425_radar(vault_w3: dict, rawis: pd.DataFrame) -> None:
+    """Wave 3 Figure 5: Blind 800-Narrator Spectral City Reconstruction + 425x425 Silent-Borrowing Singularity."""
+    t13 = pd.read_parquet(LOCAL_DIR / "t13_blind_social_graph_pairs.parquet")
+    t16 = pd.read_parquet(LOCAL_DIR / "t16_book_425_radar.parquet")
+
+    # Build 2D spectral embedding of core narrators strictly from blind M3 text affinity (ZERO chains!)
+    rawi_city = {}
+    for rid, iq, dp in zip(rawis["rawi_id"].astype(int), rawis["iqama"], rawis["death_place"]):
+        s = ""
+        if isinstance(iq, (list, np.ndarray)) and len(iq) > 0:
+            s = str(iq[0]).strip()
+        elif pd.notna(iq) and str(iq).strip() not in ("", "None", "nan", "[]"):
+            s = str(iq).split(",")[0].strip()
+        elif pd.notna(dp) and str(dp).strip() not in ("", "None", "nan"):
+            s = str(dp).strip()
+        rawi_city[rid] = s
+
+    ids = sorted(set(t13["u"].unique()) | set(t13["v"].unique()))
+    id2i = {r: i for i, r in enumerate(ids)}
+    N = len(ids)
+    W = np.zeros((N, N), dtype=np.float64)
+    DegN = np.zeros(N, dtype=np.int32)
+    for r in t13.itertuples(index=False):
+        if r.n_themes >= 3 and r.shrunk_aff > 0:
+            i, j = id2i[int(r.u)], id2i[int(r.v)]
+            W[i, j] = W[j, i] = float(r.shrunk_aff)
+            DegN[i] += 1; DegN[j] += 1
+    core = np.where((DegN >= 25) & (W.sum(axis=1) > 0.5))[0]
+    Wc = W[np.ix_(core, core)]
+    d = Wc.sum(axis=1)
+    inv_sqrt = 1.0 / np.sqrt(np.maximum(d, 1e-9))
+    L_sym = np.eye(len(core)) - (Wc * inv_sqrt[:, None]) * inv_sqrt[None, :]
+    evals, evecs = np.linalg.eigh(L_sym)
+    # 2nd and 3rd eigenvectors (Fiedler coordinates!)
+    x_emb = evecs[:, 1]
+    y_emb = evecs[:, 2]
+
+    def map_region(cstr: str) -> str:
+        if "الكوفة" in cstr: return "Kufa"
+        if "البصرة" in cstr: return "Basra"
+        if "المدينة" in cstr or "مكة" in cstr: return "Hijaz (Medina/Mecca)"
+        if "الشام" in cstr or "دمشق" in cstr or "حمص" in cstr: return "Syria (Damascus/Hims)"
+        if "مصر" in cstr: return "Egypt"
+        return "Other/Multi-city"
+
+    regs = [map_region(rawi_city.get(ids[idx], "")) for idx in core]
+
+    fig, axes = plt.subplots(1, 2, figsize=(15.2, 5.8), dpi=220)
+    fig.suptitle("Wave 3 Network Discoveries: Blind Geography of Early Islam & The 425×425 All-Books Forensic Radar", fontsize=13.2, fontweight="bold", y=0.98)
+
+    # Panel A: Blind 2D Spectral Embedding colored by HIDDEN historical region
+    ax = axes[0]
+    reg_styles = [
+        ("Kufa", "#2563eb", "o", 26, 0.80),
+        ("Basra", "#16a34a", "s", 26, 0.80),
+        ("Hijaz (Medina/Mecca)", "#d97706", "^", 32, 0.88),
+        ("Syria (Damascus/Hims)", "#dc2626", "D", 32, 0.88),
+        ("Egypt", "#7c3aed", "P", 36, 0.90),
+        ("Other/Multi-city", "#cbd5e1", ".", 14, 0.38),
+    ]
+    for rlab, col, mk, sz, alp in reg_styles:
+        mask = np.array([rg == rlab for rg in regs])
+        if mask.sum() == 0: continue
+        ax.scatter(x_emb[mask], y_emb[mask], c=col, marker=mk, s=sz, alpha=alp, edgecolors="white" if alp > 0.5 else "none", linewidths=0.4,
+                   label=f"{rlab} (n={int(mask.sum())})", zorder=4 if alp > 0.5 else 1)
+
+    ax.set_xlabel("Blind Text-Affinity Spectral Coordinate 1 (Zero Chains Given)")
+    ax.set_ylabel("Blind Text-Affinity Spectral Coordinate 2 (Zero Chains Given)")
+    ax.set_title("A. Blind 800-Narrator Social Graph (0 of 274,887 Links Shown!)\nUnsupervised City NMI = 0.364 | Open Top-100 Vault Replication = 94.8%", fontsize=10.0)
+    ax.legend(loc="upper left", fontsize=7.6, framealpha=0.94, ncol=2)
+    box_a = (
+        "100% Blind Recovery (0 Chains):\n"
+        "• Open P@100: 66% Direct, 100% Dir|Sib\n"
+        "• Chow-Liu MST: 38.7% Direct (2.12×)\n"
+        "• Splits Basra into Shu'ba vs Hammads!\n"
+        "• Vault AUC(City)=0.620, AUC(Dir)=0.574"
+    )
+    ax.text(0.98, 0.03, box_a, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.6,
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor="#64748b", lw=0.9))
+
+    # Panel B: 425x425 All-Books Silent-Borrowing Volcano Plot (14,032 open pairs!)
+    ax2 = axes[1]
+    sub15 = t16[t16["n_disj"] >= 15].copy()
+    is_rabi = ((sub15["b1"] == 56) | (sub15["b2"] == 56)) & (sub15["b1"].isin([8, 25, 26, 203]) | sub15["b2"].isin([8, 25, 26, 203]))
+    other = sub15[~is_rabi]
+    rabi = sub15[is_rabi]
+
+    ax2.scatter(other["aff_z"], other["tstat"], c="#94a3b8", s=14, alpha=0.45, edgecolors="none",
+                label=f"All Other 421 Books ({len(other):,} chain-disjoint pairs)")
+    ax2.scatter(rabi["aff_z"], rabi["tstat"], c="#dc2626", s=95, marker="*", edgecolors="#7f1d1d", linewidths=0.7, zorder=6,
+                label="Muwatta Malik Recensions ↔ Musnad al-Rabi' (Ibadi)")
+
+    # Annotate the 3 Muwatta recensions + Mudawwana cleanly with zero overlap!
+    ann_map = {
+        26: ("Muwatta (Abu Mus'ab)\nOpen t=+14.4, Vault t=+8.3\n(Diff-Comp Vault: +2.21σ)", (1.42, 11.4)),
+        8:  ("Muwatta (Yahya al-Laythi)\nOpen t=+14.0, Vault t=+7.9\n(Diff-Comp Vault: +2.47σ)", (2.52, 7.6)),
+        25: ("Muwatta (Muhammad b. al-Hasan)\nOpen t=+8.6, Vault t=+5.9", (0.15, 7.9)),
+        203: ("al-Mudawwana (Malik)\nOpen aff=+2.26σ", (2.35, 0.8)),
+    }
+    for r in rabi.itertuples(index=False):
+        ob = int(r.b1) if int(r.b2) == 56 else int(r.b2)
+        if ob in ann_map:
+            txt, (tx, ty) = ann_map[ob]
+            ax2.annotate(txt, xy=(r.aff_z, r.tstat), xytext=(tx, ty),
+                         fontsize=7.3, fontweight="bold", color="#7f1d1d",
+                         arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.0),
+                         bbox=dict(boxstyle="round,pad=0.22", facecolor="#fef2f2", edgecolor="#dc2626", lw=0.7))
+
+    ax2.axhline(0, color="#475569", ls=":", lw=0.9)
+    ax2.axvline(0, color="#475569", ls=":", lw=0.9)
+    ax2.set_xlabel("Chain-Disjoint Blind Textual Affinity (σ closer than theme mean)")
+    ax2.set_ylabel("Pairwise t-statistic (ZERO shared narrator below Companion)")
+    ax2.set_title("B. Full 425×425 All-Books Silent-Borrowing Radar (14,032 Pairs)\nOne 14.4σ Singularity; Zero Other Mass-Copying Breaches Found", fontsize=10.0)
+    ax2.legend(loc="upper left", fontsize=7.8, framealpha=0.94)
+    ax2.set_xlim(-1.4, 4.1)
+    ax2.set_ylim(-5.5, 16.5)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.93])
+    out = FIG_DIR / "fig5_blind_social_graph_and_425_radar.png"
+    fig.savefig(out, dpi=220)
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
 def main() -> None:
     df = pd.read_parquet(LOCAL_DIR / "open_texts_chains.parquet")
     rawis = pd.read_parquet(LOCAL_DIR / "rawi_meta.parquet")
     with open(LOCAL_DIR / "vault_results.json") as f:
         vault = json.load(f)
+    with open(LOCAL_DIR / "vault_results_w3.json") as f:
+        vault_w3 = json.load(f)
     make_fig0_frontpage(df, rawis)
     make_fig1_diving(vault)
     make_fig2_trees_papyri_horizon(vault)
     make_fig3_sahifa_and_forgers(vault)
-    print("All 4 figures generated successfully!")
+    make_fig4_thermometer_and_roots(vault_w3)
+    make_fig5_social_graph_and_425_radar(vault_w3, rawis)
+    print("All 6 figures generated successfully!")
 
 
 if __name__ == "__main__":

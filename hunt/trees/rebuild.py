@@ -32,6 +32,13 @@ STEPS_OPEN = [
     ("Probe T8: Ilal Clades & Tajima Molecular Clock", "hunt/trees/probes/probe_t8_ilal_clades_ak_full_and_tajima.py"),
     ("Probe T9: ASR on Papyri, Sites, Autopsy & Tomography Boot", "hunt/trees/probes/probe_t9_asr_sites_autopsy_and_global_tree.py"),
     ("Probe T10: Leakage-Free Answer Key & Global Book Tree", "hunt/trees/probes/probe_t10_clean_ak_and_global_supertree.py"),
+    ("Probe T11: C++20 Abridgment-Aware Bayesian Hadith-PAM & SPR", "hunt/trees/probes/probe_t11_bayesian_hadith_pam.py"),
+    ("Probe T12: Shallow-Dive Hunter (Word Synapomorphies)", "hunt/trees/probes/probe_t12_shallow_dive_hunter.py"),
+    ("Probe T12B: Abridgment-Free Substitutional Dive Hunter", "hunt/trees/probes/probe_t12b_substitutional_dives.py"),
+    ("Probe T13: Blind 800x800 Early Islamic Social Graph", "hunt/trees/probes/probe_t13_blind_social_graph.py"),
+    ("Probe T14: 1st-Century Indirect Particle-Physics Thermometer", "hunt/trees/probes/probe_t14_first_century_thermometer.py"),
+    ("Probe T15: C++20 128-dim Contrastive Neural & CAMeL-Root Encoder", "hunt/trees/probes/probe_t15_contrastive_root_encoder.py"),
+    ("Probe T16: High-Graft Trusted Autopsy & 425x425 Book Radar", "hunt/trees/probes/probe_t16_trusted_graft_autopsy_and_425_radar.py"),
 ]
 
 
@@ -61,7 +68,8 @@ def main() -> None:
         if args.include_vault:
             if env.get("TREES_ALLOW_VAULT") != "1":
                 raise PermissionError("Pass TREES_ALLOW_VAULT=1 in the environment together with --include-vault.")
-            run_step(root, "Locked Vault Verification", "hunt/trees/vault_verify.py", env)
+            run_step(root, "Locked Vault Verification (Opening #1)", "hunt/trees/vault_verify.py", env)
+            run_step(root, "Locked Vault Verification (Opening #2, Wave 3)", "hunt/trees/vault_verify_w3.py", env)
 
     run_step(root, "Generate Publication Figures", "hunt/trees/make_figures.py", env)
     print(f"\nALL DONE in {time.time() - t_all:.1f}s!")

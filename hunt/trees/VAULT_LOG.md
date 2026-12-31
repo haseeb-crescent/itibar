@@ -102,3 +102,41 @@ Following the user's Wave 3 expansion request ("Go 100× bigger"), Probes T11–
 - **One-sentence claim:** Adding CAMeL triliteral roots, lemmas, and character 4-grams (`M4`, IDF-weighted strictly from the open split) improves blind node-disjoint quartet concordance over lexical `M3` specifically on early oral-era quartets (`60–125 AH`, open lift `+1.12 pts [+0.20, +1.86]`) while adding near-zero lift in the verbatim `160–260 AH` era.
 - **What would prove it wrong (falsification criteria on the locked 20% Vault):**
   1. On Vault `60–125 AH` node-disjoint quartets, `M4 - M3 <= 0.0` percentage points (fails to replicate positive early-era paraphrase lift).
+
+---
+
+## Recorded Vault Results — Opening #2 (Executed Once on 2026-12-31 After Commit `1c54875`)
+
+Command run: `TREES_ALLOW_VAULT=1 PYTHONPATH=. ~/dev/itibar/.venv/bin/python hunt/trees/vault_verify_w3.py`
+Raw JSON saved to `hunt/trees/local/vault_results_w3.json`.
+
+### Claim 4 — 1st-Century Indirect Particle-Physics Thermometer: **SURVIVED**
+- **Pure Pre-100 AH Stems (`h = 1..2`, `n = 2,742`, `168` Vault themes):** Raw thermometer per-hop loss **`9.86% [6.41–13.36%]`** (open: `9.49% [7.23–11.62%]`; passed `[3.0%, 18.0%]` bounds, ruling out both `0%` verbatim freeze and `>= 25%` catastrophic pre-100 AH oral collapse; Lexicon-Glass+abridgment debiased `~12.6%` per hop).
+- **Exponential Hop Scaling on Pure Pre-100 AH Stems:**
+  - `h = 1` (`n = 1,738`, `126` themes): `Lam = 8.37% [2.81–13.60%]`.
+  - `h = 2` (`n = 926`, `87` themes): **`Lam = 21.60% [13.64–28.72%]`** (`kappa/hop = 11.46%`; cleanly passed `Lambda_h2 > Lambda_h1`).
+- **Symmetric Matched-Length Control (`0.85–1.15×`, `n = 530`, `99` themes):** **`7.55% [3.36–11.72%]`** (open: `8.13% [5.66–11.08%]`).
+- **2nd-Century Calibration on Vault:** `125–150 AH`: `8.30% [5.88–10.69%]`; `150–180 AH`: `9.11% [5.62–12.24%]`.
+
+### Claim 5 — Full Blind Reconstruction of Early Islam's 800-Narrator Social Graph: **PARTIAL (3 of 4 Sub-Criteria Passed)**
+- **Vault Co-Occurring Pairs (`n_themes >= 3`, `8,979` pairs, base Direct rate `23.23%`):**
+  - **PASSED:** `AUC(Direct Teacher-Student) = 0.5735` (threshold `>= 0.56`).
+  - **PASSED:** **`AUC(Same City) = 0.6201`** (threshold `>= 0.57`).
+  - **PASSED:** **Cold Vault Replication of Open Top-100 Blind Pairs (`96` matched):** **`94.8%` positive (`91/96`)**, `mean_shrunk_aff = +0.653` vs `+0.011` all Vault pairs (threshold `>= 65%`). Also `P@50 Direct|Sib = 98.0%`, `P@100 Direct|Sib = 98.0%`.
+  - **MISSED:** `P@50 Direct Teacher-Student = 28.0% (1.21× lift)` (`P@100 = 37.0%, 1.59×`) missed the pre-registered `1.8×` lift threshold on `n >= 3` Vault `tstat` (on the 4× smaller Vault split, low-count `n=3` sibling pairs with small sample variance crowded the top 50 of `tstat`). Logged honestly as a partial miss without moving goalposts.
+
+### Claim 6 — Full 425 × 425 All-Books Silent-Borrowing Singularity: **SURVIVED**
+- **Vault Chain-Disjoint Book Pairs (`n_disj >= 10`, `4,301` pairs):** Non-*Rabīʿ* 99th percentile `aff_z = +0.683σ`, absolute max `+1.209σ`.
+- **Top 3 Book Pairs in the Entire Locked Vault:**
+  - `#1` `[26] Muwaṭṭaʾ (Abū Muṣʿab)` ↔ `[56] Musnad al-Rabīʿ`: **`aff_z = +3.099σ (t = +8.28, n = 54, 7.4% exact)`**; **Different-Companion (`n = 24`): `aff_dc = +2.207σ`**.
+  - `#2` `[8] Muwaṭṭaʾ (Yaḥyā al-Laythī)` ↔ `[56] Musnad al-Rabīʿ`: **`aff_z = +3.447σ (t = +7.90, n = 58, 8.6% exact)`**; **Different-Companion (`n = 24`): `aff_dc = +2.469σ`**.
+  - `#3` `[25] Muwaṭṭaʾ (Muḥammad b. al-Ḥasan)` ↔ `[56] Musnad al-Rabīʿ`: **`aff_z = +2.069σ (t = +5.94, n = 39)`**; **Different-Companion (`n = 20`): `aff_dc = +1.498σ`**.
+- Passed every threshold (`aff_z >= +1.50`, `t >= +4.0`, `> 99th pct`, and `aff_dc >= +0.50`) by huge margins.
+
+### Claim 7 — CAMeL Triliteral Root/Lemma Lift on Early 60–125 AH Paraphrase Barrier: **SURVIVED**
+- **Vault Node-Disjoint Quartets (`n = 10,825`, `412` themes):**
+  - **Early `60–125 AH` (`n = 2,572`, `212` themes):** `M3 = 68.78%` → **`M4 = 71.19%` (`+2.41 pts [+0.62, +4.50]`)** (strictly positive 95% CI; more than double open `+1.12 pts`).
+  - **Mid `125–160 AH` (`n = 3,533`, `287` themes):** `M3 = 77.36%` → **`M4 = 78.66%` (`+1.30 pts [+0.35, +2.28]`)**.
+  - **Late `160–260 AH` (`n = 4,291`, `341` themes):** `M3 = 87.37%` → **`M4 = 86.97%` (`-0.40 pts [-1.29, +0.45]`)** (exact predicted zero lift in the written verbatim era!).
+
+No further vault openings will be performed.
