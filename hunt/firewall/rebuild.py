@@ -48,7 +48,8 @@ def main() -> None:
 
     t_all = time.time()
     if args.figures_only:
-        run_step("Figures", FIREWALL_DIR / "make_figures.py", env)
+        run_step("Figures (Phase 1)", FIREWALL_DIR / "make_figures.py", env)
+        run_step("Figures (Phase 2)", FIREWALL_DIR / "make_figures_p2.py", env)
         return
 
     if args.download or not (WORKTREE_ROOT / "hunt" / "local" / "external" / "manifest.json").exists():
@@ -66,14 +67,24 @@ def main() -> None:
         ("Probe 6: Reverse Smuggling & Ja'far DNA", FIREWALL_DIR / "probes" / "probe_6_wild_directionality_isotopes.py"),
         ("Probe 7: Synteny, Da'a'im DNA & Sunni Conduits", FIREWALL_DIR / "probes" / "probe_7_wild_synteny_dacaim_sulaym_conduits.py"),
         ("Probe 8: Red-Team Kill-Tests", FIREWALL_DIR / "probes" / "probe_8_redteam_killtests.py"),
+        ("Phase 2 Parse Unseen OpenITI Texts & Clean Kubra", FIREWALL_DIR / "scripts" / "parse_external_p2.py"),
+        ("Phase 2 Pillar 1: Bayesian CTMC Phylogeny, HGT & Radiocarbon Clock", FIREWALL_DIR / "probes" / "probe_p2_1_ctmc_phylo_hgt.py"),
+        ("Phase 2 Pillar 2: Soft Neptune Pre-160 Oral-Erosion Benchmark & Scan", FIREWALL_DIR / "probes" / "probe_p2_2_soft_neptune.py"),
+        ("Phase 2 Pillar 3: Shi'i ASR & Freezing Curve", FIREWALL_DIR / "probes" / "probe_p2_3_shii_asr_and_freeze.py"),
+        ("Phase 2 Pillar 3b: Shi'i Early-Freeze Chain-Independence Kill-Test", FIREWALL_DIR / "probes" / "probe_p2_3b_shii_freeze_killtest.py"),
+        ("Phase 2 Pillar 4: Leakage-Free Syntactic Isotope Audit", FIREWALL_DIR / "probes" / "probe_p2_4_syntactic_isotopes.py"),
+        ("Phase 2 Pillar 5: Contrastive Paraphrase-Smuggling Retriever", FIREWALL_DIR / "probes" / "probe_p2_5_paraphrase_smuggling.py"),
+        ("Phase 2 Pillar 6: Reverse-Smuggling Ring, Kitab Sulaym & 200 AH Kubra", FIREWALL_DIR / "probes" / "probe_p2_6_rings_sulaym_kubra.py"),
     ]
     for lbl, sc in steps:
         run_step(lbl, sc, env)
 
     if args.include_vault:
-        run_step("Pre-Registered Vault & Holdout Verification", FIREWALL_DIR / "vault_verify.py", env)
+        run_step("Pre-Registered Vault & Holdout Verification (Phase 1)", FIREWALL_DIR / "vault_verify.py", env)
+        run_step("Pre-Registered Vault & Holdout Verification (Phase 2)", FIREWALL_DIR / "vault_verify_p2.py", env)
 
-    run_step("Generate Figures", FIREWALL_DIR / "make_figures.py", env)
+    run_step("Generate Figures (Phase 1)", FIREWALL_DIR / "make_figures.py", env)
+    run_step("Generate Figures (Phase 2)", FIREWALL_DIR / "make_figures_p2.py", env)
     print(f"\nALL FIREWALL-MAP REBUILD STEPS COMPLETED in {time.time()-t_all:.1f}s.")
 
 
