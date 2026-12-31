@@ -66,4 +66,39 @@ Raw JSON saved to `hunt/trees/local/vault_results.json`.
 - **3b. Zero-Circularity Surviving-Book Answer Key (Vault All-Trusted `rank 1–4`, Author A's book hidden, `n = 820`, `274` themes):** Open-trained Graph-Only GradBoost **`AUC = 0.7455 [0.6909–0.7991]`** (passed `>= 0.62` & lower CI `> 0.55`).
 - **3c. Zero-Circularity Classical *ʿIlal* Disputes (Vault All-Trusted `rank 1–4`, `n = 146` decisive, `92` themes):** Corpus chain-count win rate = **`67.12% [58.95–74.24%]`** (passed `>= 58%` & lower CI `> 50%`).
 
-No further vault openings will be performed.
+---
+
+## Pre-Registered Opening #2 (Wave 3 Moonshots) — Committed BEFORE Vault Execution
+
+Following the user's Wave 3 expansion request ("Go 100× bigger"), Probes T11–T16 ran **100% strictly on the 80% open split** (`open_texts_chains.parquet`; zero vault themes accessed). We pre-register four brand-new, independent Wave 3 claims (Claims 4–7) NEVER tested in Opening #1.
+
+**Script:** `hunt/trees/vault_verify_w3.py` (gated by `TREES_ALLOW_VAULT=1`).
+**Uncertainty method:** Whole-theme (`group_id`) cluster bootstrap (`B = 1,000`).
+
+### Claim 4 — The 1st-Century Indirect Particle-Physics Thermometer for Pre-100 AH Oral Loss (Moonshot 4, `probe_t14`)
+- **Clean Vault Test?** YES (brand-new closed-form self-normalized stem-loss inversion $\Lambda_{\text{stem}} = (f_D - f_{S3})/(1 - f_{S3})$ never computed in Opening #1).
+- **One-sentence claim:** Applying our exact closed-form self-normalized stem-loss thermometer to pure 1st-century stems (all stem teachers `<= 100 AH`) on the locked 20% vault pins the unobservable pre-100 AH oral loss rate cleanly to the ~8–13% plateau (matching early 2nd-century rates and refuting both 0% verbatim freezing and >=25% catastrophic pre-100 AH oral collapse), with 2-hop stems losing more ancestral words than 1-hop stems.
+- **What would prove it wrong (falsification criteria on the locked 20% Vault):**
+  1. On pure pre-100 AH stems (`h = 1..2`), the raw thermometer per-hop loss $\hat{\kappa}_{\text{pre100}}$ has its 95% whole-theme bootstrap CI drop below `3.0%` OR rise above `18.0%`; OR
+  2. Pure pre-100 AH 2-hop cumulative stem loss fails to exceed 1-hop stem loss (`Lambda_h2 <= Lambda_h1`).
+
+### Claim 5 — Full Blind Reconstruction of Early Islam's 800-Narrator Social Graph (Moonshot 3, `probe_t13`)
+- **Clean Vault Test?** YES (zero chain edges ever given; 1-to-1 terminal early-narrator partition never tested in Opening #1).
+- **One-sentence claim:** Throwing away all `274,887` historical edges in `narrator_links` and partitioning locked Vault witnesses 1-to-1 to their single lowest early narrator (`80–220 AH`, strictly book- & compiler-disjoint), purely blind multi-saying textual affinity rediscovers direct historical teacher-student edges and same-city geographic circles far above random chance, and cold-replicates the Open-split Top-100 blind pairs.
+- **What would prove it wrong (falsification criteria on the locked 20% Vault):**
+  1. Across Vault co-occurring narrator pairs (`n_themes >= 3`), `AUC(Direct Teacher-Student) < 0.56` OR `AUC(Same City) < 0.57`; OR
+  2. `P@50` Direct Teacher-Student recovery fails to beat the Vault base rate by at least `1.8×`; OR
+  3. Fewer than `65%` of the Open-split Top-100 blind pairs matched on the Vault retain positive blind affinity (`shrunk_aff > 0`).
+
+### Claim 6 — Full 425 × 425 All-Books Silent-Borrowing Singularity: *Muwaṭṭaʾ Mālik* ↔ *Musnad al-Rabīʿ* (Moonshot 6, `probe_t16`)
+- **Clean Vault Test?** YES (first corpus-wide 425×425 chain-disjoint book-pair scan, including strict different-Companion testing).
+- **One-sentence claim:** Scanning all chain-disjoint book pairs (`zero shared narrator below Companion`) on the locked 20% Vault reproduces *Muwaṭṭaʾ Mālik* (Abū Muṣʿab and Yaḥyā al-Laythī recensions) ↔ *Musnad al-Rabīʿ* as an extreme multi-sigma singularity standing far above 99% of all Sunni book pairs — and persisting even across **different Companions** (zero shared narrator including the Companion).
+- **What would prove it wrong (falsification criteria on the locked 20% Vault):**
+  1. Either `[26] Muwaṭṭaʾ (Abū Muṣʿab)` ↔ `[56] Musnad al-Rabīʿ` OR `[8] Muwaṭṭaʾ (Yaḥyā al-Laythī)` ↔ `[56] Musnad al-Rabīʿ` drops below `aff_z = +1.50σ` (`t < +4.0`) or fails to beat the 99th percentile of all other book pairs on the Vault; OR
+  2. Their Different-Companion bridge (`zero shared narrator including Companion`) drops below `aff_z_diffc = +0.50σ`.
+
+### Claim 7 — CAMeL Triliteral Root/Lemma Lift Specifically on the Early 60–125 AH Oral Paraphrase Barrier (Moonshot 5, `probe_t15`)
+- **Clean Vault Test?** YES (CAMeL morphology `out/morph.parquet` was never used in Opening #1).
+- **One-sentence claim:** Adding CAMeL triliteral roots, lemmas, and character 4-grams (`M4`, IDF-weighted strictly from the open split) improves blind node-disjoint quartet concordance over lexical `M3` specifically on early oral-era quartets (`60–125 AH`, open lift `+1.12 pts [+0.20, +1.86]`) while adding near-zero lift in the verbatim `160–260 AH` era.
+- **What would prove it wrong (falsification criteria on the locked 20% Vault):**
+  1. On Vault `60–125 AH` node-disjoint quartets, `M4 - M3 <= 0.0` percentage points (fails to replicate positive early-era paraphrase lift).
