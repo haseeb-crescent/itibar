@@ -758,7 +758,15 @@ def main() -> None:
         "elapsed_sec": round(time.time() - t0, 1),
     }
     out_p = CACHE_DIR / "vault_results_p3.json"
-    out_p.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    out_p.write_text(
+        json.dumps(
+            out,
+            indent=2,
+            ensure_ascii=False,
+            default=lambda x: bool(x) if isinstance(x, np.bool_) else (int(x) if isinstance(x, np.integer) else float(x)),
+        ),
+        encoding="utf-8",
+    )
     print(f"\n=== ALL PHASE 3 LOCKED VERIFICATIONS COMPLETE in {out['elapsed_sec']}s -> {out_p} ===")
     for k, v in out.items():
         if isinstance(v, dict) and "verdict" in v:

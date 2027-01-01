@@ -50,6 +50,7 @@ def main() -> None:
     if args.figures_only:
         run_step("Figures (Phase 1)", FIREWALL_DIR / "make_figures.py", env)
         run_step("Figures (Phase 2)", FIREWALL_DIR / "make_figures_p2.py", env)
+        run_step("Figures (Phase 3)", FIREWALL_DIR / "make_figures_p3.py", env)
         return
 
     if args.download or not (WORKTREE_ROOT / "hunt" / "local" / "external" / "manifest.json").exists():
@@ -75,16 +76,37 @@ def main() -> None:
         ("Phase 2 Pillar 4: Leakage-Free Syntactic Isotope Audit", FIREWALL_DIR / "probes" / "probe_p2_4_syntactic_isotopes.py"),
         ("Phase 2 Pillar 5: Contrastive Paraphrase-Smuggling Retriever", FIREWALL_DIR / "probes" / "probe_p2_5_paraphrase_smuggling.py"),
         ("Phase 2 Pillar 6: Reverse-Smuggling Ring, Kitab Sulaym & 200 AH Kubra", FIREWALL_DIR / "probes" / "probe_p2_6_rings_sulaym_kubra.py"),
+        ("Phase 3 Pillar 1: Reconstruct 148-150 AH Kufan Legal Books & Controlled Kufa Experiment", FIREWALL_DIR / "probes" / "probe_p3_1_reconstruct_kufan_books.py"),
+        ("Phase 3 Pillar 2: Full-Corpus Native C++ Admixture Atlas", FIREWALL_DIR / "probes" / "probe_p3_2_full_admixture_atlas.py"),
+        ("Phase 3 Pillar 4: Customs Relabelling Operator & Chain-Only Orphan Detector", FIREWALL_DIR / "probes" / "probe_p3_4_customs_relabelling.py"),
+        ("Phase 3 Pillar 5: Neutral 5-Community Network Physics & Universal Core", FIREWALL_DIR / "probes" / "probe_p3_5_network_physics_and_mutations.py"),
     ]
     for lbl, sc in steps:
         run_step(lbl, sc, env)
 
+    ml_py = WORKTREE_ROOT / "hunt" / "local" / ".ml_venv" / "bin" / "python"
+    if ml_py.exists() and (WORKTREE_ROOT / "hunt" / "local" / "camelbert_ca_clean").exists():
+        print("\n==================== Phase 3 Pillar 3: Fine-Tuned CAMeLBERT-CA (MPS) ====================", flush=True)
+        env_ml = dict(env)
+        env_ml["HF_HUB_OFFLINE"] = "1"
+        res = subprocess.run([str(ml_py), str(FIREWALL_DIR / "probes" / "probe_p3_3_camelbert_mps_smuggling.py")], cwd=str(WORKTREE_ROOT), env=env_ml)
+        if res.returncode != 0:
+            raise RuntimeError("Phase 3 Pillar 3 CAMeLBERT MPS step failed")
+        run_step("Phase 3 Pillar 4 (Closed-Loop Re-run)", FIREWALL_DIR / "probes" / "probe_p3_4_customs_relabelling.py", env)
+
     if args.include_vault:
         run_step("Pre-Registered Vault & Holdout Verification (Phase 1)", FIREWALL_DIR / "vault_verify.py", env)
         run_step("Pre-Registered Vault & Holdout Verification (Phase 2)", FIREWALL_DIR / "vault_verify_p2.py", env)
+        if ml_py.exists():
+            env_ml = dict(env)
+            env_ml["HF_HUB_OFFLINE"] = "1"
+            res = subprocess.run([str(ml_py), str(FIREWALL_DIR / "vault_verify_p3.py")], cwd=str(WORKTREE_ROOT), env=env_ml)
+            if res.returncode != 0:
+                raise RuntimeError("Pre-Registered Vault & Holdout Verification (Phase 3) failed")
 
     run_step("Generate Figures (Phase 1)", FIREWALL_DIR / "make_figures.py", env)
     run_step("Generate Figures (Phase 2)", FIREWALL_DIR / "make_figures_p2.py", env)
+    run_step("Generate Figures (Phase 3)", FIREWALL_DIR / "make_figures_p3.py", env)
     print(f"\nALL FIREWALL-MAP REBUILD STEPS COMPLETED in {time.time()-t_all:.1f}s.")
 
 
