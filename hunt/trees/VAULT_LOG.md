@@ -139,4 +139,49 @@ Raw JSON saved to `hunt/trees/local/vault_results_w3.json`.
   - **Mid `125–160 AH` (`n = 3,533`, `287` themes):** `M3 = 77.36%` → **`M4 = 78.66%` (`+1.30 pts [+0.35, +2.28]`)**.
   - **Late `160–260 AH` (`n = 4,291`, `341` themes):** `M3 = 87.37%` → **`M4 = 86.97%` (`-0.40 pts [-1.29, +0.45]`)** (exact predicted zero lift in the written verbatim era!).
 
+---
+
+## Pre-Registered Opening #3 (Wave 4 Superhuman Frontiers) — Committed BEFORE Vault Execution
+
+Following the user's Wave 4 expansion request, Probes T17–T22 ran **100% strictly on the 80% open split** (`open_texts_chains.parquet`; zero vault themes accessed). We pre-register five brand-new, independent Wave 4 claims (Claims 8–12) NEVER tested in Openings #1 or #2.
+
+**Script:** `hunt/trees/vault_verify_w4.py` (gated by `TREES_ALLOW_VAULT=1`).
+**Uncertainty method:** Whole-theme (`group_id`) cluster bootstrap (`B = 1,000`).
+
+### Claim 8 — Linguistic Carbon-Dating of Lone (*Gharīb*) Hadiths: Zero-Topic Separation of Accused vs. Trusted Singletons (Frontier 4, `probe_t20/20b`)
+- **Clean Vault Test?** YES (first carbon-dating model and first study of lone `n_books == 1` hadiths; clocks trained strictly on open multi-branch themes `n_books >= 2`, zero critic ratings and zero lone hadiths in training).
+- **One-sentence claim:** A critic-blind, lone-blind diachronic carbon-dater trained strictly on open multi-branch earliest attestation dates (`<= 235 AH` vs `>= 320 AH`) inside late books (`>= 300 AH`) shows on the locked 20% Vault — within exact `(book_id × length_bin)` fixed effects — that `Lone_Accused` singletons carbon-date sharply LATER than `Corroborated_Trusted` on BOTH Lexical+POS and Zero-Topic Function-Word+POS Syntax, whereas `Lone_Trusted` singletons remain statistically indistinguishable from early `Corroborated_Trusted` reports.
+- **What would prove it wrong (falsification criteria on the locked 20% Vault):**
+  1. Within `(book_id × length_bin)` FE in `>= 300 AH` books, `Lone_Accused` fails to show `FE(Lex) > +0.08` (with 95% CI strictly > 0) OR fails to show `FE(Zero-Topic) > +0.03` (with 95% CI strictly > 0); OR
+  2. `AUC(Lone_Trusted vs Lone_Accused)` on Lexical FE drops `< 0.55`; OR
+  3. `Lone_Trusted` carbon-dates significantly later than `Corroborated_Trusted` (`FE_Lex` lower 95% CI `> +0.05`).
+
+### Claim 9 — C++20 `FastME` (BME-SPR) Blind Clade-Confidence Calibration (Frontier 1B, `probe_t17b`)
+- **Clean Vault Test?** YES (`FastME` BME-NNI + BME-SPR and `bme_margin` clade confidence were never computed in Openings #1 or #2).
+- **One-sentence claim:** Running our native C++20 Balanced Minimum Evolution (`FastME` BME-SPR) tree search completely blind to chains on all locked Vault trees (`5 <= L <= 35`) yields a blind `bme_margin` confidence score with `AUC >= 0.74` for predicting real historical isnād clades, reaching `>= 75%` exact precision on `Ultra-Strong (margin >= 0.14)` blind clades (vs `< 12%` on weak clades `< 0.01`).
+- **What would prove it wrong (falsification criteria on the locked 20% Vault):**
+  1. `AUC(bme_margin -> real historical clade) < 0.74`; OR
+  2. `Ultra-Strong (margin >= 0.14)` blind clade precision drops `< 75.0%` (or 95% CI lower bound `< 70.0%`).
+
+### Claim 10 — 279k Sparse-Bilinear + Hadith-BLOSUM + Positional Order-LCS Quartet Lift Across All Eras (Frontier 2, `probe_t18`)
+- **Clean Vault Test?** YES (frozen 279,129 sparse weights + 514 Hadith-BLOSUM bridges trained strictly on Open Half A + monotonic Order-LCS kernel were never tested on the Vault).
+- **One-sentence claim:** Freezing the 279k Sparse-Bilinear + Hadith-BLOSUM weights trained strictly on Open Half A (`group_id % 2 == 0`) and combining with monotonic positional Order-LCS (`Hybrid SB+LCS+M3`) outperforms lexical `M3` on locked Vault node-disjoint quartets overall (`> +0.30 pts`, 95% CI > 0) AND achieves positive lift across ALL THREE eras (`60–125`, `125–160`, and `160–260 AH`).
+- **What would prove it wrong (falsification criteria on the locked 20% Vault):**
+  1. Overall `Hybrid − M3 <= +0.30 pts` OR its 95% whole-theme CI crosses `0`; OR
+  2. `Hybrid − M3 <= 0.0` in any of the three eras (`60–125`, `125–160`, `160–260 AH`).
+
+### Claim 11 — Internal Core Seam & Medinan Archetype of *Musnad al-Rabīʿ* (Frontier 5A, `probe_t21`)
+- **Clean Vault Test?** YES (internal `no_inbook <= 745` core vs diagnostic aligned-site comparison of Medinan vs Iraqi *Muwaṭṭaʾ* recensions was never tested in Opening #2).
+- **One-sentence claim:** On locked Vault themes inside *Musnad al-Rabīʿ*'s core (`no_inbook <= 745`), *Muwaṭṭaʾ Mālik* beats all 420 other Sunni books as #1 nearest neighbor `>= 35%` of the time (with strictly positive advantage even on Different Companions), and on diagnostic aligned sites (`out/sites.parquet`) where Medinan *Muwaṭṭaʾ* (`Abū Muṣʿab [26]` / `Yaḥyā [8]`) disagrees with Iraqi `Muḥammad b. al-Ḥasan [25]`, *Musnad al-Rabīʿ* follows the Medinan archetype `>= 60%` of the time.
+- **What would prove it wrong (falsification criteria on the locked 20% Vault):**
+  1. Core `Muwaṭṭaʾ #1 NN < 35.0%` OR `adv_med <= +0.18` (or 95% CI crosses 0) OR Different-Companion `adv_med <= +0.10`; OR
+  2. Diagnostic aligned-site match to Medinan *Muwaṭṭaʾ* over Iraqi `Muḥammad b. al-Ḥasan [25]` drops `< 60.0%` for either Abū Muṣʿab or Yaḥyā.
+
+### Claim 12 — Galton-Watson Branching-Centroid Arrow of Time & Intra-Teacher Age-Cohort Drift Across Top 20 Teachers (Frontier 3, `probe_t19`)
+- **Clean Vault Test?** YES (HodgeRank skew-symmetric arrow of time and pooled 20-teacher student age-cohort drift were never tested in Openings #1 or #2).
+- **One-sentence claim:** On the locked 20% Vault, the completely date-blind, chain-blind HodgeRank branching-centroid potential $\phi(u)$ negatively correlates with true historical `death_year(u)` (`rho <= -0.10, p < 0.05`), and across the Top 20 major 2nd-century teachers' student pairs, close age-cohort (`Δdy <= 10 yrs`) and same-city pairs exhibit higher blind textual affinity than distant age-cohort (`Δdy >= 25 yrs`) / different-city pairs.
+- **What would prove it wrong (falsification criteria on the locked 20% Vault):**
+  1. Vault HodgeRank `Spearman rho > -0.10` OR `p >= 0.05`; OR
+  2. Vault pooled Top-20 teachers `Close(<=10) − Far(>=25) <= 0` OR `SameCity − DiffCity <= 0`.
+
 No further vault openings will be performed.
