@@ -39,6 +39,14 @@ STEPS_OPEN = [
     ("Probe T14: 1st-Century Indirect Particle-Physics Thermometer", "hunt/trees/probes/probe_t14_first_century_thermometer.py"),
     ("Probe T15: C++20 128-dim Contrastive Neural & CAMeL-Root Encoder", "hunt/trees/probes/probe_t15_contrastive_root_encoder.py"),
     ("Probe T16: High-Graft Trusted Autopsy & 425x425 Book Radar", "hunt/trees/probes/probe_t16_trusted_graft_autopsy_and_425_radar.py"),
+    ("Probe T17: C++20 Blind Multi-State ML-NNI + aBayes + ARG", "hunt/trees/probes/probe_t17_blind_ml_tree_arg.py"),
+    ("Probe T17B: C++20 FastME (BME-SPR) vs Neighbor-Joining", "hunt/trees/probes/probe_t17b_fastme_vs_nj.py"),
+    ("Probe T18: C++20 279k Sparse-Bilinear + Hadith-BLOSUM + LCS", "hunt/trees/probes/probe_t18_sparse_bilinear_metric.py"),
+    ("Probe T19: Blind Arrow-of-Time & Top-20 Teacher Supertrees", "hunt/trees/probes/probe_t19_blind_arrow_of_time_and_supertrees.py"),
+    ("Probe T20: Linguistic Carbon-Dating of Lone (Gharib) Hadiths", "hunt/trees/probes/probe_t20_linguistic_carbon_dating.py"),
+    ("Probe T20B: Zero-Topic Nuclear Kill-Test on Carbon-Dating", "hunt/trees/probes/probe_t20b_carbon_dating_nuclear_killtest.py"),
+    ("Probe T21: Musnad al-Rabi Internal Seam & Muwatta Stemmatics", "hunt/trees/probes/probe_t21_rabi_muwatta_stemmatics.py"),
+    ("Probe T22: Outgroup-Polarized Aligned-Site ABBA-BABA on Ilal", "hunt/trees/probes/probe_t22_ilal_site_abba_baba.py"),
 ]
 
 
@@ -70,6 +78,7 @@ def main() -> None:
                 raise PermissionError("Pass TREES_ALLOW_VAULT=1 in the environment together with --include-vault.")
             run_step(root, "Locked Vault Verification (Opening #1)", "hunt/trees/vault_verify.py", env)
             run_step(root, "Locked Vault Verification (Opening #2, Wave 3)", "hunt/trees/vault_verify_w3.py", env)
+            run_step(root, "Locked Vault Verification (Opening #3, Wave 4)", "hunt/trees/vault_verify_w4.py", env)
 
     run_step(root, "Generate Publication Figures", "hunt/trees/make_figures.py", env)
     print(f"\nALL DONE in {time.time() - t_all:.1f}s!")

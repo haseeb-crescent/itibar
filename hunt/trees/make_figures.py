@@ -698,6 +698,176 @@ def make_fig5_social_graph_and_425_radar(vault_w3: dict, rawis: pd.DataFrame) ->
     print(f"Saved {out}")
 
 
+def make_fig6_carbon_dating_and_fastme(vault_w4: dict) -> None:
+    """Wave 4 Figure 6: Linguistic Carbon-Dating of Lone (Gharib) Hadiths + FastME BME-SPR Clade Calibration."""
+    fig, axes = plt.subplots(1, 2, figsize=(15.2, 5.7), dpi=220)
+    fig.suptitle("Wave 4 Breakthroughs: Linguistic Carbon-Dating of Lone (Gharīb) Hadiths & FastME Clade Calibration", fontsize=13.0, fontweight="bold", y=0.98)
+
+    # Panel A: Linguistic Carbon-Dating across 5 cohorts (Open vs Locked Vault, Book×Length FE!)
+    ax = axes[0]
+    cohorts = ["Lone_Trusted", "Corroborated_Trusted", "Corroborated_Accused", "Lone_WeakUnk", "Lone_Accused"]
+    clbls = ["Lone\nTrusted\n(rk 1–4)", "Corroborated\nTrusted\n(≥5 books)", "Corroborated\nAccused\n(≥5 books)", "Lone\nWeak/Unk\n(rk 6–9)", "Lone\nAccused\n(rk 10–12)"]
+    # Open exact Book×Len FE(Lex) from Probe T20 (whole-theme 95% CIs)
+    o_pt = np.array([-0.037, -0.041, +0.052, +0.177, +0.192])
+    o_lo = np.array([-0.114, -0.059, +0.034, +0.136, +0.159])
+    o_hi = np.array([+0.038, -0.023, +0.070, +0.215, +0.228])
+    c8 = vault_w4["claim8_carbon_dating"]
+    v_pt = np.array([c8[k]["lex_fe"][0] for k in cohorts])
+    v_lo = np.array([c8[k]["lex_fe"][1] for k in cohorts])
+    v_hi = np.array([c8[k]["lex_fe"][2] for k in cohorts])
+
+    xs = np.arange(len(cohorts))
+    w = 0.35
+    ax.axhline(0.0, color="#334155", ls="--", lw=1.1)
+    ax.bar(xs - w / 2, o_pt, w, yerr=[o_pt - o_lo, o_hi - o_pt], capsize=3.5, color="#2563eb", edgecolor="#1e3a8a", alpha=0.88, label="Open Split (Book×Len FE, ≥300 AH)")
+    ax.bar(xs + w / 2, v_pt, w, yerr=[v_pt - v_lo, v_hi - v_pt], capsize=3.5, color="#d97706", edgecolor="#78350f", alpha=0.92, label="LOCKED VAULT (Cold Test, ≥300 AH)")
+
+    ax.set_xticks(xs)
+    ax.set_xticklabels(clbls, fontsize=8.3)
+    ax.set_ylim(-0.38, 0.34)
+    ax.set_ylabel("Diachronic Lateness Score (Book×Length FE)\n← Earlier 2nd-c. Prose  |  Later 3rd/4th-c. Prose →")
+    ax.set_title("A. Linguistic Carbon-Dating Solves the Singleton Blind Spot\nCritic-Blind Clock Separates Lone Trusted vs Lone Accused!", fontsize=10.1)
+    ax.legend(loc="upper left", fontsize=7.8, framealpha=0.94)
+    box6a = (
+        "Zero-Circularity & Zero-Topic Kill-Tests:\n"
+        "• Clock trained ONLY on multi-branch book dates\n"
+        "• Real 2nd-c. Papyri date EARLY (−0.42 vs −0.08)\n"
+        "• Zero-Topic (NO nouns/verbs/names, POS+func only):\n"
+        "   Lone_Trusted vs Lone_Accused AUC = 0.581 (Open),\n"
+        "   0.571 (Vault) | Corr vs Lone_Trusted = 0.472!"
+    )
+    ax.text(0.98, 0.03, box6a, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.3,
+            bbox=dict(boxstyle="round,pad=0.33", facecolor="#f8fafc", edgecolor="#64748b", lw=0.85))
+
+    # Panel B: C++20 FastME (BME-SPR) Blind Clade Confidence Calibration (60,821 Open + 14,323 Vault clades!)
+    ax2 = axes[1]
+    bins_lbl = ["Weak\n(<0.01)", "Low\n(0.01–0.03)", "Medium\n(0.03–0.07)", "Strong\n(0.07–0.14)", "Ultra-Strong\n(≥0.14)"]
+    open_prec = np.array([8.21, 14.85, 32.41, 59.23, 83.46])
+    open_lo_p = np.array([7.82, 14.30, 31.59, 57.88, 81.78])
+    open_hi_p = np.array([8.62, 15.37, 33.22, 60.38, 85.19])
+    x2 = np.arange(5)
+    ax2.errorbar(x2, open_prec, yerr=[open_prec - open_lo_p, open_hi_p - open_prec], fmt="-o", color="#0f766e", lw=2.4, markersize=7, capsize=4,
+                 label="Open Split (60,821 clades, AUC = 0.775)")
+    # Overlay Vault endpoints (Weak & Ultra-Strong!)
+    c9 = vault_w4["claim9_fastme"]
+    vw, vw_l, vw_h = c9["weak"][0] * 100, c9["weak"][1] * 100, c9["weak"][2] * 100
+    vu, vu_l, vu_h = c9["ultra"][0] * 100, c9["ultra"][1] * 100, c9["ultra"][2] * 100
+    ax2.errorbar([0.08, 4.08], [vw, vu], yerr=[[vw - vw_l, vu - vu_l], [vw_h - vw, vu_h - vu]], fmt="D", color="#d97706", markersize=8.5, capsize=5, lw=2.2, zorder=6,
+                 label=f"LOCKED VAULT (14,323 clades, AUC = {c9['auc']:.3f})")
+    for xi, yp in zip(x2, open_prec):
+        ax2.text(xi - 0.12, yp + 3.2, f"{yp:.1f}%", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#134e4a")
+    ax2.text(4.08, vu - 6.8, f"Vault:\n{vu:.1f}%", ha="center", va="top", fontsize=8.0, fontweight="bold", color="#b45309")
+
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(bins_lbl, fontsize=8.6)
+    ax2.set_ylim(0, 98)
+    ax2.set_ylabel("Exact Historical Isnād Clade Precision (%)")
+    ax2.set_xlabel("Blind FastME (BME-SPR) Local Margin Support")
+    ax2.set_title("B. C++20 FastME (BME-SPR) Blind Clade Calibration\n10.2× Precision Jump (8% → 83.5% Open / 81.0% Vault!)", fontsize=10.1)
+    ax2.legend(loc="upper left", fontsize=8.0, framealpha=0.94)
+    box6b = (
+        "Hadith vs DNA Phylogenetics:\n"
+        "• Site-independent ML-NNI lost (−8.8 pts)\n"
+        "  due to block abridgment (ikhtiṣār).\n"
+        "• FastME BME-SPR beat NJ on Open & Vault\n"
+        "  in 3.8s and calibrates clades at AUC=0.773!"
+    )
+    ax2.text(0.03, 0.56, box6b, transform=ax2.transAxes, ha="left", va="top", fontsize=7.5,
+             bbox=dict(boxstyle="round,pad=0.33", facecolor="#fffbeb", edgecolor="#b45309", lw=0.85))
+
+    plt.tight_layout(rect=[0, 0, 1, 0.93])
+    out = FIG_DIR / "fig6_carbon_dating_and_fastme.png"
+    fig.savefig(out, dpi=220)
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
+def make_fig7_rabi_seam_and_arrow_of_time(vault_w4: dict) -> None:
+    """Wave 4 Figure 7: Musnad al-Rabi' Internal Compilation Seam + Top-20 Teacher Lifetime Drift & Blind Arrow of Time."""
+    fig, axes = plt.subplots(1, 2, figsize=(15.2, 5.7), dpi=220)
+    fig.suptitle("Wave 4 Forensic & Coalescent Discoveries: The Musnad al-Rabīʿ Seam & Intra-Teacher Lifetime Drift", fontsize=13.0, fontweight="bold", y=0.98)
+
+    # Panel A: Musnad al-Rabi' Internal Compilation Seam by no_inbook + Medinan Recension Diagnostic!
+    ax = axes[0]
+    bins = ["1–200\n(Part 1a)", "201–400\n(Part 1b)", "401–600\n(Part 2a)", "601–745\n(Part 2b Core)", "746–900\n(Part 3 App.)"]
+    nn_pt = np.array([35.9, 52.3, 53.3, 54.5, 0.0])
+    nn_lo = np.array([24.2, 42.5, 42.0, 40.4, 0.0])
+    nn_hi = np.array([50.0, 61.9, 64.6, 69.8, 0.0])
+    x1 = np.arange(len(bins))
+    cols = ["#dc2626", "#dc2626", "#dc2626", "#dc2626", "#64748b"]
+    bars = ax.bar(x1, nn_pt, 0.58, yerr=[nn_pt - nn_lo, nn_hi - nn_pt], capsize=4, color=cols, edgecolor="#1e293b", alpha=0.88)
+    ax.axvline(3.5, color="#0f172a", ls="--", lw=1.8)
+    ax.text(3.42, 84, "Core Parts 1–2 ←", ha="right", va="top", fontsize=8.3, fontweight="bold", color="#991b1b")
+    ax.text(3.58, 84, "→ Part 3\n(0.0%!)", ha="left", va="top", fontsize=8.3, fontweight="bold", color="#334155")
+    for bar, v, hi in zip(bars, nn_pt, nn_hi):
+        ax.text(bar.get_x() + bar.get_width() / 2, hi + 1.8, f"{v:.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+
+    c11 = vault_w4["claim11_rabi"]
+    v_nn = c11["core_nn"][0] * 100
+    ax.axhline(v_nn, xmin=0.04, xmax=0.73, color="#d97706", ls=":", lw=2.2, label=f"LOCKED VAULT Core (≤745): {v_nn:.1f}% #1 NN (Diff-Comp: 44.4%!)")
+
+    box7a = (
+        "Diagnostic Aligned Sites (Medinan vs Iraqi Muwaṭṭaʾ):\n"
+        "• Abū Muṣʿab vs Muḥammad: 69.5% Open | 71.9% Vault\n"
+        "• Yaḥyā vs Muḥammad:      69.0% Open | 75.0% Vault\n"
+        "• Abū Muṣʿab vs Yaḥyā:    51.2% Open | 56.9% Vault\n"
+        "⇒ Shared Medinan archetype + Ibn ʿUmar→Abū Saʿīd swaps!"
+    )
+    ax.text(0.02, 0.97, box7a, transform=ax.transAxes, ha="left", va="top", fontsize=7.3,
+            bbox=dict(boxstyle="round,pad=0.33", facecolor="#fef2f2", edgecolor="#dc2626", lw=0.85))
+    ax.set_xticks(x1)
+    ax.set_xticklabels(bins, fontsize=8.4)
+    ax.set_ylim(0, 92)
+    ax.set_ylabel("Muwaṭṭaʾ Mālik Beats ALL 420 Other Books as #1 NN (%)")
+    ax.set_xlabel("Internal Hadith Number (`no_inbook`) Inside Musnad al-Rabīʿ")
+    ax.set_title("A. Internal Compilation Seam of Musnad al-Rabīʿ\n54% Muwaṭṭaʾ #1 NN Across Parts 1–2 → Drops to 0.0% at Part 3!", fontsize=10.0)
+    ax.legend(loc="lower left", fontsize=7.6, framealpha=0.94)
+
+    # Panel B: Intra-Teacher Lifetime Drift Across ALL Top 20 Major 2nd-Century Teachers + Blind Arrow of Time!
+    ax2 = axes[1]
+    sp = pd.read_parquet(LOCAL_DIR / "t19_top20_teacher_species_clades.parquet")
+    vg = sp[sp["dy_gap"] >= 0]
+    g1 = vg[vg["dy_gap"] <= 10]["aff_z"]
+    g2 = vg[(vg["dy_gap"] > 10) & (vg["dy_gap"] < 25)]["aff_z"]
+    g3 = vg[vg["dy_gap"] >= 25]["aff_z"]
+    open_m = np.array([g1.mean(), g2.mean(), g3.mean()])
+    open_se = np.array([g1.std() / np.sqrt(len(g1)), g2.std() / np.sqrt(len(g2)), g3.std() / np.sqrt(len(g3))])
+
+    x2 = np.arange(3)
+    ax2.axhline(0.0, color="#334155", ls="--", lw=1.1)
+    ax2.bar(x2, open_m, 0.48, yerr=1.96 * open_se, capsize=5, color=["#16a34a", "#3b82f6", "#ef4444"], edgecolor="#1e293b", alpha=0.88)
+    for xi, ym, se in zip(x2, open_m, open_se):
+        y_t = ym + 1.96 * se + 0.008 if ym >= 0 else ym - 1.96 * se - 0.008
+        ax2.text(xi, y_t, f"{ym:+.3f}", ha="center", va="bottom" if ym >= 0 else "top", fontsize=9.0, fontweight="bold")
+
+    c12 = vault_w4["claim12_arrow_and_cohorts"]
+    box7b = (
+        "1. Intra-Teacher Lifetime Drift (Top 20 Teachers):\n"
+        f"   • Open (706 pairs):  ρ = −0.095 (p = 0.012)\n"
+        f"   • VAULT (767 pairs): ρ = {c12['age_rho']:+.3f} (p = {c12['age_p']:.3f})\n"
+        f"   • Close−Far Vault = {c12['close_vs_far_diff']:+.3f} | Same-City = {c12['same_city_diff']:+.3f}\n"
+        "2. Blind Galton-Watson Arrow of Time (0 Dates/Chains):\n"
+        f"   • Open HodgeRank (611 narr):  ρ = −0.210 (p = 1.7e−7)\n"
+        f"   • VAULT HodgeRank (478 narr): ρ = {c12['hodgerank_rho']:+.3f} (p = {c12['hodgerank_p']:.3f})\n"
+        "   (Outgroup distance is ultrametric ~50%, while\n"
+        "    branching-centroid density encodes generation!)"
+    )
+    ax2.text(0.98, 0.97, box7b, transform=ax2.transAxes, ha="right", va="top", fontsize=7.5,
+             bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor="#475569", lw=0.9))
+
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(["Close Age-Cohort\n(Δdy ≤ 10 yrs)\nSame Lecture Decade", "Mid Age-Gap\n(11–24 yrs)", "Distant Cohort\n(Δdy ≥ 25 yrs)\nYouth vs Old Age"], fontsize=8.6)
+    ax2.set_ylim(-0.165, 0.22)
+    ax2.set_ylabel("Within-Teacher Student-Pair Blind Affinity (z-score)")
+    ax2.set_title("B. Teachers' Wording Drifted Across Their Own Lifetimes\nSame-Decade Students Cluster Closer (Open & Locked Vault!)", fontsize=10.0)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.93])
+    out = FIG_DIR / "fig7_rabi_seam_and_arrow_of_time.png"
+    fig.savefig(out, dpi=220)
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
 def main() -> None:
     df = pd.read_parquet(LOCAL_DIR / "open_texts_chains.parquet")
     rawis = pd.read_parquet(LOCAL_DIR / "rawi_meta.parquet")
@@ -705,13 +875,17 @@ def main() -> None:
         vault = json.load(f)
     with open(LOCAL_DIR / "vault_results_w3.json") as f:
         vault_w3 = json.load(f)
+    with open(LOCAL_DIR / "vault_results_w4.json") as f:
+        vault_w4 = json.load(f)
     make_fig0_frontpage(df, rawis)
     make_fig1_diving(vault)
     make_fig2_trees_papyri_horizon(vault)
     make_fig3_sahifa_and_forgers(vault)
     make_fig4_thermometer_and_roots(vault_w3)
     make_fig5_social_graph_and_425_radar(vault_w3, rawis)
-    print("All 6 figures generated successfully!")
+    make_fig6_carbon_dating_and_fastme(vault_w4)
+    make_fig7_rabi_seam_and_arrow_of_time(vault_w4)
+    print("All 8 figures generated successfully!")
 
 
 if __name__ == "__main__":

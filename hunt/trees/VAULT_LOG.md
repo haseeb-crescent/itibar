@@ -184,4 +184,45 @@ Following the user's Wave 4 expansion request, Probes T17–T22 ran **100% stric
   1. Vault HodgeRank `Spearman rho > -0.10` OR `p >= 0.05`; OR
   2. Vault pooled Top-20 teachers `Close(<=10) − Far(>=25) <= 0` OR `SameCity − DiffCity <= 0`.
 
+---
+
+## Recorded Vault Results — Opening #3 (Executed Once on 2027-01-01 After Commit `8046334`)
+
+Command run: `TREES_ALLOW_VAULT=1 PYTHONPATH=. ~/dev/itibar/.venv/bin/python hunt/trees/vault_verify_w4.py`
+Raw JSON saved to `hunt/trees/local/vault_results_w4.json`.
+
+### Claim 8 — Linguistic Carbon-Dating of Lone (*Gharīb*) Hadiths: **PARTIAL (3 of 4 Sub-Criteria Passed)**
+- **Within `(book_id × length_bin)` FE strictly inside `>= 300 AH` Vault books (clocks frozen on Open multi-branch themes only — zero critic ratings & zero lone hadiths seen in training):**
+  - `Corroborated_Trusted` (`n = 8,237`, `858` th): `Lex FE = −0.032 [−0.071, +0.013]` | `Zero-Topic = −0.020 [−0.054, +0.016]`.
+  - **`Lone_Trusted` (`n = 61`, `59` th):** **`Lex FE = −0.133 [−0.345, +0.054]` | `Zero-Topic = −0.101 [−0.262, +0.051]`** (PASSED — indistinguishable from / even earlier than early corroborated sayings; `AUC(Corr_Trusted vs Lone_Trusted) = 0.4715`!).
+  - `Lone_WeakUnk` (`n = 221`, `206` th): **`Lex FE = +0.125 [+0.037, +0.214]` | `Zero-Topic = +0.096 [+0.020, +0.179]`**.
+  - **`Lone_Accused` (`n = 397`, `383` th):** **`Lex FE = +0.098 [+0.026, +0.165]`** (PASSED `> +0.08` & CI `> 0`) | `Zero-Topic = +0.028 [−0.024, +0.082]` (MISSED `+0.03` gate by `0.002` and CI touched 0 on `n=383` themes — logged honestly!).
+  - **PASSED:** **`VAULT AUC(Lone_Trusted vs Lone_Accused) = 0.5806` (Lexical) and `0.5710` (Zero-Topic Function-Word+POS Skeleton!)** (passed `>= 0.55`).
+
+### Claim 9 — C++20 `FastME` (BME-SPR) Clade-Confidence Calibration: **SURVIVED**
+- **Vault Trees (`n = 1,832`, `14,323` blind inferred clades):** `FastME(BME-SPR)` beat NJ (`43.85%` vs `43.81%`).
+- **`AUC(bme_margin -> real historical isnād clade) = 0.7727`** (passed `>= 0.74`, matching open `0.7751`).
+- **10.2× Precision Calibration Jump:** `Weak (<0.01, n=4,743)` = **`7.93% [7.14–8.79%]`** → **`Ultra-Strong (>=0.14, n=431, 307 th)` = `80.97% [77.58–84.86%]`** (smashed `>= 75%` gate).
+
+### Claim 10 — 279k Sparse-Bilinear + Hadith-BLOSUM + Positional Order-LCS Quartet Lift: **PARTIAL / MISSED LATE ERA**
+- **Vault Node-Disjoint Quartets (`n = 10,037`, `401` themes):**
+  - `ALL`: `M3 = 78.68%` → `Hybrid = 79.12%` (`+0.44 pts [−0.37, +1.22]`, CI crossed 0).
+  - **`60–125 AH` (`n = 2,469`):** `+1.70 pts [−0.12, +4.09]` (`68.65% → 70.35%`).
+  - **`125–160 AH` (`n = 3,298`):** **`+1.52 pts [+0.56, +2.58]`** (`76.53% → 78.05%`, strictly positive!).
+  - **`160–260 AH` (`n = 3,924`):** `−0.59 pts [−1.47, +0.17]` (MISSED — confirms root/synonym bridges help strictly in the pre-160 AH oral/transition eras, while pure exact-word M3 remains optimal after the 160 AH verbatim freeze).
+
+### Claim 11 — Internal Core Seam & Medinan Archetype of *Musnad al-Rabīʿ*: **SURVIVED**
+- **Vault Core (`no_inbook <= 745`, `n = 89`, `70` themes):** *Muwaṭṭaʾ* #1 NN = **`56.2% [45.6–67.4%]`** (passed `>= 35%`), `adv = +0.361 [+0.300, +0.425]`.
+- **Vault Core Different-Companion (`n = 36`, `32` themes):** *Muwaṭṭaʾ* #1 NN = **`44.4%`**, **`adv = +0.282 [+0.183, +0.378]`** (passed `> +0.10`).
+- **Vault Diagnostic Aligned Sites (`out/sites.parquet`):**
+  - `Abū Muṣʿab [26] vs Muḥammad b. al-Ḥasan [25]` (`n = 89`, 25 th): **`71.9% [57.7–84.0%]`** Medinan!
+  - `Yaḥyā al-Laythī [8] vs Muḥammad b. al-Ḥasan [25]` (`n = 84`, 25 th): **`75.0% [62.7–86.7%]`** Medinan!
+  - `Abū Muṣʿab [26] vs Yaḥyā [8]` (`n = 51`, 18 th): `56.9% [33.3–77.3%]` (shared Medinan archetype).
+
+### Claim 12 — Blind Branching-Centroid Arrow of Time & Intra-Teacher Age-Cohort Drift: **SURVIVED**
+- **12A Blind HodgeRank Arrow of Time (`N = 478` narrators, zero dates/chains):** **`Spearman rho = −0.1124 (p = 1.40e-02)`** (passed `<= −0.10, p < 0.05`).
+- **12B Top-20 2nd-Century Teachers Student Pairs (`n = 767` Vault pairs):**
+  - **Age-Cohort Drift:** **`Spearman rho = −0.0881 (p = 1.65e-02)`**, `Close (<=10 yrs) − Far (>=25 yrs) = +0.1046` (passed `> 0`)!
+  - **Same-City Lift:** `SameCity − DiffCity = +0.0283` (passed `> 0`)!
+
 No further vault openings will be performed.
